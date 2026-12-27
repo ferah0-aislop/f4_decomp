@@ -1,5 +1,7 @@
 // src/f4staging/f4blk_142af0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_DESTRUCTOR_ITEMS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <intrin.h>
@@ -7,6 +9,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142af65f0
 namespace f4m_142af65f0 {
@@ -633,82 +636,37 @@ namespace f4m_142af6d30 {
 BSFixedString DAT_1465422b8("CustomizationRemapData");
 }   // namespace f4m_142af6d30
 
+// src: PC_PDB_2019 (names); only pointers to them are needed here
+namespace BSGraphics {
+struct CubeMapRenderTargetProperties;
+struct DepthStencilTargetProperties;
+struct RenderTargetProperties;
+
+class RenderTargetManager {
+public:
+    template <class T> struct TTargetHandles;
+};
+}
+
 // @f4 0x142af6de0
 namespace f4m_142af6de0 {
-class BSTArrayHeapAllocator;
-class BSTArrayBase;
-
-extern void FUN_141b10fd0(BSTArrayHeapAllocator*);
-extern void FUN_141b10d00(BSTArrayBase*);
-extern BSTArrayHeapAllocator DAT_146542af8;
-extern BSTArrayBase DAT_146542b08;
-extern void FUN_142bff6e0();
-extern "C" int atexit(void (*)());
-
-void FUN_142af6de0()
-{
-    try {
-        FUN_141b10fd0(&DAT_146542af8);
-    } catch (...) {
-    }
-    try {
-        FUN_141b10d00(&DAT_146542b08);
-    } catch (...) {
-    }
-    atexit(FUN_142bff6e0);
-}
+// One definition, two functions: its dynamic initializer 0x142af6de0 and its atexit destructor 0x142bff6e0.
+// src: the element type is what BSGraphics::RenderTargetManager::CreateCubeMapRenderTarget (PC_PDB_2019 0x141d312d0) adds to this array; the bytes don't prove it.
+BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::CubeMapRenderTargetProperties>*> DAT_146542af8;
 }   // namespace f4m_142af6de0
 
 // @f4 0x142af6e20
 namespace f4m_142af6e20 {
-class BSTArrayHeapAllocator;
-class BSTArrayBase;
-
-extern void FUN_141b10fd0(BSTArrayHeapAllocator*);
-extern void FUN_141b10d00(BSTArrayBase*);
-extern BSTArrayHeapAllocator DAT_146542ae0;
-extern BSTArrayBase DAT_146542af0;
-extern void FUN_142bff740();
-extern "C" int atexit(void (*)());
-
-void FUN_142af6e20()
-{
-    try {
-        FUN_141b10fd0(&DAT_146542ae0);
-    } catch (...) {
-    }
-    try {
-        FUN_141b10d00(&DAT_146542af0);
-    } catch (...) {
-    }
-    atexit(FUN_142bff740);
-}
+// One definition, two functions: its dynamic initializer 0x142af6e20 and its atexit destructor 0x142bff740.
+// src: the element type is what BSGraphics::RenderTargetManager::CreateDepthStencilTarget (PC_PDB_2019 0x141d310c0) adds to this array; the bytes don't prove it.
+BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::DepthStencilTargetProperties>*> DAT_146542ae0;
 }   // namespace f4m_142af6e20
 
 // @f4 0x142af6e60
 namespace f4m_142af6e60 {
-class BSTArrayHeapAllocator;
-class BSTArrayBase;
-
-extern void FUN_141b10fd0(BSTArrayHeapAllocator*);
-extern void FUN_141b10d00(BSTArrayBase*);
-extern BSTArrayHeapAllocator DAT_146542ac8;
-extern BSTArrayBase DAT_146542ad8;
-extern void FUN_142bff7a0();
-extern "C" int atexit(void (*)());
-
-void FUN_142af6e60()
-{
-    try {
-        FUN_141b10fd0(&DAT_146542ac8);
-    } catch (...) {
-    }
-    try {
-        FUN_141b10d00(&DAT_146542ad8);
-    } catch (...) {
-    }
-    atexit(FUN_142bff7a0);
-}
+// One definition, two functions: its dynamic initializer 0x142af6e60 and its atexit destructor 0x142bff7a0.
+// src: the element type is what BSGraphics::RenderTargetManager::CreateRenderTarget (PC_PDB_2019 0x141d30e90) adds to this array; the bytes don't prove it.
+BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::RenderTargetProperties>*> DAT_146542ac8;
 }   // namespace f4m_142af6e60
 
 // @f4 0x142af6ea0

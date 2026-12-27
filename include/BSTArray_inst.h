@@ -51,8 +51,10 @@ public:
 // Members without a body are functions of their own in the game.
 // Opt-in, for code that was matched without them: #define one of these before the first #include. A file has one form.
 //   BSTARRAY_ITEMS: ConstructItems, ConstructDefaultItems and DestructItems, which hide global functions of these names
-//     in derived classes. The other three have them too.
+//     in derived classes. The other four have them too.
 //   BSTARRAY_DESTRUCTOR: the destructor. A source without it doesn't free its arrays; the game's class does.
+//   BSTARRAY_DESTRUCTOR_ITEMS: a destructor that calls DestructItems instead of destroying the elements itself.
+//     Evidence: the exit functions 0x142bff6e0, 0x142bff740 and 0x142bff7a0 of three global arrays call 0x141d34b10, 0x141d34b20 and 0x141d34b30.
 //   BSTARRAY_ITERATORS: begin(), end() and their two global classes, which some sources define themselves.
 //   BSTARRAY_DESTRUCTOR_ITERATORS: both
 template<class T0, class T1> class BSTArray : public T1, public BSTArrayBase
@@ -64,6 +66,8 @@ public:
 #endif
 #if defined(BSTARRAY_DESTRUCTOR) || defined(BSTARRAY_DESTRUCTOR_ITERATORS)
     ~BSTArray() { Clear(true); }
+#elif defined(BSTARRAY_DESTRUCTOR_ITEMS)
+    ~BSTArray() { if (this->data) { DestructItems(0, size); this->Deallocate(); size = 0; } }
 #endif
 
     T0& operator[](uint32_t auiIndex) { return static_cast<T0*>(this->data)[auiIndex]; }
@@ -103,7 +107,7 @@ public:
     template<class U0, class U1> bool CopyTo(BSTArray<U0, U1>& arDest) const;
 
 #if defined(BSTARRAY_ITEMS) || defined(BSTARRAY_DESTRUCTOR) || defined(BSTARRAY_ITERATORS) || \
-    defined(BSTARRAY_DESTRUCTOR_ITERATORS)
+    defined(BSTARRAY_DESTRUCTOR_ITERATORS) || defined(BSTARRAY_DESTRUCTOR_ITEMS)
 private:
     template<class U0> void ConstructItems(uint32_t auiIndex, uint32_t auiCount, U0 a0);
     void ConstructDefaultItems(uint32_t auiIndex, uint32_t auiCount);

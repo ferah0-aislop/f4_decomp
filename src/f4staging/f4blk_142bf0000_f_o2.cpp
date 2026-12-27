@@ -2,7 +2,6 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
-#include "BSTArray.h"
 #include <intrin.h>
 
 // @f4 0x142bff000
@@ -280,100 +279,6 @@ void FUN_142bff660()
     DAT_14384fcb0.~SettingT<INIPrefSettingCollection>();
 }
 }   // namespace f4m_142bff660
-
-// @f4 0x142bff6e0
-namespace f4m_142bff6e0 {
-struct ArrayState_142bff6e0
-{
-    uint32_t count;                  
-};
-
-extern BSTArrayHeapAllocator DAT_146542af8;
-extern ArrayState_142bff6e0 DAT_146542b08;
-
-extern void FUN_141d34b10(BSTArrayHeapAllocator* array, uint32_t first, uint32_t count);
-extern void FUN_141b10fc0(ArrayState_142bff6e0* state);
-extern void FUN_141b11250(BSTArrayHeapAllocator* array);
-
-void FUN_142bff6e0()
-{
-    try
-    {
-        if (DAT_146542af8.data != 0)
-        {
-            FUN_141d34b10(&DAT_146542af8, 0, DAT_146542b08.count);
-            DAT_146542af8.Deallocate();
-            DAT_146542b08.count = 0;
-        }
-    }
-    catch (...)
-    {
-    }
-    FUN_141b10fc0(&DAT_146542b08);
-    __nop();
-    FUN_141b11250(&DAT_146542af8);
-}
-}   // namespace f4m_142bff6e0
-
-// @f4 0x142bff740
-namespace f4m_142bff740 {
-void FUN_141d34b20(void* arr, uint32_t itemSize, uint32_t count);
-void FUN_141b111f0(void* alloc);
-void FUN_141b10fc0(void* base);
-void FUN_141b11250(void* alloc);
-extern "C" void* DAT_146542ae0;
-extern "C" uint32_t DAT_146542af0;
-
-struct Dtor {
-    ~Dtor() { FUN_141b11250(&DAT_146542ae0); }
-};
-
-void FUN_142bff740() {
-    Dtor d;
-    if (DAT_146542ae0) {
-        FUN_141d34b20(&DAT_146542ae0, 0, DAT_146542af0);
-        FUN_141b111f0(&DAT_146542ae0);
-        DAT_146542af0 = 0;
-    }
-    FUN_141b10fc0(&DAT_146542af0);
-}
-}   // namespace f4m_142bff740
-
-// @f4 0x142bff7a0
-namespace f4m_142bff7a0 {
-struct ArrayState_142bff6e0;
-
-struct ArrayState_142bff7a0
-{
-    uint32_t count;                  
-};
-
-extern BSTArrayHeapAllocator DAT_146542ac8;
-extern ArrayState_142bff7a0 DAT_146542ad8;
-
-extern void FUN_141d34b30(BSTArrayHeapAllocator* array, uint32_t first, uint32_t count);
-void FUN_141b10fc0(ArrayState_142bff6e0*);
-extern void FUN_141b11250(BSTArrayHeapAllocator* array);
-
-void FUN_142bff7a0()
-{
-    try
-    {
-        if (DAT_146542ac8.data != 0)
-        {
-            FUN_141d34b30(&DAT_146542ac8, 0, DAT_146542ad8.count);
-            DAT_146542ac8.Deallocate();
-            DAT_146542ad8.count = 0;
-        }
-    }
-    catch (...)
-    {
-    }
-    FUN_141b10fc0((ArrayState_142bff6e0*)&DAT_146542ad8);
-    __nop();
-    FUN_141b11250(&DAT_146542ac8);
-}
-}   // namespace f4m_142bff7a0
 
 // @f4 0x142bff800
 namespace f4m_142bff800 {
