@@ -1197,12 +1197,6 @@ struct BSAutoLockWriteLockPolicy {
     static void Unlock(T& aLock) { aLock.UnlockWrite(); }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t aIndex) { return static_cast<T*>(data)[aIndex]; }
-    const T& operator[](uint32_t aIndex) const { return static_cast<const T*>(data)[aIndex]; }
-};
 
 namespace BSTextureArray {
 

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140ce0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140ce7030
 namespace f4m_140ce7030 {
@@ -235,17 +237,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
 class TESForm {
@@ -336,17 +328,6 @@ public:
     T* pEntry;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    T* GetData() const { return static_cast<T*>(this->data); }
-    iterator begin() { return iterator(size == 0 ? 0 : GetData()); }
-    iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
-
-};
 
 struct BGSHotloadCompletedEvent;
 template <class Event> class BSTEventSink;

@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1404b6000
 namespace f4m_1404b6000 {
@@ -849,12 +850,6 @@ private:
     TESCondition* m_conditions;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 namespace BGSMusicUtil {
 bool PickRandomTrack(unsigned int& index, const BSTArray<BSIMusicTrack*>& tracks, bool excludeCurrent,

@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400b7040
 namespace f4m_1400b7040 {
@@ -572,27 +573,6 @@ public:
 	T2 second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	void Remove(unsigned int auiIndex, unsigned int auiCount);
-
-	unsigned int GetSize() const
-	{
-		return size;
-	}
-
-	T* GetData()
-	{
-		return (T*)data;
-	}
-
-	T& operator[](unsigned int auiIndex)
-	{
-		return ((T*)data)[auiIndex];
-	}
-};
 
 class ExtraCulledBone
 {

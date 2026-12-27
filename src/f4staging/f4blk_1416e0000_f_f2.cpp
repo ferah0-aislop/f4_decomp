@@ -113,7 +113,6 @@ public:
     unsigned int capacity;
     void* scrapHeap;
 };
-template <class T, class A> class BSTArray : public A, public BSTArrayBase {};
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 template <class T, class A> unsigned int AddUnique(BSTArray<T, A>& array, const T& value);
 extern const float DAT_142c49dd8;

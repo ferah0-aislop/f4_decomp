@@ -8,6 +8,7 @@
 #include <new>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141cff2f0
 namespace f4m_141cff2f0 {
@@ -586,10 +587,6 @@ static __forceinline void MemoryManagerFree(void* apMem, bool abAligned) throw()
     reinterpret_cast<MemoryManager*>(DAT_1438cc980)->Deallocate(apMem, abAligned);
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class NiRefObject
 {

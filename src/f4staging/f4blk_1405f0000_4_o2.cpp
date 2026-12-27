@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1405f4000
 namespace f4m_1405f4000 {
@@ -234,14 +235,7 @@ uint32_t FUN_1405f41d0(Context* context, Key** key)
 // @f4 0x1405f42c0
 namespace f4m_1405f42c0 {
 // src: PC_PDB_2019 0x1405f42c0
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const
-    {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
+
 
 // src: RTTI
 class TESQuest {
@@ -418,12 +412,7 @@ namespace f4m_1405f4640 {
 // table for the first ausContainerSize stages, or clears it when there are none.
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>, reduced)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int auiIndex) const { return ((T*)this->data)[auiIndex]; }
-};
+
 
 // src: PC_PDB_2019 (TESQuestStage, reduced)
 class TESQuestStage

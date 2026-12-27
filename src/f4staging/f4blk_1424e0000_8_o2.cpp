@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1424e80e0
 namespace f4m_1424e80e0 {
@@ -540,7 +541,6 @@ bool FUN_1424e8540(NamedObject* object, const FixedString* name)
 namespace f4m_1424e85a0 {
 struct IMovementHandlerAgent;
 class BSFixedString;
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 template<class T, class Predicate, class Allocator, class Value>
 unsigned Find(const BSTArray<T, Allocator>&, const Value&, unsigned, Predicate&);

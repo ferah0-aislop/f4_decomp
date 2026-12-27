@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <float.h>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141004ca0
 namespace f4m_141004ca0 {
@@ -39,11 +40,6 @@ public:
     float fEnd;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t uiIndex) const { return static_cast<const T*>(this->data)[uiIndex]; }
-};
 
 class CombatCoverReservation {
 public:

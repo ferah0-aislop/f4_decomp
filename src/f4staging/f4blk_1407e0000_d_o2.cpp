@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1407ed250
 namespace f4m_1407ed250 {
@@ -183,10 +184,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T>
 struct BSTSingletonImplicit

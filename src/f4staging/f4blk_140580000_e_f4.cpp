@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140580000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14058e330
 namespace f4m_14058e330 {
@@ -144,25 +146,6 @@ public:
     T* pCurrent;
 };
 
-// src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the heap block at 00, then the count at 10)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    // src: reasoned name (the first element, or no element when the array is empty)
-    iterator begin()
-    {
-        return iterator(size == 0 ? 0 : static_cast<T*>(this->data));
-    }
-
-    // src: reasoned name (one past the last element, or no element when the array is empty)
-    iterator end()
-    {
-        return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size);
-    }
-};
 
 class BGSScenePhase;
 
@@ -328,12 +311,6 @@ public:
     unsigned char cFormType;
 };
 
-template<class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };

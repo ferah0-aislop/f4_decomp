@@ -1,36 +1,15 @@
 // src/f4staging/f4blk_140400000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140404410
 namespace f4m_140404410 {
 class NiAVObject;
 class TESObjectWEAP;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class iterator
-    {
-    public:
-        iterator(T* ptr) : current(ptr) {}
-        T& operator*() const { return *current; }
-        T* operator->() const { return current; }
-        iterator& operator++()
-        {
-            ++current;
-            return *this;
-        }
-        bool operator!=(const iterator& other) const { return current != other.current; }
-
-        T* current;
-    };
-
-    iterator begin() { return iterator(size == 0 ? 0 : (T*)data); }
-    iterator end() { return iterator(size == 0 ? 0 : (T*)data + size); }
-};
 
 class BSReadWriteLock
 {

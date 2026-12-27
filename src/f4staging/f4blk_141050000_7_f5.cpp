@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141057c00
 namespace f4m_141057c00 {
@@ -149,8 +150,6 @@ public:
     T* pPointer;             // +08
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
 {

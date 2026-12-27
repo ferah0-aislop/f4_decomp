@@ -694,10 +694,7 @@ typedef BSSimpleList<BSPointerHandle<Actor> > ActorHandleList;
 void FUN_140f1b910(ActorHandleList* apList, void (*apFunc)(ActorHandleList*, void*), void* apData);
 
 // src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
+
 
 class Crime;
 class MuzzleFlash;

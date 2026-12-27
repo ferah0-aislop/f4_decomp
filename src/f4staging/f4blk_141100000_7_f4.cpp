@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141107740
 namespace f4m_141107740 {
@@ -159,8 +160,6 @@ public:
     T* pPointer;             // +08
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 // The heap block of a BSTArray that keeps up to N bytes of elements inside the array object.
 // Layout: capacity at +0, its top bit set while the elements use the local buffer at +8.

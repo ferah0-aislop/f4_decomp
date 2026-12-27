@@ -1251,10 +1251,6 @@ class CombatTargetSelector;
 class CombatObject;
 class CombatBehaviorTree;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class CombatEventSource
 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <DirectXMath.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424b1d30
 namespace f4m_1424b1d30 {
@@ -76,8 +77,6 @@ struct BSNavmeshTriangle {
 
 struct BSNavmeshVertex : NiPoint3 {};
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct BSIntrusiveRefCounted {
     long refCount;
@@ -128,11 +127,6 @@ struct BSNavmeshTriangle {
     uint8_t flags;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 struct BSIntrusiveRefCounted {
     long refCount;

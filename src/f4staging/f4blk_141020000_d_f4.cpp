@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14102d020
 namespace f4m_14102d020 {
@@ -19,9 +20,6 @@ class CombatGroupDetectionListener;
 class BSPathingLOSGridMap;
 struct BSTSmartPointerIntrusiveRefCount;
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 
 template <class T, class RefCountPolicy> class BSTSmartPointer

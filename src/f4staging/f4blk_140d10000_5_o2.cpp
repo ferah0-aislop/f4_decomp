@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140d158e0
 namespace f4m_140d158e0 {
@@ -170,11 +171,6 @@ extern MemoryManager DAT_1438cc980;
 extern unsigned int DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager *apInstance, unsigned int *apuiInitFence) throw();
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  T *GetData() const { return static_cast<T *>(this->data); }
-};
 
 extern SettingT<GameSettingCollection> sCreatedPotionNamePrefix;
 extern SettingT<GameSettingCollection> sCreatedPoisonNamePrefix;

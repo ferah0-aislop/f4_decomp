@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1407dfdd0
 namespace f4m_1407dfdd0 {
@@ -23,11 +24,6 @@ public:
     NiPlane plane;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned int aIndex) const { return static_cast<T*>(this->data)[aIndex]; }
-};
 
 class TESWaterSystem {
 public:

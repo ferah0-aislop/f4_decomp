@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141025150
 namespace f4m_141025150 {
@@ -82,13 +83,6 @@ public:
     Handle kHandle;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class OtherT, class OtherAllocator>
-    bool CopyTo(BSTArray<OtherT, OtherAllocator>& arDest) const;
-};
 
 class Actor;
 
@@ -205,14 +199,6 @@ public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const
-    {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 class BGSSaveLoadBuffer {
 public:

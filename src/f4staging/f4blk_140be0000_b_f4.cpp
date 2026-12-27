@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140beb170
 namespace f4m_140beb170 {
@@ -103,13 +104,7 @@ class BSPointerHandle : public Untyped {
 extern const BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* GetData() const { return static_cast<T*>(this->data); }
-    T* begin() const { return size == 0 ? 0 : GetData(); }
-    T* end() const { return size == 0 ? 0 : GetData() + size; }
-};
+
 
 // Forms with typed values, as kept in a recipe.  src: PC_PDB_2019 (class name)
 class BGSTypedFormValuePair {

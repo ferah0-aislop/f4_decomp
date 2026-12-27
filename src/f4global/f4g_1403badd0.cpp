@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 
 class ScrapHeap
@@ -81,12 +82,6 @@ private:
     T* m_pObject;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t uiIndex) { return static_cast<T*>(this->data)[uiIndex]; }
-};
 
 template <class T>
 class BSTListNode

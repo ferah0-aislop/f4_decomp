@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x14000b000
@@ -1569,10 +1570,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSink

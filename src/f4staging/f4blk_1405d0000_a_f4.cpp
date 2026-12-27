@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1405d0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1405daa60
 namespace f4m_1405daa60 {
@@ -437,15 +439,6 @@ public:
     T* pEntry;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle<TESObjectREFR>)
 template <int IndexBits, int AgeBits>

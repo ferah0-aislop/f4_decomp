@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14125b370
 namespace f4m_14125b370 {
@@ -161,11 +162,6 @@ public:
 
 class TESObjectREFR;
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // The test the pick list's clean-up applies to each handle (a lambda in the game; it holds no state).
 struct PickRefNotActorTest

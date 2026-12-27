@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1409d0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1409d03b0
 namespace f4m_1409d03b0 {
@@ -97,28 +99,6 @@ struct BSTTuple
     T2 second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class const_iterator
-    {
-    public:
-        const_iterator(const T* ptr) : current(ptr) {}
-        const T* operator->() const { return current; }
-        const_iterator& operator++()
-        {
-            ++current;
-            return *this;
-        }
-        bool operator!=(const const_iterator& other) const { return current != other.current; }
-
-        const T* current;
-    };
-
-    const_iterator begin() const { return const_iterator(size == 0 ? 0 : (const T*)data); }
-    const_iterator end() const { return const_iterator(size == 0 ? 0 : (const T*)data + size); }
-};
 
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> DamageTypeArray;
 

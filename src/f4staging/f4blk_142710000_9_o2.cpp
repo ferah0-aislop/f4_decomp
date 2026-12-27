@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x142719060
 namespace f4m_142719060 {
@@ -1145,12 +1146,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int uiIndex) const { return ((T*)this->data)[uiIndex]; }
-};
 
 template <class T, class RefManager>
 class BSTSmartPointer
@@ -1520,12 +1515,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int uiIndex) const { return ((T*)this->data)[uiIndex]; }
-};
 
 template <class T, class RefManager>
 class BSTSmartPointer

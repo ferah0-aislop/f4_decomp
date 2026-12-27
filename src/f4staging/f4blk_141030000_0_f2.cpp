@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141030020
 namespace f4m_141030020 {
@@ -144,15 +145,6 @@ struct CombatMember : public CombatActor
     void* spCluster;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int index) const
-    {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 // The range at which grouped low-process members share detection.
 extern const float DAT_1437238b8;

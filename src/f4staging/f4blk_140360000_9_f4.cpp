@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140369150
 namespace f4m_140369150 {
@@ -192,13 +193,6 @@ public:
     __forceinline void SetAt(const Key& key, const ModelEntry* entry) { table.SetAt(key, entry); }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    unsigned int GetSize() const { return size; }
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(data)[index]; }
-};
 
 struct QueuedHandle
 {

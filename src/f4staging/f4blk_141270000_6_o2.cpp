@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141276090
 namespace f4m_141276090 {
@@ -542,11 +543,6 @@ template<class T> struct ArrayIterator : IteratorCategory {
     explicit ArrayIterator(T* p) throw() : current(p) {}
     T& operator*() const { return *current; }
     void operator++() { ++current; }
-};
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned index) { return static_cast<T*>(data)[index]; }
-    void Remove(unsigned, unsigned) throw();
 };
 class HelpMessageManager {
 public:

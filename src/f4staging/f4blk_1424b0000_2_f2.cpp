@@ -4,17 +4,13 @@
 #include "BSTArray.h"
 #include <float.h>
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424b2700
 namespace f4m_1424b2700 {
 class NiPoint3;
 struct FindTriangleForLocationFilter;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const { return static_cast<const T*>(data)[index]; }
-};
 
 struct BSNavmeshGrid {
     void GetTriangleData(const NiPoint3& location, const BSTArray<unsigned short>*& triangles) const;
@@ -130,11 +126,6 @@ struct FindTriangleForLocationFilter {
     virtual bool operator()(const NiPoint3& location, const BSNavmesh& mesh, unsigned short triangle, const NiPoint3& closestPoint);
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const { return static_cast<const T*>(data)[index]; }
-};
 
 struct BSNavmeshGrid {
     void GetTriangleData(const NiPoint3& location, const BSTArray<unsigned short>*& triangles) const;

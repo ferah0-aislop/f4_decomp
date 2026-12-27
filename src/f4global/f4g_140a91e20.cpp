@@ -1,3 +1,4 @@
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
@@ -6,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 class HandleManager;
 
@@ -61,29 +63,6 @@ namespace BSContainer
     enum ForEachResult { kStop, kContinue };
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    struct iterator
-    {
-        explicit iterator(T* apEntry) : pEntry(apEntry) {}
-        T& operator*() const { return *pEntry; }
-        iterator& operator++() { ++pEntry; return *this; }
-        bool operator!=(const iterator& arOther) const { return pEntry != arOther.pEntry; }
-        T* pEntry;
-    };
-    iterator begin() { return iterator(size == 0 ? nullptr : static_cast<T*>(Allocator::data)); }
-    iterator end() { return iterator(size == 0 ? nullptr : static_cast<T*>(Allocator::data) + size); }
-
-    ~BSTArray()
-    {
-        if (Allocator::data) {
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-};
 
 class BGSInventoryList
 {

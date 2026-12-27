@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140e2c220
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -17,16 +18,6 @@ namespace f4m_140e2c220 {
 
 // Private stand-ins until include/ has the types.
 
-// The heap allocator's accessor, which BSTArray.h declares, with the body of the game's own copy (0x140011fe0); the
-// game's code inlines it.// The const accessor with the body of the game's own copy (0x1400248f0), also inlined by the game's code.// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the index operator and Add)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int aiPos) const { return static_cast<const T*>(this->QBuffer())[aiPos]; }
-
-    unsigned int Add(const T& arItem);   // 0x140011500 (the scrap array's instance)
-};
 
 // src: PDB 1.10.155 (the scrap array over the same base)
 template <class T>

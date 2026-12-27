@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1414a61c0
 namespace f4m_1414a61c0 {
@@ -174,10 +175,6 @@ void* FUN_1414a6680(void* value)
 namespace f4m_1414a6690 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class BSAnimationDBData;
 

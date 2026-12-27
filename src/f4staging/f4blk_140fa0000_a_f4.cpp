@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140faa010
 namespace f4m_140faa010 {
@@ -223,11 +224,6 @@ void Explosion::Manager::Update(float afSecondsElapsed) {
 
 // @f4 0x140faa520
 namespace f4m_140faa520 {
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	T& operator[](uint32_t index) { return ((T*)this->data)[index]; }
-};
 
 class TESForm
 {

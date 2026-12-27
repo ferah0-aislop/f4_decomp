@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1407f63f0
 namespace f4m_1407f63f0 {
@@ -115,14 +116,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: element access and the count)
-template <class T, class BlockAllocator>
-class BSTArray : public BlockAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
-    uint32_t GetSize() const { return size; }
-};
 
 // src: PDB 1.10.155 (SaveGame); a private stand-in until include/ has it
 class TESForm

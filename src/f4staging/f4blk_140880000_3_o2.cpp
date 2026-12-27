@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <new>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140883040
 namespace f4m_140883040 {
@@ -1038,7 +1039,6 @@ namespace f4m_140883ff0 {
 class CombatBlackboardMemberBase {};
 class CombatStaticBlackboardMemberBase : public CombatBlackboardMemberBase {};
 class BSFixedString;
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 template<class T, class Predicate, class Allocator, class Value>
 unsigned Find(const BSTArray<T, Allocator>&, const Value&, unsigned, Predicate&);

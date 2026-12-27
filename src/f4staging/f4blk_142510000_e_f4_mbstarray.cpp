@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14251ec90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -13,8 +14,6 @@ namespace f4m_14251ec90 {
 class BSPathingStreamRead;
 class BSNavmeshInfo;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSPathingLOSGridCell {
 public:

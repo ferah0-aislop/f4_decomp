@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1416a0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1416aa020
 namespace f4m_1416aa020 {
@@ -764,21 +766,18 @@ struct LoadingIdleAnimData {
     ~LoadingIdleAnimData() { FUN_1416aa090(this); }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x1416aaae0
-void BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::DestructItems(
+void BSTArray<f4m_1416aaae0::LoadingIdleAnimData, BSTArrayHeapAllocator>::DestructItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
+    using namespace f4m_1416aaae0;
     LoadingIdleAnimData* first = static_cast<LoadingIdleAnimData*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
         first[i].~LoadingIdleAnimData();
 }
-}   // namespace f4m_1416aaae0
 
 // @f4 0x1416aab20
 namespace f4m_1416aab20 {

@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140cdf570
 namespace f4m_140cdf570 {
@@ -77,12 +78,6 @@ public:
     char m_Filename[260];   // real fixed-size path buffer in the source
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 // Member names guessed (pdb gives only the type and size).
 struct TESFileCollection

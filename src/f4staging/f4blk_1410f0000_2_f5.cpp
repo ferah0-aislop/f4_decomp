@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410f2020
 namespace f4m_1410f2020 {
@@ -440,13 +441,6 @@ class ActorValueOwner
 {
 public:
     virtual ~ActorValueOwner();
-};
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T* GetData() const { return static_cast<const T*>(this->data); }
-    const T& operator[](unsigned int i) const { return GetData()[i]; }
 };
 
 template <class Event>

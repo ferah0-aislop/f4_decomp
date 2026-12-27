@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140c150a0
 namespace f4m_140c150a0 {
@@ -604,12 +605,6 @@ int32_t FUN_140c15990(PointerArray* array, void* const& item)
 namespace f4m_140c159e0 {
 class PipboyObject;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 namespace
 {
@@ -656,15 +651,6 @@ unsigned int FUN_140c159e0(const BSTArray<PipboyObject*, BSTArrayHeapAllocator>&
 namespace f4m_140c15a80 {
 class PipboyObject;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-
-    const T& operator[](uint32_t index) const {
-        return static_cast<const T*>(data)[index];
-    }
-};
 
 struct ItemEntrySorter;
 int32_t FUN_140c18df0(const ItemEntrySorter* sorter, PipboyObject* left, PipboyObject* right);

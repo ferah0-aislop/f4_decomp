@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include <float.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x1401080e0
@@ -48,7 +49,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 template<class Event> class BSTEventSource {
     BSSpinLock mLock;
     BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;

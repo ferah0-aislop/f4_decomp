@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f30000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -7,6 +8,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140f30040
 namespace f4m_140f30040 {
@@ -313,14 +315,7 @@ bool FUN_141b11070(BSTArrayHeapAllocator* apAllocator, uint32_t auiMinCount, uin
 
 // A growable array: the allocator at offset 0, the shared element count after it.
 // src: PC_PDB_2019 0x140f302d0
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	bool SetSize(uint32_t aiNewSize);
 
-private:
-	void ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount);
-};
 
 typedef BSTArray<OptWarpToMessage, BSTArrayHeapAllocator> OptWarpToMessageArray;
 
@@ -329,13 +324,15 @@ typedef BSTArray<OptWarpToMessage, BSTArrayHeapAllocator> OptWarpToMessageArray;
 // as a free function taking the array.
 void FUN_140f2ee90(OptWarpToMessageArray* apArray, uint32_t aiStartIndex, uint32_t aiCount);
 
+}
 // Resizes the array to aiNewSize elements: growing allocates or reallocates the block and
 // default-constructs the new elements, shrinking destroys the extra ones. Returns false
 // only when the block could not grow.
 // src: PC_PDB_2019 0x140f302d0
 template <>
-bool OptWarpToMessageArray::SetSize(uint32_t aiNewSize)
+bool f4m_140f302d0::OptWarpToMessageArray::SetSize(uint32_t aiNewSize)
 {
+    using namespace f4m_140f302d0;
 	bool bResult = true;
 	if (aiNewSize == 0) {
 		OptWarpToMessage* pItems = static_cast<OptWarpToMessage*>(data);
@@ -367,7 +364,6 @@ bool OptWarpToMessageArray::SetSize(uint32_t aiNewSize)
 	}
 	return bResult;
 }
-}   // namespace f4m_140f302d0
 
 // @f4 0x140f303c0
 namespace f4m_140f303c0 {

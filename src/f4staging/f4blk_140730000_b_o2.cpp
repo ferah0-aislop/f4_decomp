@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14073b2c0
 namespace f4m_14073b2c0 {
@@ -324,9 +325,6 @@ public:
     bool GetLandHeight(const NiPoint3& point, float& height);
 };
 
-template <class T, class Allocator>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
 
 class BSTerrainEffect {
 public:

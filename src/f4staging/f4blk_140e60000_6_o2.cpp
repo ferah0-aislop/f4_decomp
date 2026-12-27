@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140e66010
 namespace f4m_140e66010 {
@@ -476,13 +477,6 @@ public:
     };
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t auiIndex) const {
-        return static_cast<const T*>(this->data)[auiIndex];
-    }
-};
 
 template <class T>
 struct ArrayQuickSortFunctor {
@@ -569,12 +563,6 @@ namespace TupleUtils
 typedef BSTTuple<unsigned int, NiPointer<ActorKnowledge> > KnowledgeTuple;
 typedef TupleUtils::FirstObjectSortingFunctor<unsigned int, NiPointer<ActorKnowledge> > KnowledgeFunctor;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(Allocator::data)[auiIndex]; }
-};
 
 template <class T, class F, class Allocator, class K>
 unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
@@ -639,14 +627,7 @@ struct BSTTuple {
 };
 
 // src: PC_PDB_2019 0x140e66b20
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const
-    {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
+
 
 namespace {
 

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1406c0040
 namespace f4m_1406c0040 {
@@ -1009,13 +1010,6 @@ public:
     bool GetChunkData(void* apData, unsigned int auiSize);
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    bool SetSize(uint32_t auiSize);
-};
 
 class BGSProcedureBase {
 public:

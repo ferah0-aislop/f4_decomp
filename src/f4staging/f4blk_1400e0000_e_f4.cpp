@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1400e0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400ee320
 namespace f4m_1400ee320 {
@@ -64,17 +66,15 @@ protected:
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
 typedef BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::HandleEntry TextureHandleEntry;
 
+}
 template <>
 // src: PC_PDB_2019 0x1400ee320
-void BSTArray<TextureHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray<f4m_1400ee320::TextureHandleEntry, f4m_1400ee320::BSTSmallArrayHeapAllocator<48> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
+    using namespace f4m_1400ee320;
     TextureHandleEntry* items = static_cast<TextureHandleEntry*>((capacity & 0x80000000u) ? static_cast<void*>(local) : heap);
     TextureHandleEntry* item = items + aiStartIndex;
     if (aiCount) {
@@ -85,7 +85,6 @@ void BSTArray<TextureHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItem
         } while (--remaining);
     }
 }
-}   // namespace f4m_1400ee320
 
 // @f4 0x1400ee6d0
 namespace f4m_1400ee6d0 {

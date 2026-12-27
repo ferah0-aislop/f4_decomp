@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_142830000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x142830180
 namespace f4m_142830180 {
@@ -412,33 +414,6 @@ void BSDistantObjectInstanceRenderer::UnCullBlock(unsigned int auiHandle)
 
 // @f4 0x142830640
 namespace f4m_142830640 {
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class iterator
-    {
-    public:
-        explicit iterator(T* apCurrent) : pCurrent(apCurrent) {}
-        bool operator!=(const iterator& arOther) const { return pCurrent != arOther.pCurrent; }
-        iterator& operator++()
-        {
-            ++pCurrent;
-            return *this;
-        }
-        T& operator*() const { return *pCurrent; }
-        T* operator->() const { return pCurrent; }
-
-        T* pCurrent;
-    };
-
-    uint32_t GetSize() const { return size; }
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
-};
 
 // src: PC_PDB_2019 (BSDistantObjectInstanceRenderer, 128 bytes: ObjectTypes at 0x0, the rest unused here)
 class BSDistantObjectInstanceRenderer

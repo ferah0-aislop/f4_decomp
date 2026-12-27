@@ -271,11 +271,6 @@ public:
     void* stack;
 };
 
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {
-public:
-    void RemoveFast(uint32_t index, uint32_t count);
-};
 
 namespace BGSInventoryListEvent {
 struct Event {

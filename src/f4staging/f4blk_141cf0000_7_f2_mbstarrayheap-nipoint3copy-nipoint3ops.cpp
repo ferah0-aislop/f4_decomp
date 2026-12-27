@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141cf7c40
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -22,15 +23,7 @@ namespace f4m_141cf7c40 {
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's BSTArrayHeapAllocator and BSTArrayBase, the
 // subscript operators; its size is 0x18, with the allocator at 0 and the count at 0x10)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
 
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (class BSBezierCurve, the nested class Sample with the members Position and
 // fApproximateDistance and the accessors QPosition and QApproximateDistance, the members PointsA and

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1402d3000
 namespace f4m_1402d3000 {
@@ -273,12 +274,7 @@ public:
 };
 
 // The engine's dynamic array: the allocator's block comes first, the element count after it.
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T* GetData() { return static_cast<T*>(Allocator::data); }
-};
+
 
 class BGSInstanceNamingRules_1402d3310;
 

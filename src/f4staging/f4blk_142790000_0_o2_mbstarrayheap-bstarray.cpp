@@ -3,10 +3,12 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142790640
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -37,31 +39,6 @@ public:
     uint8_t unknown000[0x90];
 };
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the constructor, the
-// destructor and Clear; BSScrapArray<T> is BSTArray<T, BSScrapArrayAllocator>)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult: the enumerators)
 namespace BSContainer

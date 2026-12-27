@@ -17,6 +17,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14102a3e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -114,14 +115,6 @@ public:
     TObject* pObject;
 };
 
-// src: PDB 1.10.155 (the array over the kit's allocator and base: operator[] with its parameter)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
-    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
-};
 
 // src: PDB 1.10.155 (member, QActor; the size, 0x10)
 class CombatActor

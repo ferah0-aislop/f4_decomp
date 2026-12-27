@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140eb76e0
 namespace f4m_140eb76e0 {
@@ -22,10 +23,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 };
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>> class BSPointerHandle : public Handle {};
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-};
 
 typedef BSTArray<BSPointerHandle<TESObjectREFR>> MapMarkerArray;
 class TESWorldSpace {

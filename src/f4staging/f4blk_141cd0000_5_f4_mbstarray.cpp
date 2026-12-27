@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141cd5970
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -68,10 +69,6 @@ public:
     char cUnk10[0x130];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class BSParticleSystem;
 

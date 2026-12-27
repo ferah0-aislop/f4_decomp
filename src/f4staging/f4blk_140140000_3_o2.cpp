@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "ENUM_FORM_ID.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x140143020
@@ -817,8 +818,6 @@ public:
     virtual ~ActorValueOwner();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class T>
 class BSTEventSource {

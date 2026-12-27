@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14108d250
 namespace f4m_14108d250 {
@@ -461,8 +462,7 @@ class CombatThreat;
 class UnreachableLocation;
 
 // src: PC_PDB_2019 0x14108d250
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
+
 
 class AITimeStamp {
 public:

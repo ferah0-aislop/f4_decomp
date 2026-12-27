@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -10,6 +11,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141d69ba0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -29,22 +31,6 @@ class NiObject : public NiRefObject {
 };
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef T* iterator;
-    iterator begin() {
-        T* p = 0;
-        if (size)
-            p = static_cast<T*>(Allocator::data);
-        return p;
-    }
-    iterator end() {
-        if (!size)
-            return 0;
-        return static_cast<T*>(Allocator::data) + size;
-    }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

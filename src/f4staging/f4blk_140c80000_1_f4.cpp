@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140c81400
 namespace f4m_140c81400 {
@@ -101,21 +102,6 @@ template <class First, class Second> struct BSTTuple {
     Second second;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int GetSize() const { return this->size; }
-    T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
-
-    void Clear() {
-        T* item = static_cast<T*>(this->data);
-        if (item) {
-            for (unsigned int remaining = this->size; remaining; --remaining, ++item)
-                item->~T();
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:

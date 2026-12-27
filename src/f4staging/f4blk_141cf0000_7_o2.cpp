@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <windows.h>
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141cf7030
 namespace f4m_141cf7030 {
@@ -697,10 +698,6 @@ struct BSBezierCurveSample
     float fApproximateDistance;
 };
 
-template <class T, class Allocator>
-struct BSTArray : Allocator, BSTArrayBase
-{
-};
 
 // src: PDB 1.10.155
 struct BSBezierCurve

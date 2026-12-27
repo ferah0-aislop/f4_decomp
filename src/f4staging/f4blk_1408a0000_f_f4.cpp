@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1408af000
 namespace f4m_1408af000 {
@@ -105,15 +106,6 @@ struct BSTTuple
     T2 second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t index) const
-    {
-        return static_cast<const T*>(data)[index];
-    }
-};
 
 // The save/load half of the combat object hierarchy.
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>

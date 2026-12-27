@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f41740
 namespace f4m_140f41740 {
@@ -81,15 +82,6 @@ struct BSTTuple
     T2 second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-    template <class K, class V>
-    unsigned int Add(K akKey, V aValue);   // 0x140f40430
-};
 
 // src: PC_PDB_2019 (BSPathingStreamRead: the pathing save-game reader)
 class BSPathingStreamRead
@@ -248,15 +240,6 @@ struct BSTTuple
     T2 second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-    template <class K, class V>
-    unsigned int Add(K akKey, V aValue);   // 0x140f40430
-};
 
 // src: PC_PDB_2019 (BSPathingStreamRead: the pathing save-game reader)
 class BSPathingStreamRead
@@ -413,15 +396,6 @@ struct BSTTuple
     T2 second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-    template <class K, class V>
-    unsigned int Add(K akKey, V aValue);   // 0x140f40430
-};
 
 // src: PC_PDB_2019 (BSPathingStreamRead: the pathing save-game reader)
 class BSPathingStreamRead
@@ -576,13 +550,6 @@ struct BSTTuple
     T2 second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 // src: PC_PDB_2019 (BSPathingStreamWrite: the pathing save-game writer; its own vtable holds pure calls, every member is overridden)
 class BSPathingStreamWrite

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f20000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -9,6 +10,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f2e070
 namespace f4m_140f2e070 {
@@ -880,7 +882,6 @@ class BSNavmeshInfo;
 class BSPathingCell;
 class BSPathingLocation;
 extern void FUN_142488da0(BSPathingLocation*) throw();
-template<class T, class Allocator> class BSTArray;
 class BSPathingLocation {
     NiPoint3 Location;
     const BSNavmeshInfo* pNavMesh;
@@ -906,19 +907,16 @@ public:
     unsigned uiAllocSize;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140f2ebd0
-void BSTArray<OptWarpToMessage, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
+void BSTArray<f4m_140f2ebd0::OptWarpToMessage, f4m_140f2ebd0::BSScrapArrayAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_140f2ebd0;
     OptWarpToMessage* next = static_cast<OptWarpToMessage*>(pBuffer) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) OptWarpToMessage;
 }
-}   // namespace f4m_140f2ebd0
 
 // @f4 0x140f2ec60
 namespace f4m_140f2ec60 {
@@ -933,7 +931,6 @@ class BSNavmeshInfo;
 class BSPathingCell;
 class BSPathingLocation;
 extern void FUN_142488da0(BSPathingLocation*) throw();
-template<class T, class Allocator> class BSTArray;
 class BSPathingLocation {
     NiPoint3 Location;
     const BSNavmeshInfo* pNavMesh;
@@ -952,19 +949,16 @@ struct OptWarpToMessage {
 };
 
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140f2ec60
-void BSTArray<OptWarpToMessage, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
+void BSTArray<f4m_140f2ec60::OptWarpToMessage, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_140f2ec60;
     OptWarpToMessage* next = static_cast<OptWarpToMessage*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) OptWarpToMessage;
 }
-}   // namespace f4m_140f2ec60
 
 // @f4 0x140f2ed50
 namespace f4m_140f2ed50 {

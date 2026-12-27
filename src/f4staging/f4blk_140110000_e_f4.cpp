@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <windows.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14011e020
 namespace f4m_14011e020 {
@@ -254,10 +255,6 @@ public:
     void* pInteriorCellOffsetData;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event> class BSTEventSink;
 class BGSHotloadCompletedEvent;

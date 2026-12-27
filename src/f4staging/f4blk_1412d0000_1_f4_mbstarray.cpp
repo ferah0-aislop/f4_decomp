@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412d16b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -333,19 +334,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    void Add(const T& item)
-    {
-        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
-        if (index != 0xFFFFFFFF) {
-            T* slot = &static_cast<T*>(this->data)[index];
-            if (slot)
-                new (slot) T(item);
-        }
-    }
-};
 
 namespace GameScript {
 namespace Internal {

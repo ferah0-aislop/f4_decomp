@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <emmintrin.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140561020
 namespace f4m_140561020 {
@@ -900,11 +901,6 @@ public:
     } kData;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& aItem);
-};
 
 extern uint32_t DAT_1437135a8;
 class TESObjectREFR {

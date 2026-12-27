@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141b5a040
 namespace f4m_141b5a040 {
@@ -273,17 +274,6 @@ class Archive : public BSFile, public NiRefObject
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex)
-    {
-        return static_cast<T*>(data)[auiIndex];
-    }
-
-    void Remove(unsigned int auiIndex, unsigned int auiCount);
-};
 
 extern BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>* DAT_145c052f8;
 extern NiPointer<Archive> DAT_145c05300;

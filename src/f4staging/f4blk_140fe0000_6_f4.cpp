@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140fe6300
 namespace f4m_140fe6300 {
@@ -412,11 +413,6 @@ public:
     bool bInitialized;   // 00  src: reasoned name (the one byte of the singleton base)
 };
 
-// src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the allocator at 00, the count at 10)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // src: PC_PDB_2019 (VATS: four event sinks at 00 to 18, the singleton base at 20, CommandsA at 28)
 class VATS : public BSTEventSink<WeaponFiredEvent>, public BSTEventSink<ProjectileBeginUpdateEvent>,

@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1412c9100
 namespace f4m_1412c9100 {
@@ -290,12 +291,7 @@ private:
 };
 
 // src: PC_PDB_2019 (CallbackList::kLatentCallbacks)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int GetSize() const { return size; } // src: reasoned from the element count
-    const T* GetData() const { return static_cast<const T*>(data); }
-};
+
 
 namespace GameScript {
     // src: PC_PDB_2019 (event-map traversal at 0x1412ce090)

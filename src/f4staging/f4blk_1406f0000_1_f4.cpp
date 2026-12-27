@@ -5,6 +5,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1406f1d20
 namespace f4m_1406f1d20 {
@@ -19,11 +20,7 @@ struct ArrayAllocatorFunctor {
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& value);
-};
+
 
 // src: PC_PDB_2019
 class BSPathingLocation {
@@ -39,10 +36,12 @@ public:
     uint64_t unk28;
 };
 
+}
 // src: PC_PDB_2019 0x1406f1d20
 template <>
-uint32_t BSTArray<BSPathingLocation, BSScrapArrayAllocator>::Add(const BSPathingLocation& value)
+uint32_t BSTArray<f4m_1406f1d20::BSPathingLocation, BSScrapArrayAllocator>::Add(const f4m_1406f1d20::BSPathingLocation& value)
 {
+    using namespace f4m_1406f1d20;
     ArrayAllocatorFunctor functor;
     functor.vtable = DAT_142c49db8;
     functor.allocator = this;
@@ -53,7 +52,6 @@ uint32_t BSTArray<BSPathingLocation, BSScrapArrayAllocator>::Add(const BSPathing
     }
     return index;
 }
-}   // namespace f4m_1406f1d20
 
 // @f4 0x1406f1e80
 namespace f4m_1406f1e80 {

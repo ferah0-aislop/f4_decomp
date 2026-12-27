@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140019a80
 namespace f4m_140019a80 {
@@ -126,11 +127,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return smartPointer != 0;
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t i) { return static_cast<T*>(this->data)[i]; }
-};
 
 extern float DAT_145ac7a08;   // the AI clock's current time
 

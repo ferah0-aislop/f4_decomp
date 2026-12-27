@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140a30000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <type_traits>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140a30ae0
 namespace f4m_140a30ae0 {
@@ -50,41 +52,6 @@ extern void FUN_141b11250(BSTArrayHeapAllocator* allocator);
 
 struct HUDExplosiveIndicatorData;  // src: PC_PDB_2019 0x140a318f0
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    class const_iterator {
-    public:
-        explicit const_iterator(const T* item) : item(item) {}
-        const T& operator*() const { return *item; }
-        bool operator!=(const T* rhs) const { return item != rhs; }
-        const_iterator& operator++() {
-            ++item;
-            return *this;
-        }
-
-    private:
-        const T* item;
-    };
-
-    const_iterator begin() const {
-        const T* first = 0;
-        if (size) {
-            first = static_cast<const T*>(data);
-        }
-        return const_iterator(first);
-    }
-
-    const T* end() const {
-        if (!size) {
-            return 0;
-        }
-        return static_cast<const T*>(data) + size;
-    }
-
-    template <class U, class OtherAllocator>
-    bool CopyTo(BSTArray<U, OtherAllocator>& destination) const;
-};
 
 typedef BSTArray<HUDExplosiveIndicatorData> IndicatorArray;
 extern void FUN_140a32570(void* value, const IndicatorArray& data);

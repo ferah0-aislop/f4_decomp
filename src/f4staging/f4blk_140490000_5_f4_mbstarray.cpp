@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1404951e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -32,14 +33,6 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray() {}
-
-    template <class U>
-    uint32_t Add(U item);
-};
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>

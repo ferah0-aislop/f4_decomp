@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140020000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14002e3f0
 namespace f4m_14002e3f0 {
@@ -106,14 +108,13 @@ struct ImportantEventData {
     bool bMotionDriven;
 };
 
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x14002e8e0
-void BSTArray<ImportantEventData, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_14002e8e0::ImportantEventData, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_14002e8e0;
     ImportantEventData* item = static_cast<ImportantEventData*>(data) + aiStartIndex;
     if (aiCount) {
         size_t remaining = aiCount;
@@ -123,4 +124,3 @@ void BSTArray<ImportantEventData, BSTArrayHeapAllocator>::DestructItems(unsigned
         } while (--remaining);
     }
 }
-}   // namespace f4m_14002e8e0

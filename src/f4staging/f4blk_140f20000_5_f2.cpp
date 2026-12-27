@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f25a20
 namespace f4m_140f25a20 {
@@ -25,11 +26,6 @@ template<class First, class Second> struct SecondObjectSortingFunctor {
 };
 }
 class ScrapHeap;
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned index) { return static_cast<T*>(data)[index]; }
-};
 
 extern void FUN_141b11260(void * apBuffer1, void * apBuffer2, void * apBufferTemp, unsigned int aiElemSize);
 template<class Item, class Order, class Allocator>

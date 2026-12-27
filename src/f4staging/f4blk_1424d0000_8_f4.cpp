@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424d8240
 namespace f4m_1424d8240 {
@@ -32,12 +33,6 @@ public:
     T0* pPtr;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 // src: PC_PDB_2019 (DynamicNavmesh; the arrays not used here are kept as opaque blocks)
 class DynamicNavmesh

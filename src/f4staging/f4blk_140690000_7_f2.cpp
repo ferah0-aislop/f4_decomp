@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <utility>
+#include "BSTArray_inst.h"
 
 // @f4 0x1406972e0
 namespace f4m_1406972e0 {
@@ -24,11 +25,6 @@ public:
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned index) { return static_cast<T*>(this->data)[index]; }
-};
 
 template <class T, class Order, class Allocator>
 unsigned ArrayPartitionRecursive(BSTArray<T, Allocator>&, const Order&, unsigned, unsigned);

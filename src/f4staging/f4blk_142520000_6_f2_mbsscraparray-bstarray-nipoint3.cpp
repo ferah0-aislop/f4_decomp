@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x142526190
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -67,11 +68,6 @@ struct BSNavmeshTriangle {
 };
 struct BSNavmeshVertex {
   NiPoint3 location;
-};
-template <class T, class Allocator> struct BSTArray : Allocator, BSTArrayBase {
-  const T &operator[](unsigned index) const {
-    return static_cast<const T *>(data)[index];
-  }
 };
 class BSNavmesh {
 public:

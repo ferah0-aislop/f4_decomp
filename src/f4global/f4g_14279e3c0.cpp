@@ -1,10 +1,12 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -428,31 +430,6 @@ class BSTScrapHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored,
 {
 };
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the constructor, the
-// destructor, begin, end, operator[], AddUninitialized, Add and Clear)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult: the enumerators)
 namespace BSContainer

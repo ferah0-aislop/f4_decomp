@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x1409d0050
@@ -217,10 +218,6 @@ public:
     } kData;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >

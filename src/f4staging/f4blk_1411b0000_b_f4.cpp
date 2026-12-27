@@ -10,6 +10,7 @@
 #include "AITimer.h"
 #include "AITimeStamp.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1411bb010
 namespace f4m_1411bb010 {
@@ -436,8 +437,6 @@ public:
     operator T*() const { return pObject; }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 // Layout: capacity at +0, its top bit set while the elements use the local buffer at +8.
 template <unsigned int N>
@@ -802,8 +801,6 @@ public:
     operator T*() const { return pObject; }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 // Layout: capacity at +0, its top bit set while the elements use the local buffer at +8.
 template <unsigned int N>

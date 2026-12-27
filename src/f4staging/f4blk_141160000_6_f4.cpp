@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141166010
 namespace f4m_141166010 {
@@ -514,10 +515,6 @@ inline CombatController *CurrentController() {
 }
 
 class CombatAttackData;
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  template <class U> unsigned int Add(U aValue);
-};
 class CombatMeleeAimController;
 class CombatBehaviorContextMelee {
 public:

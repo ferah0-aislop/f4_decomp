@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned int auiValue, unsigned int auiStart);
@@ -277,12 +278,6 @@ public:
     unsigned short sCellFlags;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
-};
 
 template <class Key, class Value>
 struct BSTScatterTableEntry {

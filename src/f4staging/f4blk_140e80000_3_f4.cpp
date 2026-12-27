@@ -9,23 +9,6 @@
 
 // @f4 0x140e83600
 namespace f4m_140e83600 {
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
-
-    // Removes elements and fills the gap with the last ones.
-    void RemoveFast(uint32_t auiIndex, uint32_t auiCount)
-    {
-        const uint32_t uiMoveCount = (size - auiIndex - auiCount) < auiCount ? (size - auiIndex - auiCount) : auiCount;
-        for (uint32_t i = 0; i < auiCount; ++i)
-            static_cast<T*>(Allocator::data)[auiIndex + i].~T();
-        MoveItems(Allocator::data, auiIndex, size - uiMoveCount, uiMoveCount, sizeof(T));
-        size -= auiCount;
-    }
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>

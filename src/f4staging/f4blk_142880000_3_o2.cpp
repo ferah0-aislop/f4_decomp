@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x142883210
 namespace f4m_142883210 {
@@ -122,15 +123,6 @@ void Node_1428833d0::FUN_1428833d0(NodeCallback_1428833d0 callback, void* arg)
 
 // @f4 0x1428834d0
 namespace f4m_1428834d0 {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t i) const
-    {
-        return static_cast<const T*>(this->data)[i];
-    }
-};
 
 class BSBatchRenderer
 {
@@ -243,15 +235,6 @@ void BSTSmallIndexScatterTable<
 
 // @f4 0x142883680
 namespace f4m_142883680 {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t i) const
-    {
-        return static_cast<const T*>(this->data)[i];
-    }
-};
 
 class BSBatchRenderer
 {

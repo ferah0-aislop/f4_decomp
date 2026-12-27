@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include <string.h>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141db0200
 namespace f4m_141db0200 {
@@ -248,16 +249,12 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 public:
     NiPoint3A(NiPoint3 p) : NiPoint3(p.x, p.y, p.z) {}
 };
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template<class A> unsigned int Add(A aP0);
-};
+}
 // src: PC_PDB_2019 0x141db0640
 template<> template<>
-unsigned int BSTArray<NiPoint3A, BSTArrayHeapAllocator>::Add<NiPoint3>(NiPoint3 aP0)
+unsigned int BSTArray<f4m_141db0640::NiPoint3A, BSTArrayHeapAllocator>::Add<f4m_141db0640::NiPoint3>(f4m_141db0640::NiPoint3 aP0)
 {
+    using namespace f4m_141db0640;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     const unsigned int index = AddUninitialized(allocator, capacity, sizeof(NiPoint3A));
     if (index != ~0u)
@@ -267,7 +264,6 @@ unsigned int BSTArray<NiPoint3A, BSTArrayHeapAllocator>::Add<NiPoint3>(NiPoint3 
     }
     return index;
 }
-}   // namespace f4m_141db0640
 
 // @f4 0x141db06b0
 namespace f4m_141db06b0 {

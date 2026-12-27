@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140ea71a0
 namespace f4m_140ea71a0 {
@@ -50,13 +51,6 @@ public:
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex) {
-        return reinterpret_cast<T*>(data)[auiIndex];
-    }
-};
 
 class TeleportPath {
 public:

@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141200930
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -39,32 +41,7 @@ class CombatPathingSolution;
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the destructor, operator[] and Clear with
 // their parameters); a private stand-in until include/ has the template
-template <class ElementType, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    ~BSTArray() { Clear(true); }
 
-    ElementType& operator[](unsigned int aiIndex) { return static_cast<ElementType*>(this->QBuffer())[aiIndex]; }
-    const ElementType& operator[](unsigned int aiIndex) const { return static_cast<const ElementType*>(this->QBuffer())[aiIndex]; }
-
-    void Clear(bool abFreeMemory)
-    {
-        ElementType* item = static_cast<ElementType*>(this->QBuffer());
-        if (item)
-        {
-            unsigned int count = size;
-            for (unsigned int i = 0; i < count; ++i)
-            {
-                item->~ElementType();
-                ++item;
-            }
-            if (abFreeMemory)
-                this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 class BSPathingNode
 {

@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140ae60d0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -67,10 +68,6 @@ public:
     char pointData[0x190 - 0x148];
 };
 
-template <class T, class A> class BSTArray : public A, public BSTArrayBase {
-public:
-    unsigned int Add(const T &aValue);
-};
 
 namespace Interface3D {
 class Renderer {

@@ -10,6 +10,7 @@
 #include "NiPoint3A.h"
 #include <DirectXMath.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141cab070
 namespace f4m_141cab070 {
@@ -137,7 +138,6 @@ public:
 class BSPortal;
 class BSOcclusionShape;
 class BSLight;
-template<class T, class Alloc> class BSTArray : public Alloc, public BSTArrayBase {};
 class BSMultiBoundRoom : public BSMultiBoundNode
 {
 public:

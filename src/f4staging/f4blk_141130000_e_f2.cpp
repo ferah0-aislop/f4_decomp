@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14113e060
 namespace f4m_14113e060 {
@@ -336,10 +337,6 @@ public:
     bool CheckLocationForThreats(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > aActor, const NiPoint3& aLoc, float afA, float afB) const;
 };
 
-template<class T, class A> class BSTArray : public A, public BSTArrayBase {
-public:
-    template<class U, class V> unsigned int Add(U, V);
-};
 
 extern CombatManager* DAT_1459d9dc8;
 extern CombatThreatMap* DAT_1458d3478;

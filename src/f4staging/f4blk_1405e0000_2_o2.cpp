@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405e2ab0
 namespace f4m_1405e2ab0 {
@@ -236,14 +237,6 @@ private:
     unsigned short eFillType;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, private BSTArrayBase {
-public:
-    const T& operator[](size_t index) const
-    {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 template <class First, class Second>
 struct BSTTuple {

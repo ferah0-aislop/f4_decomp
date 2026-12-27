@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <type_traits>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140030140
 namespace f4m_140030140 {
@@ -1254,10 +1255,6 @@ template<class T> struct BSAutoReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 namespace BSCRC32 { void GenerateCRC(unsigned int&, unsigned int, unsigned int); }
-template<class T, class A = BSTArrayHeapAllocator> class BSTArray : public A, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
-};
 class SubGraphData;
 class SubGraphDataArray : public BSTArray<SubGraphData> {
     BSTArray<unsigned int> ActorKeywordCountStartIndexA;

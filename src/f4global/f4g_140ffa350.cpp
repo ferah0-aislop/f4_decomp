@@ -1,10 +1,12 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 class TESForm;
 class TESObjectREFR;
@@ -91,31 +93,6 @@ namespace AnimationSystemUtils
     };
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray()
-    {
-        T* pData = (T*)this->data;
-        if (pData)
-        {
-            uint32_t uiCount = size;
-            if (uiCount)
-            {
-                uint64_t n = uiCount;
-                do
-                {
-                    pData->~T();
-                    ++pData;
-                } while (--n);
-            }
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-};
 
 // BSScrapArrayAllocator with the game's inline default constructor (the shared header declares none).
 class BSScrapArrayAllocatorInit : public BSScrapArrayAllocator

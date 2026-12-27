@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14204f140
 namespace f4m_14204f140 {
@@ -50,23 +51,19 @@ struct SFRendererInitializedEvent;
 template <class T>
 class BSTEventSink;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany);
-};
 
+}
 // src: PC_PDB_2019 0x14204f220
 template <>
-void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int aiIndex, unsigned int aiHowMany)
+void BSTArray<f4m_14204f220::BSTEventSink<f4m_14204f220::SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int aiIndex, unsigned int aiHowMany)
 {
+    using namespace f4m_14204f220;
+    using f4m_14204f220::BSTEventSink;
     unsigned int tailCount = size - aiIndex - aiHowMany;
     unsigned int moveCount = tailCount < aiHowMany ? tailCount : aiHowMany;
     MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSink<SFRendererInitializedEvent>*));
     size -= aiHowMany;
 }
-}   // namespace f4m_14204f220
 
 // @f4 0x14204f2c0
 namespace f4m_14204f2c0 {

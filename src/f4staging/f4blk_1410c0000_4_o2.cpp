@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <type_traits>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1410c4040
 namespace f4m_1410c4040 {
@@ -499,17 +500,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1410c3480
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(unsigned int count);
 
-    T& operator[](size_t index)
-    {
-        return static_cast<T*>(this->data)[index];
-    }
-};
 
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;  // src: reasoned from its use as the parent thread
 

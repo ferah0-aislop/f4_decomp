@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x140b831d0
@@ -93,10 +94,7 @@ public:
 };
 
 // The menu's sound list: element storage from the heap allocator, count in the base.
-template <class T, class Allocator>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-};
+
 
 template <class Event>
 class BSTEventSink

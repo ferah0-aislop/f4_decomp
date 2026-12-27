@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <new>
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1409c9020
 namespace f4m_1409c9020 {
@@ -73,12 +74,7 @@ public:
 };
 
 // src: symbol map (BSTArray<T, Allocator>)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
-};
+
 
 // src: PC_PDB_2019 (PerkRankData)
 struct PerkRankData

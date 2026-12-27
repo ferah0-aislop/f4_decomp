@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiRefObject.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410bb0b0
 namespace f4m_1410bb0b0 {
@@ -303,14 +304,12 @@ template<class A,class B> struct BSTTuple {
  A first; B second;
  BSTTuple(A a,B b):first(a),second(b) {}
 };
-template<class T,class Allocator> class BSTArray : public Allocator,public BSTArrayBase {
-public:
- template<class A,class B> unsigned int Add(A aP0,B aP1);
-};
 typedef BSTTuple<BSFastNavmeshEdgeHandle,float> EdgeCost;
+}
 // src: PC_PDB_2019 0x1410bb570
 template<> template<>
-unsigned int BSTArray<EdgeCost,BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHandle,float>(BSFastNavmeshEdgeHandle aP0,float aP1) {
+unsigned int BSTArray<f4m_1410bb570::EdgeCost,f4m_1410bb570::BSScrapArrayAllocator>::Add<f4m_1410bb570::BSFastNavmeshEdgeHandle,float>(f4m_1410bb570::BSFastNavmeshEdgeHandle aP0,float aP1) {
+    using namespace f4m_1410bb570;
  BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
  unsigned int index=AddUninitialized(allocator,uiAllocSize,sizeof(EdgeCost));
  if(index!=~0u) {
@@ -319,7 +318,6 @@ unsigned int BSTArray<EdgeCost,BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHand
  }
  return index;
 }
-}   // namespace f4m_1410bb570
 
 // @f4 0x1410bb5f0
 namespace f4m_1410bb5f0 {
@@ -501,15 +499,6 @@ public:
     uint32_t pad14;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& a_value);
-
-    const T& operator[](uint32_t a_index) const {
-        return reinterpret_cast<const T*>(this->data)[a_index];
-    }
-};
 
 typedef struct {
     bool operator()(const BSFastNavmeshEdgeHandle& a, const BSFastNavmeshEdgeHandle& b) const {

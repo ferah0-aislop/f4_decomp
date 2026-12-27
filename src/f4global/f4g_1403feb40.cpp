@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
+#include "BSTArray_inst.h"
 
 class TESRace;
 class TESObjectARMO;
@@ -21,13 +22,6 @@ enum SEX
     SEX_FEMALE = 1,
 };
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
-};
 
 // src: PC_PDB_2019 (BGSObjectInstance: an object and its instance data)
 class BGSObjectInstance

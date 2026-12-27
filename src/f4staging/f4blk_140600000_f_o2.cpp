@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140600000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14060f080
 namespace f4m_14060f080 {
@@ -106,22 +108,19 @@ public:
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x14060f170
-void BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>::DestructItems(
+void BSTArray<f4m_14060f170::BGSCharacterMorph::Preset, BSTArrayHeapAllocator>::DestructItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
+    using namespace f4m_14060f170;
     typedef BGSCharacterMorph::Preset Element;
     Element* first = static_cast<Element*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
         first[i].~Element();
 }
-}   // namespace f4m_14060f170
 
 // @f4 0x14060f250
 namespace f4m_14060f250 {

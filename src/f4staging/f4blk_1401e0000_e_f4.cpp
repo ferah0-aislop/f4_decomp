@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1401ee170
 namespace f4m_1401ee170 {
@@ -752,9 +753,6 @@ public:
     virtual ~BSTEventSink() {}
 };
 
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase {
-};
 
 template <class T>
 class BSTEventSource {

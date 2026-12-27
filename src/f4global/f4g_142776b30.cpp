@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 
 class BSBitReader {
@@ -39,9 +40,6 @@ public:
     T* m_ptr;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 namespace BSScript {
 

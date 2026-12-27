@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSReadWriteLock.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141b4c090
 namespace f4m_141b4c090 {
@@ -832,12 +833,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 namespace BSSystemFileStreamer
 {

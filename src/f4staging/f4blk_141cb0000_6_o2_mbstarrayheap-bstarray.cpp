@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -10,6 +11,7 @@
 #include "BSTEventSink.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141cb69b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -311,20 +313,6 @@ protected:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, begin, end,
-// operator[] and QSize)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() {}
-
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
-    BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size); }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    unsigned int QSize() const { return size; }
-};
 
 // src: PC_PDB_2019 0x141b10930, 0x141b10bf0; src: PDB 1.10.155 (its members)
 class BSReadWriteLock

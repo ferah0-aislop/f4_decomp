@@ -2,6 +2,7 @@
 #include "BSScrapArray.h"
 #include "NiAVObject.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 namespace BSContainer
 {
@@ -15,11 +16,7 @@ namespace BSContainer
 class NiNode;
 
 // src: PC_PDB_2019 (NiAVObject; slot 4 gives the object as a node)
-// src: modding community (BSTArray over an allocator and the shared base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
+
 
 struct CloneNodesVisitor;
 

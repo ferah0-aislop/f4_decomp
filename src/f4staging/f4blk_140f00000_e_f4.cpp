@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140f00000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x140f0e060
@@ -84,17 +86,6 @@ private:
     T* item;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef BSTArrayIterator<T> iterator;
-    iterator begin() {
-        return iterator(this->size == 0 ? nullptr : static_cast<T*>(this->data));
-    }
-    iterator end() {
-        return iterator(this->size == 0 ? nullptr : static_cast<T*>(this->data) + this->size);
-    }
-};
 
 class ProcessLists {
 public:
@@ -199,17 +190,6 @@ private:
     T* item;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef BSTArrayIterator<T> iterator;
-    iterator begin() {
-        return iterator(this->size == 0 ? nullptr : static_cast<T*>(this->data));
-    }
-    iterator end() {
-        return iterator(this->size == 0 ? nullptr : static_cast<T*>(this->data) + this->size);
-    }
-};
 
 class ProcessLists {
 public:

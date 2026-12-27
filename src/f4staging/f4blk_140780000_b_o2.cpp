@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14078b7b0
 namespace f4m_14078b7b0 {
@@ -713,10 +714,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T, class RefManager>
 class BSTSmartPointer

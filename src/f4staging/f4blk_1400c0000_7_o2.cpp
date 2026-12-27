@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400c7130
 namespace f4m_1400c7130 {
@@ -562,8 +563,6 @@ void ExtraObjectBreakable::Revert(TESObjectREFR &arRefr) throw() {
 
 // @f4 0x1400c74b0
 namespace f4m_1400c74b0 {
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template<class Left, class Right>
 struct ArrayEqualFunctor {

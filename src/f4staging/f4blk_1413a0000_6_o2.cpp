@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1413a0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1413a6050
 namespace f4m_1413a6050 {
@@ -650,12 +652,6 @@ public:
     T* pEntry;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin() { if (size == 0) return 0; return static_cast<T*>(data); }
-    BSTArrayIterator<T> end() { if (size == 0) return 0; return static_cast<T*>(data) + size; }
-};
 template <class T> class BSTEventSink
 {
 public:

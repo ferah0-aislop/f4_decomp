@@ -55,10 +55,6 @@ struct BSNavmeshTriangle {
     uint8_t flags;
 };
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
 
 class BSNavmeshTriangleArray : public BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> {};
 

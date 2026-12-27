@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1417210c0
 namespace f4m_1417210c0 {
@@ -701,12 +702,6 @@ struct AnimVariableCacheInfo {
     hkbVariableValue* pVariable;  // src: PDB 1.10.155
 };
 
-template <class T, class Alloc>
-struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
-    const T& operator[](unsigned int index) const {
-        return ((const T*)data)[index];
-    }
-};
 
 unsigned int FUN_141721aa0(
     const BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator>& arArray,

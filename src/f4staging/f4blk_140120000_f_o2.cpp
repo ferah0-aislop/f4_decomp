@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <windows.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14012f470
 namespace f4m_14012f470 {
@@ -102,11 +103,6 @@ struct InteriorCellOffsetDataStruct
     uint32_t uiUnk08;     // 0x08  cleared when an entry is added
 };
 
-// The engine's dynamic array: allocator state first, then the element count.  src: reasoned (BSTArray.h layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class TESForm
 {

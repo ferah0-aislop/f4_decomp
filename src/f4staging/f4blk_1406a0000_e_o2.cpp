@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1406ae000
 namespace f4m_1406ae000 {
@@ -1380,8 +1381,6 @@ private:
 };
 
 struct ObjectListItem;
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BGSPackageDataObjectList : public BGSNamedPackageData<IAITarget>
 {

@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // BSJobs::JobListLocal::JOB_SIGNAL, JOB_SYNCHRONIZE and JOB_LIST_DONE (src: PDB 1.10.155): .data globals with
 // no names in the shared map, read through their addresses.
@@ -57,15 +58,7 @@ inline __int64 BSTAtomicValue<__int64>::Decrement()
 }
 
 // src: PDB 1.10.155 (the class template over the kit's allocator and base: the element access)
-template <class T, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-public:
-    unsigned int QSize() const { return size; }
 
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (the destructor, the constructor, parameter names, members at their offsets, the size, 0x8)
 class BSEventFlag

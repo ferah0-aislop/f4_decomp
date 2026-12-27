@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1405f0000_7_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1405f71d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -136,22 +138,16 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(unsigned int aiNewSize);
-private:
-    void ConstructDefaultItems(unsigned int start, unsigned int count);
-    void DestructItems(unsigned int start, unsigned int count);
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Handle;
 typedef BSTSmallArray<Handle, 1> Item;
 
+}
 // src: PC_PDB_2019 0x1405f7ec0
 template<>
-bool BSTArray<Item, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
+bool BSTArray<f4m_1405f7ec0::Item, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
 {
+    using namespace f4m_1405f7ec0;
     bool result = true;
     if (aiNewSize == 0) {
         Item* item = static_cast<Item*>(data);
@@ -181,5 +177,4 @@ bool BSTArray<Item, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
         size = aiNewSize;
     return result;
 }
-}   // namespace f4m_1405f7ec0
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

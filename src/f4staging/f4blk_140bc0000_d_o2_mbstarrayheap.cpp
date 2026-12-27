@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140bcdb50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -48,13 +49,6 @@ namespace HackingGame
     extern unsigned char DAT_145a68d46; // HackingGame::ucFlags (src: PDB 1.10.155; no map name)
 }
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the element access)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-};
 
 namespace HackingGame
 {

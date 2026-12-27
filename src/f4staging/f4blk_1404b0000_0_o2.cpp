@@ -9,6 +9,7 @@
 #include <new>
 #include <stddef.h>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1404b0130
 namespace f4m_1404b0130 {
@@ -229,11 +230,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1404b0650 (array type and allocator)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* GetData() { return static_cast<T*>(this->data); }
-};
+
 
 // src: PC_PDB_2019 0x1404b0650
 class BGSListForm : public TESForm {

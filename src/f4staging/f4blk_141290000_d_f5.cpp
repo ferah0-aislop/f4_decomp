@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14129d520
 namespace f4m_14129d520 {
@@ -26,8 +27,6 @@ class TESObjectREFR;
 struct UIShaderFXInfo;
 
 
-template <class T, class TAllocator = BSTArrayHeapAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase {};
 
 struct BSIntrusiveRefCounted {
     unsigned int uiRefCount;

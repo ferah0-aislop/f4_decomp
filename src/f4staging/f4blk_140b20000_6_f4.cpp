@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140b266d0
 namespace f4m_140b266d0 {
@@ -109,11 +110,6 @@ class Movie;
 void FUN_1420ff480(Scaleform::GFx::Movie* movie, Scaleform::GFx::Value* value, const char* className,
     const Scaleform::GFx::Value* args, unsigned int argCount);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

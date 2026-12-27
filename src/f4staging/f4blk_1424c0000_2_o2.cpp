@@ -9,6 +9,7 @@
 #include "BSTSingletonImplicit.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424c2110
 namespace f4m_1424c2110 {
@@ -367,11 +368,6 @@ private:
     T* pointer;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 template <unsigned int Bytes>
 class BSTSmallArrayHeapAllocator {

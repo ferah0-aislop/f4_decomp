@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141270000_1_f4_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141271f10
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -128,18 +130,6 @@ namespace Scaleform
     }
 }
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    T* begin() { return size == 0 ? 0 : static_cast<T*>(QBuffer()); }
-    T* end() { return size == 0 ? 0 : static_cast<T*>(QBuffer()) + size; }
-    const T* begin() const { return size == 0 ? 0 : static_cast<const T*>(QBuffer()); }
-    const T* end() const { return size == 0 ? 0 : static_cast<const T*>(QBuffer()) + size; }
-    T* QBuffer() { return static_cast<T*>(TAllocator::QBuffer()); }
-    const T* QBuffer() const { return static_cast<const T*>(TAllocator::QBuffer()); }
-};
 
 // src: PDB 1.10.155 (class PipboyObject)
 struct PipboyObject

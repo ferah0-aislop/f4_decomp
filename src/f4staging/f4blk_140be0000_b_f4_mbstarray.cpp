@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140beb980
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -45,13 +46,6 @@ union BGSTypedFormValuePair::SharedVal
     uint8_t unknown000[0x4];
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (CalcRequiredItemListForTier and its parameters)
 class BGSConstructibleObject
@@ -136,13 +130,6 @@ union BGSTypedFormValuePair::SharedVal
     uint8_t unknown000[0x4];
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (CalcRequiredItemListForTier and its parameters)
 class BGSConstructibleObject

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1412e8980
 namespace f4m_1412e8980 {
@@ -143,12 +144,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-};
 
 void FUN_1412ea230(void* array, uint32_t index, uint32_t count);
 

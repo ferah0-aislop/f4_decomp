@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1407692b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -16,8 +17,6 @@ namespace f4m_1407692b0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSNavmeshInfo;
 class BSPathingCell {

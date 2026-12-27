@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14057b100
 namespace f4m_14057b100 {
@@ -44,7 +45,6 @@ public:
     bool IsCellLoaded(TESObjectCELL* cell, bool includeBuffered);
 };
 
-template<class T, class Allocator> class BSTArray;
 
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -240,11 +240,6 @@ inline bool TestFlag(unsigned flags) {
     return (flags >> Bit) & 1;
 }
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T operator[](unsigned index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 template<class T>
 struct AliasMap {

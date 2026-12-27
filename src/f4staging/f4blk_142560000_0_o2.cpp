@@ -9,6 +9,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142560070
 namespace f4m_142560070 {
@@ -138,11 +139,7 @@ namespace f4m_1425601d0 {
 class ScrapHeap; // src: reasoned name, allocator backing heap
 
 // src: PC_PDB_2019 0x1425601d0
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
+
 
 // src: PC_PDB_2019 0x1425601d0
 struct ObstacleCoverEdgeSegment {
@@ -247,12 +244,6 @@ struct ArrayQuickSortFunctor
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(Allocator::data)[auiIndex]; }
-};
 
 template <class T, class F, class Allocator, class K>
 unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
@@ -509,17 +500,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A navmesh triangle.  src: modding community (CommonLibF4, name); layout src: reasoned (0x18 bytes: the linked
 // triangles at +6, flags at +0x10)
@@ -661,17 +642,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A navmesh.  src: modding community (Buffout 4 PDB, name)
 class BSNavmesh {

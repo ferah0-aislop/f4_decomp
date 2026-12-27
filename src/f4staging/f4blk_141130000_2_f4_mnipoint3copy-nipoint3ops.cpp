@@ -11,6 +11,7 @@
 #include "BSTSingletonSDM.h"
 #include "Setting.h"
 #include <float.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141132760
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -36,15 +37,6 @@ struct BSTTuple {
     T2 second;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t aIndex) { return static_cast<T*>(this->data)[aIndex]; }
-    const T& operator[](uint32_t aIndex) const { return static_cast<const T*>(this->data)[aIndex]; }
-
-    template<class A1, class A2>
-    uint32_t Add(A1 aFirst, A2 aSecond);
-};
 
 template<class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
@@ -553,18 +545,6 @@ enum ForEachResult
 };
 }
 
-template <class T, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-public:
-    template <class T1, class T2>
-    unsigned int Add(T1 aArg1, T2 aArg2);
-
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& arFunctor) const;
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

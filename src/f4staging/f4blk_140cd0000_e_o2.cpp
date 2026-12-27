@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140cd0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140cde0b0
 namespace f4m_140cde0b0 {
@@ -469,13 +471,6 @@ namespace f4m_140cde330 {
 // src: PC_PDB_2019 0x140cde330
 // BGSSaveLoadGame::HasLoadFormBuffer: whether a load-form buffer is queued for the form ID.
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T* begin() const { return !size ? 0 : (T*)this->data; }
-    T* end() const { return !size ? 0 : (T*)this->data + size; }
-};
 struct BGSLoadFormData
 {
     unsigned int iFormID;

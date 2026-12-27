@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140766080
 namespace f4m_140766080 {
@@ -454,9 +455,6 @@ void FUN_1407666b0(Object2_1407666b0* obj)
 namespace f4m_140766ca0 {
 class ObstacleTaskNavMeshOperation { char pad[0x20]; };
 
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-};
 
 template <class T, class F, class A>
 unsigned ArrayPartitionRecursive(BSTArray<T, A>& arArray, F& arCompare, unsigned aiLeft, unsigned aiRight);

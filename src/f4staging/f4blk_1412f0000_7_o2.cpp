@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1412f0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
@@ -1356,22 +1357,6 @@ typedef struct {
     unsigned char _pad[0x20];
 } HitFilter;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    struct iterator {
-        T* ptr;
-        iterator(T* p) : ptr(p) {}
-        bool operator!=(const iterator& rhs) const { return ptr != rhs.ptr; }
-        iterator& operator++() { ++ptr; return *this; }
-        T* operator->() const { return ptr; }
-        T& operator*() const { return *ptr; }
-    };
-
-    bool empty() const { return size == 0; }
-    iterator begin() { return iterator(empty() ? 0 : (T*)data); }
-    iterator end() { return iterator(empty() ? 0 : (T*)data + size); }
-};
 
 namespace GameScript {
 namespace {

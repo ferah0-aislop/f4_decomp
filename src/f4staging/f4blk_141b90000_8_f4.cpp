@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141b98220
 namespace f4m_141b98220 {
@@ -101,11 +102,6 @@ template<class T> struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-template<class T, class A = BSTArrayHeapAllocator> class BSTArray : public A, public BSTArrayBase {
-public:
-    T& operator[](unsigned i) { return static_cast<T*>(this->data)[i]; }
-    const T& operator[](unsigned i) const { return static_cast<const T*>(this->data)[i]; }
-};
 
 class NiExtraDataContainer {
 protected:

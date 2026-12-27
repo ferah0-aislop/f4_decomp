@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <atomic>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x14248b070
 namespace f4m_14248b070 {
@@ -91,11 +92,6 @@ public:
 
 class BSPathingStreamWrite;
 class BSPathingSpace;
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const { return static_cast<T*>(this->data)[index]; }
-};
 
 class BSPathingCell;
 struct BSTSmartPointerIntrusiveRefCount {

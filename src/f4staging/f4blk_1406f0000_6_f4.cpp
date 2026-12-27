@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1406f6280
 namespace f4m_1406f6280 {
@@ -574,8 +575,6 @@ public:
     unsigned int uiUnknown10; // meaning unknown
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class IAIWorldLocationHandle {
 public:

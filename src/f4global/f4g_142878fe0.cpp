@@ -15,6 +15,7 @@
 #include <math.h>
 #include <DirectXMath.h>
 #include <d3d11.h>
+#include "BSTArray_inst.h"
 
 static const float NI_PI = 3.1415927f;
 
@@ -145,13 +146,6 @@ public:
     unsigned char pad198[0x08];
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int idx) { return reinterpret_cast<T*>(data)[idx]; }
-    const T& operator[](unsigned int idx) const { return reinterpret_cast<const T*>(data)[idx]; }
-};
 
 class BSLight : public NiRefObject
 {

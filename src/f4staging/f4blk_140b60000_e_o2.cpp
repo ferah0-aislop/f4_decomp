@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <functional>
+#include "BSTArray_inst.h"
 
 // @f4 0x140b6e190
 namespace f4m_140b6e190 {
@@ -881,14 +882,7 @@ public:
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
-    // src: PC_PDB_2019 (bound name)
-    template <class U, class A>
-    bool CopyTo(BSTArray<U, A>& destination) const;
-};
+
 
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
@@ -1129,14 +1123,7 @@ public:
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
-    // src: PC_PDB_2019 (bound name)
-    template <class U, class A>
-    bool CopyTo(BSTArray<U, A>& destination) const;
-};
+
 
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)

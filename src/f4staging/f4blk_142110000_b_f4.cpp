@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14211b100
 namespace f4m_14211b100 {
@@ -349,10 +350,6 @@ public:
     unsigned int m_uiCount;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 struct DebugTextData;
 

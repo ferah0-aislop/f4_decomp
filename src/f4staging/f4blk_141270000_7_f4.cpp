@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141277050
 namespace f4m_141277050 {
@@ -83,11 +84,7 @@ public:
 class BGSMessage;
 
 // src: PC_PDB_2019 (class name)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
+
 
 // src: PC_PDB_2019 (class name)
 class InputEvent {

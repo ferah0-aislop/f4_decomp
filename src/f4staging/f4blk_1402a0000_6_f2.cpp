@@ -1,31 +1,13 @@
 // src/f4staging/f4blk_1402a0000_6_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1402a6450
 namespace f4m_1402a6450 {
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class const_iterator
-    {
-    public:
-        explicit const_iterator(const T* apCurrent) : pCurrent(apCurrent) {}
-        bool operator!=(const const_iterator& arOther) const { return pCurrent != arOther.pCurrent; }
-        const_iterator& operator++() { ++pCurrent; return *this; }
-        const T* operator->() const { return pCurrent; }
-        const T& operator*() const { return *pCurrent; }
-
-        const T* pCurrent;
-    };
-
-    const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(this->data)); }
-    const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(this->data) + size); }
-};
 
 // src: PC_PDB_2019 (BGSColorForm: the colour at 0x30, the flags at 0x40)
 class BGSColorForm
@@ -139,22 +121,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x1402a64c0
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> const_iterator;
 
-    const_iterator begin() const
-    {
-        return this->size == 0 ? nullptr : static_cast<const T*>(this->data);
-    }
-
-    const_iterator end() const
-    {
-        return this->size == 0 ? nullptr : static_cast<const T*>(this->data) + this->size;
-    }
-};
 
 // src: PC_PDB_2019 0x1402a64c0
 namespace BGSCharacterTint

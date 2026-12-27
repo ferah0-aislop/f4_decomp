@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x1401a33e0
@@ -408,13 +409,7 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjec
 
 // src: PC_PDB_2019 (BSTArray<BGSInventoryInterface::Agent,BSTArrayHeapAllocator>: the allocator's block at 00,
 // the element count at 10)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // src: reasoned name (the element at an index)
-    T& operator[](uint32_t auiIndex) const { return static_cast<T*>(this->data)[auiIndex]; }
-};
+
 
 // src: PC_PDB_2019 (BGSInventoryInterface, 0xd0 bytes; the agent array at b8)
 class BGSInventoryInterface

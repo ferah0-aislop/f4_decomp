@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140cb4020
 namespace f4m_140cb4020 {
@@ -341,17 +342,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A hash table: ids to values.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)

@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 template <class A, class B>
 struct BSTTuple
@@ -27,12 +28,6 @@ namespace TupleUtils
 }
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(Allocator::data)[auiIndex]; }
-};
 
 template <class T, class F, class Allocator, class K>
 unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor);

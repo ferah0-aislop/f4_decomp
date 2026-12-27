@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1401a0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1401ac270
 namespace f4m_1401ac270 {
@@ -442,25 +444,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x1401acb20 for the array and allocator types.
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const { return this->size; }
-    typedef BSTArrayConstIterator<T> const_iterator;
-    const_iterator begin() const
-    {
-        const_iterator result;
-        if (this->size)
-            result = const_iterator(static_cast<const T*>(this->data));
-        return result;
-    }
 
-    // Q14: Construct the end iterator from its selected pointer.
-    const_iterator end() const
-    {
-        return const_iterator(this->size ? static_cast<const T*>(this->data) + this->size : nullptr);
-    }
-};
 
 // src: modding community
 template <class Event>

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14141f000
 namespace f4m_14141f000 {
@@ -1196,18 +1197,6 @@ public:
     uint32_t uiAllocSize;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex)
-    {
-        return static_cast<T*>(this->data)[auiIndex];
-    }
-    const T& operator[](uint32_t auiIndex) const
-    {
-        return static_cast<const T*>(this->data)[auiIndex];
-    }
-};
 
 class MemoryManager {
 protected:
@@ -1514,18 +1503,6 @@ public:
     uint32_t uiAllocSize;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex)
-    {
-        return static_cast<T*>(this->data)[auiIndex];
-    }
-    const T& operator[](uint32_t auiIndex) const
-    {
-        return static_cast<const T*>(this->data)[auiIndex];
-    }
-};
 
 class MemoryManager {
 protected:
@@ -1832,18 +1809,6 @@ public:
     uint32_t uiAllocSize;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex)
-    {
-        return static_cast<T*>(this->data)[auiIndex];
-    }
-    const T& operator[](uint32_t auiIndex) const
-    {
-        return static_cast<const T*>(this->data)[auiIndex];
-    }
-};
 
 class MemoryManager {
 protected:

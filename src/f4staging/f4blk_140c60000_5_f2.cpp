@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140c60000_5_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <math.h>
 #include <xmmintrin.h>
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140c65ca0
 namespace f4m_140c65ca0 {
@@ -176,12 +178,6 @@ public:
     T &operator*() const { return *current; }
     bool operator!=(const BSTArrayIterator &rhs) const { return current != rhs.current; }
     BSTArrayIterator &operator++() { ++current; return *this; }
-};
-template <class T, class A> class BSTArray : public A, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    BSTArrayIterator<T> begin() const { return empty() ? 0 : static_cast<T *>(this->data); }
-    BSTArrayIterator<T> end() const { return empty() ? 0 : static_cast<T *>(this->data) + size; }
 };
 class ActiveEffectList {
 public:

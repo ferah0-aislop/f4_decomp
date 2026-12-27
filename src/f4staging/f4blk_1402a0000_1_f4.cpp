@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1402a0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1402a1460
 namespace f4m_1402a1460 {
@@ -58,17 +60,6 @@ protected:
     T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class template over the kit's allocator and base: begin and end; the const overloads are declared only)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArrayConstIterator<T> begin() const;
-    BSTArrayConstIterator<T> end() const;
-
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
-    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size); }
-};
 
 // src: PDB 1.10.155 (the class template, base, the size, 0x20)
 template <class T>

@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -21,6 +22,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -255,30 +257,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor and Clear with its parameter)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 // src: PDB 1.10.155 (class BGSInventoryItem, nested class Stack: base, members spNextStack, spExtra, uiCount and usFlags; the size, 0x28)
 class BGSInventoryItem

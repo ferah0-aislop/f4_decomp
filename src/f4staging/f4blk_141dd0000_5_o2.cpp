@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141dd5050
 namespace f4m_141dd5050 {
@@ -748,15 +749,6 @@ extern "C" unsigned long DAT_145b02f18;
 extern __declspec(thread) bool DAT_146a8d539;
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index)
-    {
-        return static_cast<T*>(this->data)[index];
-    }
-};
 
 class hknpSolverData
 {

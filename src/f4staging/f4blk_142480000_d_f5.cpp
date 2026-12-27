@@ -4,15 +4,12 @@
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14248d0a0
 namespace f4m_14248d0a0 {
 class BSNavmeshInfo;
 class BSPathingCell;
-template<class T, class A> class BSTArray : public A, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const { return static_cast<const T*>(this->data)[index]; }
-};
 class BSPathingLocation {
 public:
     BSPathingLocation();

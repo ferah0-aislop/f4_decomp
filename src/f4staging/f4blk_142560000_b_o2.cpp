@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142560000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <new>
@@ -7,6 +8,7 @@
 #include <cstdint>
 #include <float.h>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14256b040
 namespace f4m_14256b040 {
@@ -284,20 +286,17 @@ struct MovementErrorFrame {
           PredictedDisplacement(DAT_1438487e0), ActualDisplacement(DAT_1438487e0), fFrameDelta(FLT_MAX) {}
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x14256b840
-void BSTArray<MovementErrorFrame, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_14256b840::MovementErrorFrame, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_14256b840;
     MovementErrorFrame* next = static_cast<MovementErrorFrame*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) MovementErrorFrame;
 }
-}   // namespace f4m_14256b840
 
 // @f4 0x14256b920
 namespace f4m_14256b920 {

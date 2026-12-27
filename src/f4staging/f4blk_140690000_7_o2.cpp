@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140697050
 namespace f4m_140697050 {
@@ -308,8 +309,6 @@ struct ArrayEqualFunctor {
     bool operator()(const T& item, const V& value) const { return item == value; }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class T, class F, class A, class V>
 unsigned int Find(const BSTArray<T, A>&, const V&, unsigned int, const F&);

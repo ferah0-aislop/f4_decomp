@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140790000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <cstdint>
 #include "BSTArray.h"
 #include <float.h>
 #include <atomic>
+#include "BSTArray_inst.h"
 
 // @f4 0x140794220
 namespace f4m_140794220 {
@@ -834,21 +836,18 @@ class BSPathingGoal {
     unsigned char remainingData[16];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x140794bc0
-void BSTArray<BSPathingGoal, BSTArrayHeapAllocator>::DestructItems(
+void BSTArray<f4m_140794bc0::BSPathingGoal, BSTArrayHeapAllocator>::DestructItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
+    using namespace f4m_140794bc0;
     BSPathingGoal* first = static_cast<BSPathingGoal*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
         first[i].~BSPathingGoal();
 }
-}   // namespace f4m_140794bc0
 
 // @f4 0x140794c00
 namespace f4m_140794c00 {

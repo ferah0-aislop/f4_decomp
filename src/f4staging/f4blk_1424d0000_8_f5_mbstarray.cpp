@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1424d0000_8_f5_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1424d8740
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,23 +25,6 @@ public:
     T* pEntry;
 };
 
-// src: PC_PDB_2019 (layout: BSTArray<T, Allocator> is the allocator followed by BSTArrayBase)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        if (size == 0)
-            return BSTArrayIterator<T>(0);
-        return BSTArrayIterator<T>(static_cast<T*>(data));
-    }
-    BSTArrayIterator<T> end()
-    {
-        if (size == 0)
-            return BSTArrayIterator<T>(0);
-        return BSTArrayIterator<T>(static_cast<T*>(data) + size);
-    }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

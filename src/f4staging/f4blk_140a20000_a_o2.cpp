@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140a20000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140a2a070
 namespace f4m_140a2a070 {
@@ -160,21 +162,18 @@ struct HUDDirectionalHitIndicatorData {
     HUDDirectionalHitIndicatorData() : indicator(0), amount(0.0f), handle(DAT_1438cce04), active(true) {}
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x140a2a240
-void BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::ConstructDefaultItems(
+void BSTArray<f4m_140a2a240::HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::ConstructDefaultItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
+    using namespace f4m_140a2a240;
     HUDDirectionalHitIndicatorData* next = static_cast<HUDDirectionalHitIndicatorData*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i, ++next)
         new (next) HUDDirectionalHitIndicatorData;
 }
-}   // namespace f4m_140a2a240
 
 // @f4 0x140a2a280
 namespace f4m_140a2a280 {

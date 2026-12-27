@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1427993c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -317,16 +318,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the constructor and Add; the
-// parameter name of Add is ours)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-
-    unsigned int Add(const T& arItem);
-};
 
 // src: PDB 1.10.155 (class template BSScrapArray: the base and the constructor)
 template <class T>

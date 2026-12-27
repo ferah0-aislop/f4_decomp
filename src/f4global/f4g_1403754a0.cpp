@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 
@@ -25,25 +26,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray() {}
-
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-
-    static void* operator new(size_t, void* memory) { return memory; }
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
-
-    uint32_t Add(const T& item)
-    {
-        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
-        if (index != 0xffffffff)
-            new (static_cast<T*>(this->data) + index) T(item);
-        return index;
-    }
-};
 
 class BSHandleRefObject {
 public:

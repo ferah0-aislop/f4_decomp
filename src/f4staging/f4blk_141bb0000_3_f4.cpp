@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141bb3440
 namespace f4m_141bb3440 {
@@ -45,12 +46,7 @@ public:
 };
 
 // src: modding community, typed view of the array allocator
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
-};
+
 
 namespace BSSkin
 {

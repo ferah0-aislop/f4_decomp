@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <atomic>
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400fe060
 namespace f4m_1400fe060 {
@@ -574,13 +575,6 @@ public:
     unsigned int m_uiCount;
 };
 
-// BSTArray<T, Allocator>: the allocator's block members first, the element count second.  src: PDB 1.10.155
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return ((T*)data)[index]; }
-};
 
 // src: PDB 1.10.155
 class BSMultiBoundShape : public NiRefObject

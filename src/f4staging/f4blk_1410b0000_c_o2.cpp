@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1410bc0c0
 namespace f4m_1410bc0c0 {
@@ -773,10 +774,6 @@ public:
     unsigned int m_pad_0014;                // +0x14
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 struct BSFastNavmeshTriHandle
 {
@@ -830,10 +827,6 @@ public:
     unsigned int m_pad_0014;                // +0x14
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 struct BSFastNavmeshTriHandle
 {

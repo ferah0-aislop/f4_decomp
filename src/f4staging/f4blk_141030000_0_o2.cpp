@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x1410302a0
@@ -643,14 +644,6 @@ public:
     Actor* pActor;
 };
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-    T& operator[](uint32_t i) { return static_cast<T*>(this->data)[i]; }
-};
 
 // src: PC_PDB_2019 (CombatGroup, 296 bytes: uiGroupID, uiGroupNum, TargetArray at 0x08, MemberArray at 0x20; element
 // layouts assumed)

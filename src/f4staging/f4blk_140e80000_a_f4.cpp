@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140e80000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140e8a010
 namespace f4m_140e8a010 {
@@ -84,12 +86,7 @@ namespace BSContainer {
 }
 
 // src: PC_PDB_2019 (class and member names)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin() const { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data)); }
-    BSTArrayIterator<T> end() const { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
-};
+
 
 // src: PC_PDB_2019 (class name)
 class TESForm {
@@ -179,12 +176,7 @@ namespace BSContainer {
 }
 
 // src: PC_PDB_2019 (class and member names)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin() const { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data)); }
-    BSTArrayIterator<T> end() const { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
-};
+
 
 // src: PC_PDB_2019 (class name)
 class TESForm {
@@ -292,38 +284,6 @@ struct EquippedItem
     EquippedItemData* pData;        // 20
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class const_iterator
-    {
-    public:
-        const_iterator(const T* apEntry) : pEntry(apEntry) {}
-        const T& operator*() const { return *pEntry; }
-        const_iterator& operator++() { ++pEntry; return *this; }
-        bool operator!=(const const_iterator& arOther) const { return pEntry != arOther.pEntry; }
-
-    private:
-        const T* pEntry;
-    };
-
-    const_iterator begin() const { return size == 0 ? 0 : static_cast<const T*>(data); }
-    const_iterator end() const { return size == 0 ? 0 : static_cast<const T*>(data) + size; }
-
-    template <class F>
-    BSContainer::ForEachResult ForEach(const F& arFunctor) const
-    {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (const T& item : *this)
-        {
-            eResult = arFunctor(item);
-            if (eResult != BSContainer::kContinue)
-                break;
-        }
-        return eResult;
-    }
-};
 
 struct MiddleHighProcessData
 {
@@ -445,12 +405,7 @@ namespace BSContainer {
 }
 
 // src: PC_PDB_2019 (class and member names)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin() const { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data)); }
-    BSTArrayIterator<T> end() const { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
-};
+
 
 // src: PC_PDB_2019 (class name)
 class TESForm {

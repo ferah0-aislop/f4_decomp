@@ -405,10 +405,6 @@ class TESQuest : public TESForm
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 extern "C" TESObjectREFR* DAT_1459d6fd0;
 

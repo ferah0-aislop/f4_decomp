@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14286f3e0
 namespace f4m_14286f3e0 {
@@ -17,12 +18,7 @@ struct MemoryContextScope
 };
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>, the members used here)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-};
+
 
 class NiAVObject;
 class NiCamera;
@@ -150,12 +146,7 @@ struct MemoryContextScope
 };
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>, the members used here)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-};
+
 
 class NiAVObject;
 class NiCamera;

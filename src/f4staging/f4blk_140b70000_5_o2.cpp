@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140b75000
 namespace f4m_140b75000 {
@@ -179,11 +180,6 @@ template<class T, class U> struct ArrayEqualFunctor {
     bool operator()(const T& lhs, const U& rhs) const { return lhs == rhs; }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned i) const { return static_cast<const T*>(this->data)[i]; }
-};
 
 template<class T, class Functor, class Allocator, class Value>
 // src: PC_PDB_2019 0x140b75810
@@ -231,11 +227,6 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned i) const { return static_cast<const T*>(this->data)[i]; }
-};
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 template<class T, class Allocator, class Value>

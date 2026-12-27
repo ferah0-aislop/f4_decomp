@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -9,6 +10,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x140d828f0
 
@@ -85,36 +87,6 @@ __forceinline NiPointer<T> BSPointerHandle<T, Handle>::get_nc() {
     return sp;
 }
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    struct iterator {
-        T* p;
-        iterator(T* ap) : p(ap) {}
-        T& operator*() const { return *p; }
-        iterator& operator++() { ++p; return *this; }
-        bool operator!=(const iterator& o) const { return p != o.p; }
-    };
-
-    BSTArray() {}
-    ~BSTArray() {
-        if (this->QBuffer()) {
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-
-    T* begin_ptr() { return !this->size ? 0 : static_cast<T*>(this->QBuffer()); }
-    T* end_ptr() { return !this->size ? 0 : static_cast<T*>(this->QBuffer()) + this->size; }
-
-    iterator begin() { return iterator(begin_ptr()); }
-    iterator end() { return iterator(end_ptr()); }
-
-    T& operator[](uint32_t auiIndex) {
-        return static_cast<T*>(this->QBuffer())[auiIndex];
-    }
-    uint32_t QSize() const { return this->size; }
-};
 
 template<class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

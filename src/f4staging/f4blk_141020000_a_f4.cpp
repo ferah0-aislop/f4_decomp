@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14102a210
 namespace f4m_14102a210 {
@@ -167,14 +168,6 @@ void FUN_141b10d00(BSTArrayBase* apArray);  // BSTArrayBase::BSTArrayBase
 void FUN_141b10fc0(BSTArrayBase* apArray);  // BSTArrayBase::~BSTArrayBase
 bool FUN_141b10d50(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCapacity, uint32_t auiItemSize);  // BSTArrayBase::InitialReserve
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class U>
-    uint32_t Add(U aItem);
-    T& operator[](uint32_t auiIndex) const { return ((T*)data)[auiIndex]; }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

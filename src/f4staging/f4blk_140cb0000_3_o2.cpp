@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140cb3160
 namespace f4m_140cb3160 {
@@ -119,11 +120,6 @@ public:
 	int GetItemIndex(const TESForm* apForm) const;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	T& operator[](uint32_t aiIndex) { T* pData = static_cast<T*>(Allocator::data); return pData[aiIndex]; }
-};
 
 struct ColorListOrderFunctor {
 	BGSListForm*& rpList;
@@ -193,11 +189,6 @@ public:
 	int GetItemIndex(const TESForm* apForm) const;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	T& operator[](uint32_t aiIndex) { T* pData = static_cast<T*>(Allocator::data); return pData[aiIndex]; }
-};
 
 struct HeadPartListOrderFunctor {
 	BGSListForm*& rpList;

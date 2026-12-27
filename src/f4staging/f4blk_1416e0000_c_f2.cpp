@@ -4,6 +4,7 @@
 #include <math.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1416ec020
 namespace f4m_1416ec020 {
@@ -51,11 +52,6 @@ namespace TupleUtils {
     };
 }
 
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-public:
-    T& operator[](unsigned index) { return static_cast<T*>(this->data)[index]; }
-};
 
 template <class T, class F, class A>
 unsigned ArrayPartitionRecursive(BSTArray<T, A>&, const F&, unsigned, unsigned);

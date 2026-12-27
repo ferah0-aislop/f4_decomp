@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <windows.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140f04900
 namespace f4m_140f04900 {
@@ -44,11 +45,6 @@ namespace f4m_140f049a0 {
 
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	uint32_t GetSize() const { return size; }
-};
 
 class Actor;
 // BSPointerHandle<Actor> (the handle value)

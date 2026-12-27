@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14087a350
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -222,11 +223,6 @@ public:
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& item);
-};
 
 template <class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<N * sizeof(T)> > {

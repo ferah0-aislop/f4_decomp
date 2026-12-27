@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400521e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -25,14 +26,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class template over the kit's allocator and base: the index operator)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (base, member, the restricted-keyword test; the size, 0x28)
 class BGSKeyword : public TESForm

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1416a6b70
 namespace f4m_1416a6b70 {
@@ -271,12 +272,6 @@ struct LoadingIdleAnimData {
 
 struct LoadedIdleAnimData;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, private BSTArrayBase {
-public:
-    unsigned int GetSize() const { return size; }
-    T& operator[](unsigned int index) { return static_cast<T*>(data)[index]; }
-};
 
 struct IdleRequestVisitor {
     const LoadingIdleAnimData& idle;

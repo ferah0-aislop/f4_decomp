@@ -1,9 +1,11 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -23,32 +25,6 @@ inline void operator delete(void* apPtr)
 class BSNavmeshInfo;
 class BSPathingStreamRead;
 
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor, the destructor, operator[] and Clear)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 namespace BSPathingStream
 {

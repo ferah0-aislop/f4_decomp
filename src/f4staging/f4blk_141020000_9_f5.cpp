@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141029d90
 namespace f4m_141029d90 {
@@ -98,14 +99,6 @@ private:
     T* object;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const
-    {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 class CombatMember {
 public:

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140130000_b_o2_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14013b870
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -42,15 +44,6 @@ public:
     bool operator!=(const BSTArrayIterator& arOther) const { return this->pCurrent != arOther.pCurrent; }
 };
 
-// src: PC_PDB_2019 bscore/bstarray.h:255 (BSTArray<T, Allocator> : Allocator, BSTArrayBase; flag-only copy of BSTArray_inst.h)
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // src: reasoned (null when empty, as the disassembly's begin/end test shows)
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::QBuffer())); }
-    // src: reasoned (null when empty, as the disassembly's begin/end test shows)
-    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::QBuffer()) + size); }
-};
 
 // src: PC_PDB_2019 BGSTypedFormValuePair::SharedVal
 struct BGSTypedFormValuePair

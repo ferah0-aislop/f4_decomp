@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140783120
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -25,11 +26,6 @@ public:
     };
 };
 
-// src: modding community (BSTArray over an allocator and the shared base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // src: PC_PDB_2019 (BSNavmeshFlagFilters: the filters, then the traversal flags at 0x54)
 struct BSNavmeshFlagFilters

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410a3160
 namespace f4m_1410a3160 {
@@ -189,12 +190,6 @@ public:
 class CombatController;
 class CombatArea;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t uiIndex) { return static_cast<T*>(this->data)[uiIndex]; }
-};
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
 {

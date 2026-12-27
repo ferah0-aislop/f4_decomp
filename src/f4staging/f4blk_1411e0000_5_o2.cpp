@@ -6,6 +6,7 @@
 #include <type_traits>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1411e5050
 namespace f4m_1411e5050 {
@@ -431,9 +432,7 @@ struct BSPathingNode;
 
 // The engine's dynamic array of BSPathingNodes (the template itself is not in the shared headers yet).
 // src: PDB 1.10.155
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
+
 
 struct BSPathingLocation;
 

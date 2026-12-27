@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140846430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -156,8 +157,6 @@ public:
   char closeMovementState[0x10];
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 struct CombatProblematicTargets {
   BSTArray<unsigned> targets;
 };

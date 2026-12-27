@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140764020
 namespace f4m_140764020 {
@@ -357,8 +358,6 @@ private:
 
 struct ObstacleTaskData;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class NavMeshObstacleManager {
     unsigned char obstacleState[0x270];

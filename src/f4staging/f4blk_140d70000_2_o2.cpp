@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140d72050
 namespace f4m_140d72050 {
@@ -521,8 +522,6 @@ bool CombatActor::FUN_140d72590() {
 namespace f4m_140d72600 {
 class BSHandleRefObject : public NiRefObject {};
 class TESFile;
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
 class ActorMover;
 class BGSKeyword;

@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140228490
 namespace f4m_140228490 {
@@ -49,13 +50,6 @@ struct SpecialRefData {
     UnloadedRefData RefData;
 };
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 template<class T, class U> struct BSTTuple;
 
 class BGSLocalizedString {

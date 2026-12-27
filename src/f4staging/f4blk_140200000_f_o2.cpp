@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x14020f640
@@ -374,10 +375,7 @@ struct EmptySplineFunctor
 };
 
 // src: PDB 1.10.155
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
+
 
 extern "C"
 {

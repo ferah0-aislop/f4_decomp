@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142500330
 namespace f4m_142500330 {
@@ -314,11 +315,6 @@ private:
     T* pointer;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const { return static_cast<T*>(data)[index]; }
-};
 
 class BSPathingRequest {
 public:

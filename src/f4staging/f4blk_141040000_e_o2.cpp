@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14104e000
 namespace f4m_14104e000 {
@@ -86,7 +87,6 @@ public:
   virtual ~TESForm();
   char formData[0x18];
 };
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 class BGSEquipSlot : public TESForm {
 public:
   BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator> ParentSlotA;

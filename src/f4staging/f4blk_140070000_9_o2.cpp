@@ -6,6 +6,7 @@
 #include <atomic>
 #include <type_traits>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140079000
 namespace f4m_140079000 {
@@ -50,10 +51,7 @@ namespace BSContainer
 }
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
+
 
 // src: RTTI (vtable)
 class MagicItemTraversalFunctor

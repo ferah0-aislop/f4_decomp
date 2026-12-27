@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ed0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -14,6 +15,7 @@
 #include "NiRefObject.h"
 #include "hkMultiMap.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140ed0030
 namespace f4m_140ed0030 {
@@ -168,17 +170,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // When a say-once topic was last said.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (12 bytes)
 struct SayOnceTimeStampStruct {
@@ -380,17 +372,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A faction.  src: RTTI
 class TESFaction;
@@ -687,19 +669,6 @@ private:
     T* pEntry;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    BSTArrayIterator<T> begin()
-    {
-        return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(data));
-    }
-    BSTArrayIterator<T> end()
-    {
-        return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(data) + size);
-    }
-};
 
 class QuestTargetArray : public BSTArray<TESQuestTarget*, BSTArrayHeapAllocator> {};
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140bc6090
 namespace f4m_140bc6090 {
@@ -115,16 +116,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (array member type and index access; the shared header's allocator buffer at 0 and size at 0x10)
-template <class T, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return reinterpret_cast<T*>(this->data)[index]; }
-
-    // BSTArrayBase's QSize in the PDB, which the shared header does not declare
-    uint32_t QSize() const { return this->size; }
-};
 
 // src: PDB 1.10.155 (class, enumeration, member at 0x30, method QPlayingBackground)
 class Movie

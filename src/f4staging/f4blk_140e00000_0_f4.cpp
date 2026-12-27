@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140e003b0
 namespace f4m_140e003b0 {
@@ -109,8 +110,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class Event>
 class BSTEventSink

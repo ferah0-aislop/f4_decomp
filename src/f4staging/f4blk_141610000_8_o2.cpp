@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_141610000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141618050
 namespace f4m_141618050 {
@@ -488,22 +490,19 @@ struct BSTTuple {
     Second second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x141618610
-void BSTArray<BSTTuple<float, BSFixedString>, BSScrapArrayAllocator>::DestructItems(
+void BSTArray<f4m_141618610::BSTTuple<float, BSFixedString>, f4m_141618610::BSScrapArrayAllocator>::DestructItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
+    using namespace f4m_141618610;
     typedef BSTTuple<float, BSFixedString> Item;
     Item* first = static_cast<Item*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
         first[i].~Item();
 }
-}   // namespace f4m_141618610
 
 // @f4 0x141618670
 namespace f4m_141618670 {

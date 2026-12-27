@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141277120
 namespace f4m_141277120 {
@@ -528,12 +529,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const { return this->size; }
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 class BSInputEventReceiver {
 public:

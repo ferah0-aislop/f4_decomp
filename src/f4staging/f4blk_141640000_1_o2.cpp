@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141641000
 namespace f4m_141641000 {
@@ -813,7 +814,6 @@ namespace f4m_1416419b0 {
 namespace BSStringPool { class Entry; }
 
 class ScrapHeap;
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 namespace BShkbUtils {
 struct SavedLookAtModifierBoneData;

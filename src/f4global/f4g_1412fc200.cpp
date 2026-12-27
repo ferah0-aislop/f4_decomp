@@ -1,11 +1,13 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 namespace BSCRC32
 {
@@ -23,19 +25,7 @@ public:
 }
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>: the allocator's block first, then the count)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (Allocator::QBuffer())
-        {
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-};
+
 
 namespace GameScript
 {

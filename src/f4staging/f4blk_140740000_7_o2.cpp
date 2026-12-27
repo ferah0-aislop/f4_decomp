@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140740000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140747010
 namespace f4m_140747010 {
@@ -173,20 +175,17 @@ struct BSNavmeshTriangleDoorPortal {
     unsigned short owningTriangleIndex;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140747220
-void BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_140747220::BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_140747220;
     BSNavmeshTriangleDoorPortal* first = static_cast<BSNavmeshTriangleDoorPortal*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~BSNavmeshTriangleDoorPortal();
 }
-}   // namespace f4m_140747220
 
 // @f4 0x1407472a0
 namespace f4m_1407472a0 {

@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x14124b030
@@ -396,7 +397,6 @@ template <unsigned int Bytes> class BSTSmallArrayHeapAllocator {
     };
 };
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 class PlayerCamera : public TESCamera, public BSInputEventReceiver, public BSTEventSink<IdleInputEvent>,
     public BSTEventSink<UserEventEnabledEvent>, public BSTEventSink<OtherEventEnabledEvent>,

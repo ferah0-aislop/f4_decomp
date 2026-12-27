@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141cb60b0
 namespace f4m_141cb60b0 {
@@ -535,11 +536,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount>
 class BSTSmartPointer;
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 namespace BSTextureStreamer
 {

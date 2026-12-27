@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1409b97a0
 namespace f4m_1409b97a0 {
@@ -184,8 +185,6 @@ public:
 
 class TESFile;
 class CombatController;
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
 class AIProcess;
 class ActorMover;
@@ -615,8 +614,6 @@ public:
 
 class TESFile;
 class CombatController;
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
 class AIProcess;
 class ActorMover;

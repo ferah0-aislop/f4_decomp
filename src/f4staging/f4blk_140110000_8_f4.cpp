@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140110000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <stdlib.h>
 #include <string.h>
@@ -9,6 +10,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1401189d0
 namespace f4m_1401189d0 {
@@ -34,22 +36,6 @@ public:
 // BSFixedString::QString (pdb name; the shared header does not declare it yet).
 const char* FUN_141b41fe0(const BSFixedString* apString);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class const_iterator
-    {
-    public:
-        const_iterator(const T* p) { pItem = p; }
-        const T& operator*() const { return *pItem; }
-        const_iterator& operator++() { ++pItem; return *this; }
-        bool operator!=(const const_iterator& r) const { return pItem != r.pItem; }
-        const T* pItem;
-    };
-    const_iterator begin() const { return !size ? 0 : (const T*)data; }
-    const_iterator end() const { return !size ? 0 : (const T*)data + size; }
-};
 
 namespace NiFile
 {

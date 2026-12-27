@@ -6,6 +6,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1400cb060
 namespace f4m_1400cb060 {
@@ -526,11 +527,6 @@ struct BSTTuple {
     U second;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned index) { return static_cast<T*>(this->data)[index]; }
-};
 extern void FUN_141b11260(void *apBuffer1, void *apBuffer2, void *apBufferTemp, unsigned int aiElemSize);
 
 typedef BSTTuple<const BGSKeyword*, bool> KeywordEntry;
@@ -708,13 +704,6 @@ uint32_t FUN_1400cbbf0(uint64_t* source, uint32_t scale, uint32_t count)
 namespace f4m_1400cbd00 {
 class BGSLocationRefType;
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 template<class T, class U>
 struct ArrayEqualFunctor {
@@ -771,13 +760,6 @@ struct BSTTuple {
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 template<class L, class R>
 struct ArrayEqualFunctor {
@@ -814,13 +796,6 @@ struct BSTTuple {
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 template<class T, class A, class B>
 // src: PC_PDB_2019 0x1400cbe30

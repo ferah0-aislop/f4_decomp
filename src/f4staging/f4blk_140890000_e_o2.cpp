@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x14089e230
 namespace f4m_14089e230 {
@@ -79,10 +80,6 @@ namespace f4m_14089e7d0 {
 class Actor;
 class CombatController;
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
-};
 
 class NiRefObject {
 public:

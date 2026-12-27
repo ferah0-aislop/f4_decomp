@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424a0550
 namespace f4m_1424a0550 {
@@ -55,12 +56,6 @@ public:
   void FindTangentOnSpline(float, NiPoint3 &) const;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  void Remove(unsigned aiIndex, unsigned aiHowMany);
-  template <class P0, class P1> unsigned Add(P0, P1);
-};
 
 class BSPathingSolution {
 public:

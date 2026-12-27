@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1403b0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1403b9210
 namespace f4m_1403b9210 {
@@ -413,17 +415,6 @@ public:
     T* m_pObject;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    const T& operator[](uint32_t auiIndex) const {
-        return reinterpret_cast<const T*>(data)[auiIndex];
-    }
-    T& operator[](uint32_t auiIndex) {
-        return reinterpret_cast<T*>(data)[auiIndex];
-    }
-};
 
 class TESFullName : public BaseFormComponent {
 public:
@@ -576,17 +567,6 @@ public:
     T* pEntry;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    T* GetData() const { return static_cast<T*>(this->data); }
-    T& operator[](uint32_t auiIndex) { return GetData()[auiIndex]; }
-    iterator begin() { return iterator(size == 0 ? 0 : GetData()); }
-    iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
-};
 
 class NiRefObject
 {
@@ -1337,17 +1317,6 @@ void TESObjectCELL::UpdateActivateParents()
 // @f4 0x1403b9f60
 namespace f4m_1403b9f60 {
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    const T& operator[](uint32_t auiIndex) const {
-        return reinterpret_cast<const T*>(data)[auiIndex];
-    }
-    T& operator[](uint32_t auiIndex) {
-        return reinterpret_cast<T*>(data)[auiIndex];
-    }
-};
 
 class TESFullName : public BaseFormComponent {
 public:

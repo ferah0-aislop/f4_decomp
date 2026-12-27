@@ -10,6 +10,7 @@
 #include <functional>
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x140c287e0 (function name and locals)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method, virtual function and template argument names, the layouts
@@ -569,13 +570,6 @@ public:
     std::function<bool(T, T)> Predicate;  // 50
 };
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: operator[]; size 0x18)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (class PipboyArray: base, Elements, GetSize and CreateElement; size 0x80)
 class PipboyArray : public PipboyValue

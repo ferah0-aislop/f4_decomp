@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f57020
 namespace f4m_140f57020 {
@@ -767,12 +768,7 @@ public:
 };
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
-};
+
 
 // src: PC_PDB_2019
 class ActorPackageData

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1406b0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
 #include <stddef.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1406b0060
 namespace f4m_1406b0060 {
@@ -140,8 +142,6 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 extern bool FUN_1406b0c90(void* self, unsigned int aiIndex, ObjectListItem const& aValue);
 
@@ -721,20 +721,17 @@ public:
         : handle(DAT_1438cce04), form(0), count(1), index(-1), flags(0), percent(DAT_14371b438) {}
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x1406b0b10
-void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_1406b0b10::ObjectListItem, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_1406b0b10;
     ObjectListItem* next = static_cast<ObjectListItem*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) ObjectListItem;
 }
-}   // namespace f4m_1406b0b10
 
 // @f4 0x1406b0b80
 namespace f4m_1406b0b80 {

@@ -31,10 +31,6 @@ public:
   unsigned capacity;
 };
 } // namespace NVFlex
-template <class T, class A> class BSTArray : public A, public BSTArrayBase {
-public:
-  T &operator[](unsigned i) { return static_cast<T *>(this->data)[i]; }
-};
 struct FlexCollisionSphere {
   float mRadius;
 };

@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140b15730
 namespace f4m_140b15730 {
@@ -272,10 +273,6 @@ struct ComponentSourceData   // src: reasoned
     BSTHashMap<const TESForm*, unsigned int, BSTDefaultScatterTable> Counts;   // +0x28
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class BSInputEventUser
 {

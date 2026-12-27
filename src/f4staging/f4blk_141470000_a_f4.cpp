@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141470000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14147a4c0
 namespace f4m_14147a4c0 {
@@ -160,17 +162,6 @@ public:
     BSTArrayConstIterator& operator++() { ++current; return *this; }
 };
 
-template<class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef BSTArrayConstIterator<T> const_iterator;
-    bool empty() const { return size == 0; }
-    const_iterator begin() const {
-        return const_iterator(empty() ? 0 : static_cast<const T*>(this->data));
-    }
-    const_iterator end() const {
-        return const_iterator(empty() ? 0 : static_cast<const T*>(this->data) + size);
-    }
-};
 
 namespace BSScript {
 class IVMSaveLoadInterface;

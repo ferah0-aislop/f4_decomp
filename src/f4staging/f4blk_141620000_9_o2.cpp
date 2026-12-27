@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1416296c0
 namespace f4m_1416296c0 {
@@ -167,15 +168,6 @@ public:
     uint32_t pad;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& a_value);
-
-    const T& operator[](uint32_t a_index) const {
-        return reinterpret_cast<const T*>(this->data)[a_index];
-    }
-};
 
 template <class T, class Allocator>
 inline unsigned int Find(const BSTArray<T, Allocator>& arArray, const T& arValue)

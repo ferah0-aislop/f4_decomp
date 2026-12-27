@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1426f8090
 namespace f4m_1426f8090 {
@@ -1032,8 +1033,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSBitReader {
 public:

@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1403c8140
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -96,11 +97,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 namespace CELLJobs
 {

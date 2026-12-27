@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141050000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
@@ -995,14 +996,6 @@ struct ActiveEffect
     const MagicItem* pSpell;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    struct It { T* p; It(T* a) : p(a) {} bool operator!=(const It& o) const { return p != o.p; } void operator++() { ++p; } T& operator*() const { return *p; } };
-    It begin() { return !size ? 0 : static_cast<T*>(data); }
-    It end() { return !size ? 0 : static_cast<T*>(data) + size; }
-};
 
 struct ActiveEffectList
 {

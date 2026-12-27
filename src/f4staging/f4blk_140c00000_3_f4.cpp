@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140c03860
 namespace f4m_140c03860 {
@@ -90,10 +91,7 @@ private:
 };
 
 // src: PC_PDB_2019 (BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
+
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
 // src: modding-community layout (the two values)

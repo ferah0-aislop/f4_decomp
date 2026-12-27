@@ -604,7 +604,6 @@ typedef BSPointerHandle<Explosion, BSUntypedPointerHandle<21,5> > ExplosionHandl
 extern ExplosionHandle DAT_1438cce04;
 extern ExplosionHandle FUN_140fb5cb0(Explosion* apPtr);
 
-template<class T, class A> struct BSTArray : A, BSTArrayBase {};
 static inline ExplosionHandle GetHandle(Explosion* ptr) {
     if (!(ptr->m_uiRefCount & 0x3ff))
         return DAT_1438cce04;

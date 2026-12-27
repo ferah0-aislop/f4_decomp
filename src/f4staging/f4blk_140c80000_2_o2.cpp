@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140c80000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140c82010
 namespace f4m_140c82010 {
@@ -741,20 +743,18 @@ template<> inline TextureHandle::~RHandleType() {
 }
 
 template<class A, class B> struct BSTTuple { A first; B second; };
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 typedef BSTTuple<TextureHandle, NiPointer<NiTexture>*> Item;
 
+}
 template<>
 // src: PC_PDB_2019 0x140c82ae0
-void BSTArray<Item, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_140c82ae0::Item, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_140c82ae0;
     Item* first = static_cast<Item*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~Item();
 }
-}   // namespace f4m_140c82ae0
 
 // @f4 0x140c82ba0
 namespace f4m_140c82ba0 {

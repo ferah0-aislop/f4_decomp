@@ -3,11 +3,13 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140a64ff0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -180,27 +182,6 @@ public:
     char pad08[0x20 - 0x08];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        T* p = static_cast<T*>(this->data);
-        if (p) {
-            const uint32_t uiSize = size;
-            if (uiSize) {
-                unsigned __int64 n = uiSize;
-                do {
-                    p->~T();
-                    ++p;
-                } while (--n);
-            }
-            this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 struct HUDModes
 {

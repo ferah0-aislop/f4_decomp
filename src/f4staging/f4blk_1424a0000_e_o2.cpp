@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424ae400
 namespace f4m_1424ae400 {
@@ -235,11 +236,6 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 
 extern const unsigned int DAT_14302e520[3];
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned int index) { return static_cast<T*>(data)[index]; }
-};
 
 struct BSNavmeshVertex;
 struct BSNavmeshEdgeExtraInfo;
@@ -711,11 +707,7 @@ uint16_t* FUN_1424aed10(TableHolder* holder, uint16_t* output, uint16_t first, u
 // @f4 0x1424aed70
 namespace f4m_1424aed70 {
 // src: reasoned from the heap-backed array layout
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* GetData() { return static_cast<T*>(this->data); }
-};
+
 
 // src: PC_PDB_2019 0x1424aed70 (mesh type names and member layout)
 struct BSNavmeshVertex {
@@ -789,15 +781,6 @@ class BSIntrusiveRefCounted
     uint32_t uiRefCount;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    inline const T& operator[](uint32_t auiIndex) const
-    {
-        return static_cast<const T*>(data)[auiIndex];
-    }
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted
 {

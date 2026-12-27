@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1401e1130
 namespace f4m_1401e1130 {
@@ -24,8 +25,6 @@ private:
 };
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 namespace MiscStatManager {
     // One tracked statistic: two interned strings followed by its value data.

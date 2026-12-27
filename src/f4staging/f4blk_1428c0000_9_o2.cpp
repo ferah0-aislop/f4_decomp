@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428c0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1428c9000
 namespace f4m_1428c9000 {
@@ -556,14 +558,6 @@ class BSShaderAccumulator : public NiRefObject
 class BSCullingProcess;
 
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: element access, SetSize)
-template <class T, class BlockAllocator>
-class BSTArray : public BlockAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
-    bool SetSize(uint32_t auiSize);
-};
 
 // src: PDB 1.10.155 (base; the light's own members are not used here)
 class BSLight : public NiRefObject
@@ -1183,20 +1177,17 @@ public:
     };
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x1428c9f70
-void BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::DestructItems(
+void BSTArray<f4m_1428c9f70::BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::DestructItems(
     unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_1428c9f70;
     BSShadowLight::ShadowMapData* next = static_cast<BSShadowLight::ShadowMapData*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         next->~ShadowMapData();
 }
-}   // namespace f4m_1428c9f70
 
 // @f4 0x1428c9fe0
 namespace f4m_1428c9fe0 {

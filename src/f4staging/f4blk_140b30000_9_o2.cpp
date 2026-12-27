@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140b395a0
 namespace f4m_140b395a0 {
@@ -165,8 +166,6 @@ Object* FUN_140b39ae0(Object* object, void* source)
 
 // @f4 0x140b39b20
 namespace f4m_140b39b20 {
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {};
 
 class TESObjectREFR;
 

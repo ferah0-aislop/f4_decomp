@@ -14,6 +14,7 @@
 #include "NiPoint2.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141d23130
 namespace f4m_141d23130 {
@@ -716,8 +717,6 @@ class NiTransform;
 class NiPoint3A;
 namespace BSSkin { class BoneData; }
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 namespace BSSkin {
     class Instance {

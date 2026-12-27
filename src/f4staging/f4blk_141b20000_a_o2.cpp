@@ -5,6 +5,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141b2a170
 namespace f4m_141b2a170 {
@@ -200,8 +201,6 @@ template void BSTArray<ControlMap::LinkedMapping, BSTArrayHeapAllocator>::Constr
 
 // @f4 0x141b2a9d0
 namespace f4m_141b2a9d0 {
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 
 class ControlMap {
@@ -348,13 +347,6 @@ namespace UserEvents
     };
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 namespace ControlMap
 {

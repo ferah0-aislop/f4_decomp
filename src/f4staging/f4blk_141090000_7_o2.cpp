@@ -6,6 +6,7 @@
 #include <new>
 #include <math.h>
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410971b0
 namespace f4m_1410971b0 {
@@ -554,13 +555,6 @@ uint32_t FindFirstGreaterEqualSorted<uint32_t, ArrayQuickSortFunctor<uint32_t>, 
 
 // @f4 0x141097c60
 namespace f4m_141097c60 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 template<class T>
 struct ArrayQuickSortFunctor {

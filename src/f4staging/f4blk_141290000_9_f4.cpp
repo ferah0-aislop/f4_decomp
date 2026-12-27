@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412999d0
 namespace f4m_1412999d0 {
@@ -19,9 +20,6 @@ class BGSModelMaterialSwap;
 
 extern "C" bool DAT_1458df4c2;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 struct BSIntrusiveRefCounted {
     void IncRefCount() {

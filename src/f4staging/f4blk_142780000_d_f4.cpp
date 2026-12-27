@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <memory>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14278dd80
 namespace f4m_14278dd80 {
@@ -16,13 +17,6 @@ namespace BSStringPool
 }
 
 
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-    unsigned int QSize() const { return size; }
-};
 
 // src: PDB 1.10.155 (class template BSScrapArray over the scrap allocator)
 template <class T>

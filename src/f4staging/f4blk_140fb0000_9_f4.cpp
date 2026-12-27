@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140fb9b10
 namespace f4m_140fb9b10 {
@@ -130,10 +131,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSink

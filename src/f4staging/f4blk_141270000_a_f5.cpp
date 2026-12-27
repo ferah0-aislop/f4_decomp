@@ -8,14 +8,14 @@
 #include <new>
 #include <type_traits>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14127a3e0
 namespace f4m_14127a3e0 {
 // src: PC_PDB_2019 0x14127a3e0
 
 // src: PDB 1.10.155
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
+
 
 template <class Event>
 class BSTEventSink

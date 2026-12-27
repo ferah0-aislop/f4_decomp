@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f24f60
 namespace f4m_140f24f60 {
@@ -88,12 +89,6 @@ struct BSTTuple {
 class ScrapHeap;
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class FirstType, class SecondType>
-    unsigned int Add(FirstType first, SecondType second);
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};

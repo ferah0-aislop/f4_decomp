@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141030000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14103f160
 namespace f4m_14103f160 {
@@ -336,25 +338,6 @@ namespace f4m_14103fb50 {
 // CombatInventory::CanChangeEquipment: the combat inventory may switch equipment only once every equipped item has
 // been held for its minimum time and is still the current item for its slots.
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    struct const_iterator
-    {
-        const T* p;
-        const_iterator(const T* ap) : p(ap) {}
-        const T& operator*() const { return *p; }
-        const T* operator->() const { return p; }
-        const_iterator& operator++() { ++p; return *this; }
-        bool operator!=(const const_iterator& r) const { return p != r.p; }
-    };
-    const T* QBegin() const { return size == 0 ? 0 : static_cast<const T*>(data); }
-    const T* QEnd() const { return size == 0 ? 0 : static_cast<const T*>(data) + size; }
-    const_iterator begin() const { return const_iterator(QBegin()); }
-    const_iterator end() const { return const_iterator(QEnd()); }
-    const T& operator[](unsigned int i) const { return static_cast<const T*>(data)[i]; }
-};
 
 
 class CombatInventoryItem

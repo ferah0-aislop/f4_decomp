@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
+#include "BSTArray_inst.h"
 
 // @f4 0x140b324e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -33,8 +34,6 @@ public:
     uint32_t uiCapacity;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class T>
 class BSTOptional

@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1408a0170
 namespace f4m_1408a0170 {
@@ -330,10 +331,6 @@ public:
     bool HasExactAim() const { return ((flags >> 11) & 1u) != 0; }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // src: PC_PDB_2019 0x14087a350 (event delegate map)
 template <class Key, class Value>

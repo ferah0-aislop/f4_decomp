@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140ece000
 namespace f4m_140ece000 {
@@ -404,13 +405,6 @@ public:
     unsigned int eInstanceState;     // 0x0c
 };
 
-// src: PC_PDB_2019 (BSTArray)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int uiIndex) const { return static_cast<const T*>(this->data)[uiIndex]; }
-};
 
 class PlayerCharacter
 {

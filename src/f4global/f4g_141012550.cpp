@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -26,6 +27,7 @@
 #include <new>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -318,14 +320,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the constructor and the destructor, the size, 0x18)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray();
-    ~BSTArray();
-};
 
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, the overrides and the flag accessors declared, parameters, members at their offsets, the size, 0xc0)

@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140482090
 namespace f4m_140482090 {
@@ -268,10 +269,6 @@ class BSFadeNode : public NiNode
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSink

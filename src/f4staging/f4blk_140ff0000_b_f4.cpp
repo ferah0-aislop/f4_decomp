@@ -416,8 +416,6 @@ public:
 class CombatArea;
 class CombatController;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
 {
@@ -719,8 +717,6 @@ class NiPoint3;
 class CombatArea;
 class CombatController;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
 {

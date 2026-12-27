@@ -4,19 +4,13 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424dd060
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_1424dd060 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: modding community (BSTArray over an allocator and the shared base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141025280
 namespace f4m_141025280 {
@@ -395,13 +396,6 @@ struct CombatTarget {
     uint8_t pad[0xcc];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) {
-        return static_cast<T*>(data)[index];
-    }
-};
 
 class CombatGroup {
 private:

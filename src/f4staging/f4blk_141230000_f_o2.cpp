@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14123f090
 namespace f4m_14123f090 {
@@ -647,8 +648,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BaseFormComponent
 {

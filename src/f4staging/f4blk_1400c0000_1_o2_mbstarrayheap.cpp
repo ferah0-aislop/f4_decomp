@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400c0000_1_o2_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <pshpack1.h>
 #include <poppack.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400c1170
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -83,15 +85,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: the element access)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    unsigned int QSize() const { return size; }
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(!size ? 0 : static_cast<const T*>(this->data)); }
-    BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(!size ? 0 : static_cast<const T*>(this->data) + size); }
-};
+
 
 // src: PDB 1.10.155 (member)
 class BGSSaveLoadBuffer

@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "TESForm.h"
@@ -23,6 +24,7 @@
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x140d83530 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -618,38 +620,6 @@ inline void operator delete(void* apPtr)
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
-// src: PDB 1.10.155 (class template over the kit's allocator and base: the constructor, the destructor, Clear with its
-// parameter, operator[] and QSize)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    unsigned int QSize() const { return size; }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-
-    unsigned int Add(const T& arItem);
-};
 
 class BSPathingCell;
 

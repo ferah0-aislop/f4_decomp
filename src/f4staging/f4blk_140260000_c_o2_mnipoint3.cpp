@@ -5,17 +5,13 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x14026c060
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace f4m_14026c060 {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 namespace NVFlex
 {

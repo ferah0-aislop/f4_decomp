@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140b9aaf0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -205,13 +206,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (class template BSTArray over kit base and allocator)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (class PipboyValue: layout and virtual destructor; size 0x18)
 class PipboyValue
@@ -501,13 +495,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (class template BSTArray over kit base and allocator)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (class PipboyValue: layout and virtual destructor; size 0x18)
 class PipboyValue

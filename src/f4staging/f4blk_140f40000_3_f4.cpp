@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f40000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -8,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f43620
 namespace f4m_140f43620 {
@@ -118,14 +120,7 @@ public:
 };
 
 // The engine's dynamic array over the shared allocator and base.
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef T* iterator;
-    iterator begin() { return size == 0 ? 0 : static_cast<T*>(Allocator::data); }
-    iterator end() { return size == 0 ? 0 : static_cast<T*>(Allocator::data) + size; }
-};
+
 
 // src: PC_PDB_2019 (PlayerControls layout)
 class PlayerControls

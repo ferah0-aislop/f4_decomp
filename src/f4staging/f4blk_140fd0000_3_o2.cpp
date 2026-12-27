@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <type_traits>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140fd33e0
 namespace f4m_140fd33e0 {
@@ -304,8 +305,7 @@ struct BSSoundHandle {
 };
 
 // src: PC_PDB_2019 layout
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
+
 
 // src: PC_PDB_2019
 class Projectile : public TESObjectREFR {

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141169060
 namespace f4m_141169060 {
@@ -735,13 +736,6 @@ public:
     char pad08[0x28];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-    const T& operator[](uint32_t aIndex) const { return static_cast<T*>(this->data)[aIndex]; }
-};
 
 // The lambda passed in by CombatBehaviorMelee: matches an attack by its event name.
 struct AttackEventMatch_141169bc0

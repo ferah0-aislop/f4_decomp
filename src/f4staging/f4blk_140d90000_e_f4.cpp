@@ -4,17 +4,11 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140d9e6b0
 #pragma push_macro("VSLOT")
 namespace f4m_140d9e6b0 {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    uint32_t GetSize() const { return size; }
-};
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 

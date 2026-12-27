@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410304b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -36,13 +37,7 @@ public:
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: operator[] with its parameter); the inline
 // members with their bodies as the template defines them
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
-    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
-};
+
 
 // src: PDB 1.10.155 (Find with its parameters): the index of the first item from the start index on that the functor
 // pairs with the value, or -1
@@ -140,13 +135,7 @@ public:
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: operator[] with its parameter); the inline
 // members with their bodies as the template defines them
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
-    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
-};
+
 
 // src: PDB 1.10.155 (Find with its parameters): the index of the first item from the start index on that the functor
 // pairs with the value, or -1

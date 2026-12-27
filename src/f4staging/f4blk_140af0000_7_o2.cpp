@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140af0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140af7020
 namespace f4m_140af7020 {
@@ -1013,20 +1015,17 @@ protected:
     unsigned capacity;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140af7d80
-void BSTArray<String, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_140af7d80::String, f4m_140af7d80::BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_140af7d80;
     String* item = static_cast<String*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++item)
         item->~String();
 }
-}   // namespace f4m_140af7d80
 
 // @f4 0x140af7e00
 namespace f4m_140af7e00 {

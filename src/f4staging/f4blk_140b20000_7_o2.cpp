@@ -250,8 +250,6 @@ public:
     static TESForm* GetFormByNumericID(uint32_t);
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BGSListForm : public TESForm {
 public:

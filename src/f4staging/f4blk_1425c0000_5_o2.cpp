@@ -4,6 +4,7 @@
 #define _VARIADIC_MAX 10
 #include "BSTArray.h"
 #include <functional>
+#include "BSTArray_inst.h"
 
 // @f4 0x1425c52e0
 namespace f4m_1425c52e0 {
@@ -183,9 +184,6 @@ bool FUN_142576fb0(void*, uint64_t, void*);
 void FUN_1425c31e0(uint64_t, const char*);
 void FUN_142597100(void*);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 namespace BSPlatform {
 

@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <type_traits>
+#include "BSTArray_inst.h"
 
 // @f4 0x1407ed0b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -47,23 +48,6 @@ public:
 class BGSStoryEventMember;
 class BGSStoryEvent;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    // src: PC_PDB_2019 0x1407edef0
-    unsigned int Add(T&& item)
-    {
-        unsigned int index;
-        T* entry;
-        {
-            BSTArrayAllocatorFunctor<Allocator> allocator(this);
-            index = this->AddUninitialized(allocator, this->capacity, sizeof(T));
-            entry = &static_cast<T*>(this->data)[index];
-        }
-        new (entry) T(item);
-        return index;
-    }
-};
 
 // src: PC_PDB_2019, registered event type and copy constructor.
 // Member names describe the event ID, member definitions, display name, and dispatch mode.

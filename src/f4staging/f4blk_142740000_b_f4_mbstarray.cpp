@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142740000_b_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14274b7a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -92,15 +94,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray();
-
-    unsigned int Add(const T& aItem);
-};
 
 // Scatter table (hash map) templates, as the game's symbol names spell them.
 template <class K, class V> struct BSTScatterTableDefaultKVStorage

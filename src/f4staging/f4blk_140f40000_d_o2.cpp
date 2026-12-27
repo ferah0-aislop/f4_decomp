@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140f4d090
 namespace f4m_140f4d090 {
@@ -202,11 +203,6 @@ struct CellAttachDetachEvent {
     EVENT_TYPE eType;
 };
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T const& operator[](uint32_t i) const { return static_cast<T const*>(data)[i]; }
-};
 class NavMeshInfoMap {
 public:
     const BSTArray<BSNavmeshInfo*>* FindNavMeshInfoForCell(TESObjectCELL* cell);
@@ -431,13 +427,6 @@ class BSNavmeshInfo;
 // One avoid node: a spot a navmesh's avoidance data keeps its agents away from.
 struct StaticAvoidNode {};
 
-// A dynamic array of T; CopyTo hands the elements to an array with another allocator.
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class U, class DestAlloc>
-    bool CopyTo(BSTArray<U, DestAlloc>& arDest) const;
-};
 
 // A dynamic array whose block goes away with it.
 template <class T>

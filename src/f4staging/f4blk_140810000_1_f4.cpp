@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140810000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140811490
 namespace f4m_140811490 {
@@ -269,36 +271,6 @@ public:
 	T* pObject;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	class iterator {
-	public:
-		iterator(T* ap) : p(ap) {}
-		T& operator*() const { return *p; }
-		T* operator->() const { return p; }
-		iterator& operator++() { ++p; return *this; }
-		bool operator!=(const iterator& o) const { return p != o.p; }
-		T* p;
-	};
-	class const_iterator {
-	public:
-		const_iterator(const T* ap) : p(ap) {}
-		const T& operator*() const { return *p; }
-		const T* operator->() const { return p; }
-		const_iterator& operator++() { ++p; return *this; }
-		bool operator!=(const const_iterator& o) const { return p != o.p; }
-		const T* p;
-	};
-
-	uint32_t QSize() const { return size; }
-	bool IsEmpty() const { return size == 0; }
-	iterator begin() { return iterator(IsEmpty() ? 0 : (T*)this->data); }
-	iterator end() { return iterator(IsEmpty() ? 0 : (T*)this->data + QSize()); }
-	const_iterator begin() const { return const_iterator(IsEmpty() ? 0 : (const T*)this->data); }
-	const_iterator end() const { return const_iterator(IsEmpty() ? 0 : (const T*)this->data + QSize()); }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
@@ -569,25 +541,6 @@ public:
 	T* pObject;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	class iterator {
-	public:
-		iterator(T* ap) : p(ap) {}
-		T& operator*() const { return *p; }
-		T* operator->() const { return p; }
-		iterator& operator++() { ++p; return *this; }
-		bool operator!=(const iterator& o) const { return p != o.p; }
-		T* p;
-	};
-
-	uint32_t QSize() const { return size; }
-	bool IsEmpty() const { return size == 0; }
-	iterator begin() { return iterator(IsEmpty() ? 0 : (T*)this->data); }
-	iterator end() { return iterator(IsEmpty() ? 0 : (T*)this->data + QSize()); }
-};
 
 template <class T, class P> class BSTSingletonSDM { char pad[8]; };
 struct BSTSingletonSDMOpStaticBuffer;
@@ -689,25 +642,6 @@ public:
 	T* pObject;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	class iterator {
-	public:
-		iterator(T* ap) : p(ap) {}
-		T& operator*() const { return *p; }
-		T* operator->() const { return p; }
-		iterator& operator++() { ++p; return *this; }
-		bool operator!=(const iterator& o) const { return p != o.p; }
-		T* p;
-	};
-
-	uint32_t QSize() const { return size; }
-	bool IsEmpty() const { return size == 0; }
-	iterator begin() { return iterator(IsEmpty() ? 0 : (T*)this->data); }
-	iterator end() { return iterator(IsEmpty() ? 0 : (T*)this->data + QSize()); }
-};
 
 // One synchronized character of an instance (0x150 bytes): only its reference handle and early-exit flag are known.
 struct SyncAnimCharacter_1408119e0
@@ -826,25 +760,6 @@ public:
 	T* pObject;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	class iterator {
-	public:
-		iterator(T* ap) : p(ap) {}
-		T& operator*() const { return *p; }
-		T* operator->() const { return p; }
-		iterator& operator++() { ++p; return *this; }
-		bool operator!=(const iterator& o) const { return p != o.p; }
-		T* p;
-	};
-
-	uint32_t QSize() const { return size; }
-	bool IsEmpty() const { return size == 0; }
-	iterator begin() { return iterator(IsEmpty() ? 0 : (T*)this->data); }
-	iterator end() { return iterator(IsEmpty() ? 0 : (T*)this->data + QSize()); }
-};
 
 template <class T, class P> class BSTSingletonSDM { char pad[8]; };
 struct BSTSingletonSDMOpStaticBuffer;
@@ -942,36 +857,6 @@ public:
 	T* pObject;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	class iterator {
-	public:
-		iterator(T* ap) : p(ap) {}
-		T& operator*() const { return *p; }
-		T* operator->() const { return p; }
-		iterator& operator++() { ++p; return *this; }
-		bool operator!=(const iterator& o) const { return p != o.p; }
-		T* p;
-	};
-	class const_iterator {
-	public:
-		const_iterator(const T* ap) : p(ap) {}
-		const T& operator*() const { return *p; }
-		const T* operator->() const { return p; }
-		const_iterator& operator++() { ++p; return *this; }
-		bool operator!=(const const_iterator& o) const { return p != o.p; }
-		const T* p;
-	};
-
-	uint32_t QSize() const { return size; }
-	bool IsEmpty() const { return size == 0; }
-	iterator begin() { return iterator(IsEmpty() ? 0 : (T*)this->data); }
-	iterator end() { return iterator(IsEmpty() ? 0 : (T*)this->data + QSize()); }
-	const_iterator begin() const { return const_iterator(IsEmpty() ? 0 : (const T*)this->data); }
-	const_iterator end() const { return const_iterator(IsEmpty() ? 0 : (const T*)this->data + QSize()); }
-};
 
 // The object the instance's lead pointer refers to: only its reference handle (+0x108) is known.
 struct SyncAnimLead_140811f00

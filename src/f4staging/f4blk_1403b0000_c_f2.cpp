@@ -11,6 +11,7 @@
 #include <math.h>
 #include <atomic>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1403bc730
 namespace f4m_1403bc730 {
@@ -139,9 +140,6 @@ public:
 };
 
 
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase {
-};
 
 struct BSTScatterTableDefaultKVStorage {};
 

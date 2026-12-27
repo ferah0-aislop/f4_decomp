@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1409ecab0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -60,14 +61,6 @@ public:
     unsigned int RemoveMod(const BGSMod::Attachment::Mod* apMod, unsigned char acIndex);
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t QSize() const { return size; }
-    const T* GetData() const { return static_cast<const T*>(this->data); }
-    const T& operator[](uint32_t index) const { return GetData()[index]; }
-};
 
 template <class T, class Allocator>
 void ClearArray(BSTArray<T*, Allocator>&, bool);

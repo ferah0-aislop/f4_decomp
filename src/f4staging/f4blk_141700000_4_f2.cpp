@@ -5,14 +5,11 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141704fc0
 namespace f4m_141704fc0 {
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 template <class First, class Second> struct BSTTuple;
 struct BSTObjectArenaScrapAlloc;

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140c76300
 namespace f4m_140c76300 {
@@ -150,12 +151,6 @@ class BSTSmartPointer {
     T* object;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class U>
-    uint32_t Add(U value);
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};

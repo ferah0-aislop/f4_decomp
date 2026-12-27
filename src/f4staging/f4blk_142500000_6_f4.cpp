@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "IMovementInterface.h"
 #include <xmmintrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x142506540
 namespace f4m_142506540 {
@@ -272,8 +273,6 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

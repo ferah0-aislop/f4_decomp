@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424df160
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -57,13 +58,6 @@ public:
 template <class T>
 class NiPointer;
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the index)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (class template BSScrapArray over BSTArray with the scrap allocator)
 template <class T>

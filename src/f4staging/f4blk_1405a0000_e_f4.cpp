@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405a0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -9,6 +10,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405ae800
 namespace f4m_1405ae800 {
@@ -393,27 +395,6 @@ public:
     static T& QInstance();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    class iterator {
-    public:
-        iterator(T* apItem) : pItem(apItem) {}
-        T& operator*() const { return *pItem; }
-        iterator& operator++()
-        {
-            ++pItem;
-            return *this;
-        }
-        bool operator!=(const iterator& arOther) const { return pItem != arOther.pItem; }
-
-        T* pItem;
-    };
-
-    bool QEmpty() const { return size == 0; }
-    iterator begin() { return iterator(QEmpty() ? 0 : static_cast<T*>(this->data)); }
-    iterator end() { return iterator(QEmpty() ? 0 : static_cast<T*>(this->data) + size); }
-};
 
 class TESDataHandler {
 public:

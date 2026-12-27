@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141cb99e0
 namespace f4m_141cb99e0 {
@@ -185,14 +186,6 @@ namespace BSTextureStreamer
     };
 }
 
-// src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>: the kit's allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    unsigned int QSize() const { return size; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 namespace BSTextureIndex
 {

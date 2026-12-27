@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140e88060
 namespace f4m_140e88060 {
@@ -636,8 +637,6 @@ uint32_t FindDwordKeyAt0Stride10(const BSTArrayHeapAllocator* entries, const uin
 
 // @f4 0x140e88f60
 namespace f4m_140e88f60 {
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct SubgraphIdentifier { size_t identifier; };
 

@@ -1,3 +1,4 @@
+#define BSTARRAY_DESTRUCTOR
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -18,6 +19,7 @@
 #include <math.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x140db1240 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and
@@ -226,63 +228,6 @@ protected:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class over the kit's allocator and base: the constructor, the destructor, begin, end,
-// operator[], AddUninitialized, Add, Clear with its parameter and the member template ForEach)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
-    BSTArrayConstIterator<T> end() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
-    }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-
-    unsigned int AddUninitialized()
-    {
-        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<TAllocator>(this), this->QAllocSize(), sizeof(T));
-    }
-
-    unsigned int Add(const T& arItem)
-    {
-        const unsigned int uiIndex = AddUninitialized();
-        if (uiIndex != 0xffffffff) new (&(*this)[uiIndex]) T(arItem);
-        return uiIndex;
-    }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-
-    template <class TFunctor>
-    BSContainer::ForEachResult ForEach(const TFunctor& arFunctor) const
-    {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (BSTArrayConstIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
-        {
-            eResult = arFunctor(*iter);
-            if (eResult != BSContainer::Continue) break;
-        }
-        return eResult;
-    }
-};
 
 // src: PDB 1.10.155 (members)
 template <class TEvent>

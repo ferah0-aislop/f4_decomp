@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140150000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140155280
 namespace f4m_140155280 {
@@ -192,23 +194,6 @@ struct BSTTuple {
     Second second;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* begin()
-    {
-        if (!size)
-            return 0;
-        return static_cast<T*>(data);
-    }
-
-    T* end()
-    {
-        if (!size)
-            return 0;
-        return static_cast<T*>(data) + size;
-    }
-};
 
 namespace BGSTypedFormValuePair {
 union SharedVal {
@@ -326,25 +311,6 @@ struct BSTTuple {
     Second second;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* begin()
-    {
-        T* result = 0;
-        if (size)
-            result = static_cast<T*>(data);
-        return result;
-    }
-
-    T* end()
-    {
-        T* result = 0;
-        if (size)
-            result = static_cast<T*>(data) + size;
-        return result;
-    }
-};
 
 namespace BGSTypedFormValuePair {
 union SharedVal {

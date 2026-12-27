@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <xmmintrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14128b450
 namespace f4m_14128b450 {
@@ -176,10 +177,6 @@ public:
 
 struct LoadedInventoryModel;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class BSInputEventUser
 {
@@ -642,13 +639,6 @@ public:
     static void AddTarget(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount>& arTarget) throw();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex) throw() {
-        return static_cast<T*>(this->data)[auiIndex];
-    }
-};
 
 struct LoadedInventoryModel {
     uint8_t pad00[0x10];

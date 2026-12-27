@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -15,6 +16,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // The audio manager's message pump: handles one queued sound message (51 kinds) on the audio thread and reports whether it
 // was processed, has to be queued again, or stops the thread.
@@ -137,36 +139,6 @@ namespace BSContainer
 enum ForEachResult { STOP = 0, CONTINUE = 1 };
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class iterator
-    {
-    public:
-        explicit iterator(T* apItem) : pItem(apItem) {}
-        T& operator*() const { return *pItem; }
-        iterator& operator++() { ++pItem; return *this; }
-        bool operator!=(const iterator& arOther) const { return pItem != arOther.pItem; }
-
-    private:
-        T* pItem;
-    };
-
-    BSTArray() {}
-    ~BSTArray() { Clear(); }
-
-    T* QItems() { return static_cast<T*>(this->QBuffer()); }
-    iterator begin() { return iterator(this->size == 0 ? 0 : QItems()); }
-    iterator end() { return iterator(this->size == 0 ? 0 : QItems() + this->size); }
-
-    void Clear()
-    {
-        if (this->QBuffer()) {
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-};
 
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {

@@ -7,6 +7,7 @@
 #include <DirectXMath.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1410b72a0
 namespace f4m_1410b72a0 {
@@ -160,10 +161,6 @@ public:
 
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSink
@@ -793,10 +790,6 @@ public:
 
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSink

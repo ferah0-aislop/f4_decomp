@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1406d6240
 namespace f4m_1406d6240 {
@@ -62,8 +63,6 @@ public:
     char field;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<unsigned, BSTArrayHeapAllocator> AvoidRefs;
 
 struct AvoidIterator {

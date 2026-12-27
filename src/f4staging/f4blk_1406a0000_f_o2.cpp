@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1406af110
 namespace f4m_1406af110 {
@@ -850,14 +851,6 @@ public:
     uint8_t unknown000[0x30];
 };
 
-template <class T, class Allocator>
-class BSTArray : protected Allocator, public BSTArrayBase
-{
-public:
-    const T* QBuffer() const { return static_cast<const T*>(this->data); }
-    const T& operator[](uint32_t index) const { return QBuffer()[index]; }
-    uint32_t QSize() const { return size; }
-};
 
 // src: PDB 1.10.155 (function template name)
 template <class T, class Allocator, class OtherAllocator>

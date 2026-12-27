@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1405f2030
 namespace f4m_1405f2030 {
@@ -298,12 +299,6 @@ void* FUN_1405f22c0(ArrayAllocator*, uint32_t count)
 namespace f4m_1405f2320 {
 // Inserts an index into a small scatter table: each slot holds (index << 16) | next, 0xFFFFFFFF marks a free slot.
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 
 class BGSBaseAlias
@@ -409,12 +404,6 @@ template bool AliasScatterTable::BaseInsert(unsigned int, const BSTArray<BGSBase
 namespace f4m_1405f2490 {
 // Inserts an index into a small scatter table: each slot holds (index << 16) | next, 0xFFFFFFFF marks a free slot.
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 
 class BGSQuestObjective
@@ -520,12 +509,6 @@ template bool ObjectiveScatterTable::BaseInsert(unsigned int, const BSTArray<BGS
 namespace f4m_1405f2600 {
 // Inserts an index into a small scatter table: each slot holds (index << 16) | next, 0xFFFFFFFF marks a free slot.
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 
 class TESQuestStage

@@ -7,6 +7,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1407072d0
 namespace f4m_1407072d0 {
@@ -511,12 +512,7 @@ void RunChildren(BGSProcedureTreeSimultaneousExecState* self, void* argument)
 // @f4 0x140707960
 namespace f4m_140707960 {
 // src: symbol map (BSTArray<T, Allocator>)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
-};
+
 
 class TESForm;
 class TESPackage;
@@ -762,11 +758,6 @@ void BGSProcedureTreeRandom::Process(BGSProcessContext& arContext) const
 namespace f4m_140707be0 {
 class BSFixedString;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 template <class T> inline void SwapElements(BSTArray<T>& arA, unsigned int a, unsigned int b) { T tmp = arA[a]; arA[a] = arA[b]; arA[b] = tmp; }
 typedef BSTArray<unsigned int> UIntArray;
 

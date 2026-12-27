@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14251c150
 namespace f4m_14251c150 {
@@ -387,11 +388,6 @@ public:
 
 extern "C" BSNavmeshInfoMap* DAT_145a05f90;
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(uint32_t count);
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
 
 class BSPathingLOSGridCell {
 public:

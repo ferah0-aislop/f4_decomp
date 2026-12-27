@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141cb5000
 namespace f4m_141cb5000 {
@@ -719,8 +720,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
     T* ptr;
 };
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 namespace BSGraphics {
 struct TextureHeader {

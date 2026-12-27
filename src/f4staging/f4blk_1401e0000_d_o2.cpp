@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -13,6 +14,7 @@
 #include <emmintrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1401ed020
 namespace f4m_1401ed020 {
@@ -102,20 +104,17 @@ public:
     };
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x1401ed100
-void BSTArray<VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator>::DestructItems(
+void BSTArray<f4m_1401ed100::VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator>::DestructItems(
     unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_1401ed100;
     VatsEffectTarget::GeometrySegmentState* next = static_cast<VatsEffectTarget::GeometrySegmentState*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         next->~GeometrySegmentState();
 }
-}   // namespace f4m_1401ed100
 
 // @f4 0x1401ed170
 namespace f4m_1401ed170 {

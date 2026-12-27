@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140530000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <type_traits>
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x14053f000
@@ -881,45 +883,7 @@ extern ConsoleLog* DAT_1458e0ae0;
 const char* BSstristr(const char* text, const char* search); // src: PC_PDB_2019 callee.
 
 // src: modding community (array layout).
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, private BSTArrayBase
-{
-public:
-    // src: reasoned name for traversal over the contiguous array.
-    class const_iterator
-    {
-    public:
-        explicit const_iterator(const T* current = nullptr) : current(current) {}
 
-        const T& operator*() const { return *current; }
-        bool operator!=(const const_iterator& other) const { return current != other.current; }
-
-        const_iterator& operator++()
-        {
-            ++current;
-            return *this;
-        }
-
-    private:
-        const T* current;
-    };
-
-    const_iterator begin() const
-    {
-        const T* first = nullptr;
-        if (size)
-            first = static_cast<const T*>(this->data);
-        return const_iterator(first);
-    }
-
-    const_iterator end() const
-    {
-        const T* last = nullptr;
-        if (size)
-            last = static_cast<const T*>(this->data) + size;
-        return const_iterator(last);
-    }
-};
 
 // src: modding community (event source layout).
 template <class Event>
@@ -1303,17 +1267,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A string from the global string pool.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 

@@ -1038,12 +1038,7 @@ public:
 // The engine's dynamic array: the allocator's block comes first, the element
 // count last. Only the element access this function makes is declared here; the
 // shared header owns the allocator and the count.
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
+
 
 // A pointer handle the caster keeps for its desired target.
 struct BSPointerHandle

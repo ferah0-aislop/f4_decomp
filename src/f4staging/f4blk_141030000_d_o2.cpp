@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141030000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
@@ -8,6 +9,7 @@
 #include <new>
 #include <intrin.h>
 #include <string.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x14103d030
@@ -513,19 +515,7 @@ private:
 };
 
 // src: PC_PDB_2019, ItemArray type in CombatEquipment.
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayConstIterator<T> begin() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? nullptr : static_cast<const T*>(this->data));
-    }
 
-    BSTArrayConstIterator<T> end() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? nullptr : static_cast<const T*>(this->data) + size);
-    }
-};
 
 // src: modding community, form and instance data of an inventory object.
 class BGSObjectInstance {
@@ -605,17 +595,6 @@ public:
     unsigned short slots;
 };
 
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T* begin() const {
-        if (!size) return 0;
-        return static_cast<const T*>(data);
-    }
-    const T* end() const {
-        if (!size) return 0;
-        return static_cast<const T*>(data) + size;
-    }
-};
 
 class CombatEquipment {
 public:

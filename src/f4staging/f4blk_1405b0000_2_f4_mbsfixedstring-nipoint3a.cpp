@@ -12,6 +12,7 @@
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405b2380
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -36,14 +37,6 @@ namespace BSCRC32
 }
 
 
-// src: PDB 1.10.155 (class template, operator[] and the members this function uses)
-template <class TElement, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-public:
-    TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(this->data)[auiIndex]; }
-    const TElement& operator[](unsigned int auiIndex) const { return static_cast<const TElement*>(this->data)[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (entry struct and the storage members at their offsets)
 template <class TMapKey, class TMapValue>

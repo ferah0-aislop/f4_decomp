@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424fa040
 namespace f4m_1424fa040 {
@@ -760,8 +761,6 @@ public:
     virtual void UnknownVirtual();
     volatile unsigned int m_uiRefCount;
 };
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<void*, BSTArrayHeapAllocator> NavArray;
 
 struct FieldsBase {

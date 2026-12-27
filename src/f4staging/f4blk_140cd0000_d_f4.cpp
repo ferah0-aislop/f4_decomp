@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140cdd070
 namespace f4m_140cdd070 {
@@ -153,8 +154,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 // Member names and element types of the helper structs below (not of BGSSaveLoadGame itself, whose names are the
 // PDB's) are guesses; sizes and offsets are the real ones.

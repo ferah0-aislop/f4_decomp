@@ -13,6 +13,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140bd4740
 namespace f4m_140bd4740 {
@@ -1203,13 +1204,6 @@ struct PotentialVATSTarget {
 };
 }
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template<class H, class F>
-    unsigned Add(H handle, F value);
-    T& operator[](unsigned i) { return static_cast<T*>(this->data)[i]; }
-};
 extern BSTArray<VATSMenuPrivate::PotentialVATSTarget, BSTArrayHeapAllocator> DAT_145a68fa8;
 
 struct VATSTargetLambda {

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1405f0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <string.h>
 #include "BSPointerHandle.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405f80a0
 namespace f4m_1405f80a0 {
@@ -306,27 +308,7 @@ struct BSTArrayConstIterator {
 };
 
 // src: PC_PDB_2019, linked alias value type
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayConstIterator<T> begin() const
-    {
-        BSTArrayConstIterator<T> iterator = { nullptr };
-        if (size) {
-            iterator.element = static_cast<const T*>(this->data);
-        }
-        return iterator;
-    }
 
-    BSTArrayConstIterator<T> end() const
-    {
-        BSTArrayConstIterator<T> iterator = { nullptr };
-        if (size) {
-            iterator.element = static_cast<const T*>(this->data) + size;
-        }
-        return iterator;
-    }
-};
 
 // src: PC_PDB_2019, linked alias map entry type
 typedef BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator> LinkedAliases;

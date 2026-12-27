@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141b7e0d0
 namespace f4m_141b7e0d0 {
@@ -113,13 +114,6 @@ void FUN_141b7e280(void* apA, void* apB, void* apC)
 
 // @f4 0x141b7e2a0
 namespace f4m_141b7e2a0 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 template<class T>
 struct ArrayQuickSortFunctor {
@@ -308,12 +302,7 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int GetSize() const { return size; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
-};
+
 
 // Binary search of a sorted array: the index of the value, or where it would go.
 template <class T, class Allocator>
@@ -553,15 +542,6 @@ namespace f4m_141b7e930 {
 // src: PC_PDB_2019 0x141b7e930
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t index) const
-    {
-        return static_cast<const T*>(data)[index];
-    }
-};
 
 // Index of arValue in the sorted array arArray, or -1 when it is absent.
 template <class T, class Allocator>
@@ -637,10 +617,6 @@ public:
     }
 };
 
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned i) { return static_cast<T*>(this->data)[i]; }
-};
 
 template<class T, class Allocator>
 // src: PC_PDB_2019 0x141b7ea70
@@ -965,12 +941,7 @@ public:
 };
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator> : Allocator, BSTArrayBase)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T* GetData() const { return static_cast<T*>(this->data); }
-};
+
 
 namespace BSResource
 {

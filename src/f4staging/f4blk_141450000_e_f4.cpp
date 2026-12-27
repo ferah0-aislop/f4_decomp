@@ -775,13 +775,6 @@ struct AutoMemContext
     int iOld;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(unsigned int auiSize);
-    T& operator[](unsigned int auiIndex) { return ((T*)this->data)[auiIndex]; }
-};
 
 namespace BSScript
 {

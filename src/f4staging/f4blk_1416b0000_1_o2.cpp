@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1416b12b0
 namespace f4m_1416b12b0 {
@@ -217,16 +218,6 @@ void AnimationStanceData::FUN_1416b1410(uint32_t auiFireLocationKey, const NiAVO
 
 // @f4 0x1416b1570
 namespace f4m_1416b1570 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	bool SetSize(unsigned int auiSize);
-
-	unsigned int GetSize() const { return size; }
-	T& operator[](unsigned int i) { return static_cast<T*>(this->data)[i]; }
-	const T& operator[](unsigned int i) const { return static_cast<T*>(this->data)[i]; }
-};
 
 template <class T1, class T2>
 struct BSTTuple

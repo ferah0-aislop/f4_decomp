@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1413a66d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -42,11 +43,6 @@ private:
     T* pCurrent;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

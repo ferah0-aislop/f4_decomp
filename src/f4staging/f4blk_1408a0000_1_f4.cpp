@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x1408a1210
@@ -224,16 +225,6 @@ public:
     uint8_t unknown038[0x8];
 };
 
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: QSize and operator[])
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    unsigned int QSize() const { return size; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    T* begin() { return static_cast<T*>(this->QBuffer()); }
-    T* end() { return static_cast<T*>(this->QBuffer()) + size; }
-};
 
 // src: PDB 1.10.155 (the event source: its lock and counters)
 class CombatEventSource

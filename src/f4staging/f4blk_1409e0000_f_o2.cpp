@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409e0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSTARRAY_ITERATORS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x1409ef090
@@ -1472,19 +1474,6 @@ public:
     }
 };
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    BSTArrayIterator<T> begin() {
-        return BSTArrayIterator<T>(empty() ? nullptr : static_cast<T*>(data));
-    }
-    BSTArrayIterator<T> end() {
-        return BSTArrayIterator<T>(empty() ? nullptr : static_cast<T*>(data) + size);
-    }
-
-    template<class U> unsigned Add(U item);
-};
 
 class BGSKeyword {
 public:

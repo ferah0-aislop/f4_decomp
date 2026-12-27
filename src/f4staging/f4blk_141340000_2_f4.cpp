@@ -10,6 +10,7 @@
 #include <new>
 #include <BSSpinLock.h>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1413423b0
 namespace f4m_1413423b0 {
@@ -319,8 +320,6 @@ struct BSTTuple {
     Second second;
 };
 
-template <class Element, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 namespace BSScript {
 class IProfilePolicy {

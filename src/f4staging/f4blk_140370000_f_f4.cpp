@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140370000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14037f800
 namespace f4m_14037f800 {
@@ -120,16 +122,6 @@ public:
     T* pEntry;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    T* GetData() const { return static_cast<T*>(this->data); }
-    iterator begin() { return iterator(size == 0 ? 0 : GetData()); }
-    iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
-};
 
 class TESDataHandler
 {

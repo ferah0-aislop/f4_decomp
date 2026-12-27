@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14127ae00
 namespace f4m_14127ae00 {
@@ -136,13 +137,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the array's layout: the allocator's block, then the element count; operator[])
-template <class T, class Storage>
-class BSTArray : protected Storage, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
-};
 
 // src: PDB 1.10.155 (member, Get)
 template <class T>

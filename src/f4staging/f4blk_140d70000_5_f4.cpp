@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140d75280
 namespace f4m_140d75280 {
@@ -164,8 +165,6 @@ public:
   bool FUN_1405a5690(PackageNS::CRIME_TYPE) const;
 };
 struct FACTION_RANK;
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraDataList;
 class BSExtraData {

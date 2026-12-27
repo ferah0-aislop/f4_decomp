@@ -387,12 +387,7 @@ void FUN_141b10fc0(BSTArrayBase* base);               // 0x141b10fc0
 void FUN_141b11250(BSTArrayHeapAllocator* allocator); // 0x141b11250
 
 // The engine's dynamic array of T.  src: RTTI (class key)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	BSTArray() {}                      // 0x141b10fd0
-	BSTArray(const BSTArray& other);   // 0x140a28840
-};
+
 
 // One directional hit indicator's data.
 struct HUDExplosiveIndicatorData;

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1411dc340
 namespace f4m_1411dc340 {
@@ -361,11 +362,6 @@ private:
     BGSSaveGameBuffer* buffer;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int i) const { return static_cast<const T*>(data)[i]; }
-};
 
 template <class Request>
 class CombatPathRequest {
@@ -544,8 +540,6 @@ public:
     long uiRefCount;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSPathingSolution : public BSIntrusiveRefCounted
 {

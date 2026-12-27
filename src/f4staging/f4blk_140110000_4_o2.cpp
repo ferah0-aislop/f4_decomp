@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140114ad0
 namespace f4m_140114ad0 {
@@ -93,8 +94,6 @@ namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 namespace BGSWaterCollisionManager { class AutoWater; class BGSWaterUpdateI; }
 
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>

@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x140c7b5e0
@@ -172,10 +173,6 @@ public:
     unsigned char cFormType;           // +1A
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator

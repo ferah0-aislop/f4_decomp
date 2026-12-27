@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -12,6 +13,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x1426e2b50 (function name, parameters and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -519,31 +521,6 @@ public:
     ~BSTHashMap() {}
 };
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the constructor, the destructor,
-// Clear with its parameter, and operator[])
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pItems = static_cast<T*>(this->QBuffer());
-        if (pItems)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiIndex = 0; uiIndex < uiCount; ++uiIndex)
-                pItems[uiIndex].~T();
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (class template, the base)
 template <class T>

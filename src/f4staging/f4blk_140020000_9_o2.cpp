@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140029010
 namespace f4m_140029010 {
@@ -504,18 +505,13 @@ public:
 
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
 
-    unsigned int Add(const T& aValue);
-};
-
+}
 // src: PC_PDB_2019 0x140029720
 template <>
-unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add(const BSPathingAvoidNode& aValue)
+unsigned int BSTArray<f4m_140029720::BSPathingAvoidNode, BSTArrayHeapAllocator>::Add(const f4m_140029720::BSPathingAvoidNode& aValue)
 {
+    using namespace f4m_140029720;
     unsigned int currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     unsigned int index = AddUninitialized(functor, currentCapacity, sizeof(BSPathingAvoidNode));
@@ -523,7 +519,6 @@ unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add(const BSPa
         new (static_cast<BSPathingAvoidNode*>(data) + index) BSPathingAvoidNode(aValue);
     return index;
 }
-}   // namespace f4m_140029720
 
 // @f4 0x1400297c0
 namespace f4m_1400297c0 {

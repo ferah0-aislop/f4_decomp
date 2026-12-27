@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141d72080
 namespace f4m_141d72080 {
@@ -516,10 +517,7 @@ class hkbnpPhysicsInterface;
 class bhkIWorldStepListener;
 
 // src: PC_PDB_2019, array specialization and member layout
-template <class T, class Allocator>
-class BSTArray : private Allocator, public BSTArrayBase
-{
-};
+
 
 class bhkWorld : public NiObject
 {

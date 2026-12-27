@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140b2a090
 namespace f4m_140b2a090 {
@@ -368,11 +369,7 @@ public:
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
-};
+
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {

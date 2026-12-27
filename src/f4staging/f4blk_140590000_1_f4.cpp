@@ -496,13 +496,6 @@ class TESQuest
 public:
     BSPointerHandle<TESObjectREFR> GetAliasedRef(unsigned int auiAliasID) const;   // src: PC_PDB_2019 0x1405dcf60
 };
-// src: PC_PDB_2019 (BSTArray<unsigned int,BSTArrayHeapAllocator>)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) const { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 // src: RTTI (Actor: TESObjectREFR at 0; its own virtual function answers slot FE)
 class Actor : public TESObjectREFR
@@ -788,13 +781,6 @@ class TESQuest
 {
 public:
     BSPointerHandle<TESObjectREFR> GetAliasedRef(unsigned int auiAliasID) const;   // src: PC_PDB_2019 0x1405dcf60
-};
-// src: PC_PDB_2019 (BSTArray<unsigned int,BSTArrayHeapAllocator>)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) const { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
 class BGSScenePhase;

@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include <type_traits>
+#include "BSTArray_inst.h"
 
 // @f4 0x140a90060
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -112,11 +114,9 @@ public:
 };
 extern void FUN_141b41e60(BSFixedString *);
 extern void FUN_140aa1470(void *, bool);
-template <class T, class A> class BSTArray : public A, public BSTArrayBase {
-public:
-  ~BSTArray();
-};
+}
 template <> inline BSTArray<BSFixedString, BSTArrayHeapAllocator>::~BSTArray() {
+    using namespace f4m_140a90060;
   BSFixedString *strings = static_cast<BSFixedString *>(data);
   if (strings) {
     unsigned count = size;
@@ -130,9 +130,11 @@ template <> inline BSTArray<BSFixedString, BSTArrayHeapAllocator>::~BSTArray() {
     size = 0;
   }
 }
-template <> inline BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::~BSTArray() {
+template <> inline BSTArray<f4m_140a90060::InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::~BSTArray() {
+    using namespace f4m_140a90060;
   FUN_140aa1470(this, true);
 }
+namespace f4m_140a90060 {
 class InventoryUserUIInterface {
 public:
   BSTEventSource<InvInterfaceStateChangeEvent> eventSource;

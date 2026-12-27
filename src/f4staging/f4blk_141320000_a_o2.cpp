@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14132a090
 namespace f4m_14132a090 {
@@ -137,14 +138,6 @@ private:
 };
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(unsigned int count);
-    T& operator[](unsigned int index) {
-        return static_cast<T*>(this->QBuffer())[index];
-    }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};

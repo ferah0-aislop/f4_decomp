@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x14076c3b0
@@ -238,13 +239,6 @@ struct BSTTuple
     T1 second; // 0x8
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class T0, class T1>
-    unsigned int Add(T0 aaFirst, T1 aaSecond); // src: PC_PDB_2019
-};
 
 // One loaded-cell table entry.  src: PDB 1.10.155
 struct LoadedCellEntry
@@ -421,8 +415,6 @@ public:
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class Event> class BSTEventSink {
 public:

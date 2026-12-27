@@ -6,6 +6,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405e5000
 namespace f4m_1405e5000 {
@@ -817,9 +818,7 @@ uint32_t FUN_1405e5c70(uint64_t* source, uint32_t scale, uint32_t count)
 namespace f4m_1405e5c90 {
 // BSTArray<T, Allocator>: the allocator's block members come first, the
 // element-count base second.  src: PDB 1.10.155
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
+
 
 namespace BSContainer {
 // src: PDB 1.10.155

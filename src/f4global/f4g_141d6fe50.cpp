@@ -3,6 +3,7 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -146,12 +147,6 @@ public:
     char cData[0x50];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex) { return ((T*)Allocator::data)[auiIndex]; }
-    bool SetSize(uint32_t auiSize);
-};
 
 extern const char DAT_142e3d8d8[21];   // "bhkNPCollisionObject"
 extern const char DAT_142e3d8f0[21];   // "bhknpCollisionObject"

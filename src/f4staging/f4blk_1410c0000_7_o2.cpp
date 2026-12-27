@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410c7030
 namespace f4m_1410c7030 {
@@ -37,12 +38,6 @@ namespace TupleUtils
 typedef BSTTuple<unsigned int, CombatBehaviorThread* > KnowledgeTuple;
 typedef TupleUtils::FirstObjectSortingFunctor<unsigned int, CombatBehaviorThread* > KnowledgeFunctor;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(Allocator::data)[auiIndex]; }
-};
 
 template <class T, class F, class Allocator, class K>
 unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
@@ -715,13 +710,7 @@ public:
 };
 
 // src: symbol map (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class A, class B>
-    uint32_t Add(A a, B b);
-};
+
 
 // src: symbol map (BSTSmallArray<T, N>)
 template <class T, uint32_t N>
@@ -1414,13 +1403,7 @@ public:
 };
 
 // src: symbol map (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class A, class B>
-    uint32_t Add(A a, B b);
-};
+
 
 // src: symbol map (BSTSmallArray<T, N>)
 template <class T, uint32_t N>
@@ -1635,13 +1618,7 @@ public:
 };
 
 // src: symbol map (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class A, class B>
-    uint32_t Add(A a, B b);
-};
+
 
 // src: symbol map (BSTSmallArray<T, N>)
 template <class T, uint32_t N>

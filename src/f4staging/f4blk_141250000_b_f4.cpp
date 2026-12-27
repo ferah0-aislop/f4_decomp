@@ -7,6 +7,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14125b230
 namespace f4m_14125b230 {
@@ -75,15 +76,7 @@ public:
 };
 
 // The engine's dynamic array, on the shared base types.
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int a_index)
-    {
-        return static_cast<T*>(this->data)[a_index];
-    }
-};
+
 
 // The user events of the game, as interned strings.
 namespace UserEvents

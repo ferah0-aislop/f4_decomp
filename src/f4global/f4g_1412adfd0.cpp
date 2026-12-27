@@ -4,6 +4,7 @@
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
 #include "Scaleform_GFx_Value.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 MessageBoxMenu::ShowMessage 0x1412adfd0 (MessageBoxMenu.obj)
 
@@ -128,15 +129,6 @@ protected:
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    unsigned int QSize() const { return this->size; }
-    bool QEmpty() const { return this->size == 0; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 namespace BSStringUtilities
 {

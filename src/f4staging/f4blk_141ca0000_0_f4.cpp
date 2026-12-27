@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141ca0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stddef.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141ca0550
 namespace f4m_141ca0550 {
@@ -66,17 +68,15 @@ protected:
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
 typedef BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry MaterialHandleEntry;
 
+}
 template <>
 // src: PC_PDB_2019 0x141ca0550
-void BSTArray<MaterialHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray<f4m_141ca0550::MaterialHandleEntry, f4m_141ca0550::BSTSmallArrayHeapAllocator<48> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
+    using namespace f4m_141ca0550;
     MaterialHandleEntry* items = static_cast<MaterialHandleEntry*>((capacity & 0x80000000u) ? static_cast<void*>(local) : heap);
     MaterialHandleEntry* item = items + aiStartIndex;
     if (aiCount) {
@@ -87,7 +87,6 @@ void BSTArray<MaterialHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructIte
         } while (--remaining);
     }
 }
-}   // namespace f4m_141ca0550
 
 // @f4 0x141ca0720
 namespace f4m_141ca0720 {

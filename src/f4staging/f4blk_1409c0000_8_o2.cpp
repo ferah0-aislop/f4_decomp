@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1409c0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
@@ -8,6 +9,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1409c8020
 namespace f4m_1409c8020 {
@@ -969,16 +971,6 @@ public:
     T& operator*() const { return *current; }
 };
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* GetData() { return static_cast<T*>(this->data); }
-    T& operator[](unsigned i) { return GetData()[i]; }
-    bool empty() const { return size == 0; }
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(empty() ? 0 : GetData()); }
-    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(empty() ? 0 : GetData() + size); }
-
-    void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany);
-};
 
 template <class T, class U> static __forceinline unsigned int FindIndex(BSTArray<T, BSTArrayHeapAllocator>& arr, U apItem) {
     unsigned int index = (unsigned int)-1;

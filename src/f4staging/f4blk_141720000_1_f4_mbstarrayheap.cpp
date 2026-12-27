@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141721b10
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -24,13 +25,6 @@ public:
 struct AnimVariableCacheInfo {
   BSFixedString variableName;
   hkbVariableValue *variableSlot;
-};
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  T &operator[](unsigned index) {
-    return static_cast<T *>(this->QBuffer())[index];
-  }
 };
 typedef BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator> VariableCache;
 typedef BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>

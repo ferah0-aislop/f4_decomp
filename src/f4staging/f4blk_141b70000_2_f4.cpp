@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141b70000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <type_traits>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141b72a50
 namespace f4m_141b72a50 {
@@ -130,42 +132,6 @@ private:
 }
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    class iterator {
-    public:
-        explicit iterator(T* item) : current(item) {}
-        T& operator*() const { return *current; }
-        bool operator!=(const iterator& other) const { return current != other.current; }
-        iterator& operator++()
-        {
-            ++current;
-            return *this;
-        }
-
-    private:
-        T* current;
-    };
-
-    iterator begin()
-    {
-        return iterator(!size ? nullptr : static_cast<T*>(this->data));
-    }
-
-    iterator end()
-    {
-        return iterator(!size ? nullptr : static_cast<T*>(this->data) + size);
-    }
-    void Clear(bool releaseStorage)
-    {
-        if (this->data) {
-            if (releaseStorage)
-                this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 template <class T, class Allocator>
 void ClearArray(BSTArray<T*, Allocator>& array, bool releaseStorage);

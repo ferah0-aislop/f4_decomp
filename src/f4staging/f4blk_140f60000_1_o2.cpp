@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x140f61050
@@ -719,15 +720,7 @@ public:
 };
 
 // The engine's dynamic array over a heap block: data at 0, capacity at 8, size at 0x10.
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex)
-    {
-        return reinterpret_cast<T*>(data)[auiIndex];
-    }
-};
+
 
 // A binary heap over BSTArray, ordered by its Compare base.  src: PC_PDB_2019 0x140f61960
 template <class T, class Compare, class Allocator>
@@ -1052,10 +1045,7 @@ class ActorKnowledgeCompare
 };
 
 // BSTArray<T,TAllocator>: the heap block, then the element count.  src: PDB 1.10.155
-template <class T, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-};
+
 
 // BSTBinaryHeap<T,TCompare,TAllocator>: a comparer and the heap's array.  src: PDB 1.10.155
 template <class T, class TCompare, class TAllocator>

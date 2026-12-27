@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140830000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140831010
 namespace f4m_140831010 {
@@ -997,25 +999,7 @@ private:
 };
 
 // src: PC_PDB_2019 array instantiations and shared allocator and count layouts.
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayConstIterator<T> begin() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? nullptr : static_cast<const T*>(this->data));
-    }
 
-    BSTArrayConstIterator<T> end() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? nullptr : static_cast<const T*>(this->data) + size);
-    }
-
-    const T& operator[](uint32_t index) const
-    {
-        return static_cast<const T*>(this->data)[index];
-    }
-
-};
 
 // src: PC_PDB_2019 scrap array instantiations.
 template <class T>

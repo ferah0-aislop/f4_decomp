@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140ce9d60
 namespace f4m_140ce9d60 {
@@ -23,7 +24,6 @@ public:BGSSaveGameBuffer();virtual ~BGSSaveGameBuffer();
   }else SaveDataEndian(data,bytes,sizeof(int),metadata);
  }protected:void ExpandBuffer(unsigned);
 };
-template<class T,class A=BSTArrayHeapAllocator>class BSTArray:public A,public BSTArrayBase {public:const T&operator[](unsigned i)const{return static_cast<const T*>(this->data)[i];}};
 class BGSSaveLoadHistory {BSTArray<char*> Notes;public:void Save(BGSSaveLoadFile*);};
 // src: PC_PDB_2019 0x140ce9d60
 void BGSSaveLoadHistory::Save(BGSSaveLoadFile*apFile){

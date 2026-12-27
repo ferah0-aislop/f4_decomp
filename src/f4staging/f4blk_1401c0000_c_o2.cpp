@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401c0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -10,6 +11,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1401cc0a0
 namespace f4m_1401cc0a0 {
@@ -1043,16 +1045,6 @@ public:
     T* pEntry;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    T* GetData() const { return static_cast<T*>(this->data); }
-    iterator begin() { return iterator(size == 0 ? 0 : GetData()); }
-    iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
-};
 
 extern BSFixedString DAT_1458d4c00; // MSParticleRootName
 extern BSFixedString DAT_145c0a080; // BSPositionData extra-data name

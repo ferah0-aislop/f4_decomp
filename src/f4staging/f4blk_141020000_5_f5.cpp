@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141025c00
 namespace f4m_141025c00 {
@@ -65,10 +66,7 @@ class BSPathingLOSGridMap;
 class TESForm;
 
 // The engine's array template (no members are used here).
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
+
 
 
 // src: PC_PDB_2019 (class BGSWorldLocation, 24 bytes)

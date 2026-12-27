@@ -5,6 +5,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14286f060
 namespace f4m_14286f060 {
@@ -331,12 +332,7 @@ struct MemoryContextScope
 };
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>, the members used here)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-};
+
 
 class NiAVObject;
 class NiCamera;
@@ -540,12 +536,7 @@ struct MemoryContextScope
 };
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>, the members used here)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-};
+
 
 class NiAVObject;
 class NiCamera;

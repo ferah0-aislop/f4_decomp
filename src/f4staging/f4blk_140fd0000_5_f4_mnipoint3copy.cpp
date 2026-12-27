@@ -9,6 +9,7 @@
 #include <math.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140fd55f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -338,10 +339,6 @@ public:
     virtual ~BSTEventSink();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSource

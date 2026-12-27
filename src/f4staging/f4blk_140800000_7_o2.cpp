@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140807000
 namespace f4m_140807000 {
@@ -676,15 +677,7 @@ public:
 static_assert(sizeof(CachedRaycastData) == 40, "Cached raycast entry size");
 
 // src: PC_PDB_2019 0x140809610
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t index) const
-    {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
+
 
 class hkbCharacter;
 struct BSTDefaultScatterTable;

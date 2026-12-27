@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141325020
 namespace f4m_141325020 {
@@ -960,10 +961,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T, class RefManager>
 class BSTSmartPointer

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14251c400
 namespace f4m_14251c400 {
@@ -21,11 +22,6 @@ private:
     T* pointer;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const { return static_cast<const T*>(data)[index]; }
-};
 
 class BSNavmesh {
 public:
@@ -151,25 +147,7 @@ public:
 };
 
 // A dynamic array.  src: PC_PDB_2019
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    // src: PC_PDB_2019 0x14251f360 (for T = char)
-    bool SetSize(uint32_t newSize);
 
-    void Clear(bool freeMemory)
-    {
-        if (this->data) {
-            if (freeMemory) {
-                this->Deallocate();
-            }
-            size = 0;
-        }
-    }
-
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 // A navigation mesh.  src: RTTI
 class BSNavmesh : public BSIntrusiveRefCounted {
@@ -378,11 +356,6 @@ bool BSPathingLOSGrid::SetLocationSeen(const BSPathingLocation& location, bool s
 
 // @f4 0x14251ca80
 namespace f4m_14251ca80 {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 struct BSIntrusiveRefCounted {
     long refCount;

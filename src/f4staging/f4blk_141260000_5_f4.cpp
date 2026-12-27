@@ -10,6 +10,7 @@
 #include "TESFileContainer.h"
 #include "Setting.h"
 #include <memory>
+#include "BSTArray_inst.h"
 
 // @f4 0x141265010
 namespace f4m_141265010 {
@@ -611,10 +612,7 @@ public:
 extern NiPointer<PlayerCharacter> DAT_145aa4388;
 
 // src: PDB 1.10.155 (class template over the shared allocator and base)
-template <class Elem, class Store>
-class BSTArray : protected Store, public BSTArrayBase
-{
-};
+
 
 // src: PDB 1.10.155 (class, members; the base is one gap)
 class InventoryUserUIInterface

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140da2800
 namespace f4m_140da2800 {
@@ -16,8 +17,6 @@ public:
   ReactionList reaction;
 };
 struct FACTION_RANK;
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraDataList;
 class BSExtraData {
@@ -148,8 +147,6 @@ extern "C" void FUN_141b10d00(BSTArrayBase* array);
 extern "C" void FUN_141b10fc0(BSTArrayBase* array);
 extern "C" void FUN_1405a5710(TESFaction* faction, int amount);
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, private BSTArrayBase {};
 
 class BSTSmallArrayHeapAllocatorCore {
 protected:
@@ -300,8 +297,6 @@ extern "C" void FUN_141b10d00(BSTArrayBase* array);
 extern "C" void FUN_141b10fc0(BSTArrayBase* array);
 extern "C" void FUN_1405a5750(TESFaction* faction, int amount);
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, private BSTArrayBase {};
 
 class BSTSmallArrayHeapAllocatorCore {
 protected:

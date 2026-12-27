@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14067d160
 namespace f4m_14067d160 {
@@ -285,17 +287,15 @@ protected:
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
 typedef BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2>::HandleEntry FaceGenTRIHandleEntry;
 
+}
 template <>
 // src: PC_PDB_2019 0x14067de70
-void BSTArray<FaceGenTRIHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray<f4m_14067de70::FaceGenTRIHandleEntry, f4m_14067de70::BSTSmallArrayHeapAllocator<48> >::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
+    using namespace f4m_14067de70;
     FaceGenTRIHandleEntry* items = static_cast<FaceGenTRIHandleEntry*>((capacity & 0x80000000u) ? static_cast<void*>(local) : heap);
     FaceGenTRIHandleEntry* item = items + aiStartIndex;
     if (aiCount) {
@@ -306,4 +306,3 @@ void BSTArray<FaceGenTRIHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructI
         } while (--remaining);
     }
 }
-}   // namespace f4m_14067de70

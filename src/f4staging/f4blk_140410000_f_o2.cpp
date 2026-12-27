@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140410000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdlib.h>
@@ -1432,25 +1433,6 @@ public:
     BGSInventoryList* pInventoryList;        // +F8
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    struct iterator {
-        iterator(T* apCurrent) : pCurrent(apCurrent) {}
-        T& operator*() const { return *pCurrent; }
-        iterator& operator++()
-        {
-            ++pCurrent;
-            return *this;
-        }
-        bool operator!=(const iterator& arOther) const { return pCurrent != arOther.pCurrent; }
-        T* pCurrent;
-    };
-
-    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(Allocator::data)); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(Allocator::data) + size); }
-};
 
 // The lambda's captures (all by reference)
 struct CountItemsInListFunctor

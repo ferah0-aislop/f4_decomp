@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <float.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141266fb0
 namespace f4m_141266fb0 {
@@ -25,13 +26,7 @@ namespace BSContainer {
 class ScrapHeap;
 
 // The engine's array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    unsigned int Add(const T& item);
-    T& operator[](unsigned int index) { return static_cast<T*>(Allocator::data)[index]; }
-};
+
 // A BSTArray in scrap memory.  src: PC_PDB_2019 (class name)
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

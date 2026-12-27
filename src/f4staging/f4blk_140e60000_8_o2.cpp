@@ -393,13 +393,6 @@ struct BSTTuple
     T2 second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t QSize() const { return size; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 typedef BSTTuple<unsigned int, NiPointer<ActorKnowledge> > ActorKnowledgeEntry;
 

@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14275e1b0
 namespace f4m_14275e1b0 {
@@ -57,13 +58,6 @@ public:
     T* pObject;
 };
 
-// src: modding community (BSTArray over an allocator and the shared base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t Add(const T& arItem);
-};
 
 namespace BSScript
 {

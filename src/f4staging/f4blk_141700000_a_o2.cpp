@@ -7,6 +7,7 @@
 #include <string.h>
 #include <new>
 #include "havok_base.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14170a090
 namespace f4m_14170a090 {
@@ -306,9 +307,6 @@ void FUN_14170a450(CountedList* list, void* key) {
 namespace f4m_14170a4d0 {
 struct BSBoneLODSetting;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 template <class T>
 struct ArrayQuickSortFunctor {

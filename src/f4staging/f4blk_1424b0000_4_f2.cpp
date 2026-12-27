@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1424b4a60
 namespace f4m_1424b4a60 {
@@ -46,11 +47,6 @@ public:
                                          const NiPoint3& end, NiPoint3* point);
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](size_t index) const { return static_cast<const T*>(data)[index]; }
-};
 
 class BSNavmesh {
 public:

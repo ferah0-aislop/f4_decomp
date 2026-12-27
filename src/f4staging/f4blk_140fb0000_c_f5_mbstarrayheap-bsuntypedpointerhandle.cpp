@@ -18,6 +18,7 @@
 #include "BSPointerHandle.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x140fbcf20
@@ -198,15 +199,6 @@ public:
     BSPointerHandleSmartPointer() {}
 };
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: operator[]; the size, 0x18): a
-// private stand-in for the flag-only BSTArray instance header, which declares no members
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
-    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
-};
 
 // src: PDB 1.10.155 (class template BSTEventSource, members mLock, pSinksA, pPendingRegistersA,
 // pPendingUnregistersA and cNotifying; the size, 0x58): a private stand-in for the flag-only

@@ -3,13 +3,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140d7ef90
 namespace f4m_140d7ef90 {
 class TESFaction;
 struct FACTION_RANK;
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraDataList;
 class BSExtraData {

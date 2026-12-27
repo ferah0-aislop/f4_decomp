@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142569090
 namespace f4m_142569090 {
@@ -58,8 +59,6 @@ public:
     void* uiUnknown08; // meaning unknown
 };
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSPathingCell;
 class BSNavmeshInfo;

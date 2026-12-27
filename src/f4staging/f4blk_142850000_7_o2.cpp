@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1428570d0
 namespace f4m_1428570d0 {
@@ -950,12 +951,6 @@ public:
     void* m_scrapHeap;
     void* data;
     unsigned int capacity;
-};
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int i) const { return static_cast<const T*>(this->data)[i]; }
 };
 template<class T, class Compare, class Allocator, class Value>
 unsigned int FindFirstGreaterThanSorted(const BSTArray<T, Allocator>&, const Value&, Compare&);

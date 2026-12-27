@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <limits.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1400fccb0
 namespace f4m_1400fccb0 {
@@ -44,22 +45,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: Clear and its parameter); an array of plain
-// elements lets go of its block and empties itself, as the game's own copies of Clear do (0x141439fc0)
-template <class T, class BlockAllocator>
-class BSTArray : public BlockAllocator, public BSTArrayBase
-{
-public:
-    void Clear(bool abFreeMemory)
-    {
-        if (this->data)
-        {
-            if (abFreeMemory)
-                this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 // src: PDB 1.10.155 (members)
 template <class FirstType, class SecondType>

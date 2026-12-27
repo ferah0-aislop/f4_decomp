@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400301a0
 namespace f4m_1400301a0 {
@@ -127,13 +128,6 @@ public:
     char unk000[0x200];
 };
 
-// src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int i) { return static_cast<T*>(this->data)[i]; }
-};
 
 // src: PC_PDB_2019
 class BGSAnimationSubGraphDataSingleton

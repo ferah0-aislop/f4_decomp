@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14074f3c0
 namespace f4m_14074f3c0 {
@@ -44,8 +45,6 @@ private:
 
 class NavMeshInfo : public BSNavmeshInfo {};
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSNavmeshInfoMap {
 public:

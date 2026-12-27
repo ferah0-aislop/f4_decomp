@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1411e0000_3_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1411e3cf0
 namespace f4m_1411e3cf0 {
@@ -15,7 +17,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator> class BSTArray;
 class BSNavmeshInfo;
 class BSPathingCell;
 
@@ -63,15 +64,6 @@ public:
     const T* pEntry;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef BSTArrayConstIterator<T> const_iterator;
-
-    const T* GetData() const { return static_cast<const T*>(this->data); }
-    const_iterator begin() const { return const_iterator(size == 0 ? 0 : GetData()); }
-    const_iterator end() const { return const_iterator(size == 0 ? 0 : GetData() + size); }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};

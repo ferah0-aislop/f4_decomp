@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141cf0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141cf3170
 namespace f4m_141cf3170 {
@@ -69,21 +71,18 @@ public:
     NiFrustumPlanes() : m_uiActivePlanes(63), m_uiBaseActivePlanes(63) {}
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x141cf31e0
-void BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::ConstructDefaultItems(
+void BSTArray<f4m_141cf31e0::NiFrustumPlanes, BSTArrayHeapAllocator>::ConstructDefaultItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_141cf31e0;
     NiFrustumPlanes* next = static_cast<NiFrustumPlanes*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) NiFrustumPlanes;
 }
-}   // namespace f4m_141cf31e0
 
 // @f4 0x141cf3250
 namespace f4m_141cf3250 {

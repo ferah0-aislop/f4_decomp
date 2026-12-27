@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141ce81c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -49,13 +50,6 @@ namespace BSTextureArray
     };
 }
 
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() {}
-};
 
 template <class T0, class T1>
 struct BSTSDMTraits

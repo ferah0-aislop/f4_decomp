@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140148170
 namespace f4m_140148170 {
@@ -152,18 +153,6 @@ struct FACTION_RANK {
     signed char rank;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class U, class OtherAllocator>
-    bool CopyTo(BSTArray<U, OtherAllocator>& destination) const;
-
-    void Clear()
-    {
-        if (this->data)
-            this->size = 0;
-    }
-};
 
 class TESActorBaseData : public BaseFormComponent {
 public:

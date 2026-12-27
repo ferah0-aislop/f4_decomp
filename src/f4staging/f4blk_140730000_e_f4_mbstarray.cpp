@@ -1,27 +1,16 @@
 // src/f4staging/f4blk_140730000_e_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14073ee00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_14073ee00 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (this->data) {
-            this->Deallocate();
-            size = 0;
-        }
-    }
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c40000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -279,32 +280,6 @@ public:
     const T* pCurrent;
 };
 
-// The engine's dynamic array.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayConstIterator<T> begin() const
-    {
-        const T* first;
-        if (size == 0) {
-            first = nullptr;
-        } else {
-            first = static_cast<const T*>(data);
-        }
-        return BSTArrayConstIterator<T>(first);
-    }
-
-    BSTArrayConstIterator<T> end() const
-    {
-        const T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<const T*>(data) + size;
-        }
-        return BSTArrayConstIterator<T>(last);
-    }
-};
 
 namespace Workshop {
 // Sent when workshop mode starts or ends.  src: PC_PDB_2019 Workshop::WorkshopModeEvent

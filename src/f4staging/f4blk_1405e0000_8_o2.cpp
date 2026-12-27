@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405e8140
 namespace f4m_1405e8140 {
@@ -1509,13 +1510,7 @@ template <class T0, class T1> class BSPointerHandle : public T1
 };
 
 // BSTArray<T, Allocator>: BSTArray_inst.h has the layout only; these are the two accessors this unit inlines
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) const { return ((T*)this->data)[auiIndex]; }
-    uint32_t GetSize() const { return this->size; }
-};
+
 
 // BSTSmallArrayHeapAllocator<Size>: BSTSmallArrayHeapAllocator_4.h has the bytes only. The top bit of the first word is
 // set while the elements live in the buffer behind it, and clear while they live in a heap block.

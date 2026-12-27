@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141410000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14141d0e0
 namespace f4m_14141d0e0 {
@@ -815,30 +817,7 @@ public:
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 BGSListForm (field type)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    Unknown14141d8c0Iterator<T> begin()
-    {
-        T* first;
-        if (size == 0) {
-            first = nullptr;
-        } else {
-            first = static_cast<T*>(this->data);
-        }
-        return Unknown14141d8c0Iterator<T>(first);
-    }
-    Unknown14141d8c0Iterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(this->data) + size;
-        }
-        return Unknown14141d8c0Iterator<T>(last);
-    }
-};
+
 
 // A BSScrapArray<TESForm*>.
 class Unknown14141d8c0FormArray : public BSScrapArrayAllocator, public BSTArrayBase {

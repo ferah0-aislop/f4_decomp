@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140b010a0
 namespace f4m_140b010a0 {
@@ -647,14 +648,6 @@ bool FUN_140b01730()
 
 // @f4 0x140b01750
 namespace f4m_140b01750 {
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(Allocator::data)[auiIndex]; }
-};
 
 // src: PC_PDB_2019 (ArrayQuickSortFunctor<T>: orders by operator< and operator>)
 template <class T>
@@ -1133,12 +1126,6 @@ namespace f4m_140b01e70 {
 
 class TESBoundObject;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::data)[aiIndex]; }
-    const T& operator[](uint32_t aiIndex) const { return static_cast<const T*>(Allocator::data)[aiIndex]; }
-};
 
 template <class T>
 struct ArrayQuickSortFunctor {

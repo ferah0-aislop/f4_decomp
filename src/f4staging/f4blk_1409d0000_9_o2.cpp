@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x1409d9010
@@ -553,9 +554,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 class BaseFormComponent {
 public:
@@ -1243,9 +1241,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 class BaseFormComponent {
 public:

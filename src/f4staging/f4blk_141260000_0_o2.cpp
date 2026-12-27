@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141260080
 namespace f4m_141260080 {
@@ -391,13 +392,6 @@ uint32_t FindFirstGreaterEqualSorted<RefHandle, ArrayQuickSortFunctor<RefHandle>
 
 // @f4 0x1412605b0
 namespace f4m_1412605b0 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 template<class T>
 struct ArrayQuickSortFunctor {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141600000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14160c050
 namespace f4m_14160c050 {
@@ -984,22 +986,19 @@ public:
     BSTObjectArena() : head(0), next(&head), tail(0), free(0), end(0), begin(0), size(0) {}
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> StringArena;
 
+}
 template<>
 // src: PC_PDB_2019 0x14160cdf0
-void BSTArray<StringArena, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_14160cdf0::StringArena, f4m_14160cdf0::BSScrapArrayAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_14160cdf0;
     StringArena* next = static_cast<StringArena*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) StringArena;
 }
-}   // namespace f4m_14160cdf0
 
 // @f4 0x14160ce60
 namespace f4m_14160ce60 {

@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_141090000_5_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141095360
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -36,20 +38,6 @@ struct BSAutoLockReadLockPolicy
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	BSTArray() {}
-	~BSTArray()
-	{
-		if (Allocator::data)
-		{
-			Allocator::Deallocate();
-			size = 0;
-		}
-	}
-};
 
 template <class T>
 class BSScrapArray;
@@ -258,20 +246,6 @@ inline MemoryManager& GetMemoryManager_141095580()
 	return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	BSTArray() {}
-	~BSTArray()
-	{
-		if (Allocator::data)
-		{
-			Allocator::Deallocate();
-			size = 0;
-		}
-	}
-};
 
 template <class T>
 class BSScrapArray;
@@ -519,20 +493,6 @@ inline MemoryManager& GetMemoryManager_141095580()
 	return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	BSTArray() {}
-	~BSTArray()
-	{
-		if (Allocator::data)
-		{
-			Allocator::Deallocate();
-			size = 0;
-		}
-	}
-};
 
 template <class T>
 class BSScrapArray;
@@ -825,20 +785,6 @@ inline MemoryManager& GetMemoryManager_141095580()
 	return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	BSTArray() {}
-	~BSTArray()
-	{
-		if (Allocator::data)
-		{
-			Allocator::Deallocate();
-			size = 0;
-		}
-	}
-};
 
 template <class T>
 class BSScrapArray;

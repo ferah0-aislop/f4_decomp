@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f5d220
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -101,10 +102,6 @@ struct InitializedSpinLock : BSSpinLock
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 extern long DAT_145c08e70;   // NiRefObject::ms_uiObjects
 

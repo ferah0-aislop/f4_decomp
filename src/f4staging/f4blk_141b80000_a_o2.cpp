@@ -484,11 +484,6 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned index) { return static_cast<T*>(this->data)[index]; }
-};
 
 namespace BSResource {
 class AsyncStream;

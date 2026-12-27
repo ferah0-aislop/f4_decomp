@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140bb20d0
 namespace f4m_140bb20d0 {
@@ -271,13 +272,6 @@ struct BSTTuple {
     Second second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 namespace TupleUtils {
 // Orders tuples by their first member.

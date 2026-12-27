@@ -7,6 +7,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14049b0d0
 namespace f4m_14049b0d0 {
@@ -372,9 +373,6 @@ public:
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 namespace BSContainer {
     enum ForEachResult { kForEachResult_Stop = 0, kForEachResult_Continue = 1 };

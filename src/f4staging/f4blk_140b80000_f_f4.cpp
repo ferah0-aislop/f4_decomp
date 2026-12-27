@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140b8f220
 namespace f4m_140b8f220 {
@@ -125,7 +126,6 @@ public:
     TBO_InstanceData* instance;
     ~BGSObjectInstance() { TBO_InstanceData* data = instance; if (data && !_InterlockedDecrement(&data->refCount)) delete data; }
 };
-template<class T,class Alloc> class BSTArray : public Alloc, public BSTArrayBase {};
 void FUN_141b10d00(BSTArrayBase*);
 void FUN_141b10fc0(BSTArrayBase*);
 class BSTSmallArrayHeapAllocatorCore {

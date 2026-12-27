@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140050000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14005d190
 #pragma push_macro("NIOBJ_VSLOT")
@@ -107,25 +109,6 @@ public:
     T* pItem;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-    iterator begin() { return iterator(!size ? 0 : (T*)this->data); }
-    iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
-    void clear()
-    {
-        if (this->data)
-        {
-            T* p = (T*)this->data;
-            const uint32_t uiCount = size;
-            for (uint32_t i = 0; i < uiCount; ++i, ++p)
-                p->~T();
-            size = 0;
-        }
-    }
-};
 
 typedef BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> CollisionArray_14005d190;
 

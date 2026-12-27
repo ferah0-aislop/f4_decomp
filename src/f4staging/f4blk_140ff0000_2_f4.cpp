@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140ff2140
 namespace f4m_140ff2140 {
@@ -358,8 +359,6 @@ public:
 class CombatController;
 class CombatArea;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
 {
@@ -958,8 +957,6 @@ public:
 class CombatController;
 class CombatArea;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
 {

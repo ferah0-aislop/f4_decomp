@@ -7,6 +7,7 @@
 #include <new>
 #include <intrin.h>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1426e7070
 namespace f4m_1426e7070 {
@@ -151,17 +152,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 namespace BSScript {
 // A script bound to an object.  src: modding community (Buffout 4 PDB, name)
@@ -287,17 +278,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A store that script data is written to.  src: modding community (Buffout 4 PDB, name)
 class BSStorage;

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140d40000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140d4c030
 namespace f4m_140d4c030 {
@@ -392,22 +394,19 @@ public:
     };
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140d4cbb0
-void BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256> >::DestructItems(
+void BSTArray<f4m_140d4cbb0::MovementControllerActiveSetDescription::Description, f4m_140d4cbb0::BSTSmallArrayHeapAllocator<256> >::DestructItems(
     unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_140d4cbb0;
     typedef MovementControllerActiveSetDescription::Description Item;
     void* storage = capacityAndFlags & 0x80000000u ? local : heap;
     Item* first = static_cast<Item*>(storage) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~Item();
 }
-}   // namespace f4m_140d4cbb0
 
 // @f4 0x140d4cc10
 namespace f4m_140d4cc10 {
@@ -440,22 +439,19 @@ public:
     };
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140d4cc10
-void BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024> >::DestructItems(
+void BSTArray<f4m_140d4cc10::MovementControllerActiveSetDescription::Description, f4m_140d4cc10::BSTSmallArrayHeapAllocator<1024> >::DestructItems(
     unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_140d4cc10;
     typedef MovementControllerActiveSetDescription::Description Item;
     void* storage = capacityAndFlags & 0x80000000u ? local : heap;
     Item* first = static_cast<Item*>(storage) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~Item();
 }
-}   // namespace f4m_140d4cc10
 
 // @f4 0x140d4cc70
 namespace f4m_140d4cc70 {
@@ -627,21 +623,18 @@ public:
     };
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140d4ce00
-void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_140d4ce00::HelpMessageManager::Data, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_140d4ce00;
     typedef HelpMessageManager::Data Item;
     Item* first = static_cast<Item*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~Item();
 }
-}   // namespace f4m_140d4ce00
 
 // @f4 0x140d4ce70
 namespace f4m_140d4ce70 {

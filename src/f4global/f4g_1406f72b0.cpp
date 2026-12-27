@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
+#include "BSTArray_inst.h"
 // src: PC_PDB_2019 0x1406f72b0 (function name, parameter names and locals)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 namespace BGSSandbox
@@ -219,15 +220,6 @@ class TESFurniture : public TESBoundObject
 public:
     bool ShouldPrioritizeForMultiActorUse(Actor& arActor, TESObjectREFR& arRef);
     uint8_t unknown068[0x138];
-};
-// src: PDB 1.10.155 (base, operator[] and QSize with their parameters)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    unsigned int QSize() const { return size; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
 };
 // src: PDB 1.10.155 (virtual slots 1 to 10 in the PDB's order)
 class IAIWorldLocation

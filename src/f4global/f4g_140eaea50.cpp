@@ -25,6 +25,7 @@
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
 #include "OBJ_REFR.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x140eaea50 (function name, parameters and locals)
 
@@ -665,13 +666,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arspObject);
 };
 
-template <class T, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-public:
-    template <class TItem>
-    uint32_t Add(TItem aItem);
-};
 
 struct PickRefStateChangedEvent
 {

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f14060
 namespace f4m_140f14060 {
@@ -669,11 +670,6 @@ namespace f4m_140f14a00 {
 
 class Actor;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::data)[aiIndex]; }
-};
 
 template <class T1, class T2>
 struct BSTTuple {

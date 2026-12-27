@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1426fd360
 namespace f4m_1426fd360 {
@@ -131,12 +132,6 @@ inline const BSFixedString& BSShaderDataEmptyPath()
     return empty;
 }
 
-template<class T, class Alloc>
-class BSTArray : public Alloc, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
-};
 
 template<class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1406a0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1406a2040
 namespace f4m_1406a2040 {
@@ -114,20 +116,6 @@ private:
     T* item; // src: reasoned name for the element being visited
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase // src: PC_PDB_2019 0x1400a3b90
-{
-public:
-    BSTArrayIterator<T> begin()
-    {
-        return BSTArrayIterator<T>(*this, 0);
-    }
-
-    BSTArrayIterator<T> end()
-    {
-        return BSTArrayIterator<T>(*this, size);
-    }
-};
 
 class TESFile;
 

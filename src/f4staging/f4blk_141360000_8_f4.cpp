@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include <stdlib.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1413680e0
 namespace f4m_1413680e0 {
@@ -72,19 +73,6 @@ namespace BSScript
     };
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(unsigned int auiSize);
-    // the data pointer goes through a local first: this decides that the game sets up the element address (rcx)
-    // before the noneVar address (rdx) at the three inlined Assign calls
-    T& operator[](unsigned int auiIndex)
-    {
-        T* pData = static_cast<T*>(this->data);
-        return pData[auiIndex];
-    }
-};
 
 class BGSLocation : public TESForm
 {

@@ -8,6 +8,7 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140ae9fb0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -160,10 +161,6 @@ public:
 };
 extern const NiPoint3 DAT_1438487b0;
 extern const float DAT_14377c6f8;
-template <class T, class Alloc> class BSTArray : public Alloc, public BSTArrayBase {
-public:
-    T &operator[](unsigned i) { return static_cast<T *>(this->data)[i]; }
-};
 namespace Interface3D {
 class Renderer {
 public:

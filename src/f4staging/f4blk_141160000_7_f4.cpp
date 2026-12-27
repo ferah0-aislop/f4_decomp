@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141167020
 namespace f4m_141167020 {
@@ -860,8 +861,6 @@ public:
     T* pPointer;             // +08
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 // The heap block of a BSTArray that keeps up to N bytes of elements inside the array object.
 // Layout: capacity at +0, its top bit set while the elements use the local buffer at +8.
@@ -1103,13 +1102,6 @@ public:
     AITimer RecoveryTimer;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 struct CombatBehaviorStackFrame
 {

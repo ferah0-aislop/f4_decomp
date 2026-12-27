@@ -777,16 +777,7 @@ private:
 
 
 // src: PC_PDB_2019 (template name); storage and count use the shared array bases.
-template <class T, class Allocator>
-class BSTArray : private Allocator, private BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-    T& operator[](uint32_t index)
-    {
-        return static_cast<T*>(this->data)[index];
-    }
-};
+
 
 // src: PC_PDB_2019 (class layout)
 class BSPathingLocation

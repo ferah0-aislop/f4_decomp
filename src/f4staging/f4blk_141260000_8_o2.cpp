@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141260000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141268090
 namespace f4m_141268090 {
@@ -524,27 +526,7 @@ struct TESForm : BaseFormComponent // src: PDB 1.10.155
 
 // BSTArray<T, Allocator>: the allocator's block members come first, the
 // element-count base second.  src: PDB 1.10.155
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  T *begin() const
-  {
-    T *p = nullptr;
-    if (size != 0) {
-      p = (T *)data;
-    }
-    return p;
-  }
 
-  T *end() const
-  {
-    T *p = nullptr;
-    if (size != 0) {
-      p = (T *)data + size;
-    }
-    return p;
-  }
-};
 
 struct BGSListForm : TESForm // src: PDB 1.10.155
 {

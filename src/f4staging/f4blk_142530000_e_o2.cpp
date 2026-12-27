@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142530000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include <xmmintrin.h>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14253e08c
 namespace f4m_14253e08c {
@@ -969,21 +971,18 @@ public:
     };
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
 typedef MovementPlannerAgentReturnDataSmallDelta Delta;
+}
 template<>
 // src: PC_PDB_2019 0x14253e9d0
-void BSTArray<Delta, BSTAlignedScrapArrayAllocator<16>::Allocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_14253e9d0::Delta, f4m_14253e9d0::BSTAlignedScrapArrayAllocator<16>::Allocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_14253e9d0;
     Delta* first = static_cast<Delta*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~Delta();
 }
-}   // namespace f4m_14253e9d0
 
 // @f4 0x14253eaa0
 namespace f4m_14253eaa0 {

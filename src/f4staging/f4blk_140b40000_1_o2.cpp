@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140b41160
 namespace f4m_140b41160 {
@@ -94,8 +95,6 @@ void LooksMenu::CommitCharacterPresetChange(unsigned int aNewPreset) throw()
 
 // @f4 0x140b41210
 namespace f4m_140b41210 {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 static_assert(sizeof(BSTArray<unsigned char>) == 0x18, "Indexed facial region array layout");
 
 class NiCamera {

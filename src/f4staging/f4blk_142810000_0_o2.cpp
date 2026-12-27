@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142810000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -9,6 +10,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142810020
 namespace f4m_142810020 {
@@ -564,21 +566,6 @@ private:
     T* item;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        if (!size)
-            return BSTArrayIterator<T>();
-        return BSTArrayIterator<T>(static_cast<T*>(this->data));
-    }
-
-    BSTArrayIterator<T> end()
-    {
-        return BSTArrayIterator<T>(size == 0 ? nullptr : static_cast<T*>(this->data) + size);
-    }
-};
 
 class ShadowSceneNode {
 public:

@@ -4,15 +4,10 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142778980
 namespace f4m_142778980 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    const T& operator[](uint32_t aIndex) const { return static_cast<const T*>(this->data)[aIndex]; }
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

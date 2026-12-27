@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1405e0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "BSScrapArray.h"
@@ -473,17 +474,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
 class TESForm {
@@ -879,17 +870,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (the
 // data at +8, its capacity at +0x10, the bytes written at +0x14)
@@ -991,29 +972,6 @@ public:
     void ClearSaidOnceInfos();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    struct const_iterator
-    {
-        T* p;
-        const_iterator(T* ap) : p(ap) {}
-        T& operator*() const { return *p; }
-        const_iterator& operator++() { ++p; return *this; }
-        bool operator!=(const const_iterator& o) const { return p != o.p; }
-    };
-
-    const_iterator begin() const
-    {
-        return const_iterator(!size ? 0 : static_cast<T*>(data));
-    }
-
-    const_iterator end() const
-    {
-        return const_iterator(!size ? 0 : static_cast<T*>(data) + size);
-    }
-};
 
 struct BSTScatterTableDefaultKVStorage
 {
@@ -1573,8 +1531,6 @@ namespace BSContainer
 	};
 }
 
-template <class T, class Allocator>
-class BSTArray;
 
 namespace BSContainer
 {
@@ -1592,23 +1548,6 @@ namespace BSContainer
 	}
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	class iterator
-	{
-	public:
-		iterator(T* apItem) : pItem(apItem) {}
-		T& operator*() const { return *pItem; }
-		iterator& operator++() { ++pItem; return *this; }
-		bool operator!=(const iterator& aRHS) const { return pItem != aRHS.pItem; }
-		T* pItem;
-	};
-	bool empty() const { return size == 0; }
-	iterator begin() const { return iterator(empty() ? 0 : static_cast<T*>(Allocator::data)); }
-	iterator end() const { return iterator(empty() ? 0 : static_cast<T*>(Allocator::data) + size); }
-};
 
 class BGSDialogueBranch;
 class TESTopic;

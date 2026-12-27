@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14058d630
 namespace f4m_14058d630 {
@@ -370,8 +371,6 @@ template<class T, class Owner> struct NiTFlags
     T flags; // name is a guess
     bool GetBit(unsigned shift) const { return ((flags >> shift) & 1) != 0; }
 };
-template<class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase {};
 class BGSScenePhase;
 class BGSSceneAction;
 class TESQuest;
@@ -503,13 +502,6 @@ public:
   virtual BGSScene *GetCurrentScene() const throw();
 };
 
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {
-public:
-  const T &operator[](unsigned int i) const {
-    return static_cast<const T *>(this->data)[i];
-  }
-};
 
 class TESQuest {
 public:
@@ -891,10 +883,6 @@ public:
 template<class T> template<class H> NiPointer<T>::NiPointer(const H& handle) throw() : ptr(0) {
     BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(handle, *this);
 }
-template <class T, class Alloc = BSTArrayHeapAllocator> class BSTArray : public Alloc, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int i) const { return static_cast<const T*>(this->data)[i]; }
-};
 
 class TESQuest {
 public:

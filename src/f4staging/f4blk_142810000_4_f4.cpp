@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1428143b0
 namespace f4m_1428143b0 {
@@ -126,20 +127,14 @@ public:
     T* m_pObject;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class Arg>
-    unsigned int Add(Arg aP0);
 
-};
-
+}
 // src: PC_PDB_2019 0x142814460
 template <>
 template <>
-unsigned int BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::Add<NiPointer<BSMultiBoundRoom> >(NiPointer<BSMultiBoundRoom> aP0)
+unsigned int BSTArray<f4m_142814460::NiPointer<f4m_142814460::NiAVObject>, BSTArrayHeapAllocator>::Add<f4m_142814460::NiPointer<f4m_142814460::BSMultiBoundRoom> >(f4m_142814460::NiPointer<f4m_142814460::BSMultiBoundRoom> aP0)
 {
+    using namespace f4m_142814460;
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     unsigned int index = AddUninitialized(functor, currentCapacity, sizeof(NiPointer<NiAVObject>));
@@ -150,7 +145,6 @@ unsigned int BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::Add<NiPoint
     }
     return index;
 }
-}   // namespace f4m_142814460
 
 // @f4 0x1428145c0
 namespace f4m_1428145c0 {

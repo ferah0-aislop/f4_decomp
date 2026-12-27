@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <type_traits>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140aa1470
 namespace f4m_140aa1470 {
@@ -323,18 +325,15 @@ class InventoryUserUIInterfaceEntry {
     BSTSmallArray<unsigned short, 4> usStackIndexA;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140aa1c90
-void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::DestructItems(
+void BSTArray<f4m_140aa1c90::InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::DestructItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_140aa1c90;
     InventoryUserUIInterfaceEntry* next = static_cast<InventoryUserUIInterfaceEntry*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         next->~InventoryUserUIInterfaceEntry();
 }
-}   // namespace f4m_140aa1c90

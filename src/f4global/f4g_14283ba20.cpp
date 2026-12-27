@@ -26,6 +26,7 @@
 #include <utility>
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
+#include "BSTArray_inst.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -877,14 +878,6 @@ public:
     BSTBTree<T, T, Entry, BSTObjectArenaScrapAlloc, 128, false> Map;
 };
 
-template <class T, class AllocatorT = BSTArrayHeapAllocator>
-class BSTArray : public AllocatorT, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(data)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
-    unsigned int QSize() const { return size; }
-};
 
 class BSMeshCombiner
 {

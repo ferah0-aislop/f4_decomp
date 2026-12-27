@@ -6,6 +6,7 @@
 #include <new>
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410c00d0
 namespace f4m_1410c00d0 {
@@ -202,10 +203,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class NiRefObject
 {

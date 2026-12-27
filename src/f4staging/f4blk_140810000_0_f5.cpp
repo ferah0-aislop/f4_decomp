@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140810000_0_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1408100b0
 namespace f4m_1408100b0 {
@@ -144,24 +146,6 @@ public:
     T* pCurrent;
 };
 
-// src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    // src: reasoned name (the first element, or no element when the array is empty)
-    iterator begin()
-    {
-        T* p = 0;
-        if (size != 0)
-            p = static_cast<T*>(this->data);
-        return iterator(p);
-    }
-    // src: reasoned name (one past the last element, or no element when the array is empty)
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
-};
 
 // src: PC_PDB_2019 (CharacterData; 0x150 bytes, the element of CurSceneCharactersA)
 // src: reasoned names (the mark the character is placed at, its handle and whether it has reached the mark)

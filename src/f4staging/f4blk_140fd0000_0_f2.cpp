@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140fd0a80
 namespace f4m_140fd0a80 {
@@ -72,10 +73,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class TESFileContainer
 {

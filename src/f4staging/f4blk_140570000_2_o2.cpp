@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140572040
 namespace f4m_140572040 {
@@ -56,15 +57,6 @@ unsigned int FUN_140572040(const BSTArray_140cf51f0& arArray, BGSSaveLoadFileEnt
 namespace f4m_1405720e0 {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int GetSize() const { return size; }
-
-    const T& operator[](unsigned int index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 class BGSSaveLoadFileEntry;
 typedef int CompareSaveEntries(BGSSaveLoadFileEntry*, BGSSaveLoadFileEntry*);

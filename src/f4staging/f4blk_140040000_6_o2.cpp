@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140040000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include <stdint.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140046000
 namespace f4m_140046000 {
@@ -270,23 +272,6 @@ struct BSStaticStringT : BSStringT<char, LEN, FixedLengthMemoryManagementPol<LEN
 {
 };
 
-// BSTArray<T, Allocator>  // src: PDB 1.10.155
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class const_iterator
-    {
-    public:
-        const_iterator(const T* p) { pItem = p; }
-        const T& operator*() const { return *pItem; }
-        const_iterator& operator++() { ++pItem; return *this; }
-        bool operator!=(const const_iterator& r) const { return pItem != r.pItem; }
-        const T* pItem;
-    };
-    const_iterator begin() const { const T* p = 0; if (size) p = (const T*)data; return p; }
-    const_iterator end() const { return !size ? 0 : (const T*)data + size; }
-};
 
 
 // BSSystemFile  // src: PDB 1.10.155

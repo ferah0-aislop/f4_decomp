@@ -9,6 +9,7 @@
 #include <math.h>
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f70350
 namespace f4m_140f70350 {
@@ -188,10 +189,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSink

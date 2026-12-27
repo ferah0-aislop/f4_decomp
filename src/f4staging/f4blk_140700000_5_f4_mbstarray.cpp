@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140700000_5_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140705ef0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,27 +28,6 @@ public:
     TESCondition Condition;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    // Q14: Keep the null-initialized first pointer and the empty-end early return.
-    T* begin() {
-        T* first = 0;
-        if (size) first = static_cast<T*>(this->data);
-        return first;
-    }
-    T* end() {
-        if (!size) return 0;
-        return static_cast<T*>(this->data) + size;
-    }
-
-    ~BSTArray() {
-        if (this->data) {
-            this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 class BGSProcedureTreeBranch : public BGSProcedureTreeConditionalItem {
 public:

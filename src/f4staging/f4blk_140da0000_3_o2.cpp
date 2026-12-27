@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140da36e0
 namespace f4m_140da36e0 {
@@ -538,8 +539,6 @@ int FUN_140da3a30(int64_t argument1,uint64_t argument2,uint8_t argument3)
 namespace f4m_140da3ac0 {
 class TESFaction;
 struct FACTION_RANK;
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraDataList {
 public:

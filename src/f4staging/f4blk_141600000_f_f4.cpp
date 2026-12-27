@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14160fa50
 namespace f4m_14160fa50 {
@@ -75,9 +76,6 @@ struct BSTTuple {
     T2 second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

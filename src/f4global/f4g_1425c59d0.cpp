@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <functional>
+#include "BSTArray_inst.h"
 
 extern char DAT_1438cc980;
 extern unsigned DAT_1438cce00;
@@ -19,12 +20,6 @@ class DynamicMemoryManagementPol;
 template <class Char, int MaxLength, class MemoryPolicy>
 class BSStringT;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t Add(const T& item);
-};
 
 namespace BSPlatform
 {

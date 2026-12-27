@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140fe0780
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -96,10 +97,6 @@ public:
   char shotData[0x120 - 0x110];
   unsigned char ucFireShots, executionFlags;
   unsigned char flags;
-};
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  T &operator[](unsigned i) { return static_cast<T *>(this->data)[i]; }
 };
 class VATSCameraContext;
 class VATS {

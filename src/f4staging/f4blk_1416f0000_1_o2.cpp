@@ -41,11 +41,6 @@ struct BSTTuple {
     Second second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 namespace TupleUtils {
 // Orders tuples by their first member.  src: PC_PDB_2019 (TupleUtils::FirstObjectSortingFunctor)
@@ -228,13 +223,6 @@ public:
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t auiIndex) const {
-        return static_cast<const T*>(data)[auiIndex];
-    }
-};
 
 unsigned int FUN_1416f15b0(const BSTArray<NiPoint2, BSTArrayHeapAllocator>& arArray,
                            const RequestedSpeed& arValue,

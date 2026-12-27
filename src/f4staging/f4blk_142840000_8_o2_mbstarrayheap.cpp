@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142848280
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -55,19 +56,7 @@ protected:
 };
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: the index operators with their parameter)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
-    T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
 
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
-    BSTArrayConstIterator<T> end() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
-    }
-};
 
 // src: PDB 1.10.155 (class, nested struct ShapeData and struct GeomData, the members used, at their offsets,
 // and the size, 0xb0; the other ranges are gaps named by their offset)

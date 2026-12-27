@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141158070
 namespace f4m_141158070 {
@@ -125,14 +126,6 @@ public:
     };
 };
 
-// src: modding community (BSTArray over an allocator and the shared base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class U>
-    unsigned int Add(U akItem);
-};
 
 // src: PC_PDB_2019 (FindLandingAvoidActorsFunctor, 1040 bytes: Array, a BSTSmallArray<Actor*, 128>)
 class FindLandingAvoidActorsFunctor

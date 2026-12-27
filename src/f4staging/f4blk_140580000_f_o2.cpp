@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140580000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14058f050
 namespace f4m_14058f050 {
@@ -830,42 +832,7 @@ public:
 };
 
 // src: RTTI and reasoned names for dialogue state.
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class Iterator
-    {
-    public:
-        explicit Iterator(T* item) : item(item) {}
-        T& operator*() const { return *item; }
-        Iterator& operator++()
-        {
-            ++item;
-            return *this;
-        }
-        bool operator==(T* other) const { return item == other; }
-        bool operator!=(T* other) const { return item != other; }
 
-    private:
-        T* item;
-    };
-
-    Iterator begin()
-    {
-        T* first = nullptr;
-        if (size)
-            first = static_cast<T*>(data);
-        return Iterator(first);
-    }
-
-    T* end()
-    {
-        if (!size)
-            return nullptr;
-        return static_cast<T*>(data) + size;
-    }
-};
 
 class BGSSceneActionConversationBase : public BGSSceneAction
 {
@@ -1021,40 +988,7 @@ protected:
 };
 
 // src: reasoned typed iteration over the shared array bases
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class Iterator
-    {
-    public:
-        explicit Iterator(T* position = nullptr) : position(position) {}
 
-        T& operator*() const { return *position; }
-        Iterator& operator++()
-        {
-            ++position;
-            return *this;
-        }
-        bool operator!=(const T* other) const { return position != other; }
-
-    private:
-        T* position;
-    };
-
-    Iterator begin()
-    {
-        Iterator first;
-        if (this->size != 0)
-            first = Iterator(static_cast<T*>(this->data));
-        return first;
-    }
-
-    const T* end()
-    {
-        return this->size ? static_cast<T*>(this->data) + this->size : nullptr;
-    }
-};
 
 // src: PC_PDB_2019 scene member layout
 class BGSScene : public TESForm, public IKeywordFormBase

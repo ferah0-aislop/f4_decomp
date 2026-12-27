@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1407dcca0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -47,11 +48,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-template <class T, class TAllocator = BSTArrayHeapAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase {
-public:
-    ~BSTArray();
-};
 
 template <class T>
 class NiPointer {

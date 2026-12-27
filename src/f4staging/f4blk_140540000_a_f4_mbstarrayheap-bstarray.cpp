@@ -3,9 +3,11 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14054afd0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -33,29 +35,7 @@ struct Entry;
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the destructor and Clear with its parameter);
 // both with their bodies as the template defines them
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    ~BSTArray() { Clear(true); }
 
-    void Clear(bool abFreeMemory)
-    {
-        T* item = static_cast<T*>(this->QBuffer());
-        if (item)
-        {
-            unsigned int count = size;
-            for (unsigned int i = 0; i < count; ++i)
-            {
-                item->~T();
-                ++item;
-            }
-            if (abFreeMemory)
-                this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 // src: PDB 1.10.155 (member, the destructor)
 struct BSIntrusiveRefCounted

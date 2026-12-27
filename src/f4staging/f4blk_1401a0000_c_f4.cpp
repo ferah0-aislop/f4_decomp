@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1401a0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1401ac3e0
 namespace f4m_1401ac3e0 {
@@ -61,25 +63,6 @@ class TESBoundObject : public TESForm
 
 bool HasIndexedStackActivity(const void* apItem, unsigned int auiIndex);
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    struct iterator {
-        iterator(T* apCurrent) : pCurrent(apCurrent) {}
-        T& operator*() const { return *pCurrent; }
-        iterator& operator++()
-        {
-            ++pCurrent;
-            return *this;
-        }
-        bool operator!=(const iterator& arOther) const { return pCurrent != arOther.pCurrent; }
-        T* pCurrent;
-    };
-
-    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(Allocator::data)); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(Allocator::data) + size); }
-};
 
 class BGSInventoryItem
 {
@@ -246,20 +229,6 @@ public:
     AlchemyItem* pPoison;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    struct iterator {
-        T* p;
-        iterator(T* ptr = 0) : p(ptr) {}
-        T* operator->() const { return p; }
-        T& operator*() const { return *p; }
-        iterator& operator++() { ++p; return *this; }
-        bool operator!=(const iterator& other) const { return p != other.p; }
-    };
-    iterator begin() { if (!size) return iterator(0); return iterator(static_cast<T*>(this->data)); }
-    iterator end() { if (!size) return iterator(0); return iterator(static_cast<T*>(this->data) + size); }
-};
 
 namespace BGSInventoryListEvent { struct Event; }
 template <class T> class BSTEventSink;

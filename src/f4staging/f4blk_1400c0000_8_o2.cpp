@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1400c80a0
 namespace f4m_1400c80a0 {
@@ -90,13 +91,6 @@ public:
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-    T& operator[](uint32_t index) const { return ((T*)this->data)[index]; }
-};
 
 class BSExtraData
 {
@@ -650,13 +644,6 @@ struct SubgraphHandle
     uint64_t handle;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t i) { return ((T*)Allocator::data)[i]; }
-    const T& operator[](uint32_t i) const { return ((const T*)Allocator::data)[i]; }
-};
 
 template <class T, unsigned int N>
 class BSTSmallArray

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140a316d0
 namespace f4m_140a316d0 {
@@ -75,11 +76,6 @@ struct HUDExplosiveIndicatorData {
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned i) const { return static_cast<const T*>(this->data)[i]; }
-};
 
 template <class T, class U>
 struct ArrayEqualFunctor {

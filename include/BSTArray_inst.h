@@ -14,11 +14,99 @@
 #include "BSTSmallArrayHeapAllocator_48.h"
 #include "BSTSmallArrayHeapAllocator_8.h"
 
-template<class T0, class T1> class BSTArray;
+template<class T0, class T1 = BSTArrayHeapAllocator> class BSTArray;
+
+#if defined(BSTARRAY_ITERATORS) || defined(BSTARRAY_DESTRUCTOR_ITERATORS)
+// What begin() and end() give.
+template<class T0> class BSTArrayIterator
+{
+public:
+    explicit BSTArrayIterator(T0* apItem) : pItem(apItem) {}
+    T0& operator*() const { return *pItem; }
+    T0* operator->() const { return pItem; }
+    BSTArrayIterator& operator++() { ++pItem; return *this; }
+    bool operator==(const BSTArrayIterator& arOther) const { return pItem == arOther.pItem; }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pItem != arOther.pItem; }
+
+    T0* pItem;
+};
+
+template<class T0> class BSTArrayConstIterator
+{
+public:
+    explicit BSTArrayConstIterator(const T0* apItem) : pItem(apItem) {}
+    BSTArrayConstIterator(const BSTArrayIterator<T0>& arOther) : pItem(arOther.pItem) {}
+    const T0& operator*() const { return *pItem; }
+    const T0* operator->() const { return pItem; }
+    BSTArrayConstIterator& operator++() { ++pItem; return *this; }
+    bool operator==(const BSTArrayConstIterator& arOther) const { return pItem == arOther.pItem; }
+    bool operator!=(const BSTArrayConstIterator& arOther) const { return pItem != arOther.pItem; }
+
+    const T0* pItem;
+};
+#endif
 
 // generic: one definition for 183 instance(s) here (BSTArray<BGSMod::Template::Item *,BSTArrayHeapAllocator>; BSTArray<ActorValueInfo *,BSTArrayHeapAllocator>; BSTArray<BSTEventSink<ActorValueEvents::ActorValueChangedEvent> *,BSTArrayHeapAllocator>; BSTArray<BSTSmartPointer<NavMesh,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>; BSTArray<Ni)
 // bscore/bstarray.h:255  (size 0x18)
+// Members without a body are functions of their own in the game.
+// Opt-in, for code that was matched without them: #define one of these before the first #include. A file has one form.
+//   BSTARRAY_ITEMS: ConstructItems, ConstructDefaultItems and DestructItems, which hide global functions of these names
+//     in derived classes. The other three have them too.
+//   BSTARRAY_DESTRUCTOR: the destructor. A source without it doesn't free its arrays; the game's class does.
+//   BSTARRAY_ITERATORS: begin(), end() and their two global classes, which some sources define themselves.
+//   BSTARRAY_DESTRUCTOR_ITERATORS: both
 template<class T0, class T1> class BSTArray : public T1, public BSTArrayBase
 {
 public:
+#if defined(BSTARRAY_ITERATORS) || defined(BSTARRAY_DESTRUCTOR_ITERATORS)
+    typedef BSTArrayIterator<T0> iterator;
+    typedef BSTArrayConstIterator<T0> const_iterator;
+#endif
+#if defined(BSTARRAY_DESTRUCTOR) || defined(BSTARRAY_DESTRUCTOR_ITERATORS)
+    ~BSTArray() { Clear(true); }
+#endif
+
+    T0& operator[](uint32_t auiIndex) { return static_cast<T0*>(this->data)[auiIndex]; }
+    const T0& operator[](uint32_t auiIndex) const { return static_cast<const T0*>(this->data)[auiIndex]; }
+    T0* GetData() const { return static_cast<T0*>(this->data); }
+    uint32_t GetSize() const { return size; }
+    uint32_t QSize() const { return size; }
+    bool QEmpty() const { return size == 0; }
+    bool empty() const { return size == 0; }
+
+#if defined(BSTARRAY_ITERATORS) || defined(BSTARRAY_DESTRUCTOR_ITERATORS)
+    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T0*>(this->data)); }
+    iterator end() { return iterator(size == 0 ? 0 : static_cast<T0*>(this->data) + size); }
+    const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<const T0*>(this->data)); }
+    const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T0*>(this->data) + size); }
+#endif
+
+    // Doesn't destroy the elements; Clear(bool) does.
+    void Clear() { if (this->data) { size = 0; } }
+    void Clear(bool abFree)
+    {
+        T0* pElement = static_cast<T0*>(this->data);
+        if (pElement) {
+            const uint32_t uiCount = size;
+            for (uint32_t uiElement = 0; uiElement < uiCount; ++uiElement) { pElement->~T0(); ++pElement; }
+            if (abFree) this->Deallocate();
+            size = 0;
+        }
+    }
+
+    uint32_t Add(const T0& arItem);
+    template<class U0> uint32_t Add(U0 a0);
+    template<class U0, class U1> uint32_t Add(U0 a0, U1 a1);
+    bool SetSize(uint32_t auiSize);
+    void Remove(uint32_t auiIndex, uint32_t auiCount);
+    void RemoveFast(uint32_t auiIndex, uint32_t auiCount);
+    template<class U0, class U1> bool CopyTo(BSTArray<U0, U1>& arDest) const;
+
+#if defined(BSTARRAY_ITEMS) || defined(BSTARRAY_DESTRUCTOR) || defined(BSTARRAY_ITERATORS) || \
+    defined(BSTARRAY_DESTRUCTOR_ITERATORS)
+private:
+    template<class U0> void ConstructItems(uint32_t auiIndex, uint32_t auiCount, U0 a0);
+    void ConstructDefaultItems(uint32_t auiIndex, uint32_t auiCount);
+    void DestructItems(uint32_t auiIndex, uint32_t auiCount);
+#endif
 };

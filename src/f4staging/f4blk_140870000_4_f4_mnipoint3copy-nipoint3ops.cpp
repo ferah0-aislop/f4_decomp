@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140874260
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -16,15 +17,7 @@ namespace f4m_140874260 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>; the members used here)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 
-    template <class A, class B>
-    uint32_t Add(A a, B b);
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
@@ -500,15 +493,7 @@ namespace f4m_140874740 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>; the members used here)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 
-    template <class A, class B>
-    uint32_t Add(A a, B b);
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1407ec090
 namespace f4m_1407ec090 {
@@ -83,11 +84,7 @@ public:
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
+
 
 // One value an event of a type carries.  src: PC_PDB_2019 (class name); layout src: reasoned
 class BGSStoryEventMember {

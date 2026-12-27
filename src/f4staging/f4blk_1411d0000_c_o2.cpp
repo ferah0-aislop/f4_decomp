@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x1411dc0d0
@@ -655,12 +656,6 @@ TargetObject* FUN_1411dc680(TargetObject* self) {
 namespace f4m_1411dc6b0 {
 class CombatPath;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned int index) { return static_cast<T*>(Allocator::data)[index]; }
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(Allocator::data)[index]; }
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

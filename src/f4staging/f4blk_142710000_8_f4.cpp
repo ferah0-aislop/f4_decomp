@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1427180c0
 namespace f4m_1427180c0 {
@@ -25,12 +26,6 @@ public:
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    const T& operator[](uint32_t aIndex) const { return static_cast<const T*>(this->data)[aIndex]; }
-};
 
 namespace BSScript {
 
@@ -141,11 +136,6 @@ public:
 
 class BSStorage;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer;

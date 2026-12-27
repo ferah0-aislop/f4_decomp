@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141340000_b_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14134b0d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -785,22 +787,6 @@ private:
     T* current;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin() {
-        T* first = 0;
-        if (size)
-            first = static_cast<T*>(data);
-        return first;
-    }
-    BSTArrayIterator<T> end() {
-        T* last = 0;
-        if (size)
-            last = static_cast<T*>(data) + size;
-        return last;
-    }
-};
 
 
 class TESQuest;

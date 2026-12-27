@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -9,6 +10,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140d20330
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -143,19 +145,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspSmartPointerOut);
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (this->data)
-        {
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-};
 
 class Actor;
 class BGSProjectile;

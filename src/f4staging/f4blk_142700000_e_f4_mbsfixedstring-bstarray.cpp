@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14270eee0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -79,21 +81,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (this->data)
-        {
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-
-    uint32_t QSize() const { return this->size; }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

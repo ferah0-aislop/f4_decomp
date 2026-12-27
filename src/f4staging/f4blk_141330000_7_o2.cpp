@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1413370d0
 namespace f4m_1413370d0 {
@@ -251,10 +252,6 @@ public:
     virtual ~BSTEventSink();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T>
 struct BSTSDMTraits

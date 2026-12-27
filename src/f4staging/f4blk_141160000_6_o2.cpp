@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141166150
 namespace f4m_141166150 {
@@ -123,17 +124,6 @@ struct CombatAttackData {
     AITimer CooldownTimer;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const {
-        return size;
-    }
-
-    const T& operator[](uint32_t i) const {
-        return static_cast<const T*>(data)[i];
-    }
-};
 
 class BGSObjectInstance {
 public:

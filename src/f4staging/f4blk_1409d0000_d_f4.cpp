@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1409dd880
 namespace f4m_1409dd880 {
@@ -74,8 +75,6 @@ public:
     uint8_t cFormType;
 };
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {

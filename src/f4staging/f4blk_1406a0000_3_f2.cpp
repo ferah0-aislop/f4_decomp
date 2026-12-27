@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1406a31d0
 namespace f4m_1406a31d0 {
@@ -133,9 +134,6 @@ public:
     virtual ~BSTEventSink() {}
 };
 
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase {
-};
 
 template <class T>
 class BSTEventSource {

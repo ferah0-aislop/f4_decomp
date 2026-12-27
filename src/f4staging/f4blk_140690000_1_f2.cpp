@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1406911d0
 namespace f4m_1406911d0 {
@@ -23,11 +24,6 @@ namespace BSFaceGenUtils {
     };
 }
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned index) { return static_cast<T*>(data)[index]; }
-};
 
 extern void FUN_141b11260(void * apBuffer1, void * apBuffer2, void * apBufferTemp, unsigned int aiElemSize);
 template<class Item, class Order, class Allocator>

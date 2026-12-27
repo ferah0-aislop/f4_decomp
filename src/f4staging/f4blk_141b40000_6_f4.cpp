@@ -3,16 +3,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141b46780
 namespace f4m_141b46780 {
 // src: PC_PDB_2019 (class name)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const { return size; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
+
 
 // src: PC_PDB_2019 (class name)
 class MemoryManager {

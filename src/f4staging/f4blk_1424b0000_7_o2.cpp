@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424b7000
 namespace f4m_1424b7000 {
@@ -120,7 +121,6 @@ protected:
 extern "C" void FUN_141b10fd0(BSTArrayHeapAllocator*);
 extern "C" void FUN_141b10d00(BSTArrayBase*);
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {};
 template <> class BSTArray<unsigned short, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     BSTArray() {

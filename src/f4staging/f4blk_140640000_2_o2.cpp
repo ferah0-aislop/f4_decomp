@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140642200
 namespace f4m_140642200 {
@@ -660,8 +661,6 @@ int SegmentedPointerArray_IndexOfKey_140642a70(SegmentedPointerArray140642a70* a
 
 // @f4 0x140642b40
 namespace f4m_140642b40 {
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class ActiveTriggers {
 public:

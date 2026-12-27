@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140650000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14065e090
 namespace f4m_14065e090 {
@@ -214,31 +216,6 @@ struct ForEachActorValueLambda {
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    struct iterator {
-        T* pCur;
-        iterator(T* apCur = nullptr) : pCur(apCur) {}
-        T& operator*() const { return *pCur; }
-        iterator& operator++() { ++pCur; return *this; }
-        bool operator!=(const iterator& arOther) const { return pCur != arOther.pCur; }
-    };
-    iterator begin() {
-        T* pResult = nullptr;
-        if (size) {
-            pResult = static_cast<T*>(data);
-        }
-        return iterator(pResult);
-    }
-    iterator end() {
-        T* pResult = nullptr;
-        if (size) {
-            pResult = static_cast<T*>(data) + size;
-        }
-        return iterator(pResult);
-    }
-};
 
 class TESDataHandler {
 public:

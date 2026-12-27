@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1416a0000_d_o2_mhkmasktocmpfdat142dc0960.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define HK_MASKTOCMP_F DAT_142dc0960
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
+#include "BSTArray_inst.h"
 extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[16 * 4];
 
 // @f4 0x1416adec0
@@ -15,28 +17,6 @@ namespace f4m_1416adec0 {
 #define g_vectorfConstants DAT_143828450
 #undef g_vectorfConstants
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    struct ConstIterator {
-        const T* item;
-        ConstIterator(const T* item = nullptr) : item(item) {}
-        bool operator!=(ConstIterator other) const { return item != other.item; }
-        const T& operator*() const { return *item; }
-        ConstIterator& operator++() { ++item; return *this; }
-    };
-
-    ConstIterator begin() const {
-        ConstIterator first;
-        if (this->size)
-            first.item = static_cast<const T*>(this->data);
-        return first;
-    }
-
-    ConstIterator end() const {
-        return this->size ? static_cast<const T*>(this->data) + this->size : nullptr;
-    }
-};
 
 struct NiPoint3 {
     float x;

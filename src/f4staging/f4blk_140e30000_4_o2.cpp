@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140e30000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include <intrin.h>
 #include "BSSimpleList.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140e34070
 namespace f4m_140e34070 {
@@ -219,20 +221,17 @@ protected:
     unsigned uiAllocSize;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140e34200
-void BSTArray<ObjectstoAcquire, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_140e34200::ObjectstoAcquire, f4m_140e34200::BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_140e34200;
     ObjectstoAcquire* items = static_cast<ObjectstoAcquire*>(pBuffer) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         items[i].~ObjectstoAcquire();
 }
-}   // namespace f4m_140e34200
 
 // @f4 0x140e34290
 namespace f4m_140e34290 {
@@ -279,20 +278,17 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140e34290
-void BSTArray<EquippedItem, BSTArrayHeapAllocator>::DestructItems(
+void BSTArray<f4m_140e34290::EquippedItem, BSTArrayHeapAllocator>::DestructItems(
     unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_140e34290;
     EquippedItem* item = static_cast<EquippedItem*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++item)
         item->~EquippedItem();
 }
-}   // namespace f4m_140e34290
 
 // @f4 0x140e34400
 namespace f4m_140e34400 {

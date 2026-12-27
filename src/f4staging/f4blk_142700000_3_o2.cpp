@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x142703960
 namespace f4m_142703960 {
@@ -429,9 +430,6 @@ public:
     uint32_t uiBufferSize;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

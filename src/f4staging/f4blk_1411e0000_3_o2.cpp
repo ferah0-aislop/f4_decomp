@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <atomic>
+#include "BSTArray_inst.h"
 
 // @f4 0x1411e3310
 namespace f4m_1411e3310 {
@@ -176,16 +177,6 @@ public:
 	uint8_t raw[0x48];
 };
 
-template <class T, class Allocator>
-class BSTArray :  // src: symbol registry
-	public Allocator,
-	public BSTArrayBase
-{
-public:
-	uint32_t Add(const T& a_item);
-
-	T& operator[](uint32_t a_index) { return static_cast<T*>(this->data)[a_index]; }
-};
 
 struct PathLocation
 {
@@ -716,13 +707,7 @@ namespace f4m_1411e3f00 {
 // must connect the two.
 
 // src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>, reduced)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
+
 
 // src: PC_PDB_2019 (NiPoint3)
 class NiPoint3

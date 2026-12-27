@@ -741,8 +741,6 @@ extern BSTLocklessQueue::PtrMultiProdCons<ActorHandle, 2048, 0> DAT_145aca380;
 extern BSTLocklessQueue::PtrMultiProdCons<ActorHandle, 2048, 0> DAT_145ace580;
 extern const ActorHandle DAT_1438cce04;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template <class T> class BSTEventSink
 {
 public:

@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141704610
 namespace f4m_141704610 {
@@ -62,13 +63,6 @@ public:
     int iBoneIndex;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(unsigned int count);
-    T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
-};
 
 namespace BShkbUtils
 {

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14108e050
 namespace f4m_14108e050 {
@@ -548,13 +549,7 @@ public:
 };
 
 // The engine's dynamic array over the shared allocator and base.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-    uint32_t GetSize() const { return size; }
-};
+
 
 // src: PC_PDB_2019 (Actor::GetActorHandle)
 class Actor

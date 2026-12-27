@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410c6090
 namespace f4m_1410c6090 {
@@ -980,13 +981,6 @@ public:
     };
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t auiIndex) const {
-        return static_cast<const T*>(this->data)[auiIndex];
-    }
-};
 
 template <class T>
 struct ArrayQuickSortFunctor {

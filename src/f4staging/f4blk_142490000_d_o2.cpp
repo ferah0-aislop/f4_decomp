@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14249d2e0
 namespace f4m_14249d2e0 {
@@ -168,11 +169,6 @@ public:
     NiPoint3 Tangent;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 struct BSIntrusiveRefCounted {
     volatile uint32_t uiRefCount;

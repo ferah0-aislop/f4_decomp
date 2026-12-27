@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142810000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x142818b80
 namespace f4m_142818b80 {
@@ -88,17 +90,6 @@ struct BSTArrayIterator {
     bool operator!=(const BSTArrayIterator& o) const { return p != o.p; }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin() const {
-        T* first = static_cast<T*>(this->data);
-        if (!size)
-            first = 0;
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end() const { return BSTArrayIterator<T>(!size ? 0 : static_cast<T*>(this->data) + size); }
-};
 
 extern void* DAT_146722bd0;
 extern unsigned DAT_146722bd8;

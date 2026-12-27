@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141cfa180
 namespace f4m_141cfa180 {
@@ -12,11 +13,6 @@ class NiAVObject;
 class NiParticles;
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const { return size; }
-};
 
 class NiUpdateData {
 public:

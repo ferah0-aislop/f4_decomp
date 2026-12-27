@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -17,6 +18,7 @@
 #include "BSHandleRefObject.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 class Actor;
 class ActorValueInfo;
@@ -589,22 +591,6 @@ public:
     unsigned char explosionData[0x134];
     unsigned uiExplosionFlags;
     bool GetExplosionFlag(unsigned auiBit) const { return ((uiExplosionFlags >> auiBit) & 1) != 0; }
-};
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool QEmpty() const { return size == 0; }
-    class const_iterator {
-    public:
-        const_iterator(const T* apItem) : pItem(apItem) {}
-        const T& operator*() const { return *pItem; }
-        const_iterator& operator++() { ++pItem; return *this; }
-        bool operator!=(const const_iterator& arOther) const { return pItem != arOther.pItem; }
-    private:
-        const T* pItem;
-    };
-    const_iterator begin() const { return const_iterator(QEmpty() ? 0 : static_cast<const T*>(data)); }
-    const_iterator end() const { return const_iterator(QEmpty() ? 0 : static_cast<const T*>(data) + size); }
 };
 class Explosion : public TESObjectREFR {
 public:

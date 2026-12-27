@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1405b0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405b5040
 namespace f4m_1405b5040 {
@@ -619,16 +621,6 @@ public:
     bool operator!=(const BSTArrayConstIterator& other) const { return pCurrent != other.pCurrent; }
 };
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayConstIterator<T> begin() const {
-        return size == 0 ? nullptr : static_cast<const T*>(this->data);
-    }
-    BSTArrayConstIterator<T> end() const {
-        return size == 0 ? nullptr : static_cast<const T*>(this->data) + size;
-    }
-};
 
 class TESObjectARMO {
     unsigned char armorState[680];

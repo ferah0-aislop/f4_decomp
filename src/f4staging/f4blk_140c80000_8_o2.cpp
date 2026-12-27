@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140c880d0
 namespace f4m_140c880d0 {
@@ -612,12 +613,6 @@ public:
     static __declspec(noalias) bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arOut);
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t aIndex) { return static_cast<T*>(this->data)[aIndex]; }
-    const T& operator[](uint32_t aIndex) const { return static_cast<const T*>(this->data)[aIndex]; }
-};
 
 class MagicTarget {
 public:

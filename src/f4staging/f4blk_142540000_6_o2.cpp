@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142540000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -9,6 +10,7 @@
 #include <new>
 #include <float.h>
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142546120
 namespace f4m_142546120 {
@@ -577,19 +579,17 @@ struct AvoidActorInfo {
     AvoidActorInfo() : CurrentLocation(DAT_145c08da0), AvoidNodeLocation(DAT_145c08da0),
         iActorID(0), fActorRadius(0), fTimeSinceLastCheck(FLT_MAX), fMovementSpeed(0), bTriggerRepath(false) {}
 };
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned, unsigned);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x142546860
-void BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_142546860::AvoidActorInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_142546860;
     AvoidActorInfo* next = static_cast<AvoidActorInfo*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) AvoidActorInfo;
 }
-}   // namespace f4m_142546860
 
 // @f4 0x142546900
 namespace f4m_142546900 {

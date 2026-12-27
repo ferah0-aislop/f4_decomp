@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140bf0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140bfc030
 namespace f4m_140bfc030 {
@@ -40,13 +42,6 @@ struct BSTTuple {
     T2 second;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const {
-        return ((const T*)data)[index];
-    }
-};
 
 struct FunctorPlaceholder {};
 
@@ -106,13 +101,6 @@ struct BSTTuple {
     T2 second;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const {
-        return ((const T*)data)[index];
-    }
-};
 
 struct FunctorPlaceholder {};
 
@@ -174,10 +162,6 @@ template <class A, class B> struct BSTTuple {
 
 typedef BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> LoadTaskEntry;
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned int auiIndex) const { return ((T*)this->data)[auiIndex]; }
-};
 typedef BSTArray<LoadTaskEntry, BSTArrayHeapAllocator> LoadTaskArray;
 
 struct LoadTaskMatch { };
@@ -511,16 +495,6 @@ public:
     T* pEntry;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    T* GetData() const { return static_cast<T*>(this->data); }
-    iterator begin() { return iterator(size == 0 ? 0 : GetData()); }
-    iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
-};
 
 struct lambda_9ec0138a123946a8c9f928cd1dd9ad59
 {
@@ -707,16 +681,6 @@ public:
     T* pEntry;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    T* GetData() const { return static_cast<T*>(this->data); }
-    iterator begin() { return iterator(size == 0 ? 0 : GetData()); }
-    iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
-};
 
 struct lambda_3161e9153230e07aef0cc4c16c6d3c65
 {

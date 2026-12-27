@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140d6e9a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -55,11 +56,6 @@ enum ACTOR_CRITICAL_STAGE {
     ACS_NONE = 0
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray() {}
-};
 
 template <uint32_t LOCAL_SIZE>
 class BSTSmallArrayHeapAllocator {

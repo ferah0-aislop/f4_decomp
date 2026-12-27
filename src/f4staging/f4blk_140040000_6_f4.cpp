@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdio.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1400461b0
 namespace f4m_1400461b0 {
@@ -82,14 +83,6 @@ private:
     uint16_t sMaxLen;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& arItem);
-    const T* GetData() const { return static_cast<const T*>(this->data); }
-    const T& operator[](uint32_t i) const { return GetData()[i]; }
-    uint32_t QSize() const { return size; }
-};
 
 template <class T, class Allocator>
 uint32_t AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem)

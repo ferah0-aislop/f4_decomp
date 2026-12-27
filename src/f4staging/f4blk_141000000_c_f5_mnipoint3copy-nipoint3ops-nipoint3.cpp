@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <float.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14100c530
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -45,11 +46,6 @@ enum ACTOR_STANCE
     ACTOR_STANCE_NONE = 0
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(Allocator::data)[index]; }
-};
 
 class BSNavmeshInfo;
 class BSPathingLocation

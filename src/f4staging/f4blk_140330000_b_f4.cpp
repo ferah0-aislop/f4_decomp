@@ -8,21 +8,10 @@
 #include <new>
 #include <stdlib.h>
 #include <stddef.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14033b140
 namespace f4m_14033b140 {
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    void Clear(bool release)
-    {
-        if (data) {
-            if (release)
-                Deallocate();
-            size = 0;
-        }
-    }
-};
 
 
 class BGSLocalizedString {

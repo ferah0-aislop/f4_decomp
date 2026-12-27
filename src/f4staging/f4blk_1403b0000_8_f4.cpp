@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSSimpleList.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1403b8330
 namespace f4m_1403b8330 {
@@ -650,11 +651,6 @@ public:
     void AttachSound(bool abPlay);
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t uiIndex) { return static_cast<T*>(this->data)[uiIndex]; }
-};
 
 class TESObjectCELL {
 public:

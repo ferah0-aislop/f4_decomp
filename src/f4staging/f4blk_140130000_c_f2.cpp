@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14013c160
 namespace f4m_14013c160 {
@@ -21,10 +22,6 @@ class BGSDebris;
 
 class BSHandleRefObject : public NiRefObject {};
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSink

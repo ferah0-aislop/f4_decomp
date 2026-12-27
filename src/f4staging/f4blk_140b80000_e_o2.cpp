@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140b80000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "BSTArray_inst.h"
 
 // @f4 0x140b8e390
 namespace f4m_140b8e390 {
@@ -265,30 +267,6 @@ public:
     PipboyPrimitiveValue<uint32_t>** elements;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    class const_iterator {
-    public:
-        explicit const_iterator(const T* entry) : entry(entry) {}
-        bool operator!=(const const_iterator& other) const { return entry != other.entry; }
-        const_iterator& operator++() { ++entry; return *this; }
-        const T& operator*() const { return *entry; }
-
-    private:
-        const T* entry;
-    };
-
-    const_iterator begin() const
-    {
-        return const_iterator(this->size == 0 ? nullptr : static_cast<const T*>(this->data));
-    }
-
-    const_iterator end() const
-    {
-        return const_iterator(this->size == 0 ? nullptr : static_cast<const T*>(this->data) + this->size);
-    }
-};
 
 class PipboyDataManager {
 public:

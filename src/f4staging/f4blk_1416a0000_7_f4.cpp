@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1416a7d40
 namespace f4m_1416a7d40 {
@@ -66,12 +67,6 @@ struct LoadedIdleAnimData
     uint64_t uiUnknown20; // meaning unknown
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
-};
 
 extern BSTArray<LoadedIdleAnimData, BSTArrayHeapAllocator> DAT_145b02f38; // LoadedHandleAndBindingA
 extern BSReadWriteLock DAT_145b02f50; // LoadedIdleLock

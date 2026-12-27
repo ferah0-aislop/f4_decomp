@@ -1,8 +1,10 @@
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include <utility>
 #include <new>
+#include "BSTArray_inst.h"
 
 class ScrapHeap
 {
@@ -113,24 +115,6 @@ public:
     ImplBase* _Impl;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class iterator
-    {
-    public:
-        iterator(T* apPtr) : pPtr(apPtr) {}
-        T& operator*() const { return *pPtr; }
-        iterator& operator++() { ++pPtr; return *this; }
-        bool operator!=(const iterator& arRhs) const { return pPtr != arRhs.pPtr; }
-
-        T* pPtr;
-    };
-
-    iterator begin() const { return iterator(size == 0 ? 0 : (T*)data); }
-    iterator end() const { return iterator(size == 0 ? 0 : (T*)data + size); }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141cf8980
 namespace f4m_141cf8980 {
@@ -404,10 +405,7 @@ struct BSBoneLODTuple
 };
 
 // The game's dynamic array; the two bases are the shared header's types. // src: PDB 1.10.155
-template <class T, class Allocator>
-struct BSTArray : Allocator, BSTArrayBase
-{
-};
+
 
 // BSBoneLODExtraData // src: PDB 1.10.155
 struct BSBoneLODExtraData

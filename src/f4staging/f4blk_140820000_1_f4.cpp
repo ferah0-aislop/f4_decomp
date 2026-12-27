@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <cstring>
+#include "BSTArray_inst.h"
 
 // @f4 0x1408217b0
 namespace f4m_1408217b0 {
@@ -53,7 +54,6 @@ class BSScrapArrayAllocator {
     void* data;
     unsigned uiCapacity;
 };
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
 template<class T> class NiPointer {

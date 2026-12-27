@@ -12,6 +12,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140ce0020
 namespace f4m_140ce0020 {
@@ -188,9 +189,6 @@ public:
     virtual ~ActorValueOwner() {}
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 template <class T>
 class BSTEventSource {

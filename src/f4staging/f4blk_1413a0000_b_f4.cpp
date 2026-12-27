@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1413abc70
 namespace f4m_1413abc70 {
@@ -235,18 +236,6 @@ public:
     uint32_t uiAllocSize;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex)
-    {
-        return static_cast<T*>(this->data)[auiIndex];
-    }
-    const T& operator[](uint32_t auiIndex) const
-    {
-        return static_cast<const T*>(this->data)[auiIndex];
-    }
-};
 
 class MemoryManager {
 protected:

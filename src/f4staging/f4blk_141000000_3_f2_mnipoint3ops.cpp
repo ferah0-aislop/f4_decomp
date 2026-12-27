@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <float.h>
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141003d30
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -14,13 +15,6 @@ extern const float DAT_142c48d60;
 extern const float DAT_142c4caf0;
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-    bool empty() const { return size == 0; }
-};
 
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator

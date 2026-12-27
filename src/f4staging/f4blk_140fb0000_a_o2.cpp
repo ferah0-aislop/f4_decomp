@@ -906,12 +906,7 @@ public:
 extern const uint32_t DAT_1438cce04;
 
 // src: PC_PDB_2019 0x140fbac50
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](size_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
+
 
 // src: PC_PDB_2019 0x140fbac50
 struct BSTSingletonSDMOpStaticBuffer;

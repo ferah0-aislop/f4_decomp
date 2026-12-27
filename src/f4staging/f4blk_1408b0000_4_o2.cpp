@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1408b4030
 namespace f4m_1408b4030 {
@@ -1176,22 +1177,21 @@ public:
 
 // A growable array: the allocator at offset 0, the shared element count after it.
 // src: PC_PDB_2019 0x1408b4e70
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	uint32_t Add(const T& aValue);
-};
+
 
 typedef BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> > GenericShapeArray;
 
 void FUN_1408b0ca0(GenericShapeArray* array, uint32_t aiStartIndex, uint32_t aiCount,
 	const CombatMathUtilities::GenericShape& aP0);
 
+}
 // Appends one element and returns its index, or 0xFFFFFFFF when the array cannot grow.
 // src: PC_PDB_2019 0x1408b4e70
 template <>
-uint32_t GenericShapeArray::Add(const CombatMathUtilities::GenericShape& aValue)
+uint32_t f4m_1408b4e70::GenericShapeArray::Add(const CombatMathUtilities::GenericShape& aValue)
 {
+    using namespace f4m_1408b4e70;
+    using f4m_1408b4e70::BSTSmallArrayHeapAllocator;
 	uint32_t cap = capacity;
 	cap &= ~0x80000000u;
 
@@ -1203,7 +1203,6 @@ uint32_t GenericShapeArray::Add(const CombatMathUtilities::GenericShape& aValue)
 	}
 	return index;
 }
-}   // namespace f4m_1408b4e70
 
 // @f4 0x1408b4ef0
 namespace f4m_1408b4ef0 {

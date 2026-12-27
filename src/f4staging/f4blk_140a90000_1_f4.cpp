@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140a91630
 namespace f4m_140a91630 {
@@ -180,8 +181,6 @@ struct TESContainerChangedEvent {
     unsigned uiNewContainerFormID;
 };
 
-template<class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase {};
 template<unsigned N> class BSTSmallArrayHeapAllocator {
 public:
     unsigned capacity;

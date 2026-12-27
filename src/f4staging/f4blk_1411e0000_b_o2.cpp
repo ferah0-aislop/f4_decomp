@@ -9,6 +9,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1411eb030
 namespace f4m_1411eb030 {
@@ -691,37 +692,7 @@ inline void DestroyAllocator(BSTSmallArrayHeapAllocator<N>*)
 }
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (GetArrayBuffer(*this)) {
-            unsigned int count = this->size;
-            T* items = (T*)GetArrayBuffer(*this);
-            for (unsigned int i = 0; i < count; ++i)
-                items[i].~T();
-            this->Deallocate();
-            this->size = 0;
-        }
-        FUN_141b10fc0(this);
-        DestroyAllocator(this);
-    }
 
-    void Clear(bool abFreeMemory)
-    {
-        if (GetArrayBuffer(*this)) {
-            unsigned int count = this->size;
-            T* items = (T*)GetArrayBuffer(*this);
-            for (unsigned int i = 0; i < count; ++i)
-                items[i].~T();
-            if (abFreeMemory)
-                this->Deallocate();
-            this->size = 0;
-        }
-    }
-};
 
 // src: PC_PDB_2019 (BSTSmallArray<T, N>)
 template <class T, unsigned int N>

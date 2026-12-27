@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1412a0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <functional>
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412a3140
 #pragma push_macro("SF_INLINE")
@@ -405,29 +407,7 @@ public:
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef BSTArrayIterator<T> iterator;
-    iterator begin()
-    {
-        T* item = static_cast<T*>(data);
-        if (!size) {
-            item = 0;
-        }
-        return iterator(item);
-    }
-    iterator end()
-    {
-        T* item;
-        if (!size) {
-            item = 0;
-        } else {
-            item = static_cast<T*>(data) + size;
-        }
-        return iterator(item);
-    }
-};
+
 
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)

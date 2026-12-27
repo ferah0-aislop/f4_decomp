@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_142530000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x142532740
 namespace f4m_142532740 {
@@ -63,19 +65,17 @@ public:
             delete object;
     }
 };
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 typedef BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, BSTSmartPointerIntrusiveRefCount> ObstaclePointer;
+}
 template<>
 // src: PC_PDB_2019 0x142532740
-void BSTArray<ObstaclePointer, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_142532740::ObstaclePointer, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_142532740;
     ObstaclePointer* items = static_cast<ObstaclePointer*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         items[i].~ObstaclePointer();
 }
-}   // namespace f4m_142532740
 
 // @f4 0x1425328d0
 namespace f4m_1425328d0 {
@@ -133,18 +133,16 @@ public:
             delete object;
     }
 };
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    void Remove(unsigned aiIndex, unsigned aiHowMany);
-};
 typedef BSTSmartPointer<NavmeshBoundsBuildObstacleOperation, BSTSmartPointerIntrusiveRefCount> ObstaclePointer;
 
 extern void FUN_142532740(void* self, unsigned int aiStartIndex, unsigned int aiCount);
 
+}
 template <>
 // src: PC_PDB_2019 0x1425328d0
-void BSTArray<ObstaclePointer, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
+void BSTArray<f4m_1425328d0::ObstaclePointer, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
 {
+    using namespace f4m_1425328d0;
     if (aiHowMany == size) {
         ObstaclePointer* items = static_cast<ObstaclePointer*>(data);
         if (items) {
@@ -159,7 +157,6 @@ void BSTArray<ObstaclePointer, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, 
         size -= aiHowMany;
     }
 }
-}   // namespace f4m_1425328d0
 
 // @f4 0x142532a80
 namespace f4m_142532a80 {

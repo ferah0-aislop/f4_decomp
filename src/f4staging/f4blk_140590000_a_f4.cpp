@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14059a060
 namespace f4m_14059a060 {
@@ -63,11 +64,6 @@ class ActorValueOwner
 {
 public:
     virtual ~ActorValueOwner();
-};
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
 };
 
 template <class Event>
@@ -735,10 +731,6 @@ class ActorValueOwner
 {
 public:
     virtual ~ActorValueOwner();
-};
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
 };
 
 template <class Event>

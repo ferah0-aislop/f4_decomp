@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140887340
 namespace f4m_140887340 {
@@ -155,8 +156,6 @@ public:
     T* pPointer;             // +08
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 // The heap block of a BSTArray that keeps up to N bytes of elements inside the array object.
 // Layout: capacity at +0, its top bit set while the elements use the local buffer at +8.
@@ -636,11 +635,6 @@ public:
 template <class A, class B> struct BSTTuple {
   A first;
   B second;
-};
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  template <class A, class B> unsigned Add(A, B);
 };
 class CombatSuppressiveFireRequest {
 public:

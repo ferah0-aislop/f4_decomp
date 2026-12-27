@@ -1,26 +1,14 @@
 // src/f4staging/f4blk_140dd0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140dd7000
 namespace f4m_140dd7000 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    class iterator {
-    public:
-        iterator(T* apEntry) : pEntry(apEntry) {}
-        T& operator*() const { return *pEntry; }
-        iterator& operator++() { ++pEntry; return *this; }
-        bool operator!=(const iterator& arOther) const { return pEntry != arOther.pEntry; }
-        T* pEntry;
-    };
-    iterator begin() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data)); }
-    iterator end() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data) + this->size); }
-};
 
 namespace BSContainer {
 enum ForEachResult {
@@ -240,20 +228,6 @@ uint32_t AIProcess::FUN_140dd7710(uint8_t aeFormType)
 
 // @f4 0x140dd7b00
 namespace f4m_140dd7b00 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    class iterator {
-    public:
-        iterator(T* apEntry) : pEntry(apEntry) {}
-        T& operator*() const { return *pEntry; }
-        iterator& operator++() { ++pEntry; return *this; }
-        bool operator!=(const iterator& arOther) const { return pEntry != arOther.pEntry; }
-        T* pEntry;
-    };
-    iterator begin() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data)); }
-    iterator end() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data) + this->size); }
-};
 
 namespace BSContainer {
 enum ForEachResult {
@@ -337,20 +311,6 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown140dd7b00Lambda
 
 // @f4 0x140dd7c00
 namespace f4m_140dd7c00 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    class iterator {
-    public:
-        iterator(T* apEntry) : pEntry(apEntry) {}
-        T& operator*() const { return *pEntry; }
-        iterator& operator++() { ++pEntry; return *this; }
-        bool operator!=(const iterator& arOther) const { return pEntry != arOther.pEntry; }
-        T* pEntry;
-    };
-    iterator begin() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data)); }
-    iterator end() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data) + this->size); }
-};
 
 namespace BSContainer {
 enum ForEachResult {

@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140aef450
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -380,25 +382,6 @@ public:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: its constructor, destructor and const begin() / end())
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray()
-    {
-        if (TAllocator::QBuffer())
-        {
-            TAllocator::Deallocate();
-            size = 0;
-        }
-    }
-
-    bool empty() const { return size == 0; }
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(empty() ? 0 : static_cast<const T*>(TAllocator::data)); }
-    BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(empty() ? 0 : static_cast<const T*>(TAllocator::data) + size); }
-};
 
 // src: PC_PDB_2019 (class BSScrapArray, struct BSTTuple); src: PDB 1.10.155 (BSScrapArray's constructor, BSTTuple's members)
 template <class T>
@@ -669,24 +652,6 @@ public:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: its constructor, destructor and const begin() / end())
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray()
-    {
-        if (TAllocator::QBuffer())
-        {
-            TAllocator::Deallocate();
-            size = 0;
-        }
-    }
-
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(TAllocator::data)); }
-    BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(TAllocator::data) + size); }
-};
 
 // src: PC_PDB_2019 (class BSScrapArray, struct BSTTuple); src: PDB 1.10.155 (BSScrapArray's constructor, BSTTuple's members and its declared copy constructor)
 template <class T>

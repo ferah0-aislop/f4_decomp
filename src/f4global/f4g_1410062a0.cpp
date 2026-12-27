@@ -1,6 +1,8 @@
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 extern char DAT_1438cc980[];          // cbuffer
 extern unsigned int DAT_1438cce00;    // uiinitFence
@@ -27,19 +29,7 @@ inline void __cdecl operator delete(void* apMemory)
 }
 
 // The engine's array template, cut down to what this function uses.
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (this->data)
-        {
-            this->Deallocate();
-            size = 0;
-        }
-    }
-};
+
 
 class NiPoint3
 {

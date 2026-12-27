@@ -15,6 +15,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405dc1e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -119,13 +120,6 @@ struct BSAutoLockReadLockPolicy
     static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-template <class T, class TAllocator = BSTArrayHeapAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(data)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
-};
 
 class BSTSmallArrayHeapAllocatorCore
 {

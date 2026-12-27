@@ -1,25 +1,13 @@
 // src/f4staging/f4blk_140ca0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140ca8b70
 namespace f4m_140ca8b70 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    class iterator {
-    public:
-        iterator(T* apEntry) : pEntry(apEntry) {}
-        T& operator*() const { return *pEntry; }
-        iterator& operator++() { ++pEntry; return *this; }
-        bool operator!=(const iterator& arOther) const { return pEntry != arOther.pEntry; }
-        T* pEntry;
-    };
-    iterator begin() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data)); }
-    iterator end() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data) + this->size); }
-};
 
 namespace BSContainer {
 enum ForEachResult {

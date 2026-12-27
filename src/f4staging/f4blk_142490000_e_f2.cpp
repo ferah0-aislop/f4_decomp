@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14249e820
 namespace f4m_14249e820 {
@@ -41,12 +42,6 @@ template <class T, uint32_t N>
 class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public BSTArrayBase {
 };
 
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-    uint32_t GetSize() const { return size; }
-};
 
 class BSIntrusiveRefCounted {
 public:

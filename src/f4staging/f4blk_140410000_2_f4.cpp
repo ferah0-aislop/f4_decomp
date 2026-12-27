@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <float.h>
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140412130
 namespace f4m_140412130 {
@@ -63,8 +64,6 @@ public:
 
 class BSHandleRefObject : public NiRefObject {};
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };

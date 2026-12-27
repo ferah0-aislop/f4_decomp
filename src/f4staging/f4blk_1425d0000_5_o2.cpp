@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <cstdint>
+#include "BSTArray_inst.h"
 
 // @f4 0x1425d5000
 namespace f4m_1425d5000 {
@@ -517,11 +518,6 @@ struct HeapFunctor {
     BSTArrayHeapAllocator* allocator;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int Add(T&& amValue);
-};
 
 unsigned int FUN_1425d5510(BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>* array, BSPlatform::BSCreation&& amValue)
 {

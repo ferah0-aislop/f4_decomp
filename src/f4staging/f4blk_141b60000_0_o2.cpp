@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141b60000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 #include <windows.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x141b60000
@@ -182,21 +184,18 @@ private:
 class Archive : public BSFile, public NiRefObject {};
 
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x141b602b0
-void BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<NiPointer<f4m_141b602b0::Archive>, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_141b602b0;
     typedef NiPointer<Archive> Item;
     Item* first = static_cast<Item*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~Item();
 }
-}   // namespace f4m_141b602b0
 
 // @f4 0x141b60460
 namespace f4m_141b60460 {

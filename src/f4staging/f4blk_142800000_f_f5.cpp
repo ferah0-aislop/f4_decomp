@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x14280f330
 namespace f4m_14280f330 {
@@ -50,11 +51,6 @@ private:
     T* m_pObject;
 };
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template<class U> unsigned int Add(U item);
-};
 
 struct NiPoint4 {
     float x, y, z, w;

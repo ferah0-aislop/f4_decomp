@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410c5020
 namespace f4m_1410c5020 {
@@ -1057,12 +1058,7 @@ public:
 };
 
 // src: symbol map (BSTArray<T, Allocator>)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
-};
+
 
 // src: symbol map (BSTTuple<T1, T2>)
 template <class T1, class T2>

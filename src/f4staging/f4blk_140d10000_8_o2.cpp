@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140d18150
 namespace f4m_140d18150 {
@@ -1061,22 +1062,16 @@ void FUN_14006cda0(EffectItem* apItem);
 bool FUN_141b10ff0(BSTArrayHeapAllocator* apAllocator, uint32_t auiCount, uint32_t auiItemSize);
 bool FUN_141b11070(BSTArrayHeapAllocator* apAllocator, uint32_t auiMinCount, uint32_t auiFrontCount, uint32_t auiShiftCount, uint32_t auiBackCount, uint32_t auiItemSize);
 
-template <class T, class Allocator>
-class BSTArray;
 
 void FUN_140d17e20(BSTArray<EffectItem, BSTArrayHeapAllocator>* apArray, uint32_t auiStart, uint32_t auiCount);
 void FUN_140d17f60(BSTArray<EffectItem, BSTArrayHeapAllocator>* apArray, uint32_t auiStart, uint32_t auiCount);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(unsigned int aiNewSize);
-};
 
+}
 template <>
-bool BSTArray<EffectItem, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
+bool BSTArray<f4m_140d18e60::EffectItem, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
 {
+    using namespace f4m_140d18e60;
     bool bResult = true;
     if (aiNewSize == 0)
     {
@@ -1114,4 +1109,3 @@ bool BSTArray<EffectItem, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize
         size = aiNewSize;
     return bResult;
 }
-}   // namespace f4m_140d18e60

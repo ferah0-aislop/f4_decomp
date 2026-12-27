@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141090000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141091040
 namespace f4m_141091040 {
@@ -303,21 +305,18 @@ private:
     unsigned value;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x141091560
-void BSTArray<UnreachableLocation, BSTArrayHeapAllocator>::ConstructDefaultItems(
+void BSTArray<f4m_141091560::UnreachableLocation, BSTArrayHeapAllocator>::ConstructDefaultItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_141091560;
     UnreachableLocation* next = static_cast<UnreachableLocation*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) UnreachableLocation;
 }
-}   // namespace f4m_141091560
 
 // @f4 0x1410915b0
 namespace f4m_1410915b0 {

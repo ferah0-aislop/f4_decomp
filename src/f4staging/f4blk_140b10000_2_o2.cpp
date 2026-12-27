@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140b12070
 namespace f4m_140b12070 {
@@ -493,11 +494,6 @@ public:
 	TESForm* pCreatedItem;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	T& operator[](uint32_t aiIndex) { T* pData = static_cast<T*>(Allocator::data); return pData[aiIndex]; }
-};
 
 struct ConstructibleNameFunctor {
 	static const char* GetName(const BGSConstructibleObject* apObject)

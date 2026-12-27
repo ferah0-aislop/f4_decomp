@@ -6,6 +6,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140e885b0
 namespace f4m_140e885b0 {
@@ -73,21 +74,18 @@ struct ArrayAllocatorFunctor {
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class A1>
-    uint32_t Add(A1 first);
-};
+
 
 // src: PC_PDB_2019
 
 
+}
 // src: PC_PDB_2019 0x140e88660
 template <>
 template <>
 uint32_t BSTArray<BSFixedString, BSScrapArrayAllocator>::Add<const BSFixedString&>(const BSFixedString& first)
 {
+    using namespace f4m_140e88660;
     ArrayAllocatorFunctor functor;
     functor.vtable = DAT_142c49db8;
     functor.allocator = this;
@@ -98,7 +96,6 @@ uint32_t BSTArray<BSFixedString, BSScrapArrayAllocator>::Add<const BSFixedString
     }
     return index;
 }
-}   // namespace f4m_140e88660
 
 // @f4 0x140e88790
 namespace f4m_140e88790 {

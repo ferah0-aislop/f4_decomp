@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1410d0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <float.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1410d74c0
 namespace f4m_1410d74c0 {
@@ -49,21 +51,18 @@ public:
     };
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
 typedef CombatAcquireSearchDebugData::ObjectData ObjectData;
+}
 template<>
 // src: PC_PDB_2019 0x1410d74c0
-void BSTArray<ObjectData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_1410d74c0::ObjectData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_1410d74c0;
     ObjectData* next = static_cast<ObjectData*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) ObjectData;
 }
-}   // namespace f4m_1410d74c0
 
 // @f4 0x1410d75b0
 namespace f4m_1410d75b0 {
@@ -107,21 +106,18 @@ public:
     };
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
 typedef CombatBehaviorFindObject::ObjectData ObjectData;
+}
 template<>
 // src: PC_PDB_2019 0x1410d75b0
-void BSTArray<ObjectData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_1410d75b0::ObjectData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_1410d75b0;
     ObjectData* next = static_cast<ObjectData*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) ObjectData;
 }
-}   // namespace f4m_1410d75b0
 
 // @f4 0x1410d76a0
 namespace f4m_1410d76a0 {

@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x141188010
@@ -90,10 +91,7 @@ public:
 };
 
 // src: RTTI and the node's child and name lookup declarations.
-template <class Item, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
+
 
 class CombatBehaviorTreeNode
 {

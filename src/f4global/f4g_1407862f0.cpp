@@ -1,10 +1,6 @@
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned index) { return static_cast<T*>(this->data)[index]; }
-};
 
 template <class T, class Allocator>
 void ArrayReverse(BSTArray<T, Allocator>& array, unsigned first, unsigned last);

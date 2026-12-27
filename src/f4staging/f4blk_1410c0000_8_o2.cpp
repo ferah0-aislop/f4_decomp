@@ -6,6 +6,7 @@
 #include <new>
 #include <cstdint>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410c8050
 namespace f4m_1410c8050 {
@@ -353,14 +354,6 @@ public:
     };                          // 08
 };
 
-// src: symbol map (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class A, class B>
-    uint32_t Add(A a, B b);
-};
 
 // src: symbol map (BSTSmallArray<T, N>)
 template <class T, uint32_t N>

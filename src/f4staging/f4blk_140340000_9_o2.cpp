@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140349070
 namespace f4m_140349070 {
@@ -391,9 +392,6 @@ void* FUN_141b0efd0(void* buffer, size_t size, unsigned int align, bool zeroed);
 void FUN_141b10fd0(BSTArrayHeapAllocator* allocator);                 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: PDB 1.10.155
 void FUN_141b10d00(BSTArrayBase* arrayBase);                          // BSTArrayBase::BSTArrayBase  // src: PDB 1.10.155
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-struct BSTArray : Allocator, BSTArrayBase {
-};
 
 // src: PDB 1.10.155
 struct BSIntrusiveRefCounted {

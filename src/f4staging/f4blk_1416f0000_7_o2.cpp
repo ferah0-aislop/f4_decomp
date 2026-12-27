@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <string.h>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1416f7080
 namespace f4m_1416f7080 {
@@ -87,8 +88,6 @@ uint32_t FUN_1416f7190(EntryArray_1416f7190* array, void* key, uint32_t start, P
 namespace f4m_1416f7200 {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 namespace {
 struct BehaviorGraphSwapData {
@@ -117,8 +116,6 @@ template unsigned Find_1416f7200<BehaviorGraphSwapData, SwapPredicate, BSTArrayH
 
 // @f4 0x1416f7270
 namespace f4m_1416f7270 {
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 namespace {
 struct BehaviorGraphSwapData {

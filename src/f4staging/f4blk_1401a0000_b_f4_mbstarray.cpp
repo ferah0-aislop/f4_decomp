@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1401abe70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -49,11 +50,6 @@ public:
     unsigned capacity;
 };
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned i) { return static_cast<T*>(data)[i]; }
-};
 
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 template<class T, class U> struct BSTTuple {

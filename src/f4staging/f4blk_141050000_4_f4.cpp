@@ -9,6 +9,7 @@
 #include <float.h>
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410546e0
 namespace f4m_1410546e0 {
@@ -278,10 +279,6 @@ public:
     virtual ~ActorValueOwner();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSource

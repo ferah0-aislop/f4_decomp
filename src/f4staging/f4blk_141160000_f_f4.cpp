@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14116f0f0
 namespace f4m_14116f0f0 {
@@ -328,8 +329,6 @@ public:
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 // Actor bases from the 2019 symbols; only the members this function needs are named.
 class TESFile;

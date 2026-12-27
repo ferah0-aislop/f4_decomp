@@ -1,4 +1,6 @@
+#define BSTARRAY_ITERATORS
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 class ScrapHeap;
 class BSScrapArrayAllocator {
@@ -22,10 +24,6 @@ public:
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
 template <>
 // src: PC_PDB_2019 0x1400d9610

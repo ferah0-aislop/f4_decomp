@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141260000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1412698d0
 namespace f4m_1412698d0 {
@@ -348,18 +350,15 @@ class InventoryUserUIInterfaceEntry {
     BSTSmallArray<unsigned short, 4> usStackIndexA;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x141269ba0
-void BSTArray<InventoryUserUIInterfaceEntry, BSScrapArrayAllocator>::DestructItems(
+void BSTArray<f4m_141269ba0::InventoryUserUIInterfaceEntry, f4m_141269ba0::BSScrapArrayAllocator>::DestructItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_141269ba0;
     InventoryUserUIInterfaceEntry* next = static_cast<InventoryUserUIInterfaceEntry*>(pBuffer) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         next->~InventoryUserUIInterfaceEntry();
 }
-}   // namespace f4m_141269ba0

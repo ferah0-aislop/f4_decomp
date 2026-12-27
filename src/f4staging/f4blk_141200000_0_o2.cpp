@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412001e0
 namespace f4m_1412001e0 {
@@ -143,13 +144,6 @@ uint32_t FindWordKeyAt8Stride18FromIndex_141200330(const BSTArrayHeapAllocator* 
 
 // @f4 0x141200380
 namespace f4m_141200380 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>
@@ -213,13 +207,6 @@ template <> unsigned int FindFirstGreaterEqualSorted<SearchKey, ComparePathSampl
 
 // @f4 0x141200410
 namespace f4m_141200410 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>
@@ -280,13 +267,6 @@ template <> unsigned int FindFirstGreaterEqualSorted<SearchKey, ComparePathSampl
 
 // @f4 0x1412004b0
 namespace f4m_1412004b0 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>
@@ -347,13 +327,6 @@ template <> unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareIndexToPa
 
 // @f4 0x141200550
 namespace f4m_141200550 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>
@@ -414,13 +387,6 @@ template <> unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareIndexToPa
 
 // @f4 0x1412005f0
 namespace f4m_1412005f0 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>

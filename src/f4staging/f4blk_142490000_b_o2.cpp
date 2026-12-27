@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14249b010
 namespace f4m_14249b010 {
@@ -357,13 +358,6 @@ public:
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int i) { return ((T*)data)[i]; }
-    const T& operator[](unsigned int i) const { return ((const T*)data)[i]; }
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted
 {

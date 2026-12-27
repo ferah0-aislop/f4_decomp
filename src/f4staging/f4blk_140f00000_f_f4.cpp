@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f00000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f0f190
 namespace f4m_140f0f190 {
@@ -529,31 +531,6 @@ extern uint32_t DAT_1438cce04;
 class HandleManager;
 class Actor;
 
-template <typename T, typename Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class const_iterator
-    {
-    public:
-        const_iterator(const T* apPtr) : pPtr(apPtr) {}
-        const T& operator*() const { return *pPtr; }
-        const_iterator& operator++() { ++pPtr; return *this; }
-        bool operator!=(const const_iterator& arOther) const { return pPtr != arOther.pPtr; }
-
-        const T* pPtr;
-    };
-
-    const_iterator begin() const
-    {
-        return const_iterator(size == 0 ? 0 : static_cast<const T*>(data));
-    }
-
-    const_iterator end() const
-    {
-        return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size);
-    }
-};
 
 class BSHandleRefObject
 {

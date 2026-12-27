@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1417220e0
 namespace f4m_1417220e0 {
@@ -215,87 +216,7 @@ inline void BSTArrayDestroyAllocator(BSTArrayHeapAllocator* allocator) { FUN_141
 inline void BSTArrayDestroyAllocator(BSScrapArrayAllocator*) {}
 
 // ---------------------------------------------------------------------------------------------------------------
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    // In a constructor body the compiler null-tests `this` before converting it to a base pointer (measured: 53 bytes
-    // instead of 32). The base subobject starts at its only member, so its address is taken there instead. This goes
-    // away with the kit change (base constructors declared): then the body is empty.
-    BSTArray()
-    {
-        BSTArrayConstructAllocator(this);
-        FUN_141b10d00(reinterpret_cast<BSTArrayBase*>(&size));
-    }
 
-    ~BSTArray()
-    {
-        Clear(true);
-        FUN_141b10fc0(this);
-        BSTArrayDestroyAllocator(this);
-    }
-
-    // Out of line in the game (one per element type, bound by its real name where the symbol map has it, e.g.
-    // BSTArray<NVFlex::DebrisTemplate*>::BSTArray(const BSTArray&) at 0x140260820).
-    BSTArray(const BSTArray& aRhs);
-
-    T& operator[](uint32_t aIndex) const { return static_cast<T*>(this->data)[aIndex]; }
-
-    // push_back: grow by one through the allocator's functor, then copy-construct in place unless the grow failed.
-    uint32_t Add(const T& aValue)
-    {
-        uint32_t index = AddUninitialized();
-        if (index != 0xFFFFFFFF) {
-            new (&static_cast<T*>(this->data)[index]) T(aValue);
-        }
-        return index;
-    }
-
-    // The rvalue overload. It has no -1 test in the game (0x141ce8f70, 0x1402617d0, 0x141d7a2e0); with no move
-    // constructor in T it copy-constructs.
-    uint32_t Add(T&& aValue)
-    {
-        uint32_t index = AddUninitialized();
-        new (&static_cast<T*>(this->data)[index]) T(aValue);
-        return index;
-    }
-
-    // Destroys the items, frees the block only when asked; the size drops to 0 either way (if there is a block).
-    void Clear(bool abFreeMemory)
-    {
-        if (this->data) {
-            DestructItems(0, size);
-            if (abFreeMemory) {
-                this->Deallocate();
-            }
-            size = 0;
-        }
-    }
-
-    // BSTArrayBase::MoveItems over this array's block and element size.
-    void MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-    {
-        BSTArrayBase::MoveItems(this->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(T));
-    }
-
-private:
-    // The capacity is read before the functor is built: the other order moves `this` to rax (measured, 0x14005f340).
-    // (The EH-framed copies, e.g. 0x141d2f7c0, have the other order; they need the kit change anyway.)
-    uint32_t AddUninitialized()
-    {
-        uint32_t capacity = this->capacity;
-        BSTArrayAllocatorFunctor<Allocator> functor(this);
-        return BSTArrayBase::AddUninitialized(functor, capacity, sizeof(T));
-    }
-
-    // Exactly this loop: a count-down, an end pointer or a do/while each give a different size (measured, 0x14005f400).
-    void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
-    {
-        T* item = static_cast<T*>(this->data) + aiStartIndex;
-        for (uint32_t i = 0; i < aiCount; ++i) {
-            item[i].~T();
-        }
-    }
-};
 
 // ---------------------------------------------------------------------------------------------------------------
 // Notes

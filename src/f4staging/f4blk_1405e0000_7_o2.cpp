@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1405e7000
 namespace f4m_1405e7000 {
@@ -92,12 +93,7 @@ public:
 };
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>, reduced)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
+
 
 // The shared binary-search core, inlined into every FindFirstGreaterEqualSorted instance.
 template <class T, class Func, class Allocator, class V>

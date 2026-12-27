@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140e8e0b0
 namespace f4m_140e8e0b0 {
@@ -100,16 +101,13 @@ struct SubGraphIdleRootData {
     bool forFirstPerson;
 };
 
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-public:
-    void Remove(unsigned aiIndex, unsigned aiHowMany);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x140e8e280
-void BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
+void BSTArray<f4m_140e8e280::SubGraphIdleRootData, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
 {
+    using namespace f4m_140e8e280;
     if (aiHowMany == size) {
         SubGraphIdleRootData* item = static_cast<SubGraphIdleRootData*>(data);
         if (item) {
@@ -131,7 +129,6 @@ void BSTArray<SubGraphIdleRootData, BSTArrayHeapAllocator>::Remove(unsigned aiIn
         size -= aiHowMany;
     }
 }
-}   // namespace f4m_140e8e280
 
 // @f4 0x140e8e350
 namespace f4m_140e8e350 {

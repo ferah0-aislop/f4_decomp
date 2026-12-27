@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1424f0c70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -16,13 +17,6 @@ namespace f4m_1424f0c70 {
 
 class BSFixedString;
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (members, the update types, the constructor); a private stand-in until include/ has it
 struct MovementPathManagerUpdateData

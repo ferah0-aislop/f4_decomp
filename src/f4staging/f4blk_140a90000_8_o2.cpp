@@ -6,16 +6,10 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140a98030
 namespace f4m_140a98030 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 class InventoryUserUIInterfaceEntry {
 public:
@@ -96,13 +90,6 @@ public:
 };
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t auiIndex) const {
-        return static_cast<const T*>(data)[auiIndex];
-    }
-};
 
 // src: PC_PDB_2019 0x140a980e0
 template <class T, class Functor, class Allocator, class Value>

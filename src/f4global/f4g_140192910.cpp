@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -672,10 +673,6 @@ bool FUN_140194400(GrassTypeTable* apTable, GrassTypeEntry* apEntries, unsigned 
     return false;
 }
 
-template <class TElement, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-};
 
 void FUN_140193e00(BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>* apArray, BSInstanceTriShape* apShape);
 

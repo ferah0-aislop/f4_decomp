@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140ec01a0
 namespace f4m_140ec01a0 {
@@ -172,7 +173,6 @@ class TESQuest; class AIProcess; class HandleManager;
 enum PLAYER_ACTION : int;
 template<class T> class NiPointer;
 
-template<class T,class Allocator=BSTArrayHeapAllocator> class BSTArray : public Allocator,public BSTArrayBase {};
 
 template<unsigned int IndexBits,unsigned int AgeBits> class BSUntypedPointerHandle
 {

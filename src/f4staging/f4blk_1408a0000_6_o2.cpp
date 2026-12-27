@@ -7,6 +7,7 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1408a6310
 namespace f4m_1408a6310 {
@@ -291,15 +292,6 @@ namespace f4m_1408a67e0 {
 class CombatObject;
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* GetData() const { return (T*)this->data; }
-    T& operator[](uint32_t aIndex) { return GetData()[aIndex]; }
-    const T& operator[](uint32_t aIndex) const { return GetData()[aIndex]; }
-
-    void Remove(uint32_t aIndex, uint32_t aCount);
-};
 
 // src: PC_PDB_2019 0x1408a67e0
 template <class T, class Allocator, class U>

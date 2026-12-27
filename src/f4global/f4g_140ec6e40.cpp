@@ -14,6 +14,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -214,14 +215,6 @@ struct BSShaderManagerState
 };
 extern BSShaderManagerState DAT_146721b70;
 
-// src: PDB 1.10.155 (class template over the kit's allocator and base: operator[])
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (base; the size, 0x20)
 template <class T>

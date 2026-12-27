@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1424fd450
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -13,13 +14,6 @@ namespace f4m_1424fd450 {
 // src: PC_PDB_2019 0x1424fd450 (function name)
 // src: PDB 1.10.155 (class, base, member, method and parameter names, layouts)
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (members, Initialize with the body of the game's own copy 0x14000e110); the buffer union is not
 // used here

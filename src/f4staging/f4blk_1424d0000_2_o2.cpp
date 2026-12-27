@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <atomic>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424d21e0
 namespace f4m_1424d21e0 {
@@ -871,9 +872,6 @@ namespace BSPathManagerUtils
 	bool QIsTaskletThread();
 }
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Node, class Link> class AStarNode;
 

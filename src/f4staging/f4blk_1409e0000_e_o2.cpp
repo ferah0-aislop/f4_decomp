@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1409ee070
 namespace f4m_1409ee070 {
@@ -1026,11 +1027,6 @@ class EquippedItemData;
 class BGSKeyword;
 class KeywordSet;
 
-// src: PC_PDB_2019 (BSTArray).
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // src: modding community (equip slot layout and flags).
 class BGSEquipSlot : public TESForm

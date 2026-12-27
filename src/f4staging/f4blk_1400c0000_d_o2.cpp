@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1400cd2e0
 namespace f4m_1400cd2e0 {
@@ -437,15 +438,6 @@ struct BSTTuple {
     SecondType Second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int GetSize() const { return size; }
-
-    const T& operator[](unsigned int index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 typedef BSTTuple<const BGSKeyword*, bool> KeywordFlag;
 typedef int CompareKeywordFlags(const KeywordFlag&, const KeywordFlag&);

@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1411649e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -365,10 +366,6 @@ public:
 	uint8_t pad40[0x50 - 0x40];
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class BGSAttackData;
 

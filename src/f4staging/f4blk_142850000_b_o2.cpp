@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <DirectXMath.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x14285b250
 namespace f4m_14285b250 {
@@ -647,8 +648,6 @@ class FadeNodeListT { // src: PC_PDB_2019, BSLight::lFadeNodeList
     unsigned int size;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {}; // src: PC_PDB_2019, BSLight::kPortals
 
 class BSLight : public NiRefObject { // src: PC_PDB_2019, BSLight layout
 public:

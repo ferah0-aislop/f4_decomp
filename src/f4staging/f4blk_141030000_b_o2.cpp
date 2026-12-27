@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141030000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14103b050
 namespace f4m_14103b050 {
@@ -233,20 +235,17 @@ public:
         flags(0), score(-FLT_MAX), searchIndex(0) {}
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x14103b220
-void BSTArray<CombatSearchLocation, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_14103b220::CombatSearchLocation, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_14103b220;
     CombatSearchLocation* next = static_cast<CombatSearchLocation*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) CombatSearchLocation;
 }
-}   // namespace f4m_14103b220
 
 // @f4 0x14103b280
 namespace f4m_14103b280 {
@@ -287,17 +286,15 @@ class CombatTarget : public CombatActor {
 public:
     CombatTarget() : hDetectingMember(0) {}
 };
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 // src: PC_PDB_2019 0x14103b280
-template <> void BSTArray<CombatTarget, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
+template <> void BSTArray<f4m_14103b280::CombatTarget, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_14103b280;
     CombatTarget* next = static_cast<CombatTarget*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) CombatTarget;
 }
-}   // namespace f4m_14103b280
 
 // @f4 0x14103b420
 namespace f4m_14103b420 {

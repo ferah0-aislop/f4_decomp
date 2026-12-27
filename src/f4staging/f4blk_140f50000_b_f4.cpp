@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140f50000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f5b6a0
 namespace f4m_140f5b6a0 {
@@ -59,18 +61,15 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140f5b6a0
-void BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::DestructItems(
+void BSTArray<f4m_140f5b6a0::SpectatorThreatInfo, BSTArrayHeapAllocator>::DestructItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_140f5b6a0;
     SpectatorThreatInfo* next = static_cast<SpectatorThreatInfo*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         next->~SpectatorThreatInfo();
 }
-}   // namespace f4m_140f5b6a0

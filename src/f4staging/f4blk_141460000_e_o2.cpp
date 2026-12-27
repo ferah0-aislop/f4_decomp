@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14146e290
 namespace f4m_14146e290 {
@@ -260,10 +261,7 @@ public:
 };
 
 // BSTArray<T,BSTArrayHeapAllocator>: the heap block, the element count, then the size.  src: PDB 1.10.155
-template <class T, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-};
+
 
 // BSTBinaryHeap<T,TCompare,TAllocator>: a comparer and the heap's array.  src: PDB 1.10.155
 template <class T, class TCompare, class TAllocator>

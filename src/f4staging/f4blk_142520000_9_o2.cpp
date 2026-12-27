@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x142529020
 namespace f4m_142529020 {
@@ -499,11 +500,6 @@ void BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationDataArrayScrap::Const
 
 // @f4 0x142529690
 namespace f4m_142529690 {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(data)[index]; }
-};
 
 class BSNavmeshInfo {
 public:

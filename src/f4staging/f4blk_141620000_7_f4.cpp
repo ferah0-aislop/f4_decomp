@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141627080
 #pragma push_macro("VSLOT")
@@ -324,9 +325,6 @@ public:
     bool bExternalBuffer;                  // 08
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 template <class T, unsigned int N>
 class BSTSmallArray {

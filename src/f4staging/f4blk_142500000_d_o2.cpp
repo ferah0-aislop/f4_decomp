@@ -5,15 +5,10 @@
 #include <algorithm>
 #include <cstdint>
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14250d080
 namespace f4m_14250d080 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t aIndex) { return ((T*)this->data)[aIndex]; }
-};
 
 template <class T>
 struct ArrayQuickSortFunctor
@@ -121,16 +116,6 @@ public:
     uint32_t capacity; // +0x10
 };
 
-template <typename T, class Allocator = BSScrapArrayAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t i) {
-        return static_cast<T*>(this->data)[i];
-    }
-    const T& operator[](uint32_t i) const {
-        return static_cast<const T*>(this->data)[i];
-    }
-};
 
 static inline int CompareU16(const uint16_t& a, const uint16_t& b) {
     if (a > b)
@@ -196,16 +181,6 @@ void FUN_14250da50(BSTArray<uint16_t, BSScrapArrayAllocator>& aArray) {
 namespace f4m_14250dc10 {
 // src: PC_PDB_2019 0x14250dc10
 
-template <typename T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t i) {
-        return static_cast<T*>(this->data)[i];
-    }
-    const T& operator[](uint32_t i) const {
-        return static_cast<const T*>(this->data)[i];
-    }
-};
 
 static inline int CompareU16(const uint16_t& a, const uint16_t& b) {
     if (a > b)

@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 class NiTimeController;
 class NiExtraDataContainer;
@@ -29,12 +30,6 @@ public:
     T0* pPtr;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int uiIndex) { return static_cast<T*>(Allocator::QBuffer())[uiIndex]; }
-};
 
 class NiObjectNET : public NiObject
 {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140750930
 namespace f4m_140750930 {
@@ -16,12 +17,6 @@ struct BSNavmeshInfo
     bool SkipsBoundsCheck() const { return false; }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
 
 template <class K, class V>
 struct BSTHashMap

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f55350
 namespace f4m_140f55350 {
@@ -35,8 +36,6 @@ struct BSPathingAvoidNodeArray {
     unsigned uiRefCount;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<unsigned, BSTArrayHeapAllocator> AvoidRefs;
 
 struct AvoidIterator {

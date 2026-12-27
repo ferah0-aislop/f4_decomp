@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140256090
 namespace f4m_140256090 {
@@ -82,8 +83,6 @@ extern float DAT_1436dddac;
 class NiPoint3;
 class NiPoint4;
 union FlexCollisionGeometry;
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 namespace NVFlex {
 namespace timer {

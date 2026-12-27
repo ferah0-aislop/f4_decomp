@@ -573,9 +573,6 @@ void FUN_140fafe70(SceneObjectOwner* owner)
 
 // @f4 0x140fafed0
 namespace f4m_140fafed0 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 struct BSPointerHandle {
     uint32_t iBits;

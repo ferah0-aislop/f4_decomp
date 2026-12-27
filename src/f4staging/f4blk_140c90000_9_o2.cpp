@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140c99010
 namespace f4m_140c99010 {
@@ -212,12 +213,6 @@ struct RegionSoundEntry_140c99620
     TESForm* pSound;            // 0x00
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t i) const { return ((T*)data)[i]; }
-};
 
 class BSScrapArrayAllocator
 {

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1426e0000_6_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1426e62d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -27,26 +29,6 @@ public:
     uint32_t capacity;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    ~BSTArray()
-    {
-        if (this->data) {
-            DestructItems(0, size);
-            this->Deallocate();
-            size = 0;
-        }
-    }
-    void DestructItems(uint32_t auiIndex, uint32_t auiCount)
-    {
-        T* pItems = static_cast<T*>(this->data) + auiIndex;
-        for (uint32_t i = 0; i < auiCount; ++i) {
-            pItems[i].~T();
-        }
-    }
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

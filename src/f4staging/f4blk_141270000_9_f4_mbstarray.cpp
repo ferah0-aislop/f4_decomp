@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141279ea0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -94,7 +95,6 @@ const HUDModeInitParams& QPowerArmorGeometryModesA();
 extern BSTEventSource<PreloadPowerArmor::Event>& FUN_14127dc50();
 extern BSTEventSource<ExitPowerArmor::Event>& FUN_14127dcf0();
 
-template <class T, class A> class BSTArray : public A, public BSTArrayBase {};
 
 class PowerArmorGeometry : public SimpleAnimationGraphManagerHolder,
                            public BSIntrusiveRefCounted,

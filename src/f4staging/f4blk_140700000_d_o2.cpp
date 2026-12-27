@@ -430,15 +430,6 @@ public:
 
 class TESObjectREFR;
 
-// src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t size);
-
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
-};
 
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer

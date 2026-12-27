@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <float.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140d19120
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -37,9 +38,6 @@ public:
     unsigned char eState;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 class BGSImpactManager {
 public:

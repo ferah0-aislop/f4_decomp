@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <functional>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x14029e070
 namespace f4m_14029e070 {
@@ -163,11 +164,6 @@ void FUN_14029e440(void*, void* object)
 namespace f4m_14029e470 {
 // src: PC_PDB_2019 0x14029e470
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::data)[aiIndex]; }
-};
 
 namespace BSDismember {
 	struct SortedBoneData {

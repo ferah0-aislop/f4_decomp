@@ -5,15 +5,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1414740b0
 namespace f4m_1414740b0 {
-// The engine's array, instantiated for a heap block from BSTArray.h.
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) { return ((T*)this->data)[index]; }
-};
 
 // The CRT element-copy routine the timer code reaches through a pointer.
 extern int (*DAT_142c18048)(void* dst, size_t dstSize, const void* src, size_t count);

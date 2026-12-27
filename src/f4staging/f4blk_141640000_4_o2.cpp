@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141644080
 namespace f4m_141644080 {
@@ -560,17 +561,14 @@ protected:
     void* buffer() { return (capacity & 0x80000000U) ? local : heap; }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany);
-};
 
+}
 // src: PC_PDB_2019 0x141644780
 template <>
-void BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllocator<24> >::RemoveFast(
+void BSTArray<f4m_141644780::BShkbAnimationGraph::PushedSpeedContourInfo, f4m_141644780::BSTSmallArrayHeapAllocator<24> >::RemoveFast(
     unsigned int aiIndex, unsigned int aiHowMany)
 {
+    using namespace f4m_141644780;
     typedef BShkbAnimationGraph::PushedSpeedContourInfo Element;
     const unsigned int remaining = size - aiIndex - aiHowMany;
     const unsigned int moved = remaining < aiHowMany ? remaining : aiHowMany;
@@ -586,7 +584,6 @@ void BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllo
     MoveItems(buffer(), aiIndex, source, moved, sizeof(Element));
     size -= aiHowMany;
 }
-}   // namespace f4m_141644780
 
 // @f4 0x141644850
 namespace f4m_141644850 {

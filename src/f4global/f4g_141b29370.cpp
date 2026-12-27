@@ -3,6 +3,7 @@
 #include <new>
 #include <string>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 extern void FUN_1409ff0a0(std::string *self, std::string &&right);
 
@@ -31,11 +32,6 @@ template <> inline void string::_Copy(size_t capacity, size_t oldLength) {
 struct KeyFunctor {
     const void *const *vtable;
     BSTArrayHeapAllocator *allocator;
-};
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned Add(const T &);
 };
 enum INPUT_DEVICE { kKeyboard };
 namespace UserEvents { enum INPUT_CONTEXT_ID { kGameplay }; }

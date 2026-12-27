@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140c60000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140c6e050
 namespace f4m_140c6e050 {
@@ -97,32 +99,6 @@ struct ActiveEffect
     TESBoundObject* pSource;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class iterator
-    {
-    public:
-        iterator(T* apEntry) : entry(apEntry) {}
-        T& operator*() const { return *entry; }
-        iterator& operator++() { ++entry; return *this; }
-        bool operator!=(const iterator& arOther) const { return entry != arOther.entry; }
-
-    private:
-        T* entry;
-    };
-
-    iterator begin() const
-    {
-        return iterator(!size ? nullptr : static_cast<T*>(data));
-    }
-
-    iterator end() const
-    {
-        return iterator(!size ? nullptr : static_cast<T*>(data) + size);
-    }
-};
 
 class ActiveEffectList
 {

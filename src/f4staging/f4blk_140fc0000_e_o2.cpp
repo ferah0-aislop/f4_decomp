@@ -10,6 +10,7 @@
 #include <atomic>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140fce280
 namespace f4m_140fce280 {
@@ -352,15 +353,6 @@ long long FUN_140fce8e0(void* self) { return *(long long*)((char*)self + 0x1a0);
 
 // @f4 0x140fce8f0
 namespace f4m_140fce8f0 {
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    uint32_t GetSize() const { return size; }
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>

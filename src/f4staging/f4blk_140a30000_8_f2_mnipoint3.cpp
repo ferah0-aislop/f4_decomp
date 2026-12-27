@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140a386e0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -138,9 +139,6 @@ public:
     virtual ~ActorValueOwner();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 template <class T>
 class BSTEventSource {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140da3040
 namespace f4m_140da3040 {
@@ -30,8 +31,6 @@ public:
 extern "C" void FUN_141b10d00(BSTArrayBase* array);
 extern "C" void FUN_141b10fc0(BSTArrayBase* array);
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, private BSTArrayBase {};
 
 class BSTSmallArrayHeapAllocatorCore {
 protected:
@@ -339,8 +338,6 @@ class TESFaction;
 extern "C" void FUN_141b10d00(BSTArrayBase* array);
 extern "C" void FUN_141b10fc0(BSTArrayBase* array);
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, private BSTArrayBase {};
 
 class BSTSmallArrayHeapAllocatorCore {
 protected:

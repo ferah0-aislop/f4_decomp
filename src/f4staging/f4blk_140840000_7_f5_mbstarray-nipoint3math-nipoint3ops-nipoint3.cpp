@@ -4,6 +4,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -13,6 +14,7 @@
 #include "NiPoint3.h"
 #include "AITimeStamp.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140847270
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -45,19 +47,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (data)
-        {
-            Deallocate();
-            size = 0;
-        }
-    }
-};
 
 
 // shared/tesforms/world/bgsworldlocation.h
@@ -634,19 +623,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (data)
-        {
-            Deallocate();
-            size = 0;
-        }
-    }
-};
 
 
 // shared/tesforms/world/bgsworldlocation.h

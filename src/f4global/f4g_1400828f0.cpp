@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 template <unsigned InvalidValue, unsigned AgeBits> class BSUntypedPointerHandle
 {
 public:
@@ -708,12 +709,6 @@ public:
     ExtraPowerLinks() throw() ;
 private:
     uint64_t m_powerData[3];
-};
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    unsigned Add(const T&);
 };
 
 struct CombinedRefMap;

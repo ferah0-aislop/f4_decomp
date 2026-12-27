@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412e9030
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -13,13 +15,6 @@ namespace f4m_1412e9030 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T* begin() const { const T* p = 0; if (size) p = (const T*)QBuffer(); return p; }
-    const T* end() const { if (!size) return 0; return (const T*)QBuffer() + size; }
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

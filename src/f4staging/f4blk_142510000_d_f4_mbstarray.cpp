@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14251d070
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -108,13 +109,6 @@ namespace f4m_14251dc90 {
 // src: PC_PDB_2019 0x14251dc90 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, slots, layouts)
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
 
 // src: PDB 1.10.155 (member, DecRef)
 struct BSIntrusiveRefCounted

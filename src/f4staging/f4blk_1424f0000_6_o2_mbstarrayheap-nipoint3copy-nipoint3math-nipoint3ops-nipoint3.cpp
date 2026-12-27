@@ -10,6 +10,7 @@
 #include "NiPoint4.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424f6e80
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -279,13 +280,6 @@ public:
     uint64_t unk88;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-    T& operator[](uint32_t index) { return static_cast<T*>(Allocator::QBuffer())[index]; }
-};
 
 class IMovementTweenerAgent
 {

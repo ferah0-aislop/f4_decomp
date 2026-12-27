@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x1404bbf70
 // Shuffle<unsigned int, BSTArrayHeapAllocator>(BSTArray&) (Shared/TESForms/Gameplay/BGSMusicType.cpp): Fisher-Yates
@@ -11,13 +12,7 @@ namespace BSRandom
 }
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    uint32_t GetSize() const { return size; }
-};
+
 
 template <class T, class Allocator>
 void Shuffle(BSTArray<T, Allocator>& arArray)

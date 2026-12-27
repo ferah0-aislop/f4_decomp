@@ -11,7 +11,6 @@
 
 // @f4 0x140e5fa00
 namespace f4m_140e5fa00 {
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSNavmeshInfo;
 class BSPathingCell {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x141357090
 namespace f4m_141357090 {
@@ -137,11 +138,6 @@ public:
     bool bUseStreamBuffer;          // 18
 };
 
-// src: PC_PDB_2019 (BSTArray<T, Allocator>, reduced)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 namespace GameScript
 {

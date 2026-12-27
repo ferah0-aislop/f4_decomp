@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140660000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "Setting.h"
 #include <math.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1406606a0
 namespace f4m_1406606a0 {
@@ -355,15 +357,6 @@ struct BSTTuple
     T2 second;
 };
 
-// src: PC_PDB_2019 (BSTArray<T,Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef T* iterator;
-    iterator begin() { return size == 0 ? 0 : static_cast<T*>(data); }
-    iterator end() { return size == 0 ? 0 : static_cast<T*>(data) + size; }
-};
 
 // src: PC_PDB_2019 (ActorValue: the actor value table)
 // src: reasoned layout (the two entries used here)

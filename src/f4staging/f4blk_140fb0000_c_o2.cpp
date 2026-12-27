@@ -1125,7 +1125,6 @@ typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21,5> > HazardHandle;
 extern HazardHandle DAT_1438cce04;
 extern HazardHandle FUN_140c5ee30(Hazard* apPtr);
 
-template<class T, class A> struct BSTArray : A, BSTArrayBase {};
 static inline HazardHandle GetHandle(Hazard* ptr) {
     if (!(ptr->m_uiRefCount & 0x3ff))
         return DAT_1438cce04;

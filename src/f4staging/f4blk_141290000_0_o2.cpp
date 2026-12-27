@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141290030
 namespace f4m_141290030 {
@@ -576,8 +577,6 @@ void FUN_141290f00(Holder_141290f00* self, uint32_t index, uint32_t count, void*
 
 // @f4 0x141290ff0
 namespace f4m_141290ff0 {
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class TESBoundObject {
 public:

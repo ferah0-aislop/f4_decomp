@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140580000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14058d540
 namespace f4m_14058d540 {
@@ -21,19 +23,6 @@ public:
     const T& operator*() const { return *current; }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef BSTArrayConstIterator<T> Iterator;
-    Iterator begin() const {
-        if (!size) return Iterator(0);
-        return Iterator(static_cast<const T*>(data));
-    }
-    Iterator end() const {
-        if (!size) return Iterator(0);
-        return Iterator(static_cast<const T*>(data) + size);
-    }
-};
 
 extern bool DAT_1459da8b0;   // bRandomscenerunning
 extern float DAT_1459da8b4;  // fAnotherRandomSceneTimer

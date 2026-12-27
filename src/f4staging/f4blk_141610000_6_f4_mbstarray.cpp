@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1416161c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -130,28 +132,6 @@ namespace BSStringPool {
 // The engine's interned string handle (the kit header does not declare its destructor yet).  src: PC_PDB_2019 (layout)
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	~BSTArray()
-	{
-		T* pData = static_cast<T*>(Allocator::QBuffer());
-		if (pData)
-		{
-			DestructItems(pData, size);
-			Allocator::Deallocate();
-			size = 0;
-		}
-	}
-
-private:
-	static void DestructItems(T* apData, unsigned int auiCount)
-	{
-		for (unsigned int i = 0; i < auiCount; ++i)
-			apData[i].~T();
-	}
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

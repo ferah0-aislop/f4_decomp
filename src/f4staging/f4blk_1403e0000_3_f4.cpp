@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1403e30d0
 namespace f4m_1403e30d0 {
@@ -142,11 +143,7 @@ public:
 };
 
 // src: PC_PDB_2019 array bases
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](int index) const { return static_cast<const T*>(Allocator::data)[index]; }
-};
+
 
 // src: PC_PDB_2019 event sink and source names; modding community event source layout
 template <class Event>
@@ -471,8 +468,6 @@ public:
     void DetachQAlwaysRenderChild(NiAVObject* node);
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, private BSTArrayBase {};
 
 class BSDeferredDecal {
 public:

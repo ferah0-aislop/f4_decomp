@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424e0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1424e5010
 namespace f4m_1424e5010 {
@@ -310,20 +312,17 @@ struct DynamicNavmesh {
     };
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x1424e5510
-void BSTArray<DynamicNavmesh::BuildThread::InjectedNavmeshRecord, BSTArrayHeapAllocator>::DestructItems(
+void BSTArray<f4m_1424e5510::DynamicNavmesh::BuildThread::InjectedNavmeshRecord, BSTArrayHeapAllocator>::DestructItems(
     unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_1424e5510;
     DynamicNavmesh::BuildThread::InjectedNavmeshRecord* next = static_cast<DynamicNavmesh::BuildThread::InjectedNavmeshRecord*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         next->~InjectedNavmeshRecord();
 }
-}   // namespace f4m_1424e5510
 
 // @f4 0x1424e5880
 namespace f4m_1424e5880 {

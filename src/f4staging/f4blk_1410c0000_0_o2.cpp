@@ -89,12 +89,6 @@ public:
     unsigned int uiThreadID;
 };
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* begin() const { return static_cast<T*>(data); }
-    T& operator[](unsigned int index) const { return begin()[index]; }
-};
 
 class CombatBehaviorController {
 public:

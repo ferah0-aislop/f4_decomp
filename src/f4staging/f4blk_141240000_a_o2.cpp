@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14124a040
 namespace f4m_14124a040 {
@@ -1796,11 +1797,6 @@ template <unsigned int Bytes> class BSTSmallArrayHeapAllocator {
     };
 };
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int Add(const T& value);
-    template <class U> unsigned int Add(U value);
-};
 
 enum CameraStateID : unsigned int { kTweenMenu = 6, kThirdPerson = 8, kDialogue = 12, kStateCount = 13 };
 

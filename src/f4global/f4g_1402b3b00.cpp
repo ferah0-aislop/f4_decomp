@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 // src: PDB 1.10.155 0x1402b3b00 (the target)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots and template arguments of the stand-in types; template parameter names are ours; bytes no member names are gaps named by their offset)
 class BSCombinedTriShape;
@@ -285,13 +286,7 @@ namespace BGSBodyPartDefs
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, virtual slots 40 to 43 (overload groups in descending slot order), static members, the size, 0x18, gaps named by their offset)
 // src: PDB 1.10.155 (class, bases, the member template, 0x18; template parameter names are ours)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    template <class TArg>
-    unsigned int Add(TArg aP0);
-};
+
 
 // src: PDB 1.10.155 (base, the constructor, parameter names, the members used, at their offsets, static members, the size, 0x20)
 class BSDismembermentLimbExtraData : public NiExtraData

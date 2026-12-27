@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140ba0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140ba3300
 namespace f4m_140ba3300 {
@@ -613,31 +615,6 @@ public:
     T* current;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef BSTArrayIterator<T> iterator;
-    iterator begin()
-    {
-        T* item;
-        if (!size) {
-            item = 0;
-        } else {
-            item = static_cast<T*>(this->data);
-        }
-        return iterator(item);
-    }
-    iterator end()
-    {
-        T* item;
-        if (!size) {
-            item = 0;
-        } else {
-            item = static_cast<T*>(this->data) + size;
-        }
-        return iterator(item);
-    }
-};
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class A, class B>
 struct BSTTuple {

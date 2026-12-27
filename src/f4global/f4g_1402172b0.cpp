@@ -20,6 +20,7 @@
 #include "BSFixedString.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // src: PDB 1.10.155 0x1402172b0 (the target)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -176,27 +177,6 @@ protected:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class over the kit's allocator and base: operator[], AddUninitialized and Add)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-
-    unsigned int AddUninitialized()
-    {
-        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<TAllocator>(this), this->QAllocSize(), sizeof(T));
-    }
-
-    template <class TItem>
-    unsigned int Add(TItem arItem)
-    {
-        const unsigned int uiIndex = AddUninitialized();
-        if (uiIndex != 0xffffffff)
-            *(&(*this)[uiIndex]) = NiPointer<TESObjectREFR>(arItem);
-        return uiIndex;
-    }
-};
 
 // src: PDB 1.10.155 (the base, size 0x20: the array and its own overhead)
 template <class T>

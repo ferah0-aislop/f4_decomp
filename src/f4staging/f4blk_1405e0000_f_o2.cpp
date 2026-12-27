@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1405ef100
 namespace f4m_1405ef100 {
@@ -574,10 +575,7 @@ public:
 };
 
 // src: PDB 1.10.155
-template <class T, class Alloc>
-struct BSTArray : Alloc, BSTArrayBase
-{
-};
+
 
 // src: PDB 1.10.155
 struct TESQuestTarget

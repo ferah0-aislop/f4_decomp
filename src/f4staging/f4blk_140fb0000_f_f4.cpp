@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140fb0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140fbf390
 namespace f4m_140fbf390 {
@@ -800,24 +802,6 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    struct iterator
-    {
-        T* pCurr;
-        iterator(T* apCurr) : pCurr(apCurr) {}
-        T& operator*() const { return *pCurr; }
-        T* operator->() const { return pCurr; }
-        bool operator!=(const iterator& aRhs) const { return pCurr != aRhs.pCurr; }
-        iterator& operator++() { ++pCurr; return *this; }
-    };
-
-    T* GetData() const { return (T*)data; }
-    iterator begin() const { return iterator(size == 0 ? 0 : GetData()); }
-    iterator end() const { return iterator(size == 0 ? 0 : GetData() + size); }
-};
 
 template <class T1, class T2>
 struct BSTTuple

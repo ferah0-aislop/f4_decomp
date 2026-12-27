@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1400c0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -229,30 +230,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    struct const_iterator {
-        const T* ptr;
-        const_iterator(const T* p) : ptr(p) {}
-        bool operator!=(const const_iterator& o) const { return ptr != o.ptr; }
-        const_iterator& operator++() { ++ptr; return *this; }
-        const T* operator->() const { return ptr; }
-    };
-
-    const_iterator begin() const
-    {
-        const T* p = 0;
-        if (this->size)
-            p = static_cast<const T*>(this->data);
-        return const_iterator(p);
-    }
-
-    const_iterator end() const
-    {
-        return const_iterator(!this->size ? 0 : static_cast<const T*>(this->data) + this->size);
-    }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410260c0
 namespace f4m_1410260c0 {
@@ -83,14 +84,6 @@ private:
     T* object;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const
-    {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 class CombatMember {
 public:
@@ -411,14 +404,6 @@ private:
     T* object;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const
-    {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 class CombatTarget {
 public:

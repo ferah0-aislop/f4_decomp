@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ca0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -405,24 +406,6 @@ private:
     T* current;
 };
 
-// src: PC_PDB_2019 for BSTArray and its iterator members.
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        BSTArrayIterator<T> first;
-        if (size) {
-            first = BSTArrayIterator<T>(static_cast<T*>(data));
-        }
-        return first;
-    }
-
-    BSTArrayIterator<T> end()
-    {
-        return BSTArrayIterator<T>(size ? static_cast<T*>(data) + size : nullptr);
-    }
-};
 
 // src: PC_PDB_2019
 enum SEX : int;
@@ -583,24 +566,6 @@ namespace BSRandom
     float FloatNeg1To1();
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    struct const_iterator
-    {
-        const T* p;
-        const_iterator(const T* ap) : p(ap) {}
-        const T& operator*() const { return *p; }
-        const_iterator& operator++() { ++p; return *this; }
-        bool operator!=(const const_iterator& r) const { return p != r.p; }
-    };
-    const T* QBegin() const { return size == 0 ? 0 : static_cast<const T*>(data); }
-    const T* QEnd() const { return size == 0 ? 0 : static_cast<const T*>(data) + size; }
-    const_iterator begin() const { return const_iterator(QBegin()); }
-    const_iterator end() const { return const_iterator(QEnd()); }
-    const T& operator[](unsigned int i) const { return static_cast<const T*>(data)[i]; }
-};
 
 namespace BGSCharacterMorph
 {
@@ -1355,13 +1320,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T* QBuffer() const { return (T*)this->data; }
-    T& operator[](unsigned int uiIndex) const { return QBuffer()[uiIndex]; }
-};
 
 template <class Event>
 class BSTEventSink;

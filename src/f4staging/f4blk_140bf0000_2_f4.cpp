@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140bf28f0
 namespace f4m_140bf28f0 {
@@ -147,10 +148,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 }
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleManager;
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int QSize() const { return size; }
-};
 
 class BGSConstructibleObject;
 class TESFullName {

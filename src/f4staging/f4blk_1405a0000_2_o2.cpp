@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "ENUM_FORM_ID.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1405a2170
 namespace f4m_1405a2170 {
@@ -503,8 +504,6 @@ public:
     virtual ~ActorValueOwner();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class T>
 class BSTEventSource {

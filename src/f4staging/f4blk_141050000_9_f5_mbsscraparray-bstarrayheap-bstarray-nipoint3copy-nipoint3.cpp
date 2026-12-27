@@ -5,6 +5,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -13,6 +14,7 @@
 #include <intrin.h>
 #include <DirectXMath.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141059240
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -93,23 +95,7 @@ public:
 };
 
 // The engine's array: an allocator holding the buffer, then the item count.
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray()
-    {
-        if (Allocator::QBuffer())
-        {
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
 
-    T* QData() { return static_cast<T*>(Allocator::QBuffer()); }
-    T& operator[](uint32_t auiIndex) { return QData()[auiIndex]; }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

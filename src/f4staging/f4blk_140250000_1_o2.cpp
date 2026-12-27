@@ -517,8 +517,7 @@ TESObjectREFR* FindBodyIdRef(hknpBSWorld const& world, hknpBodyId bodyId);
 }
 
 // src: PC_PDB_2019 (array type of the collector's candidate list)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
+
 
 namespace Workshop {
 // src: PC_PDB_2019 (collector fields), reasoned candidate data layout

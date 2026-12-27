@@ -5,21 +5,12 @@
 #include "NiRefObject.h"
 #include <new>
 #include <stdlib.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1428db460
 namespace f4m_1428db460 {
 // src: PC_PDB_2019 0x1428db460
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const {
-        return reinterpret_cast<const T*>(data)[index];
-    }
-    T& operator[](uint32_t index) {
-        return reinterpret_cast<T*>(data)[index];
-    }
-};
 
 template <class T>
 class NiPointer {

@@ -78,13 +78,6 @@ namespace BSScript
     };
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(unsigned int auiSize);
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0; }
 
@@ -396,14 +389,6 @@ private:
 };
 }
 
-// src: PC_PDB_2019 (class and SetSize)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t size);
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
 
 // src: RTTI
 template <class T>

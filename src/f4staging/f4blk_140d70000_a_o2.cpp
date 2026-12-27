@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140d70000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <algorithm>
+#include "BSTArray_inst.h"
 
 // @f4 0x140d7a080
 namespace f4m_140d7a080 {
@@ -45,24 +47,6 @@ namespace f4m_140d7a370 {
 // Actor::RestoreFullHealthAndConditions: heals all health damage, the radiation of non-players and every
 // damaged condition.
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class iterator
-    {
-    public:
-        explicit iterator(T* apItem) : pItem(apItem) {}
-        bool operator!=(const iterator& arRhs) const { return pItem != arRhs.pItem; }
-        iterator& operator++() { ++pItem; return *this; }
-        T& operator*() const { return *pItem; }
-        T* pItem;
-    };
-
-    iterator begin() { T* p = 0; if (size) p = static_cast<T*>(data); return iterator(p); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
-
-};
 
 class ActorValueInfo;
 

@@ -8,9 +8,7 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
+#include "BSTArray_inst.h"
 #include "NiPoint3.h"
 
 class TESAmmo;

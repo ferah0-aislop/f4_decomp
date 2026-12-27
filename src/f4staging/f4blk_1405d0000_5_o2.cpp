@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405d5560
 namespace f4m_1405d5560 {
@@ -719,11 +720,6 @@ public:
     const char* fullName;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](size_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 template <class First, class Second>
 struct BSTTuple {

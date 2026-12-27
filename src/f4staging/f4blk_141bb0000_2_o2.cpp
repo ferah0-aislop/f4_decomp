@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141bb2520
 namespace f4m_141bb2520 {
@@ -747,12 +748,6 @@ public:
     float m_fScale;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(unsigned int auiSize);
-};
 
 class NiAVObject;
 class NiPoint3A;

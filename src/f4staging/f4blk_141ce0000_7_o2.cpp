@@ -5,6 +5,7 @@
 #include <new>
 #include <string.h>
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141ce70e0
 namespace f4m_141ce70e0 {
@@ -429,11 +430,6 @@ int SlotCache_141ce7480::FUN_141ce7480(const void* key, SlotRequest_141ce7480* r
 
 // @f4 0x141ce7690
 namespace f4m_141ce7690 {
-// BSTArray<T, Allocator> itself is not in the shared headers yet.
-template <class T, class Allocator>
-struct BSTArray : Allocator, BSTArrayBase {
-    T& operator[](size_t index) { return static_cast<T*>(this->data)[index]; }
-};
 
 struct TextureEntry {
     char pad[0x18];

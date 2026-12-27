@@ -64,8 +64,6 @@ class BSTSmallArrayHeapAllocator {
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : private Allocator, public BSTArrayBase {};
 
 class InventoryItemDisplayData;
 

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142500000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1425020a0
 namespace f4m_1425020a0 {
@@ -94,21 +96,18 @@ struct MovementPathManagerAgentReturnData {
     unsigned char resultData[8];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x142502120
-void BSTArray<MovementPathManagerAgentReturnData, BSScrapArrayAllocator>::DestructItems(
+void BSTArray<f4m_142502120::MovementPathManagerAgentReturnData, f4m_142502120::BSScrapArrayAllocator>::DestructItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
+    using namespace f4m_142502120;
     MovementPathManagerAgentReturnData* first = static_cast<MovementPathManagerAgentReturnData*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
         first[i].~MovementPathManagerAgentReturnData();
 }
-}   // namespace f4m_142502120
 
 // @f4 0x142502160
 namespace f4m_142502160 {

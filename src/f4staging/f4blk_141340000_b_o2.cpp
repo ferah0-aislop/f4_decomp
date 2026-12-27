@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14134b750
 namespace f4m_14134b750 {
@@ -185,11 +186,6 @@ public:
     bool UseStreamBuffer;                          // 0x18
 };
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // A hash map from a key to a value: entries are 16 bytes, a free entry has no next pointer.
 // src: PC_PDB_2019 (BSTHashMap<unsigned int,bool>, 48 bytes; layout from its use)

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <type_traits>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424ec480
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -51,8 +52,6 @@ private:
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : private Allocator, private BSTArrayBase {};
 
 template <class T, unsigned int Capacity>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * Capacity> > {};

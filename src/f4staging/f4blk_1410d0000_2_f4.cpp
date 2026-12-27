@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410d28f0
 namespace f4m_1410d28f0 {
@@ -203,10 +204,6 @@ public:
     NiPoint3 kUnknown20;         // meaning unknown
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // Capacity at +0, its top bit set while the elements use the local buffer.
 template <unsigned int N>

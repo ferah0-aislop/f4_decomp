@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1407c96b0
 namespace f4m_1407c96b0 {
@@ -219,13 +220,6 @@ public:
     BtoHandle NewBlock;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-
-    template <class U> uint32_t Add(U aItem);
-};
 
 extern bool DAT_145a54482;
 

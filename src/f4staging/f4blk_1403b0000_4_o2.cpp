@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403b0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -9,6 +10,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1403b4610
 namespace f4m_1403b4610 {
@@ -40,19 +42,6 @@ private:
     T* current;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    BSTArrayIterator<T> begin() {
-        if (!size) return BSTArrayIterator<T>(nullptr);
-        return BSTArrayIterator<T>(static_cast<T*>(data));
-    }
-    BSTArrayIterator<T> end() {
-        // Q14: Select the end pointer before constructing the iterator.
-        return BSTArrayIterator<T>(!size ? nullptr : static_cast<T*>(data) + size);
-    }
-};
 
 struct LOADED_CELL_DATA
 {

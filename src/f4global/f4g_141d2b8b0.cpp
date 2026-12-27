@@ -14,6 +14,7 @@
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -35,10 +36,7 @@ public:
 
 
 // src: PDB 1.10.155 (the array's layout: the allocator's block, then the element count)
-template <class T, class Storage>
-class BSTArray : public Storage, public BSTArrayBase
-{
-};
+
 
 namespace BSSkin
 {

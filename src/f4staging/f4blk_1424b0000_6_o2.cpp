@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1424b6280
 namespace f4m_1424b6280 {
@@ -253,8 +254,6 @@ unsigned __int64 FUN_1424b6fb0(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x1424b6fe0
 namespace f4m_1424b6fe0 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct NavmeshGrid {
     unsigned int width;

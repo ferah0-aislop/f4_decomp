@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x1402c4690 (function name, the parameter apParentScene and the locals spref,
 // spfurniture, sphead and spitem)
@@ -243,15 +244,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (class template, base, allocator and base, the size accessor and the element access; the shared
-// BSTArray header declares no element access)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    unsigned int QSize() const { return size; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PC_PDB_2019 0x140315130 (QMustExitToTalk)
 // src: PDB 1.10.155 (class, bases; the size, 0x1a0)

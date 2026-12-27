@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
@@ -16,6 +17,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1402fe090
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -195,35 +197,6 @@ public:
     float fPreviousShaderLODLevel;   // 0x1bc
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray()
-    {
-        T* pItems = static_cast<T*>(this->data);
-        if (pItems)
-        {
-            // Q14: the element count is tested, then counted down as a 64-bit value in a do-while
-            uint32_t uiSize = size;
-            if (uiSize)
-            {
-                uint64_t uiCount = uiSize;
-                do
-                {
-                    pItems->~T();
-                    ++pItems;
-                } while (--uiCount);
-            }
-            this->Deallocate();
-            size = 0;
-        }
-    }
-
-    template <class U>
-    unsigned int Add(U aItem);
-};
 
 // The extra data the root's flags live in.
 class BSXFlags : public NiExtraData

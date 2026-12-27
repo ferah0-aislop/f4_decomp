@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14073aee0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -97,7 +98,6 @@ struct InstallPhysHandlerFunctor {
 };
 bool FUN_14073ca90(NiAVObject* pObject, InstallPhysHandlerFunctor& kFunctor);
 
-template <class T, class A> class BSTArray : public A, public BSTArrayBase { };
 
 class BSTerrainEffect : public BSTempEffect, public BSTEventSink<PositionPlayerEvent> {
 public:

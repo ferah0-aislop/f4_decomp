@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14037b050
 namespace f4m_14037b050 {
@@ -51,11 +52,6 @@ namespace FindObjectIterator {
 	};
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::data)[aiIndex]; }
-};
 
 
 namespace BSTArrayInternal {

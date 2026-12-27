@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412b0080
 namespace f4m_1412b0080 {
@@ -92,10 +93,6 @@ uint32_t FUN_1412b02c0()
 
 // @f4 0x1412b0310
 namespace f4m_1412b0310 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 enum UI_MESSAGE_TYPE
 {

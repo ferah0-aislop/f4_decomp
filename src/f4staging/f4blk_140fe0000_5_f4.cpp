@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140fe55d0
 namespace f4m_140fe55d0 {
@@ -369,10 +370,6 @@ class WeaponFiredEvent;
 class ProjectileBeginUpdateEvent;
 class TESDeathEvent;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 extern SettingT<INISettingCollection> bVATSCriticalDeathPlayback;
 extern UI* DAT_1458d0898;                  // UI::pinstanceS (unbound in the map)

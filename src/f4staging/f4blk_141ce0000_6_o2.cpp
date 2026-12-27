@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141ce6000
 namespace f4m_141ce6000 {
@@ -559,13 +560,7 @@ void FUN_141ce6b00(StaticTextureIndexed* self, StaticTextureIndexed* source, boo
 // @f4 0x141ce6d20
 namespace f4m_141ce6d20 {
 // The engine's dynamic array over the shared bases.  src: RTTI (class key)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
+
 
 namespace BSResource
 {

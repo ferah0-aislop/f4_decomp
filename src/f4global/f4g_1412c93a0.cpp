@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // The game heap: a static buffer that is set up on first use.
 extern char DAT_1438cc980[];          // cbuffer
@@ -153,33 +154,6 @@ namespace GameScript
     }
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t uiIndex) { return static_cast<T*>(this->data)[uiIndex]; }
-
-    void Clear(bool bFree)
-    {
-        if (this->data)
-        {
-            DestructItems(0, size);
-            if (bFree)
-                Allocator::Deallocate();
-            size = 0;
-        }
-    }
-
-private:
-    // Forced inline: the game's out-of-line Clear (0x1412d1d50) has it inlined, which plain inline does not give.
-    // This body compiles to the game's own out-of-line copy (0x1412d2270).
-    __forceinline void DestructItems(uint32_t uiStart, uint32_t uiCount)
-    {
-        T* pItems = static_cast<T*>(this->data) + uiStart;
-        for (uint32_t i = 0; i < uiCount; ++i)
-            pItems[i].~T();
-    }
-};
 
 struct BSTScatterTableDefaultKVStorage
 {

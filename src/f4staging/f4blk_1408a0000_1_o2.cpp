@@ -9,6 +9,7 @@
 #include "AITimer.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1408a1020
 namespace f4m_1408a1020 {
@@ -479,8 +480,6 @@ class CombatObject;
 class CombatBehaviorTree;
 class BSFixedString;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 // src: modding community (scatter table storage)
 template <class K, class V>

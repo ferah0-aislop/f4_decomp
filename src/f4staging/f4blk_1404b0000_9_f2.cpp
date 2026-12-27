@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1404b98f0
 namespace f4m_1404b98f0 {
@@ -10,11 +11,6 @@ struct ArrayQuickSortFunctor {
     bool operator()(const T& value, const T& pivot) const { return value > pivot; }
 };
 
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-public:
-    T& operator[](unsigned index) { return static_cast<T*>(this->data)[index]; }
-};
 
 template <class T, class F, class A>
 unsigned ArrayPartitionRecursive(BSTArray<T, A>&, const F&, unsigned, unsigned);

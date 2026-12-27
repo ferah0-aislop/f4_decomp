@@ -1,11 +1,13 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <windows.h>
+#include "BSTArray_inst.h"
 
 void BSSpinLock::Lock(const char*)
 {
@@ -107,22 +109,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray() {}
-    ~BSTArray()
-    {
-        T* items = static_cast<T*>(this->QBuffer());
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i)
-                items[i].~T();
-            this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 extern char DAT_143810690[];
 

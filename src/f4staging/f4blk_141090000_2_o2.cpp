@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x141092000
 namespace f4m_141092000 {
@@ -185,13 +186,6 @@ struct AStarNode {
     const AStarNode* pParent;
 };
 
-// src: reasoned from the allocator and size subobjects
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : private Allocator, private BSTArrayBase {
-public:
-    uint32_t GetSize() const { return size; }
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
 
 // src: reasoned from the search's node arena and map
 template <class Node, class Edge, unsigned int Links>

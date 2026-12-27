@@ -1,3 +1,4 @@
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -6,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 class BGSMessage;
 class TESFile;
@@ -132,23 +134,6 @@ public:
 // src: map name TESForm::GetFormByNumericID (not declared by the shared TESForm.h)
 TESForm* FUN_140152c90(unsigned int auiFormID);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // Q14: a plain iterator struct (no destructor) with null begin and end for an empty array, as the matched range loops
-    struct const_iterator
-    {
-        const_iterator(const T* apEntry) : pEntry(apEntry) {}
-        const T* operator->() const { return pEntry; }
-        const T& operator*() const { return *pEntry; }
-        const_iterator& operator++() { ++pEntry; return *this; }
-        bool operator!=(const const_iterator& arOther) const { return pEntry != arOther.pEntry; }
-        const T* pEntry;
-    };
-    const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(Allocator::data)); }
-    const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(Allocator::data) + size); }
-};
 
 // A quest instance's text values (PDB_2019 layout; only the alias strings are used here).
 class BGSQuestInstanceText

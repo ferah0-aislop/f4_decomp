@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142530000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "BSTArray_inst.h"
 
 // @f4 0x142531670
 namespace f4m_142531670 {
@@ -338,21 +340,18 @@ class MovementAvoidBoxOperation {
     unsigned char boxData[24];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x142531b90
-void BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::DestructItems(
+void BSTArray<f4m_142531b90::MovementAvoidBoxOperation, BSTArrayHeapAllocator>::DestructItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
+    using namespace f4m_142531b90;
     MovementAvoidBoxOperation* first = static_cast<MovementAvoidBoxOperation*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
         first[i].~MovementAvoidBoxOperation();
 }
-}   // namespace f4m_142531b90
 
 // @f4 0x142531bd0
 namespace f4m_142531bd0 {
@@ -386,16 +385,13 @@ class MovementAvoidBoxOperation {
     MovementAvoidBoxQuery Query;
     MovementAvoidBoxResultSignal* pResult;
 };
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-public:
-    void Remove(unsigned aiIndex, unsigned aiHowMany);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x142531c30
-void BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
+void BSTArray<f4m_142531c30::MovementAvoidBoxOperation, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
 {
+    using namespace f4m_142531c30;
     if (aiHowMany == size) {
         MovementAvoidBoxOperation* item = static_cast<MovementAvoidBoxOperation*>(data);
         if (item) {
@@ -417,7 +413,6 @@ void BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::Remove(unsigned
         size -= aiHowMany;
     }
 }
-}   // namespace f4m_142531c30
 
 // @f4 0x142531d00
 namespace f4m_142531d00 {

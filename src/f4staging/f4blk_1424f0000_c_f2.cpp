@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1424fc480
 namespace f4m_1424fc480 {
@@ -47,7 +48,6 @@ public:
     }
 };
 
-template<class T, class A> class BSTArray : public A, public BSTArrayBase {};
 
 class BSNavmesh;
 class BSCompressedNavmeshBounds;

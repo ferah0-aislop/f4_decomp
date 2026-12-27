@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140a65c20
 namespace f4m_140a65c20 {
@@ -31,13 +32,6 @@ namespace nsHUDTypes
     };
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
-    void Remove(uint32_t auiIndex, uint32_t auiCount);
-};
 
 struct QuestVaultBoyData
 {
@@ -226,13 +220,6 @@ namespace nsHUDTypes
     };
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
-    void Remove(uint32_t auiIndex, uint32_t auiCount);
-};
 
 struct QuestVaultBoyData
 {

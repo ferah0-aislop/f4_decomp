@@ -6,6 +6,7 @@
 #include <functional>
 #include <utility>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1425c8490
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -58,11 +59,6 @@ public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 };
 
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {
-public:
-    BSTArray() : Alloc(), BSTArrayBase() {}
-};
 
 namespace bnet {
 

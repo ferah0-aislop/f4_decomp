@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404b0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -13,6 +14,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1404b1370
 namespace f4m_1404b1370 {
@@ -639,12 +641,6 @@ struct DBTraits
 BSResource::ErrorCode Demand(const char* apName, NiPointer<NiNode>& arspModel, const DBTraits::ArgsType& arArgs);
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class U> unsigned int Add(U aItem);
-};
 
 class TESModel
 {
@@ -747,36 +743,6 @@ public:
     T* pEntry;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    T* GetData() const { return static_cast<T*>(this->data); }
-    iterator begin() { return iterator(size == 0 ? 0 : GetData()); }
-    iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
-
-    void Clear(bool freeStorage)
-    {
-        T* current = static_cast<T*>(data);
-        if (current)
-        {
-            if (size)
-            {
-                size_t remaining = size;
-                do
-                {
-                    current->~T();
-                    ++current;
-                } while (--remaining);
-            }
-            if (freeStorage)
-                Deallocate();
-            size = 0;
-        }
-    }
-};
 
 enum { kMaterialObject = 0x82 };
 

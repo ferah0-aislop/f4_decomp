@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140d41ab0
 namespace f4m_140d41ab0 {
@@ -220,15 +221,6 @@ struct BSTTuple
     T2 second;
 };
 
-// src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the heap block at 00, then the count at 10)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x140d42f40
-    template <class A1, class A2>
-    uint32_t Add(A1 a1, A2 a2);
-};
 
 // src: reasoned layout (the object whose list of nearby actors the lambda fills; the list is at 08)
 struct NearbyActorList

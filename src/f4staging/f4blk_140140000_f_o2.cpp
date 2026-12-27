@@ -13,6 +13,7 @@
 #include <ctype.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14014f040
 namespace f4m_14014f040 {
@@ -243,8 +244,6 @@ public:
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 class TESObject : public TESForm {};
 namespace BGSMod { namespace Template {
 class Item;

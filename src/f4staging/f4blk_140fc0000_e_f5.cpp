@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140fce320
 namespace f4m_140fce320 {
@@ -310,10 +311,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSink

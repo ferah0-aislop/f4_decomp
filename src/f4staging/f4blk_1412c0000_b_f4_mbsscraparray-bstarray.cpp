@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
@@ -10,6 +11,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1412cb710
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -39,60 +41,6 @@ public:
 };
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray() {}
-    ~BSTArray()
-    {
-        T* items = static_cast<T*>(this->QBuffer());
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i)
-                items[i].~T();
-            this->Deallocate();
-            size = 0;
-        }
-    }
-    void Clear()
-    {
-        T* items = static_cast<T*>(this->QBuffer());
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i)
-                items[i].~T();
-            this->Deallocate();
-            size = 0;
-        }
-    }
-    class iterator {
-    public:
-        iterator(T* apItem) : item(apItem) {}
-        iterator(const iterator& o) : item(o.item) {}
-        T& operator*() const { return *item; }
-        bool operator!=(const iterator& other) const { return item != other.item; }
-        iterator& operator++()
-        {
-            ++item;
-            return *this;
-        }
-
-        T* item;
-    };
-
-    __forceinline T* begin()
-    {
-        if (!size)
-            return 0;
-        return static_cast<T*>(this->data);
-    }
-    __forceinline T* end()
-    {
-        if (!size)
-            return 0;
-        return static_cast<T*>(this->data) + size;
-    }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140b37bc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -35,12 +36,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class U>
-    unsigned int Add(U aItem);
-};
 
 // The value is kept only while bHasValue is set (field names are guesses).
 template <class T>

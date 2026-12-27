@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141da0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "NiExtraData.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x141da7920
 namespace f4m_141da7920 {
@@ -39,23 +41,6 @@ void EntryArray::FUN_141da7920(Target* target)
 
 // @f4 0x141da7980
 namespace f4m_141da7980 {
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class const_iterator
-    {
-        const T* ptr;
-    public:
-        const_iterator(const T* p) : ptr(p) {}
-        const T& operator*() const { return *ptr; }
-        const_iterator& operator++() { ++ptr; return *this; }
-        bool operator!=(const const_iterator& other) const { return ptr != other.ptr; }
-    };
-    const T* buffer() const { return static_cast<const T*>(this->data); }
-    const_iterator begin() const { return size == 0 ? 0 : buffer(); }
-    const_iterator end() const { return size ? buffer() + size : 0; }
-};
 
 class hclClothData;
 class hclClothInstance

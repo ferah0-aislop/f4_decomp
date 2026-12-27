@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1405bfdb0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -326,13 +327,6 @@ class BSTScrapHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BST
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-};
 
 // The body regions a morph slider can shape; kCount marks an unknown bone.
 enum BODY_MORPH_REGION

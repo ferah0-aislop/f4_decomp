@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1405b0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405b1810
 namespace f4m_1405b1810 {
@@ -38,31 +40,6 @@ public:
 
 const char* BSstristr(const char* apStr, const char* apSubStr);
 
-template <class T, class TAllocator = BSTArrayHeapAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-public:
-    class const_iterator
-    {
-    public:
-        const_iterator() : m_pCurr(0) {}
-        explicit const_iterator(const T* apCurr) : m_pCurr(apCurr) {}
-        const T& operator*() const { return *m_pCurr; }
-        const_iterator& operator++() { ++m_pCurr; return *this; }
-        bool operator!=(const const_iterator& arOther) const { return m_pCurr != arOther.m_pCurr; }
-        const T* m_pCurr;
-    };
-
-    const_iterator begin() const
-    {
-        return const_iterator(this->size == 0 ? 0 : static_cast<const T*>(this->data));
-    }
-
-    const_iterator end() const
-    {
-        return const_iterator(this->size == 0 ? 0 : static_cast<const T*>(this->data) + this->size);
-    }
-};
 
 namespace BSSkin
 {

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <atomic>
+#include "BSTArray_inst.h"
 
 // @f4 0x141b4d070
 namespace f4m_141b4d070 {
@@ -144,9 +145,6 @@ public:
     unsigned __int64 uiUnknown28;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 // Only the size (8 bytes) is known here.
 class BSReadWriteLock {

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400cc000
 namespace f4m_1400cc000 {
@@ -41,13 +42,6 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 template<class L, class R>
 struct ArrayEqualFunctor {
@@ -86,13 +80,6 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 template<class T, class A, class B>
 // src: PC_PDB_2019 0x1400cc0d0
@@ -127,13 +114,6 @@ public:
     };
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 template<class L, class R>
 struct ArrayEqualFunctor {
@@ -174,13 +154,6 @@ public:
     };
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 template<class T, class A, class B>
 // src: PC_PDB_2019 0x1400cc1b0

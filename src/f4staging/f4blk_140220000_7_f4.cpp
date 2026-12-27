@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140220000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1402276a0
 namespace f4m_1402276a0 {
@@ -574,25 +576,6 @@ struct BSAutoLockReadLockPolicy {
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> ReadGuard;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    class iterator {
-    public:
-        iterator(BSTArray* array, uint32_t index) : ptr(array->size == 0 ? 0 : static_cast<T*>(array->data) + index) {}
-        bool operator!=(const iterator& other) const { return ptr != other.ptr; }
-        T& operator*() const { return *ptr; }
-        iterator& operator++()
-        {
-            ++ptr;
-            return *this;
-        }
-        T* ptr;
-    };
-
-    iterator begin() { return iterator(this, 0); }
-    iterator end() { return iterator(this, size); }
-};
 
 class BSExtraData {
 public:

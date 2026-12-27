@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14248a8d0
 namespace f4m_14248a8d0 {
@@ -33,11 +34,6 @@ struct BSNavmeshTriangle {
     bool IsDisabled() const { return (traversalFlags >> 5) & 1; }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 struct BSIntrusiveRefCounted { long refCount; };
 

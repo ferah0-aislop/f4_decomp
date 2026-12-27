@@ -13,6 +13,7 @@
 #include "Setting.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14102d2e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -151,16 +152,6 @@ public:
     CombatFlagsT<int> Flags;
 };
 
-// src: PDB 1.10.155 (the class template over the kit's allocator and base: QSize, operator[])
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    unsigned int QSize() const { return size; }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-};
 
 class CombatController
 {

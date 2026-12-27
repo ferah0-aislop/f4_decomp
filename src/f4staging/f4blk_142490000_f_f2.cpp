@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include <float.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14249f330
 namespace f4m_14249f330 {
@@ -165,8 +166,6 @@ public:
     };
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSPathingSolution {
 public:

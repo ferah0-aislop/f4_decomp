@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141086030
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -42,12 +43,6 @@ public:
 };
 
 
-template<class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };

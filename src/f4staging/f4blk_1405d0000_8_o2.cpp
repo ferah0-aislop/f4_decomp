@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1405d0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405d8f80
 namespace f4m_1405d8f80 {
@@ -66,25 +68,6 @@ class QueuedPromoteQuestTask : public QueuedPromoteReferencesTask
 };
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    struct const_iterator
-    {
-        const_iterator(T* apCurrent) : pCurrent(apCurrent) {}
-        T& operator*() const { return *pCurrent; }
-        const_iterator& operator++()
-        {
-            ++pCurrent;
-            return *this;
-        }
-        bool operator!=(const const_iterator& arOther) const { return pCurrent != arOther.pCurrent; }
-        T* pCurrent;
-    };
-    const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<T*>(Allocator::data)); }
-    const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<T*>(Allocator::data) + size); }
-};
 
 class BGSStoryTeller
 {

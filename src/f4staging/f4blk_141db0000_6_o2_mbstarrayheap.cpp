@@ -6,6 +6,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141db66b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -74,16 +75,6 @@ public:
     hkBool m_ragdollIsOut;
 };
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the default constructor and the element accessors)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-
-    T& operator[](uint32_t index) { return static_cast<T*>(this->QBuffer())[index]; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->QBuffer())[index]; }
-};
 
 // src: PDB 1.10.155 (class bhkRagdollPenetrationUtil: the bases, the nested constrained system and the active systems array)
 class bhkRagdollPenetrationUtil : public hkaNpRagdollRaycastInterface, public BSIntrusiveRefCounted

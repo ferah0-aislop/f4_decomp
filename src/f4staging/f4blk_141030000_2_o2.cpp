@@ -14,6 +14,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141032000
 namespace f4m_141032000 {
@@ -461,23 +462,6 @@ int FUN_141032380(int64_t* a1, int32_t* __restrict a2)
 
 // @f4 0x141032460
 namespace f4m_141032460 {
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
-
-    // Removes elements and fills the gap with the last ones.
-    void RemoveFast(uint32_t auiIndex, uint32_t auiCount)
-    {
-        const uint32_t uiMoveCount = (size - auiIndex - auiCount) < auiCount ? (size - auiIndex - auiCount) : auiCount;
-        for (uint32_t i = 0; i < auiCount; ++i)
-            static_cast<T*>(Allocator::data)[auiIndex + i].~T();
-        MoveItems(Allocator::data, auiIndex, size - uiMoveCount, uiMoveCount, sizeof(T));
-        size -= auiCount;
-    }
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -1072,19 +1056,16 @@ struct BSTTuple {
 };
 
 // src: PC_PDB_2019 0x141032db0
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class First, class Second>
-    unsigned int Add(First first, Second second);
-};
 
+
+}
 // src: PC_PDB_2019 0x141032db0
 template <>
 template <>
-unsigned int BSTArray<BSTTuple<float, BGSWorldLocation>, BSScrapArrayAllocator>::Add<float, BGSWorldLocation>(
-    float first, BGSWorldLocation second)
+unsigned int BSTArray<f4m_141032db0::BSTTuple<float, f4m_141032db0::BGSWorldLocation>, BSScrapArrayAllocator>::Add<float, f4m_141032db0::BGSWorldLocation>(
+    float first, f4m_141032db0::BGSWorldLocation second)
 {
+    using namespace f4m_141032db0;
     typedef BSTTuple<float, BGSWorldLocation> Entry;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     const unsigned int index = AddUninitialized(allocator, this->capacity, sizeof(Entry));
@@ -1094,7 +1075,6 @@ unsigned int BSTArray<BSTTuple<float, BGSWorldLocation>, BSScrapArrayAllocator>:
     }
     return index;
 }
-}   // namespace f4m_141032db0
 
 // @f4 0x141032e40
 namespace f4m_141032e40 {

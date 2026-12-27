@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1407e0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1407ee020
 namespace f4m_1407ee020 {
@@ -122,9 +124,6 @@ public:
     }
 };
 
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 class BGSStoryEventMember;
 class BGSRegisteredStoryEvent {
     unsigned uiUniqueID;
@@ -133,15 +132,16 @@ class BGSRegisteredStoryEvent {
     bool bImmediate;
 };
 
+}
 template<>
 // src: PC_PDB_2019 0x1407ee150
-void BSTArray<BGSRegisteredStoryEvent, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_1407ee150::BGSRegisteredStoryEvent, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_1407ee150;
     BGSRegisteredStoryEvent* items = static_cast<BGSRegisteredStoryEvent*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         items[i].~BGSRegisteredStoryEvent();
 }
-}   // namespace f4m_1407ee150
 
 // @f4 0x1407ee200
 namespace f4m_1407ee200 {

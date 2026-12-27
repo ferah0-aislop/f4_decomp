@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14250a100
 namespace f4m_14250a100 {
@@ -98,11 +99,6 @@ bool FUN_14250a100(Object_14250a100* obj)
 
 // @f4 0x14250a6e0
 namespace f4m_14250a6e0 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 template <class T, class RefCountPolicy>
 class BSTSmartPointer {

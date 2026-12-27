@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140bce010
 namespace f4m_140bce010 {
@@ -493,14 +494,6 @@ public:
     const BGSInventoryItem* RequestInventoryItem(const uint32_t& handleID) const;
 };
 
-// src: PC_PDB_2019 (BSTArray::Add) and reasoned from the heap array layout
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class U>
-    uint32_t Add(U value);
-};
 
 typedef BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSScrapArrayAllocator> HolotapeNames;
 

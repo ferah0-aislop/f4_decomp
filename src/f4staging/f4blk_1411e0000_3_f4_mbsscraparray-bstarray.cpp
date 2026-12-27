@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "BSScrapArray.h"
 #include <new>
 #include <stdlib.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1411e3160
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -74,28 +76,7 @@ struct BSNavmeshEdgeLocation
 };
 
 // The engine's dynamic array: the allocator and the element count are its bases.  // src: PC_PDB_2019
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        T* pItems = static_cast<T*>(data);
-        if (pItems != 0)
-        {
-            const uint32_t uiCount = size;
-            for (uint32_t i = 0; i < uiCount; ++i)
-                pItems[i].~T();
-            Deallocate();
-            size = 0;
-        }
-    }
 
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
-
-    template <class T2, class A2>
-    bool CopyTo(BSTArray<T2, A2>& arDest) const;
-};
 
 // A BSTArray on the scrap heap.  // src: PC_PDB_2019
 template <class T>

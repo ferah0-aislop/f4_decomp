@@ -7,6 +7,7 @@
 #include <new>
 #include <intrin.h>
 #include <windows.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140c9c2c0
 namespace f4m_140c9c2c0 {
@@ -360,14 +361,7 @@ struct SnapshotCompareFunctor {
 }  // namespace TESAudio
 
 // src: PC_PDB_2019 0x140c9c830
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index)
-    {
-        return static_cast<T*>(this->data)[index];
-    }
-};
+
 
 // src: PC_PDB_2019 0x140c9c830
 template <class T, class Compare, class Allocator>

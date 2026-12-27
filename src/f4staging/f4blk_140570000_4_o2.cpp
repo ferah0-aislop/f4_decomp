@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140574190
 namespace f4m_140574190 {
@@ -597,14 +598,7 @@ class TESGlobal : public TESForm
 };
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t count);
 
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
-};
 
 // src: PC_PDB_2019 (BGSQuestInstanceText)
 class BGSQuestInstanceText

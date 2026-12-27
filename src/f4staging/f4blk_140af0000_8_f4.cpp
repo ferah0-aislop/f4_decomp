@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140af80e0
 namespace f4m_140af80e0 {
@@ -48,18 +49,15 @@ class InventoryUserUIInterfaceEntry {
     BSTSmallArray<unsigned short, 4> usStackIndexA;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    void Remove(unsigned aiIndex, unsigned aiHowMany);
-};
 
 extern void FUN_140aa1c90(void *self, unsigned int aiStartIndex, unsigned int aiCount);
 
+}
 template <>
 // src: PC_PDB_2019 0x140af80e0
-void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
+void BSTArray<f4m_140af80e0::InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
 {
+    using namespace f4m_140af80e0;
     if (aiHowMany == size) {
         InventoryUserUIInterfaceEntry* item = static_cast<InventoryUserUIInterfaceEntry*>(data);
         if (item) {
@@ -74,4 +72,3 @@ void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::Remove(unsi
         size -= aiHowMany;
     }
 }
-}   // namespace f4m_140af80e0

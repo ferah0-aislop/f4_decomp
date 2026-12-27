@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141aef030
 namespace f4m_141aef030 {
@@ -1122,12 +1123,6 @@ namespace f4m_141aefa70 {
 // FindFirstGreaterThanSorted<unsigned int,ArrayQuickSortFunctor<unsigned int>,BSTArrayHeapAllocator,unsigned int>
 // (BSAudio/BSGameSound.cpp)
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::data)[aiIndex]; }
-    const T& operator[](uint32_t aiIndex) const { return static_cast<const T*>(Allocator::data)[aiIndex]; }
-};
 
 template <class T>
 struct ArrayQuickSortFunctor {

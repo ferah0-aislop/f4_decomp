@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1401ab030
 namespace f4m_1401ab030 {
@@ -398,14 +399,6 @@ public:
 	bool HasQuestObjectAlias() const;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	uint32_t QSize() const { return size; }
-	T& operator[](uint32_t uiIndex) { return ((T*)this->data)[uiIndex]; }
-	const T& operator[](uint32_t uiIndex) const { return ((const T*)this->data)[uiIndex]; }
-};
 
 template <class Event> class BSTEventSink;
 

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1405e0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -7,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405ea0e0
 namespace f4m_1405ea0e0 {
@@ -820,44 +822,6 @@ namespace BSContainer
 
 class BGSLocationRefType;
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class const_iterator
-    {
-    public:
-        explicit const_iterator(const T* apItem) : pItem(apItem) {}
-        bool operator!=(const const_iterator& arRhs) const { return pItem != arRhs.pItem; }
-        const_iterator& operator++()
-        {
-            ++pItem;
-            return *this;
-        }
-        const T& operator*() const { return *pItem; }
-
-        const T* pItem;
-    };
-
-    const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(Allocator::data)); }
-    const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(Allocator::data) + size); }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(Allocator::data)[auiIndex]; }
-
-    // Visits the elements until the functor stops.
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& arFunctor) const
-    {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
-        {
-            eResult = arFunctor(*it);
-            if (eResult != BSContainer::Continue)
-                break;
-        }
-        return eResult;
-    }
-};
 
 // src: PC_PDB_2019 (BSTTuple)
 template <class T1, class T2>

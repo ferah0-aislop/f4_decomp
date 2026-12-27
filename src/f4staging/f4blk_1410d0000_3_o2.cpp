@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <float.h>
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410d3050
 namespace f4m_1410d3050 {
@@ -637,11 +638,6 @@ public:
 
 template<class T> struct ArrayQuickSortFunctor {
     bool operator()(const T& value, const T& pivot) const { return value < pivot; }
-};
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-public:
-    T& operator[](unsigned index) { return static_cast<T*>(this->data)[index]; }
 };
 
 extern void FUN_141b11260(void* apBuffer1, void* apBuffer2, void* apBufferTemp, unsigned int aiElemSize);

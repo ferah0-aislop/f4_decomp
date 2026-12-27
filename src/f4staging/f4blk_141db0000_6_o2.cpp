@@ -6,6 +6,7 @@
 #include <type_traits>
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x141db6000
 #pragma push_macro("hkSse_floatTwo")
@@ -74,8 +75,6 @@ class BSIntrusiveRefCounted {
     uint32_t refCount;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 // src: PC_PDB_2019 (owner layout)
 class BSPrecisionTimer {

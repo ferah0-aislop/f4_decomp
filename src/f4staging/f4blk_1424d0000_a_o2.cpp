@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <type_traits>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1424da020
 namespace f4m_1424da020 {
@@ -159,12 +160,6 @@ private:
     T* pointer;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* GetData() { return static_cast<T*>(this->data); }
-    T& operator[](unsigned int index) { return GetData()[index]; }
-};
 
 namespace DynamicNavmesh {
 class BuildThread : public BSThread {

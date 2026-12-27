@@ -5,14 +5,13 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14103e0a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_14103e0a0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class CombatController;
 class CombatInventoryItem;

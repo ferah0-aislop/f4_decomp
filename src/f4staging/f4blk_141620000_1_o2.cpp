@@ -336,12 +336,6 @@ public:
 };
 
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int idx) const { return static_cast<const T*>(this->data)[idx]; }
-};
 
 class BShkbAnimationGraph
 {

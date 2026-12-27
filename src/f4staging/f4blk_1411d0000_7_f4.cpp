@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1411d72b0
 namespace f4m_1411d72b0 {
@@ -42,10 +43,6 @@ public:
 };
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T>
 class BSTSmartPointer

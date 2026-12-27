@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x141035180
@@ -15,11 +16,7 @@ namespace f4m_141035180 {
 class ScrapHeap; // src: reasoned name, allocator backing heap
 
 // src: PC_PDB_2019 0x141035180
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
+
 
 // src: PC_PDB_2019 0x141035180
 struct ObstacleCoverEdgeSegment {
@@ -128,12 +125,6 @@ namespace TupleUtils
     };
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(Allocator::data)[auiIndex]; }
-};
 
 template <class T, class F, class Allocator, class K>
 unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);

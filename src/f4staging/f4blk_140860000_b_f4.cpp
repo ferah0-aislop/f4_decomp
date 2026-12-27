@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14086b080
 namespace f4m_14086b080 {
@@ -330,11 +331,6 @@ public:
     T Flags;
 };
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 namespace CombatSharedPath
 {
@@ -489,11 +485,6 @@ public:
     T Flags;
 };
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 namespace CombatSharedPath
 {

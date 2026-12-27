@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14116d280
 namespace f4m_14116d280 {
@@ -73,10 +74,6 @@ struct OBJ_REFR
     NiPoint3A location;  // +10 name guess
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSink

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <xmmintrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140f12200
 namespace f4m_140f12200 {
@@ -1002,10 +1003,6 @@ public:
 	uint32_t capacity;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class TESObjectCELL
 {

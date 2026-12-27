@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141cf1040
 namespace f4m_141cf1040 {
@@ -465,7 +466,6 @@ public:
 
 namespace BSCoreUtils { struct BSCPUFeatures; }
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSCompoundFrustum {
 public:

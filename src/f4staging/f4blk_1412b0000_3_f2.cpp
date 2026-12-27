@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1412b34c0
 namespace f4m_1412b34c0 {
@@ -77,11 +78,6 @@ struct SubtitleInfo {
     float distance;
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned index) { return static_cast<T*>(data)[index]; }
-};
 
 template<class T, class Storage> class BSTSingletonSDM { Storage singletonStorage; };
 struct BSTSingletonSDMOpStaticBuffer {};

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141600000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "NiObject.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14160b4e0
 namespace f4m_14160b4e0 {
@@ -20,13 +22,7 @@ public:
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-};
+
 
 // A pointer that holds a reference to its object.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -98,10 +94,6 @@ namespace BSStringPool
     struct Entry;
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T, class P, class Allocator, class Key>
 unsigned int ReverseFind(const BSTArray<T, Allocator>& arArray, const Key& arValue, P& arFunctor)

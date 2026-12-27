@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1406905e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -55,17 +57,6 @@ protected:
 	const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class template and its begin and end)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-	BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
-	BSTArrayConstIterator<T> end() const
-	{
-		return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
-	}
-};
 
 struct BGSCharacterMorphSliderDummy;
 

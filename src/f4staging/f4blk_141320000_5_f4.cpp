@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141320000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141325100
 namespace f4m_141325100 {
@@ -49,16 +51,14 @@ public:
             delete previous;
     }
 };
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 typedef BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> BoundScriptPtr;
+}
 template<>
 // src: PC_PDB_2019 0x141325100
-void BSTArray<BoundScriptPtr, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_141325100::BoundScriptPtr, f4m_141325100::BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_141325100;
     BoundScriptPtr* first = static_cast<BoundScriptPtr*>(pBuffer) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~BoundScriptPtr();
 }
-}   // namespace f4m_141325100

@@ -6,6 +6,7 @@
 #include "NiPoint3A.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14250a1c0
 namespace f4m_14250a1c0 {
@@ -211,11 +212,6 @@ private:
     unsigned char nodeData[0x48];
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(data)[index]; }
-};
 
 class BSPathingSolution {
 public:

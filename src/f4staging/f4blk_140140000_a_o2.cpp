@@ -6,6 +6,7 @@
 #include <cstdint>
 #include "TESForm.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14014a0d0
 namespace f4m_14014a0d0 {
@@ -229,18 +230,6 @@ struct FACTION_RANK {
     uint8_t rank;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    void Clear() {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    template <class U, class V>
-    bool CopyTo(BSTArray<U, V>& dest) const;
-};
 
 struct ACTOR_BASE_DATA {
     uint32_t flags;

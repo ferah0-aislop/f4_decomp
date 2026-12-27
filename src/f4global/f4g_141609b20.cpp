@@ -1,5 +1,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 class BSAnimationGraphChannel;
 
@@ -17,14 +18,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-
-    template <class First, class Second>
-    uint32_t Add(First first, Second second);
-};
 
 class BSAnimationGraphManager {
     class DependentManagerSmartPtr {

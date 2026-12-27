@@ -10,6 +10,7 @@
 #include <string.h>
 #include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142742070
 namespace f4m_142742070 {
@@ -674,12 +675,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    unsigned int Add(const T& arItem);
-};
 
 namespace BSScript
 {

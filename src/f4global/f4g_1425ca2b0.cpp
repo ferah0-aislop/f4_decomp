@@ -1,39 +1,15 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <functional>
 #include <new>
+#include "BSTArray_inst.h"
 
 // src: PDB 1.10.155 0x1425ca2b0 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the constructor, the destructor, Clear with its parameter, QSize)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    unsigned int QSize() const { return size; }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 namespace BSPlatform
 {

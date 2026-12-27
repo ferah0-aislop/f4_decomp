@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140bce460
 namespace f4m_140bce460 {
@@ -197,12 +198,6 @@ public:
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class A1, class A2>
-    uint32_t Add(A1 arg1, A2 arg2);
-};
 
 class TerminalMenu {
 public:

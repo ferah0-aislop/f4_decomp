@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140182510
 namespace f4m_140182510 {
@@ -716,13 +717,6 @@ namespace
     };
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    void Remove(uint32_t auiIndex, uint32_t auiCount);
-};
 
 class BGSDecalEmitter;
 class BGSDecalNode;
@@ -832,14 +826,6 @@ public:
 };
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t uiIndex) { return static_cast<T*>(data)[uiIndex]; }
-    uint32_t QSize() const { return size; }
-    void Remove(uint32_t uiIndex, uint32_t uiCount);
-};
 
 struct PendingSkinnedDecalQueue
 {

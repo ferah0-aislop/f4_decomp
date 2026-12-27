@@ -293,28 +293,6 @@ template <class First, class Second> struct BSTTuple {
     Second second;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int GetSize() const { return this->size; }
-    T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
-
-    void Clear(bool freeStorage) {
-        T* item = static_cast<T*>(this->data);
-        if (item) {
-            unsigned int count = this->size;
-            if (count) {
-                size_t remaining = count;
-                do {
-                    item->~T();
-                    ++item;
-                } while (--remaining);
-            }
-            if (freeStorage)
-                this->Deallocate();
-            this->size = 0;
-        }
-    }
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140784060
 namespace f4m_140784060 {
@@ -609,10 +610,6 @@ struct NavmeshSearchTraversalData {
     NiPoint3 fromPoint, toPoint;
     BSFastNavmeshEdgeHandle fromEdge;
     BSFastNavmeshTriHandle toTriangle;
-};
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const { return static_cast<const T*>(data)[index]; }
 };
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 

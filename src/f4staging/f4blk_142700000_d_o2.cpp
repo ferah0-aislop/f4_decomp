@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14270d040
 namespace f4m_14270d040 {
@@ -861,13 +862,6 @@ public:
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiSize, void* apBuffer) const;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(unsigned int auiSize);
-    T& operator[](unsigned int auiIndex) { return ((T*)this->data)[auiIndex]; }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

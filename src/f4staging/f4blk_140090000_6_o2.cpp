@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400960c0
 namespace f4m_1400960c0 {
@@ -466,10 +467,6 @@ inline void* AllocateExtra(size_t size)
     return FUN_141b0efd0(&DAT_1438cc980, size, 0, false);
 }
 
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase
-{
-};
 
 struct BSExtraData
 {

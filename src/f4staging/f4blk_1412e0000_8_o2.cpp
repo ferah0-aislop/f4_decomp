@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1412e8060
 namespace f4m_1412e8060 {
@@ -35,20 +36,17 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    public:
-    void Remove(unsigned aiIndex, unsigned aiHowMany);
-};
 
 typedef BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> LayerPtr;
 
 extern void FUN_140d4cce0(void* self, unsigned int aiStartIndex, unsigned int aiCount);
 
+}
 template<>
 // src: PC_PDB_2019 0x1412e8060
-void BSTArray<LayerPtr, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
+void BSTArray<f4m_1412e8060::LayerPtr, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
 {
+    using namespace f4m_1412e8060;
     if (aiHowMany == size) {
         LayerPtr* next = static_cast<LayerPtr*>(data);
         if (next) {
@@ -62,7 +60,6 @@ void BSTArray<LayerPtr, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigne
         size -= aiHowMany;
     }
 }
-}   // namespace f4m_1412e8060
 
 // @f4 0x1412e8140
 namespace f4m_1412e8140 {

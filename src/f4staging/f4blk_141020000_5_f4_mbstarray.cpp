@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
@@ -14,6 +15,7 @@
 #include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141025910
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -108,22 +110,6 @@ struct BSTArrayDestructHelper<T, true> {
     static void Destruct(T*, uint32_t) {}
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    ~BSTArray() {
-        T* pBuf = static_cast<T*>(data);
-        if (pBuf) {
-            BSTArrayDestructHelper<T>::Destruct(pBuf, size);
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-
-    T& operator[](uint32_t aIndex) {
-        return static_cast<T*>(data)[aIndex];
-    }
-};
 
 template <class T>
 class CombatFlagsT {

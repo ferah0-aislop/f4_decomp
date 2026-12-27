@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140760000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140763050
 namespace f4m_140763050 {
@@ -858,22 +860,19 @@ public:
 };
 
 class ScrapHeap;
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
 typedef BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> MeshPointer;
 
+}
 template<>
 // src: PC_PDB_2019 0x140763cc0
-void BSTArray<MeshPointer, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_140763cc0::MeshPointer, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_140763cc0;
     MeshPointer* first = static_cast<MeshPointer*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~MeshPointer();
 }
-}   // namespace f4m_140763cc0
 
 // @f4 0x140763d10
 namespace f4m_140763d10 {

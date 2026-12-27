@@ -18171,7 +18171,7 @@
 "?FUN_141b10fd0@f4m_141897d90@@YAXPEAX@Z":"0x141b10fd0",
 "?FUN_141b10ff0@f4m_141897b20@@YA_NPEAVBSTArrayHeapAllocator@@II@Z":"0x141b10ff0",
 "?FUN_141b11070@f4m_141897b20@@YA_NPEAVBSTArrayHeapAllocator@@IIIII@Z":"0x141b11070",
-"?SetSize@?$BSTArray@UDirectionSampleData@BSSpeedSampleStateData@f4m_141897b20@@VBSTArrayHeapAllocator@@@f4m_141897b20@@QEAA_NI@Z":"0x141897df0",
+"?SetSize@?$BSTArray@UDirectionSampleData@BSSpeedSampleStateData@f4m_141897b20@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z":"0x141897df0",
 "?alignedFree@hkMemoryRouter@f4m_141897270@@SAXAEAVhkMemoryAllocator@2@PEAX@Z":"0x1414ae9c0",
 "?flush@hkBufferedStreamWriter@f4m_141897270@@UEAAXXZ":"0x1418973c0",
 "?flushBuffer@hkBufferedStreamWriter@f4m_1418973c0@@IEAAHXZ":"0x1418975a0",
@@ -112022,7 +112022,7 @@
 },
 {
 "address":"0x141aefa70",
-"symbol":"??$FindFirstGreaterThanSorted@IU?$ArrayQuickSortFunctor@I@f4m_141aefa70@@VBSTArrayHeapAllocator@@I@f4m_141aefa70@@YAIAEBV?$BSTArray@IVBSTArrayHeapAllocator@@@0@AEBIAEBU?$ArrayQuickSortFunctor@I@0@@Z",
+"symbol":"??$FindFirstGreaterThanSorted@IU?$ArrayQuickSortFunctor@I@f4m_141aefa70@@VBSTArrayHeapAllocator@@I@f4m_141aefa70@@YAIAEBV?$BSTArray@IVBSTArrayHeapAllocator@@@@AEBIAEBU?$ArrayQuickSortFunctor@I@0@@Z",
 "size":157
 },
 {
@@ -112259,7 +112259,7 @@
 },
 {
 "address":"0x141af0cb0",
-"symbol":"?ConstructDefaultItems@?$BSTArray@UBSMultisoundComponent@f4m_141af0cb0@@VBSTArrayHeapAllocator@@@f4m_141af0cb0@@AEAAXII@Z",
+"symbol":"?ConstructDefaultItems@?$BSTArray@UBSMultisoundComponent@f4m_141af0cb0@@VBSTArrayHeapAllocator@@@@AEAAXII@Z",
 "size":96
 },
 {
@@ -112284,12 +112284,12 @@
 },
 {
 "address":"0x141af0590",
-"symbol":"?FUN_141af0590@f4m_141af0590@@YAXAEAV?$BSTArray@UAttenIndexPair_141af0590@f4m_141af0590@@VBSScrapArrayAllocator@2@@1@AEBV?$BSTArray@VBSMultisoundComponent@f4m_141af0590@@VBSTArrayHeapAllocator@@@1@M@Z",
+"symbol":"?FUN_141af0590@f4m_141af0590@@YAXAEAV?$BSTArray@UAttenIndexPair_141af0590@f4m_141af0590@@VBSScrapArrayAllocator@2@@@AEBV?$BSTArray@VBSMultisoundComponent@f4m_141af0590@@VBSTArrayHeapAllocator@@@@M@Z",
 "size":261
 },
 {
 "address":"0x141af0750",
-"symbol":"??$ArrayPartitionRecursive@UAttenIndexPair@?A0x@f4m_141af0750@@UAttenCompareFunctor@3@VBSScrapArrayAllocator@@@f4m_141af0750@@YAIAEAV?$BSTArray@UAttenIndexPair@?A0x@f4m_141af0750@@VBSScrapArrayAllocator@@@0@AEBUAttenCompareFunctor@0@II@Z",
+"symbol":"??$ArrayPartitionRecursive@UAttenIndexPair@?A0x@f4m_141af0750@@UAttenCompareFunctor@3@VBSScrapArrayAllocator@@@f4m_141af0750@@YAIAEAV?$BSTArray@UAttenIndexPair@?A0x@f4m_141af0750@@VBSScrapArrayAllocator@@@@AEBUAttenCompareFunctor@0@II@Z",
 "size":283
 }
 ],
@@ -112304,9 +112304,9 @@
 "?FUN_141ac81f0@f4m_141af0720@@YA_K_K@Z":"0x141ac81f0",
 "?FUN_141ac81f0@f4m_141af0900@@YA_NPEAUBSSoundHandle@1@@Z":"0x141ac81f0",
 "?FUN_141af0750@ScoreArray@f4m_141af0870@@QEAAIAEBUScorePredicate@2@II@Z":"0x141af0750",
-"?FUN_141af0750@f4m_141af0590@@YAIAEAV?$BSTArray@UAttenIndexPair_141af0590@f4m_141af0590@@VBSScrapArrayAllocator@2@@1@AEAUAttenLess_141af0590@1@II@Z":"0x141af0750",
+"?FUN_141af0750@f4m_141af0590@@YAIAEAV?$BSTArray@UAttenIndexPair_141af0590@f4m_141af0590@@VBSScrapArrayAllocator@2@@@AEAUAttenLess_141af0590@1@II@Z":"0x141af0750",
 "?FUN_141af0750@f4m_141af0990@@YAIPEAUSortList@1@PEAXII@Z":"0x141af0750",
-"?FUN_141af0870@f4m_141af0590@@YAXAEAV?$BSTArray@UAttenIndexPair_141af0590@f4m_141af0590@@VBSScrapArrayAllocator@2@@1@AEAUAttenLess_141af0590@1@II@Z":"0x141af0870",
+"?FUN_141af0870@f4m_141af0590@@YAXAEAV?$BSTArray@UAttenIndexPair_141af0590@f4m_141af0590@@VBSScrapArrayAllocator@2@@@AEAUAttenLess_141af0590@1@II@Z":"0x141af0870",
 "?FUN_141af0870@f4m_141af0990@@YAXPEAUSortList@1@PEAXII@Z":"0x141af0870",
 "?FUN_141af0cb0@ElemArray_141af0e20@f4m_141af0e20@@QEAAXII@Z":"0x141af0cb0",
 "?FUN_141af0e20@f4m_141af0ab0@@YAXPEAXHH@Z":"0x141af0e20",
@@ -114820,7 +114820,7 @@
 ],
 "symbols":{
 "??_C@_00CNPNBAHC@?$AA@":"0x142c4bb83",
-"?CalcEnvFastSeekSample@BSGameSound@f4m_141afcbd0@@KAIIIIIAEBV?$BSTArray@IVBSTArrayHeapAllocator@@@2@PEBD@Z":"0x141aeefa0",
+"?CalcEnvFastSeekSample@BSGameSound@f4m_141afcbd0@@KAIIIIIAEBV?$BSTArray@IVBSTArrayHeapAllocator@@@@PEBD@Z":"0x141aeefa0",
 "?DAT_1438cc980@f4m_141afc4f0@@3VMemoryManager@@A":"0x1438cc980",
 "?DAT_1438cce00@f4m_141afc4f0@@3IA":"0x1438cce00",
 "?DAT_145b0d710@f4m_141afc4f0@@3_KA":"0x145b0d710",

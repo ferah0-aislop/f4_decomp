@@ -12,12 +12,6 @@
 
 // @f4 0x1403b39a0
 namespace f4m_1403b39a0 {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 class NiRefObject
 {

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14049b6c0
 namespace f4m_14049b6c0 {
@@ -19,12 +20,7 @@ namespace BSContainer
 }
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
+
 
 // Base of the engine's intrusively counted objects.  src: PC_PDB_2019 (class name)
 class NiRefObject
@@ -287,8 +283,6 @@ public:
     unsigned char cFormType;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class Event>
 class BSTEventSink

@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1416f4330
 namespace f4m_1416f4330 {
@@ -228,11 +229,6 @@ public:
     const T& operator[](unsigned i) const { return GetData()[i]; }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned i) { return static_cast<T*>(this->data)[i]; }
-};
 
 struct BehaviorGraphSymbolMaps {
     const hkbBehaviorGraph* pSubBehaviorTemplate;
@@ -385,8 +381,6 @@ struct BehaviorGraphSwapData {
   char flags[6];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct BShkbAnimationGraphSwapData {
   BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator> SubBehaviorA;
@@ -501,11 +495,6 @@ public:
     unsigned int size;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned i) { return static_cast<T*>(this->data)[i]; }
-};
 
 struct SubgraphHandle {
     unsigned __int64 ulHandle;

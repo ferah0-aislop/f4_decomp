@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1407b1290
 namespace f4m_1407b1290 {
@@ -67,12 +68,6 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
-};
 
 
 struct TreeTypeData

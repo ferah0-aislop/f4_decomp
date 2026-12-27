@@ -13,6 +13,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140eba3c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -237,15 +238,7 @@ protected:
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: the constructor, begin, end, operator[] and QSize;
 // a private stand-in because the kit's BSTArray_inst.h defines the template with no members)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArrayConstIterator<T> begin() const;
-    BSTArrayConstIterator<T> end() const;
-    const T& operator[](unsigned int auiIndex) const;
-    unsigned int QSize() const;
-};
+
 
 // src: PDB 1.10.155 (class template, members; a private stand-in because the kit's BSTEventSource.h pulls in the kit's empty BSTArray)
 template <class TEvent>

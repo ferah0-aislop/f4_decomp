@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140c0b610
 namespace f4m_140c0b610 {
@@ -47,8 +48,6 @@ class TESBoundObject : public TESObject {};
 
 namespace BGSTypedFormValuePair { union SharedVal { uint32_t count; float value; }; }
 template <class First, class Second> struct BSTTuple { First first; Second second; };
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class TESObjectMISC : public TESBoundObject {
 public:

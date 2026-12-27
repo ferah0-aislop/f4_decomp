@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1407fe0a0
 namespace f4m_1407fe0a0 {
@@ -536,8 +537,6 @@ public:
 template <unsigned N>
 class BSStaticStringT
     : public BSStringT<char, N, FixedLengthMemoryManagementPol> {};
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 namespace FilePathUtilities {
 bool SplitPath(const char *, BSStaticStringT<260> &,
                BSStaticStringT<260> &) throw();

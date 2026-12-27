@@ -6,6 +6,7 @@
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14002c030
 namespace f4m_14002c030 {
@@ -294,8 +295,6 @@ uint32_t FUN_14002c3a0(BSTEventSinkBSTGlobalEvent_KillSDMEventPtrArray& array, B
 
 // @f4 0x14002c3f0
 namespace f4m_14002c3f0 {
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 
 template<class T, unsigned Count>

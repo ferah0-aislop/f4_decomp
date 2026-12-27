@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140649480
 namespace f4m_140649480 {
@@ -20,10 +21,6 @@ public:
   } *methods;
 };
 
-template <class T, class Alloc> class BSTArray : public Alloc, public BSTArrayBase {
-public:
-  const T &operator[](unsigned i) const { return static_cast<const T *>(this->data)[i]; }
-};
 
 class BGSShaderParticleGeometryData : public TESForm {
 public:

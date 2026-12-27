@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140244040
 namespace f4m_140244040 {
@@ -546,13 +547,7 @@ bool FUN_140244ce0(const void* self, TESObjectREFR_140244ce0& arRefr)
 // @f4 0x140244dc0
 namespace f4m_140244dc0 {
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // src: PC_PDB_2019
-    bool SetSize(uint32_t newSize);
-};
+
 
 // src: PC_PDB_2019 (class name)
 class BGSLoadGameBuffer

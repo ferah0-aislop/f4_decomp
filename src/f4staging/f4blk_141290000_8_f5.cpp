@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412985d0
 namespace f4m_1412985d0 {
@@ -15,14 +16,7 @@ public:
 };
 
 // The dynamic array on a heap block: the block (with the buffer and its capacity) first, then the number of items
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void Remove(uint32_t auiIndex, uint32_t auiCount);     // 0x14129bdd0
 
-    T& operator[](uint32_t auiIndex) { return ((T*)data)[auiIndex]; }
-};
 
 // Source of random numbers.
 namespace BSRandom

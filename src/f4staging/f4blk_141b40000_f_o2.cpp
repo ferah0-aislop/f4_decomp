@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include <io.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141b4f240
 namespace f4m_141b4f240 {
@@ -317,10 +318,6 @@ void FileFinder::CombineFileNames(char* apBase, char* apAddition, char* apOutput
 
 // @f4 0x141b4fb50
 namespace f4m_141b4fb50 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 enum ARCHIVE_TYPE
 {

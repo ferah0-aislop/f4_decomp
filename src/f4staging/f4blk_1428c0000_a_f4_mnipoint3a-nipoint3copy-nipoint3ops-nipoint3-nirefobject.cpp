@@ -15,6 +15,7 @@
 #include "NiMatrix3.h"
 #include <new>
 #include <math.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x1428ca1b0
@@ -30,7 +31,6 @@ namespace f4m_1428ca1b0 {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 
-template<class T, class Allocator=BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {};
 class NiVisibleArray;
 class BSCompoundFrustum;
 class BSShaderAccumulator;

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -10,6 +11,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140c0fef0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -305,32 +307,6 @@ protected:
     T* pCurrent;
 };
 
-// src: PDB 1.10.155 (class template BSTArray: the allocator and base bases, QSize, begin, end and operator[])
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    unsigned int QSize() const { return size; }
-
-    BSTArrayIterator<T> begin()
-    {
-        return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()));
-    }
-    BSTArrayIterator<T> end()
-    {
-        return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size);
-    }
-    BSTArrayConstIterator<T> begin() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()));
-    }
-    BSTArrayConstIterator<T> end() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
-    }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
 
 
 // src: PDB 1.10.155 (class template BSScrapArray: base)

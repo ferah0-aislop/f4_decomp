@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140fe3ab0
 namespace f4m_140fe3ab0 {
@@ -301,12 +302,6 @@ public:
     T* pObject;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
-};
 
 class VATS
 {

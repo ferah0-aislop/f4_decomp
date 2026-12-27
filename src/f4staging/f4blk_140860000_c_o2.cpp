@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140860000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x14086c050
 namespace f4m_14086c050 {
@@ -1482,21 +1484,18 @@ public:
     };
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x14086ce20
-void BSTArray<CombatProblematicTargets::Target, BSTArrayHeapAllocator>::ConstructDefaultItems(
+void BSTArray<f4m_14086ce20::CombatProblematicTargets::Target, BSTArrayHeapAllocator>::ConstructDefaultItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_14086ce20;
     CombatProblematicTargets::Target* next = static_cast<CombatProblematicTargets::Target*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) CombatProblematicTargets::Target;
 }
-}   // namespace f4m_14086ce20
 
 // @f4 0x14086cf10
 namespace f4m_14086cf10 {

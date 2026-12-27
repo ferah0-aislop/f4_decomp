@@ -1,36 +1,9 @@
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "ActorValueOwner.h"
+#include "BSTArray_inst.h"
 
-// The dynamic array, with the iteration members this function inlines.
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class const_iterator
-    {
-    public:
-        explicit const_iterator(const T* apItem) : pItem(apItem) {}
-        bool operator!=(const const_iterator& arRhs) const { return pItem != arRhs.pItem; }
-        const_iterator& operator++()
-        {
-            ++pItem;
-            return *this;
-        }
-        const T& operator*() const { return *pItem; }
-
-        const T* pItem;
-    };
-
-    const_iterator begin() const
-    {
-        const T* pFirst = 0;
-        if (size)
-            pFirst = static_cast<const T*>(data);
-        return const_iterator(pFirst);
-    }
-    const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
-};
 
 class ActorValueInfo
 {

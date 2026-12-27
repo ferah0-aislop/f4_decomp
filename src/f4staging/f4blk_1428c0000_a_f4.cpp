@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1428ca090
 namespace f4m_1428ca090 {
@@ -42,22 +43,20 @@ bool FUN_141b11070(BSTArrayHeapAllocator* apAllocator, uint32_t auiMinCount, uin
 	uint32_t auiShiftCount, uint32_t auiBackCount, uint32_t auiItemSize);
 
 // src: PC_PDB_2019 0x1428ca090
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	bool SetSize(uint32_t aiNewSize);
-};
+
 
 typedef BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator> ShadowMapDataArray;
 
 void FUN_1428c9e90(ShadowMapDataArray* apSelf, uint32_t aiStartIndex, uint32_t aiCount);
 void FUN_1428c9f70(ShadowMapDataArray* apSelf, uint32_t aiStartIndex, uint32_t aiCount);
 
+}
 // Resizes the array to aiNewSize elements. Returns false only when the block could not grow.
 // src: PC_PDB_2019 0x1428ca090
 template <>
-bool ShadowMapDataArray::SetSize(uint32_t aiNewSize)
+bool f4m_1428ca090::ShadowMapDataArray::SetSize(uint32_t aiNewSize)
 {
+    using namespace f4m_1428ca090;
 	bool bResult = true;
 	if (aiNewSize == 0) {
 		// Zero path inlines element destruction (same release order as Clear); does not free the block.
@@ -90,7 +89,6 @@ bool ShadowMapDataArray::SetSize(uint32_t aiNewSize)
 	}
 	return bResult;
 }
-}   // namespace f4m_1428ca090
 
 // @f4 0x1428ca7d0
 namespace f4m_1428ca7d0 {

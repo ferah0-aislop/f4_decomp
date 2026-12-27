@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1400b0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400b2970
 namespace f4m_1400b2970 {
@@ -68,17 +70,14 @@ protected:
     union { void* heap; unsigned char buffer[Bytes]; };
     void* GetBuffer() { return local ? buffer : heap; }
 };
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x1400b2a20
-void BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112> >::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_1400b2a20::SubGraphData, f4m_1400b2a20::BSTSmallArrayHeapAllocator<112> >::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_1400b2a20;
     SubGraphData* item = static_cast<SubGraphData*>(GetBuffer()) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++item)
         item->~SubGraphData();
 }
-}   // namespace f4m_1400b2a20

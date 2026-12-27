@@ -12,6 +12,7 @@
 #include <type_traits>
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140018010
 namespace f4m_140018010 {
@@ -713,8 +714,6 @@ class BSNavmeshWaypoint {
     unsigned short triangle;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class IProcedureTreeExecState {
 public:

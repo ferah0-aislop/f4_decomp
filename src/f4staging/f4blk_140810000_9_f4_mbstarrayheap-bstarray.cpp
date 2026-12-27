@@ -3,9 +3,11 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140819b80
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -55,34 +57,6 @@ class BSTAlignedHeapArrayAllocator<ByteAlignment>::Allocator : public BSTAligned
 {
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the destructor, Clear and DestructItems with
-// their parameters); the destructor and Clear with their bodies as the template defines them
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    ~BSTArray() { Clear(true); }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* item = static_cast<T*>(this->QBuffer());
-        if (item)
-        {
-            unsigned int count = size;
-            for (unsigned int i = 0; i < count; ++i)
-            {
-                item->~T();
-                ++item;
-            }
-            if (abFreeMemory)
-                this->Deallocate();
-            size = 0;
-        }
-    }
-
-private:
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
 template <class Event>
 class BSTEventSource;
@@ -100,13 +74,15 @@ struct CharacterData
     uint8_t unknown130[0x20];
 };
 
+}
 // The instance is written as its explicit specialization, because the checker binds no explicit instantiation of a
 // class template's member; the body is the template's for this element and allocator. Destroys the given run of
 // items in place.
 template <>
-void BSTArray<CharacterData, BSTAlignedHeapArrayAllocator<16>::Allocator>::DestructItems(unsigned int aiStartIndex,
+void BSTArray<f4m_140819b80::CharacterData, f4m_140819b80::BSTAlignedHeapArrayAllocator<16>::Allocator>::DestructItems(unsigned int aiStartIndex,
                                                                                          unsigned int aiCount)
 {
+    using namespace f4m_140819b80;
     CharacterData* item = static_cast<CharacterData*>(QBuffer()) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
     {
@@ -114,6 +90,5 @@ void BSTArray<CharacterData, BSTAlignedHeapArrayAllocator<16>::Allocator>::Destr
         ++item;
     }
 }
-}   // namespace f4m_140819b80
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

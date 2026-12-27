@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140a37360
 namespace f4m_140a37360 {
@@ -303,9 +304,7 @@ struct QuestMarker {
 };
 
 // The engine's dynamic array; data at +0, capacity at +8, size at +0x10.  src: PDB 1.10.155
-template <class T, class Alloc>
-struct BSTArray : Alloc, BSTArrayBase {
-};
+
 
 // Creates a quest marker, appends it to the array and returns the array's last marker.
 // BSGFxDisplayObject::AddChild<...>  src: PDB 1.10.155

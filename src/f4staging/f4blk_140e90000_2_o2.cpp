@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140e92220
 namespace f4m_140e92220 {
@@ -325,9 +326,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 struct CachedValueData {
     float value;
@@ -487,14 +485,6 @@ class ActorValueInfo : public TESForm
 {
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: element access and the count)
-template <class T, class BlockAllocator>
-class BSTArray : public BlockAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
-    uint32_t GetSize() const { return size; }
-};
 
 // src: PDB 1.10.155 (members; the size, 0x8)
 class CachedValueData

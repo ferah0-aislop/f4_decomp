@@ -11,6 +11,7 @@
 #include <type_traits>
 #include <emmintrin.h>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x14123c030
@@ -50,8 +51,6 @@ namespace f4m_14123c080 {
 class BSHandleRefObject : public NiRefObject {};
 class TESFile;
 class CombatController;
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 class TESBoundObject;
 class AIProcess;
 class ActorMover;

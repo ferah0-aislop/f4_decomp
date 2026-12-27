@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140fc91f0
 namespace f4m_140fc91f0 {
@@ -73,12 +74,6 @@ public:
 
 template <class Interface> class BSPointerHandleSmartPointer;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class U> unsigned int Add(U);
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** files; };  // field name is a guess

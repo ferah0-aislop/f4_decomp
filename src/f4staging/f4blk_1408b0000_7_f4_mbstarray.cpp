@@ -7,6 +7,7 @@
 #include <new>
 #include <stdlib.h>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1408b74a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -52,11 +53,6 @@ inline const BSFixedString& QEmptyString()
     return DAT_1458d4170;
 }
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // The pointer held at 0x10 (its real type is not in the facts): starts out null.
 template <class T>

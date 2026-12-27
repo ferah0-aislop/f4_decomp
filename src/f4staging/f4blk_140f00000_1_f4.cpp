@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f01910
 namespace f4m_140f01910 {
@@ -504,18 +505,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // Empties the array and keeps its block.
-    void Clear()
-    {
-        if (Allocator::data)
-            size = 0;
-    }
-};
 
 // src: PC_PDB_2019 (PlayerCharacter: parent cell at 0xb8, position at 0xd0)
 class PlayerCharacter

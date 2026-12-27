@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1400d0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1400dd160
 namespace f4m_1400dd160 {
@@ -227,21 +229,15 @@ struct BSTTuple
 bool FUN_141b10ff0(BSTArrayHeapAllocator* a, uint32_t count, uint32_t itemSize);
 bool FUN_141b11070(BSTArrayHeapAllocator* a, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(uint32_t aiNewSize);
-private:
-    void ConstructDefaultItems(uint32_t index, uint32_t count);
-    void DestructItems(uint32_t index, uint32_t count);
-};
 
 typedef BSTTuple<BSFixedString, BSFixedString> StringPair;
 
+}
 // src: PC_PDB_2019 0x1400dd430
 template <>
-bool BSTArray<StringPair, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
+bool BSTArray<f4m_1400dd430::StringPair, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 {
+    using namespace f4m_1400dd430;
     bool ok = true;
     if (aiNewSize == 0) {
         if (data) {
@@ -276,7 +272,6 @@ bool BSTArray<StringPair, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
         size = aiNewSize;
     return ok;
 }
-}   // namespace f4m_1400dd430
 
 // @f4 0x1400dd530
 namespace f4m_1400dd530 {
@@ -560,18 +555,11 @@ public:
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {};
 
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-public:
-    bool SetSize(unsigned int aiNewSize);
 
-private:
-    void ConstructDefaultItems(unsigned int auiStart, unsigned int auiCount);
-};
-
+}
 // Resizes the array, growing the block when needed and default-constructing new items.
 template <>
-bool BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<8> >::SetSize(unsigned int aiNewSize)
+bool BSTArray<f4m_1400dd860::SubgraphHandle, f4m_1400dd860::BSTSmallArrayHeapAllocator<8> >::SetSize(unsigned int aiNewSize)
 {
     bool bResult = true;
     if (aiNewSize == 0) {
@@ -600,7 +588,6 @@ bool BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<8> >::SetSize(unsigned 
 done:
     return bResult;
 }
-}   // namespace f4m_1400dd860
 
 // @f4 0x1400dd920
 namespace f4m_1400dd920 {

@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140847ef0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -388,23 +390,6 @@ namespace AnimationSystemUtils
 }
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (this->data)
-        {
-            T* pItems = static_cast<T*>(this->data);
-            uint32_t uiCount = size;
-            for (uint32_t i = 0; i < uiCount; ++i)
-                pItems[i].~T();
-            this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

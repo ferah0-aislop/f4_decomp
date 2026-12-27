@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1409f0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x1409f00d0
@@ -51,17 +53,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // A keyword.  src: RTTI
 class BGSKeyword;
@@ -379,17 +371,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 
 // An object in the scene graph.  src: RTTI
@@ -537,30 +519,7 @@ public:
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 BGSListForm (field type)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    Unknown1409f0380Iterator<T> begin()
-    {
-        T* first;
-        if (size == 0) {
-            first = nullptr;
-        } else {
-            first = static_cast<T*>(this->data);
-        }
-        return Unknown1409f0380Iterator<T>(first);
-    }
-    Unknown1409f0380Iterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(this->data) + size;
-        }
-        return Unknown1409f0380Iterator<T>(last);
-    }
-};
+
 
 // The capture of the lambda: the original mod.
 struct Unknown1409f0380Lambda {
@@ -823,30 +782,7 @@ public:
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 BGSListForm (field type)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    Unknown1409f0610Iterator<T> begin()
-    {
-        T* first;
-        if (size == 0) {
-            first = nullptr;
-        } else {
-            first = static_cast<T*>(this->data);
-        }
-        return Unknown1409f0610Iterator<T>(first);
-    }
-    Unknown1409f0610Iterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(this->data) + size;
-        }
-        return Unknown1409f0610Iterator<T>(last);
-    }
-};
+
 
 // The capture of the lambda: the original mod.
 struct Unknown1409f0610Lambda {

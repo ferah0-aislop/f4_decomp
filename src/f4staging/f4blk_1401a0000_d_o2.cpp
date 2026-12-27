@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1401a0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1401ad4a0
 namespace f4m_1401ad4a0 {
@@ -100,21 +102,6 @@ public:
     const BGSRefAlias& rRefAlias;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    class iterator {
-    public:
-        iterator(T* ptr) : ptr(ptr) {}
-        T& operator*() const { return *ptr; }
-        iterator& operator++() { ++ptr; return *this; }
-        bool operator!=(const iterator& rhs) const { return ptr != rhs.ptr; }
-        T* ptr;
-    };
-
-    iterator begin() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data)); }
-    iterator end() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->data) + this->size); }
-};
 
 class BGSInventoryList {
 public:

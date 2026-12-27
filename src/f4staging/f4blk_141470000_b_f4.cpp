@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -12,6 +13,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14147b100
 #pragma push_macro("VSLOT")
@@ -64,18 +66,6 @@ public:
     BSTArrayConstIterator& operator++() { ++current; return *this; }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef BSTArrayConstIterator<T> const_iterator;
-    bool empty() const { return size == 0; }
-    const_iterator begin() const {
-        return const_iterator(empty() ? 0 : static_cast<const T*>(this->data));
-    }
-    const_iterator end() const {
-        return const_iterator(empty() ? 0 : static_cast<const T*>(this->data) + size);
-    }
-};
 
 namespace BSScript {
 class ICachedErrorMessage {
@@ -567,9 +557,6 @@ public:
     virtual ~BSTEventSink() {}
 };
 
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase {
-};
 
 template <class T>
 class BSTEventSource {

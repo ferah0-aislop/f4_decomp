@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140b200e0
 namespace f4m_140b200e0 {
@@ -162,15 +163,7 @@ struct SlotObject
 };
 
 // The engine's dynamic array: the allocator's block first, then the element count of BSTArrayBase.
-template <class T, class Alloc>
-class BSTArray : public Alloc, public BSTArrayBase
-{
-public:
-    T const& operator[](unsigned int index) const
-    {
-        return static_cast<T const*>(data)[index];
-    }
-};
+
 
 namespace Scaleform {
 namespace GFx {

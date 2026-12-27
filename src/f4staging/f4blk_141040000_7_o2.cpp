@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141047240
 namespace f4m_141047240 {
@@ -104,12 +105,6 @@ public:
 };
 
 class ScrapHeap;
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 struct FindResourceFunctor {
     bool operator()(const CombatInventoryResourceManager::ActorValueEntry& entry,
@@ -171,8 +166,6 @@ public:
     unsigned char state[8];
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct FindEquippedItemFunctor2 {
     bool operator()(const CombatEquippedItem& equipped, const BGSObjectInstance& value) const {
@@ -248,15 +241,6 @@ struct BSTTuple {
     SecondType Second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int GetSize() const { return size; }
-
-    const T& operator[](unsigned int index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 typedef BSTTuple<float, CombatInventoryItem*> CombatInventoryEntry;
 typedef int (*CompareCombatInventoryEntries)(const CombatInventoryEntry&, const CombatInventoryEntry&);
@@ -550,13 +534,6 @@ unsigned int FindFirstGreaterEqualSorted<BSTTuple<float, CombatInventoryItem*>, 
 
 // @f4 0x141047940
 namespace f4m_141047940 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T* GetData() const { return static_cast<const T*>(this->data); }
-};
 
 class CombatInventoryItem;
 
@@ -621,13 +598,6 @@ unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArrayHeapAll
 
 // @f4 0x1410479e0
 namespace f4m_1410479e0 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 // The search itself; the caller has already cleared the exact-match flag.
 template <class T, class Functor, class Allocator, class Value>

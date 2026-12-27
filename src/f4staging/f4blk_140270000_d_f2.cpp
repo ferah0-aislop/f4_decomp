@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14027d1e0
 namespace f4m_14027d1e0 {
@@ -14,11 +15,6 @@ public:
 	float z;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::data)[aiIndex]; }
-};
 
 namespace BSTArrayInternal {
 	void SwapElements(void* apFirst, void* apSecond, void* apTemp, uint32_t aiSize);

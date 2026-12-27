@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140610050
 namespace f4m_140610050 {
@@ -417,16 +418,13 @@ struct EquipSlotData {
     BSFixedString name;
 };
 
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-public:
-    void Remove(unsigned aiIndex, unsigned aiHowMany);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x1406105a0
-void BSTArray<EquipSlotData, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
+void BSTArray<f4m_1406105a0::EquipSlotData, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
 {
+    using namespace f4m_1406105a0;
     if (aiHowMany == size) {
         EquipSlotData* item = static_cast<EquipSlotData*>(data);
         if (item) {
@@ -448,7 +446,6 @@ void BSTArray<EquipSlotData, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, un
         size -= aiHowMany;
     }
 }
-}   // namespace f4m_1406105a0
 
 // @f4 0x140610670
 namespace f4m_140610670 {

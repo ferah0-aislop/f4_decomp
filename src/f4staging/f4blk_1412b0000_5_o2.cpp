@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <cstring>
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412b5040
 namespace f4m_1412b5040 {
@@ -197,14 +198,6 @@ protected:
     unsigned int iBufferPosition;
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: element access and the count)
-template <class T, class BlockAllocator>
-class BSTArray : public BlockAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
-    uint32_t GetSize() const { return size; }
-};
 
 // src: PDB 1.10.155 (the enumeration's name; its enumerators are not needed here)
 enum DEFAULT_OBJECT
@@ -383,12 +376,6 @@ struct ArrayQuickSortFunctor
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(Allocator::data)[auiIndex]; }
-};
 
 template <class T, class F, class Allocator, class K>
 unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor);
@@ -429,13 +416,7 @@ enum DEFAULT_OBJECT {
 };
 
 // The engine's dynamic array: the allocator holds the buffer, BSTArrayBase the element count.  src: PC_PDB_2019 (layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const { return size; }
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
+
 
 // Three-way comparison used by the array sort and sorted-search helpers: 1 when a > b, -1 when b > a, else 0
 // (both tests use operator>, so an integer key is compared twice).

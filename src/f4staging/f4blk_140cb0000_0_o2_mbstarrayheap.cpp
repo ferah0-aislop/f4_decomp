@@ -3,19 +3,13 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140cb04e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace f4m_140cb04e0 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-};
 
 class BGSColorForm;
 

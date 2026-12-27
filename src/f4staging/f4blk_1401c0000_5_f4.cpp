@@ -6,16 +6,11 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1401c51e0
 namespace f4m_1401c51e0 {
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 // src: PC_PDB_2019 (NiTransform: rotate, translate, scale; 0x40 bytes)
 class NiTransform

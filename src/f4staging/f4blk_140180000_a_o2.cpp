@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14018a040
 namespace f4m_14018a040 {
@@ -970,12 +971,6 @@ public:
     bool bInterfaceEffect;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
 
 class NiNode
 {

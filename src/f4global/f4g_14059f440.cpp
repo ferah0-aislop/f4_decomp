@@ -3,6 +3,7 @@
 #include <intrin.h>
 
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // src: PDB 1.10.155 (the game's global new over the memory manager)
 inline void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
@@ -20,8 +21,6 @@ public:
     unsigned char cFormType;
 };
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template<class T, class Owner>
 struct NiTFlags { T Flags; };
 class TESObjectREFR;

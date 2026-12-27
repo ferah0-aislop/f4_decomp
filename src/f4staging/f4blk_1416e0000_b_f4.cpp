@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1416eb8a0
 namespace f4m_1416eb8a0 {
@@ -87,11 +88,6 @@ namespace AnimationSpeedInformationTypes
     };
 }
 
-// src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator, then the count)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T1, class T2>
 struct BSTTuple

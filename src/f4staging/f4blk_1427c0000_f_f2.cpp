@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1427cfd50
 namespace f4m_1427cfd50 {
@@ -17,10 +18,6 @@ template<class T, class U> struct ArrayEqualFunctor {
     bool operator()(const T& value, const U& element) const { return value == element; }
 };
 
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const { return static_cast<const T*>(data)[index]; }
-};
 
 template<class T, class Functor, class Allocator, class U>
 unsigned Find(const BSTArray<T, Allocator>&, const U&, unsigned, const Functor&);

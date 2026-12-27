@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140e668d0
 namespace f4m_140e668d0 {
@@ -19,8 +20,6 @@ namespace AnimationSpeedInformationTypes {
     };
 }
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template<class T, class U> struct ArrayEqualFunctor {
     bool operator()(const T& lhs, const U& rhs) const { return lhs == rhs; }
 };

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include <DirectXMath.h>
@@ -9,6 +10,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14084a910
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -68,19 +70,6 @@ public:
 };
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (data)
-        {
-            Deallocate();
-            size = 0;
-        }
-    }
-};
 
 template <class T>
 class BSTSmartPointer

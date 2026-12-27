@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1407c9000
 namespace f4m_1407c9000 {
@@ -374,14 +375,6 @@ public:
   virtual bool CheckValid();
   virtual void Cancel();
   virtual unsigned QUpdateType();
-};
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase {
-public:
-  T operator[](unsigned i) const {
-    return static_cast<const T *>(this->data)[i];
-  }
-  template <class U> unsigned Add(U item);
 };
 extern bool DAT_145a54482;
 extern void

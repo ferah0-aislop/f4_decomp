@@ -360,12 +360,6 @@ namespace TESHavokUtilities
     TESObjectREFR* FindBodyIdRef(const hknpBSWorld& arWorld, hknpBodyId aBodyId);
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t QSize() const { return size; }
-};
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 

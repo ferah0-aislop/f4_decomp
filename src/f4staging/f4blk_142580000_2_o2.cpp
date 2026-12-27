@@ -680,10 +680,7 @@ public:
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 // Layout only (the BSUserContent constructor and destructor are out of line).
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
+
 
 namespace bnet
 {

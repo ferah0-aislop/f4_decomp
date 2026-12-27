@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140f3d7e0
 namespace f4m_140f3d7e0 {
@@ -14,8 +15,6 @@ extern SettingT<INISettingCollection> DAT_143799e98; // bWarpOnConsecutiveFailur
 extern SettingT<INISettingCollection> DAT_143799eb0; // iWarpMaxPathFailureCount:Pathfinding
 extern SettingT<INISettingCollection> DAT_143799f10; // fMinFailureDistance:Pathfinding
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct BSIntrusiveRefCounted {
     long uiRefCount;
@@ -446,7 +445,6 @@ extern void FUN_141b10d00(BSTArrayBase*) throw();
 class AvoidArray;
 extern void FUN_1406d84d0(AvoidArray*) throw();
 extern unsigned FUN_140f3e6a0(AvoidArray*, const NiPoint3&, float, float, int) throw();
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 class BSPathingAvoidNode;
 class AvoidArray : public BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator> {
 public:

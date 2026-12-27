@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdarg.h>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140c9e030
 namespace f4m_140c9e030 {
@@ -143,20 +144,17 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    public:
-    void Remove(unsigned aiIndex, unsigned aiHowMany);
-};
 
 typedef BSTSmartPointer<TESAudio::VoiceCategoryMgmt::SpeechEntry, BSTSmartPointerIntrusiveRefCount> SpeechPtr;
 
 extern void FUN_140c9af70(void* self, unsigned int aiStartIndex, unsigned int aiCount);
 
+}
 template<>
 // src: PC_PDB_2019 0x140c9e1c0
-void BSTArray<SpeechPtr, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
+void BSTArray<f4m_140c9e1c0::SpeechPtr, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
 {
+    using namespace f4m_140c9e1c0;
     if (aiHowMany == size) {
         SpeechPtr* next = static_cast<SpeechPtr*>(data);
         if (next) {
@@ -170,7 +168,6 @@ void BSTArray<SpeechPtr, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsign
         size -= aiHowMany;
     }
 }
-}   // namespace f4m_140c9e1c0
 
 // @f4 0x140c9e290
 namespace f4m_140c9e290 {

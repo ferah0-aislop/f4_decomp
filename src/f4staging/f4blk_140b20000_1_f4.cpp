@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140b20000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x140b211b0
@@ -461,25 +463,6 @@ class Movie;
 void FUN_1420ff480(Scaleform::GFx::Movie* movie, Scaleform::GFx::Value* value, const char* className,
     const Scaleform::GFx::Value* args, unsigned int argCount);
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef const T* const_iterator;
-
-    const_iterator begin() const
-    {
-        const T* item = 0;
-        if (size)
-            item = static_cast<const T*>(this->data);
-        return item;
-    }
-    const_iterator end() const
-    {
-        if (!size)
-            return 0;
-        return static_cast<const T*>(this->data) + size;
-    }
-};
 
 template <class T1, class T2>
 struct BSTTuple {

@@ -7,6 +7,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x140698010
@@ -141,19 +142,13 @@ struct NiMatrix3 {
     }
 };
 
-// Private array template until the shared BSTArray lands.  src: PC_PDB_2019 layout
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& aValue);
 
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
-
+}
 // src: PC_PDB_2019 0x140698290
 template <>
-uint32_t BSTArray<NiMatrix3, BSTArrayHeapAllocator>::Add(const NiMatrix3& aValue)
+uint32_t BSTArray<f4m_140698290::NiMatrix3, BSTArrayHeapAllocator>::Add(const f4m_140698290::NiMatrix3& aValue)
 {
+    using namespace f4m_140698290;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     uint32_t count = capacity;
     uint32_t index = BSTArrayBase::AddUninitialized(functor, count, sizeof(NiMatrix3));
@@ -162,7 +157,6 @@ uint32_t BSTArray<NiMatrix3, BSTArrayHeapAllocator>::Add(const NiMatrix3& aValue
     }
     return index;
 }
-}   // namespace f4m_140698290
 
 // @f4 0x140698320
 namespace f4m_140698320 {

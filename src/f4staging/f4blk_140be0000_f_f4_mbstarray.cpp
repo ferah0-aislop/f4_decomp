@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -11,6 +12,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140bef1e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -75,22 +77,6 @@ extern void FUN_1401f40a0(BSTEventSink<Workshop::BuildableAreaEvent> *apSink);
 extern void FUN_1401f4100(BSTEventSink<PickRefUpdateEvent> *apSink);
 extern void FUN_1401f4220(BSTEventSink<Workshop::PlacementStatusEvent> *apSink);
 
-// generic BSTArray: inline clear, the base and allocator destructors stay calls
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    ~BSTArray() {
-        T *item = static_cast<T *>(this->data);
-        if (item) {
-            const unsigned int count = this->size;
-            for (unsigned int index = 0; index < count; ++index) {
-                item->~T();
-                ++item;
-            }
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-};
 
 class BSTAlignedHeapArrayAllocatorBase {
 public:

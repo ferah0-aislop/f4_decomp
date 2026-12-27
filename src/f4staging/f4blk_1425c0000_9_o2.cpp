@@ -4,6 +4,7 @@
 #include <functional>
 #include <vector>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1425c93c0
 namespace f4m_1425c93c0 {
@@ -67,14 +68,6 @@ class DynamicMemoryManagementPol;
 template <class T, int N, class Policy>
 class BSStringT;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T* data() { return (T*)this->QBuffer(); }
-    template <class U>
-    unsigned int Add(U val);
-};
 
 namespace BSPlatform {
 

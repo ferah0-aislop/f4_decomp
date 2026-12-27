@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1408ab9a0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -468,13 +469,7 @@ struct BSTTuple
 };
 
 // src: PDB 1.10.155 (the array: the member template Add is declared only; the game calls it out of line)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    template <class TTupleFirst, class TTupleSecond>
-    unsigned int Add(TTupleFirst aP0, TTupleSecond aP1);
-};
+
 
 // src: PDB 1.10.155 (base, the object type and the save and load slots)
 class CombatObjectBase : public NiRefObject

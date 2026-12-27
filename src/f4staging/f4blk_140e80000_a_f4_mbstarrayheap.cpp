@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140e8a690
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -142,25 +144,6 @@ protected:
     const T* pCurrent;
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin and end); the inline members with
-// their bodies as the template defines them; an empty array gives null iterators, as the game's own copies of begin and
-// end do
-template <class T, class BlockAllocator>
-class BSTArray : public BlockAllocator, public BSTArrayBase
-{
-public:
-    // BSTArrayBase's QEmpty in the PDB, which the shared header does not declare, with the body of its copy 0x140014810
-    bool QEmpty() const { return size == 0; }
-
-    BSTArrayConstIterator<T> begin() const
-    {
-        return BSTArrayConstIterator<T>(QEmpty() ? 0 : static_cast<const T*>(this->QBuffer()));
-    }
-    BSTArrayConstIterator<T> end() const
-    {
-        return BSTArrayConstIterator<T>(QEmpty() ? 0 : static_cast<const T*>(this->QBuffer()) + size);
-    }
-};
 
 // src: PDB 1.10.155 (members); a private stand-in until include/ has it
 class MiddleHighProcessData

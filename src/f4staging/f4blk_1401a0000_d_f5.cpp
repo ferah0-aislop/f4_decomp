@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include <windows.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1401ad640
 namespace f4m_1401ad640 {
@@ -191,15 +192,6 @@ public:
     uint64_t unk50;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class A1, class A2>
-    unsigned int Add(A1 a1, A2 a2);
-
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
-};
 
 struct BSReadWriteLock {
     uint32_t uiWriterThread;

@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140d20090
 namespace f4m_140d20090 {
@@ -120,14 +121,6 @@ struct FormTypeScope
     uint32_t m_saved;
 };
 
-// src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
-    bool SetSize(uint32_t auiSize);
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5> > ProjectileHandle;

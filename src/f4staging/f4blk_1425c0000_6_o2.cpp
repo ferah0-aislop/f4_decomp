@@ -7,6 +7,7 @@
 #include <functional>
 #include <new>
 #include <utility>
+#include "BSTArray_inst.h"
 
 // @f4 0x1425c6430
 namespace f4m_1425c6430 {
@@ -54,26 +55,6 @@ public:
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void Release()
-    {
-        T* pData = static_cast<T*>(this->data);
-        if (pData)
-        {
-            uint32_t uiCount = this->size;
-            for (uint32_t i = 0; i < uiCount; ++i)
-                pData[i].~T();
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-
-    template <class U, class UAlloc>
-    bool CopyTo(BSTArray<U, UAlloc>& arDest) const;
-};
 
 namespace BSPlatform
 {

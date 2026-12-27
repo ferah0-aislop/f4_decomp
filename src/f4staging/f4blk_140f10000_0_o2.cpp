@@ -283,10 +283,6 @@ class NiPoint3;
 class ScrapHeap;
 
 
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* GetData() { return static_cast<T*>(this->data); }
-};
 
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140140000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140149410
 #pragma push_macro("DAT_1458d35f8")
@@ -544,31 +546,6 @@ public:
     T* pEntry;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    __forceinline iterator begin() throw()
-    {
-        T* first;
-        if (!size)
-            first = 0;
-        else
-            first = static_cast<T*>(this->data);
-        return iterator(first);
-    }
-
-    __forceinline iterator end() throw()
-    {
-        T* last;
-        if (!size)
-            last = 0;
-        else
-            last = static_cast<T*>(this->data) + size;
-        return iterator(last);
-    }
-};
 
 class TESFullName : public BaseFormComponent {
 public:
@@ -899,10 +876,6 @@ struct FACTION_RANK {
     signed char rank;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 class TESActorBaseData {
 public:

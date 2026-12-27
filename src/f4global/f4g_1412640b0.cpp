@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // src: PDB 1.10.155 (the game's global new over the memory manager, its parameter)
 inline void* operator new(size_t a_size)
@@ -158,10 +159,7 @@ namespace Scaleform
 }
 
 // The engine's dynamic array, on the shared base types.
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
+
 
 struct InventoryUserUIInterfaceEntry;
 

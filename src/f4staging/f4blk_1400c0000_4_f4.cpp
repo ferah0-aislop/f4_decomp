@@ -221,14 +221,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: element access and the count)
-template <class T, class BlockAllocator>
-class BSTArray : public BlockAllocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(data)[index]; }
-    uint32_t GetSize() const { return size; }
-};
 
 // src: PDB 1.10.155 (members)
 template <class FirstType, class SecondType>

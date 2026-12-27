@@ -291,9 +291,6 @@ void BSJobs::JobThread::OnResubmit(BSJobs::ThreadJobListState const& arState)
 
 // @f4 0x141b53470
 namespace f4m_141b53470 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 template <class T>
 class BSTAtomicValue {

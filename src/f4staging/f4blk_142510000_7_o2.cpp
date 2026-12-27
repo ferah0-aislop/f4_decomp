@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x142517080
 namespace f4m_142517080 {
@@ -572,13 +573,6 @@ public:
 
 extern BSNavmeshInfoMap* DAT_145a05f90;     // BSNavmeshInfoMap::pInstanceS
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t aiNewSize);
-    T* GetData() const { return (T*)this->data; }
-};
 
 class BSPathingStreamRead
 {

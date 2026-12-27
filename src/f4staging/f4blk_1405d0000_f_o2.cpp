@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405df8a0
 namespace f4m_1405df8a0 {
@@ -1189,14 +1190,7 @@ class TESTopic;
 class BGSDialogueBranch;
 
 // src: symbol map (BSTArray<T, Allocator>)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
 
-
-};
 
 typedef BSTScatterTableTraits<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<BGSDialogueBranch*>,

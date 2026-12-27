@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14078e040
 namespace f4m_14078e040 {
@@ -55,13 +56,6 @@ struct BSNavmeshTriangle {
   float fHeight;
   unsigned TriangleFlags;
   unsigned char ucTraversalFlags;
-};
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  const T &operator[](unsigned i) const {
-    return static_cast<const T *>(this->data)[i];
-  }
 };
 class BSNavmesh {
 public:

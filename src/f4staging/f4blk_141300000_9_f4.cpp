@@ -91,13 +91,6 @@ struct AutoMemContext
     int iOld;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(unsigned int auiSize);
-    T& operator[](unsigned int auiIndex) { return ((T*)this->data)[auiIndex]; }
-};
 
 namespace BSScript
 {
@@ -254,13 +247,6 @@ public:
     uint32_t capacity;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(uint32_t auiSize);
-
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

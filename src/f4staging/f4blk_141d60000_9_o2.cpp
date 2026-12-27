@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
@@ -12,6 +13,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141d69050
 namespace f4m_141d69050 {
@@ -500,12 +502,6 @@ namespace f4m_141d695e0 {
 class NiAVObject;
 class bhkNPPhysicsSystem;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    __forceinline T* begin() const { return !size ? nullptr : static_cast<T*>(data); }
-    __forceinline T* end() const { return !size ? nullptr : static_cast<T*>(data) + size; }
-};
 
 struct ObjectArrayHolder {
     void* vtable;

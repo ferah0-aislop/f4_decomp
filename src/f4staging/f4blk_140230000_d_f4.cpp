@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14023d2f0
 namespace f4m_14023d2f0 {
@@ -98,10 +99,7 @@ public:
 };
 
 // src: modding community (event source layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
+
 
 template <class Event>
 class BSTEventSource

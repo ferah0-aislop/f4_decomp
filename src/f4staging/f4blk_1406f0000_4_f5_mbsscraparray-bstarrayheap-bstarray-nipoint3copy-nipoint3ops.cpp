@@ -5,6 +5,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include <math.h>
@@ -17,6 +18,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "AITimeStamp.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1406f46d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -135,25 +137,6 @@ public:
     unsigned char uiClientData;
 };
 
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        T* pBuffer = static_cast<T*>(Allocator::QBuffer());
-        if (pBuffer)
-        {
-            const unsigned int uiCount = size;   // Q14: the item count is read once
-            for (unsigned int i = 0; i < uiCount; ++i)
-                pBuffer[i].~T();
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-    unsigned int QSize() const { return size; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(Allocator::QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(Allocator::QBuffer())[auiIndex]; }
-};
 
 class BSPathingGoal
 {

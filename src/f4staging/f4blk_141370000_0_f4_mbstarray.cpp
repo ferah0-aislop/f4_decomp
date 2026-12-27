@@ -10,6 +10,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141370d60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -37,10 +38,6 @@ public:
     uint32_t uiPrevious;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 
 template <class T, unsigned int N>

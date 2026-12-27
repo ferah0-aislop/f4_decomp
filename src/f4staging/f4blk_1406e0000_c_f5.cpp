@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1406ec010
 namespace f4m_1406ec010 {
@@ -27,10 +28,6 @@ class TESBoundObject;
 class TESObjectREFR;
 class TESQuest;
 
-// The element count and the heap block of the engine's dynamic array.  src: PC_PDB_2019 (BSTArray)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 // An object a handle can point at: the low 10 bits of its count are references, the rest its entry index.
 // src: PC_PDB_2019 (BSHandleRefObject, QRefCount 0x14000b050, QHandleEntryIndex 0x14000afe0)

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1405640f0
 namespace f4m_1405640f0 {
@@ -89,11 +90,6 @@ class TESForm : public BaseFormComponent {
     uint8_t cFormType;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(data)[index]; }
-};
 
 class BGSEquipSlot : public TESForm {
     enum { kParentsOptional = 1 << 1 };

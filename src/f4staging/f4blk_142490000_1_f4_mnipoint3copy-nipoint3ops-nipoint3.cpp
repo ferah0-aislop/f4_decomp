@@ -8,6 +8,7 @@
 #include "BSTSmallArrayHeapAllocator_112.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1424911e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -40,13 +41,6 @@ public:
 class BSVirtualPathingNode;
 class BSPathingNode;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  template <class A> unsigned int Add(A aP0);
-  template <class A, class B> unsigned int Add(A aP0, B aP1);
-  T &operator[](unsigned int i) const { return ((T *)this->data)[i]; }
-};
 
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 

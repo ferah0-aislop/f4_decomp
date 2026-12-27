@@ -6,6 +6,7 @@
 #include <math.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14015d1b0
 namespace f4m_14015d1b0 {
@@ -541,13 +542,6 @@ struct BSTTuple {
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 template<class L, class R>
 struct ArrayEqualFunctor {

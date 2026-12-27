@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <utility>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f0d000
 namespace f4m_140f0d000 {
@@ -854,8 +855,6 @@ class TESObjectCELL;
 class BSTempEffect;
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 typedef BSTArray<NiPointer<BSTempEffect> > TempEffectArray;
 

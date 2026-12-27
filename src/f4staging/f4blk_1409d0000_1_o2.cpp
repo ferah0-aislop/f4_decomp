@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1409d0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1409d1130
 namespace f4m_1409d1130 {
@@ -182,10 +184,6 @@ public: unsigned char base[0x10];unsigned int flags,formID;unsigned short unknow
 class TESBoundObject:public TESForm {};
 class BGSConstructibleObject:public TESForm {public:unsigned char components[0x60-sizeof(TESForm)];TESForm* created;};
 namespace BGSMod {namespace Attachment {class Mod:public TESForm {};}}
-template<class T,class A> class BSTArray:public A,public BSTArrayBase {
-public:inline T* begin(){if(size==0) return 0;return static_cast<T*>(data);}
- inline T* end(){if(size==0) return 0;return static_cast<T*>(data)+size;}
-};
 class TESDataHandler {public:unsigned char forms[0xdd0];BSTArray<BGSConstructibleObject*,BSTArrayHeapAllocator> recipes;};
 extern TESDataHandler* DAT_1458cf080;
 namespace PowerArmor {

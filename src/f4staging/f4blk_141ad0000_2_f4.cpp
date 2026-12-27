@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141ad2080
 namespace f4m_141ad2080 {
@@ -347,7 +348,6 @@ template <class K, class V, class T> struct BSTHashMapTraits {};
 template <class K, class V, template <class, class> class Table = BSTDefaultScatterTable>
 class BSTHashMap : public BSTHashMapTraits<K,V,Table<K,V> >, public Table<K,V> {};
 
-template <class T, class A> class BSTArray : public A, public BSTArrayBase {};
 template <class T, unsigned int N> class BSTSmallArray;
 
 template <class T>

@@ -144,8 +144,6 @@ public:
     T* pPointer;             // +08
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
 {
@@ -441,8 +439,6 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class T>
 class BSTSmartPointer

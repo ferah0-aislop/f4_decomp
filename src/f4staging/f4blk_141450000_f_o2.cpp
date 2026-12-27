@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <functional>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14145f480
 namespace f4m_14145f480 {
@@ -365,14 +366,6 @@ private:
 
 } // namespace BSScript
 
-template <typename T, typename Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(uint32_t auiNewSize);
-    T& operator[](uint32_t auiIndex) {
-        return static_cast<T*>(this->data)[auiIndex];
-    }
-};
 
 struct EventData {
     uint64_t unk00;

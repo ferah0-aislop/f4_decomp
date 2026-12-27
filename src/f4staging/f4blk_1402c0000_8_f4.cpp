@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1402c84f0
 namespace f4m_1402c84f0 {
@@ -533,15 +534,6 @@ class BGSSceneActionStartScene;
 class STARTSCENEACTIONDATA;
 class TESTopicInfo;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T operator[](unsigned int index) const
-    {
-        return static_cast<const T*>(Allocator::data)[index];
-    }
-};
 
 class BSHandleRefObject : public NiRefObject
 {

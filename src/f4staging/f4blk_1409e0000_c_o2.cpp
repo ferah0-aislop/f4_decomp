@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1409e0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -7,6 +8,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1409ec0c0
 namespace f4m_1409ec0c0 {
@@ -174,15 +176,6 @@ public:
     uint32_t pad;
 };
 
-template <class T, class Allocator = BSScrapArrayAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? nullptr : (T*)data; }
-    const T* begin() const { return empty() ? nullptr : (const T*)data; }
-    T* end() { return empty() ? nullptr : (T*)data + size; }
-    const T* end() const { return empty() ? nullptr : (const T*)data + size; }
-};
 
 typedef BSTArray<ModTuple, BSScrapArrayAllocator> ModScrapArray;
 

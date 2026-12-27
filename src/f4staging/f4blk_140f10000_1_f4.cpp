@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f11100
 namespace f4m_140f11100 {
@@ -96,7 +97,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 enum TEMP_EFFECT_TYPE { kUnspecifiedEffect = 0 };
 enum EffectVisitResult { kStop, kContinue };

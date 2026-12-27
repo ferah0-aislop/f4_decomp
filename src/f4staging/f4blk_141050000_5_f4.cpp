@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141055050
 namespace f4m_141055050 {
@@ -355,8 +356,6 @@ public:
 
 class MagicItem;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
 {
@@ -571,12 +570,6 @@ public:
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int auiIndex) const { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };

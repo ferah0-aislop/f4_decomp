@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14003e040
 namespace f4m_14003e040 {
@@ -690,12 +691,6 @@ bool HasDecalPrefix(const char* text)
 
 // @f4 0x14003eae0
 namespace f4m_14003eae0 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* begin() { return size ? static_cast<T*>(data) : 0; }
-    T* end() { return size ? static_cast<T*>(data) + size : 0; }
-};
 
 class BSScrapArrayAllocator {
 public:

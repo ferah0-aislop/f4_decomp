@@ -393,8 +393,6 @@ struct QUEST_DATA {
     uint8_t cType;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct QuestMapBlock {
     void* pVtableOrAllocator;

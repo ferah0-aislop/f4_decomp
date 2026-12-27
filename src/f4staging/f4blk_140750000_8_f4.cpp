@@ -8,6 +8,7 @@
 #include <new>
 #include <windows.h>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1407582c0
 namespace f4m_1407582c0 {
@@ -50,11 +51,6 @@ public:
     T* m_pObject;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
 
 class BSReadWriteLock {
 public:

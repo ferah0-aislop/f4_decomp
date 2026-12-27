@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <stdlib.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1400f5d60
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -143,10 +144,7 @@ namespace BSTextureDB {
 enum MODEL_COUNT_TYPE {};
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>: the heap block, then the count)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-};
+
 
 extern bool DAT_1436d4858;
 extern unsigned int DAT_1436d4870;

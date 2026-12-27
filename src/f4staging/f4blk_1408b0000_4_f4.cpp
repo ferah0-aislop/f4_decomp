@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1408b4d80
 namespace f4m_1408b4d80 {
@@ -17,11 +18,7 @@ struct ArrayAllocatorFunctor {
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& value);
-};
+
 
 // src: PC_PDB_2019
 class BSPathingNode {
@@ -40,10 +37,12 @@ public:
     uint64_t unk40;
 };
 
+}
 // src: PC_PDB_2019 0x1408b4d80
 template <>
-uint32_t BSTArray<BSPathingNode, BSTArrayHeapAllocator>::Add(const BSPathingNode& value)
+uint32_t BSTArray<f4m_1408b4d80::BSPathingNode, BSTArrayHeapAllocator>::Add(const f4m_1408b4d80::BSPathingNode& value)
 {
+    using namespace f4m_1408b4d80;
     ArrayAllocatorFunctor functor;
     functor.vtable = DAT_142c4a948;
     functor.allocator = this;
@@ -54,4 +53,3 @@ uint32_t BSTArray<BSPathingNode, BSTArrayHeapAllocator>::Add(const BSPathingNode
     }
     return index;
 }
-}   // namespace f4m_1408b4d80

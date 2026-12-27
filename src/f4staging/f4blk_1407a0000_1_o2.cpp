@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <algorithm>
 #include <type_traits>
+#include "BSTArray_inst.h"
 
 // @f4 0x1407a1010
 namespace f4m_1407a1010 {
@@ -66,10 +67,6 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template<class T, class RefCountPolicy> class BSTSmartPointer {
 public:
     T* pPtr;
-};
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
 };
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 namespace PathBuilderFlight {

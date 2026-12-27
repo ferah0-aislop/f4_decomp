@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f37170
 namespace f4m_140f37170 {
@@ -678,12 +679,6 @@ public:
     void* Data() const { return (capacity & 0x80000000) ? (void*)&heap : heap; }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T* Elements() const { return (T*)this->Data(); }
-};
 
 class BSPathingStreamWrite
 {

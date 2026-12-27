@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140875010
 namespace f4m_140875010 {
@@ -130,14 +131,6 @@ public:
     T* pObject;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const { return BSTArrayBase::size; }
-    bool empty() const { return BSTArrayBase::size == 0; }
-    T& operator[](uint32_t index) { return static_cast<T*>(Allocator::data)[index]; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(Allocator::data)[index]; }
-};
 
 class BSPathingLocation {
 public:

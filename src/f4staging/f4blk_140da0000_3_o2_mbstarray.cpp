@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140da3190
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -34,7 +35,6 @@ public:
   bool GetPCAnEnemy() throw();
 };
 struct FACTION_RANK;
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraFactionChanges;
 class ExtraDataList {

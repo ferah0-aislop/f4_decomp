@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140de0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140dea020
 namespace f4m_140dea020 {
@@ -356,20 +358,17 @@ struct BSTTuple {
 
 typedef BSTTuple<BSPathingRequest*, BSTSmartPointer<BSPathingRequest> > RequestEntry;
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140dea4a0
-void BSTArray<RequestEntry, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_140dea4a0::RequestEntry, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_140dea4a0;
     RequestEntry* first = static_cast<RequestEntry*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~RequestEntry();
 }
-}   // namespace f4m_140dea4a0
 
 // @f4 0x140dea4f0
 namespace f4m_140dea4f0 {
@@ -462,21 +461,18 @@ struct BSTTuple {
     Value second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
 typedef BSTTuple<IMovementPlayIdleResult*, BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> > IdleEntry;
 
+}
 template <>
 // src: PC_PDB_2019 0x140dea580
-void BSTArray<IdleEntry, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount) {
+void BSTArray<f4m_140dea580::IdleEntry, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_140dea580;
     IdleEntry* first = static_cast<IdleEntry*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~IdleEntry();
 }
-}   // namespace f4m_140dea580
 
 // @f4 0x140dea610
 namespace f4m_140dea610 {
@@ -501,20 +497,17 @@ public:
 };
 
 class ScrapHeap;
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140dea610
-void BSTArray<BGSObjectInstance, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_140dea610::BGSObjectInstance, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_140dea610;
     BGSObjectInstance* first = static_cast<BGSObjectInstance*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~BGSObjectInstance();
 }
-}   // namespace f4m_140dea610
 
 // @f4 0x140dea660
 namespace f4m_140dea660 {

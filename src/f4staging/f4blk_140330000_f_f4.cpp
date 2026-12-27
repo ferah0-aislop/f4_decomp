@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14033f040
 namespace f4m_14033f040 {
@@ -209,12 +210,6 @@ public:
     T& operator[](uint32_t auiIndex) { return ((T*)pBuffer)[auiIndex]; }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t auiIndex) { return ((T*)this->data)[auiIndex]; }
-};
 
 class TESForm
 {

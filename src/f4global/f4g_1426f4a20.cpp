@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global new over its memory manager.
 inline void* operator new(unsigned __int64 aSize)
@@ -135,29 +137,7 @@ public:
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the destructor and Clear with its body as
 // the template defines it, and its parameter)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    ~BSTArray() { Clear(true); }
 
-    void Clear(bool abFreeMemory)
-    {
-        T* item = static_cast<T*>(this->QBuffer());
-        if (item)
-        {
-            unsigned int count = size;
-            for (unsigned int i = 0; i < count; ++i)
-            {
-                item->~T();
-                ++item;
-            }
-            if (abFreeMemory)
-                this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 namespace BSScript
 {

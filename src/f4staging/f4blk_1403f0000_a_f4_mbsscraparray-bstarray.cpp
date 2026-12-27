@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1403fac60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -41,39 +43,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class iterator
-    {
-    public:
-        explicit iterator(T* apItem) : pItem(apItem) {}
-        bool operator!=(const iterator& arRhs) const { return pItem != arRhs.pItem; }
-        iterator& operator++()
-        {
-            ++pItem;
-            return *this;
-        }
-        T& operator*() const { return *pItem; }
-
-        T* pItem;
-    };
-
-    BSTArray() {}
-    ~BSTArray()
-    {
-        if (Allocator::QBuffer())
-        {
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-
-    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(Allocator::data)); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(Allocator::data) + size); }
-};
 
 // src: PC_PDB_2019 (BSScrapArray)
 template <class T>

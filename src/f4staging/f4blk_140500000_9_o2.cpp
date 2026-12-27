@@ -448,8 +448,6 @@ class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 struct FACTION_RANK;
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 
 void FUN_141b10d00(BSTArrayBase *) throw();

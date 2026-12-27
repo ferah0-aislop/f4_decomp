@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <functional>
 #include <utility>
+#include "BSTArray_inst.h"
 
 // @f4 0x1425b5bc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -46,11 +47,6 @@ public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 };
 
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {
-public:
-    BSTArray() : Alloc(), BSTArrayBase() {}
-};
 
 extern int32_t FUN_1425ac5f0(const char* s);
 extern int32_t FUN_1425acda0(const char* s);

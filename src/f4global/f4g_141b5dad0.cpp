@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 class Archive;
 class BSFileEntry;
@@ -122,22 +123,7 @@ public:
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, begin, end and GetIndex with
 // aWhere); an empty array gives a null iterator
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    bool QEmpty() const { return size == 0; }
 
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer())); }
-    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer()) + size); }
-
-    unsigned int GetIndex(BSTArrayIterator<T> aWhere)
-    {
-        return static_cast<unsigned int>(&*aWhere - static_cast<T*>(this->QBuffer()));
-    }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (class, virtual slots 0 to 6, the size 0x10, gaps named by their offset)
 class NiBinaryStream

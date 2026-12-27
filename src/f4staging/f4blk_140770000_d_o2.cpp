@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14077d090
 namespace f4m_14077d090 {
@@ -281,12 +282,6 @@ void FUN_14077d570(UnkEntryArray* array, uint32_t extra)
 
 // @f4 0x14077d5b0
 namespace f4m_14077d5b0 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
 
 struct ParentSpaceNode
 {
@@ -314,9 +309,6 @@ template void ArrayReverse<ParentSpaceNode, BSTArrayHeapAllocator>(BSTArray<Pare
 
 // @f4 0x14077d610
 namespace f4m_14077d610 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 struct TeleportLink
 {

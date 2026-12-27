@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1411f0ab0
 namespace f4m_1411f0ab0 {
@@ -33,10 +34,6 @@ class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
     CombatFlagsT<char> Flags;
 };
 
-template<class T, class A> class BSTArray : public A, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 template<class T, class U> struct ArrayEqualFunctor {
     bool operator()(const T& entry, const U& value) const {

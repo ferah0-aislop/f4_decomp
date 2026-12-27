@@ -10,13 +10,10 @@
 #include "TESForm.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140dc40a0
 namespace f4m_140dc40a0 {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class BSIntrusiveRefCounted
 {

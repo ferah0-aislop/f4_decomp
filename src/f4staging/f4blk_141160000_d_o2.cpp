@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <cstring>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x14116d020
@@ -626,11 +627,6 @@ typedef BSTScatterTableTraits<ActorHandle, AITimeStamp, BSTScatterTableDefaultKV
                               BSTScatterTableDefaultHashPolicy<ActorHandle>,
                               BSTScatterTableHeapAllocator<UnreachableTargetEntry>, 8> UnreachableTargetTraits;
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
-    unsigned int GetSize() const { return size; }
-};
 
 class CombatUnreachableTarget {
 public:

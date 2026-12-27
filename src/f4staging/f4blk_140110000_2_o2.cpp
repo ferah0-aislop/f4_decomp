@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140112530
 namespace f4m_140112530 {
@@ -484,10 +485,6 @@ extern "C" void* FUN_140112d00(void* self, uint32_t index)
 
 // @f4 0x140112d40
 namespace f4m_140112d40 {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T> class NiTMallocInterface;
 

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1402d0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1402d5090
 namespace f4m_1402d5090 {
@@ -712,22 +714,19 @@ public:
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 // src: PC_PDB_2019 0x1402d5a20
 template <>
-void BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::ConstructDefaultItems(
+void BSTArray<f4m_1402d5a20::BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::ConstructDefaultItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_1402d5a20;
     typedef BGSInstanceNamingRules::RuleData RuleData;
     RuleData* next = static_cast<RuleData*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) RuleData;
 }
-}   // namespace f4m_1402d5a20
 
 // @f4 0x1402d5a90
 namespace f4m_1402d5a90 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x142556ae0
 namespace f4m_142556ae0 {
@@ -13,9 +14,6 @@ struct NiPoint3 { float x,y,z;
 };
 struct BSPathingLocation { NiPoint3 position; unsigned char locationData[36]; };
 struct BSNavmeshEdgeLocation { void* mesh; unsigned triangle, edge; void* context; NiPoint3 point; unsigned flags; };
-template<class T,class Alloc> class BSTArray : public Alloc,public BSTArrayBase {
-public: const T& operator[](unsigned i) const { return static_cast<const T*>(data)[i]; }
-};
 class BSPathingSearchRayCast {
 public:
     void* vtable;

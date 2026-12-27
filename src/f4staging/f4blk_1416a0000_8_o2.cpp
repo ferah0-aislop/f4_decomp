@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1416a8190
 namespace f4m_1416a8190 {
@@ -329,12 +330,7 @@ struct LoadedIdleAnimData
 };
 
 // src: PC_PDB_2019 0x1416a8ea0
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    void Remove(uint32_t index, uint32_t count);
-};
+
 
 // src: reasoned name for the array's element iterator
 class IdleAnimIterator

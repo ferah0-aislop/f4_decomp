@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1416f5010
 namespace f4m_1416f5010 {
@@ -462,12 +463,6 @@ public:
     BShkbHkxDB::ProjectDBData* pProjectDBData;                // 0x370
 };
 
-template <class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-    uint32_t GetSize() const { return size; }
-};
 
 namespace {
     struct BehaviorGraphSwapData {

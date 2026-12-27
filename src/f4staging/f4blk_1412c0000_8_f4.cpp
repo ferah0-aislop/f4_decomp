@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <functional>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412c8170
 namespace f4m_1412c8170 {
@@ -744,10 +745,6 @@ namespace BSScript
     };
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSink

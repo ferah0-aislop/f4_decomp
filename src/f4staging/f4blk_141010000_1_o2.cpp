@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410110b0
 namespace f4m_1410110b0 {
@@ -764,10 +765,6 @@ public:
     float distance;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T* GetData() const { return static_cast<const T*>(this->data); }
-};
 
 class CombatCoverEdgeSegmentArray : public BSTArray<unsigned char> {};
 class CombatCoverSearch {

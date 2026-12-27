@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141d60000_6_o2_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141d66720
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -117,31 +119,6 @@ inline void LoadPoint(NiPoint3& arPoint, NiStream& arStream)
     FUN_141b8f960(&arPoint, &arStream);
 }
 
-// src: PC_PDB_2019 BSTArray
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
-{
-  public:
-    bool SetSize(unsigned int auiSize);
-
-    class iterator
-    {
-      public:
-        iterator(T* apItem) : pItem(apItem) {}
-        T& operator*() const { return *pItem; }
-        iterator& operator++()
-        {
-            ++pItem;
-            return *this;
-        }
-        bool operator!=(const iterator& arOther) const { return pItem != arOther.pItem; }
-
-      private:
-        T* pItem;
-    };
-
-    iterator begin() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
-    iterator end() { return iterator(this->size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + this->size); }
-};
 
 // src: PC_PDB_2019 NiRefObject
 class NiRefObject

@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141b21020
 namespace f4m_141b21020 {
@@ -303,13 +304,6 @@ public:
     T* pObject;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(uint32_t auiSize);
-    uint32_t QSize() const { return size; }
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 class BSInputEnableLayer {
 public:
@@ -421,12 +415,7 @@ void BSInputEnableManager::Revert()
 // @f4 0x141b21a30
 namespace f4m_141b21a30 {
 // The engine's dynamic array (only what this unit uses).
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const { return size; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
+
 
 
 // Holds a lock for the lifetime of the object.

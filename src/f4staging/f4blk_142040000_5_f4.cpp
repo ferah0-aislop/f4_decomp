@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142040000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142045010
 namespace f4m_142045010 {
@@ -536,25 +538,6 @@ public:
     bool IsMenuDisplayEnabled() const;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class iterator {
-    public:
-        iterator(T* ap) : p(ap) {}
-        T& operator*() const { return *p; }
-        T* operator->() const { return p; }
-        iterator& operator++() { ++p; return *this; }
-        bool operator!=(const iterator& o) const { return p != o.p; }
-        bool operator==(const iterator& o) const { return p == o.p; }
-        T* p;
-    };
-    uint32_t QSize() const { return size; }
-    bool IsEmpty() const { return size == 0; }
-    iterator begin() { return iterator(IsEmpty() ? 0 : (T*)this->data); }
-    iterator end() { return iterator(IsEmpty() ? 0 : (T*)this->data + QSize()); }
-};
 
 class UI
 {
@@ -672,14 +655,6 @@ public:
     T* pEntry;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(data)); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
-};
 
 // BSReadWriteLock.h layout, plus its members LockForRead 0x141b10930 / UnlockRead 0x141b10bf0 (the shared header is flag-only and declares no members yet)
 class BSReadWriteLock

@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <utility>
+#include "BSTArray_inst.h"
 
 // @f4 0x140655d40
 namespace f4m_140655d40 {
@@ -171,7 +172,6 @@ public:
     ObjectRefHandle QRef(unsigned int) const;
 };
 template<class A,class B> struct BSTTuple { A first; B second; };
-template<class T,class Allocator> class BSTArray : public Allocator,public BSTArrayBase { public: template<class A> unsigned int Add(A aP0); T& operator[](unsigned int index){return static_cast<T*>(data)[index];} };
 class Sky {
     unsigned char unknown00[916];
 public:

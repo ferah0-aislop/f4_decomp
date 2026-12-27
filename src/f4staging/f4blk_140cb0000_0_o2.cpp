@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140cb0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140cb0060
 namespace f4m_140cb0060 {
@@ -708,23 +710,6 @@ namespace f4m_140cb0980 {
 // BGSChargenUtils::GetHasFaceExtrasApplied: whether any face-extra tint of the target NPC is applied with a value
 // above zero.
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    struct const_iterator
-    {
-        const T* p;
-        const_iterator(const T* ap) : p(ap) {}
-        const T& operator*() const { return *p; }
-        const_iterator& operator++() { ++p; return *this; }
-        bool operator!=(const const_iterator& r) const { return p != r.p; }
-    };
-    const T* QBegin() const { return size == 0 ? 0 : static_cast<const T*>(data); }
-    const T* QEnd() const { return size == 0 ? 0 : static_cast<const T*>(data) + size; }
-    const_iterator begin() const { return const_iterator(QBegin()); }
-    const_iterator end() const { return const_iterator(QEnd()); }
-};
 
 namespace BGSCharacterTint
 {

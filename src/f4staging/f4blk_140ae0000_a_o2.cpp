@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140aea570
 namespace f4m_140aea570 {
@@ -713,11 +714,6 @@ namespace Interface3D {
 	};
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	T& operator[](uint32_t aiIndex) { T* pData = static_cast<T*>(Allocator::data); return pData[aiIndex]; }
-};
 
 struct RendererDepthFunctor {
 	int operator()(Interface3D::Renderer* apLeft, Interface3D::Renderer* apRight) const

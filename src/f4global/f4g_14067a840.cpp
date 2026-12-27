@@ -1,3 +1,4 @@
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiObject.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -263,13 +265,7 @@ class BSFaceGenManager;
 class NiCamera;
 
 // src: PDB 1.10.155 (class template over the kit allocator and base, the size, 0x18)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray();
-    ~BSTArray();
-};
+
 
 // src: PDB 1.10.155 (the members at their offsets, the size, 0x40, gaps named by their offset)
 class BSFaceGenModelMap

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140eb0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140eb02c0
 namespace f4m_140eb02c0 {
@@ -217,14 +219,6 @@ public:
     TESSpellList spellList;  // +0xe8
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool empty() const { return size == 0; }
-    T* begin() const { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() const { return empty() ? 0 : static_cast<T*>(this->data) + size; }
-};
 
 class TESDataHandler
 {

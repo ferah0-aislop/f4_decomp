@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define HKVOLATILE_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "hkPlanarPrelude.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141622430
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -239,24 +241,6 @@ public:
     const T* pCurrent;
 };
 
-template <class T, class TAlloc = BSTArrayHeapAllocator>
-class BSTArray : public TAlloc, public BSTArrayBase
-{
-public:
-    BSTArrayConstIterator<T> begin() const
-    {
-        return BSTArrayConstIterator<T>(!this->size ? 0 : static_cast<const T*>(this->data));
-    }
-    BSTArrayConstIterator<T> end() const
-    {
-        return BSTArrayConstIterator<T>(!this->size ? 0 : static_cast<const T*>(this->data) + this->size);
-    }
-    const T& operator[](unsigned int auiIndex) const
-    {
-        return static_cast<const T*>(this->data)[auiIndex];
-    }
-    unsigned int QSize() const { return this->size; }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>

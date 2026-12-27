@@ -9,6 +9,7 @@
 #include "BSSimpleList.h"
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140ea0240
 namespace f4m_140ea0240 {
@@ -735,10 +736,6 @@ public:
     unsigned char cFormType;
 };
 
-template<class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase
-{
-};
 
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1412b0000_6_o2_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -8,31 +9,13 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412b6090
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_1412b6090 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  T &operator[](unsigned index) { return static_cast<T *>(data)[index]; }
-  ~BSTArray() {
-    T *items = static_cast<T *>(data);
-    if (items) {
-      if (size) {
-        size_t n = size;
-        do {
-          items->~T();
-          ++items;
-        } while (--n);
-      }
-      Deallocate();
-      size = 0;
-    }
-  }
-};
 class BSLight : public NiRefObject {};
 class NiNode;
 class MenuLight {

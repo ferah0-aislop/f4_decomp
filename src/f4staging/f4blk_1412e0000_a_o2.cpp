@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1412e0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1412ea010
 namespace f4m_1412ea010 {
@@ -48,21 +50,18 @@ public:
 
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x1412ea010
-void BSTArray<ObjectPtr, BSTArrayHeapAllocator>::DestructItems(
+void BSTArray<f4m_1412ea010::ObjectPtr, BSTArrayHeapAllocator>::DestructItems(
     unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_1412ea010;
     ObjectPtr* next = static_cast<ObjectPtr*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         next->~ObjectPtr();
 }
-}   // namespace f4m_1412ea010
 
 // @f4 0x1412ea0a0
 namespace f4m_1412ea0a0 {

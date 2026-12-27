@@ -5,16 +5,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x14073e2b0
 namespace f4m_14073e2b0 {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned index) { return static_cast<T*>(data)[index]; }
-    void RemoveFast(unsigned index, unsigned count);
-};
 
 template <class T> class NiPointer;
 
@@ -294,8 +288,6 @@ class BSPathingCell;
 class BSCompressedNavmeshBounds;
 class NavMesh;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class T>
 class BSIntrusivePointer {

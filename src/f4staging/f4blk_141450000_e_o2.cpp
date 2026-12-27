@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include <utility>
+#include "BSTArray_inst.h"
 
 // @f4 0x14145ea50
 namespace f4m_14145ea50 {
@@ -57,13 +58,6 @@ namespace BSScript
     };
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t newSize);
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
 
 struct EventHandlerInfo
 {

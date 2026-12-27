@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140ca0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdlib.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140cae010
 namespace f4m_140cae010 {
@@ -517,19 +519,7 @@ private:
 };
 
 // src: PC_PDB_2019 array allocator and base
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayConstIterator<T> begin() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? nullptr : static_cast<const T*>(data));
-    }
 
-    BSTArrayConstIterator<T> end() const
-    {
-        return BSTArrayConstIterator<T>(size == 0 ? nullptr : static_cast<const T*>(data) + size);
-    }
-};
 
 // src: PC_PDB_2019 scatter table types and reasoned member names
 struct BSTDefaultScatterTable;

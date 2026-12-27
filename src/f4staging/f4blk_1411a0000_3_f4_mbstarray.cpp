@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1411a3180
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -80,9 +81,7 @@ public:
 };
 
 // src: PC_PDB_2019 bscore/bstarray.h:255 (flag-only copy of BSTArray_inst.h)
-template<class T0, class T1> class BSTArray : public T1, public BSTArrayBase
-{
-};
+
 
 // src: PC_PDB_2019 CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>
 template<class T0, class T1, class T2, class T3> class CombatObjectT : public NiRefObject

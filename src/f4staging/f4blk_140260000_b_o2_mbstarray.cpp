@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include <float.h>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14026b220
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -74,8 +75,6 @@ FlexExtContainer *flexExtCreateContainer(FlexSolver *, int);
 void flexExtGetParticleData(FlexExtContainer *, NiPoint4 **, NiPoint3 **, int **, void *, int **);
 void flexSetParams(FlexSolver *, const FlexParams *);
 }
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 struct FlexExtSmoothTimeStepper {
   float mData[128];
   int mCount;

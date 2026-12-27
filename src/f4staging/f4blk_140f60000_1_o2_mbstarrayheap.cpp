@@ -7,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f61820
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -24,13 +25,7 @@ enum FIGHT_REACTION;
 
 // src: PDB 1.10.155 (the class template, from its instance BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>
 // (the parameter names are ours), base, members at their offsets, the size, 0x18)
-template <class TElement, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    TElement& operator[](unsigned int aiIndex) { return static_cast<TElement*>(QBuffer())[aiIndex]; }
-    const TElement& operator[](unsigned int aiIndex) const { return static_cast<const TElement*>(QBuffer())[aiIndex]; }
-};
+
 
 
 // src: PDB 1.10.155 (the class, operator float(), members at their offsets, the size, 0x4)

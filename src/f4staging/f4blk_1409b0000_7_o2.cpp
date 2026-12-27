@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1409b7020
 namespace f4m_1409b7020 {
@@ -20,11 +21,6 @@ struct BSTTuple {
 	T2 second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	T& operator[](uint32_t aiIndex) { T* pData = static_cast<T*>(Allocator::data); return pData[aiIndex]; }
-};
 
 namespace BSTArrayInternal {
 	void SwapElements(void* apFirst, void* apSecond, void* apTemp, uint32_t aiSize);
@@ -300,12 +296,6 @@ namespace TupleUtils
     };
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(Allocator::data)[auiIndex]; }
-};
 
 template <class T, class F, class Allocator, class K>
 unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);

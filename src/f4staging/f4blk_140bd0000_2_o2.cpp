@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -9,6 +10,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140bd2030
 namespace f4m_140bd2030 {
@@ -553,11 +555,8 @@ namespace f4m_140bd2830 {
 extern void FUN_141b427e0(BSFixedStringCS* string);
 
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x140bd2830
 void BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::DestructItems(
@@ -567,7 +566,6 @@ void BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::DestructItems(
     for (unsigned int i = 0; i < aiCount; ++i)
         first[i].~BSFixedStringCS();
 }
-}   // namespace f4m_140bd2830
 
 // @f4 0x140bd2870
 namespace f4m_140bd2870 {

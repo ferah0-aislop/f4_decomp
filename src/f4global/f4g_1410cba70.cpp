@@ -1,19 +1,13 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 inline void* operator new[](size_t size)
 {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 class CombatBehaviorTreeNode {
 public:

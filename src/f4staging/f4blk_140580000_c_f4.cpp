@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14058ce60
 namespace f4m_14058ce60 {
@@ -54,8 +55,6 @@ namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
 }
 
-template <class T, class TAllocator = BSTArrayHeapAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase {};
 
 template <class TStorage, class TParent>
 struct NiTFlags {

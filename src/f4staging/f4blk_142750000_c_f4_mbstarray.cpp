@@ -2,9 +2,11 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14275cb80
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -31,25 +33,6 @@ public:
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    ~BSTArray() {
-        T* p = static_cast<T*>(this->data);
-        if (p) {
-            uint32_t count = this->size;
-            if (count) {
-                uint64_t remaining = count;
-                do {
-                    p->~T();
-                    ++p;
-                } while (--remaining);
-            }
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-};
 
 namespace BSScript {
 namespace Internal {

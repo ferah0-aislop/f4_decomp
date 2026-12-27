@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141cf4480
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -22,10 +23,6 @@ struct InitializedSpinLock : BSSpinLock
     }
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class BSThread
 {

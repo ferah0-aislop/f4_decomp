@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f5a280
 namespace f4m_140f5a280 {
@@ -255,9 +256,6 @@ struct NiPtr {
     Actor* m_pObject;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

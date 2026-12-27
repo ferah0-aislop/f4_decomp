@@ -4,6 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140790460
 namespace f4m_140790460 {
@@ -18,11 +19,7 @@ struct ArrayAllocatorFunctor {
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& value);
-};
+
 
 // src: PC_PDB_2019
 class BSPathingLocation {
@@ -38,10 +35,12 @@ public:
     uint64_t unk28;
 };
 
+}
 // src: PC_PDB_2019 0x140790460
 template <>
-uint32_t BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(const BSPathingLocation& value)
+uint32_t BSTArray<f4m_140790460::BSPathingLocation, BSTArrayHeapAllocator>::Add(const f4m_140790460::BSPathingLocation& value)
 {
+    using namespace f4m_140790460;
     ArrayAllocatorFunctor functor;
     functor.vtable = DAT_142c4a948;
     functor.allocator = this;
@@ -52,7 +51,6 @@ uint32_t BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(const BSPathing
     }
     return index;
 }
-}   // namespace f4m_140790460
 
 // @f4 0x1407907b0
 namespace f4m_1407907b0 {
@@ -67,7 +65,6 @@ class BSPathingCell;
 class IMovementParameters;
 class BSPathingAvoidNodeArray;
 class BSPathingStart;
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct BSPathingLocation {
     NiPoint3 Location;

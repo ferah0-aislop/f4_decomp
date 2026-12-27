@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140316230
 namespace f4m_140316230 {
@@ -75,10 +76,6 @@ private:
     T* m_pObject;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class BSIntrusiveRefCounted
 {

@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141d06850
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -25,14 +26,6 @@ class NiColorA;
 // src: PDB 1.10.155 (constants the shared map does not name)
 extern const float DAT_14384f608;
 
-// src: PDB 1.10.155 (bases, SetSize, operator[])
-template <class T, class StoragePolicy>
-class BSTArray : protected StoragePolicy, public BSTArrayBase
-{
-public:
-    bool SetSize(unsigned int auiSize);
-    T& operator[](unsigned int uiIndex) { return static_cast<T*>(StoragePolicy::QBuffer())[uiIndex]; }
-};
 
 // src: PDB 1.10.155 (base)
 template <class T>

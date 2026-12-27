@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <xaudio2.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x141afc0a0
 namespace f4m_141afc0a0 {
@@ -546,8 +547,6 @@ struct IXAudio2SourceVoice27 : IXAudio2Voice {
     virtual void GetState(XAUDIO2_VOICE_STATE* state) = 0;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class Ranged141af6cd0 {
 public:

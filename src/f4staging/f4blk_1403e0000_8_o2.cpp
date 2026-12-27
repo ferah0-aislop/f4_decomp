@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1403e0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
 #include <memory>
+#include "BSTArray_inst.h"
 
 // @f4 0x1403e80b0
 namespace f4m_1403e80b0 {
@@ -752,18 +754,16 @@ public:
 };
 }
 
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned, unsigned);
-};
 typedef std::unique_ptr<QueuedNodeAttaches> Attachment;
+}
 template<>
 // src: PC_PDB_2019 0x1403e89d0
-void BSTArray<Attachment, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount) {
+void BSTArray<f4m_1403e89d0::Attachment, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_1403e89d0;
     Attachment* next = static_cast<Attachment*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         next->~Attachment();
 }
-}   // namespace f4m_1403e89d0
 
 // @f4 0x1403e8ae0
 namespace f4m_1403e8ae0 {

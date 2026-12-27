@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x1427745d0 (function name, parameter and local names)
 
@@ -44,19 +45,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class TAllocator>
-class BSTArray : public TAllocator, public BSTArrayBase
-{
-public:
-    void Remove(unsigned int auiIndex, unsigned int auiCount);
-
-    T* QData() const { return static_cast<T*>(this->data); }
-    void RemoveLast()
-    {
-        static_cast<T*>(this->data)[this->size - 1].~T();
-        --this->size;
-    }
-};
 
 namespace BSScript
 {

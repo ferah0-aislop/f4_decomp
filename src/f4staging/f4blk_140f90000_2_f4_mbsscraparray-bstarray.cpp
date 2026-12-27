@@ -3,10 +3,12 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140f921f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -41,25 +43,6 @@ public:
     uint16_t sMaxLength;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    ~BSTArray() {
-        if (Allocator::QBuffer()) {
-            DestructItems(0, size);
-            Allocator::Deallocate();
-            size = 0;
-        }
-    }
-
-    void DestructItems(uint32_t auiIndex, uint32_t auiCount) {
-        T* pItem = static_cast<T*>(Allocator::QBuffer()) + auiIndex;
-        for (uint32_t i = 0; i < auiCount; ++i) {
-            pItem->~T();
-            ++pItem;
-        }
-    }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};

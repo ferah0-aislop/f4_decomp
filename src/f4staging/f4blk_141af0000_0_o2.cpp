@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141af0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141af0270
 namespace f4m_141af0270 {
@@ -193,13 +195,6 @@ public:
     uint32_t capacity;  // 0x10
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t i) { return static_cast<T*>(this->data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(this->data)[i]; }
-};
 
 typedef BSTArray<AttenIndexPair_141af0590, BSScrapArrayAllocator> AttenArray_141af0590;
 
@@ -270,11 +265,6 @@ bool FUN_141af0720(uint64_t arg1, uint64_t arg2)
 namespace f4m_141af0750 {
 // src: PC_PDB_2019 0x141af0750
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-	T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::data)[aiIndex]; }
-};
 
 namespace {
 	struct AttenIndexPair {
@@ -650,20 +640,17 @@ struct BSMultisoundComponent {
     SoundPlaybackSettings playback;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x141af0cb0
-void BSTArray<BSMultisoundComponent, BSTArrayHeapAllocator>::ConstructDefaultItems(
+void BSTArray<f4m_141af0cb0::BSMultisoundComponent, BSTArrayHeapAllocator>::ConstructDefaultItems(
     unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_141af0cb0;
     BSMultisoundComponent* next = static_cast<BSMultisoundComponent*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) BSMultisoundComponent;
 }
-}   // namespace f4m_141af0cb0
 
 // @f4 0x141af0d20
 namespace f4m_141af0d20 {

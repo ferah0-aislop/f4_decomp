@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140798ff0
 namespace f4m_140798ff0 {
@@ -18,7 +19,6 @@ class BSPathingCell;
 class IMovementParameters;
 class BSPathingAvoidNodeArray;
 class BSPathingStart;
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct BSPathingLocation {
     NiPoint3 Location;

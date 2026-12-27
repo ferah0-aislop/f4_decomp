@@ -68,10 +68,6 @@ protected:
     char actionData[0x20 - 0xc];
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(data)[index]; }
-};
 
 class BGSSceneActionPackage : public BGSSceneAction {
 public:

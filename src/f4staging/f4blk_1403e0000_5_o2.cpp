@@ -11,6 +11,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x1403e5020
@@ -475,8 +476,6 @@ class QueuedNodeAttaches;
 
 class NiNode;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 template <class T, class Predicate, class Allocator, class Value>
 unsigned Find(const BSTArray<T, Allocator>&, const Value&, unsigned, Predicate&);
@@ -606,8 +605,7 @@ extern const char* const* FUN_1416269a0(BShkbAnimationGraph* graph) throw(); // 
 extern const char* DAT_145b02e50;
 
 // src: PC_PDB_2019 (manager layout and graph functor)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
+
 
 template <class T, unsigned int InlineCount>
 class BSTSmallArray;

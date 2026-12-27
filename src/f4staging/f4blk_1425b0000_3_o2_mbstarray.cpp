@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1425b0000_3_o2_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <functional>
 #include <utility>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1425b3760
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -46,19 +48,6 @@ public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 };
 
-template <class T, class Alloc = BSTArrayHeapAllocator>
-class BSTArray : public Alloc, public BSTArrayBase {
-public:
-    BSTArray() : Alloc(), BSTArrayBase() {}
-    __forceinline ~BSTArray() {
-        if (this->data) {
-            this->Deallocate();
-            size = 0;
-        }
-    }
-    T& operator[](uint32_t i) { return ((T*)this->data)[i]; }
-    const T& operator[](uint32_t i) const { return ((const T*)this->data)[i]; }
-};
 
 extern int32_t FUN_1425ac5f0(const char* s);
 extern int32_t FUN_1425acda0(const char* s);

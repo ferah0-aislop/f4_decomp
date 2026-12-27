@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141045050
 namespace f4m_141045050 {
@@ -51,8 +52,6 @@ class ActorValueInfo;
 class CombatController;
 class ScrapHeap;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class CombatInventoryItemResource {
 public:

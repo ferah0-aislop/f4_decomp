@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141db5380
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -50,31 +51,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the default constructor, Clear with its
-// parameter); Clear with its body as the template defines it
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-
-    void Clear(bool abFreeMemory)
-    {
-        T* item = static_cast<T*>(this->QBuffer());
-        if (item)
-        {
-            unsigned int count = size;
-            for (unsigned int i = 0; i < count; ++i)
-            {
-                item->~T();
-                ++item;
-            }
-            if (abFreeMemory)
-                this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 // src: PDB 1.10.155 (member, the constructor with the body of the game's own copy 0x14000d3e0)
 struct BSIntrusiveRefCounted

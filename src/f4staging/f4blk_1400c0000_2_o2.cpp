@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1400c24e0
 namespace f4m_1400c24e0 {
@@ -73,12 +74,6 @@ public:
     uint8_t cEtype;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) { return ((T*)Allocator::data)[index]; }
-    const T& operator[](uint32_t index) const { return ((const T*)Allocator::data)[index]; }
-};
 
 class ExtraAttachedArrows3D : public BSExtraData {
 public:

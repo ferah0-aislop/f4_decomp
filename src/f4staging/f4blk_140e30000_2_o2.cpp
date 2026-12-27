@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140e32010
 namespace f4m_140e32010 {
@@ -419,11 +420,6 @@ struct SearchEquippedItemsFunctor {
     }
 };
 }
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned i) const { return static_cast<const T*>(this->data)[i]; }
-};
 
 template<class T, class F, class Allocator, class V>
 // src: PC_PDB_2019 0x140e32760
@@ -485,12 +481,6 @@ struct ArrayQuickSortFunctor
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(Allocator::data)[auiIndex]; }
-};
 
 template <class T, class F, class Allocator, class K>
 unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor);
@@ -529,13 +519,6 @@ unsigned int FindFirstGreaterEqualSorted<EquippedItem, ArrayQuickSortFunctor<Equ
 
 // @f4 0x140e328d0
 namespace f4m_140e328d0 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t QSize() const { return size; }
-    bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 template<class T>
 struct ArrayQuickSortFunctor {

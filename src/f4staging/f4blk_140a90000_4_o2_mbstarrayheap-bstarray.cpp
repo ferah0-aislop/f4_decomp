@@ -16,6 +16,7 @@
 #include <new>
 #include <type_traits>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140a946c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -363,12 +364,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-};
+
 
 template <class T, unsigned int ItemCount>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * ItemCount> >

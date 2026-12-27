@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1401ab1c0
 namespace f4m_1401ab1c0 {
@@ -294,12 +295,7 @@ public:
 
 // The engine's dynamic array: the allocator's block first, then the shared element count.
 // src: PC_PDB_2019 (class BSTArray<T, Allocator>, base BSTArrayHeapAllocator at 0, BSTArrayBase at 0x10)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* begin() const { return static_cast<T*>(this->data); }
-    T& operator[](uint32_t index) const { return begin()[index]; }
-};
+
 
 // src: PC_PDB_2019 (struct BGSInventoryListEvent, nested Event)
 struct BGSInventoryListEvent {
@@ -403,12 +399,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(Allocator::data)[auiIndex]; }
-};
 
 class BGSInventoryItem
 {

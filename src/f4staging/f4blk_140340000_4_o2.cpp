@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140344000
 namespace f4m_140344000 {
@@ -602,8 +603,6 @@ public:
 
 class BSHandleRefObject : public NiRefObject {};
 template <class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 template <class Event> class BSTEventSource {
     BSSpinLock lock;
     BSTArray<BSTEventSink<Event>*> sinks;

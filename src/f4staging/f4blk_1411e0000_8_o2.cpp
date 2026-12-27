@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1411e80a0
 namespace f4m_1411e80a0 {
@@ -346,12 +347,7 @@ public:
 };
 
 // The engine's dynamic array: the allocator holds the buffer, BSTArrayBase the element count.  src: PC_PDB_2019 (layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* QData() { return static_cast<T*>(this->data); }
-    T& operator[](uint32_t auiIndex) { return QData()[auiIndex]; }
-};
+
 
 // Three-way comparison used by the array sort and sorted-search helpers: 1 when a > b, -1 when a < b, else 0.
 // src: PC_PDB_2019 (name)

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1428820e0
 namespace f4m_1428820e0 {
@@ -578,12 +579,6 @@ uint32_t BSBatchRenderer_PassGroupArray::AddUninitialized()
 namespace f4m_142882c60 {
 // Inserts an index into a small scatter table: each slot holds (index << 16) | next, 0xFFFFFFFF marks a free slot.
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 
 class BSBatchRenderer
@@ -689,12 +684,6 @@ template bool CommandBufferScatterTable::BaseInsert(unsigned int, const BSTArray
 namespace f4m_142882db0 {
 // Inserts an index into a small scatter table: each slot holds (index << 16) | next, 0xFFFFFFFF marks a free slot.
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 
 class BSBatchRenderer

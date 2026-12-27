@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140754de0
 namespace f4m_140754de0 {
@@ -20,9 +21,6 @@ struct BSTSmartPointer {
     T* pPtr;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 class BSNavmeshInfo {
 public:

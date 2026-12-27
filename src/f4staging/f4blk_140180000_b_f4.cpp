@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14018beb0
 namespace f4m_14018beb0 {
@@ -104,12 +105,7 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
 }
 
 // src: PC_PDB_2019 (BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
+
 
 // src: PC_PDB_2019 (BGSDynamicPersistenceManager; 0x28 bytes, only the functions used here)
 class BGSDynamicPersistenceManager

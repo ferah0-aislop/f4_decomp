@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140e246e0
 namespace f4m_140e246e0 {
@@ -98,13 +99,6 @@ private:
 };
 
 
-// src: PC_PDB_2019 0x140e256f0 (Add); src: PDB 1.10.155 (class template, its bases, Add and its parameter)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    unsigned int Add(const T& aValue);
-};
 
 // src: PDB 1.10.155 (class template; the allocator's buffer holds the array's first items)
 template <unsigned int BufferBytes>

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1416b0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <stddef.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1416b0000
 namespace f4m_1416b0000 {
@@ -602,13 +604,6 @@ class NiPoint3;
 
 template <class T> class AnimationStanceNodeLocationData;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class Key, class Value>
-    uint32_t Add(Key aKey, Value aValue);
-    T& operator[](uint32_t auiIndex) { return ((T*)data)[auiIndex]; }
-};
 
 class IAnimationStanceData {
 public:
@@ -1098,22 +1093,19 @@ template <class A, class B> struct BSTTuple {
     B second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
 
+}
 template <>
 // src: PC_PDB_2019 0x1416b0c90
-void BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>, BSTArrayHeapAllocator>::DestructItems(
+void BSTArray<f4m_1416b0c90::BSTTuple<unsigned int, f4m_1416b0c90::AnimationStanceFireLocationData<f4m_1416b0c90::AnimationBoneTransform>>, BSTArrayHeapAllocator>::DestructItems(
     unsigned int aiStartIndex, unsigned int aiCount)
 {
+    using namespace f4m_1416b0c90;
     typedef BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>> Element;
     Element* first = static_cast<Element*>(data) + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
         first[i].~Element();
 }
-}   // namespace f4m_1416b0c90
 
 // @f4 0x1416b0d10
 namespace f4m_1416b0d10 {

@@ -1006,12 +1006,6 @@ public:
 };
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t idx) { return ((T*)this->data)[idx]; }
-    const T& operator[](uint32_t idx) const { return ((const T*)this->data)[idx]; }
-};
 
 extern float DAT_145ac7a08;
 
@@ -1159,14 +1153,6 @@ protected:
     bool NotifyInternal(T& arEvent);
 };
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-    T& operator[](uint32_t i) { return static_cast<T*>(this->data)[i]; }
-};
 
 // src: PC_PDB_2019 (CombatController, 400 bytes: hAttacker 0x68, hTarget 0x6c, CombatAreaArray 0xe0,
 // pActiveCombatArea 0xf8, spCachedAttacker 0x178, spCachedTarget 0x180)

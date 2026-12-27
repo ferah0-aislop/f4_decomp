@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140bb0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140bb3040
 namespace f4m_140bb3040 {
@@ -753,29 +755,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x140bb3850
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const { return size; }
 
-    BSTArrayIterator<T> begin()
-    {
-        BSTArrayIterator<T> first;
-        if (size) {
-            first = BSTArrayIterator<T>(static_cast<T*>(this->data));
-        }
-        return first;
-    }
-
-    BSTArrayIterator<T> end()
-    {
-        BSTArrayIterator<T> last;
-        if (size) {
-            last = BSTArrayIterator<T>(static_cast<T*>(this->data) + size);
-        }
-        return last;
-    }
-};
 
 namespace BSContainer {
 // src: PC_PDB_2019 0x140bb3850
@@ -879,14 +859,6 @@ public:
     T* current;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    typedef BSTArrayIterator<T> iterator;
-    T* GetData() const { return static_cast<T*>(this->data); }
-    iterator begin() { return iterator(size == 0 ? 0 : GetData()); }
-    iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
-};
 
 namespace BuildABot {
     class ModTreeNode {

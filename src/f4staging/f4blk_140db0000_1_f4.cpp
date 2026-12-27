@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140db1a00
 namespace f4m_140db1a00 {
@@ -680,10 +681,6 @@ public:
     virtual ~BSTEventSink();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class Event>
 class BSTEventSource

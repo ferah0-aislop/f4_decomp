@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1424b2010
 namespace f4m_1424b2010 {
@@ -23,11 +24,6 @@ struct BSNavmeshTriangle {
     uint8_t remainingFields[18];
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
 
 class BSNavmesh {
 public:

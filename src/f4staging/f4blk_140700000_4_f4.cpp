@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stddef.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140704470
 namespace f4m_140704470 {
@@ -15,10 +16,6 @@ class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 class AIProcess;
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 void* AllocateDefaultAlignedBytes(size_t uiSize);
 

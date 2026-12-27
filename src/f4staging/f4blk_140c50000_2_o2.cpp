@@ -455,7 +455,6 @@ namespace MagicSystem{enum CannotCastReason{UnknownReason};enum CastingSource{So
 enum DEFAULT_OBJECT{NoDefaultObject=394};
 namespace SourceActionMap{bool DoAction(TESObjectREFR*,DEFAULT_OBJECT);}
 extern DEFAULT_OBJECT DAT_143786488[][4];
-template<class T,class A>class BSTArray:public A,public BSTArrayBase{};
 struct BSSoundHandle{unsigned int soundID;bool assumeSuccess;unsigned int state;};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class P=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer{public:T* pPtr;};

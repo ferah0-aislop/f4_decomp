@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1401f0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -39,19 +40,6 @@ public:
 };
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    struct iterator {
-        T* p;
-        iterator(T* a) : p(a) {}
-        bool operator!=(const iterator& o) const { return p != o.p; }
-        void operator++() { ++p; }
-        T& operator*() const { return *p; }
-    };
-    iterator begin() { return iterator(!size ? 0 : (T*)this->data); }
-    iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
-};
 
 class BSExtraData {
 public:
@@ -96,19 +84,6 @@ public:
 };
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    struct iterator {
-        T* p;
-        iterator(T* a) : p(a) {}
-        bool operator!=(const iterator& o) const { return p != o.p; }
-        void operator++() { ++p; }
-        T& operator*() const { return *p; }
-    };
-    iterator begin() { return iterator(!size ? 0 : (T*)this->data); }
-    iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
-};
 
 class BSExtraData {
 public:
@@ -581,14 +556,6 @@ public:
     }
 };
 
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    bool QEmpty() const { return size == 0; }
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(data)); }
-    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(data) + size); }
-};
 
 namespace PowerUtils
 {

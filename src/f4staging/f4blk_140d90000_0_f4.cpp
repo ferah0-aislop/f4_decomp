@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140d904b0
 namespace f4m_140d904b0 {
@@ -136,14 +137,6 @@ public:
 	}
 };
 
-// src: PC_PDB_2019 (class BSTArray<T,BSTArrayHeapAllocator>, 0x18 bytes)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-	uint32_t QSize() const { return size; }
-	T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 // src: PC_PDB_2019 (class BSExtraData, 0x18 bytes)
 class BSExtraData

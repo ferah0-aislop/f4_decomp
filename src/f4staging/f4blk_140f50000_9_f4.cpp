@@ -515,11 +515,6 @@ public:
     char pad08[0x38];
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned int i) { return static_cast<T*>(this->data)[i]; }
-};
 
 class TESPackage {
 public:

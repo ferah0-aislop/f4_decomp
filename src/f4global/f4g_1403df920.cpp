@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSTSingletonImplicit.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSTArray_inst.h"
 template<class T0, class T1> class BSPointerHandle : public T1 {
 public:
     BSPointerHandle() {}
@@ -460,12 +461,6 @@ public:
     bool MovetoHigh();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class U>
-    unsigned int Add(U aVal);
-};
 
 class TESObjectCELL {
 public:

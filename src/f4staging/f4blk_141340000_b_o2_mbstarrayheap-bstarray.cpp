@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14134b960
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -181,31 +182,6 @@ struct BSTSmartPointerIntrusiveRefCount
     }
 };
 
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: the destructor, operator[] and Clear with its parameter)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    ~BSTArray() { Clear(true); }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
-        {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
-            {
-                pElement->~T();
-                ++pElement;
-            }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 // src: PDB 1.10.155 (class template, member, the constructors, the destructor, the assignments and GetPtr)
 template <class T, template <class> class TRefCount>

@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x14009bfa0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, layouts, virtual slots; the save
@@ -531,14 +532,6 @@ public:
     unsigned char cEtype;
 };
 
-// src: PDB 1.10.155 (members, operator[], QSize)
-template <class T, class Heap>
-class BSTArray : public Heap, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-    uint32_t QSize() const { return size; }
-};
 
 
 class TESPackage : public TESForm

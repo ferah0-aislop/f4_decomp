@@ -9,6 +9,7 @@
 #include <string.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1401723f0
 namespace f4m_1401723f0 {
@@ -174,11 +175,6 @@ public:
     int iBoneIndex;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
-};
 
 struct BoneAttachData {
     void* m_pUnk00;

@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14018c160
 namespace f4m_14018c160 {
@@ -272,22 +273,7 @@ struct BSTTuple {
 };
 
 // src: PC_PDB_2019 (class and member names)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    void RemoveAt(unsigned int auiIndex)
-    {
-        if (size == 1) {
-            if (this->data) {
-                size = 0;
-            }
-        } else {
-            MoveItems(this->data, auiIndex, auiIndex + 1, size - auiIndex - 1, sizeof(T));
-            --size;
-        }
-    }
-};
+
 
 extern BGSSaveLoadGame* DAT_145a73360;  // the save/load manager
 extern BSSpinLock DAT_1458d46d0;         // guards the promoted references

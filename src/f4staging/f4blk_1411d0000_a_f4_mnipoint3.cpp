@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1411da220
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -28,10 +29,6 @@ class BSPointerHandle : public Storage {};
 
 
 class BSPathingLocation;
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-  unsigned GetSize() const { return size; }
-};
 class BSPathingNode;
 class BSPathingSolution;
 extern void FUN_14249c4f0(BSPathingSolution *);

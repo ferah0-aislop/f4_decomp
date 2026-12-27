@@ -5,17 +5,12 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x142498360
 namespace f4m_142498360 {
 // The engine's dynamic array: the allocator holds the buffer, BSTArrayBase the element count.  src: PC_PDB_2019 (layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const { return size; }
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
-};
+
 
 // Three-way comparison used by the array sort and sorted-search helpers: 1 when a > b, -1 when a < b, else 0.
 // src: PC_PDB_2019 (name)

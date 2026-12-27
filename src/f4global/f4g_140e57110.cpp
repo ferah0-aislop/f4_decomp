@@ -221,13 +221,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class over the kit's allocator and base: operator[])
-template <class TElement, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(this->QBuffer())[auiIndex]; }
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the
 // bodies as the game's own copies of the 21 / 5 instance have them

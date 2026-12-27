@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <new>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x141897050
 namespace f4m_141897050 {
@@ -2058,11 +2059,6 @@ public:
     size_t m_uiAbsoluteCurrentPos;
     template<class T> void Read(T& value) { m_uiAbsoluteCurrentPos += DoRead(&value, sizeof(value)); }
 };
-template<class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(unsigned);
-    T& operator[](unsigned i) { return static_cast<T*>(data)[i]; }
-};
 struct BSSpeedSampleStateData {
     struct SpeedSample { float input, speed; };
     struct DirectionSampleData { BSTArray<SpeedSample> samples; float direction; };
@@ -2073,7 +2069,9 @@ struct BSSpeedSampleStateData {
 };
 extern bool FUN_141b10ff0(BSTArrayHeapAllocator*, unsigned, unsigned);
 extern bool FUN_141b11070(BSTArrayHeapAllocator*, unsigned, unsigned, unsigned, unsigned, unsigned);
-template<> inline bool BSTArray<BSSpeedSampleStateData::SpeedSample>::SetSize(unsigned count) {
+}
+template<> inline bool BSTArray<f4m_141897b20::BSSpeedSampleStateData::SpeedSample>::SetSize(unsigned count) {
+    using namespace f4m_141897b20;
     if (!count) {
         if (data) size = 0;
     } else if (count != size && count > capacity) {
@@ -2085,6 +2083,7 @@ template<> inline bool BSTArray<BSSpeedSampleStateData::SpeedSample>::SetSize(un
     size = count;
     return true;
 }
+namespace f4m_141897b20 {
 
 // src: PC_PDB_2019 0x141897b20
 void BSSpeedSampleStateData::LoadBinary(NiBinaryStream& arStream) {

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140050000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include <atomic>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x14005c2c0
@@ -37,25 +39,6 @@ public:
     virtual void AddToWorld(bhkWorld& arWorld);   // slot 46 (+0x170)
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class iterator {
-    public:
-        iterator(T* ap) : p(ap) {}
-        T& operator*() const { return *p; }
-        T* operator->() const { return p; }
-        iterator& operator++() { ++p; return *this; }
-        bool operator!=(const iterator& o) const { return p != o.p; }
-        bool operator==(const iterator& o) const { return p == o.p; }
-        T* p;
-    };
-    uint32_t QSize() const { return size; }
-    bool IsEmpty() const { return size == 0; }
-    iterator begin() { return iterator(IsEmpty() ? 0 : (T*)this->data); }
-    iterator end() { return iterator(IsEmpty() ? 0 : (T*)this->data + QSize()); }
-};
 
 class CellHfCollision : public NiRefObject
 {

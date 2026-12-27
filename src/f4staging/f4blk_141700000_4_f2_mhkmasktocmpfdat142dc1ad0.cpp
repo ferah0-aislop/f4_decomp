@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 extern "C" { extern __declspec(align(16)) const int DAT_142dc1ad0[16*4]; }
 
 // @f4 0x141704940
@@ -99,12 +100,6 @@ public:
     int iIndex;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const { return size; }
-    const T& operator[](uint32_t i) const { return ((const T*)this->data)[i]; }
-};
 
 
 extern bool DAT_14382e0a0;

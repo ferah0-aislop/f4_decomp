@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140841c60
 namespace f4m_140841c60 {
@@ -78,12 +79,6 @@ public:
 };
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    __forceinline uint32_t QSize() const { return size; }
-    __forceinline T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
-};
 
 namespace anon_140841c60 {
 

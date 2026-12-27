@@ -11,6 +11,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140cf5120
 namespace f4m_140cf5120 {
@@ -112,15 +113,6 @@ unsigned int FUN_140cf51f0(const BSTArray_140cf51f0& arArray, BGSSaveLoadFileEnt
 
 // @f4 0x140cf5290
 namespace f4m_140cf5290 {
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    unsigned int GetSize() const { return size; }
-
-    const T& operator[](unsigned int index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 class BGSSaveLoadFileEntry;
 typedef int CompareSaveEntries(BGSSaveLoadFileEntry*, BGSSaveLoadFileEntry*);

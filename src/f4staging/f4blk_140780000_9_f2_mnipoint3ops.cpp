@@ -5,6 +5,7 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1407894c0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -46,12 +47,6 @@ struct AStarNode
     T NodeData;       // 0x08
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
 
 // src: PC_PDB_2019 (BSNavmesh, 520 bytes): Vertices at 0x10, Triangles at 0x28
 class BSNavmesh

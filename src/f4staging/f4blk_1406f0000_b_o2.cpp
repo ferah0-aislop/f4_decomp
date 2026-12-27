@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1406fb070
 namespace f4m_1406fb070 {
@@ -445,13 +446,6 @@ private:
     unsigned char remainingData[12];
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](unsigned index) const {
-        return static_cast<const T*>(this->data)[index];
-    }
-};
 
 template<class T, class U>
 struct ArrayEqualFunctor {

@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSSimpleList.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1401fb040
 namespace f4m_1401fb040 {
@@ -93,12 +94,6 @@ public:
     }
 };
 class BSHandleRefObject : public NiRefObject {};
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T* begin() const { return size ? static_cast<const T*>(data) : 0; }
-    const T* end() const { return size ? static_cast<const T*>(data) + size : 0; }
-};
 template <class Event> class BSTEventSink {
 public:
     virtual ~BSTEventSink();

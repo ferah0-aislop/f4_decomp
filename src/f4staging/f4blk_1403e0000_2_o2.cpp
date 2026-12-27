@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1403e2220
 namespace f4m_1403e2220 {
@@ -83,9 +84,6 @@ public:
     bool AddDecalRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) throw();
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-};
 
 struct LoadedCellData {
     char pad0[0x138];

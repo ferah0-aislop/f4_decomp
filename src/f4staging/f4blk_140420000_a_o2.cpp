@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140420000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14042a050
 namespace f4m_14042a050 {
@@ -1059,22 +1061,19 @@ public:
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedPtr;
 
+}
 template<>
 // src: PC_PDB_2019 0x14042aa40
-void BSTArray<BipedPtr, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_14042aa40::BipedPtr, f4m_14042aa40::BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_14042aa40;
     BipedPtr* next = static_cast<BipedPtr*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         next->~BipedPtr();
 }
-}   // namespace f4m_14042aa40
 
 // @f4 0x14042aac0
 namespace f4m_14042aac0 {

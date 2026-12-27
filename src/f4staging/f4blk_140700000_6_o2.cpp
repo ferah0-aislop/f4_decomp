@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <type_traits>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140706260
 namespace f4m_140706260 {
@@ -525,12 +526,7 @@ void Owner::FUN_140706820(Arg* arg)
 // @f4 0x140706840
 namespace f4m_140706840 {
 // src: symbol map (BSTArray<T, Allocator>)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](uint32_t index) const { return static_cast<T*>(this->data)[index]; }
-};
+
 
 class TESForm;
 class TESPackage;

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141260000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <string.h>
 #include <memory>
+#include "BSTArray_inst.h"
 
 // @f4 0x1412620c0
 namespace f4m_1412620c0 {
@@ -75,19 +77,16 @@ struct ConsoleCommand {
     }
 };
 
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x141262220
-void BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
+void BSTArray<f4m_141262220::ConsoleCommand, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount) {
+    using namespace f4m_141262220;
     ConsoleCommand* next = static_cast<ConsoleCommand*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) ConsoleCommand;
 }
-}   // namespace f4m_141262220
 
 // @f4 0x141262380
 namespace f4m_141262380 {

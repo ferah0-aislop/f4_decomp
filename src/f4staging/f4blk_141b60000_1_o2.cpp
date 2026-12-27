@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141b60000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include <intrin.h>
 #include <windows.h>
@@ -9,6 +10,7 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include <memory>
+#include "BSTArray_inst.h"
 
 // @f4 0x141b61050
 namespace f4m_141b61050 {
@@ -605,12 +607,6 @@ protected:
     bool UseStreamBuffer;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T* begin() const { return !size ? nullptr : static_cast<const T*>(this->data); }
-    const T* end() const { return !size ? nullptr : static_cast<const T*>(this->data) + size; }
-};
 
 namespace BTar {
     enum Result { SUCCESS, BAD_HEADER, NO_FILES, CANT_READ, CANT_CREATE_DEST_DIR, CANT_CREATE_FILE, FILE_WRITE_FAIL };

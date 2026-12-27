@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1407af040
 namespace f4m_1407af040 {
@@ -578,14 +579,6 @@ namespace f4m_1407afe10 {
 // The thread's current memory context.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t Add(const T& item);
-
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
 
 class BGSDistantTreeBlock
 {

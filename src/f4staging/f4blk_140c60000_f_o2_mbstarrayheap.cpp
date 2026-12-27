@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140c6f950
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -42,14 +43,6 @@ public:
     T* pPtr;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    const T& operator[](uint32_t auiIndex) const {
-        return static_cast<const T*>(QBuffer())[auiIndex];
-    }
-    uint32_t QSize() const { return size; }
-};
 
 struct ActiveEffectComparer {
     int operator()(const BSTSmartPointer<ActiveEffect>& arLhs, const BSTSmartPointer<ActiveEffect>& arRhs) const {

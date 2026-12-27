@@ -7,6 +7,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include <float.h>
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x1411f4230
@@ -396,7 +397,6 @@ class BSPathingCell;
 class IMovementParameters;
 class BSPathingAvoidNodeArray;
 class BSPathingStart;
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct BSPathingLocation {
     NiPoint3 Location;

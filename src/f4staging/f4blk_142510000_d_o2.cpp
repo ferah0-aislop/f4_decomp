@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x14251d1a0
 namespace f4m_14251d1a0 {
@@ -598,12 +599,7 @@ bool FUN_14251d9d0(BSPathingStreamWrite *stream, const ByteStreamArray *values)
 // @f4 0x14251da40
 namespace f4m_14251da40 {
 // The engine's dynamic array (only what this unit uses).
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t GetSize() const { return size; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-};
+
 
 class BSPathingStreamRead;
 class BSPathingStreamWrite;

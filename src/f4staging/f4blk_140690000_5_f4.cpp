@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1406956d0
 namespace f4m_1406956d0 {
@@ -290,13 +291,7 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x140698ab0 (BSTreeNode), 0x1406989d0 (BSLeafAnimNode)
-    void Remove(uint32_t index, uint32_t count);
-};
+
 
 // src: PC_PDB_2019 (class name)
 class BSTreeManager
@@ -726,8 +721,6 @@ class BSTreeManager;
 class NiVisibleArray;
 
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct NiPoint2 {
     float x;

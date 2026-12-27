@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include <stdlib.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x1401128f0
 namespace f4m_1401128f0 {
@@ -22,10 +23,6 @@ public:
     uint32_t uiPrevious;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 template <class T> class NiTMallocInterface;
 

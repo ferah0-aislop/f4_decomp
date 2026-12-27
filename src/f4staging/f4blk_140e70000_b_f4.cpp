@@ -329,11 +329,6 @@ struct CommandedActorData {
     ActiveEffect* effect;
 };
 
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& item);
-};
 
 struct CommandedActorSearch {
     CommandedActorData* weakest;

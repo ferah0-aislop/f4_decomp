@@ -2,9 +2,11 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "Setting.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1412be630
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -41,22 +43,6 @@ enum {
     FORM_ACTOR = 0x41
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray() {}
-    ~BSTArray()
-    {
-        T* items = static_cast<T*>(this->QBuffer());
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i)
-                items[i].~T();
-            this->Deallocate();
-            size = 0;
-        }
-    }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

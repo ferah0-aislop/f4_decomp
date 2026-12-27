@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140d02170
 namespace f4m_140d02170 {
@@ -182,11 +183,6 @@ template <class T> struct ArrayQuickSortFunctor {
     }
 };
 
-template <class T, class A> class BSTArray : public A, public BSTArrayBase {
-public:
-    T* QBuffer() { return static_cast<T*>(this->data); }
-    T& operator[](unsigned index) { return QBuffer()[index]; }
-};
 
 extern void FUN_141b11260(void* apBuffer1, void* apBuffer2, void* apBufferTemp, unsigned int aiElemSize);
 
@@ -410,17 +406,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The saved changes of one form.  src: RTTI; layout src: reasoned (16 bytes, 8-byte aligned)
 class BGSFormChanges {
@@ -530,17 +516,7 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
-    T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
-    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
-    template <class F>
-    BSContainer::ForEachResult ForEach(F& functor);
-};
 
 // The saved changes of one form.  src: RTTI; layout src: reasoned (16 bytes, 8-byte aligned)
 class BGSFormChanges {

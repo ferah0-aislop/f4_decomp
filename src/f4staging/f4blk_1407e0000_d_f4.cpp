@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x1407ed030
 namespace f4m_1407ed030 {
@@ -313,12 +314,7 @@ struct ArrayAllocatorFunctor {
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class A1, class A2>
-    uint32_t Add(A1 first, A2 second);
-};
+
 
 // src: PC_PDB_2019
 class BGSStoryEvent {
@@ -335,11 +331,13 @@ public:
     uint64_t unk30;
 };
 
+}
 // src: PC_PDB_2019 0x1407edb30
 template <>
 template <>
-uint32_t BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add<unsigned int, const void*>(unsigned int first, const void* second)
+uint32_t BSTArray<f4m_1407edb30::BGSStoryEvent, BSTArrayHeapAllocator>::Add<unsigned int, const void*>(unsigned int first, const void* second)
 {
+    using namespace f4m_1407edb30;
     ArrayAllocatorFunctor functor;
     functor.vtable = DAT_142c4a948;
     functor.allocator = this;
@@ -350,7 +348,6 @@ uint32_t BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::Add<unsigned int, const
     }
     return index;
 }
-}   // namespace f4m_1407edb30
 
 // @f4 0x1407edef0
 namespace f4m_1407edef0 {

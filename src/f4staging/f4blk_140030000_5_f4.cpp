@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140030000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x140035180
 namespace f4m_140035180 {
@@ -145,17 +147,14 @@ struct SubGraphData {
     unsigned short OwnedRaceIndex;
     bool bFirst;
 };
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
 
+}
 template<>
 // src: PC_PDB_2019 0x140035ce0
-void BSTArray<SubGraphData, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+void BSTArray<f4m_140035ce0::SubGraphData, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
+    using namespace f4m_140035ce0;
     SubGraphData* item = static_cast<SubGraphData*>(data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++item)
         item->~SubGraphData();
 }
-}   // namespace f4m_140035ce0

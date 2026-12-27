@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1410cf900
 namespace f4m_1410cf900 {
@@ -328,7 +329,6 @@ class BGSActionData : public ActionInput, public ActionOutput {
 };
 class TESActionData : public BGSActionData {};
 class ScrapHeap;
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {};
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 namespace AnimationSystemUtils {
 class UtilsClipData;

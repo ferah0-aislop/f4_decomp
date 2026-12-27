@@ -10,6 +10,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x14161b790
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -27,10 +28,6 @@ struct InitializedSpinLock : BSSpinLock
     }
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 // The allocator of a BSTSmallArray: the items live in the local buffer while the top bit of the capacity is set.
 template <unsigned int SIZE>

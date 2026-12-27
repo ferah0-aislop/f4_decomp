@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1427381f0
 namespace f4m_1427381f0 {
@@ -846,13 +847,6 @@ public:
     };
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    template <class U>
-    unsigned int Add(U aValue);
-};
 
 template <class K, class V> struct BSTScatterTableDefaultKVStorage
 {

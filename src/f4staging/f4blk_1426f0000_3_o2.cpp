@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <atomic>
 #include "BSFixedString.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1426f30d0
 namespace f4m_1426f30d0 {
@@ -121,8 +122,6 @@ class BSTSmartPointer {
     T* ptr;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct BSIntrusiveRefCounted {
     mutable volatile uint32_t refCount;
@@ -448,8 +447,6 @@ class BSTSmartPointer {
     T* ptr;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct BSIntrusiveRefCounted {
     mutable volatile uint32_t refCount;
@@ -651,10 +648,7 @@ public:
 };
 
 // A dynamic array: the allocator's block, and the element count.  src: PDB 1.10.155
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
+
 
 namespace BSScript
 {

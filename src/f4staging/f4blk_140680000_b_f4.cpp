@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSimpleList.h"
+#include "BSTArray_inst.h"
 #include "NiPointer.h"
 
 // @f4 0x14068b3b0
@@ -1043,8 +1044,6 @@ public:
     TESConditionItem* pHead;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BGSColorForm : public TESForm, public TESFullName {
 public:

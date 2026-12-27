@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // src: PC_PDB_2019 0x142897840 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts)
@@ -161,13 +162,6 @@ private:
     NiTPrimitiveArray<ImageSpaceEffect*> pEffectList;
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the count)
-template <class T, class BlockAllocator>
-class BSTArray : public BlockAllocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-};
 
 // src: PDB 1.10.155 (the virtual destructor; the size, 0x118)
 class BSShader

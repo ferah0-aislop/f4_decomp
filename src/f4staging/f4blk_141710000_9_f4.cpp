@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1417192e0
 namespace f4m_1417192e0 {
@@ -463,11 +464,7 @@ struct ArrayAllocatorFunctor {
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Add(const T& value);
-};
+
 
 // src: PC_PDB_2019
 struct hkRefPtr_1418843d0 {
@@ -484,10 +481,12 @@ public:
     hkRefPtr_1418843d0 value;
 };
 
+}
 // src: PC_PDB_2019 0x141719740
 template <>
-uint32_t BSTArray<LoadedBehavior, BSScrapArrayAllocator>::Add(const LoadedBehavior& value)
+uint32_t BSTArray<f4m_141719740::LoadedBehavior, BSScrapArrayAllocator>::Add(const f4m_141719740::LoadedBehavior& value)
 {
+    using namespace f4m_141719740;
     ArrayAllocatorFunctor functor;
     functor.vtable = DAT_142c49db8;
     functor.allocator = this;
@@ -498,4 +497,3 @@ uint32_t BSTArray<LoadedBehavior, BSScrapArrayAllocator>::Add(const LoadedBehavi
     }
     return index;
 }
-}   // namespace f4m_141719740

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x142540450
 namespace f4m_142540450 {
@@ -294,8 +295,6 @@ private:
     T* pointer;
 };
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSPathingSolution {
 public:

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x14119b900
 namespace f4m_14119b900 {
@@ -22,12 +23,6 @@ public:
     float z;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(uint32_t auiNewSize);
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle {

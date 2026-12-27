@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <float.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x14001a930
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -87,13 +88,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t i) { return static_cast<T*>(this->data)[i]; }
-
-    bool SetSize(uint32_t auiSize);
-};
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>

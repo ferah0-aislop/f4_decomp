@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSTArray_inst.h"
 
 // @f4 0x1426e59a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -33,31 +35,6 @@ public:
     }
 };
 
-template <class T, class A = BSTArrayHeapAllocator>
-class BSTArray : public A, public BSTArrayBase {
-public:
-    ~BSTArray() {
-        if (this->data) {
-            T* p = static_cast<T*>(this->data);
-            uint32_t count = this->size;
-            if (count != 0) {
-                size_t remaining = count;
-                do {
-                    p->~T();
-                    ++p;
-                } while (--remaining != 0);
-            }
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-
-    bool SetSize(uint32_t aNewSize);
-
-    T& operator[](uint32_t aIndex) {
-        return static_cast<T*>(this->data)[aIndex];
-    }
-};
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

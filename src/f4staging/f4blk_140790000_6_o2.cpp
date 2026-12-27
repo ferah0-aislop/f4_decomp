@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140796010
 namespace f4m_140796010 {
@@ -1589,8 +1590,6 @@ uint64_t FUN_140796f30(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140796fc0
 namespace f4m_140796fc0 {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {};
 
 class BSPathingStreamRead {
 public:

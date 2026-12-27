@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140c20000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140c24200
 namespace f4m_140c24200 {
@@ -68,19 +70,6 @@ public:
 template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    class const_iterator {
-    public:
-        const_iterator(const T* entry) throw() : entry(entry) {}
-        const T& operator*() const throw() { return *entry; }
-        const_iterator& operator++() throw() { ++entry; return *this; }
-        bool operator!=(const const_iterator& other) const throw() { return entry != other.entry; }
-        const T* entry;
-    };
-    const_iterator begin() const throw() { return size == 0 ? 0 : static_cast<const T*>(this->data); }
-    const_iterator end() const throw() { return size == 0 ? 0 : static_cast<const T*>(this->data) + size; }
-};
 
 struct HandleEntry {
     unsigned iHandleEntryBits;

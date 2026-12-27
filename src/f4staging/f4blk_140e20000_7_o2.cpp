@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BSTArray_inst.h"
 
 // @f4 0x140e27370
 namespace f4m_140e27370 {
@@ -496,19 +497,15 @@ struct BSTTuple
     T2 second;
 };
 
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t aiNewSize);
-};
 
 typedef BSTTuple<uint32_t, Modifiers> Entry;
 
+}
 // src: PC_PDB_2019 0x140e27c90
 template <>
-bool BSTArray<Entry, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
+bool BSTArray<f4m_140e27c90::Entry, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 {
+    using namespace f4m_140e27c90;
     bool ok = true;
     if (aiNewSize == 0)
     {
@@ -561,7 +558,6 @@ bool BSTArray<Entry, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
         size = aiNewSize;
     return ok;
 }
-}   // namespace f4m_140e27c90
 
 // @f4 0x140e27ec0
 namespace f4m_140e27ec0 {

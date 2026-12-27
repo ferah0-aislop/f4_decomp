@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d10000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTARRAY_ITERATORS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -8,6 +9,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <new>
+#include "BSTArray_inst.h"
 
 // @f4 0x140d1c040
 namespace f4m_140d1c040 {
@@ -355,29 +357,6 @@ namespace BSContainer
 // BSFixedString::QString (the shared header does not declare it)
 const char* FUN_141b41fe0(const BSFixedString* apString);
 
-// src: modding community (BSTArray over the shared allocator and base)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    class iterator
-    {
-    public:
-        explicit iterator(T* apItem) : pItem(apItem) {}
-        bool operator!=(const iterator& arRhs) const { return pItem != arRhs.pItem; }
-        iterator& operator++()
-        {
-            ++pItem;
-            return *this;
-        }
-        T& operator*() const { return *pItem; }
-
-        T* pItem;
-    };
-
-    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
-};
 
 namespace
 {
