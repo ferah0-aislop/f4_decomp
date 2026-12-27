@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140dc0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -7,6 +8,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140dc7050
 namespace f4m_140dc7050 {
@@ -893,11 +895,6 @@ public:
     uint64_t flags;
 };
 
-template <class T>
-struct NiPointer
-{
-    T* object;
-};
 
 class NiNode : public NiAVObject
 {
@@ -1104,7 +1101,7 @@ int lambda_419dc0a2f9a4f59d321a950f7c517a09::operator()(const EquippedWeapon& eq
             point.y = weaponBone.bone->world.translation.y;
             point.z = weaponBone.bone->world.translation.z;
 
-            NiAVObject* weaponChild = weaponBone.bone->children.size <= 0 ? nullptr : weaponBone.bone->children.data[0].object;
+            NiAVObject* weaponChild = weaponBone.bone->children.size <= 0 ? nullptr : weaponBone.bone->children.data[0].m_pObject;
             *self->model = reinterpret_cast<IntrusiveSharedObject*>(weaponChild);
 
             NiPoint3 rotate;

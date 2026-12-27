@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x1403b15f0
 namespace f4m_1403b15f0 {
@@ -250,28 +251,7 @@ public:
 };
 
 // Intrusive reference-counted pointer.  src: PC_PDB_2019
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        T* object = other.m_pObject;
-        if (object) {
-            object->IncRefCount();
-        }
-        m_pObject = object;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
 
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESObjectCELL;
 class BSPortalGraph;

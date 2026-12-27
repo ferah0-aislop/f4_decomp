@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x140ece740
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -27,31 +28,6 @@ enum ForEachResult
 };
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator bool() const { return m_pObject != 0; }
-};
 
 class EquippedNodeObject : public NiRefObject
 {

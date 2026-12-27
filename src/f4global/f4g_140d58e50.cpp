@@ -1,7 +1,9 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "NiPointer.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -123,12 +125,6 @@ class SpellItem;
 class VATSCommand;
 class TESAmmo;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T>
 class BSTSmartPointer

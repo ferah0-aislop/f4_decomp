@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141050000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <stddef.h>
@@ -10,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <atomic>
+#include "NiPointer.h"
 
 // @f4 0x141050090
 namespace f4m_141050090 {
@@ -329,19 +331,6 @@ float CombatInventoryItemMagic_141050290::FUN_141050290(CombatController_1410502
 
 // @f4 0x1410503a0
 namespace f4m_1410503a0 {
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (TESCombatStyle, reduced to the general-data score multipliers it reads)
 class TESCombatStyle : public TESForm

@@ -1,3 +1,4 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
@@ -8,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
@@ -313,7 +315,7 @@ struct AutoMemContext
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
-template<class T> class NiPointer;
+
 // Q14: declared noalias so that the smart pointer it fills stays cached across the calls below, as in the game.
 __declspec(noalias) bool FUN_14000ac90(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahRef, NiPointer<TESObjectREFR>& aspRef);
 // BGSObjectInstanceExtra::TryQueue
@@ -375,20 +377,6 @@ struct BSAutoLockWriteLockPolicy
     static void Unlock(T& arLock) { FUN_141b10c00(&arLock); }
 };
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x1400e1ac0
 void QueuedReference::QueueModels()

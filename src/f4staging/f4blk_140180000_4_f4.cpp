@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140180000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <new>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140184280
 namespace f4m_140184280 {
@@ -381,19 +383,6 @@ public:
     virtual void SetAppCulled(bool);
 };
 
-template<class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* object) : m_pObject(object) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 class NiPoint4 { public: float x, y, z, w; };
 class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
@@ -815,19 +804,6 @@ class BSTempEffect : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 // The engine's array template; its iterator has a destructor (the loop test keeps a flag for the end() temporary).
 template <class T, class Allocator>
@@ -1033,19 +1009,6 @@ public:
     virtual void SetAppCulled(bool);
 };
 
-template<class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* object) : m_pObject(object) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 class NiPoint4 { public: float x, y, z, w; };
 class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };

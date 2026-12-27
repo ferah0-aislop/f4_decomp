@@ -1,6 +1,8 @@
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
+#include "NiPointer.h"
 
 class TESForm;
 class TESObjectREFR;
@@ -16,12 +18,6 @@ public:
     const char* pData;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class ActionInput
 {

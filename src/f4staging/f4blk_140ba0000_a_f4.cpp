@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x140baa5b0
 namespace f4m_140baa5b0 {
@@ -260,31 +261,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arRHS) : m_pObject(arRHS.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSReadWriteLock
 {

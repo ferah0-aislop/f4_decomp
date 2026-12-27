@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140fe0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -7,6 +8,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140fe70a0
 namespace f4m_140fe70a0 {
@@ -242,17 +244,6 @@ class BGSInventoryList;
 class ExtraDataList;
 class NiAVObject;
 
-// src: PC_PDB_2019 pointer layout for the two references.
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    T* get() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-};
 
 // src: modding community form type and form header.
 enum FormType : uint8_t

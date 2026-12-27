@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141d60000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -10,6 +11,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "NiPointer.h"
 
 // @f4 0x141d6c0b0
 namespace f4m_141d6c0b0 {
@@ -163,19 +165,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 // The source of the copy: a reference-counted pointer and a 32-bit value.
 struct PointerWithValueSource6c3c0
 {
@@ -196,13 +185,13 @@ struct PointerWithValue6c3c0
 
 void PointerWithValue6c3c0::FUN_141d6c3c0(const PointerWithValueSource6c3c0& a_source)
 {
-	NiRefObject* object = a_source.m_object.m_object;
-	NiRefObject* old = m_object.m_object;
+	NiRefObject* object = a_source.m_object.m_pObject;
+	NiRefObject* old = m_object.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_object.m_object = object;
+		m_object.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
@@ -232,19 +221,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 // The source of the copy: a reference-counted pointer and a 32-bit value.
 struct PointerWithValueSource6c420
 {
@@ -265,13 +241,13 @@ struct PointerWithValue6c420
 
 void PointerWithValue6c420::FUN_141d6c420(const PointerWithValueSource6c420& a_source)
 {
-	NiRefObject* object = a_source.m_object.m_object;
-	NiRefObject* old = m_object.m_object;
+	NiRefObject* object = a_source.m_object.m_pObject;
+	NiRefObject* old = m_object.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_object.m_object = object;
+		m_object.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}

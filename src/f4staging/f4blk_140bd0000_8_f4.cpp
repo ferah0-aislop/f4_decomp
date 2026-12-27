@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BSTArray.h"
 #include "Scaleform_GFx_Value.h"
+#include "NiPointer.h"
 
 // @f4 0x140bd8680
 namespace f4m_140bd8680 {
@@ -14,52 +15,6 @@ class NiAVObject;
 class TaskQueueInterface;
 class VatsEffectTarget;
 
-// src: PC_PDB_2019 NiPointer<T>
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arPtr.m_pObject;
-        if (pOld != pNew)
-        {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 NiAVObject
 class NiAVObject : public NiRefObject

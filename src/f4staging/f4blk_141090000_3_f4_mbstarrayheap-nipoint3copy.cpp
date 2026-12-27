@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "BSTArray_inst.h"
+#include "NiPointer.h"
 
 // @f4 0x141093590
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -60,11 +62,6 @@ public:
 };
 class CombatTargetLocationSearchResult : public CombatObject {};
 
-template <class T> class NiPointer {
-public:
-  T *pObject;
-  NiPointer() : pObject(0) {}
-};
 
 struct ActorRefHolder {
   Actor *pActor;
@@ -113,7 +110,7 @@ static __forceinline Actor *GetActor(
   NiPointer<Actor> spActor;
   BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
       ahHandle, spActor);
-  return spActor.pObject;
+  return spActor.m_pObject;
 }
 
 static __forceinline void SaveHandle(

@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x1401f2d20
 namespace f4m_1401f2d20 {
@@ -23,29 +24,6 @@ public:
     volatile long m_uiRefCount;  // 08
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class TESObjectREFR;
 

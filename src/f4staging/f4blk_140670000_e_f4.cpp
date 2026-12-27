@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x14067e8b0
 namespace f4m_14067e8b0 {
@@ -15,18 +16,7 @@ namespace f4m_14067e8b0 {
 // reverse order of declaration (spCharGenMorphs, hTri, spModel, spModelRoot).
 
 // Reference-counted pointer to a NiRefObject-derived object.
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    T* m_pObject;   // 0x0
-};
 
 struct BSIntrusiveRefCounted
 {
@@ -352,26 +342,6 @@ LAB_14067ee87:
 
 // @f4 0x14067ef30
 namespace f4m_14067ef30 {
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            T* old = m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefManager = BSTSmartPointerIntrusiveRefCount>

@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <cstdint>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x141b9a040
 namespace f4m_141b9a040 {
@@ -138,62 +139,7 @@ class NiAVObject : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* p = 0) : object(p)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-    bool operator==(const NiPointer& other) const { return object == other.object; }
-    bool operator!=(const NiPointer& other) const { return object != other.object; }
 
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* old = object;
-        T* newObject = other.object;
-        if (old != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            object = newObject;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* other)
-    {
-        T* old = object;
-        if (old != other) {
-            if (other) {
-                other->IncRefCount();
-            }
-            object = other;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -283,16 +229,6 @@ namespace f4m_141b9a220 {
 class NiAVObject : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T> class NiTNewInterface;
 

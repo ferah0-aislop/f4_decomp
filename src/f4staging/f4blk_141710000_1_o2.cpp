@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x141711150
 namespace f4m_141711150 {
@@ -939,28 +940,6 @@ public:
     volatile long m_uiRefCount;   // 30
 };
 
-// src: PC_PDB_2019 (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        T* pObject = ptr.m_pObject;
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019
 struct SubgraphHandle

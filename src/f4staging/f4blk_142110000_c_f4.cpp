@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x14211c040
 namespace f4m_14211c040 {
@@ -183,22 +184,6 @@ public:
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 class NiNode : public NiRefObject {};
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  T *m_pObject;
-};
 class NiColorA {
 public:
   NiColorA() : r(0), g(0), b(0), a(0) {}
@@ -345,18 +330,6 @@ class NiNode : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 struct NiColorA
 {

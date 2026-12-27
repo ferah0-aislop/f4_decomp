@@ -1,9 +1,11 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 namespace DirectX {
     typedef __m128 XMVECTOR;
     typedef const XMVECTOR FXMVECTOR;
@@ -164,25 +166,6 @@ public:
     T0 Flags;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject
 {

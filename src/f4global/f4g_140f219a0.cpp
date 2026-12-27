@@ -1,11 +1,13 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 // src: PC_PDB_2019 0x140f219a0
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "Actor.h"
 #include "AIProcess.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 extern NiPoint3 DAT_143797f00;
 class BSNavmeshInfo;
@@ -380,18 +382,6 @@ float FUN_140d872f0(const Actor* apActor, bool a, bool b);
 float FUN_140d87570(const Actor* apActor);
 float FUN_140d875a0(const Actor* apActor);
 float FUN_140d875d0(const Actor* apActor);
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 bool FUN_140e0f3d0(const Actor* apActor, NiPointer<Actor>& arRider);
 void FUN_140d89690(Actor* apActor, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* aphOut);
 BSPathingLockData* FUN_140779cf0(void* apMemory, const unsigned int* aphRef, bool abAllActors);

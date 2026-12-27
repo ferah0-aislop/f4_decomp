@@ -1,6 +1,8 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <functional>
+#include "NiPointer.h"
 
 class ScrapHeap
 {
@@ -422,20 +424,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct TESActiveEffectApplyRemoveEvent
 {

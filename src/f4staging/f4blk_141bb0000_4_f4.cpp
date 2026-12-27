@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141bb4190
 namespace f4m_141bb4190 {
@@ -49,7 +50,6 @@ public:
     float m_fScale;
 };
 
-template <class T> class NiPointer;
 
 class BSDynamicTriShape;
 class BSFadeNode;
@@ -270,70 +270,6 @@ public:
     unsigned char unknown120[0x20];
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<NiAVObject>: the constructors, the destructor,
-// the two assignments, the conversion, the dereference, Acquire and Release with their parameter, the member,
-// the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T>& arPtr);
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer();
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer<T>& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer<T>& operator=(const NiPointer<T>& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const;
-    T* operator->() const;
-    T& operator*() const;
-    bool operator==(T* apObject) const;
-    bool operator==(const NiPointer<T>& arPtr) const;
-    T* getPtr() const;
-
-    static T* MoveConstructHelper(NiPointer<T>&& arPtr);
-    void MoveAssignHelper(NiPointer<T>&& arPtr);
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class BSFlattenedBoneSmartRef;
 

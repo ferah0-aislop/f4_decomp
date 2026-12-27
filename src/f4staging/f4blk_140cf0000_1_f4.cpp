@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140cf1130
 namespace f4m_140cf1130 {
@@ -15,26 +16,6 @@ struct AutoMemContext
 	int iOld;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* pObject = 0) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(const NiPointer& rhs)
-	{
-		if (m_pObject != rhs.m_pObject)
-		{
-			T* pOld = m_pObject;
-			T* pNew = rhs.m_pObject;
-			if (pNew) pNew->IncRefCount();
-			m_pObject = pNew;
-			if (pOld) pOld->DecRefCount();
-		}
-		return *this;
-	}
-	T* m_pObject;
-};
 
 class NiTexture : public NiRefObject {};
 

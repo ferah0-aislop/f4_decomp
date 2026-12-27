@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x140e1c390
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -39,14 +41,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 class EquippedItemData : public NiRefObject {};
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() {
-        T* object = m_pObject;
-        if (object) object->DecRefCount();
-    }
-};
 class EquippedItem {
 public:
     BGSObjectInstance Item;

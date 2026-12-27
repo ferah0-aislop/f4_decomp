@@ -7,6 +7,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140d2a020
 namespace f4m_140d2a020 {
@@ -434,56 +435,6 @@ class NiAVObject : public NiObjectNET
 {
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, the assignments, Acquire, Release and
-// their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(Acquire(apObject)) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    operator T*() const { return m_pObject; }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 
 // src: PDB 1.10.155 (base)
@@ -852,19 +803,6 @@ class BSCloneReserver : public NiRefObject
 {
 };
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 struct BSTObjectArenaHeapAlloc;
 
@@ -932,19 +870,6 @@ class BSTempEffect : public NiRefObject
 {
 };
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 struct BSTObjectArenaHeapAlloc;
 
@@ -1012,19 +937,6 @@ class NiAVObject : public NiRefObject
 {
 };
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 struct BSTObjectArenaHeapAlloc;
 

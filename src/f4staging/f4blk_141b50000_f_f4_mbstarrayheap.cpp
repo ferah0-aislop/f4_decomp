@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141b50000_f_f4_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x141b5f8e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -14,13 +16,6 @@ namespace f4m_141b5f8e0 {
 
 class Archive;
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // The heap allocator's buffer accessors, which BSTArray.h declares, with the bodies of the game's own copies
 // (0x140011fe0, 0x1400248f0); the game's code inlines them.// src: PDB 1.10.155 (member, the constructors and the destructor with their parameters); the copy constructor

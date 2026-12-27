@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <limits.h>
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x140496060
 namespace f4m_140496060 {
@@ -582,16 +583,6 @@ public:
     static bool IsLargeRef(TESObjectREFR* apRef) throw();
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer(T* apObject) : m_pObject(apObject) {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 namespace TESObjectREFR_Events {
 void SendActorLocationChange(const NiPointer<TESObjectREFR>& ahRef, BGSLocation* apOldLoc, BGSLocation* apNewLoc) throw();

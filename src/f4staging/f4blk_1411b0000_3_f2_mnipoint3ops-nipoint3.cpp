@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSTSingletonSDM.h"
+#include "NiPointer.h"
 
 // @f4 0x1411b3980
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -27,14 +29,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 class ActorStance
 {

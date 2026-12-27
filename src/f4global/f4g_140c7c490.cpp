@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -206,48 +207,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer, the
-// dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-    bool operator!=(T* apObject) const { return m_pObject != apObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low ten bits
 // of the count are the references, the bits from eleven up the object's handle entry; a private stand-in because the

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140dc0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AIProcess.h"
 #include "Actor.h"
@@ -7,6 +8,7 @@
 #include <DirectXMath.h>
 #include "BSTArray.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140dc55c0
 namespace f4m_140dc55c0 {
@@ -496,11 +498,6 @@ bool Actor::IsUndead_140dc5cd0()
 
 // @f4 0x140dc5d10
 namespace f4m_140dc5d10 {
-template <class T> struct NiPointer
-{
-	operator T*() const { return m_pObject; }
-	T* m_pObject;
-};
 
 struct Object;
 struct Type1_300;
@@ -541,11 +538,6 @@ void FUN_140dc5d10(Object* apThis, float afArg1)
 
 // @f4 0x140dc5d40
 namespace f4m_140dc5d40 {
-template <class T> struct NiPointer
-{
-	operator T*() const { return m_pObject; }
-	T* m_pObject;
-};
 
 struct Object;
 struct Type1_300;
@@ -587,11 +579,6 @@ void FUN_140dc5d40(Object* apThis, float afArg1)
 
 // @f4 0x140dc5d70
 namespace f4m_140dc5d70 {
-template <class T> struct NiPointer
-{
-	operator T*() const { return m_pObject; }
-	T* m_pObject;
-};
 
 struct Object;
 struct Type1_300;
@@ -633,11 +620,6 @@ void FUN_140dc5d70(Object* apThis, float afArg1)
 
 // @f4 0x140dc5da0
 namespace f4m_140dc5da0 {
-template <class T> struct NiPointer
-{
-	operator T*() const { return m_pObject; }
-	T* m_pObject;
-};
 
 struct Object;
 struct Type1_300;
@@ -679,11 +661,6 @@ void FUN_140dc5da0(Object* apThis, float afArg1)
 
 // @f4 0x140dc5dd0
 namespace f4m_140dc5dd0 {
-template <class T> struct NiPointer
-{
-	operator T*() const { return m_pObject; }
-	T* m_pObject;
-};
 
 struct Object;
 struct Type1_300;

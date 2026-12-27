@@ -4,6 +4,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
 #include "BSTSmartPointer_MovementControllerNPC_BSTSmartPointerIntrusiv_ceab66.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x1411f9c80 (function name, parameter names, local names)
 // src: PC_PDB_2019 (class, base, member, method and parameter names, layouts and slots)
@@ -57,39 +58,6 @@ class BSPointerHandle : public Untyped
 {
 };
 
-// src: PDB 1.10.155 (the member, the constructor, the destructor, operator= and its parameter, the conversion and
-// operator->); a private stand-in until include/ has it
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 
 

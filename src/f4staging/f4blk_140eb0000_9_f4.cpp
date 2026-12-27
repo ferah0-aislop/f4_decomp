@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140eb9ff0
 #pragma push_macro("SLOT")
@@ -96,22 +97,6 @@ public:
     }
 };
 
-template <class T> class NiPointer {
-public:
-    explicit NiPointer(T* object) : pointer(object)
-    {
-        if (pointer)
-            pointer->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (pointer)
-            pointer->DecRefCount();
-    }
-
-private:
-    T* pointer;
-};
 
 #define SLOT(n) virtual void Unmodeled##n();
 #define SLOTS_2(n) SLOT(n##a) SLOT(n##b)

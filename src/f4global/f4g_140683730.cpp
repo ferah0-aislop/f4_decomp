@@ -1,7 +1,9 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 class ScrapHeap {
 public:
@@ -70,22 +72,6 @@ public:
 class BSGeometry;
 class NiNode;
 
-// src: PC_PDB_2019 NiPointer (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 NiAVObject (only the virtual slots this function calls)
 class NiAVObject : public NiRefObject

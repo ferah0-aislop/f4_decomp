@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140830000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x14083b040
 namespace f4m_14083b040 {
@@ -341,26 +343,7 @@ public:
 };
 
 // A counted pointer to a reference.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        T* pPrevious = m_pObject;
-        if (pPrevious != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pPrevious)
-                pPrevious->DecRefCount();
-        }
-        return *this;
-    }
 
-    T* m_pObject;
-};
 
 class TESModel
 {
@@ -1035,15 +1018,6 @@ class ImageSpaceModifierInstanceForm;
 class NiNode;
 class TESObjectREFR;
 
-// src: PC_PDB_2019 0x14083bb00
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return object; }
-
-private:
-    T* object; // src: reasoned name for the stored pointer
-};
 
 // src: reasoned name for the path's embedded camera-shot list
 class BGSCameraPath {

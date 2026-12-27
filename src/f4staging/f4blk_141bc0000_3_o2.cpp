@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141bc0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x141bc3090
 namespace f4m_141bc3090 {
@@ -189,15 +191,6 @@ namespace BSGraphics
 // The renderer singleton.  src: PC_PDB_2019 (BSGraphics::Renderer)
 extern BSGraphics::Renderer DAT_1461e0900;
 
-// src: PC_PDB_2019 (NiPointer<T>, construction only)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSGeometry), the fields this constructor sets
 class BSGeometry

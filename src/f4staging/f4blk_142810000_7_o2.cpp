@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x142817040
 namespace f4m_142817040 {
@@ -177,20 +178,7 @@ class BSLight : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>
 struct BSLightNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -850,16 +838,6 @@ private:
     long refCount;
 };
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class BSDeferredDecal {
 public:
@@ -923,18 +901,7 @@ class BSLight : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>
 struct NiPointerBSLightArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1088,19 +1055,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A BSTArray of counted pointers.
 struct PointerArray_142817f50 : public BSTArrayHeapAllocator, public BSTArrayBase

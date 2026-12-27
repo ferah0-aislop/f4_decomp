@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141c40000_3_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141c43010
 namespace f4m_141c43010 {
@@ -280,13 +282,6 @@ public:
 
 class NiObjectNET;
 
-template <class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiRotData : public NiObject
 {
@@ -442,41 +437,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// src: PDB 1.10.155 (member, the assignment, Acquire, Release and their parameters); the assignment takes the new
-// object, stores it, then releases the old one, as the game does
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(previous);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (base)
 // src: PDB 1.10.155 (member, KeyType)

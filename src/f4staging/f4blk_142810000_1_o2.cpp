@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142810000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSNonReentrantSpinLock.h"
@@ -13,6 +14,7 @@
 #include "BSTArray.h"
 #include <type_traits>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x142811510
 namespace f4m_142811510 {
@@ -24,11 +26,6 @@ namespace BSDeferredDecal {
 class BSDFDecal;
 }
 
-// src: modding community (NiPointer layout)
-template <class T>
-class NiPointer {
-    T* m_pObject;
-};
 
 // src: modding community (scene object layouts)
 class NiObjectNET : public NiObject {
@@ -253,16 +250,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiLight;
 

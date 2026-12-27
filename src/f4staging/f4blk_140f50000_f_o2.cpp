@@ -8,6 +8,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140f5f020
 namespace f4m_140f5f020 {
@@ -104,18 +105,7 @@ class DetectionListener : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>
 struct NiPointerDetectionListenerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -151,12 +141,7 @@ namespace f4m_140f5f220 {
 class DetectionListener;
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    T* object;
-};
+
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -274,19 +259,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A BSTArray of counted pointers.
 struct PointerArray_140f5f350 : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -550,20 +522,7 @@ public:
 };
 
 // A counted reference to an engine object.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* pObject) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& rhs) : m_pObject(rhs.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* operator->() const { return m_pObject; }
-    T* get() const { return m_pObject; }
 
-private:
-    T* m_pObject;
-};
 
 // The reference-counted base of the detection objects.
 class NiRefObject
@@ -836,14 +795,7 @@ void FUN_140f5fb20(void)
 // @f4 0x140f5ff40
 namespace f4m_140f5ff40 {
 // Reference-counted pointer to a NiRefObject.
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
 
-    T* m_pObject;   // 0x0
-};
 
 namespace Detection
 {

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1400e0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1400eb000
 namespace f4m_1400eb000 {
@@ -238,19 +240,6 @@ void* CopyPairWithMetadata(void* destination, const void* source)
 
 // @f4 0x1400eb450
 namespace f4m_1400eb450 {
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
@@ -299,17 +288,17 @@ struct LazyObjectOwnereb450
 // Returns the object, creating it on first use from the game's memory manager (set up first if needed).
 NiPointer<RefObjectCountAt30>& LazyObjectOwnereb450::FUN_1400eb450()
 {
-	if (!m_object.m_object) {
+	if (!m_object.m_pObject) {
 		if (DAT_1438cce00 != 2)
 			FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
 		void* memory = DAT_1438cc980.Allocate(0xd0, 0, false);
 		RefObjectCountAt30* object = memory ? FUN_141c97a50(memory, m_value, m_pointer) : 0;
-		RefObjectCountAt30* old = m_object.m_object;
+		RefObjectCountAt30* old = m_object.m_pObject;
 		if (object != old) {
 			if (object) {
 				_InterlockedIncrement(&object->m_refCount);
 			}
-			m_object.m_object = object;
+			m_object.m_pObject = object;
 			if (old) {
 				old->DecRefCount();
 			}
@@ -321,19 +310,6 @@ NiPointer<RefObjectCountAt30>& LazyObjectOwnereb450::FUN_1400eb450()
 
 // @f4 0x1400eb500
 namespace f4m_1400eb500 {
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
@@ -382,17 +358,17 @@ struct LazyObjectOwnereb500
 // Returns the object, creating it on first use from the game's memory manager (set up first if needed).
 NiPointer<RefObjectCountAt30>& LazyObjectOwnereb500::FUN_1400eb500()
 {
-	if (!m_object.m_object) {
+	if (!m_object.m_pObject) {
 		if (DAT_1438cce00 != 2)
 			FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
 		void* memory = DAT_1438cc980.Allocate(0xe0, 0, false);
 		RefObjectCountAt30* object = memory ? FUN_1414a6f20(memory, m_value, m_pointer) : 0;
-		RefObjectCountAt30* old = m_object.m_object;
+		RefObjectCountAt30* old = m_object.m_pObject;
 		if (object != old) {
 			if (object) {
 				_InterlockedIncrement(&object->m_refCount);
 			}
-			m_object.m_object = object;
+			m_object.m_pObject = object;
 			if (old) {
 				old->DecRefCount();
 			}

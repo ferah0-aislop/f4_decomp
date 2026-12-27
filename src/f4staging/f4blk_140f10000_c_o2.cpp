@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f10000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x140f1c030
 namespace f4m_140f1c030 {
@@ -481,15 +483,6 @@ class Actor : public TESObjectREFR
 
 class HandleManager;
 
-// src: PC_PDB_2019 (NiPointer<T>; released explicitly here)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 // src: symbol map (BSPointerHandleManagerInterface<T, HandleManager>)
 template <class T, class Manager>

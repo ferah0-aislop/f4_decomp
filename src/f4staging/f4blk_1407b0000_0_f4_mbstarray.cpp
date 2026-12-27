@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x1407b0670
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,41 +24,6 @@ public:
     unsigned int previous;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    // Q14: the game stores the pointer both before and after taking the reference
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        Assign(arOther.m_pObject);
-    }
-    void Assign(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        m_pObject = apObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pPrevious = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pPrevious)
-                pPrevious->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

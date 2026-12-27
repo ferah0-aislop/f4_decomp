@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141ba0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "NiPointer.h"
 
 
 // @f4 0x141bafc20
@@ -96,15 +98,6 @@ public:
     bool keepDirtyFlags;
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : pointer(nullptr) {}
-    ~NiPointer();
-    T* Get() const { return pointer; }
-
-private:
-    T* pointer;
-};
 
 class NiGeometryData : public NiObject {
 public:

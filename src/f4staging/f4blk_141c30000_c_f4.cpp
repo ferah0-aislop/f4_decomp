@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141c3c050
 namespace f4m_141c3c050 {
@@ -20,29 +21,6 @@ public:
 	void DecRefCount() { unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount); if (!uiCount) DeleteThis(); }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(const NiPointer& arPtr)
-	{
-		T* pOld = m_pObject;
-		T* pNew = arPtr.m_pObject;
-		if (pOld != pNew)
-		{
-			if (pNew)
-				pNew->IncRefCount();
-			m_pObject = pNew;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	T* m_pObject;
-};
 
 template <class TKEY, class TVAL>
 class NiTMapItem

@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -128,67 +129,6 @@ public:
     unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-// src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignments from a pointer and
-// from a NiPointer, the conversion, the dereference, getPtr and the comparisons)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TObject* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (this != &arPtr)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject& operator*() const { return *m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator==(TObject* apObject) const { return m_pObject == apObject; }
-    bool operator!=(TObject* apObject) const { return m_pObject != apObject; }
-    bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-    bool operator!=(const NiPointer& arPtr) const { return m_pObject != arPtr.m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
 template <class TUntyped>

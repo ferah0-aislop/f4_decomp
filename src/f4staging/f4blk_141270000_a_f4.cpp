@@ -9,6 +9,7 @@
 #include <math.h>
 #include <new>
 #include <stdlib.h>
+#include "NiPointer.h"
 
 // @f4 0x14127ae00
 namespace f4m_14127ae00 {
@@ -140,42 +141,6 @@ public:
     virtual void DetachChild(NiAVObject* apChild);
 };
 
-// src: PDB 1.10.155 (member, the conversion, operator->, operator*, operator=, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    // takes a reference to the new object before it lets go of the old one
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(previous);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the array's layout: the allocator's block, then the element count; operator[])
 template <class T, class Storage>

@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "Workshop_WorkshopMenuNode.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 class BSFadeNode;
 class NiRTTI;
@@ -36,32 +37,6 @@ public:
 };
 extern bool DAT_1438c4e44, DAT_1438c4e45, DAT_1438c4e46;
 extern unsigned DAT_1467219a4;
-template <class T> class NiPointer {
-public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
-    NiPointer(const NiPointer &rhs) : ptr(rhs.ptr) {
-        T *p = rhs.ptr;
-        if (p)
-            p->IncRefCount();
-        ptr = p;
-    }
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-    NiPointer &operator=(T *p) {
-        if (ptr != p) {
-            T *old = ptr;
-            if (p)
-                p->IncRefCount();
-            ptr = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-};
 // The created-form check takes the form itself.
 extern bool FUN_140153cc0(const TESForm *);
 class TESBoundObject : public TESForm {};
@@ -204,13 +179,13 @@ protected:
 // src: PC_PDB_2019 0x140bf4fc0
 void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
     NiPointer<NiAVObject> spnewModel;
-    TESBoundObject *object = spLoadTaskA[uiIndex].first.ptr->pFormToLoad;
-    TESObjectREFR *ref = spLoadTaskA[uiIndex].first.ptr->pTempRef;
+    TESBoundObject *object = spLoadTaskA[uiIndex].first.m_pObject->pFormToLoad;
+    TESObjectREFR *ref = spLoadTaskA[uiIndex].first.m_pObject->pTempRef;
     ReferenceTable(ref)->SetObjectReference(ref, object);
     NiAVObject *model = ReferenceTable(ref)->Load3D(ref, false);
     spnewModel = model ? static_cast<NiAVObject *>(model->Clone()) : 0;
-    if (spnewModel.ptr) {
-        BSFadeNode *fade = spnewModel.ptr->IsFadeNode();
+    if (spnewModel.m_pObject) {
+        BSFadeNode *fade = spnewModel.m_pObject->IsFadeNode();
         if (fade) {
             fade->m_uFlags |= 0x8000;
             fade->fCurrentFade = 1.0f;
@@ -224,10 +199,10 @@ void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
         if (base) {
             BGSModelMaterialSwap *swap = base->methods->asMaterialSwap(base);
             if (swap)
-                swap->SwapMaterials(spnewModel.ptr);
+                swap->SwapMaterials(spnewModel.m_pObject);
         }
         unsigned next = DisplayItemModelsA.size;
-        unsigned itemID = spLoadTaskA[uiIndex].first.ptr->uiUniqueIndex;
+        unsigned itemID = spLoadTaskA[uiIndex].first.m_pObject->uiUniqueIndex;
         unsigned short itemRow = static_cast<unsigned short>(spLoadTaskA[uiIndex].second.x);
         unsigned short itemIndex = static_cast<unsigned short>(spLoadTaskA[uiIndex].second.z);
         unsigned short itemColumn = static_cast<unsigned short>(spLoadTaskA[uiIndex].second.y);
@@ -235,7 +210,7 @@ void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
             DisplayItemModel(object, object, spnewModel, 1.0f, itemID, itemColumn, itemIndex, itemRow), ref);
         FUN_140bff920(&DisplayItemModelsA, item);
         DisplayItemModel &added = DisplayItemModelsA[next].first;
-        NiAVObject *node = added.spModel.ptr;
+        NiAVObject *node = added.spModel.m_pObject;
         NiUpdateData updateData;
         unsigned row = added.row, column = added.column;
         bool moving = fabsf(UpDownGlassAnimationInterpolator.end) > 0.01f;
@@ -254,7 +229,7 @@ void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
             if (DAT_1458e0850.FindLocation(DisplayItemModelsA[next].first.uniqueIndex, row, column) &&
                 Workshop::GetAvailableCount(total, row, column) && total <= 0u)
                 alpha = DAT_1437835c0;
-            nsWorkshopMenu::Fade3D(DisplayItemModelsA[next].first.spModel.ptr, alpha);
+            nsWorkshopMenu::Fade3D(DisplayItemModelsA[next].first.spModel.m_pObject, alpha);
         }
         FUN_141ba3be0(spDisplayGeometry->spDisplay3DRoot, updateData);
     } else {

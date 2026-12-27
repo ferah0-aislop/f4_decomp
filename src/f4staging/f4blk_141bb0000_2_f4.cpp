@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141bb0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <new>
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141bb2e20
 namespace f4m_141bb2e20 {
@@ -83,12 +85,6 @@ public:
     BSTArrayBase base;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    T* pObject;
-};
 
 class NiAVObject;
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};

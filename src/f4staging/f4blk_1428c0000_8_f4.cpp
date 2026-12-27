@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1428c8150
 namespace f4m_1428c8150 {
@@ -141,27 +142,6 @@ private:
 class BSGeometry : public NiRefObject {};
 class BSTriShape : public BSGeometry {};
 
-// src: RTTI and the temporary geometry reference.
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pointer) : object(pointer)
-    {
-        if (pointer)
-            pointer->IncRefCount();
-    }
-
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-    operator T*() const { return object; }
-
-private:
-    T* object;
-};
 
 // src: RTTI and the image-space effect array constructors.
 template <class T>

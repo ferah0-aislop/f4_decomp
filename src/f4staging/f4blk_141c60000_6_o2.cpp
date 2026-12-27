@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141c60000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x141c66140
 namespace f4m_141c66140 {
@@ -60,12 +62,6 @@ protected:
 
 class NiAVObject;
 class NiNode;
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
 template <class T> class NiTObjectArray;
 
 // src: PC_PDB_2019 (NiTArray: a growable array; m_usESize counts the used slots)
@@ -195,11 +191,6 @@ class NiAVObject;
 class NiMeshPSysData;
 class NiStream;
 
-template <class T>
-class NiPointer {
-public:
-    T* object;
-};
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;

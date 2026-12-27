@@ -21,6 +21,7 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140012c70
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -57,29 +58,6 @@ enum PACK_TARG_TYPE : int
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-protected:
-    T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-    void Release(T* apObject) { if (apObject) apObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 template <class HandleType> class BSPointerHandleManager;
 template <> class BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140210000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1402103f0
 namespace f4m_1402103f0 {
@@ -167,14 +169,6 @@ inline bool CanClampActor(const TESObjectREFR* apRef) {
     return Workshop::IsMannequin(apRef);
 }
 
-template <class T>
-struct NiPointer {
-    T* m_pObject;
-
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 struct WorkshopValueVisitor {
     NiPointer<TESObjectREFR>& rpSource;

@@ -1,6 +1,7 @@
 // src: PC_PDB_2019 0x1409ec7c0
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -10,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 class ActorValueInfo;
 class BSExtraData;
@@ -25,15 +27,7 @@ template <class T1, class T2> struct BSTTuple { T1 first; T2 second; };
 typedef BSTTuple<const BGSMod::Attachment::Mod*, unsigned char> ModAndIndex;
 
 // The engine's intrusive smart pointer.
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
+
 
 template <class T, class M> class BSPointerHandleManagerInterface
 {

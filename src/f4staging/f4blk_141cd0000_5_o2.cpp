@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141cd0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141cd5100
 namespace f4m_141cd5100 {
@@ -877,12 +879,6 @@ public:
     volatile long refCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* object;
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -908,17 +904,17 @@ void BSParticleSystemManager::DetachChild(NiAVObject* pkChild, NiPointer<NiAVObj
     FUN_141b109b0(&DAT_14609a038);
 
     NiPointer<NiAVObject> spChild;
-    spChild.object = 0;
+    spChild.m_pObject = 0;
     NiNode::DetachChild(pkChild, spChild);
 
-    NiAVObject* oldObject = aspAVObject.object;
-    NiAVObject* newObject = spChild.object;
+    NiAVObject* oldObject = aspAVObject.m_pObject;
+    NiAVObject* newObject = spChild.m_pObject;
     if (oldObject != newObject)
     {
         NiAVObject* retained = newObject;
         if (newObject)
             _InterlockedIncrement(&newObject->refCount);
-        aspAVObject.object = retained;
+        aspAVObject.m_pObject = retained;
         if (oldObject)
         {
             long count0 = _InterlockedDecrement(&oldObject->refCount);
@@ -927,7 +923,7 @@ void BSParticleSystemManager::DetachChild(NiAVObject* pkChild, NiPointer<NiAVObj
         }
     }
 
-    NiAVObject* local = spChild.object;
+    NiAVObject* local = spChild.m_pObject;
     if (local)
     {
         if (_InterlockedDecrement(&local->refCount) == 0)
@@ -993,18 +989,6 @@ public:
 class NiAVObject : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 struct NodeHolder {
     NiAVObject* m_pObject;

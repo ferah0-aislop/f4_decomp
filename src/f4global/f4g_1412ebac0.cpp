@@ -1,9 +1,11 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <utility>
 #include <type_traits>
+#include "NiPointer.h"
 
 // the per-thread memory context id
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
@@ -57,15 +59,6 @@ public:
     uint8_t cFormType;        // +0x1a
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct BGSRadiationDamageEvent;
 

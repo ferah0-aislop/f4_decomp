@@ -14,6 +14,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140eb6050
 namespace f4m_140eb6050 {
@@ -118,49 +119,6 @@ public:
     unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-// src: PDB 1.10.155 (member, the default, pointer and copy constructors, the destructor, the assignment from a pointer, the
-// dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TObject* apObject) : m_pObject(apObject) { Acquire(apObject); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class template: its member, IsBitwiseNull, QIndex and QAge)
 template <int iIndexBits, int iAgeBits>
@@ -588,48 +546,6 @@ public:
     unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-// src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer, the
-// dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class template: its member, IsBitwiseNull, QIndex and QAge)
 template <int iIndexBits, int iAgeBits>

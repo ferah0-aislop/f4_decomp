@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x14284b470
 namespace f4m_14284b470 {
@@ -264,19 +265,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // A holder whose reference-counted pointer sits at +0.
@@ -291,16 +279,16 @@ struct PointerHolder
 // drops the reference, clears the pointer and runs the pointer's destructor).
 void PointerHolder::FUN_14284b870()
 {
-	NiRefObject* object = m_object.m_object;
+	NiRefObject* object = m_object.m_pObject;
 	if (object) {
 		object->DecRefCount();
-		object = m_object.m_object;
+		object = m_object.m_pObject;
 		if (object) {
-			m_object.m_object = 0;
+			m_object.m_pObject = 0;
 			object->DecRefCount();
 		}
 	}
-	object = m_object.m_object;
+	object = m_object.m_pObject;
 	if (object) {
 		object->DecRefCount();
 	}
@@ -328,19 +316,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // An owner of two reference-counted pointers, at +0 and +0x10.
@@ -357,29 +332,29 @@ struct PointerPairOwner
 // held, then released once more (the same steps as FUN_14284b870 on each).
 void PointerPairOwner::FUN_14284b8d0()
 {
-	NiRefObject* object = m_second.m_object;
+	NiRefObject* object = m_second.m_pObject;
 	if (object) {
 		object->DecRefCount();
-		object = m_second.m_object;
+		object = m_second.m_pObject;
 		if (object) {
-			m_second.m_object = 0;
+			m_second.m_pObject = 0;
 			object->DecRefCount();
 		}
 	}
-	object = m_second.m_object;
+	object = m_second.m_pObject;
 	if (object) {
 		object->DecRefCount();
 	}
-	object = m_first.m_object;
+	object = m_first.m_pObject;
 	if (object) {
 		object->DecRefCount();
-		object = m_first.m_object;
+		object = m_first.m_pObject;
 		if (object) {
-			m_first.m_object = 0;
+			m_first.m_pObject = 0;
 			object->DecRefCount();
 		}
 	}
-	object = m_first.m_object;
+	object = m_first.m_pObject;
 	if (object) {
 		object->DecRefCount();
 	}
@@ -494,62 +469,7 @@ class NiNode : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* p = 0) : object(p)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-    bool operator==(const NiPointer& other) const { return object == other.object; }
-    bool operator!=(const NiPointer& other) const { return object != other.object; }
 
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* old = object;
-        T* newObject = other.object;
-        if (old != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            object = newObject;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* other)
-    {
-        T* old = object;
-        if (old != other) {
-            if (other) {
-                other->IncRefCount();
-            }
-            object = other;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
 template <class T>

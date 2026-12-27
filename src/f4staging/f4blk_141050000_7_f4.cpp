@@ -6,10 +6,10 @@
 #include "BSPointerHandle.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x141057170
 namespace f4m_141057170 {
-template <class T> class NiPointer { public: T *ptr; };
 template <> class NiPointer<Actor> {
   typedef Actor T;
 
@@ -177,7 +177,7 @@ bool CombatMagicCasterDisarm::CheckStartCast(
     if (sptarget && FUN_140d8fc20(sptarget)) {
       ActorRef spattacker(apCombatController->Attacker());
       if (CheckCost(apCombatController) &&
-          CheckTargetValid(apCombatController, sptarget, spMagicItem.ptr)) {
+          CheckTargetValid(apCombatController, sptarget, spMagicItem.m_pObject)) {
         float attackRange = FUN_1410b83e0(sptarget, spattacker);
         float reach = DAT_1437220b8;
         if (CombatUtilities::CheckRange(spattacker, sptarget) <
@@ -229,34 +229,6 @@ public:
     long uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount(); 
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pold = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pold)
-                pold->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESForm {
 public:
@@ -466,32 +438,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {

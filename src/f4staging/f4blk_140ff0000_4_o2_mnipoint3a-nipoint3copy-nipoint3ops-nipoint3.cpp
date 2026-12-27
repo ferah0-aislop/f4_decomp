@@ -4,9 +4,11 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "Actor.h"
 #include "AITimer.h"
+#include "NiPointer.h"
 
 // @f4 0x140ff4f10
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -41,14 +43,6 @@ public:
 
 class CombatTargetPtrProxy : public CombatHandlePtrProxy<Actor>, public CombatHandlePtrProxy<TESObjectREFR> {};
 
-template<class T> class NiPointer {
-public:
-  T *m_pObject;
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->BSHandleRefObject::DecRefCount();
-  }
-};
 
 template<class T> class CombatHandlePtr {
 public:

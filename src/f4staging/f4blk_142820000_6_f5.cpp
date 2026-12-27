@@ -4,6 +4,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSNonReentrantSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x142826350
 namespace f4m_142826350 {
@@ -46,19 +47,6 @@ struct BSIntrusiveRefCounted
     unsigned int uiRefCount;
 };
 
-// src: PDB 1.10.155 (class template and member)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer();
-    NiPointer(T* apObject);
-    NiPointer(const NiPointer<T>& arPtr);
-    ~NiPointer();
-    NiPointer<T>& operator=(const NiPointer<T>& arPtr);
-
-    T* m_pObject;
-};
 
 namespace BSTextureDB
 {

@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x14116f0f0
 namespace f4m_14116f0f0 {
@@ -41,27 +42,6 @@ public:
     if (!_InterlockedDecrement(&refCount))
       DeleteThis();
   }
-};
-template <class T> class NiPointer {
-public:
-  NiPointer() throw() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  T *operator->() const throw() { return m_pObject; }
-  T *m_pObject;
 };
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
@@ -269,34 +249,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 class NiPoint3
 {
@@ -1068,34 +1020,6 @@ public:
     unsigned int uiFlags;  // +0x43C in the full Actor layout
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -1859,34 +1783,6 @@ public:
     unsigned int uiFlags;  // +0x43C in the full Actor layout
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle

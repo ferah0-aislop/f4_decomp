@@ -1,8 +1,10 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 namespace DirectX
 {
@@ -56,12 +58,6 @@ namespace DirectX
     inline XMVECTOR XMVectorAdd(FXMVECTOR V1, FXMVECTOR V2) { return _mm_add_ps(V1, V2); }
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class BSGeometry;
 class BSMultiIndexTriShape;

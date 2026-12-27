@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140e2d800
 namespace f4m_140e2d800 {
@@ -29,30 +30,6 @@ public:
     uint32_t GetHandleIndex() const { return (uint32_t)m_uiRefCount >> 11; }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pold = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pold)
-                pold->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESForm
 {

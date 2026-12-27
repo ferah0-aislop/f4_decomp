@@ -8,6 +8,7 @@
 #include "NiPointer_NiTexture.h"
 #include "MemoryManager.h"
 #include <emmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140187a00
 namespace f4m_140187a00 {
@@ -26,21 +27,6 @@ public:
 };
 extern TESForm *FUN_140152c90(unsigned);
 extern bool BSLoadGameAVObject(BGSLoadGameBuffer *, NiAVObject *&, bool, bool);
-template<class T> class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer(T *p = 0) : m_pObject(p) { if (p) p->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    void operator=(T *p) {
-        T *old = m_pObject;
-        if (old != p) {
-            if (p) p->IncRefCount();
-            m_pObject = p;
-            if (old) old->DecRefCount();
-        }
-    }
-    T *operator->() const { return m_pObject; }
-};
 
 struct BSSafeSleep {
     unsigned uiCount;

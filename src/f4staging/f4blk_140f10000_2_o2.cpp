@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f10000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
@@ -757,9 +758,6 @@ struct SmartPtr_14000ac90 {
     TESObjectREFR* ptr;
 };
 
-template <class T> struct NiPointer {
-    T* ptr;
-};
 
 struct ActorCollector {
     void Collect(Actor* actor);
@@ -820,7 +818,7 @@ __forceinline void ActorCollector::Collect(Actor* actor)
             }
         }
         NiPointer<Actor> pointer;
-        pointer.ptr = actor;
+        pointer.m_pObject = actor;
         actor->handleRefObject.IncRef();
         FUN_140f12780(this->actors, pointer);
         actor->handleRefObject.DecRef();
@@ -845,7 +843,7 @@ __forceinline void ActorCollector::Collect(Actor* actor)
                 }
             }
             NiPointer<Actor> pointer;
-            pointer.ptr = actor;
+            pointer.m_pObject = actor;
             actor->handleRefObject.IncRef();
             FUN_140f12780(this->actors, pointer);
             actor->handleRefObject.DecRef();

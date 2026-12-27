@@ -1,10 +1,12 @@
 // src: PC_PDB_2019 0x140c2df80
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 extern "C" char DAT_1438cc980[];            // the memory manager singleton
 extern "C" unsigned int DAT_1438cce00;      // its initialisation state
@@ -16,17 +18,6 @@ public:
     void Deallocate(void* apMemory);
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 class BSTListScrapAllocator
 {

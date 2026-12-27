@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1428d0000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x1428d0e10
 namespace f4m_1428d0e10 {
@@ -11,7 +13,6 @@ public:
     T* pData;
     unsigned short usMaxSize, usSize, usESize, usGrowBy;
 };
-template<class T> class NiPointer { public: T* pObject; };
 class BSTriShape;
 class NiTexture;
 class ImageSpaceEffect;

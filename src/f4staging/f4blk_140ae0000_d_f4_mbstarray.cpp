@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140ae0000_d_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
 #include "BSReadWriteLock.h"
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x140aed280
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,11 +25,7 @@ public:
 };
 
 // no special members: the game keeps the looked-up pointer in a register with no copy or null store
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-};
+
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -94,7 +92,7 @@ extern bool FUN_14000ab60(uint32_t *handle, NiPointer<TESObjectREFR> *out);
 // Q14: the owning wrapper around a by-value NiPointer is chosen for its register allocation (a struct-typed value)
 struct OwnedRef {
     NiPointer<TESObjectREFR> ref;
-    __forceinline ~OwnedRef() { if (ref.ptr) ref.ptr->DecRefCount(); }
+    __forceinline ~OwnedRef() { if (ref.m_pObject) ref.m_pObject->DecRefCount(); }
 };
 static __forceinline NiPointer<TESObjectREFR> LookupRef(uint32_t &handle)
 {
@@ -120,8 +118,8 @@ void InventoryUserUIInterface::UpdateInventory_Full()
     StackedEntriesA.Clear(true);
     {
         OwnedRef spRef = { LookupRef(hInventoryRef) };
-        if (spRef.ref.ptr) {
-            BGSInventoryList *list = spRef.ref.ptr->pInventoryList;
+        if (spRef.ref.m_pObject) {
+            BGSInventoryList *list = spRef.ref.m_pObject->pInventoryList;
             if (list) {
                 UpdateFullFunctor functor = { &bChanged, this, &sorter };
                 BSAutoReadLock lock(&list->rwLock);

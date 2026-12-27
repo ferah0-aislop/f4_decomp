@@ -1,8 +1,10 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <stdlib.h>
+#include "NiPointer.h"
 
 class NiRTTI;
 class NiBound
@@ -12,11 +14,6 @@ class NiBound
     float m_fRadius;
 };
 class NiLight;
-template <class T> class NiPointer
-{
-  public:
-    T *m_pObject;
-};
 class BSCompoundFrustum;
 class BSPortalGraphEntry;
 class BSCullingProcess

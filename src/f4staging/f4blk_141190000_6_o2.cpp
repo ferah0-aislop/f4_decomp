@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141190000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
@@ -78,19 +79,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Two floats read from a source by FUN_140e8f110 (which then adjusts the first when it is out of range).
 struct FloatPair
@@ -141,12 +129,12 @@ void LoadedObject_141196310::FUN_141196310(void* a_source)
 {
 	FUN_1411b5d50(this, a_source);
 	NiRefObject* object = FUN_14108b190(a_source);
-	NiRefObject* old = m_pointer.m_object;
+	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_pointer.m_object = object;
+		m_pointer.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
@@ -191,19 +179,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct Member08
 {
@@ -225,12 +200,12 @@ struct PointerAndMember_141196d50
 void PointerAndMember_141196d50::FUN_141196d50(void* a_source)
 {
 	NiRefObject* object = FUN_14108b190(a_source);
-	NiRefObject* old = m_pointer.m_object;
+	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_pointer.m_object = object;
+		m_pointer.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}

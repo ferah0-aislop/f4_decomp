@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141180000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x14118b1d0
 namespace f4m_14118b1d0 {
@@ -40,28 +42,6 @@ public:
     long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject) {
-                pObject->IncRefCount();
-            }
-            m_pObject = pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatController;
 

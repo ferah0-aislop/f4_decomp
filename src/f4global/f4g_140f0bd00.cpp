@@ -9,6 +9,7 @@
 #include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "NiPointer.h"
 
 // Files the allocations of its scope under a memory context and restores the previous one at scope exit
 // (as in the verified matches that use it).
@@ -44,35 +45,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    // Takes a reference on the new object before the old one is let go.
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // Iterator bookkeeping shared by the engine's containers (it has a destructor of its own; the brief's verified
 // BSTArray range-loop recipe).

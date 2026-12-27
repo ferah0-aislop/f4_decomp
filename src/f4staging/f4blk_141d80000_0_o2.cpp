@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141d80000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141d80350
 namespace f4m_141d80350 {
@@ -216,12 +218,6 @@ public:
     hknpBSWorld* accessWorld();
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    T* operator->() const { return m_pObject; }
-};
 
 class bhkNPCollisionObjectBase {
 public:
@@ -350,16 +346,6 @@ public:
     const hknpBodyCinfo* FUN_141d83fb0(unsigned int auiIndex) const;
 };
 
-// src: Gamebryo (NiPointer, reduced)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CFilter)
 class CFilter
@@ -409,13 +395,6 @@ template <class T, class Owner> class NiTFlags {
 class bhkNPCollisionObjectBase : public NiCollisionObject {
 protected:
     NiTFlags<unsigned short, bhkNPCollisionObjectBase> flags;
-};
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
 };
 
 struct hknpBodyIdBaseDiscriminant;
@@ -1062,14 +1041,6 @@ public:
     hknpBodyId GetBodyId(unsigned int auiIndex) const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class bhkNPCollisionObject
 {
@@ -1290,14 +1261,6 @@ public:
     hknpBodyId GetBodyId(unsigned int auiIndex) const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class bhkNPCollisionObject
 {

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140eb0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <string.h>
@@ -9,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140eb7140
 namespace f4m_140eb7140 {
@@ -875,12 +877,6 @@ public:
   void Kill();
 };
 class GrenadeProjectile : public Projectile {};
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-
-};
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
@@ -953,7 +949,7 @@ void PlayerCharacter::TrackRune(GrenadeProjectile *apRune) {
       if (hnewRune.value != old.value) {
         NiPointer<Projectile> spoldRune;
         ProjectileManager::GetSmartPointer(old, spoldRune);
-        Projectile *pOldRune = spoldRune.ptr;
+        Projectile *pOldRune = spoldRune.m_pObject;
         if (pOldRune)
           pOldRune->Kill();
         RunesCast[uiSlot] = hnewRune;

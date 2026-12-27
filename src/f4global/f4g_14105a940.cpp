@@ -1,26 +1,8 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "Actor.h"
 #include "BSPointerHandle.h"
+#include "NiPointer.h"
 class HandleManager;
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
-
-  ~NiPointer() throw() {
-    if (ptr)
-      ptr->BSHandleRefObject::DecRefCount();
-  }
-  void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->BSHandleRefObject::IncRefCount();
-      ptr = value;
-      if (old)
-        old->BSHandleRefObject::DecRefCount();
-    }
-  }
-};
 
 struct HandleEntry {
   unsigned state;
@@ -40,12 +22,12 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -69,7 +51,7 @@ struct ActorRef {
   explicit ActorRef(const ActorSource &source) throw() {
     if (source.handle.iBits) {
       ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      actor = held.m_pObject;
     } else {
       actor = source.direct;
     }

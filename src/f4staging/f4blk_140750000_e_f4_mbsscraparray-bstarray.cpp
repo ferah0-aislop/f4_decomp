@@ -10,6 +10,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x14075e0a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -28,61 +29,6 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        Assign(other.m_pObject);
-    }
-    void Assign(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        m_pObject = apObject;
-    }
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        if (m_pObject != other.m_pObject) {
-            T* old = m_pObject;
-            T* object = other.m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* old = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    bool operator==(const NiPointer& other) const { return m_pObject == other.m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

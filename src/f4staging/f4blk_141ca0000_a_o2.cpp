@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141ca0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x141caa490
 namespace f4m_141caa490 {
@@ -152,27 +154,6 @@ public:
     volatile long refCount; // 0x08
 };
 
-// src: modding community (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* other)
-    {
-        if (object != other)
-        {
-            T* previous = object;
-            if (other)
-                other->IncRefCount();
-            object = other;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 class NiStream;
 class BSMultiBoundShape;
@@ -765,7 +746,6 @@ public:
     }
 };
 
-template<class T> class NiPointer { public: T* m_pObject; };
 
 class BSMultiBound;
 class BSPortal;
@@ -980,12 +960,6 @@ public:
     bool GetPointWithin(const NiPoint3& point) const;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* object;
-    T* operator->() const { return object; }
-};
 
 class BSMultiBoundRoom {
 public:

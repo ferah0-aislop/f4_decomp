@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140860000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x140860030
 namespace f4m_140860030 {
@@ -619,16 +621,6 @@ public:
     unsigned char m_pad_0000[8];
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0)
-    {
-    }
-
-    T* m_pObject;                                           // +0x00
-};
 
 // An AI timer keeps the current and the maximum elapsed time (both start invalid).
 class AITimer

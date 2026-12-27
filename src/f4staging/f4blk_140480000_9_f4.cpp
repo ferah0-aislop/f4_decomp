@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140480000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140489ba0
 namespace f4m_140489ba0 {
@@ -137,12 +139,7 @@ struct NiColorA {
 };
 // A counted reference to a NetImmerse object.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
+
 
 // The settings of the water shader.  src: PC_PDB_2019 (class name); size src: PC_PDB_2019 (field offsets)
 struct WaterShaderData {

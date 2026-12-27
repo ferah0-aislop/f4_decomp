@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and parameter names, the
 // layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -27,45 +28,6 @@ class bhkWorld;
 class hknpBSWorld;
 struct hknpBodyId;
 
-// src: PDB 1.10.155 (the smart pointer: the constructors, the destructor, the assignment from a pointer and the conversions)
-template <class TObject>
-class NiPointer
-{
-public:
- NiPointer() : m_pObject(0) {}
- NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
- ~NiPointer() { Release(m_pObject); }
-
- NiPointer& operator=(TObject* apObject)
- {
- if (m_pObject != apObject)
- {
- TObject* pOldObject = m_pObject;
- m_pObject = Acquire(apObject);
- Release(pOldObject);
- }
- return *this;
- }
-
- operator TObject*() const { return m_pObject; }
- TObject* operator->() const { return m_pObject; }
-
-protected:
- TObject* Acquire(TObject* apObject)
- {
- if (apObject)
- apObject->IncRefCount();
- return apObject;
- }
-
- void Release(TObject* apObject)
- {
- if (apObject)
- apObject->DecRefCount();
- }
-
- TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the handle manager, with its nested Entry: IsValid, QAge, IsInUse, the entry bits and the pointer)
 template <class TUntyped>

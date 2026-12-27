@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141d70000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include <xmmintrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141d7f260
 namespace f4m_141d7f260 {
@@ -1143,15 +1145,6 @@ public:
     hknpBodyId GetBodyId(unsigned int index) const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class bhkNPCollisionObjectBase
 {
@@ -1248,13 +1241,6 @@ template <class T, class Owner> class NiTFlags {
 class bhkNPCollisionObjectBase : public NiCollisionObject {
 protected:
     NiTFlags<unsigned short, bhkNPCollisionObjectBase> flags;
-};
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
 };
 
 struct hknpBodyIdBaseDiscriminant;

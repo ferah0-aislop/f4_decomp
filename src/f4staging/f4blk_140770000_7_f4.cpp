@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140770000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140777940
 namespace f4m_140777940 {
@@ -1039,18 +1041,6 @@ public:
     TESObjectCELL* parentCell;              // b8
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: reasoned name (owns the reference a handle lookup returned and drops it when it goes out of scope)
 template <class T>

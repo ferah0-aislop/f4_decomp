@@ -5,6 +5,7 @@
 #include "BSPointerHandle.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140e437b0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -54,35 +55,6 @@ public:
     unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference, Acquire and Release)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class template, the typedefs ObjectType and H, GetSmartPointer and its parameters)
 template <class T, class Manager>

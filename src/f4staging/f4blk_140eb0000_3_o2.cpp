@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140eb0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
 #include <new>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x140eb3110
 namespace f4m_140eb3110 {
@@ -780,11 +782,6 @@ public:
     int handle;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-};
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {
@@ -846,10 +843,10 @@ void PlayerCharacter::RemoveAllActionsForObject(TESObjectREFR* apActObject) {
     while (index < 15) {
         PlayerActionObject* action = &PlayerActionObjectsA[index];
         NiPointer<TESObjectREFR> smartPointer;
-        smartPointer.ptr = 0;
+        smartPointer.m_pObject = 0;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
             action->handle, smartPointer);
-        TESObjectREFR* referenced = smartPointer.ptr;
+        TESObjectREFR* referenced = smartPointer.m_pObject;
         bool sameObject = (apActObject == referenced);
         if (referenced)
             referenced->DecRefCount();

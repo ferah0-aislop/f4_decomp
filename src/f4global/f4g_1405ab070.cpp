@@ -1,7 +1,9 @@
 // Source: disassembly of 0x1405ab070; PDB function facts (parameter apActionData) and PDB class layouts of
 // TESIdleManager, BGSActionData, ActionInput, ActionOutput, TESIdleForm, IDLE_DATA; shared TESForm.h; decorated names of every callee.
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 namespace BSStringPool {
     class Entry;
@@ -19,12 +21,6 @@ class TESObjectREFR;
 class BGSAction;
 class NiFormArray;
 
-// src: PC_PDB_2019 NiPointer<T> (one pointer m_pObject); only the read is used here
-template<class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }   // src: reasoned (smart pointer read)
-    T* m_pObject;   // 0x0
-};
 
 // src: PC_PDB_2019 class TESCondition (head pointer)
 class TESConditionItem;

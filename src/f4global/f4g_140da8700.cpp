@@ -2,6 +2,7 @@
 // Actor copied from TESObjectREFR.h and Actor.h (flag-only, Q5 debt); AIProcess, ActorPackage, AITimer, BGSLocation,
 // TESFullName, BGSLocalizedString, BSFixedStringCS, BGSKeywordForm, BGSEncounterZone and ENCOUNTER_ZONE_DATA from the
 // PC_PDB_2019 class layouts (library pdb_class); callees by their map names.
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "ACTOR_CRITICAL_STAGE.h"
@@ -31,6 +32,7 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "NiPointer.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -173,12 +175,6 @@ public:
     unsigned int uiNumKeywords;   // 0x18
 };
 
-// src: PC_PDB_2019 NiPointer<T> (0x8)
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;   // 0x0
-};
 
 // src: PC_PDB_2019 BGSLocation (fields up to the last one used)
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {

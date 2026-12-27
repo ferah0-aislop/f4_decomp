@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x142834550
 namespace f4m_142834550 {
@@ -57,19 +58,6 @@ extern unsigned int FUN_141b10470(unsigned int &aiCRC, char const *__restrict ap
 extern void FUN_141b10740(unsigned int &aiCRC, void const *__restrict apData, unsigned int aiByteCount, unsigned int aInitialValue);
 extern void *FUN_140042a00(unsigned __int64 blocksize);
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *apObject) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 
 class TextureSet : public NiRefObject {
 public:

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140fc0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140fc3220
 namespace f4m_140fc3220 {
@@ -109,10 +111,6 @@ extern TargetingSystem *DAT_145aa4388;
 extern BGSProjectile *FUN_140fce280(Projectile const *self);
 extern bool FUN_140dff2b0(Actor const *self);
 
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer() : ptr(0) {}
-};
 class bhkNPCollisionObject;
 class MissileProjectile : public Projectile {
   NiMatrix3 DismemberedLimbRotation;

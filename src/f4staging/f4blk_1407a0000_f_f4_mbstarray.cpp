@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1407a0000_f_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1407afb00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -245,14 +247,7 @@ class BGSTerrainNode;
 class BSMultiStreamInstanceTriShape;
 
 // a counted pointer to a ref-counted object; its default constructor clears it
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
 
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class BGSDistantTreeBlock, 136 bytes)
 class BGSDistantTreeBlock

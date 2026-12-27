@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141270000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -7,6 +8,7 @@
 #include "NiObject.h"
 #include <stdlib.h>
 #include <type_traits>
+#include "NiPointer.h"
 
 // @f4 0x14127a000
 namespace f4m_14127a000 {
@@ -787,26 +789,6 @@ class NiAVObject : public NiObjectNET {};
 class NiNode : public NiAVObject {};
 class TESImageSpaceModifier;
 
-// src: modding community
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        if (pointer != object) {
-            T* old = pointer;
-            if (object)
-                object->IncRefCount();
-            pointer = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* pointer;
-};
 
 // src: PC_PDB_2019 0x141b41d40
 class BSFixedString {

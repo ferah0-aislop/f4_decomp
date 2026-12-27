@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141c8e250
 namespace f4m_141c8e250 {
@@ -22,23 +23,6 @@ public:
 
 class NiNode : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& arRHS) {
-        T* pOld = m_pObject;
-        T* pNew = arRHS.m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 namespace BSModelDB {
     struct DBTraits {};

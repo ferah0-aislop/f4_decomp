@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x142855e60
 namespace f4m_142855e60 {
@@ -11,23 +12,6 @@ class BSGeometry;
 class BSLight;
 class ImageSpaceManager;
 
-template <class T> class NiPointer {
-public:
-  NiPointer(const NiPointer &arOther) : m_pObject(arOther.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  NiPointer(T *apObject) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-};
 
 class BSTriShape : public NiRefObject {};
 

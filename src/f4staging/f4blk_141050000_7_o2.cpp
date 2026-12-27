@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141050000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1410573d0
 namespace f4m_1410573d0 {
@@ -187,16 +189,6 @@ public:
     BSPointerHandle(const Handle &a_rhs) : Handle(a_rhs) {}
 };
 
-// src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    NiPointer(const NiPointer &a_rhs) : m_pObject(a_rhs.m_pObject) {}
-
-    T *m_pObject;  // 0x00
-};
 
 class CombatHandlePtr;
 

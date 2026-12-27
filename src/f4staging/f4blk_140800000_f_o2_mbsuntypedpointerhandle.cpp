@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140800000_f_o2_mbsuntypedpointerhandle.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSHandleRefObject.h"
@@ -10,6 +11,7 @@
 #include "BSTArray.h"
 #include "BSTAlignedHeapArrayAllocatorBase.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14080fe60
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -22,30 +24,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PDB 1.10.155 (member, the default and copy constructors, the dereference, the conversion and the comparison
-// with a pointer, Acquire); the smallest stand-in this function needs, with no destructor member declared
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator==(TObject* apObject) const { return m_pObject == apObject; }
-    bool operator!=(TObject* apObject) const { return m_pObject != apObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (base, the copy constructor)
 template <class T, class Handle>

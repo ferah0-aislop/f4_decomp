@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1410a0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1410aa020
 namespace f4m_1410aa020 {
@@ -874,14 +876,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return ptr; }
-
-    T* ptr;
-};
 
 // The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
 class BGSSaveGameBuffer {

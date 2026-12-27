@@ -7,6 +7,7 @@
 #include <math.h>
 #include "Actor.h"
 #include "BSPathingLocation.h"
+#include "NiPointer.h"
 
 // @f4 0x14111c2e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -16,34 +17,6 @@ namespace f4m_14111c2e0 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
-template <class T> class NiPointer {
-public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
-
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-    void reset() {
-        if (ptr) {
-            NiPointer previous;
-            previous.ptr = ptr;
-            ptr = 0;
-        }
-    }
-    NiPointer &operator=(T *p) {
-        if (ptr != p) {
-            T *old = ptr;
-            if (p)
-                p->IncRefCount();
-            ptr = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
     unsigned state;
@@ -58,13 +31,13 @@ bool FUN_140023740(ActorHandle &handle, NiPointer<Actor> &out) {
         HandleEntry &entry = DAT_1438cd030[index];
         out = static_cast<Actor *>(entry.object);
         if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-            (out.ptr->m_uiRefCount >> 11) != index) {
+            (out.m_pObject->m_uiRefCount >> 11) != index) {
             handle.iBits = 0;
             out = 0;
         }
     } else
         out.reset();
-    return out.ptr != 0;
+    return out.m_pObject != 0;
 }
 
 extern const float DAT_145c08da0, DAT_145c08da4, DAT_145c08da8;
@@ -136,7 +109,7 @@ public:
     Actor *pActor;
     explicit CombatActorPtr(ActorHandle handle) {
         FUN_140023740(handle, spHeld);
-        pActor = spHeld.ptr;
+        pActor = spHeld.m_pObject;
     }
     Actor *Get() const { return pActor; }
 };

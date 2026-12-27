@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140e60000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x140e6e060
 namespace f4m_140e6e060 {
@@ -608,17 +610,6 @@ private:
     uint8_t unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (member, the conversion to the pointer, operator->)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (members, SaveGame; the size, 0x28)
 class EquippedItem
@@ -675,15 +666,6 @@ public:
     uint32_t m_uiRefCount;   // 08
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSSoundHandle)
 struct BSSoundHandle

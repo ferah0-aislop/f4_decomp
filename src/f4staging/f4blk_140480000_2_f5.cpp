@@ -6,30 +6,12 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1404824f0
 namespace f4m_1404824f0 {
 // src: PC_PDB_2019 0x1404824f0
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer(T* p = nullptr) : m_pObject(p) { if (p) p->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* p)
-    {
-        if (m_pObject != p) {
-            T* pOld = m_pObject;
-            if (p) p->IncRefCount();
-            m_pObject = p;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 
 struct NiMatrixRow

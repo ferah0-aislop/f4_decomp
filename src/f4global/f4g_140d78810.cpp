@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 class Actor;
 class AIProcess;
@@ -45,36 +46,6 @@ public:
     uint64_t flags;
 };
 
-template <class T>
-struct NiPointer
-{
-    T* object;
-
-    NiPointer(T* object = nullptr) : object(object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-    void operator=(T* replacement)
-    {
-        if (object != replacement)
-        {
-            T* old = object;
-            if (replacement)
-                replacement->IncRefCount();
-            object = replacement;
-            if (old)
-                old->DecRefCount();
-        }
-    }
-};
 
 class NiNode : public NiAVObject
 {
@@ -91,7 +62,7 @@ public:
     {
         if (children.size <= index)
             return nullptr;
-        return children.data[index].object;
+        return children.data[index].m_pObject;
     }
 };
 
@@ -386,7 +357,7 @@ void Actor::DropAddOnObjects()
                 ObjectRefPtr dropped(reference);
                 FUN_140482d70(this, dropped.object);
                 if (dropped.object)
-                    FUN_140401970(dropped.object, model.object);
+                    FUN_140401970(dropped.object, model.m_pObject);
             }
         }
 
@@ -408,13 +379,13 @@ void Actor::DropAddOnObjects()
         weapons.ForEach<DropEquipped, FUN_140dc7e70>(dropWeapon);
 
         NiPointer<NiAVObject> scene(vtable->Get3D(this));
-        if (scene.object)
+        if (scene.m_pObject)
         {
-            scene.object->flags &= ~(1ull << 30);
-            const uint64_t lowFlags = static_cast<int32_t>(scene.object->flags);
+            scene.m_pObject->flags &= ~(1ull << 30);
+            const uint64_t lowFlags = static_cast<int32_t>(scene.m_pObject->flags);
             if (static_cast<unsigned char>(lowFlags >> 14) & 1)
             {
-                BSFadeNode* fade = scene.object->AsBSFadeNode();
+                BSFadeNode* fade = scene.m_pObject->AsBSFadeNode();
                 if (fade)
                     FUN_1427d26b0(fade, ~0u);
             }

@@ -1,29 +1,10 @@
 #include "Actor.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSPointerHandle.h"
+#include "NiPointer.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
-template <class T> class NiPointer {
-public:
-  NiPointer() : ptr(nullptr) {}
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  NiPointer &operator=(T *object) {
-    if (ptr != object) {
-      T *old = ptr;
-      if (object)
-        object->IncRefCount();
-      ptr = object;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  T *ptr;
-};
 
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -41,17 +22,17 @@ bool FUN_14000ab60(ObjectRefHandle &aHandle,
     const unsigned index = bits & 0x1fffff;
     const unsigned age = bits & 0x3e00000;
     HandleEntry &entry = DAT_1438cd030[index];
-    spSmartPointerOut = static_cast<TESObjectREFR *>(entry.spPointer.ptr);
+    spSmartPointerOut = static_cast<TESObjectREFR *>(entry.spPointer.m_pObject);
     if (!(entry.iHandleEntryBits & 0x4000000) ||
         (entry.iHandleEntryBits & 0x3e00000) != age ||
-        (spSmartPointerOut.ptr->m_uiRefCount >> 11) != index) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != index) {
       aHandle.iBits = 0;
       spSmartPointerOut = nullptr;
     }
   } else {
     spSmartPointerOut = nullptr;
   }
-  return spSmartPointerOut.ptr != nullptr;
+  return spSmartPointerOut.m_pObject != nullptr;
 }
 
 enum BIPED_OBJECT { BIPED_NONE = -1 };
@@ -144,7 +125,7 @@ void BipedAnim::HideShowSkinParts(BSTriShape *apTri, BIPED_OBJECT aeBipedObject,
   BSGeometrySegmentData *segments = apTri->dispatch->GetSegmentData(apTri);
   NiPointer<TESObjectREFR> spactorRef;
   FUN_14000ab60(hActorRef, spactorRef);
-  TESObjectREFR *ref = spactorRef.ptr;
+  TESObjectREFR *ref = spactorRef.m_pObject;
   TESRace *race = 0;
   BIPED_OBJECT pipboy = BIPED_NONE;
   bool hasPipboy = false;

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
@@ -21,29 +22,6 @@ private:
 inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 inline void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject
 {

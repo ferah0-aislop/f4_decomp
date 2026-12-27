@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 namespace BSContainer
 {
@@ -61,31 +62,6 @@ class TESObjectCELL;
 class BGSImpactData;
 class BGSDecalEmitter;
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class NiPoint3 { public: float x, y, z; };
 class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };

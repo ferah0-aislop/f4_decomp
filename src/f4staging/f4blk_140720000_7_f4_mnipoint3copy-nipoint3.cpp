@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Actor.h"
+#include "NiPointer.h"
 
 // @f4 0x140727110
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -74,17 +75,6 @@ struct AIWorldLocationContext {
     TESQuest* quest;
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *ref) : m_pObject(ref) { if (ref) ref->IncRefCount(); }
-  operator T*() const { return m_pObject; }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 
 extern bool FUN_14000ac90(const Handle& aHandle, NiPointer<TESObjectREFR>& spSmartPointerOut);
 extern BGSPrimitive* FUN_140093a10(ExtraDataList const* self);

@@ -5,6 +5,7 @@
 #include <atomic>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x141125000
 namespace f4m_141125000 {
@@ -27,19 +28,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct MemberAt30
 {
@@ -220,19 +208,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
@@ -313,19 +288,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
@@ -828,19 +790,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct MemberAt30
 {
@@ -952,19 +901,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct MemberAt30
 {
@@ -1078,19 +1014,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct MemberAt30
 {
@@ -1142,19 +1065,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct MemberAt30
 {
@@ -1256,19 +1166,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Four reference-counted pointers; FUN_141125950 releases them last to first.
 struct PointerQuad
@@ -1371,19 +1268,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Three reference-counted pointers; FUN_141125a30 releases them last to first.
 struct PointerTriple
@@ -1424,19 +1308,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Four reference-counted pointers; FUN_141125a90 releases them last to first.
 struct PointerQuadB
@@ -1479,19 +1350,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Two reference-counted pointers; FUN_141125b00 releases both, the second first.
 struct PointerPair
@@ -1530,19 +1388,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Two reference-counted pointers at +0x00 and +0x10; FUN_141125b50 releases both, the second first.
 struct SpacedPointerPair
@@ -1612,19 +1457,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct MemberAt30
 {
@@ -1676,19 +1508,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct MemberAt30
 {
@@ -1853,65 +1672,6 @@ public:
     uint32_t m_uiRefCount;
 };
 
-// The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
-// src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->IncRefCount();
-        }
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        if (m_pObject != rhs.m_pObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(rhs.m_pObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatPathingGoalPolicyFlank;
 struct CombatTargetLocationSearch;

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141b5a370
 namespace f4m_141b5a370 {
@@ -54,39 +55,6 @@ public:
     uint16_t slotFlags;          // +0x1e0
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPointer) { return operator=(arPointer.m_pObject); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    bool operator!() const { return m_pObject == 0; }
-
-    T* m_pObject;
-};
 
 bool     FUN_141b55000(Archive* archive, uint64_t size);
 

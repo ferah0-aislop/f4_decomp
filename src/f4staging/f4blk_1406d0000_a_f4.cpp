@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1406d0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1406da1b0
 namespace f4m_1406da1b0 {
@@ -393,17 +395,6 @@ class TESQuest;
 class IPackageData;
 class BGSPackageDataList;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle

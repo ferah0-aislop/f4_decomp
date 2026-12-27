@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1411fa100
 namespace f4m_1411fa100 {
@@ -397,36 +398,6 @@ private:
     long refCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(nullptr) {}
-
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-    NiPointer& operator=(T* replacement)
-    {
-        T* previous = object;
-        if (previous != replacement) {
-            if (replacement)
-                replacement->IncRefCount();
-            object = replacement;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* get() const { return object; }
-    T* operator->() const { return object; }
-
-private:
-    T* object;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

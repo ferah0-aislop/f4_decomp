@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1403a0000_2_f2_mnipoint3.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "NiPointer.h"
 
 // @f4 0x1403a2390
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -26,11 +28,6 @@ class TESLandTexture;
 class QueuedFile;
 class hknpShape;
 
-template<class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 struct NiPoint2
 {

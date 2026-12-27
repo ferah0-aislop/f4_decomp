@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141020000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "Setting.h"
 #include <float.h>
@@ -11,6 +12,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x141024100
 namespace f4m_141024100 {
@@ -810,26 +812,7 @@ public:
 };
 
 // A counted reference to a scene object.  src: modding community
-template <class Type>
-class NiPointer {
-public:
-    NiPointer& operator=(Type* newObject)
-    {
-        Type* oldObject = object;
-        if (oldObject != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            object = newObject;
-            if (oldObject) {
-                oldObject->DecRefCount();
-            }
-        }
-        return *this;
-    }
 
-    Type* object;
-};
 
 // A saved game being read.
 class LoadBuffer {

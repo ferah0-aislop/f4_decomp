@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "NiPointer.h"
 
 // @f4 0x14029df10
 namespace f4m_14029df10 {
@@ -59,24 +60,7 @@ public:
 };
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
 
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class NiTransform;
 

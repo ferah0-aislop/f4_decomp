@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140882000
 namespace f4m_140882000 {
@@ -882,14 +883,6 @@ struct Unknown140882600Flags {
 
 class CombatMovementRequest;
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // Sent when a movement request is made.  src: PC_PDB_2019 (CombatMovementRequestEvent)
 class CombatMovementRequestEvent {
@@ -927,50 +920,6 @@ void CombatBehaviorWaitForMovementRequest::ProcessEvent(const CombatMovementRequ
 
 // @f4 0x1408826a0
 namespace f4m_1408826a0 {
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    // Takes a reference on the new object before the old one is let go.
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        if (m_pObject != arPointer.m_pObject) {
-            T* pOld = m_pObject;
-            T* pNew = arPointer.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatMovementRequest: a counted object; its status in the top three bits of the flags at 10)
 class CombatMovementRequest : public NiRefObject
@@ -1308,28 +1257,6 @@ public:
     uint32_t uiRefCount;
 };
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatSharedObject)
 class CombatSharedObject : public NiRefObject {
@@ -1671,27 +1598,6 @@ public:
     uint32_t uiRefCount;
 };
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>

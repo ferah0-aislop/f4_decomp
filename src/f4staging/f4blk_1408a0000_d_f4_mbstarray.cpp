@@ -6,33 +6,13 @@
 #include "AITimer.h"
 #include "BSPathingLocation.h"
 #include "BSTArray_inst.h"
+#include "NiPointer.h"
 
 // @f4 0x1408ad370
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_1408ad370 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    void reset() {
-        if (m_pObject) {
-            NiPointer previous;
-            previous.m_pObject = m_pObject;
-            m_pObject = 0;
-        }
-    }
-    void operator=(T* p) {
-        T* old = m_pObject;
-        if (old != p) {
-            if (p) p->IncRefCount();
-            m_pObject = p;
-            if (old) old->DecRefCount();
-        }
-    }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 struct HandleEntry {
     unsigned iHandleEntryBits;

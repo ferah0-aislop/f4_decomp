@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1412b0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
@@ -7,6 +8,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x1412b33e0
 namespace f4m_1412b33e0 {
@@ -220,21 +222,6 @@ bool FUN_1412b39d0(LookupContext* self, unsigned int arg)
 
 // @f4 0x1412b3a80
 namespace f4m_1412b3a80 {
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 void FUN_14000ac90(const uint32_t& handle, NiPointer<TESObjectREFR>& ref) throw();  // look up a reference by its handle
 

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141290000_3_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1412931d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -159,16 +161,6 @@ private:
     unsigned int BusyList;
 };
 
-// src: PDB 1.10.155 (member, the default constructor)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-private:
-    T* m_pObject;
-};
 
 template <class, class>
 struct BSTTuple;

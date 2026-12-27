@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <DirectXMath.h>
+#include "NiPointer.h"
 
 // @f4 0x1411fbe80
 namespace f4m_1411fbe80 {
@@ -305,35 +306,6 @@ public:
     virtual void SetPosition(const NiPoint3& arPosition, bool abUpdate);  // slot 0x650
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle

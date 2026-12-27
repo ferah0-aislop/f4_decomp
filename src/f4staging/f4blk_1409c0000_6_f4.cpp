@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x1409c60c0
 namespace f4m_1409c60c0 {
@@ -297,29 +298,6 @@ public:
     }
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer() {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    void Set(T* apObject) {
-        T* pold = pObject;
-        if (pold != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pold)
-                pold->DecRefCount();
-        }
-    }
-    T* get() const { return pObject; }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-    T& operator*() const { return *pObject; }
-    T* pObject;
-};
 
 class CFilter {
 public:
@@ -553,34 +531,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };

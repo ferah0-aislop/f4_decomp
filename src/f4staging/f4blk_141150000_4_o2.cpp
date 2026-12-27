@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141150000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <type_traits>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x141154380
 namespace f4m_141154380 {
@@ -168,11 +170,6 @@ public:
     NiPoint3 location;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* pointer;
-};
 
 class Actor : public TESObjectREFR {
 public:
@@ -286,24 +283,24 @@ BSContainer::ForEachResult FUN_1411544f0(const PerchSearch* search, const NiPoin
 {
     BSContainer::ForEachResult result;
     {
-        if (!aspPerch.pointer->virtualFunctions->Get3D(aspPerch.pointer))
+        if (!aspPerch.m_pObject->virtualFunctions->Get3D(aspPerch.m_pObject))
             goto nextPerch;
 
         PerchSearchData* searchData = *search->searchData;
         float maxDistance = searchData->maxPerchDistance;
         Actor* target = search->targetContext->actor;
-        if (FUN_1410b6a90(target, aspPerch.pointer, searchData) >= maxDistance * maxDistance)
+        if (FUN_1410b6a90(target, aspPerch.m_pObject, searchData) >= maxDistance * maxDistance)
             goto nextPerch;
 
         target = search->targetContext->actor;
-        if (!FUN_141151f80(search->behavior, aspPerch.pointer, target))
+        if (!FUN_141151f80(search->behavior, aspPerch.m_pObject, target))
             goto nextPerch;
 
         Actor* actor = search->flightContext->actor;
-        if (!actor->ReserveFurniture(aspPerch.pointer))
+        if (!actor->ReserveFurniture(aspPerch.m_pObject))
             goto nextPerch;
 
-        NiAVObject* root = aspPerch.pointer->virtualFunctions->Get3D(aspPerch.pointer);
+        NiAVObject* root = aspPerch.m_pObject->virtualFunctions->Get3D(aspPerch.m_pObject);
         NiAVObject* marker = FUN_141c93980(root, DAT_1458d5008, true, true);
         if (!marker || !CombatUtilities::CalculateLOS(nullptr, search->targetContext->actor,
                                                        marker->worldTranslate,
@@ -314,10 +311,10 @@ BSContainer::ForEachResult FUN_1411544f0(const PerchSearch* search, const NiPoin
 
         actor = search->flightContext->actor;
         CombatFlagsT<int64_t> landingFlags = {5};
-        CombatPath* path = FUN_1411f8710(actor, aspPerch.pointer, kPerch, landingFlags);
+        CombatPath* path = FUN_1411f8710(actor, aspPerch.m_pObject, kPerch, landingFlags);
         FUN_140863fb0(&search->behavior->landingPath, path);
 
-        CombatPath* landingPath = search->behavior->landingPath.pointer;
+        CombatPath* landingPath = search->behavior->landingPath.m_pObject;
         landingPath->virtualFunctions->Start(landingPath);
 
         CombatDisableActionController* controller =

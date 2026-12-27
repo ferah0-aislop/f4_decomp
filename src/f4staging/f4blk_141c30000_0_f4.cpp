@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "NiPointer.h"
 
 // @f4 0x141c30300
 namespace f4m_141c30300 {
@@ -27,36 +28,6 @@ inline const BSFixedString& BSShaderDataEmptyPath()
 
 inline const BSFixedString& BSFixedString::QEmptyString() { return BSShaderDataEmptyPath(); }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiRTTI {
 public:
@@ -467,36 +438,6 @@ public:
     void* pData;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiRTTI {
 public:
@@ -781,51 +722,6 @@ class NiFloatData;
 
 extern const NiRTTI DAT_145c0a960;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pkObject = 0)
-        : m_pObject(pkObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const
-    {
-        return m_pObject;
-    }
-
-    T* operator->() const
-    {
-        return m_pObject;
-    }
-
-    NiPointer& operator=(T* pkObject)
-    {
-        T* pkOld = m_pObject;
-        if (pkOld != pkObject) {
-            if (pkObject) {
-                pkObject->IncRefCount();
-            }
-            m_pObject = pkObject;
-            if (pkOld) {
-                pkOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 template <class T, class Owner>
 class NiTFlags {

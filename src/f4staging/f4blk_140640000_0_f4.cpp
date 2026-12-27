@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140640000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
@@ -8,6 +9,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1406409a0
 namespace f4m_1406409a0 {
@@ -157,15 +159,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();   // src: PC_PDB_2019 0x140411410
 };
 
-// src: PC_PDB_2019 0x140641870 (NiPointer<TESObjectREFR> parameter of BodyInTrigger)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x14000ac90
 template <class T, class Manager>

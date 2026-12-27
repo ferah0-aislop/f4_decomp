@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142810000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1428101e0
 namespace f4m_1428101e0 {
@@ -20,15 +22,6 @@ public:
     }
 };
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-};
 
 class BSTArrayIteratorBase {
 public:
@@ -150,11 +143,6 @@ public:
     long refCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-};
 
 class NiBound {
 public:
@@ -293,7 +281,7 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apLight)
     MemoryContext context(27);
 
     if (!apLight->IsShadowLight() || (pPortalGraph && pPortalGraph->kRooms.size != 0)) {
-        NiLight* pNiLight = apLight->spLight.ptr;
+        NiLight* pNiLight = apLight->spLight.m_pObject;
         if ((pNiLight->m_uFlags & 1) != 0 || pNiLight->m_fDimmer < DAT_142c54428) {
             apLight->RemoveAllObjects();
         } else {
@@ -310,18 +298,18 @@ void ShadowSceneNode::UpdateQueuedLight(BSLight* apLight)
                 FUN_142814ee0(this, apLight, pAccum, bUseMainScene);
             } else if (pPortalGraph && pPortalGraph->kRooms.size != 0) {
                 NiBound kBound;
-                NiLight* pLight = apLight->spLight.ptr;
+                NiLight* pLight = apLight->spLight.m_pObject;
                 kBound.SetCenterAndRadius(pLight->m_kWorldTranslate, pLight->m_fRadius);
 
                 for (auto& spRoom : pPortalGraph->kRooms) {
-                    BSMultiBoundRoom* pRoom = spRoom.ptr;
+                    BSMultiBoundRoom* pRoom = spRoom.m_pObject;
                     if (pRoom) {
                         if (pRoom->QIntersects(kBound)) {
-                            if (spRoom.ptr->kLights.Find(apLight) == -1) {
-                                apLight->AddLightToRoomAndPortals(nullptr, spRoom.ptr, false);
+                            if (spRoom.m_pObject->kLights.Find(apLight) == -1) {
+                                apLight->AddLightToRoomAndPortals(nullptr, spRoom.m_pObject, false);
                             }
                         } else {
-                            apLight->RemoveLightFromRoomAndPortals(nullptr, spRoom.ptr);
+                            apLight->RemoveLightFromRoomAndPortals(nullptr, spRoom.m_pObject);
                         }
                     }
                 }

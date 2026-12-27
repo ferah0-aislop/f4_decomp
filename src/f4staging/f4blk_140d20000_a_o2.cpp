@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140d20000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140d2a230
 namespace f4m_140d2a230 {
@@ -120,19 +122,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // Sixty-four reference-counted pointers; FUN_140d2a680 releases them last to first.
@@ -174,19 +163,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Sixteen reference-counted pointers; FUN_140d2a6d0 releases them last to first.
 struct PointerArray16
@@ -227,19 +203,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Two thousand and forty-eight reference-counted pointers; FUN_140d2a720 releases them last to first.
 struct PointerArray2048
@@ -280,19 +243,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Sixty-four reference-counted pointers; FUN_140d2a770 releases them last to first.
 struct PointerArray64B
@@ -314,19 +264,6 @@ void PointerArray64B::FUN_140d2a770()
 
 // @f4 0x140d2a7c0
 namespace f4m_140d2a7c0 {
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
@@ -444,19 +381,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Sixty-four reference-counted pointers; FUN_140d2a8e0 releases them last to first.
 struct PointerArray64C
@@ -497,19 +421,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Two thousand and forty-eight reference-counted pointers; FUN_140d2a930 releases them last to first.
 struct PointerArray2048B
@@ -550,19 +461,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Sixteen reference-counted pointers; FUN_140d2a980 releases them last to first.
 struct PointerArray16B
@@ -603,19 +501,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Sixty-four reference-counted pointers; FUN_140d2a9d0 releases them last to first.
 struct PointerArray64D
@@ -637,19 +522,6 @@ void PointerArray64D::FUN_140d2a9d0()
 
 // @f4 0x140d2aa20
 namespace f4m_140d2aa20 {
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.

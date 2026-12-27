@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1409e0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
@@ -8,6 +9,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1409e8210
 namespace f4m_1409e8210 {
@@ -579,20 +581,6 @@ public:
 class NiAVObject : public NiRefObject {};
 class BSGeometry : public NiAVObject {};
 
-template<class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
 class VatsEffectControl
 {

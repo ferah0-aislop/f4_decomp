@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -10,6 +11,7 @@
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "NiPointer.h"
 
 // @f4 0x1405b2380
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -33,22 +35,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiValue, unsigned int auiSeed);
 }
 
-// src: PDB 1.10.155 (class, the member, DecRefCount reached through the base)
-template <class TMember>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator TMember*() const { return m_pObject; }
-    TMember* operator->() const { return m_pObject; }
-
-    TMember* m_pObject;   // 00
-};
 
 // src: PDB 1.10.155 (class template, operator[] and the members this function uses)
 template <class TElement, class TAllocator>

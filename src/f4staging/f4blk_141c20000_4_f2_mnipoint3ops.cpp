@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141c20000_4_f2_mnipoint3ops.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x141c24a40
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -157,16 +159,6 @@ public:
     float m_fScale;
 };
 
-// src: PDB 1.10.155 (member, conversion, operator->)
-template <class Object>
-class NiPointer
-{
-public:
-    operator Object*() const { return m_pObject; }
-    Object* operator->() const { return m_pObject; }
-
-    Object* m_pObject;
-};
 
 // src: PDB 1.10.155 (virtual slots 0 to 45; the Update overloads listed so that MSVC gives the PDB's order); the
 // reference count and the last time are not touched here

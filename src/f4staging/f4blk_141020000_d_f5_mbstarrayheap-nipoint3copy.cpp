@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -11,6 +12,7 @@
 #include "BSReadWriteLock.h"
 #include "Setting.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x14102d2e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -210,12 +212,6 @@ class CombatBlackboard;
 class BSPathingLOSGridMap;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T, template <class> class U>
 class BSTSmartPointer

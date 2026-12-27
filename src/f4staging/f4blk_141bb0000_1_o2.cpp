@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141bb0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141bb1240
 namespace f4m_141bb1240 {
@@ -127,39 +129,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject) {
-            if (kPtr.m_pObject) {
-                kPtr.m_pObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = kPtr.m_pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 namespace BSSkin {
     class Instance : public NiObject {
@@ -406,25 +375,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiPoint4 {
 public:

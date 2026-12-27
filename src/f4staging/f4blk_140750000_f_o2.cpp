@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140750000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
@@ -7,6 +8,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x14075f010
 namespace f4m_14075f010 {
@@ -376,14 +378,6 @@ struct NiBound {
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {
@@ -524,14 +518,6 @@ struct NiBound {
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {
@@ -663,14 +649,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return ptr; }
-
-    T* ptr;
-};
 
 // The navmesh obstacles of a reference.  src: RTTI
 class BSNavmeshReferenceObstacleArray;
@@ -1042,14 +1020,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return ptr; }
-
-    T* ptr;
-};
 
 // A collision object.  src: RTTI
 class bhkNPCollisionObject;

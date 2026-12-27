@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1404f0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1404f2640
 namespace f4m_1404f2640 {
@@ -60,18 +62,6 @@ public:
     void Kill(Actor* apKiller, float afDamage, bool abSendEvent, bool abRagdollInstant);
 };
 
-// src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
 template <class T, class Manager>
@@ -249,18 +239,6 @@ class PlayerCharacter : public Actor
 // src: reasoned name (the player character singleton)
 extern PlayerCharacter* DAT_145aa4388;
 
-// src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
 template <class T, class Manager>

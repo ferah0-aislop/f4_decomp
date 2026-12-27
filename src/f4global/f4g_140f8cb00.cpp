@@ -8,6 +8,7 @@
 #include "BSTEventSink.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -38,42 +39,6 @@ public:
 };
 template <class T> class BSScrapArray;
 
-// src: PDB 1.10.155 (member, the default and pointer constructors, the destructor, the assignment from
-// a pointer, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    bool operator!=(T* apObject) const { return m_pObject != apObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template: member Flags, GetBit with its parameter aMask)
 template <class TFlagsType, class TOwner>

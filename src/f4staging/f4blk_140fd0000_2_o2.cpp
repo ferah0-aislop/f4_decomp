@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140fd0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -7,6 +8,7 @@
 #include <DirectXMath.h>
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140fd2230
 namespace f4m_140fd2230 {
@@ -390,17 +392,6 @@ public:
     const hknpBody* GetBody() const;
 };
 
-// src: PDB 1.10.155 (member, the conversion and the member access)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
 class TESForm

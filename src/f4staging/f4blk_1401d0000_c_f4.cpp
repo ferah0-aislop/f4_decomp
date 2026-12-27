@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1401dc830
 namespace f4m_1401dc830 {
@@ -276,14 +277,6 @@ public:
  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
  void DecRefCount() { unsigned int refs=_InterlockedDecrement(&m_uiRefCount);if(refs==0)DeleteThis(); }
 };
-template<class T> class NiPointer {
-public:
- T* pObject;
- NiPointer():pObject(0) {}
- ~NiPointer() { T* object=pObject;if(object)object->DecRefCount(); }
- NiPointer& operator=(T* object) { T* old=pObject;if(old!=object) { if(object)object->IncRefCount();pObject=object;if(old)old->DecRefCount(); }return *this; }
- T* operator->() const { return pObject; }
-};
 class NiNode;class NiTexture;
 struct MapTraits {};struct MapHashPolicy {};
 class RoomMapKernel : public MapTraits,public MapHashPolicy {public: unsigned int uiSize,uiFree,uiLastFree;void* pTerminator;};
@@ -389,7 +382,7 @@ LocalMapRenderer::LocalMapRenderer(bool companion):Culler(0)
  spAccumulator->ZPrePass()=true;
  spAccumulator->ActiveShadowScene()=DAT_146721b70;
  spAccumulator->SilhouetteColor()=NiColorA(DAT_1458de3d8,1.0f);
- Culler.SetAccumulator(spAccumulator.pObject);
+ Culler.SetAccumulator(spAccumulator.m_pObject);
  Culler.kCullMode=BSCullingProcess::CULLTYPE_MAP;
  Culler.m_bCameraRelatedUpdates=false;
  ImageSpaceParam.ResizeConstantGroup(0,1);
@@ -421,24 +414,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    static void DecRef(T*& rpObject)
-    {
-        if (rpObject)
-            rpObject->DecRefCount();
-    }
-
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        DecRef(pObject);
-    }
-
-    T* m_pObject;
-};
 
 class BSShaderAccumulator : public NiRefObject
 {

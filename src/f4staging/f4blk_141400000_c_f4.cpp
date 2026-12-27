@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <stdlib.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x14140c540
 namespace f4m_14140c540 {
@@ -62,37 +63,6 @@ class NiAVObject : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019 (NiPointer)
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSUtilities)
 class BSUtilities

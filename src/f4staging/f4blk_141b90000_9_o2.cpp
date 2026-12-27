@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141b90000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
@@ -9,6 +10,7 @@
 #include <stdint.h>
 #include <type_traits>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141b99060
 namespace f4m_141b99060 {
@@ -256,13 +258,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiRTTI;
 class BSGeometry;
@@ -1294,15 +1289,6 @@ bool SceneNode::FUN_141b99b10(const SceneNode* other) const
 namespace f4m_141b99c00 {
 class NiTimeController;
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T, class OWNER>

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 // @f4 0x140632180
 namespace f4m_140632180 {
@@ -266,29 +267,6 @@ inline Actor* TESObjectREFR::AsActor()
     return GetFormType() == kActorCharacter ? static_cast<Actor*>(this) : nullptr;
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pointer(nullptr) {}
-    explicit NiPointer(T* value) : pointer(value)
-    {
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (pointer) {
-            pointer->DecRefCount();
-        }
-    }
-    T* get() const { return pointer; }
-    T* operator->() const { return pointer; }
-
-private:
-    T* pointer;
-};
 
 class ExtraDataList
 {

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140830000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14083f6f0
 namespace f4m_14083f6f0 {
@@ -46,11 +48,6 @@ struct __declspec(align(16)) NiMatrix3 {
 };
 extern const NiMatrix3 DAT_143848810;
 class Actor;
-template<class T> class NiPointer {
-public:
-    T* ptr;
-    NiPointer() : ptr(0) {}
-};
 class VATSCamera {
 public:
     struct StateOutput {

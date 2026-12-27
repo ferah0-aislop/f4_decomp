@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x1406f79b0
 namespace f4m_1406f79b0 {
@@ -22,38 +23,6 @@ public:
          0x3ff) == 0)
       DeleteThis();
   }
-};
-template <class T> class NiPointer {
-public:
-  NiPointer() throw() : m_pObject(nullptr) {}
-  ~NiPointer() throw() {
-    if (m_pObject) {
-      m_pObject->DecRefCount();
-    }
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject) {
-        apObject->IncRefCount();
-      }
-      m_pObject = apObject;
-      if (pOld) {
-        pOld->DecRefCount();
-      }
-    }
-    return *this;
-  }
-  void reset() {
-    if (m_pObject) {
-      NiPointer previous;
-      previous.m_pObject = m_pObject;
-      m_pObject = nullptr;
-    }
-  }
-  T *operator->() const { return m_pObject; }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
 };
 
 template <int I, int J> class BSUntypedPointerHandle {

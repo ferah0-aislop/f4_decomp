@@ -10,6 +10,7 @@
 #include "Actor.h"
 #include "MagicTarget.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140c853d0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -21,35 +22,6 @@ namespace f4m_140c853d0 {
 
 class HandleManager;
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // One slot of the global reference handle table.  src: reasoned
 struct HandleEntry

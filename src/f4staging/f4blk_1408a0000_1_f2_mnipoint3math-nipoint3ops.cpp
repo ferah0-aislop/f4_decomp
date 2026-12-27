@@ -2,9 +2,11 @@
 // into their original files: standards Q8).
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1408a1450
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -70,32 +72,6 @@ struct BSHandleEntry {
 
 extern BSHandleEntry DAT_1438cd030[];
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    void Release() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* ptr) {
-        if (m_pObject != ptr) {
-            if (ptr) {
-                ptr->IncRefCount();
-            }
-            T* old = m_pObject;
-            m_pObject = ptr;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 template <class T>
 struct CombatHandlePtrProxy {

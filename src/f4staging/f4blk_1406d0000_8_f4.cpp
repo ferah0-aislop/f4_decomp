@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1406d0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1406d8430
 namespace f4m_1406d8430 {
@@ -317,21 +319,6 @@ public:
     volatile long iRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSIntrusiveRefCounted
 {

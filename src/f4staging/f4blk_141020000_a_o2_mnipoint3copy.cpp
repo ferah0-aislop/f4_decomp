@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141020000_a_o2_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <float.h>
 #include "Actor.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "NiPointer.h"
 
 // @f4 0x14102af60
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -29,14 +31,6 @@ struct __declspec(align(8)) CombatTarget : CombatActor
     unsigned char pad_0010[0xc0];
 }; 
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    T* m_pObject;
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-}; 
 
 template <class T>
 struct CombatHandlePtr

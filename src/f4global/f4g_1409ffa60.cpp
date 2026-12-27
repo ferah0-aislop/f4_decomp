@@ -1,40 +1,8 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
-template <class T> class NiPointer
-{
-  public:
-    T* ptr;
-    NiPointer() : ptr(0) {}
-    ~NiPointer()
-    {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-    void reset()
-    {
-        if (ptr)
-        {
-            NiPointer previous;
-            previous.ptr = ptr;
-            ptr = 0;
-        }
-    }
-    NiPointer& operator=(T* p)
-    {
-        if (ptr != p)
-        {
-            T* old = ptr;
-            if (p)
-                p->IncRefCount();
-            ptr = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-};
 
 struct HandleEntry
 {
@@ -54,7 +22,7 @@ bool FUN_14000ab60(ReferenceHandle& aHandle, NiPointer<TESObjectREFR>& spSmartPo
         HandleEntry& entry = DAT_1438cd030[index];
         spSmartPointerOut = static_cast<TESObjectREFR*>(entry.object);
         if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-            (spSmartPointerOut.ptr->m_uiRefCount >> 11) != index)
+            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != index)
         {
             aHandle.iBits = 0;
             spSmartPointerOut = 0;
@@ -62,7 +30,7 @@ bool FUN_14000ab60(ReferenceHandle& aHandle, NiPointer<TESObjectREFR>& spSmartPo
     }
     else
         spSmartPointerOut.reset();
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
 }
 
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer
@@ -188,7 +156,7 @@ void CompanionListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIndex,
         {
         case MultiActivateManager::kCommand:
             aData.TextStr.Set(pCommandText, 0);
-            aData.IsEnabled = IsAvailable(spref.ptr, DAT_1458df040);
+            aData.IsEnabled = IsAvailable(spref.m_pObject, DAT_1458df040);
             break;
         case MultiActivateManager::kCancel:
             aData.TextStr.Set("$CANCEL", 0);
@@ -196,11 +164,11 @@ void CompanionListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIndex,
             break;
         case MultiActivateManager::kTrade:
             aData.TextStr.Set("$TRADE", 0);
-            aData.IsEnabled = IsAvailable(spref.ptr, DAT_1458df0e8);
+            aData.IsEnabled = IsAvailable(spref.m_pObject, DAT_1458df0e8);
             break;
         case MultiActivateManager::kTalk:
             aData.TextStr.Set("$TALK", 0);
-            aData.IsEnabled = IsAvailable(spref.ptr, DAT_1458df078);
+            aData.IsEnabled = IsAvailable(spref.m_pObject, DAT_1458df078);
             break;
         default:
             aData.spCallbackObj = 0;

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1428c0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x1428c9000
 namespace f4m_1428c9000 {
@@ -492,7 +494,6 @@ public:
     unsigned int m_Pad[2];
     NiFrustumPlanes():m_uiActivePlanes(0x3f),m_uiBasePlaneStates(0x3f) {}
 };
-template<class T> class NiPointer {T* ptr;public:NiPointer():ptr(0) {}};
 template<class T> class NiRect {public:T left,right,top,bottom;NiRect(T l,T r,T t,T b):left(l),right(r),top(t),bottom(b) {}};
 class NiCamera;
 class BSShaderAccumulator;
@@ -554,28 +555,6 @@ class BSShaderAccumulator : public NiRefObject
 
 class BSCullingProcess;
 
-// src: PDB 1.10.155 (member, assignment and its parameter): takes a reference to the new object before it lets go of
-// the old one
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        if (previous != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: element access, SetSize)
 template <class T, class BlockAllocator>
@@ -1060,19 +1039,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Owner of two reference-counted pointers at +0x40 and +0x48; what lies before them is not read here.
 struct PairReleaseOwner

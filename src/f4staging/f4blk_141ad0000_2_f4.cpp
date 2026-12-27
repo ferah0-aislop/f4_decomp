@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141ad0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
@@ -8,6 +9,7 @@
 #include <windows.h>
 #include "Setting.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x141ad2080
 namespace f4m_141ad2080 {
@@ -16,12 +18,6 @@ enum SOUND_MSG
     SOUND_MSG_NONE = 0
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -159,15 +155,6 @@ private:
 };
 
 class NiAVObject;
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(nullptr) {}
-    ~NiPointer();
-
-private:
-    T* object;
-};
 
 enum SOUND_MSG { kStopAudioThread = 2 };
 

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140175840 (function name, parameters and the locals)
 // src: PDB 1.10.155 (namespace, class, struct, member, method and template argument names of the stand-in types;
@@ -54,66 +55,8 @@ class bhkLimitedHingeConstraint;   // no PDB type record: the class key is not k
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;   // no PDB type record: the class key is not known
 class bhkRigidBody;   // no PDB type record: the class key is not known
-template <class T> class NiPointer;
 template <class T> class NiTNewInterface;
 
-// src: PDB 1.10.155 (class template, member, the constructors, the destructor, the assignment operators, the
-// conversion, the dereference and the reference-count helpers Acquire and Release, with their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer<T>& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer<T>& operator=(const NiPointer<T>& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer<T>& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-private:
-    T* Acquire(T* apObject)
-    {
-        if (apObject) apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject) apObject->DecRefCount();
-    }
-
-public:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39 (overload groups in descending slot order), static members, the size, 0x10)
 // src: PDB 1.10.155 (base, the destructor, the constructor, static members, the size, 0x28, gaps named by their offset)

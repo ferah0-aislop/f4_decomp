@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140000000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140009090
 namespace f4m_140009090 {
@@ -35,18 +37,7 @@ public:
 };
 
 // A counted pointer to a reference.  src: modding community
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(0) {}
-    ~NiPointer() {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
 
-    T* object;
-};
 
 bool FUN_14000ac90(const uint32_t* handle, NiPointer<TESObjectREFR>& reference);
 
@@ -72,7 +63,7 @@ public:
 float BGSAIWorldLocationPrimitive::FUN_140009090() {
     NiPointer<TESObjectREFR> ref;
     FUN_14000ac90(&reference, ref);
-    if (ref.object) {
+    if (ref.m_pObject) {
         float length = shape->length;
         float extent = shape->width;
         if (extent >= length) {

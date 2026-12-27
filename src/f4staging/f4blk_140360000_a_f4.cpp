@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140360000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSNonReentrantSpinLock.h"
 #include "BSTEventSink.h"
+#include "NiPointer.h"
 
 // @f4 0x14036a400
 namespace f4m_14036a400 {
@@ -146,13 +148,6 @@ public:
     T Value;   // 0x0
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = (T*)0) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { T* pObject = m_pObject; if (pObject) pObject->DecRefCount(); }
-    T* m_pObject;   // 0x0
-};
 
 // IOTask: base of the load task; iRefCount at 0x30, virtual destructor in slot 0
 class IOTask {

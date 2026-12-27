@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140be0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140beb060
 namespace f4m_140beb060 {
@@ -284,12 +286,6 @@ public:
 NiObject* FUN_141b94b00(NiObject* obj); // NiObject::Clone
 void FUN_141ba3be0(NiAVObject* obj, void* updateData); // NiAVObject::Update
 
-template <class T>
-class NiPointer
-{
-public:
-	T* m_pObject;
-};
 
 struct NiUpdateData
 {

@@ -16,6 +16,7 @@
 #endif
 
 #include <DirectXMath.h>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -35,7 +36,6 @@ class NiPlane;
 class NiCollisionObject;
 class NiFrustum;
 class NiCamera;
-template <class T> class NiPointer;
 template <class T, class TOwner> class NiTFlags;
 template <class T, class TAllocator> class BSTArray;
 
@@ -247,19 +247,6 @@ public:
     };
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<NiCollisionObject> (the parameter names are ours), the destructor, the constructors, the copy assignment, members at their offsets, the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T>&);
-    NiPointer(T* apObject);
-    NiPointer();
-    ~NiPointer();
-    NiPointer<T>& operator=(const NiPointer<T>&);
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class template, from its instance NiTFlags<unsigned __int64, NiAVObject> (the parameter names are ours), the constructors, members at their offsets, the size, 0x8)
 template <class T, class TOwner>

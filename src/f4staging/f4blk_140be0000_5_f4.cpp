@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140be0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -8,6 +9,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140be59c0
 namespace f4m_140be59c0 {
@@ -131,19 +133,6 @@ public:
     volatile long m_uiRefCount;   // 08
 };
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
 class BSTSmallArrayHeapAllocatorCore

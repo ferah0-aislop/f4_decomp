@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141c50000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x141c56050
 namespace f4m_141c56050 {
@@ -1112,19 +1114,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct LoadSource;
 
@@ -1157,12 +1146,12 @@ void LoadedObject_141c56740::FUN_141c56740(LoadSource* a_source)
 {
 	FUN_141ba6680(this, a_source);
 	NiRefObject* object = FUN_141bba1a0(a_source);
-	NiRefObject* old = m_object.m_object;
+	NiRefObject* old = m_object.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_object.m_object = object;
+		m_object.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
@@ -1330,19 +1319,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // src: RTTI (??_7NiFloatController@@6B@ at DAT_142e23738, the vtable this teardown installs).
 extern const void* DAT_142e23738;
@@ -1371,9 +1347,9 @@ struct NiFloatController
 void* NiFloatController::FUN_141c56880()
 {
 	m_vtable = &DAT_142e23738;
-	NiRefObject* old = m_object50.m_object;
+	NiRefObject* old = m_object50.m_pObject;
 	if (old) {
-		m_object50.m_object = 0;
+		m_object50.m_pObject = 0;
 		old->DecRefCount();
 	}
 	m_object50.Release();

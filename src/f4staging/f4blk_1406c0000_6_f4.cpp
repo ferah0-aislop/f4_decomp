@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1406c0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1406c62d0
 namespace f4m_1406c62d0 {
@@ -29,19 +31,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 // Q14: the invalid handle value has no name in the symbol map
 extern unsigned int DAT_1438cce04;
@@ -480,17 +469,6 @@ public:
   unsigned uiRefCount;
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140050000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 // @f4 0x14005b030
 namespace f4m_14005b030 {
@@ -13,20 +15,6 @@ struct NiAVObject : public NiRefObject
 {
 };
 
-template <typename T>
-struct NiPointer
-{
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-};
 
 struct BSFlattenedBoneRef
 {

@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x1427bc2c0
 namespace f4m_1427bc2c0 {
@@ -553,13 +554,6 @@ public:
     virtual BSGeometry* AsGeometry();
 };
 
-template <class T> class NiPointer {
-public:
-    T* get() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject {
     BSFixedString m_kName;
@@ -1242,27 +1236,7 @@ class NiTexture : public NiRefObject
 };
 
 // Gamebryo's reference-counting pointer.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = _ptr;
-        T* object = other._ptr;
-        if (previous != object)
-        {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
 
-    T* _ptr;
-};
 
 // src: PC_PDB_2019 (NiObject)
 class NiObject : public NiRefObject

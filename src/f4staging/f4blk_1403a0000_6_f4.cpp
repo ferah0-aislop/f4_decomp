@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1403a61f0
 namespace f4m_1403a61f0 {
@@ -73,19 +74,6 @@ struct CHAR_NORM
     char cZ;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<QueuedFile> (the parameter names are ours), the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>& arPtr);
-    NiPointer(T0* apObject);
-    NiPointer();
-    ~NiPointer();
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr);
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (members at their offsets, the size, 0x8)
 class NiPoint2

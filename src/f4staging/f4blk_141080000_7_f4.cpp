@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141080000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
@@ -11,6 +12,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141087360
 namespace f4m_141087360 {
@@ -22,19 +24,7 @@ class HandleManager;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 // The smart pointer the handle manager fills
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : _ptr(nullptr) {}
-    ~NiPointer()
-    {
-        if (_ptr)
-            _ptr->DecRefCount();
-    }
 
-    T* _ptr;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -59,10 +49,10 @@ void CombatUpdateJob(void* apData)
     ActorSlot slot;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, slot.sp);
     NiPointer<Actor>& spactor = slot.sp;
-    if (spactor._ptr)
+    if (spactor.m_pObject)
     {
         // Actor::UpdateCombat
-        (*reinterpret_cast<void (**)(Actor*)>(*reinterpret_cast<void***>(spactor._ptr) + 0xff))(spactor._ptr);
+        (*reinterpret_cast<void (**)(Actor*)>(*reinterpret_cast<void***>(spactor.m_pObject) + 0xff))(spactor.m_pObject);
     }
 }
 }   // namespace f4m_141087360

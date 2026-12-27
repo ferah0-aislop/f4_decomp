@@ -1,6 +1,8 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiPointer.h"
 
 class PathManagerServer;
 extern "C" PathManagerServer* FUN_1424a9900(PathManagerServer* server);
@@ -25,7 +27,6 @@ private:
 };
 
 class NiAVObject;
-template <class T> class NiPointer { T* object; };
 template <class T, unsigned int Capacity> class BSTCommonStaticMessageQueue;
 
 namespace BSTLocklessQueue {

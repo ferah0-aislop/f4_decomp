@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141cd0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <new>
 #include <xmmintrin.h>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141cde2d0
 namespace f4m_141cde2d0 {
@@ -93,34 +95,6 @@ public:
     T m_left, m_right, m_top, m_bottom;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0)
-    {
-        m_pObject = pObject;
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiNode;
 class NiAVObject;

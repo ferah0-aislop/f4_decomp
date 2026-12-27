@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141c1f530
 namespace f4m_141c1f530 {
@@ -27,39 +28,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// src: PDB 1.10.155 (member); the assignment takes the new object, stores it, then releases the old one, as the game
-// does
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        T* previous = m_pObject;
-        if (previous != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (base, GetSequenceData and its parameters)
 class NiColorData : public NiRefObject

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ce0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "CHUNK_ID.h"
@@ -10,6 +11,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140ce0020
 namespace f4m_140ce0020 {
@@ -530,14 +532,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(0) {}
-
-    T* pObject;
-};
 
 class HandleManager
 {
@@ -663,7 +657,7 @@ namespace BGSSaveLoadGameUtil
             NiPointer<Actor> spActor;
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spActor);
 
-            struct ActorRef { Actor* p; } a = { spActor.pObject };
+            struct ActorRef { Actor* p; } a = { spActor.m_pObject };
             if (a.p)
             {
                 if (a.p->pUnk300)

@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140190000_0_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140190b70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -42,22 +44,6 @@ public:
   }
 };
 class BSInstanceTriShape : public NiRefObject {};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer &operator=(T *next) {
-    T *old = m_pObject;
-    if (old != next) {
-      if (next)
-        next->IncRefCount();
-      m_pObject = next;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 class GrassModelKeyString : public BSFixedString {
 public:
   GrassModelKeyString() { FUN_141b41ca0(this); }

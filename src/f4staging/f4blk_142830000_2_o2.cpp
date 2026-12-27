@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x142832030
 namespace f4m_142832030 {
@@ -177,13 +178,6 @@ public:
     BSGraphicsTexture* pRendererTexture;
 };
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* p) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* operator->() const { return m_pObject; }
-};
 
 class BSShader;
 class BSLight;
@@ -653,24 +647,6 @@ public:
 class NiSourceTexture : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arPointer.m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class BSShaderProperty {
 public:
@@ -954,12 +930,6 @@ namespace f4m_142832b20 {
 
 class NiTexture;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: RTTI
 class BSReloadShaderI

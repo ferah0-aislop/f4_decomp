@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x14026ca90
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -25,36 +26,6 @@ namespace f4m_14026ca90 {
 // src: PC_PDB_2019 0x14026ca90 (function name, parameter name)
 // Layouts and names from the PDB are tagged below; the other stand-ins say which parts are ours.
 
-// src: PDB 1.10.155 (member, the default constructor and the destructor); a private stand-in until include/ has it
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject)
-    {
-        if (ptr.m_pObject)
-            ptr.m_pObject->IncRefCount();
-        m_pObject = ptr.m_pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        if (ptr.m_pObject)
-            ptr.m_pObject->IncRefCount();
-        if (m_pObject)
-            m_pObject->DecRefCount();
-        m_pObject = ptr.m_pObject;
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class TESObjectCELL;
 struct NiUpdateData;

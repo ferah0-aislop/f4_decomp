@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14000f4c0
 namespace f4m_14000f4c0 {
@@ -66,41 +67,6 @@ public:
     unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(previous);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // A handle: an entry index in the low bits, the entry's age above it.
 template <int IndexBits, int AgeBits>

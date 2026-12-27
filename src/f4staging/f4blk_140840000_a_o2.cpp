@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140840000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiPoint3A.h"
 #include "TESForm.h"
@@ -7,6 +8,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14084a500
 namespace f4m_14084a500 {
@@ -21,29 +23,6 @@ public:
 class HandleManager;
 class CombatController;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
 // The handle copy constructor preserves the order of the cached actor and handle reads.
 template <unsigned int IndexBits, unsigned int AgeBits>

@@ -6,41 +6,13 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x141041540
 namespace f4m_141041540 {
 class ActorValueInfo;
 class CombatController;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPointer) : m_pObject(arPointer.m_pObject)
-    {
-        *this = arPointer.m_pObject;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        m_pObject = apObject;
-        return *this;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BGSEquipSlot : public TESForm {
 public:

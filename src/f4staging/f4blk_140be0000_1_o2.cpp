@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140be10d0
 namespace f4m_140be10d0 {
@@ -743,42 +744,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor) const;
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        T* pOld = m_pObject;
-        if (pOld != arPointer.m_pObject)
-        {
-            T* pNew = arPointer.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (VATSMenuPrivate::ActionInfo, 0x38 bytes; the object it targets at 0x10)
 namespace VATSMenuPrivate
@@ -1459,12 +1424,6 @@ public:
     long refCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-    operator T*() const { return ptr; }
-};
 
 class BSFixedString {
 public:

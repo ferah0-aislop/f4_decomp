@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 class HandleManager;
 
@@ -24,36 +25,6 @@ public:
 template <class T, class H>
 class BSPointerHandle : public H {};
 
-// src: PC_PDB_2019 NiPointer<Actor>
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* const pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class Actor;
 

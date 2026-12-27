@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141c65420
 namespace f4m_141c65420 {
@@ -128,31 +129,6 @@ void NiPSysMeshUpdateModifier::CopyMembers(NiPSysMeshUpdateModifier* pkDest, NiC
 
 // @f4 0x141c65500
 namespace f4m_141c65500 {
-// src: PDB 1.10.155 (NiPointer: the member m_pObject and the member Acquire; the constructors, assignment and destructor are the library's usual bodies)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject) {
-            T* pkPrevious = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            if (pkPrevious)
-                pkPrevious->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-    bool operator!=(const NiPointer& arPtr) const { return m_pObject != arPtr.m_pObject; }
-
-    T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-
-    T* m_pObject;
-};
 
 // src: RTTI (NiObject)
 class NiObject : public NiRefObject {
@@ -350,7 +326,6 @@ protected:
 };
 
 class NiAVObject;
-template<class T> class NiPointer { T* m_pObject; };
 
 template<class T> class NiTNewInterface
 {

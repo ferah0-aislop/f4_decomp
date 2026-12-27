@@ -6,6 +6,7 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140d77690
 namespace f4m_140d77690 {
@@ -271,27 +272,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (template NiPointer: the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        T* pObject = m_pObject; // Q14: temporary
-        if (pObject) pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class BGSObjectInstance: members, the constructor with its parameters and operator==)
 class BGSObjectInstance

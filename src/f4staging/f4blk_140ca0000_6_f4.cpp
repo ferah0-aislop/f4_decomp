@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ca0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140ca6040
 namespace f4m_140ca6040 {
@@ -326,12 +328,6 @@ public:
 
 class Actor : public TESObjectREFR {};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T, class M>
 class BSPointerHandleManagerInterface

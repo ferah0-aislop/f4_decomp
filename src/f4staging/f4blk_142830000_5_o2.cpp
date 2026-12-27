@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_142830000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <functional>
+#include "NiPointer.h"
 
 // @f4 0x142835080
 namespace f4m_142835080 {
@@ -201,13 +203,6 @@ void FUN_142835390(This_142835390* self, ElemObj_142835390* a2) {
 
 // @f4 0x142835420
 namespace f4m_142835420 {
-// src: PC_PDB_2019 0x142835420
-template <class T> class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T, class A> class BSTArray : public A, public BSTArrayBase
 {
@@ -265,16 +260,6 @@ void DebrisInstanceGroup::Remove(DebrisInstanceNode* instance)
 
 // @f4 0x1428354a0
 namespace f4m_1428354a0 {
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    operator bool() const { return m_pObject != 0; }
-    T* m_pObject;
-};
 
 class BSGeometry;
 

@@ -3,9 +3,11 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140c35120
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -148,14 +150,6 @@ class PlayerCharacter
 public:
     uint8_t unknown000[0x7d8];
     BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> listObjectives;    // 7d8
-};
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
 };
 // The player's smart pointer (pPlayer), kept as a placeholder global.
 extern NiPointer<PlayerCharacter> DAT_145aa4388;

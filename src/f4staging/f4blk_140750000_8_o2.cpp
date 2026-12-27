@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140758280
 namespace f4m_140758280 {
@@ -88,18 +89,6 @@ bool NavMeshObstacleManager::IsDoorInLists(TESObjectREFR* door) const
 namespace f4m_140758910 {
 class NiAVObject;
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -353,27 +342,6 @@ public:
     long uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class BSTArrayIterator

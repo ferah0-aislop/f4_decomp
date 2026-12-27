@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141c40000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -9,6 +10,7 @@
 #include "NiMatrix3.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x141c40060
 namespace f4m_141c40060 {
@@ -1143,17 +1145,6 @@ public:
     static const NiRTTI ms_RTTI;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<NiPosData> (the parameter names are ours),
-// members at their offsets, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    T0* operator->() const { return m_pObject; }
-    operator T0*() const { return m_pObject; }
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (base, the destructor, virtual slots 27 to 39 overrides, members at their offsets, static
 // member, the size, 0x28)

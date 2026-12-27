@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140dd0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <atomic>
 #include "Actor.h"
@@ -8,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140dd3030
 namespace f4m_140dd3030 {
@@ -1316,7 +1318,6 @@ namespace f4m_140dd3c80 {
 namespace BSContainer{enum ForEachResult{Stop,Continue};}
 class TBO_InstanceData;class EquippedItemData;class ActorValueInfo;class Actor;class BGSSoundDescriptorForm;
 class TESForm{public:virtual ~TESForm();void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;};class TESBoundObject:public TESForm{};
-template<class T>class NiPointer{public:T* pObject;};
 class BGSEquipSlot;
 template<class T>class BSTArrayConstIterator{const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T* p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T* end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
 template<class T,class A>class BSTArray:public A,public BSTArrayBase{public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}template<class F>BSContainer::ForEachResult ForEach(const F& functor)const{BSTArrayConstIterator<T> current=begin();const T* finish=end();BSContainer::ForEachResult result=BSContainer::Continue;for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}return result;}};
@@ -1331,7 +1332,7 @@ struct WeaponSetupAction{Actor* actor;const bool& playIdle;
  void operator()(const EquippedItem& entry,BGSEquipIndex index)const{
  const BGSObjectInstance& item=entry.Item;
  const BGSObjectInstanceT<TESObjectWEAP>& instance=static_cast<const BGSObjectInstanceT<TESObjectWEAP>&>(item);
- static_cast<EquippedWeaponData*>(entry.spData.pObject)->PreloadWeapon(actor,instance);static_cast<EquippedWeaponData*>(entry.spData.pObject)->SetupFireSounds(*actor,instance);
+ static_cast<EquippedWeaponData*>(entry.spData.m_pObject)->PreloadWeapon(actor,instance);static_cast<EquippedWeaponData*>(entry.spData.m_pObject)->SetupFireSounds(*actor,instance);
  if(playIdle){const TESObjectWEAP::InstanceData* data=static_cast<const TESObjectWEAP::InstanceData*>(static_cast<const void*>(item.data));BGSSoundDescriptorForm* sound=data?data->pIdleSound:static_cast<const TESObjectWEAP*>(item.object)->GetIdleSound();if(sound)ActorSounds::PlayWeaponIdleSound(*actor,index,*sound);}
  }
 };

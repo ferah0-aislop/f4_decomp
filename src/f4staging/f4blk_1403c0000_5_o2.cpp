@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1403c0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Setting.h"
@@ -7,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 // @f4 0x1403c5080
 namespace f4m_1403c5080 {
@@ -488,12 +490,7 @@ public:
     BSSimpleList* pNext;
 };
 // A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    T* pObject;
-};
+
 // A resource handle.  src: PC_PDB_2019 (class name RHandleType); layout src: reasoned
 class CombinedGeometryHandle {
 public:

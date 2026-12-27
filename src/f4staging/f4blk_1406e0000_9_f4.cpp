@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1406e0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include <string.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1406e9810
 namespace f4m_1406e9810 {
@@ -36,10 +38,6 @@ public:
             ? DetectionLevel.sVisualLevel : DetectionLevel.sSoundLevel;
     }
     bool Get360LOS() const { return b360LOS != 0; }
-};
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
 };
 template<> class NiPointer<Actor> {
 public:

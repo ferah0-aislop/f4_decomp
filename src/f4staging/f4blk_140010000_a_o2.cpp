@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140010000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14001a710
 namespace f4m_14001a710 {
@@ -67,14 +69,7 @@ public:
 };
 
 // The part of the engine's smart pointer that the handle manager fills (the release is written out below)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : _ptr(nullptr) {}
 
-    T* _ptr;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -287,7 +282,7 @@ void BGSRangeFormationsSingleton::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) 
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, actor);
 
         // Resolve the handle, write the actor's id and give the reference back
-        Actor* pActor = actor._ptr;
+        Actor* pActor = actor.m_pObject;
         apSaveGameBuffer->SaveFormID(pActor, 0);
         if (pActor)
             pActor->Release();
@@ -310,7 +305,7 @@ void BGSRangeFormationsSingleton::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) 
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, actor);
 
         // Resolve the handle, write the actor's id and give the reference back
-        Actor* pActor = actor._ptr;
+        Actor* pActor = actor.m_pObject;
         apSaveGameBuffer->SaveFormID(pActor, 0);
         if (pActor)
             pActor->Release();

@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1402c6170
 namespace f4m_1402c6170 {
@@ -45,38 +46,6 @@ enum DIALOGUE_SUBTYPE
     DST_PLAYERDIALOGUE_PLAYER_RUMOR = 2
 };
 
-// src: PDB 1.10.155 (class template, member, the constructor, the destructor, the conversion, the dereference, the assignment
-// of a pointer and getPtr)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pReleased = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pReleased) pReleased->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class, base, the constants, the destructor, IncRefCount, DecRefCount and QHandleEntryIndex)
 class BSHandleRefObject : public NiRefObject

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142800000_f_f4_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x14280fe80
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -58,26 +60,6 @@ private:
 
 class NiLight;
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class TPointedObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TPointedObject* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator TPointedObject*() const { return m_pObject; }
-    TPointedObject* operator->() const { return m_pObject; }
-
-    TPointedObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (base, virtual destructor, the spLight member at its offset, GetLight; the size, 0x190)
 class BSLight : public NiRefObject

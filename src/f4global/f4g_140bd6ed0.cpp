@@ -14,6 +14,7 @@
 #include "Setting.h"
 #include <float.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 class BGSBodyPart;
 class BGSKeyword;
@@ -24,31 +25,6 @@ class TESAmmo;
 template <class T> inline T NiMax(T a, T b) { return a > b ? a : b; }
 template <class T> inline T NiClamp(T v, T lo, T hi) { return v > hi ? hi : (v < lo ? lo : v); }
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    // The old pointer is read inside the inequality test: that order keeps the resolver body below EQUAL at
-    // its own address.
-    NiPointer& operator=(T* apObject) {
-        if (m_pObject != apObject) {
-            T* pold = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pold)
-                pold->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject {
 public:

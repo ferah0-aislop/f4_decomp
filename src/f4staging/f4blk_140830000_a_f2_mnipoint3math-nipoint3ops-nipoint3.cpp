@@ -3,12 +3,14 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14083ac20
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -121,12 +123,6 @@ public:
     const NiPoint3& GetLocationOnActor() const;
 };
 
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 extern const NiPoint3 DAT_145c08da0;
 class NiAVObject;

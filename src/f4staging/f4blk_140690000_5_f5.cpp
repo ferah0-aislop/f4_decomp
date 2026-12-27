@@ -10,6 +10,7 @@
 #include "TESObjectREFR.h"
 #include <xmmintrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140695000
 namespace f4m_140695000 {
@@ -121,14 +122,6 @@ public:
   float fLeafAmplitudeRefr, fLeafFrequency;
   char animationState[0x24];
   BSTArray<NiAVObject *, BSTArrayHeapAllocator> kTrunkBones, kBranchBones;
-};
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer(T *p) : ptr(p) {
-    if (p)
-      p->IncRefCount();
-  }
 };
 template <class T, class U>
 static inline void Emplace(BSTArray<T, BSTArrayHeapAllocator> &array, const U &value) {

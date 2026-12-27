@@ -3,6 +3,7 @@
 // NiAVObject, NiObjectNET, NiTransform, NiMatrix3, NiPoint4, NiBound, NiTArray, NiUpdateData, BSShaderPropertyLightData,
 // TESObjectTREE, TESBoundObject, BGSModelMaterialSwap, TESModel, TESFullName, TESProduceForm, BaseTreeData, OBJ_TREE;
 // shared TESObjectREFR.h, NiRefObject.h, NiPoint3.h, BSFixedString.h, BSTArray.h, BSTArray_inst.h, BSSpinLock.h.
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -14,6 +15,7 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 class NiNode;
 class NiTimeController;
@@ -39,12 +41,6 @@ public:
 extern "C" __int64 DAT_145a012e8;   // src: reasoned (start time of this frame's tree update)
 extern "C" __int64 DAT_145a012f0;   // src: reasoned (time budget of the tree update)
 
-// src: PC_PDB_2019 NiPointer<NiTimeController>
-template<class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 NiObject
 // src: PC_PDB_2019 NiObjectNET

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140690000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1406901a0
 namespace f4m_1406901a0 {
@@ -858,12 +860,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    __forceinline NiPointer() : m_pObject(0) {}
-};
 
 class NiNode;
 namespace BSModelDB { struct DBTraits {}; }

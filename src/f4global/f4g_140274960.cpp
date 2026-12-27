@@ -1,15 +1,11 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include "hkAabb16.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
-template<class T0>
-class NiPointer
-{
-public:
-    T0* m_pObject;   // 0x0
-};
 
 class hknpBSWorld
 {

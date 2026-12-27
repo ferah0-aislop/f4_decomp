@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1406f96a0
 namespace f4m_1406f96a0 {
@@ -47,33 +48,6 @@ public:
     void* formFields[3];
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_pObject;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // A reference handle (index and age bits).
 template <int INDEX_BITS, int AGE_SHIFT>

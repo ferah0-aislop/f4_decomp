@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140f00000_0_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x140f00900
 namespace f4m_140f00900 {
@@ -71,28 +73,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject) {}
-    ~NiPointer()
-    {
-        T* p = m_pObject;
-        DecRef(p);
-    }
-
-    static void DecRef(T*& rp)
-    {
-        if (rp)
-            rp->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject
 {

@@ -8,6 +8,7 @@
 #include "OBJ_REFR.h"
 #include <math.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140fd55f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -125,33 +126,6 @@ public:
     static void StartAnimations(NiObjectNET* apObj);
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSIntrusiveRefCounted
 {

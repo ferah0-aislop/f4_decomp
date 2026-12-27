@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x1404341e0
 namespace f4m_1404341e0 {
@@ -428,24 +429,6 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& o) : m_pObject(o.m_pObject) { Attach(o.m_pObject); }
-    void Attach(T* p)
-    {
-        if (p)
-            p->IncRefCount();
-        m_pObject = p;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 struct TESBookReadEvent {
     TESBookReadEvent(const NiPointer<TESObjectREFR>& ref, uint32_t baseID, uint16_t uniqueID) : hRef(ref), uiBaseID(baseID), usUniqueID(uniqueID) {}

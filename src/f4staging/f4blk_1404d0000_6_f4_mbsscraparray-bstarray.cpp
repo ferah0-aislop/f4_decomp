@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1404d6eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -47,20 +49,6 @@ class EquippedItemData : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* pObject = pObject_;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-    T* pObject_;
-};
 
 // One entry of an actor's equipped-item array.  src: PC_PDB_2019
 struct EquippedItem

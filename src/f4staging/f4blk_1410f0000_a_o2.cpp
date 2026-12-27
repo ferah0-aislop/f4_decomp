@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1410f0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1410fa670
 namespace f4m_1410fa670 {
@@ -42,19 +44,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct Member08
 {
@@ -77,12 +66,12 @@ void PointerAndMember_1410fa6b0::FUN_1410fa6b0(void* a_source)
 {
 	FUN_140e8f110(&m_member, a_source);
 	NiRefObject* object = FUN_14108b190(a_source);
-	NiRefObject* old = m_pointer.m_object;
+	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_pointer.m_object = object;
+		m_pointer.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
@@ -129,19 +118,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct Member08
 {
@@ -164,12 +140,12 @@ void PointerAndMember_1410fada0::FUN_1410fada0(void* a_source)
 {
 	FUN_140e8f110(&m_member, a_source);
 	NiRefObject* object = FUN_14108b190(a_source);
-	NiRefObject* old = m_pointer.m_object;
+	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_pointer.m_object = object;
+		m_pointer.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}

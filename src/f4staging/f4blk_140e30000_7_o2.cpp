@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x140e374c0
 namespace f4m_140e374c0 {
@@ -142,35 +143,6 @@ namespace CorpseEaten {
 void NotifyOfCorpseEaten();
 }
 extern BGSAction *FUN_140802d70();
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  explicit NiPointer(T *object) : m_pObject(object) {
-    if (object)
-      object->IncRefCount();
-  }
-  NiPointer(const NiPointer &rhs) : m_pObject(rhs.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-};
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:

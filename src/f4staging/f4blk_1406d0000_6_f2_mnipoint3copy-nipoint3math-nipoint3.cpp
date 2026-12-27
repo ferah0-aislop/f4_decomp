@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1406d67b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -68,27 +69,6 @@ template <class T> struct BSTSmartPointer {
         if (p) p->IncRef();
         ptr = p;
         if (old) old->DecRef();
-    }
-    T* operator->() const throw() { return ptr; }
-};
-template <class T> class NiPointer {
-public:
-    T* ptr;
-    NiPointer() throw() : ptr(0) {}
-    NiPointer(T* p) throw() : ptr(p) { if (p) p->IncRefCount(); }
-    ~NiPointer() throw() { if (ptr) ptr->DecRefCount(); }
-    NiPointer& operator=(T* p) throw() {
-        T* old = ptr;
-        if (old != p) { if (p) p->IncRefCount(); ptr = p; if (old) old->DecRefCount(); }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& other) throw() { return *this = other.ptr; }
-    void reset() throw() {
-        if (ptr) {
-            NiPointer previous;
-            previous.ptr = ptr;
-            ptr = 0;
-        }
     }
     T* operator->() const throw() { return ptr; }
 };
@@ -241,13 +221,13 @@ bool FUN_14000ac90(const RefHandle& aHandle, NiPointer<TESObjectREFR>& spSmartPo
         HandleEntry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<TESObjectREFR*>(rEntry.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex) {
+            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = 0;
         }
     } else {
         spSmartPointerOut.reset();
     }
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
 }
 extern bool FUN_14000ab60(RefHandle&, NiPointer<TESObjectREFR>&) throw();
 extern RefHandle FUN_14000aac0(TESObjectREFR*) throw();
@@ -416,7 +396,7 @@ void BGSProcedureFleeExecState::BuildPath(BGSProcessContext& arContext, bool abR
     if (pProcess)
         pProcess->StopCurrentIdle(*pActor, false, true);
     StartFleeDialogue(arContext);
-    if (!pLocation && !spteleportDoor.ptr) {
+    if (!pLocation && !spteleportDoor.m_pObject) {
         RefHandle havoidRef = GetClosestAvoidedRef(FUN_14000aac0(pActor));
         NiPointer<TESObjectREFR> spavoidRef;
         FUN_14000ab60(havoidRef, spavoidRef);
@@ -491,7 +471,7 @@ void BGSProcedureFleeExecState::BuildPath(BGSProcessContext& arContext, bool abR
         }
         sprequest->Start.SetHeading(pActor->Dispatch()->GetHeading(pActor));
         sprequest->uiSearchFlags |= 1;
-        if (spteleportDoor.ptr) {
+        if (spteleportDoor.m_pObject) {
             DoorTeleportData* pTeleport = spteleportDoor->GetTeleport();
             BGSWorldLocation teleportWorldLoc;
             pTeleport->GetTeleportWorldLocation(teleportWorldLoc);

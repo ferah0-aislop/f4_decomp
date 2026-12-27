@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140f0f190
 namespace f4m_140f0f190 {
@@ -584,42 +585,6 @@ public:
     void* formFields[3];
 };
 
-template <typename T>
-class NiPointer
-{
-public:
-    NiPointer()
-        : m_pObject(0)
-    {
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        if (previous != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <unsigned int IDBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -953,30 +918,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public BSTArrayHeapAllocatorPart, public BSTArrayBasePart {

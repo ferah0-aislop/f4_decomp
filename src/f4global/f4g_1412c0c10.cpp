@@ -1,5 +1,6 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
@@ -7,6 +8,7 @@
 #include "OBJ_REFR.h"
 #include "NiPoint3.h"
 #include <new>
+#include "NiPointer.h"
 
 class BGSKeyword;
 class TBO_InstanceData;
@@ -50,20 +52,6 @@ public:
     explicit BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // Only what this function uses: the handle reference count at 0x20 and the placement data at 0xc0.
 class TESObjectREFR : public TESForm, public BSHandleRefObject

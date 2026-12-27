@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140490000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -7,6 +8,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1404902c0
 namespace f4m_1404902c0 {
@@ -264,12 +266,7 @@ public:
 
 // A counted reference to a NetImmerse object.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
+
 // A point on the floor.  src: reasoned (one 2-D point; NiPoint2's layout)
 struct NiPoint2 {
     float x;

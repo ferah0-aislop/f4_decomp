@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1401f0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1401f53c0
 namespace f4m_1401f53c0 {
@@ -362,14 +364,6 @@ class TESObjectREFR :
     public IAnimationGraphManagerHolder,
     public IKeywordFormBase {};
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : ptr(0) {}
-    T* get() const { return ptr; }
-
-private:
-    T* ptr;
-};
 
 template <class T> class RetainedRef {
 public:

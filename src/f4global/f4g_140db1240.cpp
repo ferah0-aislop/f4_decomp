@@ -17,6 +17,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140db1240 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and
@@ -101,49 +102,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the assignment from a pointer, the dereference,
-// getPtr, the comparison with a pointer and the conversion, Acquire and Release); the bodies as the game's own
-// copies of the reference instance have them
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (class, the member at its offset and the size, 0x18)
 class MagicTarget

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140640000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "NiPointer.h"
 
 // @f4 0x1406459c0
 namespace f4m_1406459c0 {
@@ -122,7 +124,6 @@ namespace f4m_140645b10 {
 extern bool FUN_141b6e100(void *apEntry);
 extern void FUN_1400f06c0(void *self, void *apEntry);
 
-template<class T> class NiPointer;
 class NiTexture;
 namespace BSTextureDB { struct DBTraits; }
 namespace BSResource {
@@ -174,18 +175,6 @@ public:
 };
 class BSGeometry : public NiRefObject {};
 class NiTexture : public NiRefObject {};
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    void reset() {
-        T* old = m_pObject;
-        if (old) {
-            m_pObject = 0;
-            old->DecRefCount();
-        }
-    }
-};
 class SkyObject {
 public:
     virtual ~SkyObject();

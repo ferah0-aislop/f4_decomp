@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // Scene graph
 
@@ -60,38 +61,6 @@ public:
   float m_fScale;
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *p) : m_pObject(p) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  NiPointer(const NiPointer &other) : m_pObject(other.m_pObject) {
-    T *incoming = other.m_pObject;
-    if (incoming)
-      incoming->IncRefCount();
-    m_pObject = incoming;
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *p) {
-    if (m_pObject != p) {
-      T *old = m_pObject;
-      if (p)
-        p->IncRefCount();
-      m_pObject = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 extern void FUN_141b97810(NiAVObject *self, struct BSFixedString &&amName);
 

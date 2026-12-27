@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1403c7be0
 namespace f4m_1403c7be0 {
@@ -91,13 +92,6 @@ class NiNode : public NiAVObject
 {
 };
 
-template <class T> class NiPointer
-{
-public:
-    T* pObject;
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-};
 
 class BSHandleRefObject
 {
@@ -450,32 +444,6 @@ public:
     ExtraDataList* pExtraList;      // 0x100
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T> class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (pObject != apObject) {
-            T* pOld = pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 // The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
 struct BSHandleEntry

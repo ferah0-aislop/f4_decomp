@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140390000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <atomic>
 #include <intrin.h>
 #include "BSSimpleList.h"
 #include <emmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140396010
 namespace f4m_140396010 {
@@ -454,9 +456,6 @@ class ImageSpaceModifierInstanceForm : public ImageSpaceModifierInstance {
 public:
   static void Stop(TESImageSpaceModifier *apMod);
 };
-template <class T> struct NiPointer {
-  T *ptr;
-};
 typedef BSSimpleList<NiPointer<ImageSpaceModifierInstance>> InstanceList;
 class TES {
 public:
@@ -477,14 +476,14 @@ void ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier *apMod) {
     return;
   InstanceList *head = &DAT_145aa4288->modifiers;
   while (head) {
-    ImageSpaceModifierInstance *instance = head->m_item.ptr;
+    ImageSpaceModifierInstance *instance = head->m_item.m_pObject;
     if (instance && instance->methods->GetInstanceForm(instance) &&
         instance->methods->GetInstanceForm(instance)->pImageSpaceMod == apMod) {
       _InterlockedIncrement(&instance->refCount);
       InstanceList *next = head->m_pkNext;
-      if (next || head->m_item.ptr) {
+      if (next || head->m_item.m_pObject) {
         InstanceList *node = head, *prev = head;
-        while (node && node->m_item.ptr != instance) {
+        while (node && node->m_item.m_pObject != instance) {
           prev = node;
           node = node->m_pkNext;
         }
@@ -499,8 +498,8 @@ void ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier *apMod) {
                 FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
               FUN_141b0f2e0(reinterpret_cast<MemoryManager *>(DAT_1438cc980),
                             next, false);
-            } else if (ImageSpaceModifierInstance *old = head->m_item.ptr) {
-              head->m_item.ptr = 0;
+            } else if (ImageSpaceModifierInstance *old = head->m_item.m_pObject) {
+              head->m_item.m_pObject = 0;
               old->Release();
             }
           } else {

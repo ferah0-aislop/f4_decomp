@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140e203a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -200,29 +201,6 @@ class NiRefCountedData : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    // Q14: the initializer's store is repeated after the count, as in the game's copies (verified form of 0x14075fae0)
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (EquippedItem, 0x28 bytes; as in the verified 0x140effa80 family)
 class EquippedItem

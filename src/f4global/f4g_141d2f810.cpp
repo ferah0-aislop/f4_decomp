@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -179,59 +180,6 @@ namespace BSSkin
     };
 }
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the assignment from a pointer, the assignment from a
-// smart pointer, the conversion, the dereference, Acquire and Release with their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    NiPointer(T* apObject);
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 namespace BSSkin
 {

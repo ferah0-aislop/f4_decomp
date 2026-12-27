@@ -6,6 +6,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x140763050
 namespace f4m_140763050 {
@@ -344,20 +345,7 @@ class BSNavmeshObstacleData : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 class ScrapHeap;
 
 // BSTArray<NiPointer<BSNavmeshObstacleData>, BSScrapArrayAllocator>
@@ -396,20 +384,7 @@ class BSNavmeshObstacleData : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator>
 struct BSNavmeshObstacleDataNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {

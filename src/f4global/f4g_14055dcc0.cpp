@@ -1,7 +1,9 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "NiPointer.h"
 
 namespace BSContainer
 {
@@ -23,16 +25,6 @@ public:
     void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return pObject; }
-    T* get() const { return pObject; }
-
-    T* pObject;   // 0x0
-};
 
 // src: PC_PDB_2019 (BSTempEffect; only the effect type is read here)
 class BSTempEffect

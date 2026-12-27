@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1409b0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x1409b4000
 namespace f4m_1409b4000 {
@@ -926,18 +928,6 @@ public:
     bool IsStartingAttack(BGSEquipIndex aEquipIndex) const;    // src: PC_PDB_2019 0x140e00b50
 };
 
-// src: PC_PDB_2019 (NiPointer<Actor>)
-// Q14: this stand-in has no destructor; the reference it holds is dropped by the caller.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
 template <class T, class Manager>

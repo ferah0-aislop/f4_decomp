@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x141c11dc0 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -71,57 +72,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// src: PDB 1.10.155 (member, constructor, destructor, both assignments, Acquire, Release and their parameters); an
-// assignment takes the new object through Acquire, stores it, then lets the old one go through Release, as the
-// game does
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(previous);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(previous);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (base, slot 26 CreateClone, CopyMembers, CreateSharedClone and their parameters); the slots this
 // function does not call are named by their vtable offsets

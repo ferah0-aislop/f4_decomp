@@ -2,6 +2,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 void* NiMalloc(size_t stSizeInBytes);
 void NiFree(void* pvMem);
@@ -16,33 +17,6 @@ public:
 };
 bool operator==(const BSFixedString& kLHS, const char* pcRHS);
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject) {
-            T* pOld = m_pObject;
-            T* pObject = kPtr.m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class NiTPrimitiveSet {

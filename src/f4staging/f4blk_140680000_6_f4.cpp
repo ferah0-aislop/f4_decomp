@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x140686040
 namespace f4m_140686040 {
@@ -19,27 +20,6 @@ class NiRTTI;
 class NiSwitchNode;
 class NiTriStrips;
 class BSMultiBoundNode;
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 class NiObject : public NiRefObject
 {
 protected:

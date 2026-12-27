@@ -4,6 +4,7 @@
 #include "BSFaceGenAnimationData.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140e743e0
 #pragma push_macro("VSLOT")
@@ -617,25 +618,6 @@ public:
     }
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : pointer(0) {}
-    explicit NiPointer(T* object) : pointer(object)
-    {
-        if (pointer)
-            pointer->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (pointer)
-            pointer->DecRefCount();
-    }
-    T* get() const { return pointer; }
-    T* operator->() const { return pointer; }
-
-private:
-    T* pointer;
-};
 
 class BSIntrusiveRefCounted {
 public:

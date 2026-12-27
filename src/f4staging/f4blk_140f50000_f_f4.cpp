@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140f50000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140f5f660
 namespace f4m_140f5f660 {
@@ -39,12 +41,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class ActorKnowledge;
 

@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1401723f0
 namespace f4m_1401723f0 {
@@ -31,19 +32,6 @@ public:
 
 extern const NiTransform DAT_145c08db0;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = NULL) : m_pObject(apObject) {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject {
 };

@@ -4,35 +4,9 @@
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "Scaleform_GFx_Value.h"
+#include "NiPointer.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer(const NiPointer &other) : m_pObject(other.m_pObject) {
-    // The event copy stores its pointer on both sides of the reference increment.
-    T *object = other.m_pObject;
-    if (object)
-      object->IncRefCount();
-    m_pObject = object;
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *value) {
-    if (m_pObject != value) {
-      T *old = m_pObject;
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 typedef NiPointer<TESObjectREFR> RefPointer;
 struct HandleEntry {
   unsigned state;

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141be0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141be1000
 namespace f4m_141be1000 {
@@ -305,16 +307,6 @@ public:
 // bounding volume for the bound
 NiBoundingVolume* FUN_141bf38d0(const NiBound& kBound);
 
-// src: PDB 1.10.155 (member)
-template <class Pointee>
-class NiPointer
-{
-public:
-    operator Pointee*() const { return m_pObject; }
-
-private:
-    Pointee* m_pObject;
-};
 
 // src: PDB 1.10.155 (class): only its size is known here
 class NiCollisionObject
@@ -665,11 +657,6 @@ public:
     unsigned short m_usTriangles;     // +0x74
 };
 
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class NiAVObject
 {

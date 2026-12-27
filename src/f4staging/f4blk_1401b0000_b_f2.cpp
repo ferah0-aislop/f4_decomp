@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1401b0000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x1401bbf60
 namespace f4m_1401bbf60 {
@@ -46,15 +48,6 @@ public:
 
 class BSFadeNode;
 
-// src: PC_PDB_2019 (NiPointer<T>, reduced)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 class BGSPrimitiveSphere;
 

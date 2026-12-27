@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141cb0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141cbbce0
 namespace f4m_141cbbce0 {
@@ -22,7 +24,6 @@ public:
     BSTArrayBase base;
     PortalArray() { FUN_141b10fd0(&allocator); FUN_141b10d00(&base); }
 };
-template<class T> struct NiPointer { T* pObject; NiPointer() : pObject(0) {} };
 struct PortalMapTraits {};
 struct PortalHashPolicy {};
 class PortalMapKernel : public PortalMapTraits, public PortalHashPolicy {

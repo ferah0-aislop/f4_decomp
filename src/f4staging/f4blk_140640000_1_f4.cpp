@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140640000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <emmintrin.h>
 #include <intrin.h>
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x140641080
 namespace f4m_140641080 {
@@ -212,15 +214,6 @@ inline Actor* TESObjectREFR::AsActor()
     return formType == 0x41 ? static_cast<Actor*>(this) : 0;
 }
 
-// src: PC_PDB_2019 0x140437ae0 (NiPointer<TESObjectREFR> parameters of SendTrapHit)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x14000ac90
 template <class T, class Manager>

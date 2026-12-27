@@ -1,8 +1,10 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 class Actor;
 class AIProcess;
@@ -64,21 +66,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pointer(0) {}
-    void Release()
-    {
-        if (pointer)
-            pointer->DecRefCount();
-    }
-    T* operator->() const { return pointer; }
-    operator bool() const { return pointer != 0; }
-
-private:
-    T* pointer;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

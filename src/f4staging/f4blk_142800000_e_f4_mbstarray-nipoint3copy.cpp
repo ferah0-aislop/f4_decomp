@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14280e5b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -41,27 +42,6 @@ public:
     unsigned int uiPrevious;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer() { if (pObject) pObject->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {

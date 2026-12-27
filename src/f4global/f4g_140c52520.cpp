@@ -1,5 +1,7 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // The game heap: a static buffer that is set up on first use.
 extern char DAT_1438cc980[];          // cbuffer
@@ -124,20 +126,6 @@ protected:
     volatile long m_uiRefCount;   // 30
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-protected:
-    T* m_pObject;
-};
 
 class BSFixedString
 {

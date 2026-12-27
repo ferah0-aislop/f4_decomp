@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142880000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x142889050
 namespace f4m_142889050 {
@@ -24,19 +26,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // NiPointer as the constructor below uses it: built from a pointer (counted) and assigned one with the counting
 // assignment. A separate name so the unit keeps the one NiPointer definition the other sources use.
@@ -46,20 +35,20 @@ class NiPointerCounted : public NiPointer<T>
 public:
 	NiPointerCounted(T* a_object = 0)
 	{
-		this->m_object = a_object;
-		if (this->m_object) {
-			_InterlockedIncrement(&this->m_object->m_refCount);
+		this->m_pObject = a_object;
+		if (this->m_pObject) {
+			_InterlockedIncrement(&this->m_pObject->m_refCount);
 		}
 	}
 
 	NiPointerCounted& operator=(T* a_object)
 	{
-		if (this->m_object != a_object) {
+		if (this->m_pObject != a_object) {
 			if (a_object) {
 				_InterlockedIncrement(&a_object->m_refCount);
 			}
-			T* old = this->m_object;
-			this->m_object = a_object;
+			T* old = this->m_pObject;
+			this->m_pObject = a_object;
 			if (old) {
 				old->DecRefCount();
 			}

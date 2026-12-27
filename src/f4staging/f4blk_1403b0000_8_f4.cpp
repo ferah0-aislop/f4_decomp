@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
+#include "NiPointer.h"
 
 // @f4 0x1403b8330
 namespace f4m_1403b8330 {
@@ -758,21 +759,6 @@ public:
   void DecRefCount() throw() { handleRef.DecRefCount(); }
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-
-  NiPointer(T *apObject) throw() : m_pObject(apObject) {
-    if (apObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-};
 
 template <class T>
 class RefArray : public BSTArrayHeapAllocator, public BSTArrayBase {

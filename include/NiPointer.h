@@ -11,14 +11,34 @@
 #pragma once
 #include "f4_common.h"
 
+// Forms with fewer special members, for code that was matched without them: #define one of these before
+// the first #include. A file has one form.
+//   NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS: only NiPointer()
+//   NIPOINTER_WITHOUT_SPECIAL_MEMBERS: none of them
+//   NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY: only NiPointer(), NiPointer& operator=(T *)
+//   NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS: only NiPointer(), ~NiPointer()
 template<class T> class NiPointer
 {
 public:
+#if !defined(NIPOINTER_WITHOUT_SPECIAL_MEMBERS)
     NiPointer() : m_pObject(0) {}
+#endif
+#if !defined(NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS) && \
+    !defined(NIPOINTER_WITHOUT_SPECIAL_MEMBERS) && \
+    !defined(NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY) && \
+    !defined(NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS)
     NiPointer(T* apObject) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
     NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
+#endif
+#if !defined(NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS) && \
+    !defined(NIPOINTER_WITHOUT_SPECIAL_MEMBERS) && \
+    !defined(NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY)
     ~NiPointer() { Release(m_pObject); }
+#endif
 
+#if !defined(NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS) && \
+    !defined(NIPOINTER_WITHOUT_SPECIAL_MEMBERS) && \
+    !defined(NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS)
     NiPointer& operator=(T* apObject)
     {
         if (m_pObject != apObject)
@@ -29,6 +49,11 @@ public:
         }
         return *this;
     }
+#endif
+#if !defined(NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS) && \
+    !defined(NIPOINTER_WITHOUT_SPECIAL_MEMBERS) && \
+    !defined(NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY) && \
+    !defined(NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS)
     NiPointer& operator=(const NiPointer& arPtr)
     {
         if (m_pObject != arPtr.m_pObject)
@@ -39,6 +64,7 @@ public:
         }
         return *this;
     }
+#endif
 
     operator T*() const { return m_pObject; }
     T* operator->() const { return m_pObject; }
@@ -48,5 +74,14 @@ protected:
     T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
     void Release(T* apObject) { if (apObject) apObject->DecRefCount(); }
 
+public: // used by 1223 sources outside of the class
     T* m_pObject;   // 0x0
+    T* Get() const { return m_pObject; }
+    // Doesn't clear the pointer, so the destructor would release the object again.
+    void Release() { if (m_pObject) { m_pObject->DecRefCount(); } }
+    void Set(T* apObject) { T* old = m_pObject; if (old != apObject) { if (apObject) apObject->IncRefCount(); m_pObject = apObject; if (old) old->DecRefCount(); } }
+    T* get() const { return m_pObject; }
+    T* getPtr() const { return m_pObject; }
+    // Relies on the destructor of `previous`: in a form without one it only clears the pointer.
+    void reset() { if (m_pObject) { NiPointer previous; previous.m_pObject = m_pObject; m_pObject = 0; } }
 };

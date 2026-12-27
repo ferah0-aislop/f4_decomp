@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140760000_c_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14076cb60
 namespace f4m_14076cb60 {
@@ -82,14 +84,7 @@ public:
 };
 
 // The counted pointer the handle manager hands out.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
 
-    T* m_pObject;       // 0x00
-};
 
 // The base form: a form's vtable and its data.
 class TESForm

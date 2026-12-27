@@ -2,9 +2,11 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140eb13e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -13,22 +15,6 @@ namespace f4m_140eb13e0 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiAVObject: its world translation at 0xa0)
 class NiAVObject : public NiRefObject

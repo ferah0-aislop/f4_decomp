@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x14100b060
 namespace f4m_14100b060 {
@@ -543,42 +544,6 @@ public:
     InterlockedLong m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        T* oldObject = m_pObject;
-        if (oldObject != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (oldObject)
-                oldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* oldObject = m_pObject;
-        T* object = other.m_pObject;
-        if (oldObject != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (oldObject)
-                oldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatCoverLocation : public NiRefObject
 {
@@ -666,27 +631,6 @@ public:
     uint32_t uiRefCount;
 };
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>

@@ -4,26 +4,11 @@
 #include "Actor.h"
 
 #include "BSTSingletonImplicit.h"
+#include "NiPointer.h"
 class NiAVObject : public NiRefObject
 {
 };
 
-template <class T> class NiPointer
-{
-  public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 struct ModelEntry
 {

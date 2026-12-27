@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140015080
 namespace f4m_140015080 {
@@ -44,37 +45,6 @@ public:
     }
 };
 
-template <typename T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pPrevious = m_pObject;
-        if (pPrevious != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pPrevious)
-                pPrevious->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arOther) { return *this = arOther.m_pObject; }
-
-    operator T*() const { return m_pObject; }
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

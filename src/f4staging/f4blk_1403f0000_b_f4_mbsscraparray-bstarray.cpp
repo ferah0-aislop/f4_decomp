@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1403fbb00
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -159,33 +160,6 @@ public:
     T* pPtr;
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer and CreateHandle
 extern bool FUN_14000ac90(const ObjectRefHandle& aHandle, NiPointer<TESObjectREFR>& spSmartPointerOut);
 extern ObjectRefHandle FUN_14000a8a0(TESObjectREFR* apPtr);

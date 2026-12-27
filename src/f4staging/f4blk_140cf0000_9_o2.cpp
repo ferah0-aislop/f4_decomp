@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140cf0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <Windows.h>
 #include <intrin.h>
@@ -11,6 +12,7 @@
 #include "BSScrapArray.h"
 #include "havok_base.h"
 #include "NiObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140cf9020
 namespace f4m_140cf9020 {
@@ -214,19 +216,7 @@ public:
 };
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
 
-    T* object;
-};
 
 // The first base of bhkCharProxyController; it is not identified yet.
 class Unknown140cf92d0Base
@@ -511,18 +501,6 @@ class bhkCharacterController : public bhkNPCollisionObjectUnlinked {};
 class hknpCharacterProxyListener : public hkReferencedObject {};
 class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController {};
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-private:
-    T* object;
-};
 
 class ScrapHeap;
 template <class T, class Allocator>

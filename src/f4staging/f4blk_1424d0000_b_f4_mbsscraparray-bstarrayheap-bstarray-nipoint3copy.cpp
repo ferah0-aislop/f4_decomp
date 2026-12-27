@@ -4,6 +4,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
@@ -15,6 +16,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1424db040
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -200,10 +202,6 @@ public:
                       BSTSmartPointer<BSPathingCell> &aspRetCell);
 };
 extern Pathing *DAT_1458cd038;
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-};
 class BSNavmeshObstacleCutter {
 public:
   char cuttingState[0x28];

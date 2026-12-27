@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1403824d0
 namespace f4m_1403824d0 {
@@ -93,24 +94,6 @@ public:
     long refCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object) : m_pObject(object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator bool() const { return m_pObject != 0; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct SpecialRefMetaData {
     enum FLAG {

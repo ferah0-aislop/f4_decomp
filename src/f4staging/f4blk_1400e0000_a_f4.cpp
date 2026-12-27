@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1400e0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1400ea190
 namespace f4m_1400ea190 {
@@ -76,19 +78,6 @@ class QueuedReference : public QueuedModel
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 template <class T, class U>
 class BSPointerHandle
@@ -349,14 +338,6 @@ public:
     uint8_t unk010[0x100];
 };
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 namespace BSModelDB {
     struct DBTraits {};
@@ -459,7 +440,6 @@ BSFaceGenPendingHeadData::~BSFaceGenPendingHeadData() {
 // @f4 0x1400eaba0
 namespace f4m_1400eaba0 {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
 public:
     const char* data;

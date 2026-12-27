@@ -3,11 +3,13 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "NiPointer.h"
 
 // @f4 0x1416ae1d0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -39,12 +41,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject
 {

@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x14036cc50
 namespace f4m_14036cc50 {
@@ -182,37 +183,6 @@ class BSPackedCombinedGeomDataExtra : public NiExtraData {
     bool ShouldUseMergeInstancing() const;
     void BuildMergeInstancedTriShapeData(BSMergeInstancedTriShape &, BSFadeNode *) const;
     void BuildTriShapeData(BSTriShape &, BSFadeNode *) const;
-};
-template <class T> class NiPointer {
-  public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T *p) : m_pObject(p) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer &other) : m_pObject(other.m_pObject) {
-        T *p = other.m_pObject;
-        if (p)
-            p->IncRefCount();
-        m_pObject = p;
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer &operator=(const NiPointer &other) { return *this = other.m_pObject; }
-    NiPointer &operator=(T *p) {
-        T *old = m_pObject;
-        if (old != p) {
-            if (p)
-                p->IncRefCount();
-            m_pObject = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T *m_pObject;
 };
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 class MemoryContext {

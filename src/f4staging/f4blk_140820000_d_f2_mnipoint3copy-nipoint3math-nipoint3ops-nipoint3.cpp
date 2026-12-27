@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x14082dbe0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -20,29 +21,6 @@ namespace f4m_14082dbe0 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPointer) : m_pObject(arPointer.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject {
 public:

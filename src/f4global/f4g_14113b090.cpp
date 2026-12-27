@@ -9,28 +9,8 @@
 #include "MemoryManager.h"
 #include "Actor.h"
 #include "AITimer.h"
+#include "NiPointer.h"
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  void Release(T *p) {
-    if (p)
-      p->DecRefCount();
-  }
-  ~NiPointer() { Release(ptr); }
-  NiPointer &operator=(T *p) {
-    if (ptr != p) {
-      T *old = ptr;
-      if (p)
-        p->IncRefCount();
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -47,12 +27,12 @@ bool FUN_140023870(const ActorHandle &aHandle, NiPointer<Actor> &spSmartPointerO
     HandleEntry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<Actor *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut.m_pObject != 0;
 }
 
 extern const ActorHandle DAT_1438cce04;
@@ -69,7 +49,7 @@ struct ActorRef {
   explicit ActorRef(const ActorSource &source) {
     if (source.handle.iBits) {
       FUN_140023870(source.handle, held);
-      actor = held.ptr;
+      actor = held.m_pObject;
     } else {
       actor = source.direct;
     }
@@ -136,12 +116,12 @@ bool FUN_14000ac90(const RefHandle &aHandle, NiPointer<TESObjectREFR> &spSmartPo
     HandleEntry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<TESObjectREFR *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut.m_pObject != 0;
 }
 
 class CombatController {
@@ -313,9 +293,9 @@ public:
 // src: PC_PDB_2019 0x14113b090
 void CombatBehaviorFleeThroughDoor::Enter() {
   CombatController *state = CurrentController();
-  ActorRef spattacker(ActorSource(state->spCachedAttacker.ptr, ActorHandle(state->hAttacker)));
+  ActorRef spattacker(ActorSource(state->spCachedAttacker.m_pObject, ActorHandle(state->hAttacker)));
   state = CurrentController();
-  ActorRef sptarget(ActorSource(state->spCachedTarget.ptr, ActorHandle(state->hTarget)));
+  ActorRef sptarget(ActorSource(state->spCachedTarget.m_pObject, ActorHandle(state->hTarget)));
   if (!IsFlagSet(spattacker.actor->pRace->Data.iFlags, 20) && RandomChance(DAT_143722c88) &&
       FUN_14040f1d0(sptarget.actor) == FUN_14040f1d0(spattacker.actor)) {
     CombatController *pController = CurrentController();
@@ -340,7 +320,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
         DoorTeleportData *pTeleport = FUN_14047fc20(pDoor);
         NiPointer<TESObjectREFR> splinkedDoor;
         FUN_14000ac90(pTeleport->GetLinkedDoor(), splinkedDoor);
-        TESObjectREFR *pLinked = splinkedDoor.ptr;
+        TESObjectREFR *pLinked = splinkedDoor.m_pObject;
         if (!pLinked || pLinked == pLastDoor || IsFlagSet(pLinked->iFormFlags, 11) ||
             IsFlagSet(pLinked->iFormFlags, 5))
           continue;
@@ -369,23 +349,23 @@ void CombatBehaviorFleeThroughDoor::Enter() {
     }
     if (pClosestDoor) {
       spPath = FUN_1411f79d0(spattacker.actor, closestDoorTeleportWorldLoc, DAT_142d79a04, 7);
-      CombatPath *pPath = spPath.ptr;
+      CombatPath *pPath = spPath.m_pObject;
       bool walk = FUN_140d719e0(spattacker.actor);
       PathState *movement = pPath->GetState();
       if (walk)
         movement->movementFlags |= 2;
       else
         movement->movementFlags &= ~2;
-      FUN_14113a900(spPath.ptr, DAT_142c48d68);
-      spPath.ptr->Start();
+      FUN_14113a900(spPath.m_pObject, DAT_142c48d68);
+      spPath.m_pObject->Start();
       spAim = new CombatDisableAimController(CurrentController(), CombatDisableAimController::FleePriority,
                                              CommandFlag(0));
-      CombatDisableAimController *aim = spAim.ptr;
+      CombatDisableAimController *aim = spAim.m_pObject;
       if (DAT_145ac7a08 - aim->UpdateTimer.fStartTime >= aim->UpdateTimer.fTargetTime && aim->IsClear(1))
         aim->Update();
     }
   }
-  if (!spPath.ptr) {
+  if (!spPath.m_pObject) {
     CombatBehaviorThread *pThread = DAT_146a8c8f0;
     FUN_1410c7fd0(pThread, true);
     FUN_1410c7be0(pThread);

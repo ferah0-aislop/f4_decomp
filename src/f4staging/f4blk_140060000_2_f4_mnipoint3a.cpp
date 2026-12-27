@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140060000_2_f4_mnipoint3a.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3A.h"
 #include "TESObjectREFR.h"
 #include "havok_base.h"
+#include "NiPointer.h"
 
 // @f4 0x140062bb0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -29,11 +31,6 @@ public:
   bhkWorld *GetHavokWorld();
   TESObjectLAND *GetLand();
   void GetWorldXandY(float &, float &) const;
-};
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  T *m_pObject;
 };
 extern void FUN_141b10830(unsigned &, unsigned __int64, unsigned);
 struct DisabledEntry;

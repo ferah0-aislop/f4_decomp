@@ -1,5 +1,6 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "AIProcess.h"
 #include "Actor.h"
@@ -8,6 +9,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // AIProcess::PickPackageIdles (AIProcess_High.obj)  // src: PC_PDB_2019 0x140e4b420
 // Picks the idle the running package plays.  A package of idle type that the actor still has to
@@ -108,16 +110,6 @@ public:
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(data)[auiIndex]; }
 };
 
-// src: PDB 1.10.155 (the smart pointer the handle manager fills in; it holds one handle reference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;   // 0x0
-};
 
 // src: PDB 1.10.155 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
 class HandleManager;

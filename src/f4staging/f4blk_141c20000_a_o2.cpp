@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141c20000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
 #include <limits.h>
 #include <string.h>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x141c2a070
 namespace f4m_141c2a070 {
@@ -99,31 +101,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// src: PDB 1.10.155 (member, the assignment and its parameter); the assignment takes the new object, stores it, then
-// releases the old one, as the game does
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        if (previous != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (base)
 class NiObject : public NiRefObject
@@ -346,31 +323,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// src: PDB 1.10.155 (member, the assignment and its parameter); the assignment takes the new object, stores it, then
-// releases the old one, as the game does
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        if (previous != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (base)
 class NiObject : public NiRefObject
@@ -875,17 +827,6 @@ namespace f4m_141c2a8c0 {
 // src: PC_PDB_2019 0x141c2a8c0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the destructor and slot 53, GuaranteeTimeRange, members); the slots this function does not call
 // are named by their vtable offsets

@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "BSPointerHandle.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140f61820
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -31,22 +32,6 @@ public:
     const TElement& operator[](unsigned int aiIndex) const { return static_cast<const TElement*>(QBuffer())[aiIndex]; }
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<ActorKnowledge> (the parameter names are ours),
-// members at their offsets, the size, 0x8)
-template <class TElement>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<TElement>& arPtr);
-    NiPointer(TElement* apObject);
-    NiPointer();
-    ~NiPointer();
-    NiPointer<TElement>& operator=(const NiPointer<TElement>& arPtr);
-
-    TElement* operator->() const { return m_pObject; }
-
-    TElement* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class, operator float(), members at their offsets, the size, 0x4)
 class AITimeStamp

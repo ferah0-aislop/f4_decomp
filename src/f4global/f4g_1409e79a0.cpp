@@ -3,31 +3,11 @@
 #include "BSPointerHandle.h"
 #include <intrin.h>
 #include <math.h>
+#include "NiPointer.h"
 
 // Smart pointer of the engine (not in the kit). The assignment reads the old pointer inside the inequality test:
 // that order is what makes the resolver body below EQUAL at its own address.
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
+
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

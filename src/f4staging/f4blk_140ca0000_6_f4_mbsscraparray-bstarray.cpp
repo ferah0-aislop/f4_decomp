@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "Actor.h"
 #include "AIProcess.h"
@@ -9,6 +10,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140ca6590
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -54,23 +56,7 @@ public:
 };
 
 // Counted pointer to an engine reference-counted object.
-template <class T>
-struct NiPointer
-{
-    T* object;
 
-    NiPointer(T* object = nullptr) : object(object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-
-    ~NiPointer() throw()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-};
 
 // One equipped item: the object instance, its equip slot, its index and its data.
 struct EquippedItem

@@ -3,6 +3,7 @@
 #define NIPOINT2_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -10,6 +11,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x140659d00
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -38,28 +40,6 @@ public:
     float r, g, b, a;
 };
 
-// The engine's NiPointer assignment as the listing shows it: the old object is read first, the new one is counted in
-// and stored, then the old one is released.
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiNode;
 class BSGeometry;

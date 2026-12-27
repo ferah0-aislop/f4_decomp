@@ -12,6 +12,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140520940
 namespace f4m_140520940 {
@@ -80,18 +81,6 @@ struct CameraMatrix {
 
 class BSOcclusionShape : public NiRefObject {};
 class BSOcclusionPlane : public BSOcclusionShape {};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  explicit NiPointer(T *value) : m_pObject(value) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 class BSPortalGraph {
 public:
   void AddOccluder(BSOcclusionShape *apOccluder);

@@ -1,3 +1,4 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -6,6 +7,7 @@
 #include "NiTransform.h"
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
+#include "NiPointer.h"
 
 
 // src: PDB 1.10.155
@@ -24,11 +26,6 @@ struct NiTFlags {
 	T Flags;
 };
 
-// src: PDB 1.10.155
-template <class T>
-struct NiPointer {
-	T* m_pObject;
-};
 
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots

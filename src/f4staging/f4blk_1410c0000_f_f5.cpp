@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1410cf900
 namespace f4m_1410cf900 {
@@ -35,43 +36,6 @@ class BSHandleRefObject : public NiRefObject {
         if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
             DeleteThis();
     }
-};
-template <class T> class NiPointer {
-  public:
-    T *m_pObject;
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer &other) : m_pObject(other.m_pObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() { Release(m_pObject); }
-    T *Acquire(T *object) {
-        if (object)
-            object->IncRefCount();
-        return object;
-    }
-    void Release(T *object) {
-        if (object)
-            object->DecRefCount();
-    }
-    NiPointer &operator=(const NiPointer &other) {
-        if (m_pObject != other.m_pObject) {
-            T *old = m_pObject;
-            m_pObject = Acquire(other.m_pObject);
-            Release(old);
-        }
-        return *this;
-    }
-    NiPointer &operator=(T *object) {
-        if (m_pObject != object) {
-            T *old = m_pObject;
-            m_pObject = Acquire(object);
-            Release(old);
-        }
-        return *this;
-    }
-    operator T *() const { return m_pObject; }
-    T *operator->() const { return m_pObject; }
 };
 template <int I, int J> class BSUntypedPointerHandle {
   public:

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1410d0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1410d0650
 namespace f4m_1410d0650 {
@@ -53,19 +55,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct Member08
 {
@@ -88,12 +77,12 @@ struct PointerAndMember_1410d0690
 void PointerAndMember_1410d0690::FUN_1410d0690(void* a_source)
 {
 	NiRefObject* object = FUN_14108b190(a_source);
-	NiRefObject* old = m_pointer.m_object;
+	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_pointer.m_object = object;
+		m_pointer.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
@@ -184,22 +173,6 @@ public:
     void ExitFurniture() { virtuals->ExitFurniture(this); }
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(0) {}
-
-    void Release() const {
-        if (object) {
-            object->handleRef.DecRefCount();
-        }
-    }
-
-    T* get() const { return object; }
-
-private:
-    T* object;
-};
 
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {

@@ -16,6 +16,7 @@
 #include "BSPointerHandle.h"
 #include "NiPointer_NiTexture.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 using namespace DirectX;
 
@@ -55,16 +56,6 @@ class TESObjectCELL;
 class TESObjectREFR;
 struct SkinnedDecalCSData;
 
-template<class T0>
-class NiPointer {
-public:
-    NiPointer(T0* pObject = 0) : m_pObject(pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    T0* m_pObject;
-};
 
 class NiColor {
 public:

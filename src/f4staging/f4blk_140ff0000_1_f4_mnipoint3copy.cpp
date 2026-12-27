@@ -6,6 +6,7 @@
 #include "Actor.h"
 #include <stdlib.h>
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x140ff1a00
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -31,26 +32,6 @@ inline const BSFixedString& BSShaderDataEmptyPath()
     return empty;
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;   // 0x00
-};
 
 class NiObjectNET : public NiRefObject
 {

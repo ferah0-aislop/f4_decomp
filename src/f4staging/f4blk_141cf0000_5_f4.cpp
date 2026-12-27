@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141cf0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141cf5700
 namespace f4m_141cf5700 {
@@ -18,13 +20,6 @@ class BSDynamicTriShape;
 class BSProceduralLightningTasklet;
 struct BSProceduralGeomEvent;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-
-    T* pObject;
-};
 
 class NiTimeController : public NiObject {
 public:

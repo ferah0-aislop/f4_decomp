@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141b5c310
 namespace f4m_141b5c310 {
@@ -322,33 +323,6 @@ public:
     unsigned __int64** pFileNameStringOffsets; // 0x258
 };
 
-// src: PDB 1.10.155 (NiPointer, 8 bytes)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject; // 0x00
-};
 
 // src: PDB 1.10.155 (BSTArrayConstIterator, 8 bytes)
 template <class T>

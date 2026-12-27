@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140780000_9_f4_mnipoint3ops.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140789ce0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -130,21 +132,6 @@ public:
     unsigned char uiClientData;
 };
 
-// src: PDB 1.10.155 (the class template, from its instance NiPointer<BSPathingAvoidNodeArray> (the parameter
-// names are ours), the constructors, the destructor, the conversion and the dereference, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T0* apObject) : m_pObject(apObject) {}
-    ~NiPointer() {}
-
-    operator T0*() const { return m_pObject; }
-    T0* operator->() const { return m_pObject; }
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (class, GetCostForPoint with its parameter, the size, 0x20, gaps named by their offset)
 class BSPathingAvoidNodeArray

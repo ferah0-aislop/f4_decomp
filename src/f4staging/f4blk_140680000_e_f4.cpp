@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x14068e000
 namespace f4m_14068e000 {
@@ -45,25 +46,6 @@ public:
     long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject) : m_pObject(pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiExtraData : public NiRefObject {
 public:

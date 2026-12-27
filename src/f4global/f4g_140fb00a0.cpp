@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include <float.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -189,14 +190,6 @@ struct BGSExplosion { char explosionData[0x134]; unsigned flags; };
 class NiAVObject;
 // FindReferenceFor3D takes only the scene object and returns a raw reference.
 extern TESObjectREFR* FUN_140408580(NiAVObject* apAVObjectIn);
-template<class T> class NiPointer {
-    T* ptr;
-public:
-    explicit NiPointer(T *p): ptr(p) { if (p) p->IncRefCount(); }
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
-    operator T*() const { return ptr; }
-    T* operator->() const { return ptr; }
-};
 class Explosion : public TESObjectREFR {
 public:
     char explosionState[0x53c - 0x110];

@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x1413c0ef0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -35,12 +37,6 @@ public:
     T* end() { return size == 0 ? 0 : reinterpret_cast<T*>(QBuffer()) + size; }
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x1403e4140
 namespace f4m_1403e4140 {
@@ -242,28 +243,6 @@ void QueuedCellAttachManager::QueueAttachImpl(
 
 // @f4 0x1403e4940
 namespace f4m_1403e4940 {
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPointer) { return *this = arPointer.m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class NiNode)
 class NiNode : public NiRefObject

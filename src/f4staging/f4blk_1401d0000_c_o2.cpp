@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1401d0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -8,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x1401dc060
 namespace f4m_1401dc060 {
@@ -572,12 +574,6 @@ class NiTimeController;
 class TESCameraState;
 class NiUpdateData;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject
 {

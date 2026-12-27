@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "BSNonReentrantSpinLock.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x1427bbd90
 namespace f4m_1427bbd90 {
@@ -49,31 +50,6 @@ public:
     BSGraphics::Texture* pRendererTexture;   // 0x38
 };
 
-// src: PDB 1.10.155 (class template NiPointer, the counted pointer over the base's IncRefCount and DecRefCount)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pPointer) : m_pObject(pPointer) { if (pPointer) pPointer->IncRefCount(); }
-    NiPointer& operator=(T* pPointer)
-    {
-        if (m_pObject != pPointer)
-        {
-            T* pOldObject = m_pObject;
-            if (pPointer) pPointer->IncRefCount();
-            m_pObject = pPointer;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class BSShaderPropertyLightData, the members and the two light-count methods used here; the size, 0x28)
 class BSShaderPropertyLightData

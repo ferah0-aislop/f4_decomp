@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142820000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x14282c0c0
 namespace f4m_14282c0c0 {
@@ -74,9 +76,6 @@ void* FUN_14282c1d0(void* unused1, void* b, void* a)
 // @f4 0x14282c200
 namespace f4m_14282c200 {
 class NiTexture;
-template <class T> class NiPointer {
-    T* pointer;
-};
 
 namespace BSGraphics {
 enum TextureFilterMode { UnknownTextureFilterMode };
@@ -676,9 +675,6 @@ void FUN_141b0f450(MemoryManager* manager, int* state);
 void NiFree(void* memory) throw();
 
 class NiTexture;
-template <class T> class NiPointer {
-    T* pointer;
-};
 
 namespace BSGraphics {
 enum TextureFilterMode { UnknownTextureFilterMode };

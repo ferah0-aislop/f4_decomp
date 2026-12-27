@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140c20000_6_f2_mnipoint3.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x140c26200
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -62,16 +64,6 @@ public:
     NiPoint3 kLocation;         // d0
 };
 
-// src: symbol map (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;               // 00
-};
 
 class HandleManager;
 

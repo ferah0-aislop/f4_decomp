@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141d70000_0_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 // @f4 0x141d70240
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -32,14 +34,6 @@ public:
   static void QuitSystem();
 };
 class bhkNPCollisionObject : public NiRefObject {};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:

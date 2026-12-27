@@ -11,6 +11,7 @@
 #include <intrin.h>
 
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // Gamebryo math
 extern const __m128 DAT_142c4a520;   // infinity in every lane
@@ -173,32 +174,6 @@ public:
     NiRefObject* spSkin;   // 0x140: member name is a guess; the listing only tests this pointer for null
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject) {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 // ---- Havok query types ----
 class hknpShape;

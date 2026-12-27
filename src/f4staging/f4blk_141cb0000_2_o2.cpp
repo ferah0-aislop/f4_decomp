@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141cb0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <string.h>
 #include <atomic>
 #include <windows.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x141cb2090
 namespace f4m_141cb2090 {
@@ -427,7 +429,6 @@ struct NativeDesc {
     NativeDesc() : texture(0),format(0),width(0),headerSize(0),stream(0) { headerSize=24; }
 };
 template<class T> struct ResourceHandle { T* ptr; ResourceHandle() : ptr(0) {} };
-template<class T> struct NiPointer { T* ptr; NiPointer() : ptr(0) {} };
 class NiTexture;
 struct TextureRequest {
     NativeDesc desc;

@@ -1,18 +1,15 @@
 // src/f4staging/f4blk_140b20000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include <cstdint>
 #include "BSTArray.h"
 #include <BSTArray.h>
+#include "NiPointer.h"
 
 // @f4 0x140b272e0
 namespace f4m_140b272e0 {
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-};
 
 template <class T>
 class BSScrapArray {

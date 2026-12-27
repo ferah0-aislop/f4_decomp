@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x1410b0570
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -291,24 +293,6 @@ public:
                                   const NiPoint3& rotation, NiPoint3& lookingLocation) const;
 };
 
-// src: modding community
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pointer(nullptr) {}
-
-    ~NiPointer()
-    {
-        if (pointer)
-            pointer->DecRefCount();
-    }
-
-    operator T*() const { return pointer; }
-
-private:
-    T* pointer;
-};
 
 // src: PC_PDB_2019 0x140efe680
 class PlayerCharacter : public Actor

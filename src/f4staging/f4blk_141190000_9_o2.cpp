@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141190000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1411990b0
 namespace f4m_1411990b0 {
@@ -66,19 +68,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Two floats read from a source by FUN_140e8f110 (which then adjusts the first when it is out of range).
 struct FloatPair
@@ -105,12 +94,12 @@ struct PointerValuePair_141199140
 void PointerValuePair_141199140::FUN_141199140(void* a_source)
 {
 	NiRefObject* object = FUN_14108b190(a_source);
-	NiRefObject* old = m_pointer.m_object;
+	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_pointer.m_object = object;
+		m_pointer.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
@@ -164,19 +153,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct LoadSource;
 
@@ -200,12 +176,12 @@ void LoadedObject_141199470::FUN_141199470(LoadSource* a_source)
 {
 	FUN_1410c50e0(this, a_source);
 	NiRefObject* object = FUN_14108b190(a_source);
-	NiRefObject* old = m_object.m_object;
+	NiRefObject* old = m_object.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_object.m_object = object;
+		m_object.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}

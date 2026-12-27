@@ -11,6 +11,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140882b10
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -26,63 +27,6 @@ class CombatPath;
 class CombatPathController;
 class HandleManager;
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the assignments, the conversion, the dereference, getPtr, the comparisons, Acquire and Release)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    NiPointer(T* apObject) : m_pObject(apObject) { m_pObject = Acquire(m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-    bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-    bool operator==(T* apObject) const { return m_pObject == apObject; }
-    bool operator!=(const NiPointer& arPtr) const { return m_pObject != arPtr.m_pObject; }
-    bool operator!=(T* apObject) const { return m_pObject != apObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // Handle-table entry stand-in, size 0x10 (gaps named by offset)
 struct HandleEntry

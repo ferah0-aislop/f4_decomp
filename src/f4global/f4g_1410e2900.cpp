@@ -13,28 +13,8 @@
 #include "AITimer.h"
 #include "Actor.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  void Release(T *p) {
-    if (p)
-      p->DecRefCount();
-  }
-  ~NiPointer() { Release(ptr); }
-  NiPointer &operator=(T *p) {
-    if (ptr != p) {
-      T *old = ptr;
-      if (p)
-        p->IncRefCount();
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -51,12 +31,12 @@ bool FUN_140023870(const ActorHandle &aHandle, NiPointer<Actor> &spSmartPointerO
     HandleEntry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<Actor *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut.m_pObject != 0;
 }
 
 extern const ActorHandle DAT_1438cce04;
@@ -73,7 +53,7 @@ struct ActorRef {
   explicit ActorRef(const ActorSource &source) {
     if (source.handle.iBits) {
       FUN_140023870(source.handle, held);
-      actor = held.ptr;
+      actor = held.m_pObject;
     } else {
       actor = source.direct;
     }
@@ -379,8 +359,8 @@ void CombatBehaviorAvoidThreat::Enter() {
                                 destination, parameters);
       }
       spPath = newPath;
-      spPath.ptr->SetSpeeds(DAT_143722e98, DAT_143722eb0);
-      FUN_1411dad60(spPath.ptr, DAT_143722fa0);
+      spPath.m_pObject->SetSpeeds(DAT_143722e98, DAT_143722eb0);
+      FUN_1411dad60(spPath.m_pObject, DAT_143722fa0);
       const CombatThreat *threat = context->pThreat;
       NiPoint3 threatClosestLocation = NiPoint3::ZERO;
       CombatMathUtilities::LineSegment segment(
@@ -406,14 +386,14 @@ void CombatBehaviorAvoidThreat::Enter() {
         BSPathingSolution *spSolution = FUN_1411f89a0(spattacker.actor, endLocation);
         if (spSolution)
           _InterlockedIncrement(&spSolution->references);
-        FUN_1411d9a10(spPath.ptr, spSolution);
+        FUN_1411d9a10(spPath.m_pObject, spSolution);
         BSPathingSolution *solution = spSolution;
         if (solution && !_InterlockedDecrement(&solution->references)) {
           FUN_14249c4f0(solution);
           BSPathingSolution::operator delete(solution);
         }
       }
-      spPath.ptr->Start();
+      spPath.m_pObject->Start();
     }
 
   } else {

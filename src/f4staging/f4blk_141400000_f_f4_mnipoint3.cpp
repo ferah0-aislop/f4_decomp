@@ -7,32 +7,13 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14140ff30
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace f4m_14140ff30 {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (NiPointer)
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiAVObject)
 class NiAVObject : public NiRefObject

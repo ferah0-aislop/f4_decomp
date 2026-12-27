@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140fd0000_f_o2_mbsuntypedpointerhandle.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "NiPoint3A.h"
+#include "NiPointer.h"
 
 // @f4 0x140fdf800
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -20,7 +22,6 @@ class SpellItem;
 class TESForm;
 class TESObjectREFR;
 class TESAmmo;
-template <class T> class NiPointer;
 
 // src: PC_PDB_2019 enumeration ActionPoints::Action; ACTION_COUNT is the value the constructor stores
 namespace ActionPoints
@@ -92,19 +93,6 @@ struct BSIntrusiveRefCounted
     unsigned int uiRefCount;   // 0x0
 };
 
-// src: PC_PDB_2019 class layouts with the 1.10.155 names (the no-argument constructor clears the pointer; the
-// other special members; the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {}
-    NiPointer(const NiPointer<T>& arPtr);
-    NiPointer<T>& operator=(const NiPointer<T>& arPtr);
-
-    T* m_pObject;   // 0x0
-};
 
 // src: PC_PDB_2019 class layouts with the 1.10.155 names (the members at their offsets; the size, 0x40)
 struct __declspec(align(16)) DamageImpactData

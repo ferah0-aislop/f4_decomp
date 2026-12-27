@@ -10,6 +10,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1404023f0
 namespace f4m_1404023f0 {
@@ -32,24 +33,6 @@ public:
     }
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer(T* object) : m_pObject(object)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiTimeController;
 class NiExtraDataContainer;

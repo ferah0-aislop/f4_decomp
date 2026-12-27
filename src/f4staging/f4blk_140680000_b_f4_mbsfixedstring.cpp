@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x14068b6e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -99,31 +100,6 @@ public:
 class NiAVObject : public NiObjectNET {};
 namespace BSClothUtils {
 void CacheCurrentAVObjectName(NiAVObject &);
-};
-template <class T> class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer() : m_pObject(0) {}
-    void Release(T *p) {
-        if (p)
-            p->DecRefCount();
-    }
-    void Acquire(T *p) {
-        if (p)
-            p->IncRefCount();
-    }
-    T *operator->() const { return m_pObject; }
-    operator T *() const { return m_pObject; }
-    ~NiPointer() { Release(m_pObject); }
-    NiPointer &operator=(T *rhs) {
-        if (m_pObject != rhs) {
-            T *old = m_pObject;
-            Acquire(rhs);
-            m_pObject = rhs;
-            Release(old);
-        }
-        return *this;
-    }
 };
 class BSTriShape : public NiAVObject {
 public:

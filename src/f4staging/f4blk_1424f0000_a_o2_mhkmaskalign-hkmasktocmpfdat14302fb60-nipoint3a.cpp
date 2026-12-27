@@ -3,12 +3,14 @@
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F DAT_14302fb60
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray_inst.h"
 #include "NiMatrix3.h"
 #include "NiPointer_NiTexture.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1424faf60
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -19,12 +21,6 @@ namespace f4m_1424faf60 {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F DAT_14302fb60
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject; // src: shared NiPointer specialization
-};
 
 // src: Havok handle representation and invalid body ID
 struct hknpBodyId : hkHandle<unsigned int, 0x7fffffff, hknpBodyId>

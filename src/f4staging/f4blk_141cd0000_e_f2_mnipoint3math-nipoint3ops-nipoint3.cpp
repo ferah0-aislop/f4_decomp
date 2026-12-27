@@ -3,12 +3,14 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPoint2.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x141cdef00
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -30,23 +32,6 @@ public:
     float a;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pkObject) {
-        T* pkOld = m_pObject;
-        if (pkOld != pkObject) {
-            if (pkObject)
-                pkObject->IncRefCount();
-            m_pObject = pkObject;
-            if (pkOld)
-                pkOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class BSTriShape;
 

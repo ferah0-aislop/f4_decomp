@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140f10000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140f11310
 namespace f4m_140f11310 {
@@ -177,19 +179,6 @@ struct BSPointerHandle
     uint32_t m_handle;  // 0x00
 };
 
-//  src: CommonLibF4
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() :
-        m_pObject(nullptr)
-    {}
-
-    T* get() const { return m_pObject; }
-
-    T* m_pObject;  // 0x00
-};
 
 // Drops the reference a handle handed out.  src: CommonLibF4
 inline void ReleaseActor(Actor* apActor)

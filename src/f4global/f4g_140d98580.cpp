@@ -1,3 +1,4 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "AIProcess.h"
 #include "ActorState.h"
@@ -5,26 +6,13 @@
 #include "MagicTarget.h"
 #include "Setting.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 class ActorMover;
 class BGSAction;
 class ExtraDataList;
 class TESClass;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 

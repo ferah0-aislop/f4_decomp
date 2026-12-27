@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140b10000_f_o2_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x140b1f7c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -17,16 +19,6 @@ namespace f4m_140b1f7c0 {
 class NiAVObject;
 class NiNode;
 
-// src: PDB 1.10.155 (class template, member, the conversion)
-template <class TObject>
-class NiPointer
-{
-public:
-    operator TObject*() const { return m_pObject; }
-
-protected:
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template over the shared allocator and base: operator[] and GetLast)
 template <class TElement, class TAllocator>

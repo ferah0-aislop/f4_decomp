@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140762710
 namespace f4m_140762710 {
@@ -68,14 +69,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& rhs);
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class TESForm {
 public:

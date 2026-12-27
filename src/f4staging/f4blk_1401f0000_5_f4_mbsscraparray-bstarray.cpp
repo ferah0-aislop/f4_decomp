@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSScrapArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1401f5900
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -29,22 +31,6 @@ public:
     Handle kHandle;
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 

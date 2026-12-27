@@ -1,10 +1,12 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "NiTransform.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSIntrusiveRefCounted.h"
+#include "NiPointer.h"
 class TESForm;
 class TBO_InstanceData;
 class TESRace;
@@ -32,20 +34,6 @@ class BSShaderTextureSet : public NiObject {};
 struct SceneMethods {
     void *methods[45];
     void (*setAppCulled)(NiAVObject *, bool);
-};
-template <class T> class NiPointer {
-public:
-    T *ptr;
-    void operator=(T *value) {
-        T *old = ptr;
-        if (old != value) {
-            if (value)
-                value->IncRefCount();
-            ptr = value;
-            if (old)
-                old->DecRefCount();
-        }
-    }
 };
 struct DismemberedLimb {
     struct Entries : BSTArrayHeapAllocator, BSTArrayBase {

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1411f0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1411fc050
 namespace f4m_1411fc050 {
@@ -41,16 +43,6 @@ public:
 
 typedef BSPointerHandle<Actor> ActorPtrHandle;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& o) : m_pObject(o.m_pObject) {}
-    ~NiPointer() throw() {}
-    NiPointer& operator=(const NiPointer& o) { m_pObject = o.m_pObject; return *this; }
-    operator T*() const { return m_pObject; }
-};
 
 struct BSHandleRefObject { void** m_vtable; volatile long m_refCount; };
 struct ActorLayout { char m_pad00[0x20]; BSHandleRefObject m_refObject; };

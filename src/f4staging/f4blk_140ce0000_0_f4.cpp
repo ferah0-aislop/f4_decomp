@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140ce0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140ce0480
 namespace f4m_140ce0480 {
@@ -65,18 +67,6 @@ public:
     bool MoveToEditorLocation(TESForm* apParentForm, bool abForce);
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
 template <class T, class Manager>

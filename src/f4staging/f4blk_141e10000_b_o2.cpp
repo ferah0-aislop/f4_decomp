@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141e10000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <atomic>
 #include <emmintrin.h>
 #include <intrin.h>
 #include <type_traits>
+#include "NiPointer.h"
 
 // @f4 0x141e1b0d0
 namespace f4m_141e1b0d0 {
@@ -151,12 +153,6 @@ enum ForEachResult
 };
 }
 
-template <class T>
-class NiPointer  // src: PC_PDB_2019 0x141e1be40
-{
-public:
-    T* object;  // src: reasoned intrusive pointer storage
-};
 
 struct __declspec(align(16)) hknpCollisionResult  // src: PC_PDB_2019 0x141e1be40
 {
@@ -233,7 +229,7 @@ inline bool HasAddress(T* pointer)
 // src: PC_PDB_2019 0x141e1be40
 BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::operator()(CollisionData& arData)
 {
-    hknpBSWorld* physicsWorld = FUN_141d7f860(arData.spColObj.object);
+    hknpBSWorld* physicsWorld = FUN_141d7f860(arData.spColObj.m_pObject);
     bhkWorld* missingWorld;
     // Q14: Share the null representation between the world and listener lookups.
     memset(&missingWorld, 0, sizeof(missingWorld));
@@ -241,7 +237,7 @@ BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::ope
     bhkWorld* world = physicsWorld ? physicsWorld->world : missingWorld;
 
     if (HasAddress(world)) {
-        const CFilter filter = arData.spColObj.object->GetCollisionFilterInfo();
+        const CFilter filter = arData.spColObj.m_pObject->GetCollisionFilterInfo();
         const unsigned int layer = filter.collisionLayerAndFlags & 0x7f;
         // src: modding community collision layer names
         const unsigned int trapLayer = 14;

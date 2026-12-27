@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141700000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x14170c200
 namespace f4m_14170c200 {
@@ -462,19 +464,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 // A reference-counted pointer and a 32-bit value; FUN_14170c6e0 is its copy assignment: the pointer as a counted
 // assignment written out (new reference taken before the old one is dropped), then the value.
 struct PointerWithValuec6e0
@@ -487,13 +476,13 @@ struct PointerWithValuec6e0
 
 PointerWithValuec6e0& PointerWithValuec6e0::FUN_14170c6e0(const PointerWithValuec6e0& a_source)
 {
-	NiRefObject* object = a_source.m_object.m_object;
-	NiRefObject* old = m_object.m_object;
+	NiRefObject* object = a_source.m_object.m_pObject;
+	NiRefObject* old = m_object.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_object.m_object = object;
+		m_object.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}

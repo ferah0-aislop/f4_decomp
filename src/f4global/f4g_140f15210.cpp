@@ -1,25 +1,12 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
+#include "NiPointer.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;  // src: PDB 1.10.155
 
-// src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 

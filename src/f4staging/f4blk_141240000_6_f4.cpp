@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141240000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141246100
 namespace f4m_141246100 {
@@ -59,16 +61,6 @@ private:
     ActorState actorState;
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
-
-private:
-    T* ptr;
-};
 
 class TESCamera {
 public:

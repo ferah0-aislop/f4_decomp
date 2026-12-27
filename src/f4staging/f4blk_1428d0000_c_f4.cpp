@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1428d0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1428dc240
 namespace f4m_1428dc240 {
@@ -32,19 +34,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	~NiPointer()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 void FUN_141b11720(BSTArrayHeapAllocator* a_allocator);
 void FUN_141b10fc0(BSTArrayBase* a_base);

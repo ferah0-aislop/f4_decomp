@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142880000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x14288aba0
 namespace f4m_14288aba0 {
@@ -34,21 +36,6 @@ public:
   void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
   static void *operator new(size_t size) throw() {
     return FUN_141b0efd0(getMemoryManager(), size, 0, false);
-  }
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  void operator=(T *next) {
-    T *old = m_pObject;
-    if (old != next) {
-      if (next)
-        next->IncRefCount();
-      m_pObject = next;
-      if (old)
-        old->DecRefCount();
-    }
   }
 };
 struct NiColorA {

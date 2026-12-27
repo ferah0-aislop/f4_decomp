@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140322320
 namespace f4m_140322320 {
@@ -38,24 +39,6 @@ public:
     long m_uiRefCount;   // +0x08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* object) : m_pObject(object)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject
 {

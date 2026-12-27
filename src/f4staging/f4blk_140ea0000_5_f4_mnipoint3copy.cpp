@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "OBJ_REFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140ea55b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -20,16 +21,6 @@ class NiNode;
 class NiCamera;
 class TESObjectCELL;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 template <class T>
 class NiTArray
 {

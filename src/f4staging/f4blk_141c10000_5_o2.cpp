@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141c10000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <string.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141c15000
 namespace f4m_141c15000 {
@@ -16,39 +18,6 @@ public:
     void* pData;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject) {
-            T* pOld = m_pObject;
-            T* pObject = kPtr.m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiRTTI {
 public:
@@ -573,14 +542,6 @@ class NiAVObject;
 class NiStringPalette;
 class BSAnimNote;
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name)
 class NiObject {

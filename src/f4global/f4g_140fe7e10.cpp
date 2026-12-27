@@ -1,5 +1,6 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "Actor.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSPathingLocation.h"
@@ -10,12 +11,8 @@
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  T *get() const { return m_pObject; }
-};
 
 // The returned location requires destruction at scope exit.
 struct PathingLocation : BSPathingLocation {

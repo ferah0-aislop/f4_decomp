@@ -15,6 +15,7 @@
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -63,40 +64,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) { }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOldObject = m_pObject;
-        if (pOldObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-
-            m_pObject = apObject;
-
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-
-private:
-    NiPointer(NiPointer&);
-};
 
 // src: PC_PDB_2019 BSIntrusiveRefCounted  (bssystem/bstsmartpointer.h)
 struct BSIntrusiveRefCounted

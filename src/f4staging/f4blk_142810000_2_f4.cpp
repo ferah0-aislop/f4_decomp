@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142810000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1428128e0
 namespace f4m_1428128e0 {
@@ -249,25 +251,6 @@ struct ScopedMemoryContext {
 
 extern const float DAT_142c4b1a0;
 
-template <class T>
-class NiPointer {
-public:
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-
-  T *m_pObject;
-};
 
 struct FogColor {
   float r, g, b;

@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140e424b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -45,15 +47,6 @@ template <int A, int B> class BSUntypedPointerHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer() { T* p = m_pObject; if (p) static_cast<BSHandleRefObject*>(p)->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 struct RefHolder { TESObjectREFR* pObject; };
 

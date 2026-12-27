@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1409d8120
 namespace f4m_1409d8120 {
@@ -54,14 +55,6 @@ public:
 	iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* pObject = 0) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject
 {

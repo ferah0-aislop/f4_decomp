@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140ff0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140ff9600
 namespace f4m_140ff9600 {
@@ -188,7 +190,6 @@ class TESForm:public BaseFormComponent {public:void* SourceFiles;unsigned int iF
 class BGSAction:public TESForm {};
 class TESObjectREFR {public:virtual ~TESObjectREFR();};
 class Actor:public TESObjectREFR {};
-template<class T> class NiPointer {T* ptr;};
 class ActionInput {
 public:
     struct Data {union {float fData;int iData;unsigned int uiData;};Data():fData(0) {}};

@@ -9,6 +9,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141d28110
 namespace f4m_141d28110 {
@@ -44,7 +45,6 @@ void FUN_141d28130(Value* destination, const Value* source)
 
 // @f4 0x141d28150
 namespace f4m_141d28150 {
-template <class T> class NiPointer;
 class BSDynamicTriShape;
 class BSFadeNode;
 class BSGeometry;
@@ -123,21 +123,6 @@ class NiCollisionObject : public NiObject {
 public:
   NiAVObject *m_pkSceneObject;
   virtual void SetSceneGraphObject(NiAVObject *);
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer &operator=(T *object) {
-    T *old = m_pObject;
-    if (old != object) {
-      if (object)
-        object->IncRefCount();
-      m_pObject = object;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
 };
 class NiObjectNET : public NiObject {
 public:
@@ -422,15 +407,6 @@ public:
     virtual void* GetGroup() const;
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer(T* object) : m_pObject(object) { if (object) object->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject {
 public:

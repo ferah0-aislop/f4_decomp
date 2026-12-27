@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 class HandleManager;
 
@@ -87,34 +88,6 @@ public:
     bool CanUseWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, bool abCheck) const;  // parameter names are guesses
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle

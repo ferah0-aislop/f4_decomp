@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x14100aa20
 namespace f4m_14100aa20 {
@@ -236,42 +237,6 @@ public:
     uint32_t unk0C;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* newObject)
-    {
-        T* oldObject = object;
-        if (oldObject != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            object = newObject;
-            if (oldObject) {
-                oldObject->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* oldObject = object;
-        T* newObject = other.object;
-        if (oldObject != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            object = newObject;
-            if (oldObject) {
-                oldObject->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class CombatCoverLocation : public NiRefObject {
@@ -369,7 +334,7 @@ public:
 void CombatCoverSearch::SetCoverLocation(const NiPointer<CombatCoverLocation>& location)
 {
     state = 0x15;
-    CombatCoverLocation* cover = location.object;
+    CombatCoverLocation* cover = location.m_pObject;
     const NiPoint3* point;
     switch (cover->type) {
     case 2:

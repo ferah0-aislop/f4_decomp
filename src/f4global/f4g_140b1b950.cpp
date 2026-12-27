@@ -1,8 +1,10 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140b1b950 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -104,15 +106,6 @@ struct BSTTuple
     TSecond second;
 };
 
-// src: PDB 1.10.155 (the pointer member and the conversion)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the handle template and the inventory interface's handle type)
 template <int IndexBits, int AgeBits>

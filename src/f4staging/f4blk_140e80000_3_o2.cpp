@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140e80000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140e833e0
 namespace f4m_140e833e0 {
@@ -39,14 +41,6 @@ public:
     Handle handle;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : _ptr(nullptr) {}
-
-    T* _ptr;
-};
 
 // Without aliasing: the callers of the game keep the resolved pointer in a register across their later calls
 template <class T, class Manager>
@@ -192,18 +186,18 @@ bool AIProcess::ProcessDialogueActivate_MiddleHigh(Actor* apActor)
     NiPointer<Actor> pstartedconversation;
     TESPackage* pRunningPackage = FUN_140e2a710(this);
 
-    sptarget._ptr = nullptr;
+    sptarget.m_pObject = nullptr;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
 
-    if (sptarget._ptr == nullptr)
+    if (sptarget.m_pObject == nullptr)
     {
         SetTargetForPackage(apActor);
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
     }
 
-    if (sptarget._ptr != nullptr)
+    if (sptarget.m_pObject != nullptr)
     {
-        TESObjectREFR* pTarget = sptarget._ptr;
+        TESObjectREFR* pTarget = sptarget.m_pObject;
 
         if (pRunningPackage != nullptr)
         {
@@ -212,9 +206,9 @@ bool AIProcess::ProcessDialogueActivate_MiddleHigh(Actor* apActor)
                 BSPointerHandle<Actor> startedConversationHandle;
                 BSPointerHandle<Actor>* pStartedHandle = FUN_140f52fe0(pRunningPackage, &startedConversationHandle);
 
-                pstartedconversation._ptr = nullptr;
+                pstartedconversation.m_pObject = nullptr;
                 BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(*pStartedHandle, pstartedconversation);
-                Actor* pStartedActor = pstartedconversation._ptr;
+                Actor* pStartedActor = pstartedconversation.m_pObject;
 
                 if (apActor == pStartedActor)
                 {
@@ -238,7 +232,7 @@ bool AIProcess::ProcessDialogueActivate_MiddleHigh(Actor* apActor)
                 if (pStartedActor != nullptr)
                 {
                     pStartedActor->handleRefObject.DecRefHandle();
-                    pTarget = sptarget._ptr;
+                    pTarget = sptarget.m_pObject;
                 }
             }
             else if (pTarget == DAT_145aa4388)

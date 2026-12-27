@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140be2300
 namespace f4m_140be2300 {
@@ -568,23 +569,6 @@ namespace ActionPoints {  // src: PDB 1.10.155
     };
 }
 
-// NiPointer<T>: the engine's reference-counted pointer; copying one takes a reference.
-// src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& arOther)
-    {
-        m_pObject = arOther.m_pObject;
-        T* pObject = arOther.m_pObject;
-        if (pObject != nullptr)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject
 {

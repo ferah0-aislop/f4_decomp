@@ -1,4 +1,5 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
@@ -7,6 +8,7 @@
 #include "Setting.h"
 #include <float.h>
 #include <math.h>
+#include "NiPointer.h"
 
 class Actor : public TESObjectREFR
 {
@@ -15,12 +17,6 @@ public:
     bool GetHostileToActor(Actor*);
 };
 
-template<class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class HandleManager;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

@@ -5,29 +5,10 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1401c51e0
 namespace f4m_1401c51e0 {
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140420000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x1404230b0
 namespace f4m_1404230b0 {
@@ -412,14 +414,6 @@ public:
     char pad28[0x120 - 0x28];
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class NiTObjectArray

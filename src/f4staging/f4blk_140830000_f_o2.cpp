@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x14083f2f0
 namespace f4m_14083f2f0 {
@@ -383,31 +384,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        return operator=(ptr.m_pObject);
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
 // register and the other three through SSE registers, which is how this forwarding compiles.
 class __declspec(align(16)) NiPoint4

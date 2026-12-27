@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x1410855d0
 namespace f4m_1410855d0 {
@@ -186,43 +187,6 @@ template <class T, class Handle>
 class BSPointerHandle : public Handle {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    NiPointer(const NiPointer& aRhs) : m_pObject(aRhs.m_pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 

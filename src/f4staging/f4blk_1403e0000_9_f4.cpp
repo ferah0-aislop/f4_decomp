@@ -20,6 +20,7 @@
 #include "OBJ_REFR.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
+#include "NiPointer.h"
 
 // @f4 0x1403e92b0
 namespace f4m_1403e92b0 {
@@ -30,30 +31,6 @@ class NiCollisionObject;
 class NiExtraDataContainer;
 template <class T> class NiTNewInterface;
 
-// src: PC_PDB_2019 (m_pObject and the pointer operations)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 layouts
 class NiObjectNET : public NiObject

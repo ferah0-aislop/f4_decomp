@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140df0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140dff330
 namespace f4m_140dff330 {
@@ -706,18 +708,6 @@ private:
 
 class EquippedItemData : public NiRefObject {};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : ptr(nullptr) {}
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class BGSEquipIndex {
 public:

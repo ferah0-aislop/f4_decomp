@@ -1,6 +1,8 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "Actor.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 enum COMBAT_STANCE
 {
@@ -48,21 +50,6 @@ public:
     unsigned int uiFlags;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class CombatBlackboardKey;

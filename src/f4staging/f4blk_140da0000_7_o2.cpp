@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140da0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPointer.h"
 
 
 // @f4 0x140da7170
@@ -163,7 +165,6 @@ public:
     unsigned int uiFlags;             // 0x43c
 };
 
-template <class T> class NiPointer { public: T* m_pObject; };
 extern NiPointer<PlayerCharacter> DAT_145aa4388;
 extern Actor* DAT_1459d6fd0;
 extern uint32_t DAT_1438cce04;

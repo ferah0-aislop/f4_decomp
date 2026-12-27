@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140750000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140756130
 namespace f4m_140756130 {
@@ -828,7 +830,6 @@ NavMeshObstacleManager::~NavMeshObstacleManager()
 
 // @f4 0x140756d80
 namespace f4m_140756d80 {
-template <class T> struct NiPointer;
 class BSNavmeshReferenceObstacleArray;
 class BSNavmeshObstacleData;
 class BSReadWriteLock;
@@ -872,13 +873,6 @@ public:
 };
 class BSNavmeshReferenceObstacleArray : public NiRefObject {};
 class BSNavmeshObstacleData : public NiRefObject {};
-template <class T> struct NiPointer {
-  T *ptr;
-  ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-};
 typedef const bhkNPCollisionObject *CollisionPtr;
 struct ClearObstaclesFtor {
   void operator()(unsigned key,
@@ -888,7 +882,7 @@ struct ClearObstaclesFtor {
 };
 template <class T, class Entry>
 static inline void ClearSlot(NiPointer<T> &p, Entry &entry) {
-  T *object = p.ptr;
+  T *object = p.m_pObject;
   entry.next = 0;
   if (object)
     object->DecRefCount();

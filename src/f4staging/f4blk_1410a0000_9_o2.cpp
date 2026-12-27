@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1410a0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1410a90d0
 namespace f4m_1410a90d0 {
@@ -246,35 +248,6 @@ public:
 
 typedef CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatObjectSaved;
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    // The release a destructor would do, written out.  src: reasoned name
-    void Release()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: symbol map (scatter table template parameters)
 struct BSTScatterTableDefaultKVStorage
@@ -683,17 +656,6 @@ public:
     ActorHandle hTarget;      // 0x58
 };
 
-// src: PC_PDB_2019 (NiPointer: the object)
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return pObject; }
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 class BSScrapArrayAllocator;
 
@@ -863,17 +825,6 @@ public:
     ActorHandle hTarget;      // 0x58
 };
 
-// src: PC_PDB_2019 (NiPointer: the object)
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return pObject; }
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 class BSScrapArrayAllocator;
 
@@ -996,12 +947,6 @@ typedef bool (*CollisionTest)(const Shape&, const Shape&);
 extern CollisionTest** DAT_145a5cf50;
 extern float DAT_145ac7a08;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // The source and target are serialized as reference handles.
 template<unsigned int IndexBits, unsigned int AgeBits>

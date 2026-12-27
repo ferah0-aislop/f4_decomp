@@ -8,6 +8,7 @@
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1401ad330
 namespace f4m_1401ad330 {
@@ -371,34 +372,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BGSEquipIndex
 {

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1403252b0
 namespace f4m_1403252b0 {
@@ -31,28 +32,6 @@ public:
     void* pData;
 };
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { T* p = m_pObject; if (p) p->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 struct BSTScatterTableDefaultKVStorage;
 template<class K> struct BSTScatterTableDefaultHashPolicy;

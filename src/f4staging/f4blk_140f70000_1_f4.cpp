@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140f70000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140f71b00
 namespace f4m_140f71b00 {
@@ -73,7 +75,6 @@ class EquippedItemData;
 class EquippedWeaponData {
 public:unsigned int AttackState()const{return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this)+56);}
 };
-template<class T>class NiPointer {public:T* object;};
 class EquippedItem {public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;};
 template<class T>class BSTArrayConstIterator {
  const T* item;
@@ -95,7 +96,7 @@ struct AttackStateResult {
 };
 struct EquippedAttackVisitor {
  AttackStateResult& result;
- BSContainer::ForEachResult operator()(const EquippedItem& item)const{return result(item.spData.object);}
+ BSContainer::ForEachResult operator()(const EquippedItem& item)const{return result(item.spData.m_pObject);}
 };
 class AIProcess {public:template<class F>BSContainer::ForEachResult ForEachEquippedItem(unsigned char,const F&)const;};
 BSSpinLock* FUN_140e7ace0(const AIProcess*);

@@ -5,6 +5,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140f15030
 namespace f4m_140f15030 {
@@ -72,19 +73,6 @@ public:
     virtual void SetAppCulled(bool);
 };
 
-template<class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* object) : m_pObject(object) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 class NiPoint4 { public: float x, y, z, w; };
 class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };

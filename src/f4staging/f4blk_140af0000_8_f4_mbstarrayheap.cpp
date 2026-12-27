@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x140af8790
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -58,34 +59,6 @@ class HandleManager;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
-// src: PDB 1.10.155 (the smart pointer member and the reference counting)
-template <class TRefType>
-class NiPointer
-{
-public:
-    NiPointer(TRefType* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-
-    NiPointer& operator=(TRefType* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TRefType* pOldObject = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPointer) { return operator=(arPointer.m_pObject); }
-
-    operator TRefType*() const { return m_pObject; }
-    TRefType* operator->() const { return m_pObject; }
-
-    TRefType* m_pObject;
-};
 
 // src: PDB 1.10.155 (the handle manager, with its nested Entry: IsValid, QAge, IsInUse, the entry bits and the pointer)
 template <class TUntyped>

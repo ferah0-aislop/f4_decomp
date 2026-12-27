@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1404b1d50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -62,34 +63,6 @@ class NiProperty : public NiObject
 
 extern NiRTTI DAT_145c0a088;   // NiProperty::ms_RTTI (no map binding)
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    // The engine's copy constructor (two stores; see 0x14075fae0 / 0x1407e30b0).
-    // Q14: the initializer's store is repeated after the count.
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (gamebryo NiTLargeArray: vftable, m_pBase, sizes)
 template <class T>

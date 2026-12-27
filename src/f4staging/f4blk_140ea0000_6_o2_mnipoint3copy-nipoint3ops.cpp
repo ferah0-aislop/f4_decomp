@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140ea61b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -52,12 +54,6 @@ public:
   void Update(NiUpdateData &arData);
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  T *operator->() const { return m_pObject; }
-  operator T *() const { return m_pObject; }
-};
 class BSSceneGraph {
 public:
   char node[0x140];

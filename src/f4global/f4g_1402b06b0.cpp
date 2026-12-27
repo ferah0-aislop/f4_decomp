@@ -19,6 +19,7 @@
 #include "NiPoint3.h"
 #include "OBJ_REFR.h"
 #include "BSScrapArray.h"
+#include "NiPointer.h"
 
 
 
@@ -77,7 +78,6 @@ namespace BSGraphics
     class IndexBuffer;
 }
 class BSGeometrySegmentSharedData;
-template <class T> class NiPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 class NiExtraData;
 class NiExtraDataContainer;
@@ -103,47 +103,6 @@ public:
     unsigned __int64 Flags;
 };
 
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    NiPointer(TObject* apObject) : m_pObject(apObject) { m_pObject = Acquire(apObject); }
-    ~NiPointer() throw() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject) throw()
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!=(TObject* pObject) const { return m_pObject != pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject) throw()
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject) throw()
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 class NiObjectNET : public NiObject
 {

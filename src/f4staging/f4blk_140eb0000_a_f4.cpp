@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x140ebaa70
 namespace f4m_140ebaa70 {
@@ -23,35 +24,7 @@ public:
 };
 
 // The engine's intrusive smart pointer.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
 
-    T* m_pObject;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -186,29 +159,6 @@ public:
 class NiLight : public NiRefObject {
 };
 
-// A counted reference to a scene graph object.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        T* object = other.m_pObject;
-        if (object) {
-            object->IncRefCount();
-        }
-        m_pObject = object;
-    }
-    ~NiPointer()
-    {
-        T* object = m_pObject;
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-    bool operator==(const NiPointer& other) const { return m_pObject == other.m_pObject; }
-
-    T* m_pObject;
-};
 
 // A pair of values.  src: PC_PDB_2019 BSTTuple
 template <class T1, class T2>
@@ -537,47 +487,6 @@ public:
     volatile long uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0)
-        : m_pObject(apObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld)
-            {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class NiPoint3A
 {

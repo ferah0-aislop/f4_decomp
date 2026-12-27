@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140110000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x140119e10
 namespace f4m_140119e10 {
@@ -334,27 +336,6 @@ public:
     TESFaction* pVendorFaction;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 extern NiPointer<TESObjectREFR> DAT_1458d31b8;
 extern TESBoundObject* DAT_1458d3068;

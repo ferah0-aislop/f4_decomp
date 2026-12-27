@@ -13,6 +13,7 @@
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
 #include <new>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t auiSize)
@@ -698,26 +699,6 @@ public:
         unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108;
 };
 
-// src: PDB 1.10.155 (class template, the constructor, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 

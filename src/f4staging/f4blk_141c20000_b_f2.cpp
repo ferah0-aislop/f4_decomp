@@ -1,27 +1,18 @@
 // src/f4staging/f4blk_141c20000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x141c2b090
 namespace f4m_141c2b090 {
 // src: PC_PDB_2019 0x141c2b090 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the destructor and slot 31, IsEqual, with its parameter); the slots this function does not call
 // are named by their vtable offsets

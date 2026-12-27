@@ -1,4 +1,5 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <math.h>
 #include <intrin.h>
@@ -14,6 +15,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
+#include "NiPointer.h"
 
 // Thread-local engine state: a work marker at .tls + 0x9c0 and the physics
 // world lock flag at .tls + 0x1539.
@@ -150,19 +152,6 @@ inline void CopyRotationColumn(NiPoint4& column, const NiPoint4& source)
     _mm_store_ss(&column.v.w, w);
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if ( m_pObject )
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() { if ( m_pObject ) m_pObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 // ---------------------------------------------------------------------------
 // Animation graph manager and its smart pointer.

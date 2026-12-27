@@ -1,7 +1,9 @@
 // src: PC_PDB_2019 0x1405462c0 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and enumerator names, layouts)
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -45,7 +47,6 @@ public:
 extern unsigned char DAT_1436f10c8[4];
 
 class NiTexture;
-template <class T> class NiPointer { T* m_pObject; };
 
 namespace BSTextureDB
 {

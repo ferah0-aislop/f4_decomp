@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140396450
 namespace f4m_140396450 {
@@ -115,27 +116,6 @@ public:
     float fTransitionTime;
     static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier*, float, NiAVObject*);
 };
-template<class T> class NiPointer {
-public:
-    T* ptr;
-    NiPointer(T* v = 0) : ptr(v) { if (v) v->IncRefCount(); }
-    NiPointer(const NiPointer& other) : ptr(other.ptr) {
-        T* object = other.ptr;
-        if (object)
-            object->IncRefCount();
-        ptr = object;
-    }
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
-    void operator=(const NiPointer& other) {
-        if (ptr != other.ptr) {
-            T* old = ptr;
-            T* incoming = other.ptr;
-            if (old) old->DecRefCount();
-            if (incoming) incoming->IncRefCount();
-            ptr = incoming;
-        }
-    }
-};
 typedef NiPointer<ImageSpaceModifierInstance> InstancePtr;
 typedef BSSimpleList<InstancePtr> InstanceList;
 struct InstanceNode : InstanceList {
@@ -161,7 +141,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Trigger(
             InstanceList entry = {instance, 0};
             InstanceList* tail = &DAT_145aa4288->modifiers;
             while (tail->m_pkNext) tail = tail->m_pkNext;
-            if (tail->m_item.ptr)
+            if (tail->m_item.m_pObject)
                 tail->m_pkNext = new InstanceNode(entry);
             else
                 tail->m_item = entry.m_item;
@@ -255,27 +235,6 @@ public:
     float fTransitionTime;
     static ImageSpaceModifierInstanceForm* TriggerIfNotActive(TESImageSpaceModifier*, float, NiAVObject*);
 };
-template<class T> class NiPointer {
-public:
-    T* ptr;
-    NiPointer(T* v = 0) : ptr(v) { if (v) v->IncRefCount(); }
-    NiPointer(const NiPointer& other) : ptr(other.ptr) {
-        T* object = other.ptr;
-        if (object)
-            object->IncRefCount();
-        ptr = object;
-    }
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
-    void operator=(const NiPointer& other) {
-        if (ptr != other.ptr) {
-            T* old = ptr;
-            T* incoming = other.ptr;
-            if (old) old->DecRefCount();
-            if (incoming) incoming->IncRefCount();
-            ptr = incoming;
-        }
-    }
-};
 typedef NiPointer<ImageSpaceModifierInstance> InstancePtr;
 typedef BSSimpleList<InstancePtr> InstanceList;
 struct InstanceNode : InstanceList {
@@ -292,7 +251,7 @@ extern TES* DAT_145aa4288;
 
 static __forceinline bool IsActive(TESImageSpaceModifier* apMod) {
     for (InstanceList* node = &DAT_145aa4288->modifiers; node; node = node->m_pkNext) {
-        ImageSpaceModifierInstance* existing = node->m_item.ptr;
+        ImageSpaceModifierInstance* existing = node->m_item.m_pObject;
         if (existing && existing->GetInstanceForm() && existing->GetInstanceForm()->pImageSpaceMod == apMod)
             return true;
     }
@@ -310,7 +269,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::TriggerIfNotActi
             InstanceList entry = {instance, 0};
             InstanceList* tail = &DAT_145aa4288->modifiers;
             while (tail->m_pkNext) tail = tail->m_pkNext;
-            if (tail->m_item.ptr)
+            if (tail->m_item.m_pObject)
                 tail->m_pkNext = new InstanceNode(entry);
             else
                 tail->m_item = entry.m_item;

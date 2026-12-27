@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140090000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1400983b0
 namespace f4m_1400983b0 {
@@ -423,16 +425,6 @@ public:
 	void DecRefCount() { handleRefObject.DecRefCount(); }
 };
 
-template<class T>
-class NiPointer
-{
-public:
-	T* m_pObject;
-	NiPointer() : m_pObject(0) {}
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-};
 
 template<int A, int B>
 class BSUntypedPointerHandle

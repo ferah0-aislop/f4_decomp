@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140727910
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -46,38 +47,6 @@ class BSPointerHandle : public H
 
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    // the engine's release form: the pointer copied to a local first (as in other verified NiPointer matches)
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
 struct BSHandleEntry

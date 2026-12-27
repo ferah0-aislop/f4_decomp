@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140ae0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140ae9020
 namespace f4m_140ae9020 {
@@ -211,13 +213,6 @@ public:
 struct GraphicsState;
 struct GraphicsRenderer;
 
-template <class T>
-class NiPointer {
-public:
-    operator T *() const { return pObject; }
-    T *operator->() const { return pObject; }
-    T *pObject;
-};
 
 extern void FUN_1427d6190(int aiIndex, ShadowSceneNode *apSSN);
 extern void FUN_141d21650(GraphicsState *self, const NiCamera *apCamera, bool aAddJitter);
@@ -341,7 +336,7 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
 
     BSCullingProcess culler(0);
     culler.eCullMode = 0;
-    FUN_141ccdf70(&culler, reinterpret_cast<NiAccumulator *>(spAccum.pObject));
+    FUN_141ccdf70(&culler, reinterpret_cast<NiAccumulator *>(spAccum.m_pObject));
     culler.pCamera = apCamera;
     spAccum->pActiveShadowSceneNode = apSSN;
     spAccum->EyePosition = apCamera->worldTranslate;

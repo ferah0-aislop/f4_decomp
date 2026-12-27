@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140d892e0
 namespace f4m_140d892e0 {
@@ -949,27 +950,6 @@ private:
     unsigned char beforeActorState[0x128 - 0x30];
 };
 
-template <class T> class NiPointer {
-public:
-    explicit NiPointer(T* object) : pointer(object)
-    {
-        if (pointer)
-            pointer->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : pointer(other.pointer)
-    {
-        if (pointer)
-            pointer->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (pointer)
-            pointer->DecRefCount();
-    }
-
-private:
-    T* pointer;
-};
 
 namespace TESObjectREFR_Events {
 void SendConsciousnessEvent(bool unconscious, NiPointer<TESObjectREFR> reference);

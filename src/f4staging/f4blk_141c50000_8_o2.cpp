@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141c50000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -7,6 +8,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141c581b0
 namespace f4m_141c581b0 {
@@ -623,19 +625,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // An entry handed to the owner: a reference-counted pointer at +0x10.
 struct ListEntry
@@ -666,9 +655,9 @@ struct EntryListOwner_141c586b0
 // +0x10.
 void EntryListOwner_141c586b0::FUN_141c586b0(ListEntry* a_entry)
 {
-	NiRefObject* old = a_entry->m_object10.m_object;
+	NiRefObject* old = a_entry->m_object10.m_pObject;
 	if (old) {
-		a_entry->m_object10.m_object = 0;
+		a_entry->m_object10.m_pObject = 0;
 		old->DecRefCount();
 	}
 	m_list.FUN_141bb7480(a_entry);

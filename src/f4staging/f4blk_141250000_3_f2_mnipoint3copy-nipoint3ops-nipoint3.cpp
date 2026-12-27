@@ -3,11 +3,13 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
 #include "BSFixedString.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x1412531f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -18,7 +20,6 @@ namespace f4m_1412531f0 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-template <class T> class NiPointer { public: T* m_pObject; };
 class NiAVObject;
 class NiNode;
 class NiCamera;

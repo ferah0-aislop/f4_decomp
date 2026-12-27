@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <DirectXMath.h>
+#include "NiPointer.h"
 
 // @f4 0x141059240
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -141,31 +142,6 @@ class BSPointerHandle : public Handle
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry

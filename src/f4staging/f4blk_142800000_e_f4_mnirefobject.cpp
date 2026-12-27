@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142800000_e_f4_mnirefobject.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x14280e4d0
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
@@ -17,18 +19,7 @@ namespace f4m_14280e4d0 {
 // (the inline form of its destructor, enabled by the define above).
 
 // Reference-counted pointer to a NiRefObject-derived object.
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    T* m_pObject;   // 0x0
-};
 
 namespace BSResource
 {

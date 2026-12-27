@@ -12,6 +12,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x14005b7e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -259,30 +260,6 @@ public:
     char systemState[0x28];
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object) : ptr(object)
-    {
-        if (ptr)
-            ptr->IncRefCount();
-    }
-    NiPointer& operator=(T* object)
-    {
-        if (ptr != object) {
-            T* previous = ptr;
-            if (object)
-                object->IncRefCount();
-            ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return ptr; }
-    T* operator->() const { return ptr; }
-    T* ptr;
-};
 
 class NiAVObject;
 class NiCollisionObject : public NiRefObject {

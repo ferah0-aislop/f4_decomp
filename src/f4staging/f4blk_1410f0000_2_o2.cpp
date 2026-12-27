@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1410f0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1410f2100
 namespace f4m_1410f2100 {
@@ -82,7 +84,6 @@ class Actor;
 class CombatBehaviorTreeNode;
 class HandleManager;
 template <int A, int B> class BSUntypedPointerHandle;
-template <class T> class NiPointer;
 
 class BGSEquipIndex
 {
@@ -126,13 +127,6 @@ public:
     uint32_t uiActorStateFlags;     // 0x130 (ActorState)
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
 
 template <class T, class M>
 class BSPointerHandleManagerInterface

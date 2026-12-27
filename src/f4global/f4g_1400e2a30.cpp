@@ -1,4 +1,5 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "Actor.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "f4_common.h"
@@ -7,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // The thread-local memory context the game switches around allocations.
 extern __declspec(thread) unsigned DAT_146a8c9c0;
@@ -205,10 +207,6 @@ class BipedAnim {
     static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 
-template <class T> class NiPointer {
-  public:
-    T *m_pObject;
-};
 
 class QueuedModel : public QueuedFile {
     char pad60[0xd8 - 0x60];

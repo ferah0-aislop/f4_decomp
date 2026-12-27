@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1407d0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1407dc130
 namespace f4m_1407dc130 {
@@ -169,33 +171,7 @@ public:
     static long DAT_145c08e70;
 };
 // A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        T* object = pObject;
-        if (object && _InterlockedDecrement(&object->refCount) == 0)
-            object->DeleteThis();
-    }
-    NiPointer& operator=(T* object)
-    {
-        T* old = pObject;
-        if (old != object) {
-            if (object)
-                _InterlockedIncrement(&object->refCount);
-            pObject = object;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
-                old->DeleteThis();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& other) { return *this = other.pObject; }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-    T* pObject;
-};
+
 
 // A reference count kept in the object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BSIntrusiveRefCounted {

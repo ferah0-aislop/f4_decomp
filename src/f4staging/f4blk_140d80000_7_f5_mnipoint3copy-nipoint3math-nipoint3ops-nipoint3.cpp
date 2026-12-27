@@ -4,9 +4,11 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "Actor.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140d87600
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -19,17 +21,6 @@ namespace f4m_140d87600 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : pObject(0) {}
-  ~NiPointer() {
-    if (pObject)
-      pObject->DecRefCount();
-  }
-  T *operator->() const { return pObject; }
-  operator T *() const { return pObject; }
-  T *pObject;
-};
 
 class bhkCharacterController {
 public:

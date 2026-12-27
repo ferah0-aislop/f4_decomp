@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141711380
 namespace f4m_141711380 {
@@ -379,50 +380,6 @@ public:
     uint8_t unknown039[7];
 };
 
-// src: PDB 1.10.155 (class template NiPointer: the member, the constructors, the destructor, the assignments, the conversion and the dereference)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TObject* apObject) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject& operator*() const { return *m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    bool operator!() const { return m_pObject == 0; }
-
-protected:
-    TObject* Acquire(TObject* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-    void Release(TObject* apObject) { if (apObject) apObject->DecRefCount(); }
-
-    TObject* m_pObject;
-};
 
 namespace
 {

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141c70000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x141c7f450
 namespace f4m_141c7f450 {
@@ -32,25 +34,6 @@ class NiObjectNET : public NiObject {};
 class NiAVObject : public NiObjectNET {};
 class NiParticleSystem;
 
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-    NiPointer& operator=(T* object) {
-        T* previous = m_pObject;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* m_pObject;
-};
 
 template <class Key, class Value> struct BSTScatterTableEntry {
     Key key;

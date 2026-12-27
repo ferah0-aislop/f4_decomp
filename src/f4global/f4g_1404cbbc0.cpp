@@ -1,10 +1,12 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 extern __declspec(thread) bool DAT_146a8c830;
 
@@ -14,17 +16,6 @@ public:
 };
 extern ConsoleLog* DAT_1458e0ae0;
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class BSIntrusiveRefCounted {
 public:

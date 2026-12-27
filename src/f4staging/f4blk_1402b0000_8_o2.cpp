@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1402b0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <new>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1402b80d0
 namespace f4m_1402b80d0 {
@@ -1038,14 +1040,6 @@ public:
     virtual const NiRTTI* GetRTTI() const;   // slot 2 (+0x10)
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiTObjectArray<NiPointer<NiAVObject> > at NiNode +0x120)
 template <class T>
@@ -1212,14 +1206,6 @@ struct NiBound {
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {
@@ -1424,12 +1410,6 @@ public:
     virtual NiNode* IsNode() const;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-};
 
 template <class T>
 class NiTObjectArray {

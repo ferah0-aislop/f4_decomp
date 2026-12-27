@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x1405db200
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -20,43 +21,6 @@ public:
     uint8_t unknown030[0xe0];
 };
 
-// src: PDB 1.10.155 (class template NiPointer: the constructors, the destructor, the assignment, the conversion, the dereference and getPtr)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    ~NiPointer() { Release(m_pObject); }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 

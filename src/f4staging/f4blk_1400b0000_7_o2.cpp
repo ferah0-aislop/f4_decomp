@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1400b0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1400b7040
 namespace f4m_1400b7040 {
@@ -862,19 +864,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // src: RTTI (??_7ExtraLight@@6B@ at DAT_142c53170 and ??_7BSExtraData@@6B@ at DAT_142c4bdf0, the vtables of
 // ExtraLight and of its base BSExtraData).

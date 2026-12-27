@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bc0000_7_f4_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -13,6 +14,7 @@
 #include "ActorValueOwner.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140bc7460
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -284,17 +286,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class NiPointer: the member, the conversion and operator->)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class BSReadWriteLock: LockForRead 0x141b10930, UnlockRead 0x141b10bf0); src: PDB 1.10.155 (the members). A
 // private stand-in: the shared BSReadWriteLock header declares neither member yet.

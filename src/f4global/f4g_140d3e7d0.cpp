@@ -1,4 +1,5 @@
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -11,6 +12,7 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "IMovementState.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (TA, IA, ...) are ours; bytes no
@@ -474,15 +476,6 @@ public:
     uint8_t unknown490[0x980];
 };
 
-// src: PDB 1.10.155 (the member at offset 0; the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class; the size, 0x120, gap named by its offset)
 class NiAVObject

@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 // @f4 0x1407e0160
 namespace f4m_1407e0160 {
@@ -204,15 +205,6 @@ public:
   }
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *operator->() const { return m_pObject; }
-};
 
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -521,23 +513,6 @@ public:
   unsigned m_uiRefCount;
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer &operator=(T *p) throw() {
-    if (m_pObject != p) {
-      T *old = m_pObject;
-      if (p)
-        p->IncRefCount();
-      m_pObject = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const throw() { return m_pObject; }
-  T *operator->() const throw() { return m_pObject; }
-  T *m_pObject;
-};
 
 class NiCloningProcess;
 class NiObject : public NiRefObject {};

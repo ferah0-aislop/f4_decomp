@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140890000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -13,6 +14,7 @@
 #include "AITimer.h"
 #include "BSPointerHandle.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x14089e060
 namespace f4m_14089e060 {
@@ -508,13 +510,6 @@ class BSPointerHandle : public Handle
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -717,13 +712,6 @@ public:
     BSHandleRefObject refObj;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -1144,13 +1132,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-// src: reasoned layout of the smart pointer passed to the handle lookup.
-template <class T>
-class NiPointer
-{
-public:
-    T* pointer;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1426,12 +1407,12 @@ public:
     static CombatHandlePair<T> Resolve(const CombatHandlePtrProxy<T>& arProxy)
     {
         CombatHandlePair<T> pair;
-        pair.lookup.pointer = nullptr;
+        pair.lookup.m_pObject = nullptr;
         if (arProxy.hObject.handle)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(
                 arProxy.hObject, pair.lookup);
-            pair.actor = pair.lookup.pointer;
+            pair.actor = pair.lookup.m_pObject;
         }
         else
         {
@@ -1446,8 +1427,8 @@ public:
 
     ~CombatHandlePtr()
     {
-        if (m_pair.lookup.pointer)
-            m_pair.lookup.pointer->DecRefCount();
+        if (m_pair.lookup.m_pObject)
+            m_pair.lookup.m_pObject->DecRefCount();
     }
 
     T* get() const { return m_pair.actor; }
@@ -1461,7 +1442,7 @@ bool CombatController::UpdateStance()
     if (!DAT_146a8c8b9)
     {
         ActorHandle attackerHandle = hAttacker;
-        CombatHandlePtrProxy<Actor> proxy(spCachedAttacker.pointer, attackerHandle);
+        CombatHandlePtrProxy<Actor> proxy(spCachedAttacker.m_pObject, attackerHandle);
         DAT_146a8c8b9 = updated;
         CombatHandlePtr<Actor> spattacker(proxy);
         Actor* attacker = spattacker.get();
@@ -1554,11 +1535,6 @@ class CombatViewController : public CombatObject {};
 class CombatArea : public CombatObject {};
 class CombatTargetSelector : public CombatObject {};
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-};
 class CombatState;
 class CombatInventory;
 class CombatBlackboard;

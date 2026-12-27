@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140f8c8f0
 namespace f4m_140f8c8f0 {
@@ -51,35 +52,6 @@ public:
     void RemoveLight(NiLight* apLight);
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 class BSIntrusiveRefCounted
 {
@@ -461,22 +433,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141bc0000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPointer.h"
 
 
 // @f4 0x141bc87e0
@@ -44,11 +46,6 @@ class NiGeometryData
 public:
     unsigned char prefix[0x20];
     NiBound modelBound;
-};
-template<class T> class NiPointer
-{
-public:
-    T* ptr;
 };
 template<class T, class Owner> class NiTFlags
 {
@@ -94,15 +91,15 @@ void NiGeometry::UpdateWorldBound()
     if (flags.Get(13) && oldBound.fRadius != 0.0f)
         return;
 
-    if (m_spSkinInstance.ptr)
+    if (m_spSkinInstance.m_pObject)
     {
         NiBound kskinBound;
-        m_spSkinInstance.ptr->UpdateModelBound(kskinBound);
+        m_spSkinInstance.m_pObject->UpdateModelBound(kskinBound);
         worldBound.Update(kskinBound, world);
     }
     else
     {
-        worldBound.Update(m_spModelData.ptr->modelBound, world);
+        worldBound.Update(m_spModelData.m_pObject->modelBound, world);
     }
 
     if (flags.Get(30))

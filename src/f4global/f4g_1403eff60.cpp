@@ -3,6 +3,7 @@
 // LOADED_REF_DATA, TESFurniture and its bases). TESObjectREFR virtual slots 136, 140, 158 and 177 carry the names of
 // their entries. The TESForm virtual list and fields follow TESForm.h, the TESObjectREFR base list and fields
 // TESObjectREFR.h (private copies, because the member functions used here are not in the shared classes yet).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
@@ -16,6 +17,7 @@
 #include "ENUM_FORM_ID.h"
 #include "OBJ_REFR.h"
 #include "TESFileContainer.h"
+#include "NiPointer.h"
 
 namespace BGSInventoryListEvent {
     struct Event;
@@ -153,12 +155,6 @@ public:
     void ForceChange(int aiChangeFlags);   // src: PC_PDB_2019 0x140152980
 };
 
-// src: PC_PDB_2019 NiPointer<NiAVObject> (size 0x8)
-template<class T> class NiPointer
-{
-public:
-    T* m_pObject;   // 0x0
-};
 
 // src: PC_PDB_2019 LOADED_REF_DATA (shared/tesforms/world/tesobjectrefr.h:326, size 0x28)
 struct LOADED_REF_DATA

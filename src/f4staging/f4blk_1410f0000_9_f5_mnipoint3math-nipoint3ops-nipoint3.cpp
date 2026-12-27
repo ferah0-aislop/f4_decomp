@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "Actor.h"
 #include "AITimer.h"
+#include "NiPointer.h"
 
 // @f4 0x1410f9cc0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -24,35 +25,6 @@ namespace f4m_1410f9cc0 {
 #define NIREFOBJECT_CTOR_SPECIAL_MEMBERS
 
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  NiPointer(T *p) {
-    if (p)
-      p->IncRefCount();
-    ptr = p;
-  }
-  NiPointer(const NiPointer &o) {
-    T *p = o.ptr;
-    if (p)
-      p->IncRefCount();
-    ptr = p;
-  }
-  void Release(T *p) { if (p) p->DecRefCount(); }
-  ~NiPointer() { Release(ptr); }
-  NiPointer &operator=(T *p) {
-    if (ptr != p) {
-      T *old = ptr;
-      if (p)
-        p->IncRefCount();
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -69,12 +41,12 @@ bool FUN_140023870(const ActorHandle &aHandle, NiPointer<Actor> &spSmartPointerO
     HandleEntry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<Actor *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut.m_pObject != 0;
 }
 
 extern const ActorHandle DAT_1438cce04;
@@ -91,7 +63,7 @@ struct ActorRef {
   explicit ActorRef(const ActorSource &source) {
     if (source.handle.iBits) {
       FUN_140023870(source.handle, held);
-      actor = held.ptr;
+      actor = held.m_pObject;
     } else {
       actor = source.direct;
     }
@@ -292,7 +264,7 @@ void CombatBehaviorCircle::Enter() {
           reservation->AddRef();
           FUN_140863fb0(&spPath,
                         FUN_1411f84a0(spattacker.actor, newLocation, -1.0f, 2));
-          spPath.ptr->Start();
+          spPath.m_pObject->Start();
           FUN_141102a80(this)->SetLocation(reservation);
           CheckPathTimer.fStartTime = DAT_145ac7a08;
           CheckPathTimer.fTargetTime = 0.1f;
@@ -302,7 +274,7 @@ void CombatBehaviorCircle::Enter() {
       }
     }
   }
-  if (!spPath.ptr) {
+  if (!spPath.m_pObject) {
     CombatBehaviorThread *thread = DAT_146a8c8f0;
     FUN_1410c7fd0(thread, true);
     FUN_1410c7be0(thread);

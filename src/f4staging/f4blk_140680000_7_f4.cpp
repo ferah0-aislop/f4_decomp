@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140680000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140687b90
 namespace f4m_140687b90 {
@@ -49,16 +51,6 @@ public:
 class BSTriShape : public BSGeometry {};
 class NiNode : public NiAVObject {};
 
-template<class T> class NiPointer {
-    // Q14: pass the pointee by value for the shared release path.
-    static void Release(T* object) { if (object) object->DecRefCount(); }
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 namespace BSResource { enum ErrorCode; }
 namespace BSModelDB {

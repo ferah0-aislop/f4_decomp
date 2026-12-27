@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141cf0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x141cf7500
 namespace f4m_141cf7500 {
@@ -124,10 +126,6 @@ public:
   void Update(NiUpdateData &);
 };
 class NiNode : public NiAVObject {};
-template <class T> class NiPointer {
-public:
-  T *ptr;
-};
 class BSGeometryConstructor {
   char TriShapeConstructor[40], LinesConstructor[40];
   NiPointer<NiNode> spParentNode;
@@ -175,7 +173,7 @@ void BSBezierCurve::GenerateDebugGeometry(NiPointer<NiNode> &arspNode,
                                           float afControlPointGeometryRadius,
                                           unsigned auiNumDisplaySamples,
                                           float afSampleGeometryRadius) const {
-  BSGeometryConstructor geomConstructor(arspNode.ptr);
+  BSGeometryConstructor geomConstructor(arspNode.m_pObject);
   for (unsigned i = 0; i < PointsA.size; ++i)
     geomConstructor.AddSphere(afControlPointGeometryRadius, PointsA[i],
                               NiColorA(1, 0, 1, 1), DAT_143848810, 0);
@@ -186,6 +184,6 @@ void BSBezierCurve::GenerateDebugGeometry(NiPointer<NiNode> &arspNode,
   }
   geomConstructor.Flush();
   NiUpdateData updateData;
-  arspNode.ptr->Update(updateData);
+  arspNode.m_pObject->Update(updateData);
 }
 }   // namespace f4m_141cf7f90

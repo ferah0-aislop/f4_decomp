@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f00000_8_f5_mbsuntypedpointerhandle.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
@@ -15,6 +16,7 @@
 #include "BSPointerHandle.h"
 #include "MagicTarget.h"
 #include "ActorState.h"
+#include "NiPointer.h"
 
 // @f4 0x140f08160
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -37,27 +39,6 @@ namespace ActorValueEvents {
     struct ActorValueChangedEvent;
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class BSTArrayConstIterator

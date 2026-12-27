@@ -1,9 +1,11 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "NiPointer.h"
 
 namespace BSContainer
 {
@@ -249,12 +251,6 @@ class NiAVObject;
 class BShkbAnimationGraphSwapData;
 class bhkWorld;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T1, class T2>
 struct BSTTuple

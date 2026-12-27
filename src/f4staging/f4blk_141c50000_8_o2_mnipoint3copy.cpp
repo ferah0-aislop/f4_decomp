@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141c50000_8_o2_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141c580a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -52,13 +54,6 @@ public:
     const NiRTTI* m_pkBaseRTTI;
 };
 
-template<class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-};
 
 class NiObject : public NiRefObject
 {

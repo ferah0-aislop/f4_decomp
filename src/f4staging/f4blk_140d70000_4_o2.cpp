@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d70000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -7,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140d74000
 namespace f4m_140d74000 {
@@ -700,20 +702,6 @@ public:
   }
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer(T *apObject = 0) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-};
 
 struct OBJ_REFR {
   NiPoint3A Angle;

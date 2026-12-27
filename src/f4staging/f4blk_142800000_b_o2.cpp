@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <string.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x14280b0e0
 namespace f4m_14280b0e0 {
@@ -427,44 +428,6 @@ class NiAVObject : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<T>: the Gamebryo intrusive smart pointer)
-template <class T>
-class NiPointer
-{
-public:
-    // Q14: the initializer's store is repeated after the count, as in the game's copies (verified form of 0x14075fae0)
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        return operator=(ptr.m_pObject);
-    }
-
-    T* m_pObject;
-};
 
 struct BSTScatterTableDefaultKVStorage
 {

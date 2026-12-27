@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140e70000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140e72e30
 namespace f4m_140e72e30 {
@@ -182,33 +184,6 @@ public:
     void draw(bool value) { (*(void (***)(Actor*,bool))this)[0xc9](this,value); }
     bool AddChange(unsigned flag) { return (*(bool (***)(Actor*,unsigned))this)[13](this,flag); }
 };
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-    NiPointer() throw() : ptr(0) {}
-    NiPointer(const NiPointer& o) throw() : ptr(o.ptr)
-    {
-        if (ptr)
-            ptr->IncRefCount();
-    }
-    ~NiPointer() throw()
-    {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-    void Set(T* value) throw()
-    {
-        T* old = ptr;
-        if (old != value) {
-            if (value)
-                value->IncRefCount();
-            ptr = value;
-            if (old)
-                old->DecRefCount();
-        }
-    }
-};
 
 // One slot of the handle manager's table.
 struct HandleEntry {
@@ -233,12 +208,12 @@ public:
             HandleEntry& entry = DAT_1438cd030[index];
             spSmartPointerOut.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
-                (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != index) {
+                (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) != index) {
                 aHandle.handle = 0;
                 spSmartPointerOut.Set(0);
             }
         }
-        return spSmartPointerOut.ptr != 0;
+        return spSmartPointerOut.m_pObject != 0;
     }
 
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut) throw()
@@ -251,11 +226,11 @@ public:
             HandleEntry& entry = DAT_1438cd030[index];
             spSmartPointerOut.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
-                (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != index) {
+                (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) != index) {
                 spSmartPointerOut.Set(0);
             }
         }
-        return spSmartPointerOut.ptr != 0;
+        return spSmartPointerOut.m_pObject != 0;
     }
 };
 
@@ -330,7 +305,7 @@ bool AIProcess::SitOrSleep(Actor& arActor) {
         TESPackage* package = FUN_140e2a710(this);
         NiPointer<TESObjectREFR> spcurrentFurniture;
         BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer(pMiddleHigh->hCurrentFurniture, spcurrentFurniture);
-        TESObjectREFR* furniture = spcurrentFurniture.ptr;
+        TESObjectREFR* furniture = spcurrentFurniture.m_pObject;
         if (!furniture || (!furniture->Get3D() && !FUN_14047c9d0(furniture) && (!package || package->type != 0x25)))
             return false;
         bool allowWeapon = ((furniture->objectReference->iFurnFlags >> 23) & 1) != 0;
@@ -345,7 +320,7 @@ bool AIProcess::SitOrSleep(Actor& arActor) {
             FUN_140d72510(&arActor);
             if (!package || package->type != 0x25) {
                 MarkerUserPointer spactor(furniture->GetMarkerUser(pMiddleHigh->iCurrentFurnitureMarkerId, true));
-                if (spactor.ptr && spactor.ptr != &arActor) {
+                if (spactor.m_pObject && spactor.m_pObject != &arActor) {
                     FUN_140e749c0(this, &arActor, 0);
                     return true;
                 }

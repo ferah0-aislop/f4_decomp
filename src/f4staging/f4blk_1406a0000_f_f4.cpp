@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x1406af1a0
 namespace f4m_1406af1a0 {
@@ -60,26 +61,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* p) : m_pObject(p)
-    {
-        if (p)
-            p->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
@@ -364,18 +345,6 @@ public:
     uint8_t unk08[0x18];
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-    T* pObject;
-};
 
 bool FUN_14000ac90(const uint32_t& handle, NiPointer<TESObjectREFR>& out);
 
@@ -409,8 +378,8 @@ TESBoundObject* BGSPackageDataObjectList::GetObjectA(AITargetContext&) const
         if (!object) {
             NiPointer<TESObjectREFR> spRef;
             FUN_14000ac90(item.hRef, spRef);
-            if (spRef.pObject)
-                object = spRef.pObject->data.pObjectReference;
+            if (spRef.m_pObject)
+                object = spRef.m_pObject->data.pObjectReference;
         }
     }
     return object;

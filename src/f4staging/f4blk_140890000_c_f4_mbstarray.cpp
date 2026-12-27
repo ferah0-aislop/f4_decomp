@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140890000_c_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "Actor.h"
+#include "NiPointer.h"
 
 // @f4 0x14089cc70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -14,16 +16,6 @@ namespace f4m_14089cc70 {
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer() {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    T* pObject;
-};
 
 class HandleManager;
 
@@ -221,7 +213,7 @@ struct CombatHandlePtr {
     explicit CombatHandlePtr(const CombatHandlePtrProxy<T>& aProxy) : spObject() {
         if (aProxy.hObject.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aProxy.hObject, spObject);
-            pObject = spObject.pObject;
+            pObject = spObject.m_pObject;
         } else {
             pObject = aProxy.pObject;
         }
@@ -237,10 +229,10 @@ public:
     bool UpdateStance();
 
     CombatHandlePtrProxy<Actor> GetAttacker() const {
-        return CombatHandlePtrProxy<Actor>(spCachedAttacker.pObject, hAttacker);
+        return CombatHandlePtrProxy<Actor>(spCachedAttacker.m_pObject, hAttacker);
     }
     CombatHandlePtrProxy<Actor> GetTarget() const {
-        return CombatHandlePtrProxy<Actor>(spCachedTarget.pObject, hTarget);
+        return CombatHandlePtrProxy<Actor>(spCachedTarget.m_pObject, hTarget);
     }
 
     CombatGroup* pCombatGroup;                              // 0x40
@@ -310,7 +302,7 @@ CombatController::~CombatController() {
     }
 
     for (uint32_t i = 0; i < CombatAreaArray.size; ++i)
-        CombatAreaArray[i].pObject->v13();
+        CombatAreaArray[i].m_pObject->v13();
 
     for (uint32_t i = 0; i < TargetSelectorArray.size; ++i)
         TargetSelectorArray[i]->v07();

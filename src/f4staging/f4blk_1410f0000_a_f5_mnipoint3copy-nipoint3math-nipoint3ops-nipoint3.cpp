@@ -4,10 +4,12 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "AITimer.h"
 #include "Actor.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1410fa710
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -20,32 +22,6 @@ namespace f4m_1410fa710 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  void reset() {
-    if (ptr) {
-      NiPointer previous;
-      previous.ptr = ptr;
-      ptr = 0;
-    }
-  }
-  void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-};
 
 struct HandleEntry {
   unsigned state;
@@ -62,12 +38,12 @@ bool FUN_140023870(const ActorHandle &handle, NiPointer<Actor> &out) {
     HandleEntry &entry = DAT_1438cd030[index];
     out.Set(static_cast<Actor *>(entry.object));
     if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-        (out.ptr->m_uiRefCount >> 11) != index) {
+        (out.m_pObject->m_uiRefCount >> 11) != index) {
       out.Set(0);
     }
   } else
     out.reset();
-  return out.ptr != 0;
+  return out.m_pObject != 0;
 }
 extern const ActorHandle DAT_1438cce04;
 
@@ -84,7 +60,7 @@ struct ActorRef {
   explicit ActorRef(const ActorSource &source) {
     if (source.handle.iBits) {
       FUN_140023870(source.handle, held);
-      actor = held.ptr;
+      actor = held.m_pObject;
     } else {
       actor = source.direct;
     }

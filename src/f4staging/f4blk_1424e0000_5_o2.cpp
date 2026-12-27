@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1424e0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "NiPointer.h"
 
 // @f4 0x1424e5010
 namespace f4m_1424e5010 {
@@ -248,10 +250,6 @@ struct AxisAlignedBoundingBox { NiPoint3 min, max; };
 }
 class NavMesh;
 class BSNavmeshObstacleData;
-template<class T> struct NiPointer {
-    T* ptr;
-    NiPointer() : ptr(0) {}
-};
 class DynamicNavmesh {
 public:
     struct OperationRecord {

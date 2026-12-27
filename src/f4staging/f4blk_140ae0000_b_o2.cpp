@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140aeb090
 namespace f4m_140aeb090 {
@@ -426,11 +427,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 template <class T>
 struct NiTObjectArray
@@ -698,19 +694,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 // Two reference-counted pointers at +0x18 and +0x20; FUN_140aeb970 releases them last to first.
 struct PointersAt18_140aeb970
 {
@@ -1068,20 +1051,7 @@ class NiAVObject : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
 struct NiAVObjectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {

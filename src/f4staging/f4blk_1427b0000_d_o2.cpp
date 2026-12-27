@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1427bd000
 namespace f4m_1427bd000 {
@@ -211,31 +212,6 @@ void FUN_1427bd2d0(Object_1427bd2d0* object, int32_t index)
 
 // @f4 0x1427bd2f0
 namespace f4m_1427bd2f0 {
-// src: PDB 1.10.155 (NiPointer: the member m_pObject and the member Acquire; the constructors, assignment and destructor are the library's usual bodies)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject) {
-            T* pkPrevious = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            if (pkPrevious)
-                pkPrevious->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-    bool operator!=(const NiPointer& arPtr) const { return m_pObject != arPtr.m_pObject; }
-
-    T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-
-    T* m_pObject;
-};
 
 // src: RTTI (NiObject)
 class NiObject : public NiRefObject {

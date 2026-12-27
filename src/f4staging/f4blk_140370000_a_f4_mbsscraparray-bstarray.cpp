@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <new>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14037a500
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -45,17 +47,6 @@ public:
     long uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    T* pObject;
-};
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {

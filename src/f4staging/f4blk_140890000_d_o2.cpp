@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140890000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Actor.h"
 #include "BSTArray_inst.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x14089d230
 namespace f4m_14089d230 {
@@ -128,11 +130,6 @@ public:
     }
 };
 
-template <class T> class NiPointer {
-public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -242,7 +239,7 @@ struct ActorRef {
     explicit ActorRef(const ActorSource &source) {
         if (source.handle.value) {
             ActorManager::GetSmartPointer(source.handle, held);
-            actor = held.ptr;
+            actor = held.m_pObject;
         } else {
             actor = source.direct;
         }
@@ -268,7 +265,7 @@ bool CombatController::CheckShouldUpdate() {
     bool result = true;
     ActorRef spattacker(Attacker());
     Actor *attacker = spattacker.actor;
-    Actor *pheld = spattacker.held.ptr;
+    Actor *pheld = spattacker.held.m_pObject;
     if (DAT_1437559f0 && !bStoppingCombat && !bInactive && attacker->HasFlag(1) &&
         (attacker->pLoadedData || FUN_140db8920(attacker)) &&
         (!static_cast<ActorState *>(attacker)->unresolved_vfunc_36() || attacker->pCurrentProcess->IsInCombatFurniture()) &&
@@ -534,15 +531,6 @@ public:
     BSHandleRefObject refObj;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    
-
-    T* m_pObject;
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -848,17 +836,6 @@ public:
     BSHandleRefObject kRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->kRefCount.DecRefCount();
-        }
-    }
-    T* m_pObject;
-};
 
 struct ActorHandle {
     uint32_t uiHandle;

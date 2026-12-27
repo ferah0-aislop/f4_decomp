@@ -1,5 +1,7 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // The engine's reference-counted base: a private stand-in.
 // src: PDB 1.10.155 (class name, member names)
@@ -23,33 +25,6 @@ public:
     uint32_t m_uiRefCount;
 };
 
-// The engine's counted pointer: a private stand-in.
-// src: PDB 1.10.155 (class name, member name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // Private stand-ins with the members this function uses.
 // src: PDB 1.10.155 (class names, member names, enumerators)

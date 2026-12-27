@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141150000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14115e800
 namespace f4m_14115e800 {
@@ -726,20 +728,6 @@ public:
     bool DualCastSpell(TESObjectREFR* target);
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : ptr(0) {}
-    ~NiPointer()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-    operator T*() const { return ptr; }
-
-    T* ptr;
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle {

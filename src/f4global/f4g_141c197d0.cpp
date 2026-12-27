@@ -1,5 +1,7 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x141c197d0
 // NiControllerSequence::InterpArrayItem's vector deleting destructor: walk the
@@ -52,17 +54,6 @@ inline void operator delete(void* apBlock) throw()
     ((MemoryManager*)DAT_1438cc980)->Deallocate(apBlock, false);
 }
 
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 namespace NiControllerSequence {
 

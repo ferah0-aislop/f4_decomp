@@ -1,6 +1,8 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "NiPointer.h"
 
 class BGSSaveGameBuffer;
 class BSTempEffect;
@@ -8,14 +10,7 @@ class BSTempEffect;
 enum TEMP_EFFECT_TYPE;
 
 // A reference-counted pointer of the scene graph
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
 
-private:
-    T* m_pObject;
-};
 
 // Writes values into a save game
 class BGSSaveGameBuffer {

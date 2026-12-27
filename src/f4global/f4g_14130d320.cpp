@@ -5,6 +5,7 @@
 
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 namespace BSScript
 {
@@ -29,25 +30,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& arRhs) : m_pObject(arRhs.m_pObject)
-    {
-        T* pObject = arRhs.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class ScrapHeap
 {

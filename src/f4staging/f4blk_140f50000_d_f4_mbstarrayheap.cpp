@@ -6,6 +6,7 @@
 #include "BSPointerHandle.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140f5dbc0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -54,26 +55,6 @@ public:
     float fTimeStamp;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>

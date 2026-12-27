@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c20000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -10,6 +11,7 @@
 #include "BSTEventSource.h"
 #include <windows.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140c27380
 namespace f4m_140c27380 {
@@ -45,26 +47,6 @@ inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
     return aLhs.pData == aRhs.pData;
 }
 
-// src: PDB 1.10.155 (class template NiPointer: member, constructors, destructor, conversion and operator->)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The kit's BSUntypedPointerHandle_21_5.h and BSPointerHandle.h are flag-only under Q5 and declare no members, so private
 // stand-ins carry the PDB's members this function needs; BSPointerHandle's copy constructor makes a handle argument or

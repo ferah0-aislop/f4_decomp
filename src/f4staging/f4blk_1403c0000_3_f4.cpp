@@ -8,6 +8,7 @@
 #include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
+#include "NiPointer.h"
 
 // @f4 0x1403c33d0
 namespace f4m_1403c33d0 {
@@ -103,28 +104,6 @@ public:
     NiAVObject** m_kChildren;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-protected:
-    T* Acquire(T* apObject) { if (apObject) apObject->IncRefCount(); return apObject; }
-    void Release(T* apObject) { if (apObject) apObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 class HandleEntry {
 public:
@@ -696,15 +675,6 @@ class BGSPrimitive;
 class BSOcclusionShape;
 class BSExtraData;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T, class C>
 class NiTFlags

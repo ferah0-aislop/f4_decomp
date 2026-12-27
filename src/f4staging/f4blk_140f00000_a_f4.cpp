@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x140f0a0e0
 namespace f4m_140f0a0e0 {
@@ -332,34 +333,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESForm
 {
@@ -684,17 +657,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* p = 0) : m_pObject(p) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 template <uint32_t A, uint32_t B> class BSUntypedPointerHandle
 {

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1409d0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "Actor.h"
@@ -7,6 +8,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1409d20a0
 namespace f4m_1409d20a0 {
@@ -240,15 +242,6 @@ public:
     Actor* AsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : nullptr; }
 };
 
-// A reference-counted pointer.  src: PC_PDB_2019 (NiPointer)
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // Sent when a reference leaves a trigger.  src: PC_PDB_2019 (TESTriggerLeaveEvent)
 struct TESTriggerLeaveEvent {

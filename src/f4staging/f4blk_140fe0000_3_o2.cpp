@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140fe0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140fe3760
 namespace f4m_140fe3760 {
@@ -169,11 +171,6 @@ public:
     uint32_t uiFlags;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 class Actor {
 public:
@@ -345,13 +342,6 @@ public:
     float z;
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BGSCameraShot {
 public:

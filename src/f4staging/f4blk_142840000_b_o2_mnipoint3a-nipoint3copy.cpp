@@ -2,8 +2,10 @@
 // into their original files: standards Q8).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
+#include "NiPointer.h"
 
 // @f4 0x14284b220
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -18,10 +20,6 @@ public:
     NiTransform m_kWorld;
 };
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSRandom {
     float Float0To1();

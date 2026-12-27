@@ -1,5 +1,7 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 class ScrapHeap { public: void *Allocate(size_t size, size_t alignment); void Deallocate(void *memory); };
 extern MemoryManager &FUN_1400048a0();
 struct NiPoint2 { float x, y; };
@@ -7,7 +9,6 @@ struct NiColor { float r, g, b; };
 struct NiColorA { float r, g, b, a; };
 class NiTexture;
 class BSTextureSet;
-template<class T> class NiPointer { T *pObject; };
 
 class BSShaderMaterial {
 public:

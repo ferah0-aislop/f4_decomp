@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1401e0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x1401e95f0
 namespace f4m_1401e95f0 {
@@ -713,14 +715,6 @@ class NiCamera : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
 template <unsigned int N>

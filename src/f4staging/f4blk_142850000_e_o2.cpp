@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142850000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14285e8f0
 namespace f4m_14285e8f0 {
@@ -162,19 +164,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // An entry handed to the owner: a reference-counted pointer at +0x10.
 struct ListEntry
@@ -211,13 +200,13 @@ CurrentEntryHolder* CurrentEntryHolder::FUN_14285eb60(const NiPointer<NiRefObjec
 	m_unk08 = 0;
 	ListEntry* entry = m_queue.FUN_141bb7450();
 	m_current = entry;
-	NiRefObject* old = entry->m_object10.m_object;
-	NiRefObject* object = a_object->m_object;
+	NiRefObject* old = entry->m_object10.m_pObject;
+	NiRefObject* object = a_object->m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		entry->m_object10.m_object = object;
+		entry->m_object10.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
@@ -299,19 +288,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 // An entry handed to the owner: a reference-counted pointer at +0x10.
 struct ListEntry
 {
@@ -345,9 +321,9 @@ struct CurrentEntryOwner
 void* CurrentEntryOwner::FUN_14285ec90()
 {
 	ListEntry* entry = m_current;
-	NiRefObject* old = entry->m_object10.m_object;
+	NiRefObject* old = entry->m_object10.m_pObject;
 	if (old) {
-		entry->m_object10.m_object = 0;
+		entry->m_object10.m_pObject = 0;
 		old->DecRefCount();
 	}
 	m_list.FUN_141bb7480(entry);

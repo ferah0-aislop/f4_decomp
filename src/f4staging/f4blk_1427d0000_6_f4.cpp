@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include <string.h>
 #include <utility>
+#include "NiPointer.h"
 
 // @f4 0x1427d61f0
 namespace f4m_1427d61f0 {
@@ -13,32 +14,6 @@ public:
     static unsigned int QLoadLevel();
 };
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        if (m_pObject != other.m_pObject)
-        {
-            T* old = m_pObject;
-            T* next = other.m_pObject;
-            if (next)
-                next->IncRefCount();
-            m_pObject = next;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 namespace BSResource { enum ErrorCode : int; }
 namespace BSTextureDB

@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT2_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiPoint2.h"
@@ -10,6 +11,7 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x1405b1900
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -204,13 +206,6 @@ public:
 
 typedef BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> BoneScaleMap;
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 class BSFlattenedBoneRef
 {

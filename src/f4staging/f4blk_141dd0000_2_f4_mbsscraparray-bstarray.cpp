@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 // @f4 0x141dd2380
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -76,21 +78,6 @@ struct hkTaskGraph
     hkArray<Dependency, hkContainerHeapAllocator> m_dependencies;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class BSTArrayIterator

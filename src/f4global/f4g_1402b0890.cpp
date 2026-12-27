@@ -1,4 +1,5 @@
 // src: PC_PDB_2019 0x1402b0890
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSNonReentrantSpinLock.h"
@@ -10,6 +11,7 @@
 #include "NiTransform.h"
 #include <intrin.h>
 #include <string.h>
+#include "NiPointer.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -20,20 +22,6 @@ class ActorValueInfo;
 class HandleManager;
 struct FinalizeDismembermentData;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() {}
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiVal, unsigned int auiInitial);

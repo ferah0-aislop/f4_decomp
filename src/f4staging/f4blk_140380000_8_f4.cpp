@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x140388460
 namespace f4m_140388460 {
@@ -255,24 +256,6 @@ public:
     long refCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object) : m_pObject(object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator bool() const { return m_pObject != 0; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BGSLocationRefType;
 

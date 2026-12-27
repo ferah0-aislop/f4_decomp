@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1403b9210
 namespace f4m_1403b9210 {
@@ -606,25 +607,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -1354,29 +1336,6 @@ void TESObjectCELL::UpdateActivateParents()
 
 // @f4 0x1403b9f60
 namespace f4m_1403b9f60 {
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObj = 0) : m_pObject(apObj) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

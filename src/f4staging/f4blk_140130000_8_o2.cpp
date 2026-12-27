@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140130000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x140138050
 namespace f4m_140138050 {
@@ -128,26 +130,7 @@ public:
 };
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* previous = _ptr;
-        if (previous != object)
-        {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
 
-    T* _ptr;
-};
 
 // src: RTTI (BGSAttackDataMap)
 class BGSAttackDataMap : public NiRefObject

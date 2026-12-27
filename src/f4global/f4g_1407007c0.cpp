@@ -1,9 +1,11 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // src: PDB 1.10.155 for every type, member and local name below unless tagged otherwise
 
@@ -28,21 +30,6 @@ struct MemoryContextScope
     ~MemoryContextScope() { DAT_146a8c9c0 = iSavedContext; }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

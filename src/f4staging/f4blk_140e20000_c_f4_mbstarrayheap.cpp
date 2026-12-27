@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140e2c220
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -81,43 +82,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (members, constructor, destructor, assignment)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    // takes a reference to the new object before it lets go of the old one
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(previous);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr) { return operator=(arPtr.m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class TESForm;
 

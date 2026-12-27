@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140f30000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x140f3f050
 namespace f4m_140f3f050 {
@@ -789,11 +791,6 @@ public:
     BSUntypedPointerHandle() : value(DAT_1438cce04) {}
 };
 template <class T, class Handle> class BSPointerHandle : public Handle {};
-template <class T> class NiPointer {
-    T* ptr;
-public:
-    NiPointer() : ptr(0) {}
-};
 class MovementTweenerAgentNodeFollower : public MovementTweenerAgent, public ITweenerNodeFollowerSetup {
     IMovementControllerRegisterInterface* pRegisterInterface;
     unsigned MyID;

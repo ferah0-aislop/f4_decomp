@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140750000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -7,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14075a480
 namespace f4m_14075a480 {
@@ -458,11 +460,6 @@ public:
   bool bActive, bExterior, bExternallyControlled;
   EntryArray<BSNavmeshInfo *> Navmeshes;
 };
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  T *operator->() const { return ptr; }
-};
 template <class T> class BSTSmartPointer {
 public:
   T *ptr;
@@ -570,7 +567,7 @@ void NavMeshObstacleManager::UpdateObstacle(
                     33);
     spObstacle->Navmeshes.clearAndFree();
   }
-  FUN_14075bf80(spObstacle.ptr);
+  FUN_14075bf80(spObstacle.m_pObject);
   float minHeight = DAT_1437442f8, minWidth = DAT_143744310;
   __m128 extent = _mm_sub_ps(spObstacle->aabbMax, spObstacle->aabbMin);
   float height = extent.m128_f32[2];

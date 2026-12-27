@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1406d7ae0
 namespace f4m_1406d7ae0 {
@@ -81,43 +82,6 @@ public:
     virtual bool IsDead(bool abNotEssential) const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : pObject(apObject)
-    {
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPointer) : pObject(arPointer.pObject)
-    {
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (pObject != apObject)
-        {
-            T* pOld = pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle

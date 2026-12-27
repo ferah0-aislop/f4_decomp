@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140fc0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "NiPoint3A.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x140fc4410
 namespace f4m_140fc4410 {
@@ -14,16 +16,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 extern ObjectRefHandle DAT_1438cce04;
 extern SettingT<GameSettingCollection> fMissileIgnoreNearCollisionDist;
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 

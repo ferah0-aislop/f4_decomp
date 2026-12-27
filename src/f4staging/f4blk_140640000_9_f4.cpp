@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140649190
 namespace f4m_140649190 {
@@ -10,38 +11,6 @@ class BSGeometry : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        if (m_pObject != arOther.m_pObject)
-        {
-            T* pOld = m_pObject;
-            if (arOther.m_pObject)
-                arOther.m_pObject->IncRefCount();
-            m_pObject = arOther.m_pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 struct TextureEntry;
 

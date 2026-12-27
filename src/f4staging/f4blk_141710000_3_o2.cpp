@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141710000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <atomic>
+#include "NiPointer.h"
 
 // @f4 0x141713170
 namespace f4m_141713170 {
@@ -427,19 +429,6 @@ __int64 FUN_141713920(__int64 a0)
 
 // @f4 0x141713a50
 namespace f4m_141713a50 {
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.
@@ -485,19 +474,6 @@ void CountAt30PointerArray13a50::FUN_141713a50()
 
 // @f4 0x141713aa0
 namespace f4m_141713aa0 {
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.

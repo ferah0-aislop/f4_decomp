@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
 #include "AITimeStamp.h"
+#include "NiPointer.h"
 
 // @f4 0x14108e9c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -38,47 +39,6 @@ class BSPointerHandle : public Handle
 };
 class Actor;
 
-// src: PDB 1.10.155 (the smart pointer: members, the constructor, the destructor, the assignment from a pointer,
-// the conversion and the dereference, getPtr)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x14108db50
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -51,19 +53,7 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
 
 // A smart pointer that releases its object when it goes away
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    bool operator==(const NiPointer& arRhs) const { return m_pObject == arRhs.m_pObject; }
-    T* m_pObject;
-};
+
 
 // CombatHandlePtr releases an actor itself, through the actor's handle reference object
 template <>

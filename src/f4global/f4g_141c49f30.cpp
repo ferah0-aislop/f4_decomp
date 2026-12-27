@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140042ee0: the engine's global array allocation over its memory manager.
 inline void* operator new[](unsigned __int64 apSize)
@@ -217,45 +218,6 @@ public:
     uint8_t unknown025[0x3];
 };
 
-// src: PDB 1.10.155 (class template, member, the constructors, the destructor, the assignments, Acquire and Release
-// with their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldPtr = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldPtr);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x141c49f30 (function name); src: PDB 1.10.155 (class, the nested struct, members,
 // parameter names, bases and layouts)

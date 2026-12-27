@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140e13090
 namespace f4m_140e13090 {
@@ -358,25 +359,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(nullptr) {}
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-private:
-    NiPointer& operator=(const NiPointer&);
-    T* object;
-};
 
 class TESObjectREFR;
 struct SmartPtr_14000ac90;

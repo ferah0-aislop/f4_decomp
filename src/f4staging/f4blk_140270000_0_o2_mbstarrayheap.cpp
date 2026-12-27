@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140270000_0_o2_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140270780
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -38,20 +40,6 @@ class NiAVObject : public NiRefObject
 {
 };
 
-// src: PDB 1.10.155 (member, the default constructor and the destructor)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 namespace NVFlex
 {

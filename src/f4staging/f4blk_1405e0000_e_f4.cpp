@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1405ee390
 namespace f4m_1405ee390 {
@@ -16,41 +17,6 @@ class BGSKeyword;
 template <class T>
 class BSScrapArray;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        if (m_pObject != arOther.m_pObject)
-        {
-            T* pOld = m_pObject;
-            T* pNew = arOther.m_pObject;
-            if (pNew)
-            {
-                pNew->IncRefCount();
-            }
-            m_pObject = pNew;
-            if (pOld)
-            {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-};
 
 class TESQuest
 {

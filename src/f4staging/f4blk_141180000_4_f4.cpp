@@ -5,6 +5,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1411846b0
 namespace f4m_1411846b0 {
@@ -293,35 +294,6 @@ public:
     uint32_t uiFlags;                       // 43c
 };
 
-// src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {

@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include <intrin.h>
 #include <math.h>
+#include "NiPointer.h"
 
 class Actor;
 class BSPathingAvoidNodeArray;
@@ -18,27 +19,6 @@ class TESWorldSpace;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
-template <class T> class NiPointer {
-  public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer &operator=(T *object) {
-        if (m_pObject != object) {
-            T *old = m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    operator T *() const { return m_pObject; }
-    T *m_pObject;
-};
 
 enum SIT_SLEEP_STATE {
     SIT_SLEEP_NONE = 0,

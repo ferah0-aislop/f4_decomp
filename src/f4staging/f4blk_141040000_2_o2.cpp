@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141040000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141042080
 namespace f4m_141042080 {
@@ -39,11 +41,6 @@ public:
     }
 };
 
-template <class T> class NiPointer {
-public:
-    T *ptr;
-    NiPointer() throw() : ptr(0) {}
-};
 
 class TBO_InstanceData {
 public:
@@ -108,7 +105,7 @@ struct ActorRef {
     explicit ActorRef(const ActorSource &source) throw() {
         if (source.handle.value) {
             ActorManager::GetSmartPointer(source.handle, held);
-            actor = held.ptr;
+            actor = held.m_pObject;
         } else {
             actor = source.direct;
         }
@@ -172,7 +169,7 @@ bool CombatInventory::AddArmor(const BGSObjectInstanceT<TESObjectARMO> &arArmor)
     bool bresult = false;
     ActorRef spattacker(pCombatController->Attacker());
     Actor *pattacker = spattacker.actor;
-    Actor *pheld = spattacker.held.ptr;
+    Actor *pheld = spattacker.held.m_pObject;
     if (static_cast<TESObjectARMO *>(arArmor.pObject)->GetShield(pattacker->race->eShieldObject)) {
         BGSEquipSlot *pslot = BGSEquipType::GetEquipSlotForForm(arArmor.pObject, arArmor.spInstanceData);
         if (CheckSlot(pslot)) {

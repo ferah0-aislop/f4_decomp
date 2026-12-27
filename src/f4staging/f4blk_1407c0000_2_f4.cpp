@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1407c2390
 namespace f4m_1407c2390 {
@@ -152,19 +153,6 @@ public:
 };
 class NiAVObject : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer(T *pObject) throw() : m_pObject(pObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() throw() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    bool operator!=(const NiPointer &ptr) const { return m_pObject != ptr.m_pObject; }
-};
 
 template <class T> class NiTNewInterface {};
 

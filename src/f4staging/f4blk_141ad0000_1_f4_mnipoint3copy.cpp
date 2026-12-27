@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141ad0000_1_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141ad17c0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -14,10 +16,6 @@ class NiAVObject {
 public:
   char sceneState[160];
   NiPoint3 worldTranslate;
-};
-template <class T> class NiPointer {
-public:
-  T *ptr;
 };
 class BSISoundOutputModel;
 class BSSoundMessage {
@@ -153,8 +151,8 @@ void BSAudioManager::HandleRegisterMovingSound(unsigned auiSoundID,
   BSGameSound *sound;
   if (SoundMap.get(soundID, sound)) {
     NiPoint3 loc;
-    if (!LocationOverrideMap.get(arspObj.ptr, loc))
-      loc = arspObj.ptr->worldTranslate;
+    if (!LocationOverrideMap.get(arspObj.m_pObject, loc))
+      loc = arspObj.m_pObject->worldTranslate;
     if (sound->IsSynchronous()) {
       sound->SetEmitterPosition(loc);
     } else {
@@ -179,7 +177,7 @@ void BSAudioManager::HandleRegisterMovingSound(unsigned auiSoundID,
     if (!out || !out->methods->hasOverride(out)) {
       {
         BSAutoLock<BSSpinLock> guard(DAT_145b0d400);
-        OutputOverrideMap.GetOverride(arspObj.ptr, model);
+        OutputOverrideMap.GetOverride(arspObj.m_pObject, model);
       }
       if (model) {
         if (sound->IsSynchronous()) {

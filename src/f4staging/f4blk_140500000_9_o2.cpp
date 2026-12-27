@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140500000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -7,6 +8,7 @@
 #include <stdint.h>
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
+#include "NiPointer.h"
 
 // @f4 0x140509040
 namespace f4m_140509040 {
@@ -630,12 +632,6 @@ class Script;
 class TESQuestStage;
 class QueuedPromoteQuestTask;
 
-// src: PDB 1.10.155
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 extern void FUN_141b0f2e0(void* apCbuffer, void* apBlock, bool abAligned);  // MemoryManager::Deallocate
 extern void FUN_141b0f450(void* apCbuffer, unsigned int* apuiInitFence);    // MemoryManager::UpdateInitState

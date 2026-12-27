@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x140fba2f0
 #pragma push_macro("VSLOT")
@@ -381,38 +382,6 @@ namespace DeferredDeleter
     void Add(const BSPointerHandle<TESObjectREFR>& arHandle);
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : pObject(apObject)
-    {
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (pObject != apObject)
-        {
-            T* pOld = pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 class HandleManager;
 

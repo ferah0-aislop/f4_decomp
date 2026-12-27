@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140d20000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140d24b50
 namespace f4m_140d24b50 {
@@ -12,11 +14,6 @@ class BGSProjectile;
 class TESObjectWEAP;
 class TESObjectREFR;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 template <class T, class Handle>
 class BSPointerHandle {

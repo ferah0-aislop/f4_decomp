@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1410e0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include <new>
 #include <float.h>
 #include <type_traits>
+#include "NiPointer.h"
 
 // @f4 0x1410eb330
 namespace f4m_1410eb330 {
@@ -18,15 +20,6 @@ namespace f4m_1410eb330 {
 // node by value). That keeps `node` itself unexposed, so the key's triangle read after the virtual
 // QNavmeshID call comes from a register, and the copy is what lands on the stack before the call.
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;  // +0x00
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 template <class T>
 class BSTSmartPointer
@@ -200,15 +193,6 @@ namespace f4m_1410eb430 {
 // node by value). That keeps `node` itself unexposed, so the key's triangle read after the virtual
 // QNavmeshID call comes from a register, and the copy is what lands on the stack before the call.
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;  // +0x00
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 template <class T>
 class BSTSmartPointer
@@ -878,12 +862,6 @@ struct AITimer {
     AITimer() : fStartTime(-FLT_MAX), fTargetTime(-FLT_MAX) {}
 };
 
-template<class T>
-class NiPointer {
-    T* ptr;
-public:
-    NiPointer() : ptr(nullptr) {}
-};
 class CombatPathController;
 class CombatPath : public CombatObject {
     unsigned hActor, eState, eLastState, eSpeed;

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140e30000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140e32010
 namespace f4m_140e32010 {
@@ -586,7 +588,6 @@ class BGSEquipSlot;
 class EquippedItemData;
 struct BGSObjectInstance { TESBoundObject* object; BGSInstanceData* instanceData; };
 class BGSEquipIndex { public: unsigned index; };
-template<class T> class NiPointer { public: T* pointer; };
 class EquippedItem {
 public:
     BGSObjectInstance Item;

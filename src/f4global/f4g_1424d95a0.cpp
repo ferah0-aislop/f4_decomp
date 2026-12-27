@@ -1,5 +1,6 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -7,6 +8,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x1400030d0 (the game's global new over the memory manager, and its parameter)
 inline void* operator new(unsigned __int64 aSize)
@@ -73,20 +75,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer();
-    NiPointer(T* apObject);
-    ~NiPointer();
-
-    operator T*() const;
-    T* operator->() const;
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template BSTArrayIterator: the pointer member, the pointer constructor, the
 // destructor, the comparison, the dereference and the increment)

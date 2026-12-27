@@ -12,6 +12,7 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140892070
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -29,27 +30,6 @@ namespace f4m_140892070 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  void Release(T *p) {
-    if (p)
-      p->DecRefCount();
-  }
-  ~NiPointer() { Release(ptr); }
-  NiPointer &operator=(T *p) {
-    if (ptr != p) {
-      T *old = ptr;
-      if (p)
-        p->IncRefCount();
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -66,12 +46,12 @@ bool FUN_140023870(const ActorHandle &aHandle, NiPointer<Actor> &spSmartPointerO
     HandleEntry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<Actor *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut.m_pObject != 0;
 }
 
 extern const ActorHandle DAT_1438cce04;
@@ -88,7 +68,7 @@ struct ActorRef {
   explicit ActorRef(const ActorSource &source) {
     if (source.handle.iBits) {
       FUN_140023870(source.handle, held);
-      actor = held.ptr;
+      actor = held.m_pObject;
     } else {
       actor = source.direct;
     }
@@ -252,23 +232,23 @@ struct CombatAnimatedPath {
 // src: PC_PDB_2019 0x140892070
 void CombatBehaviorGunReloadBehindCover::Update() {
   CombatController *controller = DAT_146a8c8f0->pController->pCombatController;
-  ActorRef spattacker(ActorSource(controller->spCachedAttacker.ptr, ActorHandle(controller->hAttacker)));
+  ActorRef spattacker(ActorSource(controller->spCachedAttacker.m_pObject, ActorHandle(controller->hAttacker)));
   Actor *attacker = spattacker.actor;
-  if (spPath.ptr) {
-    spPath.ptr->Update();
-    if (spPath.ptr->Active())
+  if (spPath.m_pObject) {
+    spPath.m_pObject->Update();
+    if (spPath.m_pObject->Active())
       return;
     if (DAT_1438487e0 == StartLocation)
       DAT_146a8c8f0->Ascend();
-    else if (spPath.ptr->status == 6 ||
-             (spPath.ptr->GetClassType() == CombatAnimatedPath::GetClassType() &&
+    else if (spPath.m_pObject->status == 6 ||
+             (spPath.m_pObject->GetClassType() == CombatAnimatedPath::GetClassType() &&
               !CombatAnimation::Execute(attacker, CombatAnimation::CoverAction, 0.0f)))
       CombatBehaviorAccessors::Fail();
     spPath = 0;
   } else if (attacker->nGunState != 4) {
     controller = DAT_146a8c8f0->pController->pCombatController;
     Actor *target =
-        ActorRef(ActorSource(controller->spCachedTarget.ptr, ActorHandle(controller->hTarget))).actor;
+        ActorRef(ActorSource(controller->spCachedTarget.m_pObject, ActorHandle(controller->hTarget))).actor;
     __m128 diff = _mm_sub_ps(attacker->data.Location, target->data.Location);
     NiPoint3 delta(diff.m128_f32[0], diff.m128_f32[1], diff.m128_f32[2]);
     NiPoint3 movement = StartLocation - attacker->data.Location;
@@ -294,10 +274,10 @@ void CombatBehaviorGunReloadBehindCover::Update() {
                                                              attacker, shuffleAnim.EndLocation, 0)
                                                        : 0);
       }
-      if (!spPath.ptr) {
+      if (!spPath.m_pObject) {
         FUN_140863fb0(&spPath,
                       CombatPathUtilities::CreateStraightPath(attacker, StartLocation, DAT_142d79a04, 3));
-        spPath.ptr->Start();
+        spPath.m_pObject->Start();
       }
       StartLocation = DAT_1438487e0;
     } else

@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 class Archive;
 class BSFileEntry;
@@ -78,64 +79,6 @@ public:
     BSDirectoryEntry* pDirectories;
 };
 
-// src: PDB 1.10.155 (class template, member and method names with their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            T* pObject = m_pObject;
-            m_pObject = apObject;
-            if (pObject)
-                pObject->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            if (arPtr.m_pObject)
-                arPtr.m_pObject->IncRefCount();
-            T* pObject = m_pObject;
-            m_pObject = arPtr.m_pObject;
-            if (pObject)
-                pObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* operator->() const { return m_pObject; }
-    bool operator==(T* apObject) const { return m_pObject == apObject; }
-    bool operator!=(T* apObject) const { return m_pObject != apObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member, the constructors and the destructor with their parameters); the copy
 // constructor member-wise and the destructor empty

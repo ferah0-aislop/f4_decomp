@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141710000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 // @f4 0x141713780
 namespace f4m_141713780 {
@@ -76,20 +78,6 @@ public:
     }
 };
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 struct BSTObjectArenaHeapAlloc;
 

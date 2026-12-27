@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140fe0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140fe6300
 namespace f4m_140fe6300 {
@@ -247,19 +249,6 @@ public:
     BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex aEquipIndex) const;
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>, NiPointer<Actor>)
-// Holds the pointer only: the reference it stands for is dropped by its owner.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: reasoned name (drops the reference that a handle lookup added to the pointer it filled, when it goes out of
 // scope; it is made only where the lookup found the reference)
@@ -829,12 +818,6 @@ public:
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...) throw();
 };
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 class SpellItem;
 

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1407b0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -8,6 +9,7 @@
 #include "Setting.h"
 #include <new>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1407b00b0
 namespace f4m_1407b00b0 {
@@ -25,31 +27,6 @@ class NiCollisionObject;
 class BSFixedString;
 struct NiRTTI;
 
-// src: modding community, intrusive ownership of scene graph objects
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return object; }
-    T* operator->() const { return object; }
-
-    NiPointer& operator=(T* replacement)
-    {
-        T* previous = object;
-        if (previous != replacement)
-        {
-            if (replacement)
-                replacement->IncRefCount();
-            object = replacement;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* object;
-};
 
 // src: modding community, scene object and streaming interface
 class NiObject : public NiRefObject

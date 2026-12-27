@@ -7,29 +7,9 @@
 #include "BSSimpleList.h"
 #include "Actor.h"
 #include "AIProcess.h"
+#include "NiPointer.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  operator T *() const { return m_pObject; }
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *value) {
-    if (m_pObject != value) {
-      T *old = m_pObject;
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 struct HandleEntry {
   unsigned state;
   NiPointer<BSHandleRefObject> spPointer;

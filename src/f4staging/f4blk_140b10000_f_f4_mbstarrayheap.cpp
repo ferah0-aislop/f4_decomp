@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x140b1f640
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -38,34 +39,6 @@ public:
     uint8_t unknown120[0x20];
 };
 
-// src: PDB 1.10.155 (class template, member, the default and copy constructors, the destructor, the conversion, Acquire and
-// Release)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    operator TObject*() const { return m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template over the shared allocator and base: operator[] and GetLast)
 template <class TElement, class TAllocator>

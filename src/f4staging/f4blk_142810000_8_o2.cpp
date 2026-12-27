@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142810000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x142818210
 namespace f4m_142818210 {
@@ -81,28 +83,7 @@ public:
 
 // A counted pointer whose assignment adds a reference to the new object and
 // releases the old one.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* oldObject = m_pObject;
-        if (oldObject != other.m_pObject)
-        {
-            if (other.m_pObject)
-                _InterlockedIncrement((long*)&other.m_pObject->m_uiRefCount);
-            m_pObject = other.m_pObject;
-            if (oldObject && _InterlockedDecrement((long*)&oldObject->m_uiRefCount) == 0)
-                oldObject->DeleteThis();
-        }
-        return *this;
-    }
 
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The resource entry keeps the loaded texture in its Data member.
 struct TextureEntry

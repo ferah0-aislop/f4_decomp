@@ -11,6 +11,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "OBJ_REFR.h"
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x140ff3930
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -45,27 +46,6 @@ enum ACTOR_LOS_LOCATION : int
     ACTOR_LOS_LOCATION_COUNT = 5,
 };
 
-// src: PDB 1.10.155 (class template, member, constructors, destructor, conversions, the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject);
-    NiPointer(const NiPointer<T>& arPtr);
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer<T>& operator=(T* apObject);
-    NiPointer<T>& operator=(const NiPointer<T>& arPtr);
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the virtual destructor, members; the size, 0x20)
 class TESForm

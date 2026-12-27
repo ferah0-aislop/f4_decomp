@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140be0000_f_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <memory>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140bef1e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -131,20 +133,6 @@ private:
     long refCount;
 };
 }
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        T *task = ptr;
-        if (task) {
-            const long newRefCount = task->DecRefCount();
-            if (newRefCount == 0)
-                delete task;
-        }
-    }
-
-private:
-    T *ptr;
-};
 typedef BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> LoadEntry;
 template <> class BSTArray<LoadEntry, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:

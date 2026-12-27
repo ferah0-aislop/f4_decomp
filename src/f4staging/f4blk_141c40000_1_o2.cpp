@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141c40000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141c41100
 namespace f4m_141c41100 {
@@ -265,11 +267,6 @@ public:
     unsigned char keySize;
 };
 
-template<class T> class NiPointer
-{
-public:
-    T* ptr;
-};
 
 template<class T, class Owner> class NiTFlags
 {
@@ -301,11 +298,11 @@ NiPoint3 NiPathController::GenPathInterp(int iI1, int iI2, float fNormTime)
     int type;
     unsigned char stride;
     const NiPosKey* keys;
-    if (m_spPathData.ptr)
+    if (m_spPathData.m_pObject)
     {
-        type = m_spPathData.ptr->interpolationType;
-        stride = m_spPathData.ptr->keySize;
-        keys = m_spPathData.ptr->keys;
+        type = m_spPathData.m_pObject->interpolationType;
+        stride = m_spPathData.m_pObject->keySize;
+        keys = m_spPathData.m_pObject->keys;
     }
     else
     {

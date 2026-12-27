@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140090000_9_f4_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1400992c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -65,15 +67,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (member, the conversion to the pointer; the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CellGrassData;
 class AddCellGrassTask;
@@ -246,37 +239,6 @@ class AddCellGrassTask : public QueuedFile
     uint8_t unknown060[0x18];
 };
 
-// src: PDB 1.10.155 (member, the assignment from a pointer, Acquire and Release; the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pPrevious = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pPrevious);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class CellGrassData;
 

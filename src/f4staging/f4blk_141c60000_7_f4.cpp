@@ -4,6 +4,7 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141c672f0
 namespace f4m_141c672f0 {
@@ -20,14 +21,6 @@ class NiAVObject : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) { if (m_pObject) _InterlockedIncrement(&m_pObject->m_uiRefCount); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 template <class T>
 class NiTNewInterface

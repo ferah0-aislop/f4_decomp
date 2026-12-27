@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1411f0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x1411fa240
 namespace f4m_1411fa240 {
@@ -174,25 +176,7 @@ public:
 };
 
 // Reference-counting smart pointer.  src: reasoned
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* previous = _ptr;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
 
-    T* _ptr;
-};
 
 struct SaveGameBuffer;
 

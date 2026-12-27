@@ -3,8 +3,10 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x142977950
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -36,11 +38,7 @@ class NiAccumulator;
 class NiCamera;
 
 // A pointer to an object (layout only: the data member this function reads).
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
+
 
 class BSCullingProcess {
 public:

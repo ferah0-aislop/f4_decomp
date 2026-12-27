@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140370000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x14037d010
 namespace f4m_14037d010 {
@@ -380,11 +382,6 @@ public:
     }
 };
 
-template <class T> class NiPointer {
-public:
-    T *pObject;
-    NiPointer() throw() : pObject(0) {}
-};
 
 class TESFaction;
 class BGSMusicType;

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140bd0000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x140bdb8b0
 namespace f4m_140bdb8b0 {
@@ -227,11 +229,6 @@ public:
   virtual void v176();
   virtual void v177();
   virtual NiAVObject *GetCurrent3D() const;
-};
-template <class T> class NiPointer {
-public:
-  T *pObject;
-  T *operator->() const { return pObject; }
 };
 template <class T> class BSTArray {
 public:

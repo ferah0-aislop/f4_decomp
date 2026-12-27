@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140db0000_1_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140db1730
 namespace f4m_140db1730 {
@@ -102,23 +104,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (member, the constructor, the destructor, the conversion, operator->)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member)
 template <unsigned int IndexBits, unsigned int AgeBits>

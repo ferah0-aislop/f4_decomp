@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x1406800f0
 namespace f4m_1406800f0 {
@@ -51,38 +52,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        T* pOld = m_pObject;
-        if (pOld != rhs.m_pObject)
-        {
-            T* pNew = rhs.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 class BSFaceGenModel : public NiRefObject
@@ -240,38 +209,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        T* pOld = m_pObject;
-        if (pOld != rhs.m_pObject)
-        {
-            T* pNew = rhs.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -1015,20 +952,6 @@ public:
     long refCount;
 };
 
-// src: PC_PDB_2019
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        T* held = object;
-        if (held) {
-            held->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 namespace BSFaceGenModelMap {
 // src: PC_PDB_2019

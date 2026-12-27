@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 class GameSettingCollection;
 class HandleManager;
@@ -86,36 +87,6 @@ public:
     CombatController* pCombatController;    // 328
 };
 
-// src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x142825230
 namespace f4m_142825230 {
@@ -773,27 +774,7 @@ public:
 };
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = _ptr;
-        T* object = other._ptr;
-        if (previous != object)
-        {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
 
-    T* _ptr;
-};
 
 // src: RTTI (NiTexture, BSTextureSet)
 class NiTexture : public NiRefObject

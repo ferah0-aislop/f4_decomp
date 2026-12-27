@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1411c0b20
 namespace f4m_1411c0b20 {
@@ -47,42 +48,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) { }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOldObject = m_pObject;
-        if (pOldObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-
-            m_pObject = apObject;
-
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-
-private:
-    NiPointer(NiPointer&);
-};
 
 // src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
 class NiPoint3

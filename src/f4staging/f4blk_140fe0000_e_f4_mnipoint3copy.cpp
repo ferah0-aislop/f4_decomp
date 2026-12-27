@@ -9,6 +9,7 @@
 #include "AIProcess.h"
 #include "BSPathingLocation.h"
 #include "NiTransform.h"
+#include "NiPointer.h"
 
 // @f4 0x140feeb90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -174,26 +175,6 @@ struct ActorMethods {
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
-template<class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer &operator=(T *object) {
-    if (m_pObject != object) {
-      T *previous = m_pObject;
-      if (object)
-        object->IncRefCount();
-      m_pObject = object;
-      if (previous)
-        previous->DecRefCount();
-    }
-    return *this;
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 
 struct HandleEntry {
   unsigned iHandleEntryBits;

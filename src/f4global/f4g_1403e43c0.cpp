@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -13,6 +14,7 @@
 #include <memory>
 #include <windows.h>
 #include <atomic>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x1403e43c0 (function name); src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
@@ -199,15 +201,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<KeyType, T, Policy<Key
 {
 };
 
-// src: PDB 1.10.155 (smart pointer over a reference-counted object; the queued node's first member, at offset 0)
-template <class TObject>
-class NiPointer
-{
-public:
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-
-    TObject* m_pObject; // 0x00
-};
 
 // src: PDB 1.10.155 (class: the non-reentrant spin lock, its member at offset 0)
 class BSNonReentrantSpinLock

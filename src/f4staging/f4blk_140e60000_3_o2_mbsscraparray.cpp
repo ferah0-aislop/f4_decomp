@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140e60000_3_o2_mbsscraparray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x140e63a00
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -54,13 +56,6 @@ class BoundAnimationData;
 template <class T, class M>
 class BSPointerHandleManagerInterface {};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return pObject; }
-    T* pObject;
-};
 
 template <class M>
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR> {};

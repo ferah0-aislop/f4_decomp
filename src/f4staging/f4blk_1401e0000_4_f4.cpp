@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "BSTSingletonImplicit.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1401e4420
 namespace f4m_1401e4420 {
@@ -218,23 +219,6 @@ void FUN_1401e4af0()
 // @f4 0x1401e4b30
 namespace f4m_1401e4b30 {
 extern BSFixedString DAT_1458def68;
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  T *operator->() const { return m_pObject; }
-  operator T *() const { return m_pObject; }
-  T *get() const { return m_pObject; }
-  void Acquire(T *p) {
-    if (p)
-      p->IncRefCount();
-  }
-  void Release(T *p) {
-    if (p)
-      p->DecRefCount();
-  }
-  NiPointer(T *p) : m_pObject(p) { Acquire(p); }
-  ~NiPointer() { Release(m_pObject); }
-};
 class NiExtraData : public NiRefObject {
 public:
   BSFixedString name;

@@ -7,6 +7,7 @@
 #include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
@@ -58,25 +59,6 @@ public:
     virtual bool CanClone();
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* pObject) : m_pObject(pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& rhs) : m_pObject(rhs.m_pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSTArrayIteratorBase {
 public:

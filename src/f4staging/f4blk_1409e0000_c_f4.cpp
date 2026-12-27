@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1409e0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1409ecf00
 namespace f4m_1409ecf00 {
@@ -97,27 +99,6 @@ public:
 
 extern float FUN_140d871f0(Actor *self);
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : pObject(0) {}
-  ~NiPointer() {
-    if (pObject)
-      pObject->DecRefCount();
-  }
-  void Set(T *value) {
-    T *old = pObject;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-  operator T *() const { return pObject; }
-  T *operator->() const { return pObject; }
-  T *pObject;
-};
 
 template <int A, int B> class BSUntypedPointerHandle {
 public:
@@ -142,11 +123,11 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (spSmartPointerOut.pObject->refCount >> 11) != index)
+          (spSmartPointerOut.m_pObject->refCount >> 11) != index)
         spSmartPointerOut.Set(0);
     } else
       spSmartPointerOut.Set(0);
-    return spSmartPointerOut.pObject != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -221,7 +202,7 @@ void BuildABot::QueuePreviewMod(const BGSMod::Attachment::Mod *apNewMod, const B
   DAT_145a5f8a6 = true;
   if (!DAT_145a5f8c0) {
     DAT_145a5f8c0 = BGSObjectInstanceExtra::MakeCopy(*sprobot->extraList->GetByType(0x35));
-    Actor *pactor = sprobot->cFormType == 0x41 ? static_cast<Actor *>(sprobot.pObject) : 0;
+    Actor *pactor = sprobot->cFormType == 0x41 ? static_cast<Actor *>(sprobot.m_pObject) : 0;
     DAT_145a5f908 = pactor->extraList->GetInstanceData();
     ActorValue &ractorValues = BSTSingletonImplicit<ActorValue>::QInstance();
     DAT_145a5f8cc = pactor->GetActorValue(*ractorValues.pCarryWeight);

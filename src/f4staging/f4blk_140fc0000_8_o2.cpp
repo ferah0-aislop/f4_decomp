@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140fc0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -9,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "NiMatrix3.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x140fc80e0
 namespace f4m_140fc80e0 {
@@ -679,10 +681,6 @@ class Projectile {
 };
 extern float DAT_145b5b6d0;
 typedef BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>> ProjectileHandle;
-template <class T> class NiPointer {
-  public:
-    T *m_pObject;
-};
 // The resolver writes one pointer. Update releases the acquired reference at the common exit.
 extern bool FUN_140c69b80(ProjectileHandle &, NiPointer<Projectile> &);
 class Projectile::WobbleControl {

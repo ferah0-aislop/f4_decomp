@@ -1,8 +1,10 @@
 // src: PC_PDB_2019 0x140095030 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, virtual slots)
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -50,37 +52,6 @@ enum EXTRA_DATA_TYPE
     EXTRA_HAVOK = 1
 };
 
-// src: PDB 1.10.155 (member, the assignment from a pointer, Acquire and Release; the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pPrevious = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pPrevious);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class bhkWorld;
 

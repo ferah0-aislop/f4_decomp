@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140fc0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140fcdaa0
 namespace f4m_140fcdaa0 {
@@ -204,9 +206,6 @@ public:
   NiPoint3 translation;
   float scale;
 };
-template <class T> struct NiPointer {
-  T *ptr;
-};
 struct BSSoundHandle {
   unsigned soundID;
   unsigned char assumeSuccess, state;
@@ -337,10 +336,10 @@ void Projectile::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     int iactorCauseID = -1;
     ReadScalar(apLoadGameBuffer, iactorCauseID);
     ActorCause *cause = FUN_140699d50(iactorCauseID);
-    ActorCause *previous = spActorCause.ptr;
+    ActorCause *previous = spActorCause.m_pObject;
     if (previous != cause) {
         if (cause) _InterlockedIncrement(&cause->refCount);
-        spActorCause.ptr = cause;
+        spActorCause.m_pObject = cause;
         if (previous) FUN_140699cc0(previous);
     }
     bool resetProcessed = !Get3D();
@@ -358,10 +357,10 @@ void Projectile::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     ReadScalar(apLoadGameBuffer, eCastingSource);
     ReadScalar(apLoadGameBuffer, eTargetLimb);
     TESObjectREFR *dropped = ReadForm<TESObjectREFR>(apLoadGameBuffer);
-    TESObjectREFR *old = spDroppedRefr.ptr;
+    TESObjectREFR *old = spDroppedRefr.m_pObject;
     if (old != dropped) {
         if (dropped) _InterlockedIncrement(&dropped->refCount);
-        spDroppedRefr.ptr = dropped;
+        spDroppedRefr.m_pObject = dropped;
         if (old) {
             BSHandleRefObject *ref = old;
             unsigned remaining = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;

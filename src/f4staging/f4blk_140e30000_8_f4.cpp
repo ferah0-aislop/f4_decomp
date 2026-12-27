@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140e30000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140e38380
 namespace f4m_140e38380 {
@@ -332,27 +334,6 @@ public:
     IKeywordFormBase keywordFormBase;       // 50
 };
 
-// src: Gamebryo NiPointer<T> (holds the pointer only; the reference it stands for is dropped by its owner)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    // Takes over the reference held by another pointer.
-    NiPointer& operator=(NiPointer&& arPointer)
-    {
-        T* pObject = arPointer.m_pObject;
-        arPointer.m_pObject = 0;
-        m_pObject = pObject;
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x14000ab60
 template <class T, class Manager>

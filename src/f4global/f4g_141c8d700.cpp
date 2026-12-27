@@ -7,6 +7,7 @@
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts)
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -241,45 +242,6 @@ public:
     uint8_t unknown140[0x80];
 };
 
-// src: PDB 1.10.155 (member, the constructor, the destructor, operator=, the conversion, operator->, Acquire, Release
-// and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    // takes a reference to the new object before it lets go of the old one
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* previous = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(previous);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (base)
 class NiAVObjectPalette : public NiObject

@@ -1,6 +1,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "TESForm.h"
 #include <new>
 #include <memory>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140b1f9e0 (function name, parameter and the locals gfxMenuBase and itemLoc)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -277,15 +279,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
 };
 
-// src: PDB 1.10.155 (member, the conversion)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESObjectREFR;
 class BGSKeyword;

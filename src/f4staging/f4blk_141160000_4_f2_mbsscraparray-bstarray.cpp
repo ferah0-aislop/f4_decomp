@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141164e50
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -120,12 +122,6 @@ public:
   float fRecoveryTime;
 };
 extern float DAT_145ac7a08;
-template <class T> class NiPointer {
-public:
-  operator T *() const { return pObject; }
-  T *operator->() const { return pObject; }
-  T *pObject;
-};
 class CombatAttackData {
 public:
   struct AttackTimer {

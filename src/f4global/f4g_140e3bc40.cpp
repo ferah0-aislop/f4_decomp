@@ -1,3 +1,4 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -5,25 +6,8 @@
 #include "Actor.h"
 #include <new>
 #include <type_traits>
+#include "NiPointer.h"
 
-// src: PC_PDB_2019 GetControllingActor signature and reference-counted cleanup
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(nullptr) {}
-    void Release()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-    T& operator*() const { return *pObject; }
-    T* get() const { return pObject; }
-
-private:
-    T* pObject;
-};
 
 // src: MovementParameters vtable and the reference count used by its smart pointer
 class IMovementParameters

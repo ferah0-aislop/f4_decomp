@@ -1,3 +1,4 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSFixedString.h"
@@ -7,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <math.h>
 #include "Setting.h"
+#include "NiPointer.h"
 extern SettingT<GameSettingCollection> fAIPatrolHysteresisWidth;
 
 // src: PC_PDB_2019 0x1406edb40 (the function name, its parameters and the local)
@@ -202,21 +204,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetFutureReference(unsigned int auiIndex, bool abLoop);
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 

@@ -9,6 +9,7 @@
 #include <new>
 #include <utility>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x14128e190
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -233,8 +234,6 @@ namespace BSResource
     };
 }
 
-template <class T>
-class NiPointer;
 
 namespace BSTextureDB
 {
@@ -263,34 +262,6 @@ namespace BSTextureDB
                                   bool abForce);
 }
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class BSTArrayConstIterator: the destructor, the comparison, the dereference and the increment)
 template <class T>
@@ -787,34 +758,6 @@ namespace BSMaterialDB
                                   bool abBusy, unsigned int auiPriority);
 }
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class BSTArrayConstIterator: the destructor, the comparison, the dereference and the increment)
 template <class T>
@@ -1128,8 +1071,6 @@ public:
     };
 };
 
-template <class T>
-class NiPointer;
 
 namespace BSResource
 {
@@ -1237,45 +1178,6 @@ public:
     BSFixedString pTextureNames[10];  // 10
 };
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member)
 struct BSIntrusiveRefCounted

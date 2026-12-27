@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1402c0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x1402c31a0
 namespace f4m_1402c31a0 {
@@ -667,19 +669,6 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-// Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
 template <class T, class Manager>
@@ -882,19 +871,6 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-// Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
 template <class T, class Manager>
@@ -1171,19 +1147,6 @@ public:
     AIProcess* pCurrentProcess; // 300
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-// Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
 template <class T, class Manager>

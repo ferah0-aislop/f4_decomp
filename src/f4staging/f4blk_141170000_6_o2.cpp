@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141170000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x141176010
 namespace f4m_141176010 {
@@ -58,19 +60,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
@@ -191,19 +180,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
@@ -336,19 +312,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
 // the memory) when the count at +8 reaches zero.
@@ -479,19 +442,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A record assigned field by field: two 8-byte values, a 16-bit value (the 16-bit and 32-bit values at +0x12 and +0x14
 // are not copied by this function), three 32-bit values from +0x18, a reference-counted
@@ -524,13 +474,13 @@ CopiedRecord_1411763a0& CopiedRecord_1411763a0::FUN_1411763a0(const CopiedRecord
 	unk18 = a_other.unk18;
 	unk1C = a_other.unk1C;
 	unk20 = a_other.unk20;
-	NiRefObject* old = m_object.m_object;
-	NiRefObject* object = a_other.m_object.m_object;
+	NiRefObject* old = m_object.m_pObject;
+	NiRefObject* object = a_other.m_object.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_object.m_object = object;
+		m_object.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}

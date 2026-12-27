@@ -21,6 +21,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <memory>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x1403df670 (function name); src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 // The kit ships TESObjectCELL's bases but no TESObjectCELL header: a private stand-in is used (flag-only debt;
@@ -46,7 +47,6 @@ class BGSInventoryList;
 struct OBJ_REFR;
 template <class T> class BSTArrayIterator;
 template <int I0, int I1> class BSUntypedPointerHandle;
-template <class T0> class NiPointer;
 
 // src: PDB 1.10.155 (base, virtual slots 7 to 8 (overload groups in descending slot order), the overrides declared, static members, the size, 0x10, gaps named by their offset)
 class TESFullName : public BaseFormComponent
@@ -166,32 +166,6 @@ public:
     unsigned char unknown088[0x68];
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = apObject;
-            if (m_pObject) m_pObject->IncRefCount();
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-    bool operator!=(T* pObject) const { return m_pObject != pObject; }
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class's bases and members; the size, 0x110). GetRefPersists and GetHandle are the game's
 // out-of-line members; SetParentCell is the virtual at +0x5f8.

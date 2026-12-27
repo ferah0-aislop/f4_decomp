@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141bd0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141bdd000
 namespace f4m_141bdd000 {
@@ -13,13 +15,6 @@ class NiRTTI;
 class NiTimeController;
 class NiCollisionObject;
 class NiExtraDataContainer;
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject {
     BSFixedString m_kName;
@@ -216,16 +211,6 @@ class NiBoundingVolume;
 class NiOBBRoot;
 class NiRTTI;
 
-// src: PC_PDB_2019 NiPointer<T> (T* m_pObject)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 NiTObjectArray<NiPointer<NiAVObject> > (NiTArray layout: m_pBase at +8, m_usSize at +18)
 // src: Gamebryo 2.6 CoreLibs/NiMain/NiTArray.h, CoreLibs/NiMain/NiTArray.inl:43,135
@@ -694,10 +679,6 @@ namespace f4m_141bdd670 {
 // src: PDB 1.10.155
 struct NiAVObject;
 
-template <class T>
-struct NiPointer {
-    T* m_pObject;
-};
 
 template <class T>
 struct NiTArray {
@@ -786,16 +767,6 @@ private:
 // NiSwitchNode::ms_RTTI (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiRTTI DAT_145c09000;
 
-// src: PDB 1.10.155 (member)
-template <class Pointee>
-class NiPointer
-{
-public:
-    operator Pointee*() const { return m_pObject; }
-
-private:
-    Pointee* m_pObject;
-};
 
 // src: PDB 1.10.155 (virtual slots 0 to 4, members, GetCollisionObject): only the collision object is used here
 class NiAVObject
@@ -1009,16 +980,6 @@ private:
 // NiSwitchNode::ms_RTTI (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiRTTI DAT_145c09000;
 
-// src: PDB 1.10.155 (member)
-template <class Pointee>
-class NiPointer
-{
-public:
-    operator Pointee*() const { return m_pObject; }
-
-private:
-    Pointee* m_pObject;
-};
 
 // src: PDB 1.10.155 (virtual slots 0 to 4, members, GetCollisionObject): only the collision object is used here
 class NiAVObject

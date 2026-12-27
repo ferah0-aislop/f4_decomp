@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1407a7700
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -28,29 +29,6 @@ class NiNode : public NiObject {};
 class BSTriShape : public NiObject {};
 class BSDistantObjectInstanceDataBlock : public NiObject {};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) { if (apObject) apObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class NiTLargeArray {

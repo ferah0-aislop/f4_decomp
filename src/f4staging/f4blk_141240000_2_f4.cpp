@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141240000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141242a50
 namespace f4m_141242a50 {
@@ -35,18 +37,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
 // A counted pointer to a reference.  src: modding community
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(0) {}
-    ~NiPointer() {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
 
-    T* object;
-};
 
 struct PositionedObject {
     uint64_t unk00;
@@ -238,8 +229,8 @@ void FUN_141242a50(TargetWatcher* watcher, NiPoint3* position) {
         if (override) {
             *position = override->position;
         } else {
-            *position = reference.object->GetLocation(0)->position;
-            position->z += FUN_140d896e0(reference.object);
+            *position = reference.m_pObject->GetLocation(0)->position;
+            position->z += FUN_140d896e0(reference.m_pObject);
         }
     }
 }

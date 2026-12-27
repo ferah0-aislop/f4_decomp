@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140fc0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -7,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x140fc91f0
 namespace f4m_140fc91f0 {
@@ -31,11 +33,6 @@ class ExtraDataList;
 
 class BSHandleRefObject : public NiRefObject {};
 class NiAVObject;
-template <class T>
-class NiPointer
-{
-    T* m_pObject;
-};
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -586,10 +583,6 @@ class __declspec(align(16)) NiTransform {
 
 public:
   NiTransform() : scale(1.0f) {}
-};
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer() : ptr(0) {}
 };
 struct BSSoundHandle {
   unsigned soundID;

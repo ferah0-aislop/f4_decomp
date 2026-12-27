@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1401c0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
@@ -9,6 +10,7 @@
 #include <new>
 #include <string.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1401ca070
 namespace f4m_1401ca070 {
@@ -202,14 +204,6 @@ public:
   virtual ~NiAVObject();
   virtual void DeleteThis();
   long refCount;
-};
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  ~NiPointer() {
-    if (ptr && !_InterlockedDecrement(&ptr->refCount))
-      ptr->DeleteThis();
-  }
 };
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

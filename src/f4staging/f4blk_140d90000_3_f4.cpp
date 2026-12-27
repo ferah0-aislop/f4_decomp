@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d90000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -10,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x140d93b00
 namespace f4m_140d93b00 {
@@ -379,20 +381,6 @@ void Actor::LoadLipFile(const char* apSoundFile, bool abQue)
 
 // @f4 0x140d93cd0
 namespace f4m_140d93cd0 {
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESForm
 {

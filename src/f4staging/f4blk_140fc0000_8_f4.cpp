@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140fc8800
 namespace f4m_140fc8800 {
@@ -176,27 +177,6 @@ class NiNode : public NiRefObject {};
 class BGSMaterialType;
 class BGSLoadFormBuffer;
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* p = 0) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(const NiPointer& o)
-    {
-        T* pOld = m_pObject;
-        if (pOld != o.m_pObject)
-        {
-            T* pNew = o.m_pObject;
-            if (pNew) pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <int A, int B> class BSUntypedPointerHandle { public: uint32_t iHandle; };
 template <class T, class U> class BSPointerHandle { public: U hHandle; };
@@ -329,38 +309,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};

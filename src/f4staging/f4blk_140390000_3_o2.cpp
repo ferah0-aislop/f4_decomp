@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140390000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x140393110
 namespace f4m_140393110 {
@@ -681,13 +683,6 @@ public:
     DoorTeleportData* GetTeleport() const;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle {

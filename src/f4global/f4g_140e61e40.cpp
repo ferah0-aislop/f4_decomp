@@ -1,6 +1,7 @@
 #include "AIProcess.h"
 #include "Actor.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
@@ -84,28 +85,6 @@ struct ActorMethods {
   static const ActorMethods &of(const Actor *actor) {
     return **reinterpret_cast<const ActorMethods *const *>(actor);
   }
-};
-template <class T> class NiPointer {
-public:
-  NiPointer() throw() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->BSHandleRefObject::DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) throw() {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->BSHandleRefObject::DecRefCount();
-    }
-    return *this;
-  }
-  T *operator->() const throw() { return m_pObject; }
-  operator T *() const throw() { return m_pObject; }
-  T *m_pObject;
 };
 
 template <class Handle> class BSPointerHandleManager {

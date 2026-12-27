@@ -1,12 +1,14 @@
 // src: PC_PDB_2019 0x140369f00 (function name)
 // src: PDB 1.10.155 (class, struct, member, method and enumeration names, bases, layouts, virtual slots and
 // template arguments of the stand-in types; untouched ranges are gaps named by their offset)
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSNonReentrantSpinLock.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 template <unsigned int BufferBytes> class BSTSmallArrayHeapAllocator;
 class BSGeometry;
@@ -22,27 +24,6 @@ namespace BSPrecomputedVisibility
     }
 }
 
-// src: PDB 1.10.155 (class template NiPointer: the default and pointer constructors, the destructor and the
-// dereference, Acquire and Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (enumeration BS_TASK_STATE)
 enum BS_TASK_STATE

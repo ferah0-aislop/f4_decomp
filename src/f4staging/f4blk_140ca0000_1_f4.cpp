@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ca0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -7,6 +8,7 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140ca15d0
 namespace f4m_140ca15d0 {
@@ -177,31 +179,6 @@ public:
   char infoState[0x24];
   unsigned short m_Data;
   bool TestFlag(unsigned bit) const { return ((m_Data >> bit) & 1) != 0; }
-};
-template <class T> class NiPointer {
-public:
-  NiPointer(const NiPointer &other) : m_pObject(other.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  void Set(T *apObject) {
-    T *pold = m_pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
-  }
 };
 
 class BSHandleRefObject {

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140360000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140369150
 namespace f4m_140369150 {
@@ -12,31 +14,6 @@ class NiNode : public NiRefObject {};
 class BSFadeNode;
 class BSGeometry;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pointer(nullptr) {}
-
-    T* Get() const { return pointer; }
-
-    NiPointer& operator=(T* incoming)
-    {
-        T* old = pointer;
-        if (old != incoming)
-        {
-            if (incoming)
-                incoming->IncRefCount();
-            pointer = incoming;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* pointer;
-};
 
 struct ModelEntry
 {

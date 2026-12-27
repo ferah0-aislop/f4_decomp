@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140100000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
+#include "NiPointer.h"
 
 // @f4 0x140102f80
 namespace f4m_140102f80 {
@@ -19,11 +21,6 @@ class NiFogProperty;
 class TESRegion;
 class Sky;
 class ImageSpaceModifierInstance;
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 struct PositionPlayerEvent;
 namespace BSResource { namespace Archive2 { struct StreamOpenedEvent; } }
 

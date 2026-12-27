@@ -1,3 +1,4 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "ACTOR_CRITICAL_STAGE.h"
 #include "AITimeStamp.h"
@@ -15,6 +16,7 @@
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 class AIProcess;
 class Actor;
@@ -88,14 +90,6 @@ namespace MagicSystem
     enum CannotCastReason {};
 }
 
-// src: PC_PDB_2019 0x145aa4388
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x1402f7b50
 class TBO_InstanceData : public BSIntrusiveRefCounted

@@ -10,6 +10,7 @@
 #include <string.h>
 #include <atomic>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141d810a0
 namespace f4m_141d810a0 {
@@ -134,15 +135,6 @@ class bhkNPCollisionObjectBase : public NiCollisionObject {
     NiTFlags<uint16_t, bhkNPCollisionObjectBase> flags;
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class hknpPhysicsSystemData;
 class hknpPhysicsSystem;
@@ -217,16 +209,6 @@ private:
     NiAVObject* m_pkSceneObject;
 };
 
-// src: PC_PDB_2019 scatter table specialization; field names follow their roles.
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 struct BSTSetKeyValuePolicy
 {
@@ -395,20 +377,6 @@ public:
     volatile long m_uiRefCount;  // 08
 };
 
-// src: RTTI (NiObject)
-// Gamebryo smart pointer: holds a reference on the object.  src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class NiAVObject;
 

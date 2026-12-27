@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1413b0000_c_f4_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x1413bc030
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -98,15 +100,6 @@ struct BSTTuple
     SecondType Second;
 };
 
-// src: PDB 1.10.155 (member, operator->)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (ClearDetectionState); a private stand-in until include/ has it
 class ActorKnowledge

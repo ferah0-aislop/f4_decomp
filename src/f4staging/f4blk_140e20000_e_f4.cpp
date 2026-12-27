@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x140e2ee10
 namespace f4m_140e2ee10 {
@@ -20,35 +21,6 @@ public:
         if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
-};
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
 };
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

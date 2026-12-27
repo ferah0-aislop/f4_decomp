@@ -2,6 +2,7 @@
 // layouts of CombatController, Actor, TESObjectREFR, TESRace and BGSWorldLocation)
 #define BSSPINLOCK_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -19,6 +20,7 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "NiPointer.h"
 
 class BSFixedString;
 
@@ -106,28 +108,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template BSUntypedPointerHandle, its member iBits)
 template <int IndexBits, int AgeBits>

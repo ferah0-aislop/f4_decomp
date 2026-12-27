@@ -1,3 +1,4 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
@@ -8,30 +9,12 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiPoint3.h"
 #include "AITimer.h"
+#include "NiPointer.h"
 
 class HandleManager;
 class BGSEquipSlot;
 class TESRace;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-
-    operator T*() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 // @f4 0x141704610
 namespace f4m_141704610 {
@@ -47,32 +48,6 @@ public:
 
 class NiAVObject : public NiRefObject {};
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = m_pObject;
-        T* incoming = other.m_pObject;
-        if (previous != incoming)
-        {
-            if (incoming)
-                incoming->IncRefCount();
-            m_pObject = incoming;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class BSFlattenedBoneRef;
 

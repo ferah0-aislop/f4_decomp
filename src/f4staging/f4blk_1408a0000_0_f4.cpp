@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1408a0000
 namespace f4m_1408a0000 {
@@ -858,19 +859,6 @@ public:
     uint32_t refCount;  // src: modding community
 };
 
-// src: PC_PDB_2019 (template from callee symbols)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : object(apObject)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-
-    T* object;  // src: reasoned name
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T, class Allocator>

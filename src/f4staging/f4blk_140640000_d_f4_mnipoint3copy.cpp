@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x14064d560
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -85,32 +86,6 @@ public:
         SetTestRef(0);
     }
     static void *operator new(size_t bytes) throw() { return MemoryManager::Instance().Allocate(bytes, 0, false); }
-};
-template <class T> class NiPointer {
-public:
-    T *m_pObject;
-    T *operator->() const { return m_pObject; }
-    void Acquire(T *p) {
-        if (p)
-            p->IncRefCount();
-    }
-    void Release(T *p) {
-        if (p)
-            p->DecRefCount();
-    }
-    NiPointer(T *p) : m_pObject(p) { Acquire(m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-    NiPointer &operator=(T *value) {
-        T *old = m_pObject;
-        if (old != value) {
-            if (value)
-                value->IncRefCount();
-            m_pObject = value;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
 };
 class SkyObject {
 public:

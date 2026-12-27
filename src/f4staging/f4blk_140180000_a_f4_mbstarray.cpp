@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140180000_a_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x14018a600
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -12,13 +14,6 @@ namespace f4m_14018a600 {
 
 class BSTempEffect;
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>

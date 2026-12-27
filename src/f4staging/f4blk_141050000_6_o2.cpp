@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141050000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1410560a0
 namespace f4m_1410560a0 {
@@ -38,18 +40,6 @@ class EffectSetting : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<Actor>)
-// Holds the pointer only: the reference it stands for is dropped by the caller.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
 template <class T, class Manager>

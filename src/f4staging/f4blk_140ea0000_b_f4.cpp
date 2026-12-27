@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140ea0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140eab920
 namespace f4m_140eab920 {
@@ -82,20 +84,6 @@ class TESObjectREFR : public TESObjectREFRStorage, public ActorValueOwner {
     unsigned char remainingReferenceData[0x110 - 0x60];
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : value(nullptr) {}
-    ~NiPointer()
-    {
-        if (value)
-            value->DecRefCount();
-    }
-    T* operator->() const { return value; }
-
-private:
-    T* value;
-};
 
 enum FLY_STATE { kHovering = 2 };
 

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1411a0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1411a1de0
 namespace f4m_1411a1de0 {
@@ -206,12 +208,6 @@ public: virtual ~NiRefObject();virtual void DeleteThis();long m_uiRefCount;
 };
 class CombatObject : public NiRefObject {};
 class CombatTargetLocationSearch : public CombatObject {};
-template<class T> class NiPointer {
-public:
- T* pObject;
- NiPointer():pObject(0) {}
- ~NiPointer() { T* object=pObject;if(object) object->DecRefCount(); }
-};
 class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicyStandard {
 public:
  NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;

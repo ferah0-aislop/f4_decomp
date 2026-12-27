@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141c16430
 namespace f4m_141c16430 {
@@ -34,30 +35,6 @@ class NiControllerManager : public NiTimeController {};
 class NiInterpolator : public NiObject {};
 class NiBlendInterpolator : public NiInterpolator {};
 
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-    NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject) pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& r) {
-        T* pOld = m_pObject;
-        if (pOld != r.m_pObject) {
-            T* pNew = r.m_pObject;
-            if (pNew) pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-};
 
 template<class K, class V> struct BSTScatterTableEntry {
     K key;

@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x14001b430
 #pragma push_macro("g_vectorfConstants")
@@ -117,18 +118,6 @@ extern TES *DAT_145aa4288;
 // TESObjectREFR::FindReferenceFor3D (static; the kit header has no methods)
 extern TESObjectREFR *FUN_140408580(NiAVObject *apAVObjectIn);
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer(T *object) : ptr(object) {
-    if (ptr)
-      ptr->IncRefCount();
-  }
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-};
 
 // collision filter word: layer in the low bits, collision group in the high 16
 class CFilter {

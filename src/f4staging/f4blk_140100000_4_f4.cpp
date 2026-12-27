@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140100000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140104020
 namespace f4m_140104020 {
@@ -389,11 +391,6 @@ public:
     void* baseObject;                       // +0xe0
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* object;
-};
 
 struct SetCullMarkersMultiBoundFunctor_140104310 {
     void* form;
@@ -419,8 +416,8 @@ uint32_t TESObjectCELL::FUN_140104310(const SetCullMarkersMultiBoundFunctor_1401
     BSAutoLock<BSSpinLock> guard(lock);
     for (int64_t i = static_cast<int32_t>(count - 1); i >= 0; --i) {
         NiPointer<TESObjectREFR>& ref = refs[i];
-        if (ref.object && ref.object->AsActor() && ref.object->baseObject == a_functor.form) {
-            ref.object->AsActor()->SetFlag(a_functor.flag);
+        if (ref.m_pObject && ref.m_pObject->AsActor() && ref.m_pObject->baseObject == a_functor.form) {
+            ref.m_pObject->AsActor()->SetFlag(a_functor.flag);
         }
     }
     return 1;
@@ -431,11 +428,6 @@ uint32_t TESObjectCELL::FUN_140104310(const SetCullMarkersMultiBoundFunctor_1401
 namespace f4m_1401043f0 {
 class TESObjectREFR;
 
-template <class T>
-class NiPointer {
-public:
-    T* object;
-};
 
 namespace TESObjectREFR_Events {
     void SendInitScript(const NiPointer<TESObjectREFR>& a_ref);
@@ -456,7 +448,7 @@ uint32_t FUN_1401043f0(TESObjectCELL_1401043f0* a_cell)
 {
     BSAutoLock<BSSpinLock> guard(a_cell->lock);
     for (int64_t i = static_cast<int32_t>(a_cell->count - 1); i >= 0; --i) {
-        if (a_cell->refs[i].object) {
+        if (a_cell->refs[i].m_pObject) {
             TESObjectREFR_Events::SendInitScript(a_cell->refs[i]);
         }
     }

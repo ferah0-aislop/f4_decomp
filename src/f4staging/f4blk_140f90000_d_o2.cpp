@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140f9d070
 namespace f4m_140f9d070 {
@@ -385,27 +386,6 @@ private:
 
 class bhkPhysicsSystem : public NiObject {};
 
-template <class T> class NiPointer {
-public:
-    bool operator==(const NiPointer& other) const { return object == other.object; }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = object;
-        T* replacement = other.object;
-        if (previous != replacement) {
-            if (replacement)
-                replacement->IncRefCount();
-            object = replacement;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* object;
-};
 
 template <class K, class V> struct BSTSetKeyValuePolicy {
     K key;

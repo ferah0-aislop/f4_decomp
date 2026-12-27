@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141c50000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141c55020
 namespace f4m_141c55020 {
@@ -181,28 +183,6 @@ class NiExtraData : public NiObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_object; }
-
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_object;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_object = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* m_object;
-};
 
 class NiCloneMap
 {
@@ -1722,54 +1702,6 @@ public:
     uint32_t m_uiRefCount;
 };
 
-// The engine's counted pointer: a private stand-in. It releases its object through its own Release member.
-// src: PDB 1.10.155 (class name, member names, Acquire, Release and their parameter name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(NULL) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->IncRefCount();
-        }
-        return apObject;
-    }
-    void Release(T* apObject)
-    {
-        if (apObject)
-        {
-            apObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOld);
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct NiBSplineInterpolator;
 class NiBSplineData;

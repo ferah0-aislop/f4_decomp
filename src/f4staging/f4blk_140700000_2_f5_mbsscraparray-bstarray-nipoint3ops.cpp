@@ -15,6 +15,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "Actor.h"
+#include "NiPointer.h"
 
 // @f4 0x140702c70
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -36,29 +37,6 @@ class TESWorldSpace;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    T *old = m_pObject;
-    if (old)
-      old->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  T *operator->() const { return m_pObject; }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-};
 
 // The travel procedure tests the result of slot 90 and ignores the result of slot 249.
 struct ActorTravelVTable {

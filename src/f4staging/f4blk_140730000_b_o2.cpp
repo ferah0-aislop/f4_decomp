@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140730000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14073b2c0
 namespace f4m_14073b2c0 {
@@ -35,14 +37,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefrHandle;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() throw() {}
-    operator T*() const throw() { return m_pObject; }
-};
 
 struct BSHandleRefObject {
     void** m_vtable;

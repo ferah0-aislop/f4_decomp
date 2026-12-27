@@ -1,8 +1,10 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Actor.h"
 #include "AIProcess.h"
 #include "BSPointerHandle.h"
+#include "NiPointer.h"
 
 class BGSLocation;
 class BGSScene;
@@ -20,15 +22,6 @@ inline bool TestFlag(unsigned int auiFlags)
     return ((auiFlags >> Bit) & 1) != 0;
 }
 
-// src: PDB 1.10.155 (the counted pointer the pointer handle manager hands back)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-
-    T* m_pObject;   // 0x0
-};
 
 // src: reasoned (the dialogue target handle: built from the raw handle bits and copied by value)
 class DialogueHandle : public BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >

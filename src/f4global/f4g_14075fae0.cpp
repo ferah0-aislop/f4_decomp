@@ -5,51 +5,8 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <new>
+#include "NiPointer.h"
 
-// src: PC_PDB_2019 (NiPointer<T>); the engine's intrusive smart pointer
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    // Copies the pointer and counts the new reference. The game's copy writes the member twice, once before and once
-    // after the count: the same two stores show wherever it copy-constructs a NiPointer into memory, for example in
-    // BSTArray<NiPointer<BSMultiBoundAABB>>::AppendTo at 0x1407e30b0, which also reads the source pointer twice.
-    // Q14: the initializer's store is repeated after the count.
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSContainer
 {

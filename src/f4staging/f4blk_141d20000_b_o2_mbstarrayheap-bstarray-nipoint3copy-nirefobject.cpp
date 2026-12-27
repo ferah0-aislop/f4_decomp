@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -12,6 +13,7 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x141d2b550
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -83,15 +85,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the allocator base's members, its constructor, destructor, Deallocate and buffer accessors)
 class BSTAlignedHeapArrayAllocatorBase

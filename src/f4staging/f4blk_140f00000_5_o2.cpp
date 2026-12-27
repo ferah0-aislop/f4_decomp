@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140f00000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x140f05030
 namespace f4m_140f05030 {
@@ -16,7 +18,6 @@ class BSUntypedPointerHandle {
 
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface;
-template <class T> class NiPointer;
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -24,16 +25,6 @@ public:
     void GetSmartPointer(NiPointer<T>& result) const;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pointer(nullptr) {}
-
-    T* get() const { return pointer; }
-
-private:
-    T* pointer;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

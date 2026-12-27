@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include <float.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 class ActorEquipManager;
 class BGSEquipSlot;
@@ -23,28 +24,6 @@ class TESObjectCELL;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *object) {
-    if (m_pObject != object) {
-      T *old = m_pObject;
-      if (object)
-        object->IncRefCount();
-      m_pObject = object;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 enum SIT_SLEEP_STATE { SIT_SLEEP_NONE = 0, SIT_SLEEP_SITTING = 3, SIT_SLEEP_WAITING_FOR_GETUP = 7, SIT_SLEEP_COUNT = 9 };
 enum PACK_TARG_TYPE { PACK_TARG_OBJECT = 1 };

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140ca7020
 namespace f4m_140ca7020 {
@@ -959,28 +960,6 @@ class EquippedItemData : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& arPointer)
-    {
-        if (m_pObject != arPointer.m_pObject)
-        {
-            T* pOld = m_pObject;
-            T* pNew = arPointer.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (EquippedItem)
 class EquippedItem

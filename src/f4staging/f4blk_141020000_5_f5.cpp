@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141020000_5_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x141025c00
 namespace f4m_141025c00 {
@@ -68,13 +70,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
-// NiPointer: the engine's ref-counting smart pointer (not used here).
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class BGSWorldLocation, 24 bytes)
 class BGSWorldLocation

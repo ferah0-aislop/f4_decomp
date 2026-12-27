@@ -1,4 +1,5 @@
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
@@ -7,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include <math.h>
 #include <new>
+#include "NiPointer.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
@@ -25,12 +27,6 @@ public:
     volatile long refCount;
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 class HandleManager {};
 struct HandleEntry {

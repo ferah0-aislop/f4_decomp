@@ -1,13 +1,10 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
+#include "NiPointer.h"
 
 class NiNode;
 class BGSStaticCollection;
-template <class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB
 {

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141cc0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141cc1920
 namespace f4m_141cc1920 {
@@ -17,10 +19,6 @@ public:
 
 class NiAVObject;
 
-template <class T>
-class NiPointer {
-    T* object;
-};
 
 template <class T>
 class NiTMallocInterface;

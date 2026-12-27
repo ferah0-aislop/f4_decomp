@@ -1,4 +1,5 @@
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 
 #include "BSExtraData.h"
@@ -7,6 +8,7 @@
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140411410
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -63,26 +65,6 @@ private:
     BSReadWriteLock* lock_;
 };
 
-// src: PC_PDB_2019 0x14000ab60
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer(T* object = nullptr) : object_(object)
-    {
-        if (object_)
-            object_->IncRefCount();
-    }
-
-    void Release()
-    {
-        if (object_)
-            object_->DecRefCount();
-    }
-
-private:
-    T* object_;
-};
 
 class HandleManager;
 

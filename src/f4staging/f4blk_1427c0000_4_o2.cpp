@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1427c0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x1427c43c0
 namespace f4m_1427c43c0 {
@@ -257,26 +259,7 @@ struct MaterialTextureSet {
 };
 
 // Reference-counted pointer to a texture set.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* previous = pointer;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            pointer = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pointer; }
 
-    T* pointer;
-};
 
 struct Material {
     uint32_t format;

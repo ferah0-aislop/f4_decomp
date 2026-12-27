@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141240000_8_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141248500
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -41,16 +43,6 @@ public:
   void ToRotation(NiMatrix3 &rot) const;
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *operator->() const { return m_pObject; }
-};
 class NiUpdateData {
 public:
   NiUpdateData()

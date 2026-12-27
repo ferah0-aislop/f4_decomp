@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x14284b650
 namespace f4m_14284b650 {
@@ -22,21 +23,6 @@ public:
     }
 };
 
-template<class T>
-struct NiPointer {
-    T* pointer;
-    NiPointer(const NiPointer& other) : pointer(other.pointer) {
-        T* object = other.pointer;
-        if (object)
-            object->IncRefCount();
-        pointer = object;
-    }
-    ~NiPointer() {
-        T* object = pointer;
-        if (object)
-            object->DecRefCount();
-    }
-};
 
 class BSFlattenedBoneRef {
 public:
@@ -45,8 +31,8 @@ public:
     BSFlattenedBoneRef(const BSFlattenedBoneRef& other)
         : spBaseObj(other.spBaseObj), iBone(other.iBone)
     {
-        if (spBaseObj.pointer)
-            spBaseObj.pointer->IncRefCount();
+        if (spBaseObj.m_pObject)
+            spBaseObj.m_pObject->IncRefCount();
     }
 };
 

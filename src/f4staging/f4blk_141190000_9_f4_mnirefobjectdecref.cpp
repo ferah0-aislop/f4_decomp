@@ -5,6 +5,7 @@
 #include "AITimer.h"
 #include "Actor.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141199a10
 #pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
@@ -17,27 +18,6 @@ static inline bool inCover(const Actor &state) {
 static inline bool exitingCover(const ActorState *state) {
   return (state->nStance - 2u <= 3) && ((state->nGunState - 6u) & ~2u) == 0;
 }
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  T *operator->() const { return ptr; }
-  NiPointer &operator=(T *p) {
-    if (ptr != p) {
-      T *old = ptr;
-      if (p)
-        p->IncRefCount();
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
   unsigned state;
@@ -52,12 +32,12 @@ bool FUN_140023870(const ActorHandle &handle, NiPointer<Actor> &out) {
     HandleEntry &entry = DAT_1438cd030[index];
     out = static_cast<Actor *>(entry.object);
     if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-        (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+        (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
       out = 0;
     }
   } else
     out = 0;
-  return out.ptr != 0;
+  return out.m_pObject != 0;
 }
 
 // A by-value copy gives the selected handle its own storage.
@@ -79,7 +59,7 @@ struct ActorRef {
   explicit ActorRef(const ActorSource &source) {
     if (source.handle.id.iBits) {
       FUN_140023870(source.handle.id, held);
-      actor = held.ptr;
+      actor = held.m_pObject;
     } else {
       actor = source.direct;
     }
@@ -181,27 +161,27 @@ public:
 };
 // src: PC_PDB_2019 0x141199a10
 void CombatBehaviorSearchTakeCover::Update() {
-  if (spPath.ptr) {
+  if (spPath.m_pObject) {
     spPath->Update();
-    CombatPath *path = spPath.ptr;
+    CombatPath *path = spPath.m_pObject;
     if (path->eState == 6) {
       CombatBehaviorThread *thread = DAT_146a8c8f0;
       FUN_1410c7fd0(thread, true);
       FUN_1410c7be0(thread);
       return;
     }
-    if (spCoverSearchResult.ptr &&
+    if (spCoverSearchResult.m_pObject &&
         (path->eLastState == 1 || path->eLastState == 7) && !spPath->moving()) {
-      FUN_14100b600(spCoverSearchResult.ptr, spCoverLocation);
+      FUN_14100b600(spCoverSearchResult.m_pObject, spCoverLocation);
       spCoverSearchResult = 0;
       CombatEnterCoverPathController *cover =
-          new CombatEnterCoverPathController(spCoverLocation.ptr, DAT_142c4b1f4,
+          new CombatEnterCoverPathController(spCoverLocation.m_pObject, DAT_142c4b1f4,
                                              DAT_142c4b1f4, DAT_142c4b1f4,
                                              DAT_142c4b1f4);
       CombatDisableAimController *aim = new CombatDisableAimController(
           DAT_146a8c8f0->GetCombatController(), 6, 0x80000000);
       FUN_1410129d0(cover, aim);
-      FUN_1411da5e0(spPath.ptr, cover);
+      FUN_1411da5e0(spPath.m_pObject, cover);
       spPath->Repath();
     } else if (path->eState == 5) {
       float wait = FUN_141b12e50(DAT_143723f60, DAT_143723f78);

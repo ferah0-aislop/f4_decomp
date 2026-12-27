@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x14282a020
 namespace f4m_14282a020 {
@@ -46,23 +47,6 @@ public:
 class NiTexture : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer &operator=(const NiPointer &ptr) {
-        T *pOld = m_pObject;
-        T *pNew = ptr.m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-};
 
 class NiColorA {
 public:
@@ -261,14 +245,7 @@ namespace f4m_14282a320 {
 class NiTexture;
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h); only the read is needed here.
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return _ptr; }
 
-    T* _ptr;
-};
 
 // src: RTTI (BSLightingShaderMaterialLandscape); the members as F4SE 0.6.23 NiMaterials.h names them, at the offsets
 // this build uses (the landscape members sit 0x20 lower than F4SE's comments).
@@ -459,19 +436,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -529,12 +493,12 @@ class NiPointerAssign : public NiPointer<T>
 public:
 	NiPointerAssign& operator=(T* a_rhs)
 	{
-		if (this->m_object != a_rhs) {
+		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
 				_InterlockedIncrement(&a_rhs->m_refCount);
 			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
+			T* old = this->m_pObject;
+			this->m_pObject = a_rhs;
 			if (old) {
 				old->DecRefCount();
 			}
@@ -632,27 +596,7 @@ public:
 class NiTexture : public NiRefObject {};
 
 // Counted pointer.  src: Gamebryo naming
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = object;
-        T* replacement = other.object;
-        if (previous != replacement) {
-            if (replacement) {
-                replacement->IncRefCount();
-            }
-            object = replacement;
-            if (previous) {
-                previous->DecRefCount();
-            }
-        }
-        return *this;
-    }
 
-    T* object;
-};
 
 class BSShaderMaterial {
 public:
@@ -741,19 +685,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -811,12 +742,12 @@ class NiPointerAssign : public NiPointer<T>
 public:
 	NiPointerAssign& operator=(T* a_rhs)
 	{
-		if (this->m_object != a_rhs) {
+		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
 				_InterlockedIncrement(&a_rhs->m_refCount);
 			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
+			T* old = this->m_pObject;
+			this->m_pObject = a_rhs;
 			if (old) {
 				old->DecRefCount();
 			}
@@ -1191,19 +1122,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -1261,12 +1179,12 @@ class NiPointerAssign : public NiPointer<T>
 public:
 	NiPointerAssign& operator=(T* a_rhs)
 	{
-		if (this->m_object != a_rhs) {
+		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
 				_InterlockedIncrement(&a_rhs->m_refCount);
 			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
+			T* old = this->m_pObject;
+			this->m_pObject = a_rhs;
 			if (old) {
 				old->DecRefCount();
 			}
@@ -1481,17 +1399,7 @@ public:
 };
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h); only the read is needed here.
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const
-    {
-        return _ptr;
-    }
 
-    T* _ptr;
-};
 
 // src: RTTI (BSLightingShaderMaterialBase); spTextureSet as F4SE 0.6.23 NiMaterials.h names it
 class BSLightingShaderMaterialBase
@@ -1571,19 +1479,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -1641,12 +1536,12 @@ class NiPointerAssign : public NiPointer<T>
 public:
 	NiPointerAssign& operator=(T* a_rhs)
 	{
-		if (this->m_object != a_rhs) {
+		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
 				_InterlockedIncrement(&a_rhs->m_refCount);
 			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
+			T* old = this->m_pObject;
+			this->m_pObject = a_rhs;
 			if (old) {
 				old->DecRefCount();
 			}

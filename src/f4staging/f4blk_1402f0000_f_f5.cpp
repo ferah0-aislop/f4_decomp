@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <DirectXMath.h>
+#include "NiPointer.h"
 
 // @f4 0x1402ff8e0
 namespace f4m_1402ff8e0 {
@@ -99,45 +100,6 @@ public:
     unsigned int filter;   // the low 7 bits hold the collision layer
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0)
-    {
-        m_pObject = pObject;
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject)
-    {
-        T* pObject = ptr.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class __declspec(align(16)) NiPoint4
 {

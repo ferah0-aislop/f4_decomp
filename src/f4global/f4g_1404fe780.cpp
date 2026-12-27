@@ -1,8 +1,10 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x14008b660
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
@@ -18,13 +20,6 @@ public:
     ReferenceHandle GetContainerReferenceHandle() const throw(); // src: PC_PDB_2019 0x14008b660
 };
 
-// src: PC_PDB_2019 0x14000ab60
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject; // src: PDB 1.10.155
-};
 
 class HandleManager;
 

@@ -4,6 +4,7 @@
 
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -16,6 +17,7 @@
 #include "BSHandleRefObject.h"
 #include "OBJ_REFR.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 inline void* operator new(size_t, void* where) { return where; }
 inline void operator delete(void*, void*) {}
@@ -64,34 +66,6 @@ public:
     T* pPtr; // 0x0
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    operator bool() const { return m_pObject != 0; }
-    bool operator!() const { return m_pObject == 0; }
-
-    T* m_pObject; // 0x0
-};
 
 // Layout at PC_PDB_2019 offsets; methods bound in the shared symbol map.
 class BSReadWriteLock

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -14,6 +15,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include <type_traits>
+#include "NiPointer.h"
 
 // @f4 0x140a946c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -396,17 +398,6 @@ public:
     uint8_t unknown490[0x8];
 };
 
-// src: PDB 1.10.155 (member, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 // a .data global with no name in the shared map: the player (src: PDB 1.10.155)
 extern NiPointer<PlayerCharacter> DAT_145aa4388;

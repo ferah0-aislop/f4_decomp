@@ -1,9 +1,11 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <utility>
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_48.h"
 #include "BSNonReentrantSpinLock.h"
+#include "NiPointer.h"
 
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
@@ -46,11 +48,6 @@ enum MEM_CONTEXT {};
 enum IO_TASK_PRIORITY {};
 enum BS_TASK_STATE {};
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;   // 0x0
-};
 
 class IOTask {
 public:

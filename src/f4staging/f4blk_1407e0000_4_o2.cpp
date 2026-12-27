@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1407e4030
 namespace f4m_1407e4030 {
@@ -616,20 +617,7 @@ class NiAVObject : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
 struct NiAVObjectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -667,20 +655,7 @@ class TESWaterDisplacement : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>
 struct TESWaterDisplacementNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -718,20 +693,7 @@ class TESWaterNormals : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>
 struct TESWaterNormalsNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -769,20 +731,7 @@ class TESWaterReflections : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>
 struct TESWaterReflectionsNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {

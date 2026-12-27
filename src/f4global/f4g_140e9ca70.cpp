@@ -2,35 +2,9 @@
 #include "NiMatrix3.h"
 #include <float.h>
 #include "Actor.h"
+#include "NiPointer.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer &operator=(T *obj) {
-    T *old = m_pObject;
-    if (old != obj) {
-      if (obj)
-        obj->IncRefCount();
-      m_pObject = obj;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  NiPointer() : m_pObject(0) {}
-  void reset() {
-    if (m_pObject) {
-      NiPointer<T> previous;
-      previous.m_pObject = m_pObject;
-      m_pObject = 0;
-    }
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 struct HandleEntry {
   uint32_t iHandleEntryBits;
   NiPointer<BSHandleRefObject> spPointer;

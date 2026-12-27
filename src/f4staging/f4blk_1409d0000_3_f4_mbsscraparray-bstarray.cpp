@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1409d3100
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -136,24 +137,6 @@ public:
     virtual void SetAppCulled(bool abAppCulled);   // slot 45 (+0x168), src: modding community
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 namespace BGSMod
 {

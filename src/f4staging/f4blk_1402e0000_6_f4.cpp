@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1402e0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1402e61a0
 namespace f4m_1402e61a0 {
@@ -102,12 +104,6 @@ public:
 
 class NiNode;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB
 {
@@ -418,7 +414,6 @@ uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTr
 // @f4 0x1402e6910
 namespace f4m_1402e6910 {
 class NiNode;
-template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
 public:
     const char* data;

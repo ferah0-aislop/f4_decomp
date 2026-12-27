@@ -1,4 +1,5 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSReadWriteLock.h"
@@ -10,6 +11,7 @@
 #include "Actor.h"
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
+#include "NiPointer.h"
 
 class NiAVObject;
 class TESActorBase;
@@ -114,15 +116,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 bool FUN_14000ac90(const ReferenceHandle& arHandle, NiPointer<TESObjectREFR>& arSmartPointer);   // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer

@@ -4,36 +4,10 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x1411519f0
 namespace f4m_1411519f0 {
-template <class T> class NiPointer {
-public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-    void reset() {
-        if (ptr) {
-            NiPointer previous;
-            previous.ptr = ptr;
-            ptr = 0;
-        }
-    }
-    NiPointer &operator=(T *p) {
-        if (ptr != p) {
-            T *old = ptr;
-            if (p)
-                p->IncRefCount();
-            ptr = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
     unsigned state;
@@ -48,12 +22,12 @@ template <class T, class Handle> static __forceinline bool ResolveHandle(const H
         HandleEntry &entry = DAT_1438cd030[index];
         out = static_cast<T *>(entry.object);
         if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-            (out.ptr->m_uiRefCount >> 11) != index) {
+            (out.m_pObject->m_uiRefCount >> 11) != index) {
             out = 0;
         }
     } else
         out.reset();
-    return out.ptr != 0;
+    return out.m_pObject != 0;
 }
 // @f4-second-body 0x140023870
 bool FUN_140023870(const ActorHandle &handle, NiPointer<Actor> &out) {
@@ -76,7 +50,7 @@ struct ActorRef {
     explicit ActorRef(const ActorSource &source) {
         if (source.handle.iBits) {
             FUN_140023870(source.handle, held);
-            actor = held.ptr;
+            actor = held.m_pObject;
         } else {
             actor = source.direct;
         }
@@ -160,13 +134,13 @@ void CombatBehaviorPerchAttack::Update() {
     CombatController *state = DAT_146a8c8f0->pController->pCombatController;
     ActorRef spattacker(ActorSource(state->spCachedAttacker, state->hAttacker));
     if (!WaitTimer.active()) {
-        if (spPath.ptr) {
-            spPath.ptr->Update();
-            if (spPath.ptr->failed()) {
+        if (spPath.m_pObject) {
+            spPath.m_pObject->Update();
+            if (spPath.m_pObject->failed()) {
                 CombatBehaviorThread *thread = DAT_146a8c8f0;
                 thread->SetFailed(true);
                 thread->Ascend();
-            } else if (!spPath.ptr->running())
+            } else if (!spPath.m_pObject->running())
                 spPath = 0;
         } else {
             unsigned flyState = spattacker.actor->nFlyState;
@@ -181,7 +155,7 @@ void CombatBehaviorPerchAttack::Update() {
         }
     }
     if (CheckTargetTimer.active() && CheckTargetTimer.elapsed()) {
-        if (spPath.ptr || WaitTimer.active()) {
+        if (spPath.m_pObject || WaitTimer.active()) {
             state = DAT_146a8c8f0->pController->pCombatController;
             ActorRef sptarget(ActorSource(state->spCachedTarget, state->hTarget));
             ReferenceHandle handle;
@@ -189,7 +163,7 @@ void CombatBehaviorPerchAttack::Update() {
             const ReferenceHandle *occupied = FUN_140e75370(process, &handle);
             NiPointer<TESObjectREFR> spperch;
             FUN_14000ac90(*occupied, spperch);
-            if (spperch.ptr && !CheckTargetAngle(spperch.ptr, sptarget.actor)) {
+            if (spperch.m_pObject && !CheckTargetAngle(spperch.m_pObject, sptarget.actor)) {
                 if (WaitTimer.active())
                     WaitTimer.fTargetTime = -1.0f;
                 else

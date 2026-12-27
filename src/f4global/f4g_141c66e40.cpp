@@ -1,15 +1,16 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 class NiAVObject;
 class NiNode;
 class NiQuaternion;
 class NiColorA;
 class NiParticleInfo;
-template<class T> class NiPointer { T* m_pObject; };
 template<class T> class NiTNewInterface;
 template<class T> class NiTMallocInterface;
 

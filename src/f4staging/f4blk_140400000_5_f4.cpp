@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140400000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140405c60
 namespace f4m_140405c60 {
@@ -119,36 +121,6 @@ public:
 
 class Actor : public TESObjectREFR {};
 
-template <class T> class NiPointer {
-public:
-  NiPointer() throw() : pObject(0) {}
-  ~NiPointer() throw() {
-    if (pObject) {
-      pObject->DecRefCount();
-    }
-  }
-  void Set(T *apValue) throw() {
-    T *pOld = pObject;
-    if (pOld != apValue) {
-      if (apValue) {
-        apValue->IncRefCount();
-      }
-      pObject = apValue;
-      if (pOld) {
-        pOld->DecRefCount();
-      }
-    }
-  }
-  NiPointer(const NiPointer &arRhs) throw() : pObject(arRhs.pObject) {
-    if (pObject) {
-      pObject->IncRefCount();
-    }
-  }
-  operator T *() const { return pObject; }
-  T *operator->() const { return pObject; }
-
-  T *pObject;
-};
 
 struct HandleEntry {
   unsigned int uiState;
@@ -170,12 +142,12 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(rEntry.pObject));
       if (!(rEntry.uiState & 0x4000000) ||
           ((rEntry.uiState ^ uiValue) & 0x3e00000) != 0 ||
-          (static_cast<unsigned int>(spSmartPointerOut.pObject->refCount) >>
+          (static_cast<unsigned int>(spSmartPointerOut.m_pObject->refCount) >>
            11) != uiIndex) {
         spSmartPointerOut.Set(0);
       }
     }
-    return spSmartPointerOut.pObject != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 };
 

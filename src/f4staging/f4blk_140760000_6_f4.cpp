@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140760000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140766650
 namespace f4m_140766650 {
@@ -118,12 +120,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BSNavmeshObstacleData {
 public:

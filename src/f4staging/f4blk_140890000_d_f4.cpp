@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140890000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -15,6 +16,7 @@
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x14089d3b0
 namespace f4m_14089d3b0 {
@@ -380,13 +382,6 @@ class BSPointerHandle : public Handle
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

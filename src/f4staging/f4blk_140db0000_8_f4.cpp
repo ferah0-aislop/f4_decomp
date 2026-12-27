@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x140db80d0
 namespace f4m_140db80d0 {
@@ -194,28 +195,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* object) : m_pObject(object)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* m_pObject;
-};
 
 // Opaque sub-object at offset 0x48 of a reference.
 struct UnkRefSubObject48

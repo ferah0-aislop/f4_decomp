@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14039f810
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -59,23 +60,6 @@ extern SettingT<INISettingCollection> iQuadBorderR;
 extern SettingT<INISettingCollection> iQuadBorderG;
 extern SettingT<INISettingCollection> iQuadBorderB;
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer(T *p) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-  ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  NiPointer &operator=(T *p) {
-    T *old = m_pObject;
-    if (old != p) {
-      if (p) p->IncRefCount();
-      m_pObject = p;
-      if (old) old->DecRefCount();
-    }
-    return *this;
-  }
-};
 
 // Stand-in hierarchy: only the virtual slots and fields this function touches are named.
 class NiObject : public NiRefObject {

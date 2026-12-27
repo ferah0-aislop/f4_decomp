@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142830000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x142831030
 namespace f4m_142831030 {
@@ -110,19 +112,6 @@ class BSTriShape : public NiRefObject
 {
 };
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSDistantObjectInstanceRenderer)
 class BSDistantObjectInstanceRenderer
@@ -249,16 +238,6 @@ public:
 
 class BSTriShape : public NiRefObject {};
 
-template<class T>
-class NiPointer {
-    T* m_pObject;
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

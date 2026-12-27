@@ -1,4 +1,5 @@
 // src: PC_PDB_2019 0x14018cbb0
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "CHUNK_ID.h"
@@ -7,6 +8,7 @@
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 namespace BGSMod { namespace Template {
     class Items;
@@ -204,26 +206,6 @@ public:
     void RemoveReference(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, PROCESS_TYPE aeType);   // 0x140f03950
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;   // 0x0
-};
 
 extern TESObjectCELL* DAT_1458d3070;   // the cell being searched for an unloaded reference
 extern TESWorldSpace* DAT_1458d3078;   // the worldspace being searched for an unloaded reference

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140720000_f_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x14072f230
 namespace f4m_14072f230 {
@@ -93,26 +95,6 @@ public:
   virtual void *IsSwitchNode();
   virtual BSFadeNode *IsFadeNode();
   NiObject *Clone(NiCloningProcess &);
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  void Set(T *value) {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-  T *operator->() const { return m_pObject; }
 };
 class NiAVObject : public NiObject {
 public:

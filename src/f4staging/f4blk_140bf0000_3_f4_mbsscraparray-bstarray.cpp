@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <intrin.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x140bf3d80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -24,8 +25,6 @@ public:
     unsigned int uiBits;
 };
 
-template <class T>
-class NiPointer;
 
 template <class T, class THandle>
 class BSPointerHandle : public THandle
@@ -313,43 +312,6 @@ public:
     Inventory* pExtra;                // 0x100
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) { }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer& operator=(const NiPointer& arOther) { return Assign(arOther.m_pObject); }
-    NiPointer& operator=(T* apObject) { return Assign(apObject); }
-    NiPointer& Assign(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 

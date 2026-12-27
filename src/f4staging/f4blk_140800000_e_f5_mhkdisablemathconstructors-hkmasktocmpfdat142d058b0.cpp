@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_MASKTOCMP_F DAT_142d058b0
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
@@ -9,6 +10,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "NiPointer.h"
 extern "C" { extern __declspec(align(16)) const int DAT_142d058b0[16*4]; }
 
 // @f4 0x14080e110
@@ -69,23 +71,6 @@ public:
     }
 };
 
-template<class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* const& apObject) {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     enum {

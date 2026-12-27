@@ -9,6 +9,7 @@
 #include "NiPoint2.h"
 #include "AITimer.h"
 #include "Actor.h"
+#include "NiPointer.h"
 
 // @f4 0x140ff3d40
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -20,33 +21,6 @@ namespace f4m_140ff3d40 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
-template <class T> class NiPointer {
-public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-    void reset() {
-        if (ptr) {
-            NiPointer previous;
-            previous.ptr = ptr;
-            ptr = 0;
-        }
-    }
-    NiPointer &operator=(T *p) {
-        if (ptr != p) {
-            T *old = ptr;
-            if (p)
-                p->IncRefCount();
-            ptr = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
     unsigned state;
@@ -62,12 +36,12 @@ bool FUN_140023870(const ActorHandle &handle, NiPointer<Actor> &out) {
         HandleEntry &entry = DAT_1438cd030[index];
         out = static_cast<Actor *>(entry.object);
         if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-            (out.ptr->m_uiRefCount >> 11) != index) {
+            (out.m_pObject->m_uiRefCount >> 11) != index) {
             out = 0;
         }
     } else
         out.reset();
-    return out.ptr != 0;
+    return out.m_pObject != 0;
 }
 extern const ActorHandle DAT_1438cce04;
 
@@ -84,7 +58,7 @@ struct ActorRef {
     explicit ActorRef(const ActorSource &source) {
         if (source.handle.iBits) {
             FUN_140023870(source.handle, held);
-            actor = held.ptr;
+            actor = held.m_pObject;
         } else {
             actor = source.direct;
         }
@@ -142,7 +116,7 @@ public:
     CombatTargetPtrProxy GetTarget() const;
     ActorSource GetAttacker() const {
         return pCombatController
-                   ? ActorSource(pCombatController->spCachedAttacker.ptr, pCombatController->hAttacker)
+                   ? ActorSource(pCombatController->spCachedAttacker.m_pObject, pCombatController->hAttacker)
                    : ActorSource();
     }
 };

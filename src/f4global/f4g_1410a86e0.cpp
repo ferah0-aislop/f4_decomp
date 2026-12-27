@@ -1,11 +1,13 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSReadWriteLock.h"
 #include "ActorValueOwner.h"
+#include "NiPointer.h"
 
 namespace BSContainer
 {
@@ -350,19 +352,6 @@ public:
     float fPriority;   // 0x34
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSScrapArrayAllocator;
 

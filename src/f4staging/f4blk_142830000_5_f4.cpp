@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142830000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <functional>
+#include "NiPointer.h"
 
 // @f4 0x1428350f0
 namespace f4m_1428350f0 {
@@ -30,24 +32,6 @@ public:
   NiObject *Clone(NiCloningProcess &kCloning) throw();
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() throw() : m_pObject(0) {}
-  NiPointer &operator=(T *pObject) throw() {
-    T *previous = m_pObject;
-    if (previous != pObject) {
-      if (pObject)
-        pObject->IncRefCount();
-      m_pObject = pObject;
-      if (previous)
-        previous->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const throw() { return m_pObject; }
-  T *operator->() const throw() { return m_pObject; }
-};
 
 class BSShaderProperty : public NiObject {
 public:

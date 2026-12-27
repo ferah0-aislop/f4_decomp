@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x1406a4750
 namespace f4m_1406a4750 {
@@ -590,54 +591,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = 0) : m_pObject(object)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = m_pObject;
-        if (previous != other.m_pObject) {
-            T* object = other.m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_pObject;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>

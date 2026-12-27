@@ -6,6 +6,7 @@
 #include "Scaleform_GFx_Value.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "NiPointer.h"
 
 extern TESObjectREFR* DAT_145aa4388;
 
@@ -13,57 +14,6 @@ void FUN_141b10d00(BSTArrayBase* base);
 void FUN_141b10fc0(BSTArrayBase* base);
 void FUN_141b11250(BSTArrayHeapAllocator* allocator);
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
-            m_pObject = apObject;
-            if (pOld)
-            {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct HandleEntry_14000ab60
 {

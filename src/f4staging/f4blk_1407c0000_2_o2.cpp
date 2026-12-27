@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1407c0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1407c2140
 namespace f4m_1407c2140 {
@@ -945,23 +947,6 @@ public:
         if (_InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
-};
-template <class T>
-class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer &operator=(T *a) {
-        if (m_pObject != a) {
-            T *old = m_pObject;
-            if (a)
-                a->IncRefCount();
-            m_pObject = a;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T *operator->() const { return m_pObject; }
 };
 class BSGeometry : public NiRefObject {
 public:

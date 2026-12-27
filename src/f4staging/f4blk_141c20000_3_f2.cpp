@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141c20000_3_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x141c23160
 namespace f4m_141c23160 {
@@ -60,17 +62,6 @@ private:
     unsigned char m_ucKeySize;
 };
 
-// src: PDB 1.10.155 (member)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member, GetBit)
 template <class T, class Owner>

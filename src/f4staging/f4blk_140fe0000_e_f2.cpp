@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140fe0000_e_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140fee850
 namespace f4m_140fee850 {
@@ -122,18 +124,6 @@ public:
 class Projectile : public TESObjectREFR {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    void Release() {
-        if (m_pObject) {
-            m_pObject->handleRef.DecRefCount();
-        }
-    }
-
-    T* m_pObject;
-};
 
 struct HandleEntry {
     uint32_t uiFlags;

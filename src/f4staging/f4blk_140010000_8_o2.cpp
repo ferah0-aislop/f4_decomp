@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140010000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include <stdlib.h>
 #include <type_traits>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140018010
 namespace f4m_140018010 {
@@ -505,11 +507,6 @@ public:
 // src: PC_PDB_2019 (smart pointer types)
 struct BSTSmartPointerIntrusiveRefCount;
 
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-};
 
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -801,7 +798,7 @@ void BGSProcedureRangeExecState::InitLoadGame(BGSLoadFormBuffer*)
 
     NiPointer<Actor> spactor = {0};
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
-    if (Actor* actor = spactor.ptr) {
+    if (Actor* actor = spactor.m_pObject) {
         actor->movementUpdateRequests.RegisterSink(this);
         actor->DecRefCount();
     }

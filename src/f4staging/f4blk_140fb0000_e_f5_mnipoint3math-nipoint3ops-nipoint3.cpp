@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "Actor.h"
+#include "NiPointer.h"
 
 // @f4 0x140fbe300
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -104,29 +105,6 @@ public:
     T* pPtr;   // 0x0
 };
 
-// src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject != nullptr)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld != nullptr)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arOther) { return operator=(arOther.m_pObject); }
-
-    T* m_pObject;   // 0x0
-};
 
 // src: PDB 1.10.155
 class BGSObjectInstance

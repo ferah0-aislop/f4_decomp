@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140bf0000_7_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x140bf7630
 namespace f4m_140bf7630 {
@@ -31,24 +33,6 @@ public:
   NiNode(unsigned);
   static void *operator new(size_t size) {
     return MemoryManager::Instance().Allocate(size, 16, true);
-  }
-};
-template <class T> struct NiPointer {
-  T *p;
-  NiPointer() : p(0) {}
-  ~NiPointer() {
-    if (p)
-      p->DecRefCount();
-  }
-  void Set(T *next) {
-    T *old = p;
-    if (old != next) {
-      if (next)
-        next->IncRefCount();
-      p = next;
-      if (old)
-        old->DecRefCount();
-    }
   }
 };
 class SimpleAnimationGraphManagerHolder {
@@ -161,7 +145,7 @@ WorkshopMenuGeometry::WorkshopMenuGeometry() {
     FUN_140ae6350(renderer, 0, "Materials\\Interface\\ModMenuShadow.BGEM");
     renderer->iCustomRenderTarget = 37;
     renderer->iCustomSwapTarget = -1;
-    FUN_140ae6480(renderer, spDisplay3DRoot.p);
+    FUN_140ae6480(renderer, spDisplay3DRoot.m_pObject);
     ModelArgs dbArgs;
     float ratio = static_cast<float>(DAT_146541f68) / DAT_146541f6c;
     if (!(fabsf(1.6f - ratio) > 0.0001f))
@@ -170,12 +154,12 @@ WorkshopMenuGeometry::WorkshopMenuGeometry() {
     else
       FUN_141c8e0c0("Interface/WorkshopMenu/WorkshopMenuGlass.nif", &spdbGlass,
                     &dbArgs);
-    FUN_140ae5ec0(renderer, spdbGlass.p->IsFadeNode());
-    spdbGlass.p->SetTranslate(0, DAT_143783698, 0);
+    FUN_140ae5ec0(renderer, spdbGlass.m_pObject->IsFadeNode());
+    spdbGlass.m_pObject->SetTranslate(0, DAT_143783698, 0);
     NiUpdateData updateData;
-    FUN_141ba3be0(spdbGlass.p, updateData);
-    if (spdbGlass.p)
-      FUN_1408218e0(this, *spdbGlass.p, 3);
+    FUN_141ba3be0(spdbGlass.m_pObject, updateData);
+    if (spdbGlass.m_pObject)
+      FUN_1408218e0(this, *spdbGlass.m_pObject, 3);
   }
 }
 }   // namespace f4m_140bf7630

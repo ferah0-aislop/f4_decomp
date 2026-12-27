@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141cf0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141cfa100
 namespace f4m_141cfa100 {
@@ -673,15 +675,6 @@ protected:
     unsigned int m_uiRefCount;
 };
 
-// src: PDB 1.10.155 (the smart pointer's member and its conversion)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member, GetNext); a private stand-in until include/ has it
 class NiTimeController : public NiObject
@@ -951,19 +944,6 @@ void FUN_141cfac30(SortedRange* range, void* items, unsigned int low, unsigned i
 namespace f4m_141cfacc0 {
 // FUN_141cfacc0: removes NiAVObject pointers that nothing else holds or that are hidden, from a BSTArray of them.
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject {
 public:

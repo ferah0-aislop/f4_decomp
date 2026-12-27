@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned int auiValue, unsigned int auiStart);
@@ -257,24 +258,6 @@ public:
     LOADED_REF_DATA* pLoadedData;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject) : m_pObject(apObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESWorldSpace {
 public:

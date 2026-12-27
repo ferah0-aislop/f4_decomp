@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1401e0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1401e8040
 namespace f4m_1401e8040 {
@@ -128,27 +130,6 @@ public:
     uint64_t uiUnknown580, uiUnknown588;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 extern NiPointer<BSShaderAccumulator> DAT_1458df5b8; // spAccumulator
 
@@ -262,13 +243,6 @@ extern MemoryManager DAT_1438cc980;
 extern unsigned DAT_1438cce00;
 extern void FUN_141b0f450(char *apInstanceBuffer, unsigned int *apuiInitFence);
 
-template <class T>
-class NiPointer {
-public:
-    operator T *() const { return pObject; }
-    T *operator->() const { return pObject; }
-    T *pObject;
-};
 
 template <class T, unsigned N>
 class BSTSmallArray {

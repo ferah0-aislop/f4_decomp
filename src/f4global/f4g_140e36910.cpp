@@ -13,6 +13,7 @@
 #include "NiPoint3A.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 class Actor;
 class AIProcess;
@@ -45,40 +46,6 @@ template <class T, class Base> inline BSPointerHandle<T, Base>::BSPointerHandle(
     this->iBits = DAT_1438cce04;
 }
 
-template <class T> class NiPointer
-{
-  public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(get()); }
-    static void Release(T* object)
-    {
-        if (object)
-            object->DecRefCount();
-    }
-    static void Acquire(T* object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-    bool operator!() const { return get() == 0; }
-    T& operator*() const { return *get(); }
-    NiPointer& operator=(T* apObject)
-    {
-        if (get() != apObject)
-        {
-            T* pOld = get();
-            Acquire(apObject);
-            m_pObject = apObject;
-            Release(pOld);
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& aRhs) { return *this = aRhs.get(); }
-    operator T*() const { return get(); }
-    T* operator->() const { return get(); }
-    T* get() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class Handle> class BSPointerHandleManager
 {

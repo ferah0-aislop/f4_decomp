@@ -2,6 +2,7 @@
 #include "NiRefObject.h"
 #include "OBJ_REFR.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 class NiAVObject;
 class TESObjectCELL;
@@ -25,26 +26,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiTimeController;
 

@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x141cd5090
 namespace f4m_141cd5090 {
@@ -94,18 +95,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class NiExtraData : public NiRefObject
 {

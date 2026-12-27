@@ -6,45 +6,13 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "BSPointerHandle.h"
+#include "NiPointer.h"
 
 // @f4 0x1405fbd70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_1405fbd70 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x1405fbd70
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    NiPointer(const NiPointer& arRhs) : m_pObject(arRhs.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(const NiPointer& arRhs)
-    {
-        if (m_pObject != arRhs.m_pObject) {
-            T* pOldObject = m_pObject;
-            if (arRhs.m_pObject) arRhs.m_pObject->IncRefCount();
-            m_pObject = arRhs.m_pObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOldObject = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 class HandleManager {
 public:
     struct HandleEntry {

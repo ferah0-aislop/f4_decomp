@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141040000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141047240
 namespace f4m_141047240 {
@@ -558,11 +560,6 @@ public:
 
 class CombatInventoryItem;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 template <class T, class Functor, class Allocator, class Value>
 __forceinline unsigned int FindFirstGreaterEqualSortedImpl(const BSTArray<T, Allocator>& arArray,
@@ -675,7 +672,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
 
 
 class CombatInventoryItem;
-template<class T> class NiPointer { public: T* ptr; };
 typedef NiPointer<CombatInventoryItem> SearchKey;
 typedef int (*CompareKeys)(const SearchKey&, const SearchKey&);
 template <> unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArrayHeapAllocator, SearchKey>(

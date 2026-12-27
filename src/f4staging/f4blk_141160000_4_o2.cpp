@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141160000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <float.h>
 #include <new>
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x141164010
 namespace f4m_141164010 {
@@ -783,7 +785,6 @@ public:
     BGSObjectInstance(TESForm* object=0,TBO_InstanceData* data=0);
 };
 class BGSEquipIndex {public:unsigned int uiIndex;BGSEquipIndex():uiIndex(~0u) {}};
-template<class T> class NiPointer {T* ptr;public:NiPointer():ptr(0) {}};
 class CombatAttackData;
 class CombatMeleeAimController;
 class CombatBehaviorContextMelee:public CombatBehaviorContext<CombatBehaviorContextMelee> {

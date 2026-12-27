@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "NiTransform.h"
 #include "NiPoint4.h"
+#include "NiPointer.h"
 
 // @f4 0x1401c15b0
 namespace f4m_1401c15b0 {
@@ -463,35 +464,6 @@ public:
   virtual void ObjectSlot037();
   virtual void ObjectSlot038();
   virtual void ObjectSlot039();
-};
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *apObject) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      T *pOld = m_pObject;
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  bool operator!=(const NiPointer &aRhs) const {
-    return m_pObject != aRhs.m_pObject;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
 };
 
 class NiObjectNET : public NiObject {

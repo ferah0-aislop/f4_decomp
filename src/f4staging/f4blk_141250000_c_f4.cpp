@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141250000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x14125c670
 namespace f4m_14125c670 {
@@ -191,10 +193,6 @@ struct RefHandle {
 struct DoorTeleportData {
     TESObjectCELL* pTransitionCell;
     RefHandle hLinkedDoor;
-};
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
 };
 extern "C" bool FUN_14000ac90(const RefHandle*, NiPointer<TESObjectREFR>&);
 

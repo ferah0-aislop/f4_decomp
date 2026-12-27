@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140ab0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <stdlib.h>
+#include "NiPointer.h"
 
 // @f4 0x140ab8390
 namespace f4m_140ab8390 {
@@ -134,16 +136,6 @@ public:
     Handle Handle;    // 00
 };
 
-// src: modding community (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer();
-
-    T* m_pObject;    // 00
-};
 
 class HandleManager;
 

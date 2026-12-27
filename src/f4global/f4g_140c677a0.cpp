@@ -1,3 +1,5 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#include "NiPointer.h"
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F DAT_142d2ffd0
@@ -41,29 +43,6 @@ public:
     return (*reinterpret_cast<Call *const *>(this))[195](this);
   }
 };
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
-  NiPointer(const NiPointer &o) throw() : ptr(o.ptr) {
-    if (ptr)
-      ptr->IncRefCount();
-  }
-  ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-};
 
 // One slot of the handle manager's table.
 struct HandleEntry {
@@ -91,13 +70,13 @@ public:
       spSmartPointerOut.Set(static_cast<TESObjectREFR *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) !=
               index) {
         aHandle.iBits = 0;
         spSmartPointerOut.Set(0);
       }
     }
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -268,8 +247,8 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
       BSPointerHandleManagerInterface<
           TESObjectREFR, HandleManager>::GetSmartPointer(spcmd.ptr->hTarget,
                                                          sptarget);
-      if (sptarget.ptr && !static_cast<RefEx *>(sptarget.ptr)->IsDead(false))
-        data.pHomingTarget = sptarget.ptr;
+      if (sptarget.m_pObject && !static_cast<RefEx *>(sptarget.m_pObject)->IsDead(false))
+        data.pHomingTarget = sptarget.m_pObject;
     }
   }
   if (apPickData) {
@@ -306,9 +285,9 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
         FUN_140fe38f0(DAT_1458e2a30, &spprojectile);
     }
   }
-  if (spprojectile.ptr && spprojectile.ptr->IsMine() && apPickData &&
+  if (spprojectile.m_pObject && spprojectile.m_pObject->IsMine() && apPickData &&
       !apPickData->bPickFailed) {
-    BGSMaterialType *material = FUN_140fd1d60(spprojectile.ptr, 0, arOrigin,
+    BGSMaterialType *material = FUN_140fd1d60(spprojectile.m_pObject, 0, arOrigin,
                                               apPickData->npResult, 0, -1);
     unsigned id = material ? material->materialID : 0;
     const hkVector4f &normal = apPickData->npResult.normal;
@@ -319,10 +298,10 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
     ptnormal.y = ny * DAT_143786ff8;
     float nz = normal.getComponent(2).getReal();
     ptnormal.z = nz * DAT_143786ff8;
-    Projectile *projectile = spprojectile.ptr;
+    Projectile *projectile = spprojectile.m_pObject;
     if (projectile)
       FUN_140fd1030(projectile, arOrigin, ptnormal, id, true, 0,
                     projectile->GetDecalGroup(), true, 0);
   }
-  return spprojectile.ptr != 0;
+  return spprojectile.m_pObject != 0;
 }

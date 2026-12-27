@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140f50000_d_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140f5d220
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -33,11 +35,6 @@ struct ActorHandle {
     ActorHandle() : iBits(0) {}
 };
 
-template <class T>
-struct NiPointer {
-    T* ptr;
-    NiPointer() : ptr(0) {}
-};
 
 struct ActorKnowledgeLock {
     uint32_t owningThread;

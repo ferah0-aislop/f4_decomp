@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1401c0000_6_f4_mbsuntypedpointerhandle.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1401c6740
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -16,13 +18,6 @@ class NiAVObject;
 class TESEffectShader;
 class TESObjectREFR;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
 
 template <class T, class M>
 class BSPointerHandleManagerInterface

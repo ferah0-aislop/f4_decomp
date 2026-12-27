@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <stdint.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x141bbf050
 namespace f4m_141bbf050 {
@@ -13,30 +14,6 @@ namespace f4m_141bbf050 {
 // src: PC_PDB_2019 0x141bbf050
 // src: New Vegas twin NiTLargeArray::SetAt (fnv_decomp gamebryo2.2/corelibs/nimain/nistream.cpp), CC0
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(const NiPointer& arPtr)
-	{
-		T* pNew = arPtr.m_pObject;
-		T* pOld = m_pObject;
-		if (pOld != pNew)
-		{
-			if (pNew)
-				pNew->IncRefCount();
-			m_pObject = pNew;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-	bool operator!=(const NiPointer& arPtr) const { return m_pObject != arPtr.m_pObject; }
-	T* m_pObject;
-};
 
 template <class T>
 class NiTNewInterface

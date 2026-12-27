@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140be0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140bea0e0
 namespace f4m_140bea0e0 {
@@ -245,12 +247,7 @@ class TESObjectREFR;
 extern const BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
 // A counted pointer of the engine's scene objects.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = 0) : object(object) {}
-    T* object;
-};
+
 class NiNode;
 
 // The counting policy of a counted pointer.  src: PC_PDB_2019 (class name)
@@ -872,16 +869,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-// src: PDB 1.10.155 (member, the conversion, operator->)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141100000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x141105090
 namespace f4m_141105090 {
@@ -1500,16 +1502,6 @@ public:
     void DecRefCount(){if(_InterlockedDecrement(&m_refCount)==0)DeleteThis();}
 };
 class CombatInventoryItem:public CombatFormObject {};
-template<class T> class NiPointer {
-public:
-    T* ptr;
-    NiPointer():ptr(0) {}
-    NiPointer& operator=(T* value) {
-        T* old=ptr;
-        if(old!=value){if(value)value->IncRefCount();ptr=value;if(old)old->DecRefCount();}
-        return *this;
-    }
-};
 class CombatEquipment {public:CombatInventoryItem* GetItem(unsigned short slots) const;};
 class CombatInventory {
 public:

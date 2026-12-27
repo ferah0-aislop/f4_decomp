@@ -6,32 +6,13 @@
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "NiPointer.h"
 
 // @f4 0x1404877b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace f4m_1404877b0 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(nullptr) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *object) {
-    if (m_pObject != object) {
-      T *old = m_pObject;
-      if (object)
-        object->IncRefCount();
-      m_pObject = object;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  T *m_pObject;
-};
 
 struct HandleEntry {
   unsigned iHandleEntryBits;

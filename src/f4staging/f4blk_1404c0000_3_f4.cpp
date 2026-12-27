@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1404c0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x1404c3470
 namespace f4m_1404c3470 {
@@ -75,28 +77,7 @@ public:
 };
 
 // A reference-counted pointer.  src: PC_PDB_2019
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pointer)
-    {
-        T* previous = object;
-        if (previous != pointer) {
-            if (pointer) {
-                pointer->IncRefCount();
-            }
-            object = pointer;
-            if (previous) {
-                previous->DecRefCount();
-            }
-        }
-        return *this;
-    }
 
-    operator T*() const { return object; }
-
-    T* object;
-};
 
 // A scene graph node.  src: PC_PDB_2019 (class name)
 class NiAVObject : public NiRefObject {

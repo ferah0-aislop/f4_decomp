@@ -2,8 +2,10 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141290a50
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -23,7 +25,6 @@ class NiAVObject;
 
 namespace BGSCreatedObjectManager { struct BSTCreatedObjectSmartPointerPolicy; }
 template<class T, class Policy> struct BSTSmartPointer { T* ptr; };
-template<class T> struct NiPointer { T* ptr; };
 class NiPoint2 {
 public:
     float x, y;

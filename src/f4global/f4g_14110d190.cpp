@@ -1,3 +1,5 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#include "NiPointer.h"
 namespace BSCRC32 {void GenerateCRC(unsigned int&,unsigned int,unsigned int);}
 extern unsigned char DAT_1437d2868;
 template<class K,class V> struct BSTScatterTableDefaultKVStorage {K Key;V Value;};
@@ -137,7 +139,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle { NiPoint3 Location; };
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public: BSFastNavmeshTriLocation Goal; };
 class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};
 class CombatAimController;class Actor;
-template<class T>class NiPointer {public:T* pObject;NiPointer():pObject(0){}};
 class CombatRange {public:float fMinRange,fMaxRange;CombatRange():fMinRange(0),fMaxRange(0){}};
 class CombatPathingGoalPolicyFindAttackLocation:public CombatPathingGoalPolicyLocation {
 public:

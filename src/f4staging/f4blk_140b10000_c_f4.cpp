@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x140b1c160
 namespace f4m_140b1c160 {
@@ -795,33 +796,6 @@ public:
 class NiAVObject : public NiObject {
 };
 
-// A smart pointer to a scene graph object.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject) {
-            pObject->IncRefCount();
-        }
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* m_pObject;
-};
 
 // A BSTArray<NiPointer<NiAVObject> > on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
 class Unknown140b1c9f0ObjectArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1189,12 +1163,7 @@ public:
     uint16_t m_usSize;         // +12
 };
 // A smart pointer to an object with a reference count.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
+
 // A node of the scene graph with children.  src: PC_PDB_2019 (class name and field names)
 class NiNode : public NiAVObject {
 public:
@@ -1377,33 +1346,6 @@ public:
 class NiAVObject : public NiObjectNET {
 };
 
-// A smart pointer to a scene graph object.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject) {
-            pObject->IncRefCount();
-        }
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* m_pObject;
-};
 
 // An array of children.  src: PC_PDB_2019 NiTObjectArray<NiPointer<NiAVObject> >
 class Unknown140b1ce50ChildArray {

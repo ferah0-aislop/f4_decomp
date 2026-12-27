@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140750000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1407571c0
 namespace f4m_1407571c0 {
@@ -271,25 +273,6 @@ public:
     if (!_InterlockedDecrement(&refCount))
       DeleteThis();
   }
-};
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
-  ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  void Set(T *next) throw() {
-    if (ptr != next) {
-      T *old = ptr;
-      ptr = next;
-      if (next)
-        _InterlockedIncrement(&next->refCount);
-      if (old)
-        old->DecRefCount();
-    }
-  }
-  T *operator->() const throw() { return ptr; }
 };
 
 struct BSNavmeshObstacleData;

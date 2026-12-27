@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x14005c490
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -109,17 +110,6 @@ public:
     char objectState[0x20];
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>; the members used here, as in the verified AppendTo 0x14021f2b0)
 template <class T, class Allocator = BSTArrayHeapAllocator>

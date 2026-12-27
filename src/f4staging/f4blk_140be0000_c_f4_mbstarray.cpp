@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140beccf0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -18,24 +19,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    // Copies the pointer and counts the new reference. The game's copy writes the member twice, once before and once
-    // after the count (the form verified for 0x14075fae0 and in AppendTo<NiPointer<BSNavmeshObstacleData>> 0x1424e17d0).
-    // Q14: the initializer's store is repeated after the count.
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        T* pObject = arOther.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    T* m_pObject;
-};
 
 template <class T>
 class BSTArrayConstIterator

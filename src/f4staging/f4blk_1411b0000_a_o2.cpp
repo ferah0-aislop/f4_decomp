@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1411b0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -7,6 +8,7 @@
 #include "TESForm.h"
 #include <float.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1411ba900
 namespace f4m_1411ba900 {
@@ -148,20 +150,6 @@ public:
     bool EnterCover(ACTOR_STANCE aeStance, bool abMirrored, const NiPoint3& arOffset, float afTime);
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-// Q14: this stand-in has no destructor; the looked-up reference is dropped by hand at the end of the function.
-// With a releasing destructor the proxy owns the release and the function comes out 8 bytes shorter.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
 template <class T, class Manager>
@@ -475,11 +463,6 @@ namespace f4m_1411bab60 {
 struct CombatCoverLocation;            // src: PDB 1.10.155
 struct CombatSuppressiveFireBehavior;  // src: PDB 1.10.155
 
-template <typename T>
-struct NiPointer  // src: PDB 1.10.155
-{
-  T* m_pObject;
-};
 
 struct AITimer  // src: PDB 1.10.155
 {

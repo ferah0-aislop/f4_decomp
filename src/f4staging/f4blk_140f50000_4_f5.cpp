@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x140f54a20
 namespace f4m_140f54a20 {
@@ -22,27 +23,6 @@ struct ReferenceMethods {
 };
 // The distance call takes the reference object first.
 extern float FUN_14040f6f0(const TESObjectREFR *, const TESObjectREFR *, bool, bool, bool);
-template <class T> class NiPointer {
-  public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer &operator=(T *apObject) {
-        if (m_pObject != apObject) {
-            T *pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T *m_pObject;
-};
 
 template <class H> class BSPointerHandleManager {
   public:

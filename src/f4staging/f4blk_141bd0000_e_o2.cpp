@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141bd0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x141bde020
 namespace f4m_141bde020 {
@@ -99,16 +101,6 @@ namespace f4m_141bde110 {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 class NiCollisionData;
 
-// src: PDB 1.10.155 (member)
-template <class Pointee>
-class NiPointer
-{
-public:
-    operator Pointee*() const { return m_pObject; }
-
-private:
-    Pointee* m_pObject;
-};
 
 // src: PDB 1.10.155 (class): only its size is known here
 class NiCollisionObject
@@ -1121,31 +1113,6 @@ class NiNode : public NiRefObject
 {
 };
 
-// src: PDB 1.10.155 (member); the assignment takes the new object, stores it, then releases the old one, as the game
-// does
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* pObject)
-    {
-        T* previous = m_pObject;
-        if (previous != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (members, constructors, assignment)
 class NiPoint3

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1400f0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
 #include "BSFaceGenAnimationData.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1400fd120
 namespace f4m_1400fd120 {
@@ -74,25 +76,6 @@ public:
     uint8_t pad40[0x20];
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apRhs) {
-        T* pOld = pObject;
-        if (pOld != apRhs) {
-            if (apRhs)
-                apRhs->IncRefCount();
-            pObject = apRhs;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 struct BSTSmartPointerGamebryoRefCount {
     template <class T> static void Release(T* apObject) { apObject->DecRefCount(); }

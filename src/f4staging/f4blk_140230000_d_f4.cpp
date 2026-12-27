@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x14023d2f0
 namespace f4m_14023d2f0 {
@@ -138,38 +139,6 @@ public:
     ExtraDataList* extraList;
 };
 
-// src: PC_PDB_2019 (smart pointer type)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : object(nullptr) {}
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-    NiPointer& operator=(T* replacement)
-    {
-        if (object != replacement) {
-            T* previous = object;
-            if (replacement)
-                replacement->IncRefCount();
-            object = replacement;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return object; }
-    T* operator->() const { return object; }
-    T& operator*() const { return *object; }
-
-private:
-    T* object;
-};
 
 // src: modding community (handle table entry layout)
 struct BSPointerHandleManagerEntry

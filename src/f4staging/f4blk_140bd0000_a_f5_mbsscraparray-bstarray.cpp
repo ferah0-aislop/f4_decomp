@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
@@ -11,6 +12,7 @@
 #include <intrin.h>
 #include <new>
 #include <memory>
+#include "NiPointer.h"
 
 // @f4 0x140bdacb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -49,18 +51,7 @@ public:
 };
 
 // gamebryo/corelibs/nimain/nismartpointer.h
-template <class T>
-class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T* operator->() const { return m_pObject; }
-  operator T*() const { return m_pObject; }
-  T* m_pObject;
-};
+
 
 class BSTArrayIteratorBase {
 public:

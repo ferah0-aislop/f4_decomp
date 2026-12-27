@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142850000_d_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <math.h>
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <algorithm>
+#include "NiPointer.h"
 
 // @f4 0x14285d000
 namespace f4m_14285d000 {
@@ -271,48 +273,6 @@ class BSPortalGraphEntry;
 class BSCompoundFrustum;
 class BSLight;
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the assignments, the conversion and the
-// dereference, Acquire and Release and their parameters)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(Acquire(arPtr.m_pObject)) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject) apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject) apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (members, the size, 0xc)
 class NiColor

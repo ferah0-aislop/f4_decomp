@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c50000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -8,6 +9,7 @@
 #include "OBJ_REFR.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140c5f210
 namespace f4m_140c5f210 {
@@ -177,18 +179,6 @@ class Hazard : public TESObjectREFR
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<Hazard>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Hazard,HandleManager>)
 template <class T, class Manager>

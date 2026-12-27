@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141010000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
 #include <math.h>
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x1410135e0
 namespace f4m_1410135e0 {
@@ -197,12 +199,6 @@ public:
 
 typedef CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> CombatObjectSaved;
 
-// src: symbol map (NiPointer<T>)
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>)
 template <class T>
@@ -563,22 +559,6 @@ private:
     T* ptr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : ptr(0) {}
-
-    void Release() const {
-        if (ptr)
-            ptr->DecRef();
-    }
-
-    T* operator->() const { return ptr; }
-    operator T*() const { return ptr; }
-
-private:
-    T* ptr;
-};
 
 template <int IndexBits, int AgeShift>
 class BSUntypedPointerHandle {

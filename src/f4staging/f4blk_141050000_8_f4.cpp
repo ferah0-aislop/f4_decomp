@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "BSPointerHandle.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141058250
 namespace f4m_141058250 {
@@ -46,34 +47,6 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
@@ -315,33 +288,6 @@ bool CombatMagicCasterBoundItem::CheckStartCast(const CombatController* apCombat
 
 // @f4 0x141058640
 namespace f4m_141058640 {
-template <class T> class NiPointer {
-
-  public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-    void reset() {
-        if (ptr) {
-            NiPointer<Actor> previous;
-            previous.ptr = ptr;
-            ptr = 0;
-        }
-    }
-    void Set(T *value) {
-        T *old = ptr;
-        if (old != value) {
-            if (value)
-                value->IncRefCount();
-            ptr = value;
-            if (old)
-                old->DecRefCount();
-        }
-    }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
     unsigned state;
@@ -359,12 +305,12 @@ bool FUN_140023870(const ActorHandle &aHandle, NiPointer<Actor> &spSmartPointerO
         HandleEntry &entry = DAT_1438cd030[index];
         spSmartPointerOut.Set(static_cast<Actor *>(entry.object));
         if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-            (spSmartPointerOut.ptr->m_uiRefCount >> 11) != index)
+            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != index)
             spSmartPointerOut.Set(0);
     } else {
         spSmartPointerOut.reset();
     }
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
 }
 extern const ActorHandle DAT_1438cce04;
 
@@ -385,7 +331,7 @@ template <class T> class CombatHandlePtr {
     explicit CombatHandlePtr(const ActorSource &source) {
         if (source.hObject.iBits) {
             FUN_140023870(source.hObject, spObject);
-            pObject = spObject.ptr;
+            pObject = spObject.m_pObject;
         } else {
             pObject = source.pObject;
         }
@@ -601,34 +547,6 @@ class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle

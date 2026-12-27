@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x140c7d2b0
 namespace f4m_140c7d2b0 {
@@ -385,23 +386,6 @@ public:
     AIProcess* GetCurrentProcess() const { return currentProcess; }
 };
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* p) : m_pObject(p)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class TESEffectShader
 {

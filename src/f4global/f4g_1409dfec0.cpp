@@ -1,30 +1,15 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "Actor.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 class BGSKeyword;
 class HandleManager;
 
-// A smart pointer to an object that holds its own reference count (the engine's NiPointer).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;                          // 0x00
-};
 
 // Resolves a reference handle to the object it points to, when the object still exists.
 template <class T, class TManager>

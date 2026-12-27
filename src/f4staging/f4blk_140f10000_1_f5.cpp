@@ -3,36 +3,10 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
+#include "NiPointer.h"
 
 // @f4 0x140f11a30
 namespace f4m_140f11a30 {
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  void reset() {
-    if (m_pObject) {
-      NiPointer previous;
-      previous.m_pObject = m_pObject;
-      m_pObject = 0;
-    }
-  }
-  T *m_pObject;
-};
 
 // The caller passes a separate copy of each handle by address.
 template <class T> class ActionHandle : public BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> {

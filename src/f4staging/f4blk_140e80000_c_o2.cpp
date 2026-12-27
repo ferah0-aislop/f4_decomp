@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140e80000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140e8c030
 namespace f4m_140e8c030 {
@@ -56,19 +58,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 // Two reference-counted pointers at +8 and +0x10; FUN_140e8c090 releases them last to first.
 struct PointersAt08_140e8c090
 {
@@ -978,12 +967,6 @@ public:
     long m_refCount;                        // +0x28
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;                           // +0x00
-};
 
 class BSScrapArrayAllocator
 {

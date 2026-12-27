@@ -1,4 +1,5 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "BSScrapArray.h"
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "Actor.h"
@@ -8,6 +9,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 class TESObjectCELL;
 class BipedAnim {
@@ -25,10 +27,6 @@ struct ActorMethods {
   BipedAnim *const &(*GetBiped)(Actor *, bool);
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 template<> class NiPointer<Actor> {
 public:
     Actor* m_pObject;

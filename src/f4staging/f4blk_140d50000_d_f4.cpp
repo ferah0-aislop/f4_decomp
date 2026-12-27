@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140d50000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <windows.h>
+#include "NiPointer.h"
 
 // @f4 0x140d5d000
 namespace f4m_140d5d000 {
@@ -628,16 +630,6 @@ public:
     virtual Projectile* AsProjectile();
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-// Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 // src: reasoned name (owns the reference a handle lookup returned and drops it when it goes out of scope)
 template <class T>

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x14016af20
 namespace f4m_14016af20 {
@@ -58,19 +59,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (class template, member)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T>& arPtr);
-    NiPointer(T* apObject);
-    NiPointer();
-    ~NiPointer();
-    NiPointer<T>& operator=(const NiPointer<T>& arPtr);
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (struct, members at their offsets, the size, 0x18)
 struct BSAnimationGraphEvent

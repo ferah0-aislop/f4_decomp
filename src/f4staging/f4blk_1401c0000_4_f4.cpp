@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1401c4840
 namespace f4m_1401c4840 {
@@ -281,19 +282,6 @@ public:
 
 extern const NiTransform DAT_145c08db0;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = NULL) : m_pObject(apObject) {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject {
 };

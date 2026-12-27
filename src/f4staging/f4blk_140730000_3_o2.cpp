@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140730000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1407332b0
 namespace f4m_1407332b0 {
@@ -394,27 +396,6 @@ class NiAVObject : public NiObjectNET {};    // src: RTTI
 class BSGeometry : public NiAVObject {};     // src: RTTI
 class BSTriShape : public BSGeometry {};     // src: RTTI
 
-// src: PDB 1.10.155 (member name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object)
-        {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // BSLoadGameAVObject, the untyped loader (src: PDB 1.10.155)
 bool FUN_140ce84e0(BGSLoadGameBuffer* buffer, NiAVObject*& object, bool ignoreDecal, bool ignoreSkinnedDecal);
@@ -484,26 +465,7 @@ class NiNode : public NiAVObject
 };
 
 // Counted pointer.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* other)
-    {
-        T* old = object;
-        if (old != other)
-        {
-            if (other)
-                other->IncRefCount();
-            object = other;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
 
-    T* object;
-};
 
 struct ModelSource;
 

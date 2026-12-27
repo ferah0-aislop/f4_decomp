@@ -4,36 +4,10 @@
 #include "Actor.h"
 #include "AITimeStamp.h"
 #include "BSReadWriteLock.h"
+#include "NiPointer.h"
 
 // @f4 0x1408479b0
 namespace f4m_1408479b0 {
-template <class T> class NiPointer {
-public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-    void reset() {
-        if (ptr) {
-            NiPointer previous;
-            previous.ptr = ptr;
-            ptr = 0;
-        }
-    }
-    NiPointer &operator=(T *p) {
-        if (ptr != p) {
-            T *old = ptr;
-            if (p)
-                p->IncRefCount();
-            ptr = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
     unsigned state;
@@ -49,14 +23,14 @@ static __forceinline bool ResolveHandle(const Handle &handle, NiPointer<T> &out,
         HandleEntry &entry = DAT_1438cd030[index];
         out = static_cast<T *>(entry.object);
         if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-            (out.ptr->m_uiRefCount >> 11) != index) {
+            (out.m_pObject->m_uiRefCount >> 11) != index) {
             if (mutableHandle)
                 mutableHandle->iBits = 0;
             out = 0;
         }
     } else
         out.reset();
-    return out.ptr != 0;
+    return out.m_pObject != 0;
 }
 // @f4-second-body 0x140023870
 bool FUN_140023870(const ActorHandle &handle, NiPointer<Actor> &out) {
@@ -79,7 +53,7 @@ struct ActorRef {
     explicit ActorRef(const ActorSource &source) {
         if (source.handle.iBits) {
             FUN_140023870(source.handle, held);
-            actor = held.ptr;
+            actor = held.m_pObject;
         } else {
             actor = source.direct;
         }
@@ -251,7 +225,7 @@ bool CombatBehaviorContextChargingMovement::CheckShouldFlipThrow(bool abVeryNear
                         ReferenceHandle &objectHandle = hDynamicObjectThatTargetIsNear;
                         NiPointer<TESObjectREFR> spref;
                         FUN_14000ab60(objectHandle, spref);
-                        TESObjectREFR *reference = spref.ptr;
+                        TESObjectREFR *reference = spref.m_pObject;
                         if (reference) {
                             if (!HasFlag(reference, 11) && !HasFlag(reference, 5) &&
                                 IsWithinRadius(reference, attacker, DAT_14371fe80) &&

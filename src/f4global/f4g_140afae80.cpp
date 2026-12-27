@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include <new>
 #include <stdlib.h>
+#include "NiPointer.h"
 
 extern unsigned DAT_145a66d78, DAT_145a66db8;
 extern BSFixedString DAT_145a66d70, DAT_145a66db0;
@@ -94,20 +95,6 @@ extern MessageMenuManager* DAT_1458d0ae8;
 extern TESObjectREFR* DAT_1458d31b8;
 extern unsigned FUN_1403fa8d0(const TESObjectREFR* self);
 
-template<class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* object) : m_pObject(object) {
-        if (object)
-            object->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-};
 
 namespace Scaleform { namespace GFx {
 class Value::ObjectInterface {

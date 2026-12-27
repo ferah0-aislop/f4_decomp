@@ -8,6 +8,7 @@
 #include "AITimer.h"
 #include "AITimeStamp.h"
 #include "Actor.h"
+#include "NiPointer.h"
 
 class BGSLoadFormData
 {
@@ -32,34 +33,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 
 class HandleManager;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x141cff2f0
 namespace f4m_141cff2f0 {
@@ -605,25 +606,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& rhs) throw()
-    {
-        T* pOld = m_pObject;
-        T* pNew = rhs.m_pObject;
-        if (pOld != pNew) {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager>

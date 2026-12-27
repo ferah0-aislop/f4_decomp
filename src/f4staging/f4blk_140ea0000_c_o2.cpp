@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140ea0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140eacef0
 namespace f4m_140eacef0 {
@@ -91,18 +93,6 @@ public:
     TESNPC* GetNPC() const;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pointer(nullptr) {}
-
-    T* get() const { return pointer; }
-
-private:
-    NiPointer(const NiPointer&);
-    NiPointer& operator=(const NiPointer&);
-    T* pointer;
-};
 
 class HandleManager;
 

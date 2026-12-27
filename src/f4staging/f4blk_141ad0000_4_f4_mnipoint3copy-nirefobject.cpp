@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141ad4950
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -31,27 +32,6 @@ namespace BSContainer
 class BSISoundCategory;
 class NiAVObject;
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, the dereference and getPtr)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x141ba5830; src: PDB 1.10.155 (class, Add with its parameter)
 class NiObjectGarbage

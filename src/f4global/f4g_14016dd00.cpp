@@ -1,7 +1,9 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
+#include "NiPointer.h"
 
 class lambda_0d39bfce63e7ffad3cb80d3f85470f55;
 
@@ -238,21 +240,6 @@ public:
 
 class HandleManager;
 
-// src: PC_PDB_2019 (NiPointer<T>: one pointer, released through the handle reference count)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<T, Manager>: GetSmartPointer bound in the symbol map)
 template <class T, class Manager>

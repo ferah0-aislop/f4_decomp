@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141bc0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <stdlib.h>
+#include "NiPointer.h"
 
 // @f4 0x141bcb3f0
 namespace f4m_141bcb3f0 {
@@ -133,12 +135,6 @@ void NiSkinPartition::Partition::SaveBinary(NiStream& stream, uint32_t) const
 namespace f4m_141bcb760 {
 class BSGeometrySegmentData;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class NiSkinPartition
 {

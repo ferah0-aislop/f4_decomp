@@ -14,6 +14,7 @@
 #include "Actor.h"
 #include <DirectXMath.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141029750
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -37,33 +38,6 @@ public:
 };
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* p = m_pObject;
-        if (p)
-            p->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class HandleManager;
 

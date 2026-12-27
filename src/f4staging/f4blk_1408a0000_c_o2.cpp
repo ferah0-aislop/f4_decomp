@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1408a0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
 #include "BSPointerHandle.h"
 #include "BSPathingLocation.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1408acd60
 namespace f4m_1408acd60 {
@@ -19,12 +21,7 @@ class CombatSuppressiveFireBehavior;
 class BSPathingRequest;
 
 // Stand-in for the engine's ref-counted pointer (one member, no code of its own is used here).
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
+
 
 // Stand-in for the combat flag word: the accessors the combat code uses on it.
 template <class T>

@@ -2,6 +2,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 extern "C" const char DAT_1436dba00[];
 extern "C" const BSFixedString DAT_145c08ef8;
@@ -71,31 +72,6 @@ public:
     uint32_t GetDrawCount() const { return ignoreSegments && totalNumPrimitives > 0 ? 1 : numDraws; }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& rhs)
-    {
-        T* incoming = rhs.object;
-        T* previous = object;
-        if (previous != incoming)
-        {
-            if (incoming)
-                incoming->IncRefCount();
-            object = incoming;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return object; }
-    T& operator*() const { return *object; }
-
-private:
-    T* object;
-};
 
 class VatsEffectTarget
 {

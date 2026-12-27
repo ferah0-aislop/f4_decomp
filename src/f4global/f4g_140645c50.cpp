@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "BSNonReentrantSpinLock.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140645c50 (function name and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -47,7 +48,6 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-template <class T0> class NiPointer;
 
 // src: PDB 1.10.155 (the constructor, the size, 0x10)
 class NiRTTI
@@ -59,42 +59,6 @@ public:
     const NiRTTI* m_pkBaseRTTI;    // 08
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversions, the assignments, GetPtr)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPtr);
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOldObject = m_pObject;
-        if (pOldObject != apObject)
-        {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPtr);
-
-    operator T*() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;   // 00
-};
 
 // src: PDB 1.10.155 (base, the constructors, the destructor, virtual slots 2 to 39 (overload groups in descending
 // slot order), the parameters of the used members, the static member, the size, 0x10)

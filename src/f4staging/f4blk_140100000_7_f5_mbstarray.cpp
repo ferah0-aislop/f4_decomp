@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140100000_7_f5_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -10,6 +11,7 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x140107b20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -70,7 +72,6 @@ public:
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
 };
-template<class T> class NiPointer { public: T* m_pObject; };
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 template<class T> struct BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {};
 struct BaseObjectSet {

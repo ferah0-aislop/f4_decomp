@@ -1,6 +1,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "NiPoint3.h"
 #include "Actor.h"
+#include "NiPointer.h"
 
 class BGSSoundDescriptorForm;
 class BGSTerrainManager;
@@ -49,10 +51,6 @@ struct NiAVObject {
     NiTransform m_kWorld;   // 0x70
 };
 
-template <class T> struct NiPointer {
-    T *m_pObject;
-    T *operator->() const { return m_pObject; }
-};
 
 class BSSceneGraph {
 public:

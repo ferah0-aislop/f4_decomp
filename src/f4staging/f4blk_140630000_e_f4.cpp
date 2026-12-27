@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140630000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <type_traits>
+#include "NiPointer.h"
 
 // @f4 0x14063e170
 namespace f4m_14063e170 {
@@ -662,16 +664,6 @@ public:
     const hknpBSWorld* getWorld() const;
 };
 
-// src: modding community
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_ptr; }
-
-private:
-    T* m_ptr;
-};
 
 class NiAVObject;
 
@@ -798,16 +790,6 @@ public:
     const hknpBSWorld* getWorld() const;
 };
 
-// src: modding community
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_ptr; }
-
-private:
-    T* m_ptr;
-};
 
 class NiAVObject;
 

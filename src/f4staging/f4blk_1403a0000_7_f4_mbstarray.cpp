@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1403a7e40
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,39 +24,6 @@ struct MemoryContextScope
     uint32_t uiPrevious;
 };
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTriShape, a NiAVObject; only its reference count is used here)
 class BSTriShape : public NiRefObject

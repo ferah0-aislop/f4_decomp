@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x140658090
 namespace f4m_140658090 {
@@ -69,22 +70,6 @@ public:
     volatile long refCount;
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer &operator=(const NiPointer &other) {
-        T *previous = p;
-        T *object = other.p;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            p = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    T *p;
-};
 
 class NiMatrix3 {
 public:
@@ -265,9 +250,9 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
         unsigned state = DAT_1459dba38.pEntry->Ctrl & 0x70000000;
         if (state == 0x30000000 || state == 0x40000000) {
             spStars = DAT_1459dba38.pEntry->Data;
-            if (spStars.p) {
-                spStars.p->uiFlags |= 2;
-                pRoot->AttachChild(spStars.p, true);
+            if (spStars.m_pObject) {
+                spStars.m_pObject->uiFlags |= 2;
+                pRoot->AttachChild(spStars.m_pObject, true);
             } else if (pRoot) {
                 pRoot->uiFlags &= ~0x20ULL;
             }
@@ -301,9 +286,9 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
         fAlpha = 1.0f;
     if (fAlpha > 0.0f && !(DAT_145c0a048.r == apSky->kColor.r && DAT_145c0a048.g == apSky->kColor.g && DAT_145c0a048.b == apSky->kColor.b)) {
         pRoot->SetHidden(false);
-        unsigned count = spStars.p ? spStars.p->usEndIndex : 0;
+        unsigned count = spStars.m_pObject ? spStars.m_pObject->usEndIndex : 0;
         for (unsigned i = 0; i < count; i++) {
-            NiAVObject *pChild = spStars.p->ppChildren[i];
+            NiAVObject *pChild = spStars.m_pObject->ppChildren[i];
             if (pChild) {
                 BSGeometry *pGeom = pChild->GetAsGeometry();
                 if (pGeom && pGeom->spShaderProperty && pGeom->spShaderProperty->GetRTTI() == &DAT_146732b18 && pGeom->spShaderProperty) {
@@ -321,8 +306,8 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
         float fAngle = fmodf(fTime, fRotateDays) * 6.2831855f / fRotateDays;
         NiPoint3 kAxis(fStarsRotateXAxis.uValue.f, fStarsRotateYAxis.uValue.f, fStarsRotateZAxis.uValue.f);
         kAxis.Unitize();
-        if (spStars.p)
-            spStars.p->kRotate.MakeRotation(fAngle, kAxis.x, kAxis.y, kAxis.z);
+        if (spStars.m_pObject)
+            spStars.m_pObject->kRotate.MakeRotation(fAngle, kAxis.x, kAxis.y, kAxis.z);
     } else {
         pRoot->SetHidden(true);
     }

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdlib.h>
+#include "NiPointer.h"
 
 // @f4 0x140523c40
 namespace f4m_140523c40 {
@@ -27,37 +28,6 @@ public:
     unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
     if (newRefCount == 0)
       DeleteThis();
-  }
-};
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  NiPointer &operator=(const NiPointer &other) {
-    T *old = ptr;
-    T *value = other.ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  NiPointer &operator=(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
   }
 };
 struct GraphicsTexture {
@@ -210,7 +180,7 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
         do {
           if (slot != -1)
             break;
-          if (!textures[idx].ptr)
+          if (!textures[idx].m_pObject)
             slot = idx;
           idx++;
         } while (++n < 3000);
@@ -224,7 +194,7 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
     int i = 0;
     NiPointer<NiTexture> *entry = textures;
     for (; i < 3000; i++, entry++) {
-      NiTexture *tex = entry->ptr;
+      NiTexture *tex = entry->m_pObject;
       if (!tex)
         continue;
       char name[260];

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1401c4b90
 namespace f4m_1401c4b90 {
@@ -161,23 +162,6 @@ public:
     float fade;
 };
 
-// src: PC_PDB_2019 AddPlayerLight signature and intrusive ownership.
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object) : pointer(object) {
-        if (pointer)
-            pointer->IncRefCount();
-    }
-
-    ~NiPointer() {
-        if (pointer)
-            pointer->DecRefCount();
-    }
-
-private:
-    T* pointer;
-};
 
 // src: PC_PDB_2019 0x142811700 and 0x14280f280
 class ShadowSceneNode {

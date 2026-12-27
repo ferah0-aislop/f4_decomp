@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140eaf6b0
 #pragma push_macro("VF1")
@@ -269,21 +270,6 @@ struct BSHandleRefObject {
     }
 };
 
-template <class T> class NiPointer {
-public:
-    T *m_pObject;
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T *p) : m_pObject(p) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T *() const { return m_pObject; }
-    T *operator->() const { return m_pObject; }
-};
 
 class CFilter {
 public:

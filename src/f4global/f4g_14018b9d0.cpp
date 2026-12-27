@@ -2,6 +2,7 @@
 #include "AIProcess.h"
 #include "MemoryManager.h"
 #include <new>
+#include "NiPointer.h"
 
 class TESFileArray {
 public:
@@ -11,29 +12,6 @@ public:
 
 struct UnloadedRefData {
   unsigned iRefID, iParentSpaceID, uiCellKey;
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  explicit NiPointer(T *value = 0) : m_pObject(value) {
-    if (value)
-      value->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *value) {
-    if (m_pObject != value) {
-      T *old = m_pObject;
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
 };
 
 class TESDataHandler;

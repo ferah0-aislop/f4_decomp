@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140e50000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140e5dcd0
 namespace f4m_140e5dcd0 {
@@ -101,29 +103,6 @@ class AIProcess {
 public:
   NiPoint3 GetCurrentDestinationCoordinate(Actor *, bool) throw();
 };
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
-  NiPointer(const NiPointer &o) throw() : ptr(o.ptr) {
-    if (ptr)
-      ptr->IncRefCount();
-  }
-  ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-};
 
 // One slot of the handle manager's table.
 struct HandleEntry {
@@ -149,13 +128,13 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
               index) {
         aHandle.handle = 0;
         spSmartPointerOut.Set(0);
       }
     }
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -192,17 +171,17 @@ void AIProcess::ProcessAccompany_High(Actor *apActor) {
                                                                   sptarget);
   if (!package || (package->procedureType & 1))
     return;
-  if (!sptarget.ptr || !sptarget.ptr->AsActor()) {
+  if (!sptarget.m_pObject || !sptarget.m_pObject->AsActor()) {
     FUN_140e6fe70(this, apActor);
     BSPointerHandleManagerInterface<TESObjectREFR,
                                     HandleManager>::GetSmartPointer(hTarget,
                                                                     sptarget);
-    if (!sptarget.ptr || (!sptarget.ptr->AsActor() &&
-                          !FUN_1403fb1a0(apActor, sptarget.ptr->formID, false)))
+    if (!sptarget.m_pObject || (!sptarget.m_pObject->AsActor() &&
+                          !FUN_1403fb1a0(apActor, sptarget.m_pObject->formID, false)))
       goto noTarget;
   }
   {
-    Actor *target = sptarget.ptr->AsActor();
+    Actor *target = sptarget.m_pObject->AsActor();
     if (!target)
       return;
     AIProcess *process = target->currentProcess;

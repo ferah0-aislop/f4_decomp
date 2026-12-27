@@ -15,6 +15,7 @@
 #include <float.h>
 #include <new>
 #include <stdlib.h>
+#include "NiPointer.h"
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -97,30 +98,6 @@ public:
     unsigned char unknown01c[0x4];
 };
 
-// src: PDB 1.10.155 (class template, the member, the constructors, the destructor, the conversion; parameter names are ours)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;  // 00
-};
 
 // src: PDB 1.10.155 (base, the destructor, virtual slots 2 to 39 in descending overload order, static member, the size, 0x10)
 // src: PDB 1.10.155 (base, the size, 0x48; the members used, at their offsets)

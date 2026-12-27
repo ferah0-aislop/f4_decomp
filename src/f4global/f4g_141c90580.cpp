@@ -1,8 +1,10 @@
 // src: PC_PDB_2019 0x141c90580 (function name, parameter name, class layouts, helper names)
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -46,13 +48,6 @@ public:
 
 class NiNode;
 
-// src: reasoned (smart pointer holding one object pointer)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB
 {

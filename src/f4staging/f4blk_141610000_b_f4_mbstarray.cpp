@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141610000_b_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <float.h>
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 // @f4 0x14161b790
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -86,14 +88,6 @@ public:
     virtual ~BSIRagdollDriver();
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {}
-
-    T* m_pObject;
-};
 
 class BSFixedString
 {

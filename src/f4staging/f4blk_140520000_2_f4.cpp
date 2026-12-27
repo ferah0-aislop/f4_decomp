@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140520000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1405227a0
 #pragma push_macro("VF1")
@@ -95,29 +97,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
-  NiPointer(const NiPointer &o) throw() : ptr(o.ptr) {
-    if (ptr)
-      ptr->IncRefCount();
-  }
-  ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-};
 
 struct HandleEntry {
   unsigned state;
@@ -141,12 +120,12 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
               index) {
         spSmartPointerOut.Set(0);
       }
     }
-    return spSmartPointerOut.ptr != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -212,35 +191,35 @@ bool Script::PlaceFurnTestFunction(const SCRIPT_PARAMETER *apParameters,
   if (pitem->formType == 0x2d) {
     ObjectHandle handle = DAT_145adb4a8;
     ReferencePointer sptarget(handle);
-    if (sptarget.ptr) {
-      if (sptarget.ptr->IsFurniture()) {
+    if (sptarget.m_pObject) {
+      if (sptarget.m_pObject->IsFurniture()) {
         ReferencePointer spplacedref(
             FUN_1405121d0(DAT_145aa4388, pitem, 1, 0, 0, DAT_142c48d60, false));
-        if (spplacedref.ptr) {
-          Actor *actor = spplacedref.ptr->formType == 0x41
-                             ? static_cast<Actor *>(spplacedref.ptr)
+        if (spplacedref.m_pObject) {
+          Actor *actor = spplacedref.m_pObject->formType == 0x41
+                             ? static_cast<Actor *>(spplacedref.m_pObject)
                              : 0;
           if (actor) {
-            actor->SetLinkedRef(sptarget.ptr, 0);
-            BSExtraData *extra = FUN_140045ee0(sptarget.ptr, 0x21);
+            actor->SetLinkedRef(sptarget.m_pObject, 0);
+            BSExtraData *extra = FUN_140045ee0(sptarget.m_pObject, 0x21);
             if (extra) {
               TESForm *faction = extra->data;
               if (faction && faction->formType == 0xe)
                 actor->AddFaction(static_cast<TESFaction *>(faction), 10);
               else {
-                unsigned formID = sptarget.ptr->GetFormID();
+                unsigned formID = sptarget.m_pObject->GetFormID();
                 ConsoleLog *log = GetLog();
-                log->PrintLine(DAT_142c9fc60, sptarget.ptr->Name(), formID);
+                log->PrintLine(DAT_142c9fc60, sptarget.m_pObject->Name(), formID);
               }
             }
             afReturnValue = 1.0f;
           } else {
             {
               unsigned itemID = pitem->GetFormID();
-              unsigned placedID = spplacedref.ptr->GetFormID();
+              unsigned placedID = spplacedref.m_pObject->GetFormID();
               ConsoleLog *log = GetLog();
               log->PrintLine(DAT_142c9fcd0, pitem->Name(), itemID,
-                             spplacedref.ptr->Name(), placedID);
+                             spplacedref.m_pObject->Name(), placedID);
             }
           }
         } else {
@@ -253,10 +232,10 @@ bool Script::PlaceFurnTestFunction(const SCRIPT_PARAMETER *apParameters,
         }
       } else {
         {
-          unsigned formID = sptarget.ptr->GetFormID();
+          unsigned formID = sptarget.m_pObject->GetFormID();
           ConsoleLog *log = GetLog();
           log->PrintLine("The target ref %s (%08x) is not furniture.",
-                         sptarget.ptr->Name(), formID);
+                         sptarget.m_pObject->Name(), formID);
         }
       }
     } else {

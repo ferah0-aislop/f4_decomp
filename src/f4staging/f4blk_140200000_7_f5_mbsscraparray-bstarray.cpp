@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140207eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -255,25 +256,6 @@ public:
 
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      if (apObject) apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld) pOld->DecRefCount();
-    }
-    return *this;
-  }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
 
 extern unsigned DAT_1438cce04;
 template <int I, int J> class BSUntypedPointerHandle {

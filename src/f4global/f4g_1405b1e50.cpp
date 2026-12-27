@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"
+#include "NiPointer.h"
 
 class BipedAnim;
 struct BipedPtr {
@@ -23,27 +24,6 @@ static inline BipedAnim *GetBiped(TESObjectREFR *ref, bool firstPerson) {
   return (*reinterpret_cast<ReferenceMethods **>(ref))->GetBiped(ref, firstPerson);
 }
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;

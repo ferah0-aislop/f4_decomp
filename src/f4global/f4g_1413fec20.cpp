@@ -1,10 +1,12 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "BSPointerHandle.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_IVirtualMachine.h"
 #include "TESObjectREFR.h"
 #include <string.h>
 #include <utility>
+#include "NiPointer.h"
 
 namespace BSScript {
 static __forceinline void PostError(IVirtualMachine *vm, const char *text,
@@ -38,11 +40,6 @@ private:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 extern const BSUntypedPointerHandle<21, 5> DAT_1438cce04; // the null handle
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-};
 class HandleManager;
 extern bool FUN_14000ac90(const RefHandle &aHandle,
                           NiPointer<TESObjectREFR> &spSmartPointerOut);
@@ -99,7 +96,7 @@ BSScript::Variable MoveToBaseFunctor::operator()() {
   if (pobj) {
     RefSmartPointer spinWorldRef;
     FUN_1413fe100(*pobj, usUniqueID, spinWorldRef);
-    TESObjectREFR *pWorld = spinWorldRef.ptr;
+    TESObjectREFR *pWorld = spinWorldRef.m_pObject;
     if (pWorld) {
       // The drop transfers one reference when it returns a world object.
       struct WorldRef {

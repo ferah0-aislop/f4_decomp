@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <type_traits>
+#include "NiPointer.h"
 
 // @f4 0x1410e3900
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -50,17 +52,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() { }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 // NiPoint3::ZERO.

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140bd0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiObject.h"
@@ -12,6 +13,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
 #include <type_traits>
+#include "NiPointer.h"
 
 // @f4 0x140bd5190
 namespace f4m_140bd5190 {
@@ -404,13 +406,6 @@ public:
     bool OtherEventEnabled(unsigned int auiMask) const;
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 extern NiPointer<Actor> DAT_145aa4388;
 extern BSInputEnableManager* DAT_1458d0780;
@@ -513,17 +508,6 @@ private:
     unsigned char unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (class template, member, the conversion and operator->)
-template <class TObject>
-class NiPointer
-{
-public:
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-
-protected:
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template, member, GetBit)
 template <class TFlagBits, class TFlagOwner>
@@ -924,29 +908,6 @@ private:
 
 class NiAVObject : public NiRefObject {};
 
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return pointer; }
-    T* operator->() const { return pointer; }
-    operator T*() const { return pointer; }
-
-    NiPointer& operator=(T* next)
-    {
-        T* previous = pointer;
-        if (previous != next) {
-            if (next)
-                next->IncRefCount();
-            pointer = next;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* pointer;
-};
 
 // src: reasoned partial declaration of the reference's 3D interface
 class TESObjectREFR {

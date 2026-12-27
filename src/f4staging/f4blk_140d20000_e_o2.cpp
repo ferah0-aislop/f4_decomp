@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140d20000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x140d2e140
 namespace f4m_140d2e140 {
@@ -704,19 +706,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // One page of the queue: 256 pointers, then the link to the next page.
 struct PointerQueuePageEA10
@@ -775,19 +764,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // One page of the queue: 256 pointers, then the link to the next page.
 struct PointerQueuePageEA70
@@ -846,19 +822,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // One page of the queue: 256 pointers, then the link to the next page.
 struct PointerQueuePageEAD0
@@ -898,19 +861,6 @@ void PointerQueueEAD0::FUN_140d2ead0(bool a_arg)
 
 // @f4 0x140d2eb30
 namespace f4m_140d2eb30 {
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
 // destructor, flag 1 = free the memory) when the count reaches zero; DecRefCount returns the new count.

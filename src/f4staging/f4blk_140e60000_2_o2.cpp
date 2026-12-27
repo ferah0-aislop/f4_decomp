@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x140e62370
 namespace f4m_140e62370 {
@@ -710,30 +711,6 @@ public:
     long m_uiRefCount;   // +0x08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) throw() : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() throw()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-        {
-            long lRefCount = _InterlockedDecrement(&pObject->m_uiRefCount);
-            if (lRefCount == 0)
-                pObject->DeleteThis();
-        }
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSShaderProperty
 {

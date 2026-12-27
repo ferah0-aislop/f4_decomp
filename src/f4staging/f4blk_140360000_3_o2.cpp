@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140360000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
 #include <cstring>
 #include <Windows.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140363010
 namespace f4m_140363010 {
@@ -115,12 +117,6 @@ ObjQueueBase<
 // @f4 0x140363210
 namespace f4m_140363210 {
 class NiNode;
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
 namespace BGSCombinedCellGeometryDB {
 class LoadTask;
 namespace ModelDB {

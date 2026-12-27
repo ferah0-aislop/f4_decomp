@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1424da2c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -73,14 +75,6 @@ public:
   }
 };
 class BSNavmeshObstacleData : public NiRefObject {};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:

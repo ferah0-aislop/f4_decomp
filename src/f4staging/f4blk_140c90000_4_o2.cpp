@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140c90000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x140c94100
 namespace f4m_140c94100 {
@@ -662,13 +664,6 @@ struct BSHandleRefObject {
     volatile long m_refCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() throw() : m_pObject(0) {}
-    ~NiPointer() throw() {}
-};
 
 extern "C" bool FUN_14000ab60(unsigned int& aHandle, NiPointer<TESObjectREFR>& aOut) throw();
 extern "C" void FUN_140412cb0(TESObjectREFR* aRef, unsigned char aMarker, bool aFirst) throw();

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141110000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x1411191c0
 namespace f4m_1411191c0 {
@@ -63,29 +65,6 @@ public:
     uint32_t uiRefCount;
 };
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
@@ -260,14 +239,6 @@ void FUN_141119770(RefHolder* holder, void* source)
 
 // @f4 0x141119d30
 namespace f4m_141119d30 {
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The object CombatPath virtual slot 17 returns (the CombatPathT overrides return their pointer at +0x80).
 class CombatPathRequestData {

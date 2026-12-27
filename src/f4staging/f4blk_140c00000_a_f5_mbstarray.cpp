@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c00000_a_f5_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -8,6 +9,7 @@
 #include <stdint.h>
 #include <math.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140c0ac70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -229,22 +231,6 @@ class ActorValue {
 public:
   uint8_t unknown000[0xa8];
   ActorValueInfo *pDAMAGE_RESISTANCE;
-};
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  NiPointer(T *apObject) : m_pObject(apObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
 };
 // src: PDB 1.10.155 (class, base)
 class PlayerCharacter : public Actor {};

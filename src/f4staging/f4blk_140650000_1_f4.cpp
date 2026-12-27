@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140650000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -7,39 +8,10 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x140651570
 namespace f4m_140651570 {
-// src: Gamebryo NiPointer (the engine's intrusive smart pointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 extern const char DAT_142c4bb83[];   // the engine's shared empty string (a literal "" does not bind to it here)
 

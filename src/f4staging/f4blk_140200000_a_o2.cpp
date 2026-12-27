@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14020a3a0
 namespace f4m_14020a3a0 {
@@ -157,33 +158,6 @@ public:
     ExtraDataList* extraList;   // 100
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_object(0) {}
-    NiPointer(T* object) : m_object(object)
-    {
-        if (m_object)
-            m_object->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : m_object(other.m_object)
-    {
-        if (m_object)
-            m_object->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_object)
-            m_object->DecRefCount();
-    }
-
-    T* operator->() const { return m_object; }
-    operator T*() const { return m_object; }
-
-private:
-    T* m_object;
-};
 
 // A BSTArray of the workshop's: heap block, then the element count.
 struct WorkshopArray

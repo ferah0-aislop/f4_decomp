@@ -1,6 +1,7 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "NiMatrix3.h"
@@ -9,6 +10,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "OBJ_REFR.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 class TESObject;
 class TESObjectCELL;
@@ -46,15 +48,6 @@ struct BSTSmartPointerIntrusiveRefCount
 {
 };
 
-// src: PDB 1.10.155 (member, the constructor)
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer() : pPtr(nullptr) {}
-
-    T* pPtr;
-};
 
 class HandleManager;
 
@@ -182,13 +175,13 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ScriptUtil::Place
     {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spplaceatref(
             apPlaceAtRef->spExtraList.pPtr->GetContainerReferenceHandle());
-        if (!spplaceatref.pPtr)
+        if (!spplaceatref.m_pObject)
         {
             apPlaceAtRef->IncRefCount();
-            spplaceatref.pPtr = apPlaceAtRef;
+            spplaceatref.m_pObject = apPlaceAtRef;
         }
 
-        TESObjectREFR* __restrict placeAt = spplaceatref.pPtr;  // Q14: the resolved place-at reference, kept for the bytes (508 B with it, 518 B without; its restrict keeps the six angle and location copies in the game's order, without it six float stores are ordered differently; the PDB lists no such local)
+        TESObjectREFR* __restrict placeAt = spplaceatref.m_pObject;  // Q14: the resolved place-at reference, kept for the bytes (508 B with it, 518 B without; its restrict keeps the six angle and location copies in the game's order, without it six float stores are ordered differently; the PDB lists no such local)
         NiPoint3 pos;
         NiPoint3 rotation;
         rotation = placeAt->data.Angle;

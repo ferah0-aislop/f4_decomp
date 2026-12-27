@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1410a0000_9_o2_mnipoint3ops.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x1410a9df0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -111,15 +113,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPathingAvoidNode: a sphere to keep away from)
 struct BSPathingAvoidNode

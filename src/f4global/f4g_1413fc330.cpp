@@ -1,11 +1,13 @@
 // GameScript::`anonymous namespace'::AddItemFunctor::operator() -- port of RemoveItemFunctor 0x1413fd460 (same family). Non-EH build.
 // Weapon-state test: enum-typed bitfield (enum : unsigned int) compared as static_cast<int>(...) >= 3 gives the game's and eax,7 / cmp al,3 / jl.
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <stdlib.h>
 #include <new>
 #include <intrin.h>
+#include "NiPointer.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -131,25 +133,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle

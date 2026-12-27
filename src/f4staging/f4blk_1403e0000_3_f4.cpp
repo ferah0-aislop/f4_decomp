@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1403e0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -10,6 +11,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x1403e30d0
 namespace f4m_1403e30d0 {
@@ -336,23 +338,6 @@ private:
     long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-
-    ~NiPointer() {
-        T* object = m_pObject;
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* get() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // The unused virtual slots preserve the inherited positions of the calls below.
 class NiObjectNET : public NiObject {

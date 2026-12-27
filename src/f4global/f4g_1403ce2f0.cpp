@@ -5,37 +5,12 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include <new>
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 class layout TESObjectREFR (first two bases; the shared TESObjectREFR.h brings an empty global BSTArray)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
-// src: PC_PDB_2019 NiPointer<TESObjectREFR>
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& aspOther) : m_pObject(aspOther.m_pObject)   // Q14: the pointer is stored, read again, counted and stored again, as the inlined copy shows
-    {
-        T* pObject = aspOther.m_pObject;   // src: reasoned
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    NiPointer& operator=(const NiPointer& aspOther)   // src: reasoned (add the new reference, store, drop the old one)
-    {
-        if (m_pObject != aspOther.m_pObject) {
-            T* pOld = m_pObject;   // src: reasoned
-            T* pNew = aspOther.m_pObject;   // src: reasoned
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;   // 0x0
-};
 
 // src: PC_PDB_2019 bscore/bstarray.h:255 (BSTArray<T, Allocator> : Allocator, BSTArrayBase)
 template <class T, class Allocator>

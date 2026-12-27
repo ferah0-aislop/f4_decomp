@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140fe0000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140feb2a0
 namespace f4m_140feb2a0 {
@@ -89,19 +91,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-// src: PC_PDB_2019 (NiPointer<Actor>)
-// Holds the pointer only: the reference a lookup adds is dropped by the caller.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
 template <class T, class Manager>

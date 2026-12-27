@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140760000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x14076ab60
 namespace f4m_14076ab60 {
@@ -132,33 +134,6 @@ public:
 class TESForm { public: virtual ~TESForm(); char record[0x18]; };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-    NiPointer() throw() : ptr(0) {}
-    NiPointer(const NiPointer& o) throw() : ptr(o.ptr)
-    {
-        if (ptr)
-            ptr->IncRefCount();
-    }
-    ~NiPointer() throw()
-    {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-    void Set(T* value) throw()
-    {
-        T* old = ptr;
-        if (old != value) {
-            if (value)
-                value->IncRefCount();
-            ptr = value;
-            if (old)
-                old->DecRefCount();
-        }
-    }
-};
 
 // One slot of the handle manager's table.
 struct HandleEntry {
@@ -182,11 +157,11 @@ public:
             HandleEntry& entry = DAT_1438cd030[index];
             spSmartPointerOut.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
-                (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != index) {
+                (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) != index) {
                 spSmartPointerOut.Set(0);
             }
         }
-        return spSmartPointerOut.ptr != 0;
+        return spSmartPointerOut.m_pObject != 0;
     }
 };
 
@@ -348,7 +323,7 @@ bool Pathing::BuildLowPath(BSPathingLocation& aOrigin, BSPathingLocation& aDesti
             for (unsigned i = 0; i < infoPath.doors.size; ++i) {
                 if (infoPath.doors[i]) {
                     DoorPointer spdoor(infoPath.doors[i]->QDoor());
-                    TeleportLink link(spdoor.ptr, FUN_1400dff90(FUN_14047fc20(spdoor.ptr)));
+                    TeleportLink link(spdoor.m_pObject, FUN_1400dff90(FUN_14047fc20(spdoor.m_pObject)));
                     apRetPath->Doors.append(link);
                     PathingCell* cell = static_cast<PathingCell*>(infoPath.meshes[i + 1]->spCell.ptr);
                     ParentSpaceNode nextSpace(cell->GetWorldSpace() != 0, cell->GetInteriorCell(), cell->GetWorldSpace());

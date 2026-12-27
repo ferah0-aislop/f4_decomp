@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_142810000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x142810020
 namespace f4m_142810020 {
@@ -18,12 +20,6 @@ public:
     void ClearTextures();
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 // Pointer iterator over a BSTArray's items.
 template <class T>
@@ -308,19 +304,6 @@ bool FUN_142810180(void* self, Object_142810180* object)
 
 // @f4 0x1428103c0
 namespace f4m_1428103c0 {
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -565,14 +548,6 @@ public:
     uint32_t shadowAccumIndex;
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return pointer; }
-
-private:
-    T* pointer;
-};
 
 template <class T>
 class BSTArrayIterator {
@@ -862,7 +837,6 @@ class NiCollisionObject;
 struct NiRTTI;
 namespace BSStringPool { struct Entry; }
 class BSFixedString { BSStringPool::Entry* entry; };
-template <class T> class NiPointer { T* object; };
 struct NiBound { NiPoint3 center; float radius; };
 class NiTransform {
     float rotation[3][4];

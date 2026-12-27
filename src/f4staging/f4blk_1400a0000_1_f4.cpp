@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1400a0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1400a1cb0
 namespace f4m_1400a1cb0 {
@@ -59,15 +61,6 @@ struct NiPoint4 { float x, y, z, w; };   // field names are guesses
 struct NiMatrix3 { NiPoint4 m_pEntry[3]; };
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiAVObject : public NiObjectNET
 {

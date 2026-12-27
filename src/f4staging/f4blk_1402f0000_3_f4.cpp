@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x1402f3360
 namespace f4m_1402f3360 {
@@ -45,40 +46,6 @@ class NiNode : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        // Q14: local copy keeps the destructor null-check separate from the caller's check
-        T* pObject = m_pObject;
-        if (pObject != nullptr)
-            pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            if (apObject != nullptr)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject != nullptr)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* get() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    operator bool() const { return m_pObject != nullptr; }
-
-private:
-    T* m_pObject;
-};
 
 extern const unsigned char DAT_1436d8ca8[];
 extern const unsigned char DAT_1436d8cac[];

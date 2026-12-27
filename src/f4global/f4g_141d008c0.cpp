@@ -1,5 +1,6 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include "NiObject.h"
@@ -8,6 +9,7 @@
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 class NiTimeController;
 class NiExtraDataContainer;
@@ -20,11 +22,6 @@ namespace BSGraphics { class StructuredBuffer; class Texture; }
 namespace BSCombinedTriShapeUtil { class CombineObjectsMaterialHandle; }
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 
-template<class T> class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template<class T0, template<class> class T1> class BSTSmartPointer
 {

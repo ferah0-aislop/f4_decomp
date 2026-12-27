@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1400b0000_6_o2_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1400b6710
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -38,19 +40,6 @@ class NiAVObject : public NiRefObject
 {
 };
 
-// src: PDB 1.10.155 (member, the destructor)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the nested item type); a private stand-in until include/ has it
 class ExtraAttachedArrows3D

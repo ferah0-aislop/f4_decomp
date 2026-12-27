@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141040000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include <stddef.h>
+#include "NiPointer.h"
 
 // @f4 0x14104d080
 namespace f4m_14104d080 {
@@ -187,21 +189,7 @@ public:
 };
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : object(0) {}
 
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class CombatInventoryItem : public NiRefObject
@@ -297,26 +285,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    struct Adopt {
-    };
-
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name)
 class NiRefObject {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424d0000_f_f5_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -9,6 +10,7 @@
 #include "TESForm.h"
 #include <float.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1424dfe70
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -59,20 +61,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer();
-    NiPointer(T* apObject);
-    ~NiPointer();
-
-    operator T*() const;
-    T* operator->() const;
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template BSTArrayIterator: the pointer member, the pointer constructor, the
 // destructor, the comparison, the dereference and the increment)

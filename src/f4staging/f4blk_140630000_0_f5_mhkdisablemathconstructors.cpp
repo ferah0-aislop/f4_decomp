@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include "hkPlanarPrelude.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x140630c70
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -182,21 +183,6 @@ static inline const ReferenceQueries* queries(TESObjectREFR* ref)
 {
     return *reinterpret_cast<const ReferenceQueries* const*>(ref);
 }
-template <class T> class NiPointer
-{
-  public:
-    T* m_pObject;
-    explicit NiPointer(T* object) : m_pObject(object)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 struct BGSCollisionSoundEvent
 {

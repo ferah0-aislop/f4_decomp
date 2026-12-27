@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1409e0000_7_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x1409e7fc0
 namespace f4m_1409e7fc0 {
@@ -77,20 +79,6 @@ public:
     float fAngleZ;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <int SIZE, int AGE>
 class BSUntypedPointerHandle {

@@ -1,4 +1,5 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -6,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
@@ -54,13 +56,7 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 // The counted pointer the pointer handle manager hands back.
-template<class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
 
-    T* m_pObject;
-};
 
 // The form data a condition is checked against.
 struct ConditionCheckParams

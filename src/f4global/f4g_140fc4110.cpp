@@ -1,6 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -13,6 +14,7 @@
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140fc4110 (function name and the local hdesiredTarget)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, virtual slots
@@ -342,26 +344,6 @@ public:
     float m_fScale;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the comparison and the dereference)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T0* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    bool operator==(T0* apObject) const { return m_pObject == apObject; }
-    T0* operator->() const { return m_pObject; }
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer

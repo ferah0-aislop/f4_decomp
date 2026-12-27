@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x141e1c190
 namespace f4m_141e1c190 {
@@ -195,21 +196,6 @@ public:
     long m_uiRefCount;
 };
 
-// A counted reference.  src: PC_PDB_2019 NiPointer<bhkNPCollisionObject>
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        T* object = other.m_pObject;
-        if (object) {
-            object->IncRefCount();
-        }
-        m_pObject = object;
-    }
-
-    T* m_pObject;
-};
 
 // One body of a collision result.  src: PC_PDB_2019 hknpCollisionResult::BodyInfo
 struct Unknown141e1c300BodyInfo {
@@ -543,19 +529,7 @@ public:
 };
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
 
-    T* object;
-};
 
 class bhkCharacterPointCollector
 {
@@ -714,18 +688,7 @@ public:
 };
 
 // A counted reference to a scene object.  src: modding community
-template <class Type>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
 
-    Type* object;
-};
 
 // A 0x80-byte element that holds a counted reference at 0x70.
 struct Element {

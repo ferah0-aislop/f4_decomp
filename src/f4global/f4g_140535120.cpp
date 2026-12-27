@@ -1,4 +1,5 @@
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdlib.h>
 #include "BSFixedString.h"
@@ -6,6 +7,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
+#include "NiPointer.h"
 
 class NiRTTI;
 class NiExtraData;
@@ -56,14 +58,6 @@ public:
     unsigned __int64 unknown030;   // 0x30
 };
 
-template<class T0> class NiPointer
-{
-public:
-    T0* m_pObject;   // 0x0
-    T0* operator->() const { return m_pObject; }
-    operator T0*() const { return m_pObject; }
-    bool operator!() const { return m_pObject == 0; }
-};
 
 class BSGeometry : public NiAVObject
 {

@@ -1,3 +1,4 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include <intrin.h>
@@ -5,6 +6,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "Actor.h"
+#include "NiPointer.h"
 
 class HandleManager;
 template<class T>
@@ -19,18 +21,6 @@ __forceinline T* arr_end(BSTArray<T, BSTArrayHeapAllocator>& ar) {
 }
 
 
-template<class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 template<class T0, class T1> class BSTArray;
 class CombatGroup;

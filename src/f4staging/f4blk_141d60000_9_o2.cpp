@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141d60000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
@@ -9,6 +10,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "NiPointer.h"
 
 // @f4 0x141d69050
 namespace f4m_141d69050 {
@@ -150,13 +152,6 @@ public:
     virtual const NiNode* IsNode() const;
 };
 
-template <class T> class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject {
     BSFixedString m_kName;
@@ -1061,14 +1056,6 @@ public:
     virtual NiNode* GetAsNiNode();
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-
-    T* get() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 template <class T>
 class NiTObjectArray {
@@ -1217,13 +1204,6 @@ public:
     NiTransform m_kLocal;       // 30
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-};
 
 template <class T>
 class NiTObjectArray

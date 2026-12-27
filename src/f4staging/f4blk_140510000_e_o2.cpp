@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140510000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x14051e050
 namespace f4m_14051e050 {
@@ -262,15 +264,6 @@ bool FUN_14051e370(const SCRIPT_PARAMETER* parameters, const char* compiledParam
 
 // @f4 0x14051e3e0
 namespace f4m_14051e3e0 {
-// An intrusive smart pointer.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // One row of a rotation matrix (padded to 16 bytes).
 struct Unknown14051e3e0MatrixRow {

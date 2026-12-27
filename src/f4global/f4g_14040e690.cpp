@@ -1,9 +1,11 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "NiPointer.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 struct MemoryContext {
@@ -65,34 +67,6 @@ public:
       DeleteThis();
   }
 };
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
-  ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-  operator T *() const { return ptr; }
-  T *operator->() const { return ptr; }
-  void reset() throw() {
-    if (ptr) {
-      NiPointer previous;
-      previous.ptr = ptr;
-      ptr = 0;
-    }
-  }
-  void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-};
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:
   unsigned value;
@@ -121,12 +95,12 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.reset();
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 
@@ -254,7 +228,7 @@ void TESObjectREFR::ResetInventory(bool abLeveledOnly) throw() {
   DroppedItems *list = spExtraList->FUN_14008cc40();
   while (list && !FUN_1400b3420(list)) {
     BSPointerHandleSmartPointer<TESObjectREFR> spdropref(list->m_item);
-    TESObjectREFR *const &drop = spdropref.ptr;
+    TESObjectREFR *const &drop = spdropref.m_pObject;
     if (drop) {
       drop->spExtraList->FUN_14008cb10(DropHandle());
       if (!drop->spExtraList->HasQuestObjectAlias()) {

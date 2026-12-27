@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140e48700
 namespace f4m_140e48700 {
@@ -68,20 +69,6 @@ public:
     char refData[0x110 - 0x30];
 };
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* p) throw() : m_pObject(p) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() throw() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {

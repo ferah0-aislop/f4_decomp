@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
@@ -10,6 +11,7 @@
 #include "NiMatrix3.h"
 #include "NiPoint2.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141289f80
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -133,11 +135,6 @@ struct RendererUserSet {
 namespace nsInventory3DManager {
 class NewInventoryMenuItemLoadTask;
 }
-template <class T> class NiPointer {
-  public:
-    NiPointer() : m_pObject(0) {}
-    T *m_pObject;
-};
 class NiQuaternion {
   public:
     float w, x, y, z;

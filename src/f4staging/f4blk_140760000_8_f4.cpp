@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140760000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x140768510
 namespace f4m_140768510 {
@@ -41,20 +43,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* p = 0) : m_pObject(p) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <uint32_t A, uint32_t B> class BSUntypedPointerHandle
 {
@@ -123,15 +111,6 @@ public:
     volatile long refCount;
 };
 
-template<class T> struct NiPointer {
-    __forceinline ~NiPointer() {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 struct PathQuery {
     NiPoint3 point;
@@ -155,8 +134,8 @@ bool PathFinder::FUN_140768b50(void* end, void* start, void* filter, NiPoint3* p
     if (FUN_142489fb0(&query, filter)) {
         uint32_t extra;
         NiPointer<NiRefObject> result;
-        result.object = 0;
-        if (FUN_1424898f0(&query, &result.object, &extra)) {
+        result.m_pObject = 0;
+        if (FUN_1424898f0(&query, &result.m_pObject, &extra)) {
             *point = query.point;
             found = true;
         }

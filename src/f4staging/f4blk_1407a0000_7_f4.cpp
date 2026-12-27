@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1407a0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
@@ -8,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1407a7010
 namespace f4m_1407a7010 {
@@ -527,13 +529,6 @@ class NiNode : public NiAVObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return pObject; }
-    T* pObject;
-};
 
 namespace BSPreCulledObjects
 {
@@ -676,15 +671,6 @@ public:
     virtual void* GetGroup() const;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiObject
 {

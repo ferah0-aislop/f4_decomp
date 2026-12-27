@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <memory>
+#include "NiPointer.h"
 
 // @f4 0x141bb91c0
 namespace f4m_141bb91c0 {
@@ -24,11 +25,6 @@ public:
     virtual ~NiBinaryStream();
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 template <class T>
 class NiTNewInterface {
@@ -184,27 +180,6 @@ public:
     void DecRefCount() {
         uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
         if (newRefCount == 0) DeleteThis();
-    }
-};
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer(T* object) : m_pObject(object) { if (object) object->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    bool operator==(const NiPointer& object) const { return m_pObject == object.m_pObject; }
-    bool operator==(const T* object) const { return m_pObject == object; }
-    bool operator!=(const NiPointer& object) const { return m_pObject != object.m_pObject; }
-    bool operator!=(const T* object) const { return m_pObject != object; }
-    NiPointer& operator=(const NiPointer& other) {
-        T* object = other.m_pObject;
-        if (m_pObject != object) {
-            T* oldObject = m_pObject;
-            if (object) object->IncRefCount();
-            m_pObject = object;
-            if (oldObject) oldObject->DecRefCount();
-        }
-        return *this;
     }
 };
 template<class T> inline bool NiTIsEmpty(const T& object) { return object == T(0); }
@@ -770,12 +745,6 @@ public:
     unsigned int uiSize;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class NiObject;
 class NiObjectGroup;
@@ -958,30 +927,6 @@ public:
 	void DecRefCount() { unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount); if (!uiCount) DeleteThis(); }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(const NiPointer& arPtr)
-	{
-		T* pNew = arPtr.m_pObject;
-		T* pOld = m_pObject;
-		if (pOld != pNew)
-		{
-			if (pNew)
-				pNew->IncRefCount();
-			m_pObject = pNew;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
-	bool operator!=(const NiPointer& arPtr) const { return m_pObject != arPtr.m_pObject; }
-	T* m_pObject;
-};
 
 template <class T>
 class NiTNewInterface

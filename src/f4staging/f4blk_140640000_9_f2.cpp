@@ -5,36 +5,12 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x140649480
 namespace f4m_140649480 {
 class BSGeometry : public NiRefObject {};
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  void operator=(const NiPointer &rhs) {
-    T *old = m_pObject;
-    T *p = rhs.m_pObject;
-    if (old != p) {
-      if (p)
-        p->IncRefCount();
-      m_pObject = p;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-  void operator=(T *p) {
-    T *old = m_pObject;
-    if (old != p) {
-      if (p)
-        p->IncRefCount();
-      m_pObject = p;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-};
 
 class NiNode {
 public:

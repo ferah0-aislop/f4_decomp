@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140750000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -8,6 +9,7 @@
 #include "BSTArray.h"
 #include <float.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x14075d160
 namespace f4m_14075d160 {
@@ -313,15 +315,6 @@ class NiExtraData;
 class NiTimeController;
 struct NiRTTI;
 
-// src: RTTI for the scene graph smart pointer.
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -716,24 +709,6 @@ public:
     void DecRefCount() { if (_InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer& operator=(T* p)
-    {
-        T* old = m_pObject;
-        if (old != p)
-        {
-            if (p)
-                p->IncRefCount();
-            m_pObject = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class BSNavmeshObstacleData
 {
@@ -1012,14 +987,6 @@ public:
     BSDynamicTriShape* sp3DNode;
 };
 
-// src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // The obstacles placed by one reference.  src: PC_PDB_2019 BSNavmeshReferenceObstacleArray
 class BSNavmeshReferenceObstacleArray : public NiRefObject {

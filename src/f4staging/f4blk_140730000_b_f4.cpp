@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x14073b180
 namespace f4m_14073b180 {
@@ -54,36 +55,6 @@ private:
 
 class NiAVObject : public NiRefObject {};
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(nullptr) {}
-
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-    NiPointer& operator=(T* replacement)
-    {
-        T* previous = object;
-        if (previous != replacement) {
-            if (replacement)
-                replacement->IncRefCount();
-            object = replacement;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* get() const { return object; }
-    T* operator->() const { return object; }
-
-private:
-    T* object;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

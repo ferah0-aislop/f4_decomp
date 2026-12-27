@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1411c0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x1411cf170
 namespace f4m_1411cf170 {
@@ -539,12 +541,6 @@ struct AITimer {
     float fTargetTime;
     AITimer() : fStartTime(-FLT_MAX), fTargetTime(-FLT_MAX) {}
 };
-template<class T>
-class NiPointer {
-    T* ptr;
-public:
-    NiPointer() : ptr(nullptr) {}
-};
 class CombatPathController;
 class CombatPath : public CombatObject {
     unsigned hActor, eState, eLastState, eSpeed;
@@ -644,11 +640,6 @@ template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
 
-template<class T> class NiPointer {
-    T* ptr;
-public:
-    NiPointer() : ptr(0) {}
-};
 
 class CombatPathController : public CombatObject {
     NiPointer<NiRefObject> path;

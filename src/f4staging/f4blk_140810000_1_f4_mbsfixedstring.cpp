@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140811010
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -25,28 +26,6 @@ public:
   ObjectRefHandle(const ObjectRefHandle &rhs) { iBits = rhs.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  T *operator->() const { return m_pObject; }
-  operator T *() const { return m_pObject; }
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *value) {
-    if (m_pObject != value) {
-      T *old = m_pObject;
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-};
 typedef NiPointer<TESObjectREFR> RefPointer;
 struct HandleEntry {
   unsigned state;

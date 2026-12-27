@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x14103f210
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -52,35 +53,6 @@ public:
 class Actor : public TESFormBase, public BSHandleRefObject {
 };
 
-// src: PDB 1.10.155 (class template NiPointer: the member, the constructor, the destructor, the assignment of a pointer and the conversion)
-template <class T>
-class NiPointer {
-public:
-    T* pObject;
-
-    NiPointer() : pObject(0) {}
-    ~NiPointer()
-    {
-        if (pObject) {
-            pObject->DecRefCount();
-        }
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (pObject != apObject) {
-            T* pOld = pObject;
-            if (apObject) {
-                apObject->IncRefCount();
-            }
-            pObject = apObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-};
 
 // src: PDB 1.10.155 (the handle bits and the null handle)
 template <int INDEX_BITS, int AGE_BITS>
@@ -124,7 +96,7 @@ public:
             HandleTableEntry& rEntry = DAT_1438cd030[uiIndex];
             spSmartPointerOut = rEntry.pObject ? static_cast<T*>(rEntry.pObject) : 0;
             if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge
-                || (static_cast<uint32_t>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != uiIndex) {
+                || (static_cast<uint32_t>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != uiIndex) {
                 spSmartPointerOut = 0;
             }
         } else {
@@ -155,7 +127,7 @@ public:
     {
         if (arCached.hHandle.kHandle.iBits != 0) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arCached.hHandle, spActor);
-            pActor = spActor.pObject;
+            pActor = spActor.m_pObject;
         } else {
             pActor = arCached.pCached;
         }

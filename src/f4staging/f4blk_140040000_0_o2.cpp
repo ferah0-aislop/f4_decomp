@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140040000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <atomic>
 #include "BSSpinLock.h"
 #include "NiObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140040010
 namespace f4m_140040010 {
@@ -288,12 +290,6 @@ public:
     virtual BSGeometrySegmentData* GetSegmentData() const;  // 1d8
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T>
 class NiTObjectArray

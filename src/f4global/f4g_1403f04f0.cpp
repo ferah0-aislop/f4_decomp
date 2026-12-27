@@ -1,6 +1,7 @@
 // Source: disassembly of 0x1403f04f0 + shared TESForm.h (vtable, iFormFlags, cFormType), TESObjectREFR.h and Actor.h base lists
 // and fields, BSTArray.h; PC_PDB_2019 class layouts of BGSChangeFlags, LOADED_REF_DATA, BSModelDB::HandleListHead, NiPointer,
 // BGSLoadGameSubBuffer, BGSSaveLoadBuffer, BSExtraData, ExtraDismemberedLimbs; decorated names of every callee.
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
@@ -14,6 +15,7 @@
 #include "MagicTarget.h"
 #include "ActorState.h"
 #include "IPostAnimationChannelUpdateFunctor.h"
+#include "NiPointer.h"
 
 namespace BGSInventoryListEvent {
     struct Event;
@@ -48,11 +50,6 @@ class BGSInventoryList;
 class TESWaterForm;
 class NiAVObject;
 
-// src: PC_PDB_2019 class NiPointer<NiAVObject> (8 bytes)
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 class DismemberedLimb;
 namespace BGSBodyPartDefs {
     enum CAUSE_OF_DEATH {};

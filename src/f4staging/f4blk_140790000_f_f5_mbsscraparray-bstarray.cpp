@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x14079fe60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -66,13 +68,6 @@ public:
     __forceinline ~BSScrapArray() {}
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 enum DEFAULT_OBJECT {};
 enum SEX {};

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141c90000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141c95ac0
 namespace f4m_141c95ac0 {
@@ -91,24 +93,6 @@ public:
                              bool streamable, bool allowDeferredLoading);
 };
 
-template <class T> class NiPointer {
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_pObject;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* m_pObject;
-};
 
 namespace BSTextureDB {
 struct DBTraits {
@@ -208,28 +192,6 @@ class NiTexture : public NiRefObject
 {
 };
 
-// src: PDB 1.10.155 (member, assignment and its parameter): takes a reference to the new object before it lets go of
-// the old one
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        if (previous != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (Destroy and its parameter)
 class BSTextureDB
@@ -252,10 +214,6 @@ void BSTextureDB::DBTraits::Destroy(NiPointer<NiTexture>& arpTexture)
 // @f4 0x141c95c70
 namespace f4m_141c95c70 {
 class NiTexture;
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSTextureDB {
     struct DBTraits;

@@ -1,6 +1,7 @@
 // src: PC_PDB_2019 0x141d2b8b0 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method and local names, layouts; PrepareSkinningData, ReleaseSkinningData and
 // their parameters)
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 
@@ -12,6 +13,7 @@
 #include <string.h>
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
+#include "NiPointer.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -31,14 +33,6 @@ public:
     NiPoint3 m_Translate;  // 30
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the array's layout: the allocator's block, then the element count)
 template <class T, class Storage>

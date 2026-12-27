@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140bb0000_7_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "TESForm.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
+#include "NiPointer.h"
 
 // @f4 0x140bb76f0
 namespace f4m_140bb76f0 {
@@ -194,27 +196,6 @@ public:
     uint8_t unknown0e0[0x20];
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 class ActorValueInfo;
 

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141ba0000_2_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141ba2430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -57,13 +59,6 @@ extern const NiRTTI DAT_145c08ec0;   // the RTTI GetRTTI() is compared with (NiN
 class NiTimeController;
 class NiCollisionObject;
 
-template <class T>
-class NiPointer
-{
-public:
-	operator T*() const { return m_pObject; }
-	T* m_pObject;
-};
 
 class NiExtraData;
 

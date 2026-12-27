@@ -6,6 +6,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -20,6 +21,7 @@
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 class TESObjectCELL;
 class ActorMover;
@@ -27,18 +29,6 @@ class BSNavmesh;
 class BSNavmeshInfo;
 class Actor;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { Release(m_pObject); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-protected:
-    void Release(T* apObject) { if (apObject) apObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 // Q14: a 16-byte aligned point whose SIMD results are written with the store intrinsic
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A

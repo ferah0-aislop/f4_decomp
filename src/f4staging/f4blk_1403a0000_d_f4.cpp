@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1403add60
 namespace f4m_1403add60 {
@@ -201,29 +202,6 @@ class Actor : public TESObjectREFR {};
 extern NiMatrix3& FUN_140408790(const TESObjectREFR* self, NiMatrix3& arRot);
 extern float FUN_1403f8540(const TESObjectREFR* self);
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (apObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 class NavMesh : public TESForm {
 public:

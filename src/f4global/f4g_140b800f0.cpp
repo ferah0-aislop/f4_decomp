@@ -1,5 +1,7 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140b800f0 (function name)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -45,18 +47,6 @@ namespace PowerArmor
     bool QActorInPowerArmor(const Actor& arActor);
 }
 
-// src: PDB 1.10.155 (members)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(0) {}
-
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 // PlayerCharacter::pPlayer (src: PDB 1.10.155), the game's singleton smart pointer the shared map does not name
 extern NiPointer<PlayerCharacter> DAT_145aa4388;

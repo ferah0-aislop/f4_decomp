@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140730000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "TESForm.h"
 #include <emmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140732200
 namespace f4m_140732200 {
@@ -313,20 +315,6 @@ public:
 };
 class BSTriShape : public NiAVObject {};
 class NiNode : public NiAVObject {};
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  void operator=(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->DecRefCount();
-    }
-  }
-};
 class NiMatrix3 {
 public:
   float rows[3][4];
@@ -455,10 +443,10 @@ void BSTempEffectGeometryDecal::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
                   isSRGB, true);
   }
   BSLoadGameAVObject(apLoadGameBuffer, spGeometry, true, true);
-  if (spGeometry.ptr)
-    spParent = spGeometry.ptr->m_pkParent;
+  if (spGeometry.m_pObject)
+    spParent = spGeometry.m_pObject->m_pkParent;
   BSLoadGameAVObject(apLoadGameBuffer, spDecalParent, true, false);
-  if (spGeometry.ptr && spDecalParent.ptr)
+  if (spGeometry.m_pObject && spDecalParent.m_pObject)
     (*reinterpret_cast<EffectVTable **>(this))->initialize(this);
   bDecalLoaded = true;
 }

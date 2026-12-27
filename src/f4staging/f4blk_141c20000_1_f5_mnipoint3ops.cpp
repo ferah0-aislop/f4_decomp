@@ -5,42 +5,13 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x141c21de0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace f4m_141c21de0 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiRTTI;
 class NiObject : public NiRefObject {

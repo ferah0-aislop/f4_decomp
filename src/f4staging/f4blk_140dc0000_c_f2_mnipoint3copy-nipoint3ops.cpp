@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "Setting.h"
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x140dcc830
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -30,11 +32,6 @@ public:
     BGSProjectile *GetProjectileBase() const;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T *m_pObject;
-};
 
 struct DetectionFormulaData {
     int eLOSLocation;

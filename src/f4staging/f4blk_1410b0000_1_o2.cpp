@@ -4,6 +4,7 @@
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1410b1680
 namespace f4m_1410b1680 {
@@ -198,15 +199,6 @@ public:
     void DecRefCount() { if (_InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* p) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class Actor : public TESObjectREFR
 {

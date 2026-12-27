@@ -5,49 +5,11 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141c61100
 namespace f4m_141c61100 {
 class NiAVObject : public NiObject {};
-template <class T> class NiPointer {
-public:
-  NiPointer(T *object = 0) : m_pObject(object) {
-    if (object)
-      object->IncRefCount();
-  }
-  NiPointer(const NiPointer &other) : m_pObject(other.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *object) {
-    T *old = m_pObject;
-    if (old != object) {
-      if (object)
-        object->IncRefCount();
-      m_pObject = object;
-      if (old)
-        old->DecRefCount();
-    }
-    return *this;
-  }
-  NiPointer &operator=(const NiPointer &other) {
-    T *next = other.m_pObject;
-    if (m_pObject != next) {
-      T *previous = m_pObject;
-      if (next)
-        next->IncRefCount();
-      m_pObject = next;
-      if (previous)
-        previous->DecRefCount();
-    }
-    return *this;
-  }
-  T *m_pObject;
-};
 
 template <class T> class NiTNewInterface;
 template <class T, class Alloc> class NiTArray {

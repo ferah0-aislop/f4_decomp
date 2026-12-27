@@ -9,6 +9,7 @@
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
 #include <cstdint>
+#include "NiPointer.h"
 
 // @f4 0x1401c7c10
 namespace f4m_1401c7c10 {
@@ -40,33 +41,6 @@ namespace BSVisit {
     };
 }
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& arRhs)
-    {
-        T* pOld = m_pObject;
-        T* pNew = arRhs.m_pObject;
-        if (pOld != pNew)
-        {
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T, class Manager> class BSPointerHandleManagerInterface
 {

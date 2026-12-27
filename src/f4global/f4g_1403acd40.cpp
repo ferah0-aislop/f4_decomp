@@ -1,8 +1,10 @@
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 inline BaseFormComponent::~BaseFormComponent() {}
 class BSFixedStringCS : public BSFixedString {
@@ -54,9 +56,6 @@ public:
 };
 class TESObjectLAND : public TESForm {};
 class NavMesh;
-template <class T> class NiPointer {
-  T *ptr;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {

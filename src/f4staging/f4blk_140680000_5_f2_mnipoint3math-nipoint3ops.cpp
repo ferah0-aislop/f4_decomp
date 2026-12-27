@@ -10,6 +10,7 @@
 #include "NiMatrix3.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x140685a60
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -65,31 +66,6 @@ namespace BSResource
     template <class T0, class T1> class EntryDBTraits;
 }
 
-// src: PDB 1.10.155 (the class template, the destructor, the constructors, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the size, 0x10, and virtual slots 0 to 10)
 class NiObject : public NiRefObject

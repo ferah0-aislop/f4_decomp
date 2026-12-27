@@ -2,6 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Actor.h"
@@ -11,6 +12,7 @@
 #include <intrin.h>
 #include <nmmintrin.h>
 #include <cstddef>
+#include "NiPointer.h"
 
 extern NiPoint3 DAT_145c08da0;
 extern float DAT_1438052f8;
@@ -51,19 +53,6 @@ struct NiBound {
     float radius;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 class NiAVObject {
 public:

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141db0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
@@ -8,6 +9,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141db5430
 namespace f4m_141db5430 {
@@ -192,22 +194,6 @@ private:
   unsigned uiSize;
 };
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer() : m_pObject(0) {}
-  NiPointer &operator=(T *pObject) {
-    T *pOld = m_pObject;
-    if (pOld != pObject) {
-      if (pObject)
-        pObject->IncRefCount();
-      m_pObject = pObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-};
 
 class NiAVObject;
 class hkaSkeleton;
@@ -477,13 +463,6 @@ public:
   }
 };
 extern float DAT_143845854;
-template <class T> class NiPointer {
-  T *ptr;
-
-public:
-  T *operator->() const { return ptr; }
-  operator T *() const { return ptr; }
-};
 class bhkRagdollPenetrationUtil {
 public:
   struct ConstrainedSystem {

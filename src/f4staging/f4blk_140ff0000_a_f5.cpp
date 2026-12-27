@@ -1,13 +1,14 @@
 // src/f4staging/f4blk_140ff0000_a_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x140ffa890
 namespace f4m_140ffa890 {
 class TESObjectREFR {public:virtual ~TESObjectREFR();};
 class Actor:public TESObjectREFR {public:float GetAimHeading()const;};
-template<class T> class NiPointer {public:T* ptr;};
 class BGSAction;
 class ActionInput {
 public:
@@ -64,7 +65,7 @@ CombatMovementAnimation::CombatMovementAnimation(Actor* actor,ANIM anim,const Ni
     float direction=0;
     if(vector->x!=0 || vector->y!=0)direction=vector->GetZAngleFromVector();
     fMovementDirection=direction;
-    float heading=static_cast<Actor*>(ActionData.spRef.ptr)->GetAimHeading();
+    float heading=static_cast<Actor*>(ActionData.spRef.m_pObject)->GetAimHeading();
     ActionData.ActionData.iData=CombatUtilities::GetCombatDirection(GetAngleDelta(heading,direction));
 }
 }   // namespace f4m_140ffa890

@@ -7,6 +7,7 @@
 #include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -114,42 +115,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class template, the constructors, the destructor, the copy assignment, the member, the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        T* pObject = arPtr.m_pObject;
-        if (pObject) pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject) pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (arPtr.m_pObject != m_pObject)
-        {
-            arPtr.m_pObject->IncRefCount();
-            T* pOldObject = m_pObject;
-            m_pObject = arPtr.m_pObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the bases, virtual slot 1 DeleteThis, the size, 0x10, gaps named by their offset)
 // src: PDB 1.10.155 (base, virtual slot 1, the size, 0x28, gaps named by their offset)

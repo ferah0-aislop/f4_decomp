@@ -3,10 +3,12 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPoint2.h"
+#include "NiPointer.h"
 
 // @f4 0x140e045e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -470,12 +472,6 @@ extern const float DAT_143794574;
 extern const float DAT_145c08da4;
 extern const float DAT_145c08da8;
 extern Actor* DAT_1459d6fd0;
-template <class T> class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 extern NiPointer<PlayerCharacter> DAT_145aa4388;
 

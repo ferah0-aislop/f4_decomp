@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140840000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x1408410f0
 namespace f4m_1408410f0 {
@@ -95,14 +97,6 @@ private:
     uint64_t flags;
 };
 
-template<class T> class NiPointer
-{
-public:
-    operator T*() const { return ptr; }
-    T* operator->() const { return ptr; }
-private:
-    T* ptr;
-};
 
 extern NiPointer<NiAVObject> DAT_145a592e8;
 

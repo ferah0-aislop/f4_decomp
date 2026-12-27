@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140fd0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x140fd0850
 namespace f4m_140fd0850 {
@@ -203,19 +205,6 @@ public:
     MagicSystem::CastingSource eCastingSource;      // 1d0
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-// Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
 template <class T, class Manager>
@@ -271,16 +260,6 @@ MagicCaster* Projectile::DetermineMagicCaster() const
 
 // @f4 0x140fd08f0
 namespace f4m_140fd08f0 {
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyId : hkHandle<unsigned int, 0x7fffffff, hknpBodyIdBaseDiscriminant>
@@ -679,19 +658,6 @@ public:
     NiAVObject* GetFireNode(BGSEquipIndex aEquipIndex) const;
 };
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-// Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
 template <class T, class Manager>
@@ -1053,19 +1019,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
-// Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
 template <class T, class Manager>

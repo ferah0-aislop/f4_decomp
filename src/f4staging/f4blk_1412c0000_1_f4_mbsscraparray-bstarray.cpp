@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1412c1e00
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -20,15 +21,6 @@ namespace f4m_1412c1e00 {
 class BGSKeyword;
 class BGSLocation;
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject) { T* p = ptr.m_pObject; if (p) p->IncRefCount(); m_pObject = p; }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {

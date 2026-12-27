@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1400f0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1400fc030
 namespace f4m_1400fc030 {
@@ -70,10 +72,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T&, BSTEventSource<T>*) = 0;
 };
 
-template <class T>
-class NiPointer {
-    T* pointer;
-};
 
 // src: PC_PDB_2019 (form component names and world-space base classes)
 class BaseFormComponent {

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140710000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "TESForm.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x14071d430
 namespace f4m_14071d430 {
@@ -492,15 +494,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-// src: symbol map (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 class HandleManager;
 
@@ -1157,15 +1150,6 @@ public:
     AIProcess* pCurrentProcess; // 300
 };
 
-// src: symbol map (NiPointer<TESObjectREFR>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
 bool FUN_14000ac90(const BSPointerHandle<TESObjectREFR>& handle, NiPointer<TESObjectREFR>& pointer);

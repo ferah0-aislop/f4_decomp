@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141bc0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141bce5f0
 namespace f4m_141bce5f0 {
@@ -223,20 +225,6 @@ class NiAVObject : public NiObject
 {
 };
 
-// src: PDB 1.10.155 (class template NiPointer over NiSkinData: the member and operator->)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>&);
-    NiPointer(T0* apObject);
-    NiPointer();
-    ~NiPointer();
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr);
-    T0* operator->() const { return m_pObject; }
-
-    T0* m_pObject;
-};
 
 class NiSkinPartition;
 class NiTransform;
@@ -523,12 +511,6 @@ class NiObject : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class NiAVObject : public NiObject
 {
@@ -880,15 +862,6 @@ public:
 extern const BSFixedString DAT_145c08f00;   // an empty string shared by the segment data
 extern const unsigned int DAT_1436dba00;    // 0xdeadbeef, the end-of-chain sentinel of empty scatter tables
 
-// src: PC_PDB_2019 (NiPointer<T>, reduced to its null construction)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (NiObject, reduced)
 class NiObject

@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "BSIntrusiveRefCounted.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140028390
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -22,27 +23,6 @@ namespace f4m_140028390 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-template<class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* object) {
-        if (m_pObject != object) {
-            T* old = m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 struct HandleEntry {
     unsigned iHandleEntryBits;

@@ -1,5 +1,6 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -7,12 +8,8 @@
 #include "Scaleform_GFx_Value.h"
 #include <new>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
-template<class T> class NiPointer {
-    T *m_pObject;
-public:
-    NiPointer() : m_pObject(0) {}
-};
 class BSFixedStringCS {
     BSStringPool::Entry *pData;
 public:

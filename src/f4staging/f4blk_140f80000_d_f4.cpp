@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f80000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
@@ -20,6 +21,7 @@
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
 #include "BSNonReentrantSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140f8d1c0
 namespace f4m_140f8d1c0 {
@@ -95,21 +97,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    ~NiPointer() {
-        if (pObject) {
-            pObject->DecRefCount();
-        }
-    }
-
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 class NiAVObject;
 class TESObjectANIO;
@@ -383,19 +370,6 @@ class NiNode;
 
 extern const BSUntypedPointerHandle<21, 5> DAT_1438cce04;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

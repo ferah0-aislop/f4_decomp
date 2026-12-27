@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141b90000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <string.h>
 #include <wchar.h>
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x141b98000
 namespace f4m_141b98000 {
@@ -820,7 +822,7 @@ bool Node::FUN_141b98770(Node* other){if(!FUN_141ba3ac0(other))return false;unsi
 // @f4 0x141b98920
 namespace f4m_141b98920 {
 // src: RTTI NiNode/NiTObjectArray<NiPointer<NiAVObject>>; FNV capacity-array constructor reference.
-class NiAVObject;template<class T>class NiPointer{public:T* value;};void* FUN_1401c8490(unsigned);
+class NiAVObject;void* FUN_1401c8490(unsigned);
 template<class T>class NiTNewInterface{public:static T* Allocate(unsigned count){return (T*)FUN_1401c8490(count);}};
 template<class T,class Allocator>class NiTArray{public:virtual ~NiTArray();T* data;unsigned short capacity,size,occupied,growth;NiTArray(unsigned cap,unsigned grow){capacity=(unsigned short)cap;growth=(unsigned short)grow;size=0;occupied=0;if(capacity)data=Allocator::Allocate(capacity);else data=0;}};
 template<class T>class NiTObjectArray:public NiTArray<T,NiTNewInterface<T>>{public:NiTObjectArray(unsigned cap,unsigned grow):NiTArray<T,NiTNewInterface<T>>(cap,grow){}virtual ~NiTObjectArray();};
@@ -1100,27 +1102,6 @@ public:
     long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject) {
-                pObject->IncRefCount();
-            }
-            m_pObject = pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class NiTNewInterface {
@@ -1279,54 +1260,6 @@ struct NiAVObject {
     }
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-
-    inline NiPointer(T* pObject = 0) : m_pObject(pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    inline NiPointer(const NiPointer& ptr) : m_pObject(ptr.m_pObject) {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    inline ~NiPointer() {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    inline NiPointer& operator=(const NiPointer& ptr) {
-        if (m_pObject != ptr.m_pObject) {
-            T* pOld = m_pObject;
-            if (ptr.m_pObject) {
-                ptr.m_pObject->IncRefCount();
-            }
-            m_pObject = ptr.m_pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    inline NiPointer& operator=(T* pObject) {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject) {
-                pObject->IncRefCount();
-            }
-            m_pObject = pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    inline operator T*() const { return m_pObject; }
-};
 
 void FUN_1403de4c0(void*, unsigned int);
 void FUN_141b9a460(void*, unsigned int, void*);

@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // A filler virtual named by its slot number: the slots the function does not use, so the called slots sit at the game's positions.
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -108,39 +109,6 @@ class NiNode : public NiAVObject
 {
 };
 
-// src: PDB 1.10.155 (the smart pointer: the constructors, the destructor, the assignment and the conversions)
-template <class TPtrObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TPtrObject* apObject) : m_pObject(0) { *this = apObject; }
-    ~NiPointer()
-    {
-        TPtrObject* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(TPtrObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TPtrObject* pOldObject = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    TPtrObject* operator->() const { return m_pObject; }
-    operator TPtrObject*() const { return m_pObject; }
-
-    TPtrObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the scatter table traits arguments of the cloning maps: empty)
 struct BSTScatterTableDefaultKVStorage

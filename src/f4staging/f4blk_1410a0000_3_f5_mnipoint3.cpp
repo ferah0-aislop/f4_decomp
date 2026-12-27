@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <float.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1410a3360
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -322,35 +323,6 @@ public:
     bool GetMaximumAimHeadingAngles(float& arfLeftAngle, float& arfRightAngle) const;
 };
 
-// src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class BSPointerHandleManagerEntry
 {

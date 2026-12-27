@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140840000_4_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSHandleRefObject.h"
@@ -9,6 +10,7 @@
 #include <math.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140844cb0
 namespace f4m_140844cb0 {
@@ -74,14 +76,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
 
 extern const NiPoint3 DAT_1438487c0;
 
-template <class T> class NiPointer {
-  T *ptr;
-public:
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
-  }
-};
 
 template <unsigned int N> class BSTSmallArrayHeapAllocator {
 protected:

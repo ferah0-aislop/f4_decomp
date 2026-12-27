@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141c40000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <DirectXMath.h>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x141c44010
 namespace f4m_141c44010 {
@@ -133,13 +135,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* pObject = 0) throw() : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    T* m_pObject;
-};
 
 // src: RTTI
 class NiInterpController : public NiTimeController_FUN_141ba68d0
@@ -294,11 +289,6 @@ public:
     void* pData;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 class NiTimeController;
 class NiExtraDataContainer;

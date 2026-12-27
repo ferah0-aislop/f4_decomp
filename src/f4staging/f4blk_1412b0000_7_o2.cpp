@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1412b7070
 namespace f4m_1412b7070 {
@@ -38,14 +39,6 @@ public:
     float m_fMaxFarNearRatio;   // 0x180
 };
 
-template <class T> class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (UI3DSceneManager, 288 bytes; only the members used here)
 class UI3DSceneManager
@@ -479,10 +472,6 @@ void FUN_1412b7560(Object_1412b7560* object)
 namespace f4m_1412b7610 {
 // src: PC_PDB_2019 0x1412b7610
 
-template <class T> struct NiPointer
-{
-    T* pObject;
-};
 
 struct NiColor
 {
@@ -638,7 +627,7 @@ void MenuLight::AttachLightsToNode(NiNode* apNode)
     if (pNext)
         pNext->AttachLightsToNode(apNode);
 
-    if (spLight.pObject && apNode)
+    if (spLight.m_pObject && apNode)
     {
         NiNode* pParent;
         if (bAttachedToNode && pNode)
@@ -646,8 +635,8 @@ void MenuLight::AttachLightsToNode(NiNode* apNode)
         else
             pParent = DAT_145aa4730->pShadowNode;
 
-        pParent->DetachChild(spLight.pObject->spLight.pObject);
-        apNode->AttachChild(spLight.pObject->spLight.pObject, true);
+        pParent->DetachChild(spLight.m_pObject->spLight.m_pObject);
+        apNode->AttachChild(spLight.m_pObject->spLight.m_pObject, true);
         pNode = apNode;
         bAttachedToNode = true;
     }
@@ -982,20 +971,7 @@ class ImageSpaceModifierInstance : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator>
 struct ImageSpaceModifierInstanceNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1243,16 +1219,6 @@ private:
     long refCount;
 };
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class ImageSpaceModifierInstance : public NiRefObject {};
 template <class T, class Allocator> class BSTArray;

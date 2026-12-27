@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140a00000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <math.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140a024a0
 namespace f4m_140a024a0 {
@@ -152,11 +154,7 @@ public:
 
 class NiNode;
 // A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    T* pObject;
-};
+
 // The engine's resource loaders.  src: PC_PDB_2019 (namespace and class names)
 namespace BSResource {
     enum ErrorCode {

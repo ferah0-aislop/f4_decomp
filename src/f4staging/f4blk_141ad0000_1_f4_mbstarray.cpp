@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141ad1380
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -37,26 +38,6 @@ public:
 };
 extern SoundReleaser *DAT_145b0d210;
 class NiAVObject : public NiRefObject {};
-template <class T> class NiPointer {
-public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
-    NiPointer(T *p) : ptr(p) {
-        if (p)
-            p->IncRefCount();
-    }
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-    void reset() {
-        T *old = ptr;
-        if (old) {
-            ptr = 0;
-            old->DecRefCount();
-        }
-    }
-};
 class NiObjectGarbage {
 public:
     static bool Add(const NiPointer<NiRefObject> &);
@@ -246,7 +227,7 @@ void BSAudioManager::DeleteSound(unsigned auiSoundKey) {
     unsigned movingHash = Hash(soundID);
     ExtractValue<NiPointer<NiAVObject>> extractObject(spobj);
     if (FUN_141ad5e80(&moving, moving.entries, movingHash, auiSoundKey, &extractObject)) {
-        NiObjectGarbage::Add(NiPointer<NiRefObject>(spobj.ptr));
+        NiObjectGarbage::Add(NiPointer<NiRefObject>(spobj.m_pObject));
         spobj.reset();
     }
     SoundMessageList &list = plookup->QueuedMessages;

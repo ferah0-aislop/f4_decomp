@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140830000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -7,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x140839130
 namespace f4m_140839130 {
@@ -175,22 +177,6 @@ public:
 };
 class NiNode;
 
-template<class T>
-class NiPointer {
-public:
-    T* ptr;
-    NiPointer& operator=(T* p) {
-        T* old = ptr;
-        if (old != p) {
-            if (p)
-                p->IncRefCount();
-            ptr = p;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-};
 
 class ImageSpaceModifierInstance {
 public:

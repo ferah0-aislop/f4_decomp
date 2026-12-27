@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140fe0300
 namespace f4m_140fe0300 {
@@ -482,27 +483,6 @@ public:
 	BSPointerHandle& operator=(const BSPointerHandle& arOther) { H::operator=(arOther); return *this; }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* pObject)
-	{
-		T* pOld = m_pObject;
-		if (pOld != pObject)
-		{
-			if (pObject)
-				pObject->IncRefCount();
-			m_pObject = pObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	NiPointer& operator=(const NiPointer& ptr) { return operator=(ptr.m_pObject); }
-
-	T* m_pObject;
-};
 
 class NiAVObject : public NiRefObject
 {

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1412b0000_4_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x1412b4030
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -25,15 +27,6 @@ public:
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
-template<class T> class NiPointer {
-public:
-    T* ptr;
-    NiPointer() : ptr(0) {}
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-};
 
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -72,7 +65,7 @@ struct HideSubtitlePredicate {
         if (!abRemove) {
             NiPointer<TESObjectREFR> speaker;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arInfo.hSpeaker, speaker);
-            abRemove = !speaker.ptr;
+            abRemove = !speaker.m_pObject;
         }
         return BSContainer::kContinue;
     }

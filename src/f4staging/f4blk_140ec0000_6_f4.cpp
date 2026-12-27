@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140ec6ba0
 namespace f4m_140ec6ba0 {
@@ -19,20 +20,6 @@ class BSLight : public NiRefObject {
 public:
     char lightState[0xb8 - sizeof(NiRefObject)];
     NiLight* spLight;
-};
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    void operator=(T* p) {
-        T* old = m_pObject;
-        if (old != p) {
-            if (p) p->IncRefCount();
-            m_pObject = p;
-            if (old) old->DecRefCount();
-        }
-    }
 };
 struct REFR_LIGHT {
     NiPointer<NiLight> spLight;

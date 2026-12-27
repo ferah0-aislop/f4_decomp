@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <new>
 #include "BSReadWriteLock.h"
+#include "NiPointer.h"
 
 // @f4 0x1403922a0
 namespace f4m_1403922a0 {
@@ -1240,53 +1241,6 @@ public:
     volatile long iRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* object = m_pObject;
-        T* target = other.m_pObject;
-        if (object != target) {
-            if (target)
-                target->IncRefCount();
-            m_pObject = target;
-            if (object)
-                object->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* pOther)
-    {
-        T* object = m_pObject;
-        if (object != pOther) {
-            if (pOther)
-                pOther->IncRefCount();
-            m_pObject = pOther;
-            if (object)
-                object->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class ExteriorCellLoader {
 public:

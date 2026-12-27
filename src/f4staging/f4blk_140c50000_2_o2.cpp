@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c50000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x140c52070
 namespace f4m_140c52070 {
@@ -455,7 +457,6 @@ namespace SourceActionMap{bool DoAction(TESObjectREFR*,DEFAULT_OBJECT);}
 extern DEFAULT_OBJECT DAT_143786488[][4];
 template<class T,class A>class BSTArray:public A,public BSTArrayBase{};
 struct BSSoundHandle{unsigned int soundID;bool assumeSuccess;unsigned int state;};
-template<class T>class NiPointer{public:T* pObject;};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class P=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer{public:T* pPtr;};
 template<unsigned int A,unsigned int B>class BSUntypedPointerHandle{public:unsigned int value;};

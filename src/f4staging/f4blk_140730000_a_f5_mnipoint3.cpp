@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x14073aee0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -13,25 +14,6 @@ namespace f4m_14073aee0 {
 #define NIPOINT3_SPECIAL_MEMBERS
 // src: PC_PDB_2019 0x14073aee0
 
-template <class T> class NiPointer {
-public:
-    NiPointer(T* p = 0) : m_pObject(p) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(const NiPointer& o) : m_pObject(o.m_pObject) { if (m_pObject) m_pObject->IncRefCount(); }
-    NiPointer(NiPointer&& o) { T* p = o.m_pObject; o.m_pObject = 0; m_pObject = p; }
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    NiPointer& operator=(T* p) {
-        T* pOld = m_pObject;
-        if (pOld != p) {
-            if (p) p->IncRefCount();
-            m_pObject = p;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class NiMatrix3 { public: float entry[3][3]; };
 class NiQuaternion { public: void ToRotation(NiMatrix3& m) const; float w, x, y, z; };

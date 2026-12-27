@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1405d0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x1405d4000
 namespace f4m_1405d4000 {
@@ -337,10 +339,6 @@ class BGSQuestObjective;
 class TESGlobal;
 class BGSStoryEvent;
 class QueuedPromoteQuestTask;
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer() : ptr(0) {}
-};
 template <class A, class B> struct BSTTuple {
   A first;
   B second;

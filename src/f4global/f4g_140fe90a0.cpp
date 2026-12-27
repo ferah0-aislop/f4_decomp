@@ -3,6 +3,7 @@
 // part of the bound height; aim from the node or from the player's aim) and creates the
 // prediction projectile for missile and beam projectiles. Built on another
 // contributor's closest attempt on this row, reworked with the shared player pointer.
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
@@ -18,6 +19,7 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -251,26 +253,6 @@ public:
     unsigned __int64 uiFlags;   // 0x260: src: reasoned (bit 0x10000000: dual cast)
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted: the reference count at +8)
 class TBO_InstanceData {

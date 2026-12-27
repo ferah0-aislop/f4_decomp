@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140700000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
 #include <atomic>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x140709070
 namespace f4m_140709070 {
@@ -1705,12 +1707,6 @@ public:
     TESBoundObject* pObjectReference;       // 0xe0
 };
 
-template <class T> class NiPointer {
-public:
-    T* ptr;
-    NiPointer() throw() : ptr(0) {}
-    ~NiPointer() throw() { if (ptr) ptr->DecRefCount(); }
-};
 
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -1808,7 +1804,7 @@ void BGSProcedureUseIdleMarkerExecState::ProcessHigh(BGSProcessContext& arContex
     }
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
-    if (sptarget.ptr && sptarget.ptr->pObjectReference && sptarget.ptr->pObjectReference->formType == 0x31) {
+    if (sptarget.m_pObject && sptarget.m_pObject->pObjectReference && sptarget.m_pObject->pObjectReference->formType == 0x31) {
         pProcess->SetTarget(pActor, hTarget);
         BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spactorCurrentRequest;
         FUN_140dae8e0(pActor, spactorCurrentRequest);

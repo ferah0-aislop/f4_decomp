@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141040000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include "NiRefObject.h"
 #include "Actor.h"
 #include "BSTArray_inst.h"
+#include "NiPointer.h"
 
 // @f4 0x141044c00
 namespace f4m_141044c00 {
@@ -261,11 +263,6 @@ static inline int Find(const ObjectInstanceArray& a, const BGSObjectInstance& va
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
 
-template<class T> class NiPointer {
-public:
-    T* ptr;
-    NiPointer() : ptr(0) {}
-};
 
 class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
@@ -313,8 +310,8 @@ struct ActorRef {
         ActorSource source(arController.spCachedAttacker, arController.hAttacker);
         if (source.handle.iBits) {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.handle, held);
-            actor = held.ptr;
-            if (held.ptr) held.ptr->DecRefCount();
+            actor = held.m_pObject;
+            if (held.m_pObject) held.m_pObject->DecRefCount();
         } else {
             actor = source.direct;
         }

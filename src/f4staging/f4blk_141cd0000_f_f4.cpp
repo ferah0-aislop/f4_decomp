@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141cdf900
 namespace f4m_141cdf900 {
@@ -235,46 +236,6 @@ public:
     BSFixedString m_kName;   // +10
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arOther) { return operator=(arOther.m_pObject); }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    bool operator==(const T* apObject) const { return m_pObject == apObject; }
-    bool operator!=(const T* apObject) const { return m_pObject != apObject; }
-    bool operator==(const NiPointer& arOther) const { return m_pObject == arOther.m_pObject; }
-    bool operator!=(const NiPointer& arOther) const { return m_pObject != arOther.m_pObject; }
-    T* m_pObject;
-};
 
 class BSStream;
 

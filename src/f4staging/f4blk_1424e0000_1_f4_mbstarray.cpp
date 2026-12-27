@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1424e17d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -15,19 +16,6 @@ namespace f4m_1424e17d0 {
 class BSNavmeshObstacleData : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& arSource) : m_pObject(arSource.m_pObject)
-    {
-        T* pObject = arSource.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    T* m_pObject;
-};
 
 typedef NiPointer<BSNavmeshObstacleData> ObstaclePointer;
 

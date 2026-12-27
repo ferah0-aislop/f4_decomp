@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x1409ecab0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -51,12 +53,6 @@ public:
     virtual NiAVObject* Get3D() const;   // slot 140 (+0x460)  src: PC_PDB_2019 0x140405e50
 };
 
-template <class T> class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
 
 class BGSObjectInstanceExtra
 {

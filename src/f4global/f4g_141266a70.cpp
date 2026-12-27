@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 class TESAmmo;
 class BGSProjectile;
@@ -82,36 +83,6 @@ extern void FUN_1403fb9f0(TESObjectREFR *, BGSInventoryItem &) throw();
 extern Actor *DAT_145aa4388;
 extern SettingT<GameSettingCollection> sActiveExplosiveDescription;
 
-template <class T> class NiPointer {
-public:
-  NiPointer() throw() : m_pObject(nullptr) {}
-  ~NiPointer() throw() {
-    if (m_pObject) {
-      m_pObject->DecRefCount();
-    }
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject) {
-        apObject->IncRefCount();
-      }
-      m_pObject = apObject;
-      if (pOld) {
-        pOld->DecRefCount();
-      }
-    }
-    return *this;
-  }
-  void reset() {
-    if (m_pObject) {
-      NiPointer previous;
-      previous.m_pObject = m_pObject;
-      m_pObject = nullptr;
-    }
-  }
-  T *m_pObject;
-};
 
 template <class Handle> class BSPointerHandleManager {
 public:

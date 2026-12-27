@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c20000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include "BSFixedString.h"
@@ -19,6 +20,7 @@
 #include "MemoryManager.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140c24390
 namespace f4m_140c24390 {
@@ -895,18 +897,6 @@ struct AutoMemContext
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-template<class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140010000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x140017730
 namespace f4m_140017730 {
@@ -306,13 +308,7 @@ class BSPathingRequest;
 class BSPathingSolution;
 // A counted reference to a NetImmerse object.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer();
-    T* m_pObject;
-};
+
 // A handle to an actor.  src: PC_PDB_2019 (class name BSPointerHandle); layout src: reasoned
 struct ActorHandle {
     ActorHandle() : iHandle(0) {}

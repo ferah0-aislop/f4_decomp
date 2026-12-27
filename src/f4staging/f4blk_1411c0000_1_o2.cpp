@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1411c0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1411c1290
 namespace f4m_1411c1290 {
@@ -160,19 +162,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Two floats read from a source by FUN_140e8f110 (which then adjusts the first when it is out of range).
 struct FloatPair
@@ -200,12 +189,12 @@ void PairsAndPointer_1411c1620::FUN_1411c1620(void* a_source)
 	FUN_140e8f110(&m_first, a_source);
 	FUN_140e8f110(&m_second, a_source);
 	NiRefObject* object = FUN_14108b190(a_source);
-	NiRefObject* old = m_pointer.m_object;
+	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_pointer.m_object = object;
+		m_pointer.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
@@ -379,13 +368,6 @@ class CombatController;
 class CombatAimController;
 class CombatPath;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 template <class T1, class T2>
 struct BSTTuple {

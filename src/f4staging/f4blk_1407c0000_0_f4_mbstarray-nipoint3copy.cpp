@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1407c0ec0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -112,28 +113,6 @@ public:
 
 void FUN_141b97820(NiAVObject* apObject, BSFixedString&& aName); // NiObjectNET::SetName
 
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
-
-    NiPointer& operator=(T* apObject) {
-        if (pObject != apObject) {
-            T* pOldObject = pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& aOther) { return *this = aOther.pObject; }
-
-    T* pObject;
-};
 
 class TESWorldSpace : public TESForm {
 public:

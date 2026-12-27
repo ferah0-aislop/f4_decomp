@@ -11,6 +11,7 @@
 #include "Actor.h"
 #include "AITimer.h"
 #include "BSReadWriteLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140ffd4e0
 namespace f4m_140ffd4e0 {
@@ -56,30 +57,6 @@ class Actor : public TESObjectREFR, public BSHandleRefObject
 public:
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer(T* apObject = 0) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-	~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-	NiPointer& operator=(T* apObject)
-	{
-		if (m_pObject != apObject)
-		{
-			T* pOld = m_pObject;
-			if (apObject)
-				apObject->IncRefCount();
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
-	}
-	operator T*() const { return m_pObject; }
-	T* operator->() const { return m_pObject; }
-
-	T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -356,27 +333,6 @@ namespace f4m_140ffd850 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 struct ReferenceHandle {
   BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> handle;
-};
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
 };
 
 template <class Handle> class BSPointerHandleManager {

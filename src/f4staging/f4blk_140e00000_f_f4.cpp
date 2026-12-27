@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x140e0f050
 namespace f4m_140e0f050 {
@@ -24,22 +25,6 @@ public:
     }
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount: the count kept in the object)
 struct BSTSmartPointerIntrusiveRefCount
@@ -664,11 +649,6 @@ public:
 
 class Actor;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 class RefrInteraction {
 public:
@@ -961,31 +941,7 @@ namespace f4m_140e0f810 {
 class RefrInteraction;
 
 // the game's intrusive smart pointer (stand-in: reference counting, assignment from a raw pointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pkObject(0) {}
-    ~NiPointer() { if (m_pkObject) m_pkObject->DecRefCount(); }
 
-    NiPointer& operator=(T* pkObject)
-    {
-        T* pkOld = m_pkObject;
-        if (pkOld != pkObject)
-        {
-            if (pkObject)
-                pkObject->IncRefCount();
-            m_pkObject = pkObject;
-            if (pkOld)
-                pkOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pkObject; }
-
-    T* m_pkObject;   // 0x00
-};
 
 // an interaction between two references (stand-in: reference count and the tested virtual)
 class RefrInteraction

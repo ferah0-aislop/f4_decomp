@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new.h>
 #include <stdlib.h>
 #include <stddef.h>
+#include "NiPointer.h"
 
 // @f4 0x140c35950
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -236,15 +238,6 @@ public:
     BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> listObjectives;
 };
 
-// src: PDB 1.10.155 (the pointer member and operator->)
-template<class ReferencedType>
-class NiPointer
-{
-public:
-    ReferencedType* operator->() const { return pPtr; }
-
-    ReferencedType* pPtr;
-};
 
 extern NiPointer<PlayerCharacter> pPlayer;
 extern BSTTuple<TESQuest*, unsigned __int64> DAT_145a69940;                 // PipboyQuestData::MiscQuestKeySC, src: PC_PDB_2019 (static member)

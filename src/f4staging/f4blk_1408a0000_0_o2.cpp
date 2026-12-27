@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1408a0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -7,6 +8,7 @@
 #include <emmintrin.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1408a0170
 namespace f4m_1408a0170 {
@@ -264,14 +266,6 @@ public:
     bool HasValue() const { return this->bits != 0; }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return pointer; }
-
-    T* pointer;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -430,7 +424,7 @@ bool CombatController::CheckAim(const ActorStance& arStance, const NiPoint3& arL
     // Q14: Keep the cached pointer, handle, and owned reference as separate values.
     CombatHandlePtrProxy<Actor> sptarget;
     sptarget.cachedObject = cachedTarget;
-    sptarget.smartPointer.pointer = nullptr;
+    sptarget.smartPointer.m_pObject = nullptr;
     sptarget.targetHandle.bits = handleBits;
 
     Actor* ownedTarget = nullptr;

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <functional>
+#include "NiPointer.h"
 
 // @f4 0x142835800
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
@@ -20,34 +21,6 @@ struct MemoryContext {
     ~MemoryContext() { DAT_146a8c9c0 = saved; }
 };
 
-template<class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() { Release(m_pObject); }
-    static void Release(T* object) {
-        if (object)
-            object->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& other) { return *this = other.m_pObject; }
-    NiPointer& operator=(T* object) {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            Release(old);
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 class BSRenderPass;
 class BSShaderProperty {

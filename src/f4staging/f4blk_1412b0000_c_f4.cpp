@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1412b0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1412bc300
 namespace f4m_1412bc300 {
@@ -436,23 +438,6 @@ class NiTexture : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019 0x140cdaaa0 (class template NiPointer); src: PDB 1.10.155 (its member)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x140cdaa90 (class BGSSaveLoadFileEntry and the members the function calls); src: PDB 1.10.155 (the
 // members it reads, QVersion, GetPlayerLevelProgress and IsLoaded)

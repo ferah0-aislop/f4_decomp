@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142880000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14288a3d0
 namespace f4m_14288a3d0 {
@@ -37,11 +39,6 @@ public:
 
 class NiTexture;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& uiCRC, const void* __restrict pData, unsigned int uiSize, unsigned int uiSeed);
@@ -371,19 +368,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // src: RTTI (??_7BSCubeMapCamera@@6B@ at DAT_143099bd8, the vtable this teardown installs).
 extern const void* DAT_143099bd8;

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141320000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <functional>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141328570
 namespace f4m_141328570 {
@@ -50,10 +52,6 @@ public:
     typedef TESObjectREFR *(*Get)(TESForm *);
     return reinterpret_cast<Get>(methods[51])(this);
   }
-};
-template <class T> class NiPointer {
-public:
-  T *ptr;
 };
 struct TESEquipEvent {
   NiPointer<TESObjectREFR> actor;
@@ -234,8 +232,8 @@ InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
   BSFixedString sactorFuncName(arEvt.equipped ? DAT_145adcda0 : DAT_145adcda8);
   TESForm *refForm = FUN_140152c90(arEvt.originalRefr);
   TESObjectREFR *prefr = refForm ? refForm->AsReference() : 0;
-  VMHandle actor = rHandlePolicy.GetHandle(arEvt.actor.ptr->formType,
-                                           arEvt.actor.ptr);
+  VMHandle actor = rHandlePolicy.GetHandle(arEvt.actor.m_pObject->formType,
+                                           arEvt.actor.m_pObject);
   TESForm *pbaseObj = FUN_140152c90(arEvt.baseObject);
   {
     Filter filter;
@@ -247,7 +245,7 @@ InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
     BSFixedString sobjFuncName(arEvt.equipped ? DAT_145adcd78 : DAT_145adcdb0);
     bool hasUniqueID = arEvt.uniqueID != 0;
     if (hasUniqueID) {
-      VMHandle effect = FUN_1412e3760(arEvt.uniqueID, arEvt.actor.ptr->formID);
+      VMHandle effect = FUN_1412e3760(arEvt.uniqueID, arEvt.actor.m_pObject->formID);
       Filter filter;
       pVM->SendEvent(effect, sobjFuncName, FUN_1412c5950(arEvt.actor, *pVM),
                      filter, Callback());

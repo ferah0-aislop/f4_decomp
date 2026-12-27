@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140dc0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140dc81e0
 namespace f4m_140dc81e0 {
@@ -29,10 +31,6 @@ class TESObjectREFR : public TESForm {
 public:
     BSHandleRefObject handleRef;
 };
-template<class T> struct NiPointer {
-    T* object;
-    NiPointer() : object(0) {}
-};
 struct Actor : TESObjectREFR {
     bool CanHeadTrack(const TESObjectREFR&, bool);
     float FUN_140dc1460(TESObjectREFR*);
@@ -49,7 +47,7 @@ extern "C" bool FUN_14000ab60(void*, NiPointer<TESObjectREFR>&);
 uint32_t FUN_140dc81e0(TargetSelection* selection, void*, void* handle) {
     NiPointer<TESObjectREFR> reference;
     FUN_14000ab60(handle, reference);
-    TESObjectREFR* target = reference.object;
+    TESObjectREFR* target = reference.m_pObject;
     if (target) {
         if (selection->actor->CanHeadTrack(*target, false)) {
             float desirability = selection->actor->FUN_140dc1460(target);
@@ -58,14 +56,14 @@ uint32_t FUN_140dc81e0(TargetSelection* selection, void*, void* handle) {
             if (desirability > *selection->bestDesirability) {
                 *selection->bestDesirability = desirability;
                 NiPointer<TESObjectREFR>* destination = selection->bestTarget;
-                TESObjectREFR* previous = destination->object;
+                TESObjectREFR* previous = destination->m_pObject;
                 if (previous != target) {
                     target->handleRef.IncRef();
-                    target = reference.object;
-                    destination->object = target;
+                    target = reference.m_pObject;
+                    destination->m_pObject = target;
                     if (previous) {
                         previous->handleRef.DecRef();
-                        target = reference.object;
+                        target = reference.m_pObject;
                     }
                 }
             }

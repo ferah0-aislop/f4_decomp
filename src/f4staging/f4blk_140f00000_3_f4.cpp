@@ -6,16 +6,12 @@
 #include "BSSimpleList.h"
 #include "BSTEventSink.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140f03ba0
 namespace f4m_140f03ba0 {
 class TESObjectREFR;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSContainer {
     enum ForEachResult {
@@ -209,35 +205,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (TESForm); only what this function uses
 class TESForm

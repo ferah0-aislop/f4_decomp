@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140670000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x14067a350
 namespace f4m_14067a350 {
@@ -335,10 +337,6 @@ class TESNPC;
 class NiAVObject;
 class BSFaceGenPendingHeadData;
 namespace BSFaceGenUtils { class FaceGenData; }
-template <class T> class NiPointer {
-public:
-    T* ptr;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer { T* ptr; };
 
@@ -407,7 +405,7 @@ class BSFaceGenManager {
 
 // src: PC_PDB_2019 0x14067a7e0
 bool BSFaceGenManager::HasNextPendingCustomization() {
-    return (next.npc && next.object.ptr) || queue.pool->pending.Count() || overflow.count;
+    return (next.npc && next.object.m_pObject) || queue.pool->pending.Count() || overflow.count;
 }
 }   // namespace f4m_14067a7e0
 

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1404a0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1404a59c0
 namespace f4m_1404a59c0 {
@@ -152,11 +154,6 @@ namespace f4m_1404a5ef0 {
 class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-};
 
 namespace BSModelDB { struct DBTraits {}; }
 

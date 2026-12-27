@@ -11,11 +11,11 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1402b0030
 namespace f4m_1402b0030 {
 class BSSubIndexTriShape;class NiTransform;struct DISMEMBERMENT_CREATION_DATA;
-template<class T>class NiPointer {public:T* pointer;};
 struct BoneVisitor_1402b0030 {DISMEMBERMENT_CREATION_DATA const* input;NiTransform* transform;bool* found;};
 extern int FUN_1402b3d10(BoneVisitor_1402b0030*,NiPointer<BSSubIndexTriShape> const*);
 template<class T,class A>class BSTArray:public A,public BSTArrayBase {public:
@@ -355,7 +355,6 @@ public:
   }
 };
 
-template <class T> class NiPointer;
 class BSDynamicTriShape;
 class BSFadeNode;
 class BSGeometry;
@@ -502,18 +501,6 @@ public:
     root = node;
   }
   ~BoneMap() { FUN_1402bc690(this); }
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  explicit NiPointer(T *p = 0) : m_pObject(p) {
-    if (p)
-      p->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
 };
 struct DISMEMBERMENT_CREATION_DATA {
   struct __declspec(align(16)) NiTransform {

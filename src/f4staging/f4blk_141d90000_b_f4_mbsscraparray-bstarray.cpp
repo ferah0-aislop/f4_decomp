@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141d9b8d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -16,34 +17,6 @@ namespace f4m_141d9b8d0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  NiPointer(T *object = 0) : m_pObject(object) {
-    if (object)
-      object->IncRefCount();
-  }
-  NiPointer(const NiPointer &rhs) : m_pObject(rhs.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *operator->() const { return m_pObject; }
-  bool operator!=(const NiPointer &rhs) const {
-    return m_pObject != rhs.m_pObject;
-  }
-  operator T *() const { return m_pObject; }
-  void reset() {
-    T *old = m_pObject;
-    if (old) {
-      m_pObject = 0;
-      old->DecRefCount();
-    }
-  }
-};
 class NiNode;
 class NiAVObject;
 class BSDynamicTriShape;

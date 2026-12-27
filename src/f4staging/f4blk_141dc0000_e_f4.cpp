@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 // @f4 0x141dcebb0
 namespace f4m_141dcebb0 {
@@ -45,24 +46,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    bool operator!=(const NiPointer& aPointer) const { return m_pObject != aPointer.m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T>
 class NiTNewInterface

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "Actor.h"
+#include "NiPointer.h"
 
 class NiQuaternion;
 class NiPoint2 { public: float x, y; };
@@ -21,14 +22,6 @@ public:
 };
 class NiNode : public NiAVObject {};
 
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer&);
-    NiPointer& operator=(const NiPointer&);
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-};
 class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:

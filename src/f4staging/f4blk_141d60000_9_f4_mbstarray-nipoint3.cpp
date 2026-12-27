@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141d69ba0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,11 +28,6 @@ namespace BSContainer {
 class NiObject : public NiRefObject {
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

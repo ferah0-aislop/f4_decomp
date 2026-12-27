@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x1406ecdc0
 namespace f4m_1406ecdc0 {
@@ -21,41 +22,6 @@ public:
          0x3ff) == 0)
       DeleteThis();
   }
-};
-template <class T> class NiPointer {
-public:
-  NiPointer() throw() : m_pObject(nullptr) {}
-  ~NiPointer() throw() {
-    if (m_pObject) {
-      m_pObject->DecRefCount();
-    }
-  }
-  NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject) {
-        apObject->IncRefCount();
-      }
-      m_pObject = apObject;
-      if (pOld) {
-        pOld->DecRefCount();
-      }
-    }
-    return *this;
-  }
-  void reset() {
-    if (m_pObject) {
-      NiPointer previous;
-      previous.m_pObject = m_pObject;
-      m_pObject = nullptr;
-    }
-  }
-  NiPointer &operator=(const NiPointer &arOther) {
-    return *this = arOther.m_pObject;
-  }
-  T *operator->() const throw() { return m_pObject; }
-  operator T *() const throw() { return m_pObject; }
-  T *m_pObject;
 };
 
 template <int I, int J> class BSUntypedPointerHandle {

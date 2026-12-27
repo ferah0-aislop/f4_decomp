@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1403b5b00
 namespace f4m_1403b5b00 {
@@ -32,34 +33,6 @@ extern TESBoundObject* DAT_1459d6f00;
 extern TESBoundObject* DAT_1459d6ef0;
 extern TESBoundObject* DAT_1459d6f08;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        m_pObject = Acquire(arPtr.m_pObject);
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-};
 
 template <class T>
 class BSTArrayConstIterator

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140af0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdlib.h>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSExtraData.h"
+#include "NiPointer.h"
 
 // @f4 0x140afd0e0
 namespace f4m_140afd0e0 {
@@ -105,10 +107,6 @@ public:
   ObjectHandle GetItemDropper() const;
 };
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-};
 
 class BGSInventoryItem {
 public:
@@ -296,7 +294,7 @@ int FUN_140afd210(const lambda_f3ce97426037ea9a8f185fc32aebff11 *self, uint16_t 
       } else if (self->menu->sellList.RemoveEntry(*self->item, aStackID)) {
         self->sellListChanged = true;
       }
-      if (!self->ref.ptr) {
+      if (!self->ref.m_pObject) {
         FUN_14000ac90(stack->extra->GetItemDropper(), self->ref);
       }
       if (!self->aliasInstances)

@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140654220
 namespace f4m_140654220 {
@@ -22,36 +23,6 @@ struct MemoryContextScope
     uint32_t uiPreviousContext;
 };
 
-// src: Gamebryo NiPointer (the engine's intrusive smart pointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 extern const char DAT_142c4bb83[];   // the engine's shared empty string (a literal "" does not bind to it here)
 

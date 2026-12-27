@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141dc0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141dc8070
 namespace f4m_141dc8070 {
@@ -415,20 +417,6 @@ class bhkCharProxyController : public hknpCharacterProxyListener, public bhkChar
 {
 };
 
-// src: PDB 1.10.155 (member, the default constructor and the destructor)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: SetSize, Clear, ConstructDefaultItems,
 // DestructItems and their parameters); Clear and ConstructDefaultItems with their bodies as the template defines them

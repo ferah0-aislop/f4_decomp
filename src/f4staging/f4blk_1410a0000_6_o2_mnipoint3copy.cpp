@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_1410a0000_6_o2_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
 #include "AITimeStamp.h"
 #include "AITimer.h"
 #include "BSPointerHandle.h"
+#include "NiPointer.h"
 
 // @f4 0x1410a6610
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -16,16 +18,6 @@ namespace f4m_1410a6610 {
 
 class BGSSaveGameBuffer;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    void Release() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* m_pObject;
-};
 
 class HandleManager;
 

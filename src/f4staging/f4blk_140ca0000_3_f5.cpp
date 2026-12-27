@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140ca0000_3_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x140ca3c30
 namespace f4m_140ca3c30 {
@@ -59,15 +61,6 @@ inline Actor* TESObjectREFR::AsActor() {
     return cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
 }
 class PlayerCharacter : public Actor {};
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *m_pObject;
-};
 
 extern bool FUN_14000ab60(ObjectHandle&, NiPointer<TESObjectREFR>&);
 extern PlayerCharacter* DAT_145aa4388;

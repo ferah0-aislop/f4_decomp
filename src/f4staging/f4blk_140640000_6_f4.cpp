@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140646520
 namespace f4m_140646520 {
@@ -92,36 +93,6 @@ class BSEffectShaderData;
 class BSShaderMaterial;
 class BSGeometry;
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        T* p = m_pObject;
-        if (p) p->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& arPointer) {
-        T* pold = m_pObject;
-        if (pold != arPointer.m_pObject) {
-            if (arPointer.m_pObject) arPointer.m_pObject->IncRefCount();
-            m_pObject = arPointer.m_pObject;
-            if (pold) pold->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* apObject) {
-        T* pold = m_pObject;
-        if (pold != apObject) {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pold) pold->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSStringPool {
 class Entry;

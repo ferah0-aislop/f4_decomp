@@ -3,47 +3,10 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x141093d10
 namespace f4m_141093d10 {
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        T* pOld = m_pObject;
-        if (pOld != arOther.m_pObject)
-        {
-            T* pNew = arOther.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-};
 
 class CombatObject : public NiRefObject
 {

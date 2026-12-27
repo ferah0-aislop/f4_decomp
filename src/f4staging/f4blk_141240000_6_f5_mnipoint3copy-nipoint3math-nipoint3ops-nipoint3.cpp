@@ -4,6 +4,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -12,6 +13,7 @@
 #include <xmmintrin.h>
 #include <stdlib.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1412461e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -37,21 +39,6 @@ public:
     void* pData;   // 0x0 (BSStringPool::Entry*)
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        T* pTemp = m_pObject;
-        if (pTemp)
-            pTemp->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiPoint4 {
 public:

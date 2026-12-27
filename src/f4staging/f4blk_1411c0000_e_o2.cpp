@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1411c0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1411ce000
 namespace f4m_1411ce000 {
@@ -668,16 +670,6 @@ public:
     CombatFlagsT<char> Flags;     // 27
 };
 
-// src: PDB 1.10.155 (member, operator T*, operator->)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (CheckPreferredLocation)
 class CombatPathingSearchArea
@@ -917,16 +909,6 @@ public:
     CombatFlagsT<char> Flags;     // 27
 };
 
-// src: PDB 1.10.155 (member, operator T*, operator->)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (CheckPreferredLocation)
 class CombatPathingSearchArea

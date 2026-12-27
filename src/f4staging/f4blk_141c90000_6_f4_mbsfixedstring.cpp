@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141c96760
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -25,45 +26,6 @@ namespace BSResource
     class Stream;
 }
 
-// src: PDB 1.10.155 (the smart pointer: the member, the constructor, the destructor, the assignments and the conversions)
-template <class TObjectType>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TObjectType* apObject) : m_pObject(apObject) { if (m_pObject) m_pObject->IncRefCount(); }
-
-    NiPointer& operator=(TObjectType* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObjectType* pPrevious = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pPrevious)
-                pPrevious->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arOther)
-    {
-        if (m_pObject != arOther.m_pObject)
-        {
-            TObjectType* pPrevious = m_pObject;
-            TObjectType* pObject = arOther.m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pPrevious)
-                pPrevious->DecRefCount();
-        }
-        return *this;
-    }
-
-    TObjectType* m_pObject;
-};
 
 // src: PDB 1.10.155 (the base and the layout up to the members used)
 class NiTexture : public NiRefObject

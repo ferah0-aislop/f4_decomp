@@ -7,31 +7,13 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x1412b6090
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_1412b6090 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  static void Release(T *old) {
-    if (old)
-      old->DecRefCount();
-  }
-  ~NiPointer() { Release(ptr); }
-  NiPointer &operator=(T *rhs) {
-    if (ptr != rhs) {
-      T *old = ptr;
-      if (rhs)
-        rhs->IncRefCount();
-      ptr = rhs;
-      Release(old);
-    }
-    return *this;
-  }
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
