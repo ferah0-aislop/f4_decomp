@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140190000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
@@ -12,6 +13,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x1401915b0
 namespace f4m_1401915b0 {
@@ -216,16 +218,6 @@ struct MemoryContext {
     ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-template <class T> class NiPointer {
-  public:
-    T *m_pObject;
-    operator T *() const { return m_pObject; }
-    T *operator->() const { return m_pObject; }
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-};
 
 class BGSGrassManager : public BSTSingletonSDM<BGSGrassManager, BSTSingletonSDMOpStaticBuffer> {
     bool bSavingData;
@@ -420,18 +412,6 @@ void BGSGrassManager::Clear()
 namespace f4m_140191c10 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // Windows API
 
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;   // 0x0
-};
 
 class NiAVObject : public NiRefObject {};
 class BSInstanceTriShape : public NiAVObject {};

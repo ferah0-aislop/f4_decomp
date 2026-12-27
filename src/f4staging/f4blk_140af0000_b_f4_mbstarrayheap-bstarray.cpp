@@ -18,6 +18,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x140afb3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -127,34 +128,7 @@ public:
 };
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the assignment, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
+
 
 struct BSPointerHandleEntryStandIn
 {

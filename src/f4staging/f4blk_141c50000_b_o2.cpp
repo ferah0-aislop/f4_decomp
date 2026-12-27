@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x141c5b000
 namespace f4m_141c5b000 {
@@ -188,10 +189,6 @@ namespace f4m_141c5b2f0 {
 class NiGeometry;
 class BSTriShape;
 
-template<class T> class NiPointer {
-public:
-    T* object;
-};
 
 void FUN_141c5be70(NiPointer<NiGeometry>* items);
 void FUN_141c5bdd0(NiPointer<BSTriShape>* items);
@@ -352,11 +349,6 @@ struct BSTriShape
     volatile long m_uiRefCount;
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
 
 struct NiPointerArrayCookie
 {
@@ -697,62 +689,7 @@ class BSTriShape : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* p = 0) : object(p)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-    bool operator==(const NiPointer& other) const { return object == other.object; }
-    bool operator!=(const NiPointer& other) const { return object != other.object; }
 
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* old = object;
-        T* newObject = other.object;
-        if (old != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            object = newObject;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* other)
-    {
-        T* old = object;
-        if (old != other) {
-            if (other) {
-                other->IncRefCount();
-            }
-            object = other;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -829,62 +766,7 @@ class NiGeometry : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* p = 0) : object(p)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        if (object) {
-            object->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-    bool operator==(const NiPointer& other) const { return object == other.object; }
-    bool operator!=(const NiPointer& other) const { return object != other.object; }
 
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* old = object;
-        T* newObject = other.object;
-        if (old != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            object = newObject;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* other)
-    {
-        T* old = object;
-        if (old != other) {
-            if (other) {
-                other->IncRefCount();
-            }
-            object = other;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* object;
-};
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
 template <class T>

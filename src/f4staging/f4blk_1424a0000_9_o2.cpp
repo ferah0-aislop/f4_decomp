@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1424a0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x1424a90a0
 namespace f4m_1424a90a0 {
@@ -339,12 +341,6 @@ void* FUN_1424a9670(void* apThis)
 // @f4 0x1424a9690
 namespace f4m_1424a9690 {
 class NiAVObject;
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t CAPACITY, uint32_t UNKNOWN>
@@ -661,19 +657,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // Two hundred and fifty-six reference-counted pointers; FUN_1424a9dd0 releases them last to first.

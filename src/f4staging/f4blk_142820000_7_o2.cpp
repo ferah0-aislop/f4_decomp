@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x142827270
 namespace f4m_142827270 {
@@ -215,19 +216,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -285,12 +273,12 @@ class NiPointerAssign : public NiPointer<T>
 public:
 	NiPointerAssign& operator=(T* a_rhs)
 	{
-		if (this->m_object != a_rhs) {
+		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
 				_InterlockedIncrement(&a_rhs->m_refCount);
 			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
+			T* old = this->m_pObject;
+			this->m_pObject = a_rhs;
 			if (old) {
 				old->DecRefCount();
 			}
@@ -397,27 +385,7 @@ public:
 };
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = _ptr;
-        T* object = other._ptr;
-        if (previous != object)
-        {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
 
-    T* _ptr;
-};
 
 // src: RTTI (NiTexture)
 class NiTexture : public NiRefObject
@@ -558,19 +526,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -628,12 +583,12 @@ class NiPointerAssign : public NiPointer<T>
 public:
 	NiPointerAssign& operator=(T* a_rhs)
 	{
-		if (this->m_object != a_rhs) {
+		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
 				_InterlockedIncrement(&a_rhs->m_refCount);
 			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
+			T* old = this->m_pObject;
+			this->m_pObject = a_rhs;
 			if (old) {
 				old->DecRefCount();
 			}
@@ -1163,19 +1118,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -1233,12 +1175,12 @@ class NiPointerAssign : public NiPointer<T>
 public:
 	NiPointerAssign& operator=(T* a_rhs)
 	{
-		if (this->m_object != a_rhs) {
+		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
 				_InterlockedIncrement(&a_rhs->m_refCount);
 			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
+			T* old = this->m_pObject;
+			this->m_pObject = a_rhs;
 			if (old) {
 				old->DecRefCount();
 			}
@@ -1433,17 +1375,7 @@ public:
 };
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h); only the read is needed here.
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const
-    {
-        return _ptr;
-    }
 
-    T* _ptr;
-};
 
 // The point's own copy members, member-wise (src: PDB 1.10.155).
 class NiPoint3
@@ -1532,19 +1464,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -1602,12 +1521,12 @@ class NiPointerAssign : public NiPointer<T>
 public:
 	NiPointerAssign& operator=(T* a_rhs)
 	{
-		if (this->m_object != a_rhs) {
+		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
 				_InterlockedIncrement(&a_rhs->m_refCount);
 			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
+			T* old = this->m_pObject;
+			this->m_pObject = a_rhs;
 			if (old) {
 				old->DecRefCount();
 			}

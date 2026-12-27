@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141120000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x14112e000
 namespace f4m_14112e000 {
@@ -1062,18 +1064,7 @@ public:
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
 
-    T* object;
-};
 
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {

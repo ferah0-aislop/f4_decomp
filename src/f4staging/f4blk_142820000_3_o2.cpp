@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142820000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -7,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x142823060
 namespace f4m_142823060 {
@@ -711,11 +713,6 @@ public:
     uint32_t updateFlags;
 };
 
-template <class T>
-class NiPointer { // src: RTTI
-public:
-    T* pointer;
-};
 
 template <class T>
 class NiTObjectArray { // src: RTTI
@@ -782,7 +779,7 @@ VisitResult FindGeometryByShaderFlags(NiAVObject* object, NiAVObject*& found)
                     if (result == kStop) {
                         break;
                     }
-                    NiAVObject* child = node->children.data[childIndex].pointer;
+                    NiAVObject* child = node->children.data[childIndex].m_pObject;
                     result = FindGeometryByShaderFlags(child, found);
                 }
             }
@@ -950,12 +947,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 struct NiMatrix3 {
     float m_pEntry[3][4];

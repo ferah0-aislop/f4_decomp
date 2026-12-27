@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1403f0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <stdint.h>
 #include "ActorValueOwner.h"
@@ -16,6 +17,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x1403f5d70
 namespace f4m_1403f5d70 {
@@ -316,14 +318,6 @@ class NiControllerManager;
 class TESDataHandler;
 class NiLight;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 template <class T>
 class NiTArray

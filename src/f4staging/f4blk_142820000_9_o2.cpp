@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_142820000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "NiPointer.h"
 
 // @f4 0x142829010
 namespace f4m_142829010 {
@@ -28,19 +30,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -104,13 +93,13 @@ struct CountedCopyC0 : CountedCopyBase
 void CountedCopyC0::FUN_142829010(const CountedCopyC0& a_other)
 {
 	FUN_142825c70(a_other);
-	NiRefObject* old = m_objectC0.m_object;
-	NiRefObject* object = a_other.m_objectC0.m_object;
+	NiRefObject* old = m_objectC0.m_pObject;
+	NiRefObject* object = a_other.m_objectC0.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_objectC0.m_object = object;
+		m_objectC0.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
@@ -181,19 +170,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -259,9 +235,9 @@ struct CountedResetC0 : CountedCopyBase
 void CountedResetC0::FUN_1428290d0()
 {
 	FUN_1428266e0();
-	NiRefObject* old = m_objectC0.m_object;
+	NiRefObject* old = m_objectC0.m_pObject;
 	if (old) {
-		m_objectC0.m_object = 0;
+		m_objectC0.m_pObject = 0;
 		if (_InterlockedDecrement(&old->m_refCount) == 0) {
 			old->DeleteThis();
 		}
@@ -411,19 +387,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -549,8 +512,8 @@ void FaceMaterialTextures::FUN_142829220(MaterialTextureTarget* a_target)
 {
 	FUN_14282bff0(a_target);
 	a_target->Unk2B(3, &m_objectC0, 0);
-	if (m_objectC0.m_object) {
-		static_cast<MaterialTexture*>(m_objectC0.m_object)->m_flags18 &= ~0x40;
+	if (m_objectC0.m_pObject) {
+		static_cast<MaterialTexture*>(m_objectC0.m_pObject)->m_flags18 &= ~0x40;
 	}
 }
 }   // namespace f4m_142829220
@@ -576,19 +539,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -725,8 +675,8 @@ void FaceMaterialLoad::FUN_142829270(MaterialTextureTarget* a_target, MaterialTe
 {
 	FUN_14282c0c0(a_target, a_names);
 	a_target->Unk2A(&a_names->m_unk18, 3, &m_objectC0, false);
-	if (m_objectC0.m_object) {
-		static_cast<MaterialTexture*>(m_objectC0.m_object)->m_flags18 &= ~0x40;
+	if (m_objectC0.m_pObject) {
+		static_cast<MaterialTexture*>(m_objectC0.m_pObject)->m_flags18 &= ~0x40;
 	}
 }
 }   // namespace f4m_142829270
@@ -752,19 +702,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -838,12 +775,12 @@ FaceMaterialCtor* FaceMaterialCtor::FUN_1428292e0()
 {
 	FUN_142825a00();
 	m_unk00 = &DAT_143096228;
-	m_objectC0.m_object = DAT_146541ff8;
+	m_objectC0.m_pObject = DAT_146541ff8;
 	NiRefObject* object = DAT_146541ff8;
 	if (object) {
 		_InterlockedIncrement(&object->m_refCount);
 	}
-	m_objectC0.m_object = object;
+	m_objectC0.m_pObject = object;
 	return this;
 }
 }   // namespace f4m_1428292e0
@@ -869,19 +806,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -939,12 +863,12 @@ class NiPointerAssign : public NiPointer<T>
 public:
 	NiPointerAssign& operator=(T* a_rhs)
 	{
-		if (this->m_object != a_rhs) {
+		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
 				_InterlockedIncrement(&a_rhs->m_refCount);
 			}
-			T* old = this->m_object;
-			this->m_object = a_rhs;
+			T* old = this->m_pObject;
+			this->m_pObject = a_rhs;
 			if (old) {
 				old->DecRefCount();
 			}
@@ -971,9 +895,9 @@ struct FaceMaterial : CountedCopyBase
 void* FaceMaterial::FUN_142829330()
 {
 	m_unk00 = &DAT_143096228;
-	NiRefObject* old = m_objectC0.m_object;
+	NiRefObject* old = m_objectC0.m_pObject;
 	if (old) {
-		m_objectC0.m_object = 0;
+		m_objectC0.m_pObject = 0;
 		old->DecRefCount();
 	}
 	m_objectC0.Release();
@@ -1002,19 +926,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -1078,13 +989,13 @@ struct CountedCopyC0B : CountedCopyBase
 void CountedCopyC0B::FUN_142829430(const CountedCopyC0B& a_other)
 {
 	FUN_142825c70(a_other);
-	NiRefObject* old = m_objectC0.m_object;
-	NiRefObject* object = a_other.m_objectC0.m_object;
+	NiRefObject* old = m_objectC0.m_pObject;
+	NiRefObject* object = a_other.m_objectC0.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_objectC0.m_object = object;
+		m_objectC0.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
@@ -1113,19 +1024,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -1240,8 +1138,8 @@ struct FaceMaterialHash : CountedCopyBase
 unsigned int FaceMaterialHash::FUN_142829490()
 {
 	unsigned int hash = FUN_142825e70();
-	if (m_object78.m_object) {
-		FUN_141b10470(&hash, static_cast<MaterialTextureSet*>(m_object78.m_object)->Unk29(5), 2, hash);
+	if (m_object78.m_pObject) {
+		FUN_141b10470(&hash, static_cast<MaterialTextureSet*>(m_object78.m_pObject)->Unk29(5), 2, hash);
 	}
 	return hash;
 }
@@ -1268,19 +1166,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 
 // The base part (0xc0 bytes): its copy FUN_142825c70 copies the words at +0xc to +0x2c (through FUN_14283ad60), the
@@ -1346,9 +1231,9 @@ struct CountedResetC0E : CountedCopyBase
 void CountedResetC0E::FUN_1428294f0()
 {
 	FUN_1428266e0();
-	NiRefObject* old = m_objectC0.m_object;
+	NiRefObject* old = m_objectC0.m_pObject;
 	if (old) {
-		m_objectC0.m_object = 0;
+		m_objectC0.m_pObject = 0;
 		if (_InterlockedDecrement(&old->m_refCount) == 0) {
 			old->DeleteThis();
 		}

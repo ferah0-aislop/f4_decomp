@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_142890000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x14289b000
 namespace f4m_14289b000 {
@@ -173,14 +175,6 @@ struct NiBound {
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {

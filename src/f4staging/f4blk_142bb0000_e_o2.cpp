@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142bb0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x142bbe000
 namespace f4m_142bbe000 {
@@ -1411,19 +1413,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A static array of 4 reference-counted pointers; FUN_142bbec70 is its atexit destructor.
 extern NiPointer<NiRefObject> DAT_145a544e0[4];
@@ -1477,19 +1466,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A static array of 4 reference-counted pointers; FUN_142bbece0 is its atexit destructor.
 extern NiPointer<NiRefObject> DAT_145a54500[4];

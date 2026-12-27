@@ -962,18 +962,7 @@ public:
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
 
-    T* object;
-};
 
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {

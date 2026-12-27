@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1412e0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <string.h>
 #include "BSSpinLock.h"
@@ -13,6 +14,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1412e4180
 namespace f4m_1412e4180 {
@@ -427,21 +429,6 @@ public:
     }
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESContainer;
 

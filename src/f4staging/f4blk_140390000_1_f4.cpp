@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140390000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140391390
 namespace f4m_140391390 {
@@ -57,14 +59,6 @@ public:
 class ExteriorCellLoader;
 class QueuedFile;
 
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : ptr(0) {}
-
-private:
-    T* ptr;
-};
 
 namespace BSResource {
 enum ErrorCode : int;
@@ -155,11 +149,6 @@ private:
 
 class CellLoaderTask;
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 struct QueuedCellEntry {
     unsigned int key;

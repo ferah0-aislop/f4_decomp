@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140bd0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "NiPointer.h"
 
 // @f4 0x140bd9670
 namespace f4m_140bd9670 {
@@ -490,14 +492,6 @@ extern Actor* DAT_145aa4388;
 // fVATSAPCostWeaponThrown.  src: image (the setting's key)
 extern SettingT<GameSettingCollection> DAT_143782ec0;
 
-// A reference-counted pointer.  src: PC_PDB_2019 (NiPointer)
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class Projectile;
 

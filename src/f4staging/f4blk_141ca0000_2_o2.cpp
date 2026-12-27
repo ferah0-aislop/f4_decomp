@@ -6,6 +6,7 @@
 #include <cstring>
 #include "BSTEventSource.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x141ca20d0
 namespace f4m_141ca20d0 {
@@ -477,50 +478,7 @@ public:
 
 // src: PDB 1.10.155 (the class template, from its instance NiPointer<IOTask>, the destructor, the constructors,
 // the copy assignment, members at their offsets, the size, 0x8)
-template <class T0>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer<T0>& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(T0* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
 
-    NiPointer<T0>& operator=(T0* apObject)
-    {
-        T0* pOldPtr = m_pObject;
-        if (pOldPtr != apObject)
-        {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer<T0>& operator=(const NiPointer<T0>& arPtr)
-    {
-        T0* pOldPtr = m_pObject;
-        if (pOldPtr != arPtr.m_pObject)
-        {
-            if (arPtr.m_pObject) arPtr.m_pObject->IncRefCount();
-            m_pObject = arPtr.m_pObject;
-            if (pOldPtr) pOldPtr->DecRefCount();
-        }
-        return *this;
-    }
-
-    T0* m_pObject;
-};
 
 // src: PDB 1.10.155 (enumeration BSTaskManagerWaitAction)
 enum BSTaskManagerWaitAction

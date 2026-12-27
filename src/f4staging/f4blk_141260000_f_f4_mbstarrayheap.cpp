@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -12,6 +13,7 @@
 #include <new>
 #include <type_traits>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x14126f6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -339,15 +341,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class template, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class UI: the member at 0x1e0, QMenuModeCount and GetMenuOpen)
 class UI

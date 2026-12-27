@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141bb0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <new>
 #include "NiObject.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141bb6120
 namespace f4m_141bb6120 {
@@ -330,14 +332,6 @@ public:
     float m_fRadius;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 class NiCollisionObject;
 class NiProperty;
@@ -446,28 +440,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject)
-        {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 class NiParticlesData : public NiRefObject
 {

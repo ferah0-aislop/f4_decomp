@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141180000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14118e3f0
 namespace f4m_14118e3f0 {
@@ -38,27 +40,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = m_object;
-		if (old != a_object) {
-			if (a_object) {
-				a_object->IncRefCount();
-			}
-			m_object = a_object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-
-	T* m_object;
-};
 
 struct Member08
 {
@@ -80,12 +61,12 @@ struct PointerAndMember_14118e430
 void PointerAndMember_14118e430::FUN_14118e430(void* a_source)
 {
 	NiRefObject* object = FUN_14108b190(a_source);
-	NiRefObject* old = m_pointer.m_object;
+	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_pointer.m_object = object;
+		m_pointer.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}

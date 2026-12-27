@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1407df1d0
 namespace f4m_1407df1d0 {
@@ -22,17 +23,6 @@ public:
  void IncRefCount(){_InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));}
  void DecRefCount(){const unsigned int newRefCount=_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));if(newRefCount==0)DeleteThis();}
  unsigned int m_uiRefCount;
-};
-template<class T>class NiPointer
-{
-public:
- NiPointer():m_pObject(0){}
- NiPointer(T* object):m_pObject(object){if(object)object->IncRefCount();}
- NiPointer(const NiPointer& other):m_pObject(other.m_pObject){if(m_pObject)m_pObject->IncRefCount();}
- template<class U>NiPointer(const NiPointer<U>& other):m_pObject(other.m_pObject){if(m_pObject)m_pObject->IncRefCount();}
- ~NiPointer(){T* object=m_pObject;if(object)object->DecRefCount();}
- void reset(){T* old=m_pObject;if(old){m_pObject=0;old->DecRefCount();}}
- T* m_pObject;
 };
 
 template<class T,class Allocator=BSTArrayHeapAllocator>class BSTArray:public Allocator,public BSTArrayBase

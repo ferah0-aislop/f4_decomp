@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <new>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x141c132b0
 namespace f4m_141c132b0 {
@@ -428,49 +429,6 @@ inline const BSFixedString& BSFixedString::QEmptyString()
     return DAT_1458d4170;
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        T* pObject = kPtr.m_pObject;
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -706,14 +664,6 @@ public:
     unsigned long newRefCount = _InterlockedDecrement(&m_uiRefCount);
     if (newRefCount == 0)
       DeleteThis();
-  }
-};
-template <class T> struct NiPointer {
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
   }
 };
 extern const unsigned char DAT_142e1ee78;

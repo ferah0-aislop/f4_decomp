@@ -9,53 +9,12 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSimpleList.h"
+#include "NiPointer.h"
 
 // @f4 0x14068b3b0
 namespace f4m_14068b3b0 {
 class NiCloningProcess;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& aspObject)
-    {
-        if (m_pObject != aspObject.m_pObject)
-        {
-            T* pOld = m_pObject;
-            T* pNew = aspObject.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObject : public NiRefObject
 {
@@ -497,25 +456,6 @@ public:
     long uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apObject) {
-        T* pOld = pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

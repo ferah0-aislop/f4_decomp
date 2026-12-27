@@ -10,6 +10,7 @@
 #include "AITimer.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14118b300
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -53,35 +54,6 @@ public:
 
 extern const NiPoint3 DAT_1438487e0;  // the compared point (its three floats are the compared globals)
 
-// src: PDB 1.10.155 (class template NiPointer: the member, the default and pointer constructors' work, the destructor, assignment from a pointer, the dereference and the conversion)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the handle manager entry: the handle bits and the counted object pointer)
 struct HandleEntry

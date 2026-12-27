@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140dc0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 // @f4 0x140dc9040
 namespace f4m_140dc9040 {
@@ -441,20 +443,7 @@ public:
 };
 
 // src: RTTI and modding community
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(const NiPointer&);
-    ~NiPointer();
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: modding community
 class NiAVObject : public NiObjectNET

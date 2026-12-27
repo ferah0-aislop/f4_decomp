@@ -1,5 +1,7 @@
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiPointer.h"
 
 class TESObjectREFR;
 class Actor;
@@ -57,14 +59,6 @@ public:
     unsigned int handle;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : ptr(0) {}
-
-    T* ptr;
-};
 
 template <class T, class Handle>
 class BSPointerHandle : public Handle
@@ -326,7 +320,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
             arHasTarget = false;
             if (actor->currentProcess) {
                 NiPointer<TESObjectREFR> sptarget = actor->currentProcess->GetCurrentHeadTrackTarget().get();
-                TESObjectREFR* held = sptarget.ptr;
+                TESObjectREFR* held = sptarget.m_pObject;
                 if (held != 0) {
                     Actor* otherActor;
                     otherActor = held->formType == 0x41 ? static_cast<Actor*>(held) : 0;
@@ -354,10 +348,10 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
         ptarget->extraList->GetDirectAtTarget(htarget);
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(htarget, sptarget);
-        if (sptarget.ptr) {
-            arLocation.m_quad = _mm_and_ps(_mm_load_ps(&sptarget.ptr->location.x), DAT_142c49380);
+        if (sptarget.m_pObject) {
+            arLocation.m_quad = _mm_and_ps(_mm_load_ps(&sptarget.m_pObject->location.x), DAT_142c49380);
             arHasTarget = true;
-            sptarget.ptr->handleRef.DecRef();
+            sptarget.m_pObject->handleRef.DecRef();
         }
     }
     NiTransform characterNiTransform;

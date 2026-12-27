@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140410000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSScrapArray.h"
@@ -13,6 +14,7 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140416000
 namespace f4m_140416000 {
@@ -1474,13 +1476,6 @@ public:
     uint32_t m_uValue;          // +0x00
 };
 
-// src: shared NiPointer
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;               // +0x00
-    NiPointer() : m_pObject(0) {}
-};
 
 // bool GetSmartPointer(handle, NiPointer&).  src: traced callee 0x14000ab60
 extern "C" bool FUN_14000ab60(Handle& aHandle, NiPointer<TESObjectREFR>& apResult);

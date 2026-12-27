@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x14068afc0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -79,44 +80,6 @@ public:
     iterator end() { return iterator(!size ? 0 : (T*)data + size); }
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = 0) : pObject(apObject)
-    {
-        if (pObject)
-            pObject->IncRefCount();
-    }
-    // Q14: the initializer's store is repeated after the count, as in the game's copies (verified form of 0x14075fae0)
-    NiPointer(const NiPointer& arPointer) : pObject(arPointer.pObject)
-    {
-        T* pCopy = arPointer.pObject;
-        if (pCopy)
-            pCopy->IncRefCount();
-        pObject = pCopy;
-    }
-    ~NiPointer()
-    {
-        if (pObject)
-            pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-
-    T* pObject;
-};
 
 
 extern BSFixedString DAT_145a012a0;

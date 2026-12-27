@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140e00000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140e09040
 namespace f4m_140e09040 {
@@ -445,7 +447,6 @@ void* FUN_140e09870(void** self, void* value) { *self = value; return self; }
 namespace f4m_140e09880 {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
 class TESBoundObject;class TBO_InstanceData;class BGSEquipSlot;class TESAmmo;class AimModel;class MuzzleFlash;class NiAVObject;
-template<class T>class NiPointer {public:T* pObject;};
 class EquippedItemData:public NiRefObject {};
 enum ATTACK_STATE_ENUM {AttackStateNone=0};
 class EquippedWeaponData:public EquippedItemData {
@@ -473,7 +474,7 @@ struct EquippedAttackStateVisitor {
 // src: PC_PDB_2019 0x140e09880
 // src: reasoned lambda and capture names, attack-state field from measured EquippedWeaponData layout
 BSContainer::ForEachResult EquippedAttackStateVisitor::operator()(const EquippedItem& arEquippedItem)const {
-    return accumulator(arEquippedItem.spData.pObject);
+    return accumulator(arEquippedItem.spData.m_pObject);
 }
 }   // namespace f4m_140e09880
 

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141030000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include <new>
 #include <intrin.h>
 #include <string.h>
+#include "NiPointer.h"
 
 // @f4 0x14103d030
 namespace f4m_14103d030 {
@@ -398,12 +400,6 @@ public:
     uint16_t usSlots;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -497,15 +493,6 @@ namespace f4m_14103d950 {
 class TESForm;
 class TBO_InstanceData;
 
-// src: modding community, stored pointer in a NiPointer.
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019, return type of BSTArray::begin() const.
 template <class T>
@@ -618,7 +605,6 @@ public:
     unsigned short slots;
 };
 
-template<class T> struct NiPointer { T* ptr; };
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     const T* begin() const {
@@ -644,8 +630,8 @@ CombatInventoryItem::TYPE CombatEquipment::GetItemType(unsigned short ausSlots) 
     CombatInventoryItem* found = 0;
     if (usUsedSlots & ausSlots) {
         for (const auto& item : ItemArray) {
-            if (item.ptr->slots & ausSlots) {
-                found = item.ptr;
+            if (item.m_pObject->slots & ausSlots) {
+                found = item.m_pObject;
                 break;
             }
         }
@@ -933,19 +919,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 struct Member08
 {
@@ -967,12 +940,12 @@ struct PointerAndMember_14103dda0
 void PointerAndMember_14103dda0::FUN_14103dda0(void* a_source)
 {
 	NiRefObject* object = FUN_14108b010(a_source);
-	NiRefObject* old = m_pointer.m_object;
+	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_pointer.m_object = object;
+		m_pointer.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}

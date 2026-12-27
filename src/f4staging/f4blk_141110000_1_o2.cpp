@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141110000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141111000
 namespace f4m_141111000 {
@@ -231,27 +233,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer& operator=(T* a_object)
-	{
-		T* old = m_object;
-		if (old != a_object) {
-			if (a_object) {
-				a_object->IncRefCount();
-			}
-			m_object = a_object;
-			if (old) {
-				old->DecRefCount();
-			}
-		}
-		return *this;
-	}
-
-	T* m_object;
-};
 
 
 // The part of the record that FUN_1411edc80 copies.
@@ -341,13 +322,13 @@ void CopiedRecord::FUN_1411111a0(CopiedRecord* a_destination) const
 	RecordBase::FUN_1411edc80(a_destination);
 	a_destination->m_value168 = m_value168;
 	NiPointer<NiRefObject>& target = a_destination->m_object;
-	NiRefObject* old = target.m_object;
-	NiRefObject* object = m_object.m_object;
+	NiRefObject* old = target.m_pObject;
+	NiRefObject* object = m_object.m_pObject;
 	if (old != object) {
 		if (object) {
 			object->IncRefCount();
 		}
-		target.m_object = object;
+		target.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fe0000_5_o2_mbsuntypedpointerhandle.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "BSSpinLock.h"
@@ -9,6 +10,7 @@
 #include "BSTSingletonSDM.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140fe5d50
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -50,14 +52,6 @@ public:
     T* pointer;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer() throw() { if (pointer) pointer->DecRefCount(); }
-
-    T* pointer;
-};
 
 typedef BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> VATSCommandPtr;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -318,10 +312,10 @@ protected:
 void VATS::FreeHeadAction()
 {
     if (!CommandsA.empty()) {
-        if (spVATSAttacker.pointer && FUN_140699520(CommandsA[0]->actionType)) {
+        if (spVATSAttacker.m_pObject && FUN_140699520(CommandsA[0]->actionType)) {
             const VATSCommand& command = *CommandsA[0];
             if (command.attackCount > 0)
-                VATSUtils::StopCommandAction(command, *spVATSAttacker.pointer);
+                VATSUtils::StopCommandAction(command, *spVATSAttacker.m_pObject);
         }
 
         CommandsA.RemoveRange(0, 1);

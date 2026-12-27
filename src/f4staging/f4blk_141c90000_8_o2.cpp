@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141c90000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x141c98170
 namespace f4m_141c98170 {
@@ -109,43 +111,7 @@ class NiTexture : public NiRefObject
 };
 
 // src: PDB 1.10.155 (class template, member, the constructors, the destructor and the assignments)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
 
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        if (previous != apObject)
-        {
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (previous) previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(const NiPointer& arPtr) { return *this = arPtr.m_pObject; }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BSTextureDB
 {
@@ -772,11 +738,6 @@ public:
 };
 } // namespace BSResource
 class NiTexture;
-template <class T> class NiPointer {
-public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-};
 namespace BSTextureDB {
 struct DBTraits;
 }

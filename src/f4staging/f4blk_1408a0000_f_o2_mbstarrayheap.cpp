@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1408af3a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -37,7 +38,6 @@ class CombatPathingRequest;
 class CombatPathingSearchArea;
 template <class T0, class T1> class AStarNode;
 template <class T0> class CombatFlagsT;
-template <class T0> class NiPointer;
 
 // src: PDB 1.10.155 (the class template, from its instance CombatFlagsT<int>: the constructor with its parameter,
 // the member; the size, 0x4)
@@ -52,61 +52,7 @@ public:
 // src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer, the
 // dereference, getPtr, the comparison with a pointer and the conversion, Acquire and Release); the bodies as the
 // game's own copies have them
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    NiPointer(T* apObject) : m_pObject(apObject) { m_pObject = Acquire(apObject); }
-    ~NiPointer() { Release(m_pObject); }
 
-    NiPointer& operator=(const NiPointer& arPtr)
-    {
-        if (m_pObject != arPtr.m_pObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(arPtr.m_pObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* getPtr() const { return m_pObject; }
-    bool operator!=(T* apObject) const { return m_pObject != apObject; }
-    bool operator==(T* apObject) const { return m_pObject == apObject; }
-
-protected:
-    static T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    static void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-public:
-    T* m_pObject;
-};
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
 {

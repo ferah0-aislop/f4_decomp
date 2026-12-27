@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "Actor.h"
 #include "BSTArray_inst.h"
+#include "NiPointer.h"
 
 // @f4 0x140f59490
 namespace f4m_140f59490 {
@@ -572,27 +573,6 @@ void SpectatorPackage::MakeCombatComment(Actor* apActor, bool bflag)
 namespace f4m_140f59dd0 {
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 class HandleManager;
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-};
 // src: reasoned layout (an entry of the handle table: the handle bits, then the object)
 class BSPointerHandleManagerEntry
 {

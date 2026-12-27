@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140660000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <vector>
 #include <string.h>
@@ -11,6 +12,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
+#include "NiPointer.h"
 
 // @f4 0x14066b020
 namespace f4m_14066b020 {
@@ -730,23 +732,6 @@ public:
     }
 };
 
-template<class T> class NiPointer {
-public:
-    T* m_pObject;
-    NiPointer() throw() : m_pObject(0) {}
-    NiPointer& operator=(T* pObject) throw() {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const throw() { return m_pObject; }
-};
 
 class BSFaceGenMorphData : public NiRefObject {
 public:

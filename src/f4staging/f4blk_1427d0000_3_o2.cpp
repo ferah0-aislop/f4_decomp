@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1427d0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1427d3090
 namespace f4m_1427d3090 {
@@ -46,20 +48,6 @@ public:
     long refCount;
 };
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 class BSFadeNode
 {
@@ -175,16 +163,6 @@ private:
     long refCount;
 };
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class BSGeometry : public NiRefObject {};
 class NiBound {

@@ -10,6 +10,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x141152000
 namespace f4m_141152000 {
@@ -33,34 +34,6 @@ class Actor : public TESObjectREFR
 class HandleManager;
 class BSFixedString;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
@@ -464,42 +437,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) { }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOldObject = m_pObject;
-        if (pOldObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-
-            m_pObject = apObject;
-
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-
-private:
-    NiPointer(const NiPointer&);
-};
 
 // src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
 class NiPoint3

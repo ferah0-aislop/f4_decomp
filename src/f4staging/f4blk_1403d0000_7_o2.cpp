@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x1403d7020
 namespace f4m_1403d7020 {
@@ -1035,20 +1036,7 @@ class NiNode : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>
 struct NiNodeNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {

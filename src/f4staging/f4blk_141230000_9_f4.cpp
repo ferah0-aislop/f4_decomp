@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141230000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x141239820
 namespace f4m_141239820 {
@@ -542,14 +544,7 @@ public:
 };
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
 
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
 template <class T, class Manager>
@@ -807,14 +802,7 @@ public:
 };
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
 
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
 template <class T, class Manager>
@@ -1075,14 +1063,7 @@ public:
 };
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
 
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
 template <class T, class Manager>
@@ -1343,14 +1324,7 @@ public:
 };
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
 
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
 template <class T, class Manager>
@@ -1585,15 +1559,6 @@ public:
     BSHandleRefObject kHandleRef;
 };
 
-// src: PC_PDB_2019 0x140023740 (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pObject(0) {}
-
-    T* pObject;
-};
 
 // src: PC_PDB_2019 0x140023740 (BSUntypedPointerHandle)
 template <int IndexBits, int AgeBits>
@@ -1631,11 +1596,11 @@ public:
     }
     ~CombatHandlePtrProxy()
     {
-        if (spObject.pObject)
-            spObject.pObject->kHandleRef.DecRefCount();
+        if (spObject.m_pObject)
+            spObject.m_pObject->kHandleRef.DecRefCount();
     }
     // src: reasoned name (the looked-up object, or null when the handle no longer resolves)
-    T* GetObjectPtr() const { return spObject.pObject; }
+    T* GetObjectPtr() const { return spObject.m_pObject; }
 
     NiPointer<T> spObject;
     T* pObject;

@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3A.h"
@@ -17,6 +18,7 @@
 #include "NiMatrix3.h"
 #include <new>
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x1428d9820
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -48,22 +50,6 @@ struct FrustumPlanes {
     CullingPlane planes[6];
     unsigned int activePlanes;
     unsigned int pad64[3];
-};
-template <class T> class NiPointer {
-  public:
-    NiPointer() : m_pObject(0) {}
-    void operator=(T* value) {
-        T* old = m_pObject;
-        if (old != value) {
-            if (value)
-                value->IncRefCount();
-            m_pObject = value;
-            if (old)
-                old->DecRefCount();
-        }
-    }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
 };
 
 class NiNode;

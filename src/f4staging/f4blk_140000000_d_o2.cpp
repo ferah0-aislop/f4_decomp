@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140000000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x14000d0c0
 namespace f4m_14000d0c0 {
@@ -375,7 +377,6 @@ void FUN_14000d540(S* self)
 // @f4 0x14000d5a0
 namespace f4m_14000d5a0 {
 class NiNode;
-template <class T> class NiPointer { public: T* m_pObject; };
 namespace BSModelDB {
     struct DBTraits {};
 }
@@ -834,12 +835,7 @@ class BSPathingSolution;
 struct BSTSmartPointerIntrusiveRefCount;
 
 // Only the layout is needed here (the destructor is called out of line).
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
+
 
 template <class T, class RefManager>
 class BSTSmartPointer

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1402b0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1402b90b0
 namespace f4m_1402b90b0 {
@@ -19,25 +21,6 @@ namespace BSContainer
     };
 }
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class NiExtraData : public NiRefObject
 {

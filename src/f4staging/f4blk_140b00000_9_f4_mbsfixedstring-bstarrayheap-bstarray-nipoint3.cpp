@@ -4,6 +4,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -14,6 +15,7 @@
 #include <intrin.h>
 #include <memory>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140b09860
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -44,26 +46,6 @@ public:
     NiObject* Clone();
 };
 
-template <class TPtrObject>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TPtrObject* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    TPtrObject* operator->() const { return m_pObject; }
-    operator TPtrObject*() const { return m_pObject; }
-
-private:
-    TPtrObject* m_pObject;
-};
 
 class NiUpdateData {
 public:

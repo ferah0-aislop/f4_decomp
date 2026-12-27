@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x1401c8070
 namespace f4m_1401c8070 {
@@ -485,47 +486,7 @@ class NiAVObject : public NiRefObject
 };
 
 // src: PC_PDB_2019 NiPointer<NiAVObject> (one field, m_pObject at +0)
-template <class T>
-class NiPointer
-{
-public:
-    // Holding a pointer means holding a reference: the same add / drop steps the assignment shows at +0x75 and +0x82..+0x91.
-    NiPointer(T* object = 0) : m_pObject(object)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 
-    // The game tests element i with a separate true/false value (setne / test at +0x52..+0x55) and an unused
-    // element address before it (+0x4b): the compare is a bool member against a short-lived pointer object for 0,
-    // whose end of life (nothing to release for 0) sits between the compare and the branch.
-    bool operator!=(const NiPointer& other) const { return m_pObject != other.m_pObject; }
-
-    // Assignment as the game's code does it (+0x65..+0x91 and +0xd7..+0x10a): the held object is read first
-    // (+0x65, +0xd7) and compared with the source's; only then is the source's pointer taken as the new object
-    // (the separate copy at +0x68). Add a reference to the new one, store it, then drop the reference on the old one.
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* oldObject = m_pObject;   // src: reasoned (the object held before the store)
-        if (oldObject != other.m_pObject)
-        {
-            T* newObject = other.m_pObject;   // src: reasoned (the object being stored)
-            if (newObject)
-                newObject->IncRefCount();
-            m_pObject = newObject;
-            if (oldObject)
-                oldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;   // +0x00
-};
 
 // src: PC_PDB_2019 NiTNewInterface<NiPointer<NiAVObject> > (static Allocate / Deallocate, bound in the shared map)
 template <class T>
@@ -598,14 +559,6 @@ class NiExtraDataContainer;
 class NiNode;
 class NiTimeController;
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer();
-    operator bool() const { return m_pObject != nullptr; }
-
-private:
-    T* m_pObject;
-};
 
 struct NiPoint4 {
     float x, y, z, w;

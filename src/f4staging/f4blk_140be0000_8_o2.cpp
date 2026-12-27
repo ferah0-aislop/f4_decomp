@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140be0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140be8050
 namespace f4m_140be8050 {
@@ -117,7 +119,6 @@ namespace f4m_140be83d0 {
 class TESObjectREFR;
 class BGSBodyPart;
 class NiAVObject;
-template<class T> class NiPointer { T* ptr; };
 namespace ActionPoints { enum Action : int; }
 namespace VATSMenuPrivate {
     struct ActionInfo {
@@ -178,7 +179,6 @@ namespace f4m_140be8480 {
 class TESObjectREFR;
 class BGSBodyPart;
 class NiAVObject;
-template<class T> class NiPointer { T* ptr; };
 namespace ActionPoints { enum Action : int; }
 namespace VATSMenuPrivate {
     struct ActionInfo {
@@ -245,7 +245,6 @@ namespace f4m_140be8530 {
 class TESObjectREFR;
 class BGSBodyPart;
 class NiAVObject;
-template<class T> class NiPointer { T* ptr; };
 namespace ActionPoints { enum Action : int; }
 namespace VATSMenuPrivate {
     struct ActionInfo {

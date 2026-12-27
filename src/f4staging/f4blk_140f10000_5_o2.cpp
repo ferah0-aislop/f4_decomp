@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140f10000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <type_traits>
 #include "NiRefObject.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140f153f0
 namespace f4m_140f153f0 {
@@ -122,18 +124,6 @@ namespace f4m_140f155f0 {
 // src: PC_PDB_2019 0x140f155f0
 class BSTempEffect : public NiRefObject {};
 
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (pointer)
-            pointer->DecRefCount();
-    }
-
-    T* pointer; // src: reasoned from the smart pointer's single stored reference
-};
 
 // src: PC_PDB_2019 0x140f155f0
 template <class T, class Allocator>
@@ -195,7 +185,7 @@ struct EffectRemovalPredicate // src: reasoned from the captured predicate
 
     bool operator()(const NiPointer<BSTempEffect>& effect) const
     {
-        return FUN_140f196a0(functor, effect.pointer);
+        return FUN_140f196a0(functor, effect.m_pObject);
     }
 };
 
@@ -207,7 +197,7 @@ void FUN_140f155f0(EffectArray* effects, const EffectRemovalPredicate& aFunctor,
     {
         if (aFunctor(*curr))
         {
-            if ((*curr).pointer)
+            if ((*curr).m_pObject)
                 FUN_140d24370(*curr);
 
             if (abRemoveFast)

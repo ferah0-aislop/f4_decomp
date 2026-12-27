@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f10000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -11,6 +12,7 @@
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include "BSScrapArray.h"
+#include "NiPointer.h"
 
 // @f4 0x140f107f0
 namespace f4m_140f107f0 {
@@ -280,17 +282,6 @@ class TESForm : public BaseFormComponent {
 class NiPoint3;
 class ScrapHeap;
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:

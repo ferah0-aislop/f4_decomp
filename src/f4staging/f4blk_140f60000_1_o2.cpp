@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140f61050
 namespace f4m_140f61050 {
@@ -365,20 +366,7 @@ class ActorKnowledge : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>
 struct ActorKnowledgeNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -416,20 +404,7 @@ class DetectionState : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<DetectionState>, BSTArrayHeapAllocator>
 struct DetectionStateNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -493,14 +468,7 @@ bool FUN_140f615c0(Container* container, uint32_t index)
 // @f4 0x140f61610
 namespace f4m_140f61610 {
 // A pointer that keeps the object it holds alive.  src: RTTI
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject; // 0x00
 
-    T* operator->() const { return m_pObject; }
-};
 
 // The value the knowledge heap is ordered by.  src: PDB 2019-10-20
 class ActorKnowledgeValue
@@ -1156,16 +1124,6 @@ private:
     long refCount;
 };
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class ActorKnowledge : public NiRefObject {};
 template <class T, class Allocator> class BSTArray;

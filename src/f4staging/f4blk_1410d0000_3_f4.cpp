@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410d0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -11,6 +12,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x1410d3250
 namespace f4m_1410d3250 {
@@ -389,31 +391,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-// src: PC_PDB_2019 NiPointer  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 CombatPath  (game/ai/combat/combatpath.h)
 class CombatObject : public NiRefObject

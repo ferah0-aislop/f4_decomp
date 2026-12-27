@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141ce83a0
 namespace f4m_141ce83a0 {
@@ -910,28 +911,6 @@ public:
     volatile long refCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(0) {}
-    // Copy, then re-read the source (it may alias), count, and store again: the game's code (0x141da2df0).
-    NiPointer(const NiPointer& aRhs) : object(aRhs.object)
-    {
-        T* p = aRhs.object;
-        if (p) {
-            p->IncRefCount();
-        }
-        object = p;
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 class BSTextureArray {
 public:

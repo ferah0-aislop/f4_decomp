@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1413c0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "Actor.h"
@@ -574,12 +575,6 @@ public:
 	RefBase refBase;
 };
 
-template <class T>
-class NiPointer {
-public:
-	T* ptr;
-	NiPointer() : ptr(0) {}
-};
 
 class ProcessLists {
 public:
@@ -595,7 +590,7 @@ Actor* FUN_1413c0c10(void* apVM, unsigned int auiStackID, void*, float arg1, flo
 	NiPointer<Actor> spret;
 	NiPoint3 pt = { arg1, arg2, arg3 };
 	DAT_1458cee98->GetClosestActorWithinRangeOfPoint(pt, arg4, spret);
-	Actor* actor = spret.ptr;
+	Actor* actor = spret.m_pObject;
 	Actor* result = 0;
 	if (actor) {
 		actor->refBase.Release();

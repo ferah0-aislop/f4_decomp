@@ -3,12 +3,14 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x1405b3270
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -81,14 +83,6 @@ public:
     float a;
 };
 
-template<class T> class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 namespace BGSCharacterTint
 {

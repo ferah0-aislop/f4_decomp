@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141210000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <new>
 #include <float.h>
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x14121f000
 namespace f4m_14121f000 {
@@ -83,11 +85,6 @@ template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
 
-template<class T> class NiPointer {
-    T* ptr;
-public:
-    NiPointer() : ptr(0) {}
-};
 
 class CombatPathController;
 
@@ -619,19 +616,6 @@ public:
     uint32_t refCount;
 };
 
-// A counted reference to an engine object.  src: modding community (NiPointer)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = 0) : object(object)
-    {
-        if (object) {
-            _InterlockedIncrement((long*)&object->refCount);
-        }
-    }
-
-    T* object;
-};
 
 // A time that starts unset.
 struct CombatPathTimer_14121f410 {
@@ -984,11 +968,6 @@ template<class T, class Manager, class Save, class Load>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
 
-template<class T> class NiPointer {
-    T* ptr;
-public:
-    NiPointer() : ptr(0) {}
-};
 
 class CombatPathController;
 
@@ -1311,12 +1290,7 @@ public:
 };
 
 // A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
 
-    T* object;
-};
 
 // A number that starts at zero.  src: reasoned
 struct Counter {
@@ -1507,12 +1481,7 @@ public:
 };
 
 // A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
 
-    T* object;
-};
 
 // A number that starts at zero.  src: reasoned
 struct Counter {

@@ -9,6 +9,7 @@
 #include "IKeywordFormBase.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x140315610
 namespace f4m_140315610 {
@@ -117,25 +118,7 @@ class TESFurniture : public TESForm
 };
 
 // src: PC_PDB_2019 NiPointer<TESObjectREFR>, Mathisto layout facts.
-template <class T> class NiPointer
-{
-  public:
-    explicit NiPointer(T *object = nullptr) : m_pObject(object)
-    {
-        if (m_pObject)
-            m_pObject->BSHandleRefObject::IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->BSHandleRefObject::DecRefCount();
-    }
-    operator T *() const
-    {
-        return m_pObject;
-    }
-    T *m_pObject;
-};
+
 
 // src: PC_PDB_2019 ActionInput/ActionOutput/BGSActionData, Mathisto layout facts.
 extern "C" void FUN_141b41ca0(BSFixedString *);

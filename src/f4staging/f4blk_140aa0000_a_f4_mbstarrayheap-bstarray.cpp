@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include <intrin.h>
 #include <new>
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x140aaa6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -779,16 +781,6 @@ public:
     virtual ~PlayerCharacter();
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 class BSTimer
 {

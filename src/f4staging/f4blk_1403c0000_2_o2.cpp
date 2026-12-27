@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1403c0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x1403c2010
 namespace f4m_1403c2010 {
@@ -1273,14 +1275,7 @@ public:
 };
 
 // src: modding community
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return object; }
 
-private:
-    T* object;
-};
 
 // src: PC_PDB_2019 0x141d710f0
 class bhkWorld {

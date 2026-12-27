@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1408a0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "NiPointer.h"
 
 // @f4 0x1408ab000
 namespace f4m_1408ab000 {
@@ -773,16 +775,6 @@ private:
     T* pointer;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return pointer; }
-    T* operator->() const { return pointer; }
-
-private:
-    T* pointer;
-};
 
 // src: PC_PDB_2019 (template name); storage and count use the shared array bases.
 template <class T, class Allocator>
@@ -1251,33 +1243,6 @@ void FUN_1408abd00(__int64 a0, __int64 a1)
 namespace f4m_1408abed0 {
 class HandleManager;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-
-    T* m_pObject;
-};
 
 template <>
 class NiPointer<Actor>

@@ -225,19 +225,6 @@ BSPortalGraph::BSPortalGraph()
 
 // @f4 0x141cbcf00
 namespace f4m_141cbcf00 {
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>

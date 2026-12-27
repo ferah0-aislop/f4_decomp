@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
 #include "AITimeStamp.h"
+#include "NiPointer.h"
 
 // @f4 0x1408467a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -33,33 +34,6 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
-};
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

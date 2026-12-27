@@ -9,6 +9,7 @@
 #include <new>
 #include <stddef.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x141c17040
 namespace f4m_141c17040 {
@@ -335,24 +336,6 @@ inline const BSFixedString& BSFixedString::QEmptyString()
     return DAT_1458d4170;
 }
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 inline int NiStrcpy(char* pcDest, size_t stDestSize, const char* pcSrc)
 {
@@ -564,16 +547,6 @@ public:
     unsigned newRefCount = _InterlockedDecrement(&refCount);
     if (newRefCount == 0)
       DeleteThis();
-  }
-};
-template <class T> class NiPointer {
-  T *ptr;
-
-public:
-  NiPointer() : ptr(0) {}
-  ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
   }
 };
 class BSFixedString {

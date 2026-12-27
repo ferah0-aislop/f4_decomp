@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1403e0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NiPointer.h"
 
 // @f4 0x1403e5020
 namespace f4m_1403e5020 {
@@ -472,10 +474,6 @@ class QueuedNodeAttaches;
 }
 
 class NiNode;
-template <class T>
-class NiPointer {
-    T* ptr;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};

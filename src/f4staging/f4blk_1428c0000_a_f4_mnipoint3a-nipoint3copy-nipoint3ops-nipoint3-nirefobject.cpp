@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
@@ -14,6 +15,7 @@
 #include "NiMatrix3.h"
 #include <new>
 #include <math.h>
+#include "NiPointer.h"
 
 // @f4 0x1428ca1b0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -82,19 +84,6 @@ public:
 }
 extern BSGraphics::RenderTargetManager DAT_14384fd30;
 
-template<class T> class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    void operator=(T* value) {
-        T* old=m_pObject;
-        if (old!=value) {
-            if(value) value->IncRefCount();
-            m_pObject=value;
-            if(old) old->DecRefCount();
-        }
-    }
-    T* m_pObject;
-};
 class NiLight;
 class BSMultiBoundRoom;
 class BSPortal;

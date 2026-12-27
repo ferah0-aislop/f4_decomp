@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140b211b0
 namespace f4m_140b211b0 {
@@ -200,26 +201,6 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
-// A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : ptr(other.ptr)
-    {
-        T* object = other.ptr;
-        if (object) {
-            object->IncRefCount();
-        }
-        ptr = object;
-    }
-    ~NiPointer()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-    T* ptr;
-};
 
 class ScrapHeap;
 

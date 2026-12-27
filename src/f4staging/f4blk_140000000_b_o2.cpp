@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140000000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -9,6 +10,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x14000b000
 namespace f4m_14000b000 {
@@ -412,14 +414,7 @@ namespace f4m_14000b2b0 {
 // src: PC_PDB_2019 0x14000b2b0
 
 // The reference-counted pointer the constructor takes.
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;  // 0x00
-};
 
 // A handle into the game's reference table.
 template <unsigned int Bits, unsigned int Shift>
@@ -646,12 +641,7 @@ public:
     TESBoundObject* pObjectReference;
 };
 // A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return m_pObject; }
-    T* m_pObject;
-};
+
 
 // src: PC_PDB_2019 (data names)
 extern SettingT<GameSettingCollection> fAIMinLocationHeight;
@@ -1659,12 +1649,6 @@ extern SettingT<GameSettingCollection> fAIDistanceRadiusForceToMinLocation;
 extern SettingT<GameSettingCollection> fAIDistanceRadiusMinLocation;
 extern SettingT<GameSettingCollection> fDefaultAngleTolerance;
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 class IAIWorldLocation
 {

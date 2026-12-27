@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141cb0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <atomic>
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include <emmintrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x141cbc080
 namespace f4m_141cbc080 {
@@ -632,13 +634,6 @@ extern "C" volatile long DAT_146098c00;
 
 class NiAVObject;
 
-template <class T> class NiPointer {
-public:
-    operator T*() const { return object; }
-
-private:
-    T* object;
-};
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -941,13 +936,6 @@ class BSOcclusionShape;
 class BSPortal;
 class BSMultiBoundRoom;
 
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T>
 class NiTPointerList

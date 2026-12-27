@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include <windows.h>
+#include "NiPointer.h"
 
 // @f4 0x141b5b130
 namespace f4m_141b5b130 {
@@ -483,48 +484,7 @@ class Archive;
 class BSDirectoryEntry;
 
 // src: PC_PDB_2019 (member layout)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    // Q14: the initializer's store is repeated after the count, as in the game's copies (verified form of 0x14075fae0)
-    NiPointer(const NiPointer& arPointer) : m_pObject(arPointer.m_pObject)
-    {
-        T* pObject = arPointer.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& arPointer) { return *this = arPointer.m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-private:
-    T* m_pObject;
-};
 
 class BSTIteratorBase
 {

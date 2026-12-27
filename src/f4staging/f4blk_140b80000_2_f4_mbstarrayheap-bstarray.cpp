@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include <new>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x140b828a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -164,25 +165,7 @@ namespace BSStringPool
 
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x141b10930, 0x141b10bf0; src: PDB 1.10.155 (its members)
 class BSReadWriteLock

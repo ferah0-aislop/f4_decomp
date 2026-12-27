@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1408b0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -9,6 +10,7 @@
 #include <atomic>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x1408b3020
 namespace f4m_1408b3020 {
@@ -154,20 +156,6 @@ public:
     long refCount;
 };
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class CombatCoverSearchDebugData : public NiRefObject

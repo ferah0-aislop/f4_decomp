@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1409f0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x1409f00d0
 namespace f4m_1409f00d0 {
@@ -389,15 +391,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return ptr; }
-    T* operator->() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI
 class NiAVObject {

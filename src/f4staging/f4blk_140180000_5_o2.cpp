@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140180000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -9,6 +10,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140185020
 namespace f4m_140185020 {
@@ -652,12 +654,7 @@ struct RefHandle {
 // The empty handle.  src: reasoned
 extern const RefHandle DAT_1438cce04;
 // A counted pointer.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : pObject(0) {}
-    T* pObject;
-};
+
 class NiAVObject;
 
 class NiNode;

@@ -4,6 +4,7 @@
 #include "NiExtraData.h"
 #include "NiObject.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1401cec80
 namespace f4m_1401cec80 {
@@ -30,38 +31,6 @@ public:
     virtual void DeleteThis();
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-};
 
 class NiIntegerExtraData : public NiExtraData
 {

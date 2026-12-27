@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "NiPointer.h"
 
 // @f4 0x141c451f0
 namespace f4m_141c451f0 {
@@ -37,36 +38,7 @@ public:
 };
 
 // src: PC_PDB_2019 NiPointer<NiSequence>
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = 0) : m_pObject(pObject)   // src: reasoned
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()   // src: reasoned
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* pObject)   // src: reasoned (add the new reference, store, drop the old one)
-    {
-        if (m_pObject != pObject) {
-            T* pOld = m_pObject;   // src: reasoned
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& spObject) { return *this = spObject.m_pObject; }   // src: reasoned
-    operator T*() const { return m_pObject; }   // src: reasoned
-    T* operator->() const { return m_pObject; }   // src: reasoned
-    T* m_pObject;   // 0x0
-};
+
 
 template <class T> class NiTNewInterface;   // src: PC_PDB_2019 (template argument of NiTLargeArray)
 template <class T> class NiTMallocInterface;   // src: PC_PDB_2019 (template argument of NiTLargeArray)

@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "Actor.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
@@ -11,6 +12,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <string.h>
+#include "NiPointer.h"
 
 class BGSWorldLocation
 {
@@ -205,35 +207,6 @@ enum ACQUIRE_RESULT
 class CombatController;
 class CombatPath;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pRef(nullptr) {}
-    ~NiPointer()
-    {
-        if (pRef)
-            static_cast<BSHandleRefObject*>(pRef)->DecRefCount();
-    }
-    operator T*() const { return pRef; }
-
-    NiPointer& operator=(T* pointer)
-    {
-        T* previous = pRef;
-        if (previous != pointer)
-        {
-            if (pointer)
-                static_cast<BSHandleRefObject*>(pointer)->IncRefCount();
-            pRef = pointer;
-            if (previous)
-                static_cast<BSHandleRefObject*>(previous)->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* pRef;
-};
 
 class CombatBehaviorFindObject
 {

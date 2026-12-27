@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424e0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -9,6 +10,7 @@
 #include <new>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x1424e6020
 namespace f4m_1424e6020 {
@@ -121,7 +123,6 @@ struct AxisAlignedBoundingBox { NiPoint3 min, max; };
 }
 class NavMesh;
 class BSNavmeshObstacleData;
-template<class T> struct NiPointer { T* ptr; };
 class DynamicNavmesh {
 public:
     struct OperationRecord {
@@ -498,22 +499,6 @@ public:
     long refCount;
 };
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : object(0) {}
-
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSNavmeshObstacleData : public NiRefObject

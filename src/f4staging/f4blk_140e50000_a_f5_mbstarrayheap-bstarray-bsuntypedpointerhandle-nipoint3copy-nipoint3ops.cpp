@@ -21,6 +21,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140e5a200
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -166,47 +167,7 @@ public:
 };
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the assignment from a pointer, the conversion,
-// operator->, operator* and getPtr, Acquire and Release with their parameters)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
 
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject& operator*() const { return *m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (struct BSIntrusiveRefCounted: IncRef and DecRef)
 struct BSIntrusiveRefCounted

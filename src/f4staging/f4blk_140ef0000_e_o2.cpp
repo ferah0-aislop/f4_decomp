@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ef0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <type_traits>
+#include "NiPointer.h"
 
 // @f4 0x140efe5b0
 namespace f4m_140efe5b0 {
@@ -71,45 +73,7 @@ class Actor : public TESObjectREFR {
 };
 
 // src: PC_PDB_2019 0x140efe5b0
-template <class T>
-class NiPointer {
-    friend class PlayerCharacter;
 
-public:
-    NiPointer() : m_pObject(nullptr) {}
-
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* previous = m_pObject;
-        if (previous != other.m_pObject) {
-            if (other.m_pObject)
-                other.m_pObject->IncRefCount();
-            m_pObject = other.m_pObject;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    NiPointer& operator=(T* object)
-    {
-        T* previous = m_pObject;
-        if (previous != object) {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 0x140023870
 template <unsigned IndexBits, unsigned AgeBits>

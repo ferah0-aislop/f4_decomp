@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <atomic>
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x141b970b0
 namespace f4m_141b970b0 {
@@ -61,20 +62,7 @@ class NiExtraData : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>
 struct NiExtraDataNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -131,19 +119,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A BSTArray of counted pointers.
 struct PointerArray_141b971e0 : public BSTArrayHeapAllocator, public BSTArrayBase

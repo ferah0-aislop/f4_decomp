@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1411a0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
 #include <string.h>
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x1411a3030
 namespace f4m_1411a3030 {
@@ -837,14 +839,6 @@ class TESWorldSpace;
 class CombatCoverLocation;
 class CombatBehaviorContextBase;
 
-// src: PC_PDB_2019 (NiPointer<T>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BGSWorldLocation)
 class BGSWorldLocation
@@ -990,13 +984,6 @@ inline CombatBehaviorSearchAction::CombatBehaviorSearchAction(uint32_t auiPriori
 
 class CombatPath;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    T* m_pObject;
-};
 
 class AITimer
 {
@@ -1149,30 +1136,6 @@ public:
     long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& ptr) { return operator=(ptr.m_pObject); }
-
-    NiPointer& operator=(T* pNew) {
-        T* pOld = m_pObject;
-        if (pOld != pNew) {
-            if (pNew) {
-                pNew->IncRefCount();
-            }
-            m_pObject = pNew;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T1, class T2>
 struct BSTTuple {
@@ -1474,12 +1437,7 @@ struct Point_1411a3930
 extern Point_1411a3930 DAT_145c08da0;
 
 // src: PC_PDB_2019 0x1411a3930
-template <class T>
-struct NiPointer
-{
-    NiPointer() : object(0) {}
-    T* object;
-};
+
 
 class CombatPath;
 class CombatCoverSearch;
@@ -1622,30 +1580,6 @@ public:
     long m_uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& ptr) { return operator=(ptr.m_pObject); }
-
-    NiPointer& operator=(T* pNew) {
-        T* pOld = m_pObject;
-        if (pOld != pNew) {
-            if (pNew) {
-                pNew->IncRefCount();
-            }
-            m_pObject = pNew;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <class T1, class T2>
 struct BSTTuple {

@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x141035180
 namespace f4m_141035180 {
@@ -317,15 +318,6 @@ public:
     CombatCluster* Clone() const;
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer {
-public:
-    T& operator*() const { return *m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: symbol map (CombatMember::SetCluster 0x14103c910; layout from 0x141031910)
 class CombatMember {
@@ -806,20 +798,7 @@ public:
 };
 
 // A counted reference.  src: PC_PDB_2019 NiPointer<CombatCluster>
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject) : pObject(apObject)
-    {
-        if (pObject) {
-            pObject->IncRefCount();
-        }
-    }
 
-    operator T*() const { return pObject; }
-
-    T* pObject;
-};
 
 // A position in the array.
 template <class T>

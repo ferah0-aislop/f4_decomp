@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140100000_7_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -9,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x140107450
 namespace f4m_140107450 {
@@ -187,7 +189,6 @@ public:
     OBJ_REFR data;
 };
 
-template<class T> class NiPointer { public: T* m_pObject; };
 
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 namespace {
@@ -351,7 +352,6 @@ public:
 
 };
 
-template<class T> class NiPointer { public: T* m_pObject; };
 
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 
@@ -556,7 +556,6 @@ public:
 
 };
 
-template<class T> class NiPointer { public: T* m_pObject; };
 
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 
@@ -761,7 +760,6 @@ public:
 
 };
 
-template<class T> class NiPointer { public: T* m_pObject; };
 
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 

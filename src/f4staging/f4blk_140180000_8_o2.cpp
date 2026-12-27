@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140180000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <emmintrin.h>
 #include "BSSpinLock.h"
+#include "NiPointer.h"
 
 // @f4 0x140188010
 namespace f4m_140188010 {
@@ -765,18 +767,7 @@ class BGSDecalNode : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>
 struct NiPointerBGSDecalNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -831,18 +822,7 @@ class BSTempEffect : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>
 struct NiPointerBSTempEffectArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1037,13 +1017,6 @@ Iterator PointerArray::FUN_140188710(Iterator pos)
 namespace f4m_1401887b0 {
 class BGSDecalNode;
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    T* object;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -1087,13 +1060,6 @@ template BSTArrayIterator<NiPointer<BGSDecalNode> > BSTArray<NiPointer<BGSDecalN
 namespace f4m_140188820 {
 class BSTempEffect;
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    T* object;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -1264,16 +1230,6 @@ private:
     long refCount;
 };
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class BGSDecalNode : public NiRefObject {};
 template <class T, class Allocator> class BSTArray;
@@ -1372,16 +1328,6 @@ private:
     long refCount;
 };
 
-template <class T> class NiPointer {
-public:
-    ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-
-private:
-    T* ptr;
-};
 
 class BSTempEffect : public NiRefObject {};
 template <class T, class Allocator> class BSTArray;

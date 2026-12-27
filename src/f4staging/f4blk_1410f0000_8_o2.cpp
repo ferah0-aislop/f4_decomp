@@ -5,19 +5,13 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <float.h>
+#include "NiPointer.h"
 
 // @f4 0x1410f8180
 namespace f4m_1410f8180 {
 class Actor;
 class TESForm;
 class CombatTargetLocation : public NiRefObject {};
-template<class T> class NiPointer {
-public:
-    T* ptr;
-    NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
-    T* operator->() const { return ptr; }
-};
 class BSPathingLocation {
 public:
     NiPoint3 Location;
@@ -157,16 +151,16 @@ void CombatBehaviorAdvance::Update() throw()
     if ((spPath->eLastState == 1 || spPath->eLastState == 7) &&
         spPath->eState != 1 && spPath->eState != 3 && spPath->eState != 7 && spPath->eState != 9 &&
         spTargetLocationSearchResult->GetResult(sptargetLocation)) {
-        CombatTargetLocation* next = sptargetLocation.ptr;
+        CombatTargetLocation* next = sptargetLocation.m_pObject;
         NiPointer<CombatTargetLocation>& target = DAT_146a8c8f0->GetContext().GetObject()->spTargetLocation;
-        CombatTargetLocation* old = target.ptr;
+        CombatTargetLocation* old = target.m_pObject;
         if (old != next) {
             if (next) next->IncRefCount();
-            target.ptr = next;
+            target.m_pObject = next;
             if (old) old->DecRefCount();
         }
     }
-    CombatPath* path = spPath.ptr;
+    CombatPath* path = spPath.m_pObject;
     if (path->IsMoving()) {
         CombatApproachTargetPathController* controller = static_cast<CombatApproachTargetPathController*>(
             path->GetPathController(CombatApproachTargetPathController::GetClassType()));
@@ -290,29 +284,6 @@ public:
     uint32_t uiRefCount;
 };
 
-// A counted reference.  src: PC_PDB_2019 NiPointer
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    NiPointer& operator=(T* object)
-    {
-        T* old = m_pObject;
-        if (old != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {

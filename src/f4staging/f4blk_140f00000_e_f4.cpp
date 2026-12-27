@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140f00000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140f0e060
 namespace f4m_140f0e060 {
@@ -66,14 +68,6 @@ public:
     TESEffectShader* effectShader;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return pointer; }
-
-private:
-    T* pointer;
-};
 
 template <class T>
 class BSTArrayIterator {
@@ -189,14 +183,6 @@ public:
     BGSArtObject* artObject;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return pointer; }
-
-private:
-    T* pointer;
-};
 
 template <class T>
 class BSTArrayIterator {
@@ -760,17 +746,7 @@ public:
 };
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
 template <class T, class Manager>
@@ -1305,11 +1281,6 @@ public:
 static_assert(offsetof(TESObjectREFR, handleRef) == 0x20, "handleRef");
 static_assert(offsetof(Actor, pCurrentProcess) == 0x300, "pCurrentProcess");
 
-template <class T>
-class NiPointer {
-public:
-	T* m_pObject;
-};
 
 template <unsigned int FREE, unsigned int AGE>
 class BSUntypedPointerHandle {

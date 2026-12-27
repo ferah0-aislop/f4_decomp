@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140670000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiObject.h"
@@ -9,6 +10,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x14067e000
 namespace f4m_14067e000 {
@@ -848,32 +850,7 @@ namespace BSSkin
 }
 
 // src: PC_PDB_2019 smart pointer layout and reasoned ownership operations
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return m_pObject; }
 
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject == object) {
-            return *this;
-        }
-
-        T* previous = m_pObject;
-        if (object) {
-            object->IncRefCount();
-        }
-        m_pObject = object;
-        if (previous) {
-            previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* m_pObject;
-};
 
 class NiNode;
 class NiTimeController;

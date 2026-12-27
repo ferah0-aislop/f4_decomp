@@ -7,6 +7,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x141cc22c0
 namespace f4m_141cc22c0 {
@@ -320,39 +321,6 @@ class NiAVObject : public NiObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(const NiPointer& aPointer)
-    {
-        if (m_pObject != aPointer.m_pObject)
-        {
-            T* pOld = m_pObject;
-            T* pNew = aPointer.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    bool operator!=(const NiPointer& aPointer) const { return m_pObject != aPointer.m_pObject; }
-
-private:
-    T* m_pObject;
-};
 
 template <class T>
 class NiTMallocInterface

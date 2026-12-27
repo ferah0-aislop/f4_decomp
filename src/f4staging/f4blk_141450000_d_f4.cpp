@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141450000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <functional>
+#include "NiPointer.h"
 
 // @f4 0x14145d2a0
 namespace f4m_14145d2a0 {
@@ -408,10 +410,6 @@ public:
   char formLinks[5];
   RefCountBase handleRef;
 };
-template <class T> class NiPointer {
-public:
-  T *ptr;
-};
 namespace BSScript {
 class Object;
 class Variable;
@@ -554,9 +552,9 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemDestroyedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemDestroyedEvent> *) {
   ScriptContext context;
-  if (arEvt.workshop.ptr) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.ptr->formType,
-                                                arEvt.workshop.ptr);
+  if (arEvt.workshop.m_pObject) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.m_pObject->formType,
+                                                arEvt.workshop.m_pObject);
     {
       Filter filter;
       FUN_141374fb0(&rGameVM, workshop, DAT_145adf528,
@@ -564,7 +562,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemDestroyedEvent &arEvt,
                     Callback());
     }
     VMHandle item =
-        rHandlePolicy.GetHandle(arEvt.item.ptr->formType, arEvt.item.ptr);
+        rHandlePolicy.GetHandle(arEvt.item.m_pObject->formType, arEvt.item.m_pObject);
     {
       Filter filter;
       FUN_141374fb0(&rGameVM, item, DAT_145adf528,
@@ -604,10 +602,6 @@ class TESObjectREFR : public TESForm {
 public:
   char formLinks[5];
   RefCountBase handleRef;
-};
-template <class T> class NiPointer {
-public:
-  T *ptr;
 };
 namespace BSScript {
 class Object;
@@ -747,9 +741,9 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemMovedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemMovedEvent> *) {
   ScriptContext context;
-  if (arEvt.workshop.ptr) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.ptr->formType,
-                                                arEvt.workshop.ptr);
+  if (arEvt.workshop.m_pObject) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.m_pObject->formType,
+                                                arEvt.workshop.m_pObject);
     {
       Filter filter;
       FUN_141374fb0(&rGameVM, workshop, DAT_145adf530,
@@ -757,7 +751,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemMovedEvent &arEvt,
                     Callback());
     }
     VMHandle item =
-        rHandlePolicy.GetHandle(arEvt.item.ptr->formType, arEvt.item.ptr);
+        rHandlePolicy.GetHandle(arEvt.item.m_pObject->formType, arEvt.item.m_pObject);
     {
       Filter filter;
       FUN_141374fb0(&rGameVM, item, DAT_145adf530,
@@ -796,10 +790,6 @@ class TESObjectREFR : public TESForm {
 public:
   char formLinks[5];
   RefCountBase handleRef;
-};
-template <class T> class NiPointer {
-public:
-  T *ptr;
 };
 namespace BSScript {
 class Object;
@@ -939,9 +929,9 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemPlacedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemPlacedEvent> *) {
   ScriptContext context;
-  if (arEvt.workshop.ptr) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.ptr->formType,
-                                                arEvt.workshop.ptr);
+  if (arEvt.workshop.m_pObject) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.m_pObject->formType,
+                                                arEvt.workshop.m_pObject);
     {
       Filter filter;
       FUN_141374fb0(&rGameVM, workshop, DAT_145adf538,
@@ -949,7 +939,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemPlacedEvent &arEvt,
                     Callback());
     }
     VMHandle item =
-        rHandlePolicy.GetHandle(arEvt.item.ptr->formType, arEvt.item.ptr);
+        rHandlePolicy.GetHandle(arEvt.item.m_pObject->formType, arEvt.item.m_pObject);
     {
       Filter filter;
       FUN_141374fb0(&rGameVM, item, DAT_145adf538,
@@ -988,10 +978,6 @@ class TESObjectREFR : public TESForm {
 public:
   char formLinks[5];
   RefCountBase handleRef;
-};
-template <class T> class NiPointer {
-public:
-  T *ptr;
 };
 namespace BSScript {
 class Object;
@@ -1131,9 +1117,9 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemRepairedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemRepairedEvent> *) {
   ScriptContext context;
-  if (arEvt.workshop.ptr) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.ptr->formType,
-                                                arEvt.workshop.ptr);
+  if (arEvt.workshop.m_pObject) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.m_pObject->formType,
+                                                arEvt.workshop.m_pObject);
     {
       Filter filter;
       FUN_141374fb0(&rGameVM, workshop, DAT_145adf540,
@@ -1141,7 +1127,7 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemRepairedEvent &arEvt,
                     Callback());
     }
     VMHandle item =
-        rHandlePolicy.GetHandle(arEvt.item.ptr->formType, arEvt.item.ptr);
+        rHandlePolicy.GetHandle(arEvt.item.m_pObject->formType, arEvt.item.m_pObject);
     {
       Filter filter;
       FUN_141374fb0(&rGameVM, item, DAT_145adf540,

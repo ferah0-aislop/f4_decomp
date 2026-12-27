@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1411f0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1411fbc00
 namespace f4m_1411fbc00 {
@@ -40,11 +42,6 @@ private:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 
-template <class T>
-class NiPointer {
-public:
-    T* object;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -152,7 +149,7 @@ void CombatPathingGoalPolicyFollow::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
         __declspec(align(16)) NiPointer<Actor> target = { nullptr };
         BSPointerHandle<Actor> handle = hTarget;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, target);
-        Actor* actor = target.object;
+        Actor* actor = target.m_pObject;
         apSaveGameBuffer->SaveFormID(actor, 0);
         if (actor) {
             BSHandleRefObject* referencedObject = actor;

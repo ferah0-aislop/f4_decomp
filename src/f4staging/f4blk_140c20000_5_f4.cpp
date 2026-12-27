@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c20000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
@@ -12,6 +13,7 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x140c254c0
 namespace f4m_140c254c0 {
@@ -222,17 +224,7 @@ public:
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
 
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
 template <class T, class Manager>
@@ -635,14 +627,6 @@ private:
 template <class T>
 class BSScrapList : public BSTList<T, BSTListScrapAllocator> {};
 
-template <class T>
-class NiPointer {
-public:
-    T* operator->() const { return object; }
-
-private:
-    T* object;
-};
 
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {

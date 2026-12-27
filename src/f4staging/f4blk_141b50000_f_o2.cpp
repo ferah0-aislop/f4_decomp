@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141b50000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPointer_NiTexture.h"
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141b5f040
 namespace f4m_141b5f040 {
@@ -734,13 +736,6 @@ public:
 	BSReferredObject referred;
 };
 
-// The intrusive reference-counted handle: one object pointer; the count lives in the object.
-template <class T>
-class NiPointer
-{
-public:
-	T* pointer;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

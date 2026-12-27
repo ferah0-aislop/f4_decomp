@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141c6b950
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -114,11 +116,7 @@ class NiObject : public NiRefObject
 };
 
 // src: PC_PDB_2019 NiPointer<NiNode>
-template <class T> class NiPointer
-{
-  public:
-    T *m_pObject;
-};
+
 // src: PC_PDB_2019 NiObjectNET
 class NiObjectNET : public NiObject
 {

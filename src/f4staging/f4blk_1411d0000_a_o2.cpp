@@ -7,6 +7,7 @@
 #include "MagicTarget.h"
 #include "Setting.h"
 #include <stdint.h>
+#include "NiPointer.h"
 
 // @f4 0x1411da540
 namespace f4m_1411da540 {
@@ -89,25 +90,6 @@ public:
     uint32_t m_uiRefCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* pObject) {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class CombatObject : public NiRefObject {
 };

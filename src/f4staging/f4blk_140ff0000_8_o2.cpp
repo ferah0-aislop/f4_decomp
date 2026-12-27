@@ -1634,12 +1634,7 @@ public:
 };
 
 // A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
 
-    T* object;
-};
 
 // A number that starts at zero.  src: reasoned
 struct Counter {
@@ -1756,12 +1751,7 @@ public:
 };
 
 // A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
 
-    T* object;
-};
 
 // A number that starts at zero.  src: reasoned
 struct Counter {
@@ -2078,12 +2068,7 @@ public:
 };
 
 // A counted pointer to a NiRefObject.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-template <class T>
-struct NiPointer {
-    NiPointer() : object(0) {}
 
-    T* object;
-};
 
 // A number that starts at zero.  src: reasoned
 struct Counter {

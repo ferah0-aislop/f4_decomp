@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141ba0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -10,6 +11,7 @@
 #include "NiPointer_NiTexture.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x141ba2030
 namespace f4m_141ba2030 {
@@ -92,12 +94,6 @@ public:
   virtual ~NiAVObject();
   char pad8[0x68];
   NiTransform m_kWorld;
-};
-template <class T> class NiPointer {
-public:
-  T *m_pObject;
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
 };
 class NiNode : public NiAVObject {};
 class BSFlattenedBoneTree : public NiNode {

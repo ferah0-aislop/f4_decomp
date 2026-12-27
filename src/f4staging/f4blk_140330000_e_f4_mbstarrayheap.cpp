@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x14033e510
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -73,29 +74,7 @@ enum BSVisitControl { BSVISIT_CONTINUE = 0, BSVISIT_STOP = 1 };
 }
 
 // A smart pointer that holds a reference on a NiRefObject.  src: Gamebryo
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* apObject = nullptr) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& aPtr) : m_pObject(aPtr.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
 
-    T* m_pObject;
-};
 
 // A Gamebryo array: the item buffer, its allocated size and the used slots.  src: Gamebryo (NiTArray)
 template <class T>

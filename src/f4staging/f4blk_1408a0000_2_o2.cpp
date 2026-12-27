@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1408a0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -15,6 +16,7 @@
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1408a2120
 namespace f4m_1408a2120 {
@@ -491,12 +493,7 @@ namespace BSCRC32
 }
 
 // intrusive reference-counted pointer (one pointer)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
+
 
 // the hash is the CRC of the key's raw value (a pointer, an integer, or the pool entry of a fixed string)
 template <class Key>
@@ -1008,12 +1005,6 @@ public:
     bool bActive;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-    operator T*() const { return ptr; }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -1079,22 +1070,6 @@ public:
     }
 };
 
-// src: Gamebryo (NiPointer)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class HandleManager;
 class Actor;

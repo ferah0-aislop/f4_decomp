@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141290000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x1412943a0
 namespace f4m_1412943a0 {
@@ -152,7 +154,6 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>:
 // @f4 0x1412944a0
 namespace f4m_1412944a0 {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -570,7 +571,6 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abDeallocat
 // @f4 0x141294b80
 namespace f4m_141294b80 {
 class NiTexture;
-template <class T> class NiPointer { public: T* m_pObject; };
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -883,11 +883,6 @@ public:
         if (newRefCount == 0)
             DeleteThis();
     }
-};
-template<class T> class NiPointer {
-    T* ptr;
-public:
-    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
 };
 
 struct BaseLoadedInventoryModel {

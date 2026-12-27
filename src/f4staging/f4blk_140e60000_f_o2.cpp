@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140e60000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -7,6 +8,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140e6f100
 namespace f4m_140e6f100 {
@@ -288,14 +290,7 @@ public:
 };
 
 // src: reasoned name for a reference-counted scene or form pointer
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return object; }
 
-private:
-    T* object;
-};
 
 extern "C" NiPointer<PlayerCharacter> DAT_1459d6fd0;
 
@@ -927,15 +922,6 @@ public:
 	Handle handle;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	NiPointer() : object(0) {}
-	T* get() const { return object; }
-
-	T* object;
-};
 
 class HandleManager;
 

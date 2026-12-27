@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x1427d04c0
 namespace f4m_1427d04c0 {
@@ -170,45 +171,7 @@ class NiRefObject
 };
 
 // src: PC_PDB_2019 NiPointer<NiNode>
-template <class T> class NiPointer
-{
-  public:
-    NiPointer() : m_pObject(nullptr)
-    {
-    }
-    NiPointer(T *object) : m_pObject(object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer &operator=(T *object)
-    {
-        T *old = m_pObject;
-        if (old != object)
-        {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T *operator->() const
-    {
-        return m_pObject;
-    }
-    T *get() const
-    {
-        return m_pObject;
-    }
-    T *m_pObject;
-};
+
 
 // src: PC_PDB_2019 NiObject
 class NiObject : public NiRefObject

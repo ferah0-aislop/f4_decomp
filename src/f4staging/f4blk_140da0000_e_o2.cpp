@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140da0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x140dae3f0
 namespace f4m_140dae3f0 {
@@ -750,12 +752,6 @@ public:
     volatile long refCount;
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    T* ptr;
-};
 
 class ActorMover
 {
@@ -791,9 +787,9 @@ void Actor::StopMoving(float afDecelerationMult)
         if ((uiFlags >> 14 & 7) == 0 || (uiFlags >> 14 & 7) == 5)
         {
             NiPointer<Actor> spMount;
-            spMount.ptr = 0;
+            spMount.m_pObject = 0;
             bool bMounted = GetMount(spMount);
-            Actor* pMount = spMount.ptr;
+            Actor* pMount = spMount.m_pObject;
 
             bool bSkip;
             if (bMounted)

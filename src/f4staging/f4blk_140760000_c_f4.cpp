@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140760000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -9,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14076c3b0
 namespace f4m_14076c3b0 {
@@ -481,20 +483,6 @@ public:
     T* get() const { return pPtr; }
 };
 
-template <class T> class NiPointer {
-    T* pPtr;
-public:
-    NiPointer() : pPtr(0) {}
-    ~NiPointer() { if (pPtr) pPtr->DecRefCount(); }
-    T* get() const { return pPtr; }
-    T* operator->() const { return pPtr; }
-    NiPointer(const NiPointer& other) : pPtr(other.pPtr) {
-        if (pPtr)
-            pPtr->IncRefCount();
-    }
-private:
-    NiPointer& operator=(const NiPointer&);
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
     uint32_t bits;

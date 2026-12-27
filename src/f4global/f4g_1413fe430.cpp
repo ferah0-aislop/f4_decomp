@@ -1,10 +1,12 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <stdlib.h>
 #include <new>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -123,25 +125,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 // TESForm::GetFormByNumericID (static; the shared TESForm.h does not declare it)
 TESForm* FUN_140152c90(unsigned int auiFormID);
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle

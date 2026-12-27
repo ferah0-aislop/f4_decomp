@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <Windows.h>
+#include "NiPointer.h"
 
 // @f4 0x140f19090
 namespace f4m_140f19090 {
@@ -1489,20 +1490,7 @@ class BSTempEffect : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(const NiPointer& other) : object(other.object)
-    {
-        T* pointer = other.object;
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-        object = pointer;
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>
 struct BSTempEffectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {

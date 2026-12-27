@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1411a0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x1411a5040
 namespace f4m_1411a5040 {
@@ -25,19 +27,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // The member at +0x60, torn down by FUN_1424891c0 (its contents are not used here).
 struct TornDownMember_1411a5040
@@ -99,19 +88,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // Five reference-counted pointers; FUN_1411a50d0 releases them last to first.
 struct PointerSet45270_1411a50d0
@@ -343,19 +319,6 @@ public:
 	volatile long m_refCount;  // 08
 };
 
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
 
 // A record assigned field by field: an 8-byte value, a reference-counted pointer at +8, two 8-byte values, a 16-bit
 // value, three 32-bit values from +0x28 and one at +0x38 (the 16-bit and 32-bit values at +0x22, +0x24 and +0x34 are
@@ -383,13 +346,13 @@ struct CopiedRecord_1411a5370
 CopiedRecord_1411a5370& CopiedRecord_1411a5370::FUN_1411a5370(const CopiedRecord_1411a5370& a_other)
 {
 	unk00 = a_other.unk00;
-	NiRefObject* old = m_object.m_object;
-	NiRefObject* object = a_other.m_object.m_object;
+	NiRefObject* old = m_object.m_pObject;
+	NiRefObject* object = a_other.m_object.m_pObject;
 	if (old != object) {
 		if (object) {
 			_InterlockedIncrement(&object->m_refCount);
 		}
-		m_object.m_object = object;
+		m_object.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}

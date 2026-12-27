@@ -8663,10 +8663,10 @@
 }
 ],
 "symbols":{
-"??0SingleObjectRefrHandleArgument@GameScript@f4m_14145d920@@QEAA@AEBV?$NiPointer@VTESObjectREFR@f4m_14145d920@@@2@AEAVIVirtualMachine@BSScript@2@@Z":"0x1412c5840",
-"??0SingleObjectRefrHandleArgument@GameScript@f4m_14145db70@@QEAA@AEBV?$NiPointer@VTESObjectREFR@f4m_14145db70@@@2@AEAVIVirtualMachine@BSScript@2@@Z":"0x1412c5840",
-"??0SingleObjectRefrHandleArgument@GameScript@f4m_14145ddb0@@QEAA@AEBV?$NiPointer@VTESObjectREFR@f4m_14145ddb0@@@2@AEAVIVirtualMachine@BSScript@2@@Z":"0x1412c5840",
-"??0SingleObjectRefrHandleArgument@GameScript@f4m_14145dff0@@QEAA@AEBV?$NiPointer@VTESObjectREFR@f4m_14145dff0@@@2@AEAVIVirtualMachine@BSScript@2@@Z":"0x1412c5840",
+"??0SingleObjectRefrHandleArgument@GameScript@f4m_14145d920@@QEAA@AEBV?$NiPointer@VTESObjectREFR@f4m_14145d920@@@@AEAVIVirtualMachine@BSScript@2@@Z":"0x1412c5840",
+"??0SingleObjectRefrHandleArgument@GameScript@f4m_14145db70@@QEAA@AEBV?$NiPointer@VTESObjectREFR@f4m_14145db70@@@@AEAVIVirtualMachine@BSScript@2@@Z":"0x1412c5840",
+"??0SingleObjectRefrHandleArgument@GameScript@f4m_14145ddb0@@QEAA@AEBV?$NiPointer@VTESObjectREFR@f4m_14145ddb0@@@@AEAVIVirtualMachine@BSScript@2@@Z":"0x1412c5840",
+"??0SingleObjectRefrHandleArgument@GameScript@f4m_14145dff0@@QEAA@AEBV?$NiPointer@VTESObjectREFR@f4m_14145dff0@@@@AEAVIVirtualMachine@BSScript@2@@Z":"0x1412c5840",
 "?DAT_145adf528@f4m_14145d920@@3VBSFixedString@1@A":"0x145adf528",
 "?DAT_145adf530@f4m_14145db70@@3VBSFixedString@1@A":"0x145adf530",
 "?DAT_145adf538@f4m_14145ddb0@@3VBSFixedString@1@A":"0x145adf538",

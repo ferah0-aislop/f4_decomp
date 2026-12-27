@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
@@ -9,6 +10,7 @@
 #include "NiRefObject.h"
 #include <emmintrin.h>
 #include <utility>
+#include "NiPointer.h"
 
 // @f4 0x141d2c430
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -78,7 +80,6 @@ template <class T, class Allocator, int PageSize> class BSTObjectArena : private
     unsigned uiSize;
 };
 
-template <class T> class NiPointer;
 class BSDynamicTriShape;
 class BSFadeNode;
 class BSGeometry;
@@ -221,14 +222,6 @@ class BSTArray<Entry, typename Entry::DescriptorAllocator> : public BSTArrayHeap
                                                              public BSTArrayBase {
   public:
     ~BSTArray();
-};
-template <class T> class NiPointer {
-  public:
-    T *m_pObject;
-    ~NiPointer() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
 };
 template <>
 class BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator,

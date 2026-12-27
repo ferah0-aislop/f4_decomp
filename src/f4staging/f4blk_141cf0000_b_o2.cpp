@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141cf0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -9,6 +10,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x141cfb010
 namespace f4m_141cfb010 {
@@ -270,18 +272,7 @@ class NiAVObject : public NiRefObject {
 };
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
-template <class T>
-class NiPointer {
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
 
-    T* object;
-};
 
 // BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
 struct NiPointerNiAVObjectArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -316,13 +307,6 @@ void NiPointerNiAVObjectArray::Remove(uint32_t index, uint32_t count)
 namespace f4m_141cfb480 {
 class NiAVObject;
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    T* object;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>

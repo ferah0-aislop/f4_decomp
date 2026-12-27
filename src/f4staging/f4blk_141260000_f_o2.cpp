@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141260000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14126f220
 namespace f4m_14126f220 {
@@ -178,13 +180,6 @@ struct ScatterTableHeader {
     uint64_t pEntries;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-
-    T* m_pObject;
-};
 
 class QueuedFile;
 class TESBoundObject;
@@ -445,14 +440,6 @@ public:
 class PlayerCharacter : public TESObjectREFR {
 };
 
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 extern NiPointer<PlayerCharacter> DAT_145aa4388;  // the player
 

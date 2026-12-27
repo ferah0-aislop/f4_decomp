@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <float.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x141c11060
 namespace f4m_141c11060 {
@@ -262,23 +263,6 @@ const void* BGSProcedureRangeExecState::FUN_141c11250() const
 
 // @f4 0x141c11260
 namespace f4m_141c11260 {
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(const NiPointer& ptr) {
-        if (m_pObject != ptr.m_pObject) {
-            T* pOld = m_pObject;
-            T* pNew = ptr.m_pObject;
-            if (pNew)
-                pNew->IncRefCount();
-            m_pObject = pNew;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* m_pObject;
-};
 
 class NiControllerSequence : public NiRefObject {
 };

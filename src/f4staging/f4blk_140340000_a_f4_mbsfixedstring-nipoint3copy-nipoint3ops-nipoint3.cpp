@@ -16,6 +16,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "NiPointer.h"
 
 // @f4 0x14034a9d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -107,32 +108,6 @@ public:
     unsigned int uiIndex;
 };
 
-// src: PC_PDB_2019 template class NiPointer<T> (size 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-
-    NiPointer(T* apObject = nullptr) : m_pObject(apObject)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
 
 // src: PC_PDB_2019 class TESModel (BaseFormComponent@0, cModel@0x8, GetModel at slot 7 +0x38)
 class TESModel : public BaseFormComponent

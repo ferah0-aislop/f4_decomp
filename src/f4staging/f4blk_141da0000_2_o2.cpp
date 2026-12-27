@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSTArray.h"
+#include "NiPointer.h"
 
 // @f4 0x141da2030
 namespace f4m_141da2030 {
@@ -1296,28 +1297,6 @@ public:
     volatile long refCount;
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(0) {}
-    // Copy, then re-read the source (it may alias), count, and store again: the game's code (0x141da2df0).
-    NiPointer(const NiPointer& aRhs) : object(aRhs.object)
-    {
-        T* p = aRhs.object;
-        if (p) {
-            p->IncRefCount();
-        }
-        object = p;
-    }
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 class bhkNPCollisionObject : public NiRefObject {
 };
@@ -1334,7 +1313,6 @@ public:
     void* data;           // 08
     uint32_t capacity;    // 10
 };
-template <class T> class NiPointer { public: T* m_pObject; };
 class bhkNPCollisionObject;
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

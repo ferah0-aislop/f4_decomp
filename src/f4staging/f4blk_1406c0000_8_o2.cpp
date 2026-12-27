@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x1406c8010
 namespace f4m_1406c8010 {
@@ -947,35 +948,6 @@ extern TaskQueueInterface *DAT_145ac64f0;
 extern MenuTopicManager *DAT_1458ceb30;
 extern PlayerCharacter *DAT_145aa4388;
 extern unsigned DAT_145aa4390;
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  explicit NiPointer(T *object) : m_pObject(object) {
-    if (object)
-      object->IncRefCount();
-  }
-  NiPointer(const NiPointer &rhs) : m_pObject(rhs.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) {
-    if (m_pObject != apObject) {
-      T *pOld = m_pObject;
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *m_pObject;
-};
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:

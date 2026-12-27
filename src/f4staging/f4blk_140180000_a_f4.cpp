@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140180000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x14018a690
 namespace f4m_14018a690 {
@@ -140,12 +142,6 @@ public:
         unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
         if (newRefCount == 0) DeleteThis();
     }
-};
-template<class T> class NiPointer {
-public:
-    T* pObject;
-    ~NiPointer() { T* object=pObject; if(object) object->DecRefCount(); }
-    T* operator->() const { return pObject; }
 };
 class NiTimeController; class NiExtraDataContainer; class NiNode; class NiCollisionObject;
 class NiObjectNET : public NiObject {

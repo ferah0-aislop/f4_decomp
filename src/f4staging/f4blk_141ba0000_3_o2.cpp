@@ -12,6 +12,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <type_traits>
+#include "NiPointer.h"
 
 // @f4 0x141ba3040
 namespace f4m_141ba3040 {
@@ -39,31 +40,6 @@ class NiNode : public NiRefObject
 {
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& ptr)
-    {
-        return operator=(ptr.m_pObject);
-    }
-
-    NiPointer& operator=(T* pObject)
-    {
-        if (m_pObject != pObject)
-        {
-            T* pOld = m_pObject;
-            if (pObject)
-                pObject->IncRefCount();
-            m_pObject = pObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 
 class NiPoint4
@@ -277,12 +253,6 @@ class NiExtraData;
 class NiNode;
 class NiTimeController;
 
-// src: RTTI for the object classes. Field names are reasoned from their roles.
-template <class T>
-class NiPointer {
-public:
-    T* object;
-};
 
 class NiObject : public NiRefObject {};
 
@@ -367,7 +337,7 @@ namespace {
 // src: PC_PDB_2019 0x141ba33b0
 bool CanBeCollapsed(const NiNode& arNode)
 {
-    return !arNode.controllers.object && !arNode.collisionObject.object &&
+    return !arNode.controllers.m_pObject && !arNode.collisionObject.m_pObject &&
            arNode.GetExtraDataSize() == 0;
 }
 

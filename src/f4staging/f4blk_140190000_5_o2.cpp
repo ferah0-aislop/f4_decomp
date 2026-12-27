@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140190000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <type_traits>
+#include "NiPointer.h"
 
 // @f4 0x1401950e0
 namespace f4m_1401950e0 {
@@ -565,10 +567,6 @@ Holder &Holder::operator=(Holder &aOther)
 namespace f4m_140195840 {
 class NiNode;
 
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
 
 namespace BSModelDB {
     struct DBTraits {};
@@ -1101,7 +1099,6 @@ template<class N, class T> class Entry { public: void* m[2]; };
 template<class E> class EntryQueue { public: void* m[3]; void Push(E*); };
 }
 
-template<class N> class NiPointer { public: void* p; };
 
 typedef BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs> ModelEntry;
 typedef BSResource::EntryQueue<ModelEntry> ModelQueue;

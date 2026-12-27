@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141b50000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
 #include <stddef.h>
 #include <string.h>
 #include <io.h>
 #include <intrin.h>
+#include "NiPointer.h"
 
 // @f4 0x141b5e110
 namespace f4m_141b5e110 {
@@ -583,29 +585,6 @@ public:
     char pad6[0x90];
 };
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer& operator=(T* apObject)
-    {
-        T* previous = m_pObject;
-        T* object = apObject;
-        if (previous != object) {
-            if (object) {
-                object->IncRefCount();
-            }
-            m_pObject = object;
-            if (previous) {
-                previous->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 extern unsigned __int64 DAT_145c051d0;
 extern unsigned char DAT_142e10318[];
@@ -815,11 +794,6 @@ struct RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void EnterCriticalSection(RTL_CRITICAL_SECTION* lpSection);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(RTL_CRITICAL_SECTION* lpSection);
 
-// NiPointer<T>: smart pointer wrapper (src: reasoned)
-template <typename T>
-struct NiPointer {
-    T* m_pObject;
-};
 
 // Archive forward declaration (src: PDB 1.10.155)
 struct Archive;

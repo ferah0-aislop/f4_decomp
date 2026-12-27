@@ -465,29 +465,6 @@ public:
     virtual void AttachChild(NiAVObject* child, bool firstAvailable);
 };
 
-// src: modding community, intrusive smart pointer used for the bone map keys
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object) : pointer(object)
-    {
-        if (pointer) {
-            pointer->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (pointer) {
-            pointer->DecRefCount();
-        }
-    }
-
-    T* get() const { return pointer; }
-
-private:
-    T* pointer;
-};
 
 class BSFlattenedBoneTree;
 

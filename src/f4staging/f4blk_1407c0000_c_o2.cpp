@@ -286,12 +286,6 @@ public:
     T* pPtr;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-    __forceinline NiPointer() : m_pObject(0) {}
-};
 
 class BGSTerrainVisibilityData;
 namespace BGSTerrainVisibilityDataDB { struct DBTraits {}; }

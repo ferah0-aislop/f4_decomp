@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1411d0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -11,6 +12,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "IMovementInterface.h"
+#include "NiPointer.h"
 
 // @f4 0x1411d9090
 namespace f4m_1411d9090 {
@@ -1069,12 +1071,7 @@ struct BSIntrusiveRefCounted
 };
 
 // src: PDB 1.10.155
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;   // 0x0
-};
+
 
 // src: PDB 1.10.155
 template <class T>

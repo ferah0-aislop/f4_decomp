@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141cc0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <atomic>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "NiPointer.h"
 
 // @f4 0x141cc1040
 namespace f4m_141cc1040 {
@@ -445,11 +447,6 @@ public:
 
 class NiAVObject;
 
-template <class T> class NiPointer
-{
-public:
-    T* ptr;
-};
 
 template <class T> class NiTArray
 {
@@ -546,10 +543,6 @@ class NiCloningProcess;
 
 class NiAVObject;
 
-template <class T> class NiPointer {
-public:
-    T* ptr;
-};
 
 template <class T, class A> class NiTArray {
 public:
@@ -818,11 +811,6 @@ void FUN_141cc1c20(Owner_141cc1c20* owner)
 
 // @f4 0x141cc1d40
 namespace f4m_141cc1d40 {
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 template <class T>
 class NiTMallocInterface {

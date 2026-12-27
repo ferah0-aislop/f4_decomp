@@ -18,6 +18,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <new>
+#include "NiPointer.h"
 
 // @f4 0x1401c3a10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -76,39 +77,6 @@ namespace BSContainer
     };
 }
 
-template <class TPointerObject>
-class NiPointer
-{
-public:
-    NiPointer(TPointerObject* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(TPointerObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TPointerObject* pOldObject = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-    operator TPointerObject*() const { return m_pObject; }
-    TPointerObject* operator->() const { return m_pObject; }
-    bool operator!=(const NiPointer& ptr) const { return m_pObject != ptr.m_pObject; }
-
-    TPointerObject* m_pObject;
-};
 
 template <class TElement, class TAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase
