@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142ae0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x142aed000
 namespace f4m_142aed000 {
@@ -197,38 +199,17 @@ __int64 FUN_142aed280()
 }
 }   // namespace f4m_142aed280
 
-// @f4 0x142aed700
-namespace f4m_142aed700 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b5cd80;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bfd9f0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142aed700()
-{
-    FUN_141b41d40(&DAT_145b5cd80, "DISABLED");
-    FUN_142936bcc(FUN_142bfd9f0);
-}
-}   // namespace f4m_142aed700
-
 // @f4 0x142aed730
 namespace f4m_142aed730 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b5cd78;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfda00();
-
-// src: The initializer's string literal supplies the name.
-void InitializeUnmappedFixedString()
-{
-    FUN_141b41d40(&DAT_145b5cd78, "Unmapped");
-    FUN_142936bcc(FUN_142bfda00);
-}
+// One definition, two functions: its dynamic initializer 0x142aed730 and its atexit destructor 0x142bfda00.
+BSFixedString DAT_145b5cd78("Unmapped");
 }   // namespace f4m_142aed730
+
+// @f4 0x142aed700
+namespace f4m_142aed700 {
+// One definition, two functions: its dynamic initializer 0x142aed700 and its atexit destructor 0x142bfd9f0.
+BSFixedString DAT_145b5cd80("DISABLED");
+}   // namespace f4m_142aed700
 
 // @f4 0x142aedbf0
 namespace f4m_142aedbf0 {

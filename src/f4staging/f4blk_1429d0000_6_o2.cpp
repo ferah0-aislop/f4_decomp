@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1429d0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1429d6020
 namespace f4m_1429d6020 {
@@ -37,22 +39,6 @@ void FUN_1429d6040()
     FUN_142936bcc(FUN_142b6e5e0);
 }
 }   // namespace f4m_1429d6040
-
-// @f4 0x1429d6080
-namespace f4m_1429d6080 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daf10;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6e5f0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d6080()
-{
-    FUN_141b41d40(&DAT_1459daf10, "Gender");
-    FUN_142936bcc(FUN_142b6e5f0);
-}
-}   // namespace f4m_1429d6080
 
 // @f4 0x1429d60b0
 namespace f4m_1429d60b0 {
@@ -132,117 +118,17 @@ void FUN_1429d61a0()
 }
 }   // namespace f4m_1429d61a0
 
-// @f4 0x1429d61e0
-namespace f4m_1429d61e0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daf08;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6e650();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d61e0()
-{
-    FUN_141b41d40(&DAT_1459daf08, "PronounInt");
-    FUN_142936bcc(FUN_142b6e650);
-}
-}   // namespace f4m_1429d61e0
+// @f4 0x1429d6300
+namespace f4m_1429d6300 {
+// One definition, two functions: its dynamic initializer 0x1429d6300 and its atexit destructor 0x142b6e6b0.
+BSFixedString DAT_1459daf18("Race");
+}   // namespace f4m_1429d6300
 
 // @f4 0x1429d6210
 namespace f4m_1429d6210 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daee8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6e660();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d6210()
-{
-    FUN_141b41d40(&DAT_1459daee8, "PronounObj");
-    FUN_142936bcc(FUN_142b6e660);
-}
+// One definition, two functions: its dynamic initializer 0x1429d6210 and its atexit destructor 0x142b6e660.
+BSFixedString DAT_1459daee8("PronounObj");
 }   // namespace f4m_1429d6210
-
-// @f4 0x1429d6240
-namespace f4m_1429d6240 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daef8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6e670();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d6240()
-{
-    FUN_141b41d40(&DAT_1459daef8, "PronounPosObj");
-    FUN_142936bcc(FUN_142b6e670);
-}
-}   // namespace f4m_1429d6240
-
-// @f4 0x1429d6270
-namespace f4m_1429d6270 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daef0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6e680();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d6270()
-{
-    FUN_141b41d40(&DAT_1459daef0, "PronounPos");
-    FUN_142936bcc(FUN_142b6e680);
-}
-}   // namespace f4m_1429d6270
-
-// @f4 0x1429d62a0
-namespace f4m_1429d62a0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daf00;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6e690();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d62a0()
-{
-    FUN_141b41d40(&DAT_1459daf00, "PronounRef");
-    FUN_142936bcc(FUN_142b6e690);
-}
-}   // namespace f4m_1429d62a0
-
-// @f4 0x1429d62d0
-namespace f4m_1429d62d0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daee0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6e6a0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d62d0()
-{
-    FUN_141b41d40(&DAT_1459daee0, "Pronoun");
-    FUN_142936bcc(FUN_142b6e6a0);
-}
-}   // namespace f4m_1429d62d0
-
-// @f4 0x1429d6300
-namespace f4m_1429d6300 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daf18;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6e6b0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d6300()
-{
-    FUN_141b41d40(&DAT_1459daf18, "Race");
-    FUN_142936bcc(FUN_142b6e6b0);
-}
-}   // namespace f4m_1429d6300
 
 // @f4 0x1429d6330
 namespace f4m_1429d6330 {
@@ -274,19 +160,15 @@ void FUN_1429d6370()
 
 // @f4 0x1429d63b0
 namespace f4m_1429d63b0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daf20;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6e6e0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d63b0()
-{
-    FUN_141b41d40(&DAT_1459daf20, "ShortName");
-    FUN_142936bcc(FUN_142b6e6e0);
-}
+// One definition, two functions: its dynamic initializer 0x1429d63b0 and its atexit destructor 0x142b6e6e0.
+BSFixedString DAT_1459daf20("ShortName");
 }   // namespace f4m_1429d63b0
+
+// @f4 0x1429d62d0
+namespace f4m_1429d62d0 {
+// One definition, two functions: its dynamic initializer 0x1429d62d0 and its atexit destructor 0x142b6e6a0.
+BSFixedString DAT_1459daee0("Pronoun");
+}   // namespace f4m_1429d62d0
 
 // @f4 0x1429d63e0
 namespace f4m_1429d63e0 {
@@ -310,19 +192,39 @@ void* FUN_1429d63f0(void) {
 
 // @f4 0x1429d64c0
 namespace f4m_1429d64c0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daf28;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6e780();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d64c0()
-{
-    FUN_141b41d40(&DAT_1459daf28, "Neck");
-    FUN_142936bcc(FUN_142b6e780);
-}
+// One definition, two functions: its dynamic initializer 0x1429d64c0 and its atexit destructor 0x142b6e780.
+BSFixedString DAT_1459daf28("Neck");
 }   // namespace f4m_1429d64c0
+
+// @f4 0x1429d6240
+namespace f4m_1429d6240 {
+// One definition, two functions: its dynamic initializer 0x1429d6240 and its atexit destructor 0x142b6e670.
+BSFixedString DAT_1459daef8("PronounPosObj");
+}   // namespace f4m_1429d6240
+
+// @f4 0x1429d6080
+namespace f4m_1429d6080 {
+// One definition, two functions: its dynamic initializer 0x1429d6080 and its atexit destructor 0x142b6e5f0.
+BSFixedString DAT_1459daf10("Gender");
+}   // namespace f4m_1429d6080
+
+// @f4 0x1429d6270
+namespace f4m_1429d6270 {
+// One definition, two functions: its dynamic initializer 0x1429d6270 and its atexit destructor 0x142b6e680.
+BSFixedString DAT_1459daef0("PronounPos");
+}   // namespace f4m_1429d6270
+
+// @f4 0x1429d61e0
+namespace f4m_1429d61e0 {
+// One definition, two functions: its dynamic initializer 0x1429d61e0 and its atexit destructor 0x142b6e650.
+BSFixedString DAT_1459daf08("PronounInt");
+}   // namespace f4m_1429d61e0
+
+// @f4 0x1429d62a0
+namespace f4m_1429d62a0 {
+// One definition, two functions: its dynamic initializer 0x1429d62a0 and its atexit destructor 0x142b6e690.
+BSFixedString DAT_1459daf00("PronounRef");
+}   // namespace f4m_1429d62a0
 
 // @f4 0x1429d65d0
 namespace f4m_1429d65d0 {

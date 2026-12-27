@@ -229,56 +229,6 @@ void FUN_141259e30(void *object);
 void FUN_142bf08f0() { FUN_141259e30(&DAT_145adb2f0); }
 }   // namespace f4m_142bf08f0
 
-// @f4 0x142bf0900
-namespace f4m_142bf0900 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adb228;
-void FUN_141b41e60(void *object);
-
-void FUN_142bf0900() { FUN_141b41e60(&DAT_145adb228); }
-}   // namespace f4m_142bf0900
-
-// @f4 0x142bf0910
-namespace f4m_142bf0910 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adb230;
-void FUN_141b41e60(void *object);
-
-void FUN_142bf0910() { FUN_141b41e60(&DAT_145adb230); }
-}   // namespace f4m_142bf0910
-
-// @f4 0x142bf0920
-namespace f4m_142bf0920 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adb220;
-void FUN_141b41e60(void *object);
-
-void FUN_142bf0920() { FUN_141b41e60(&DAT_145adb220); }
-}   // namespace f4m_142bf0920
-
-// @f4 0x142bf0930
-namespace f4m_142bf0930 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adb240;
-void FUN_141b41e60(void *object);
-
-void FUN_142bf0930() { FUN_141b41e60(&DAT_145adb240); }
-}   // namespace f4m_142bf0930
-
-// @f4 0x142bf0940
-namespace f4m_142bf0940 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adb238;
-void FUN_141b41e60(void *object);
-
-void FUN_142bf0940() { FUN_141b41e60(&DAT_145adb238); }
-}   // namespace f4m_142bf0940
-
 // @f4 0x142bf0950
 namespace f4m_142bf0950 {
 // A global array: the heap block, then the count.  src: modding community (BSTArray layout)

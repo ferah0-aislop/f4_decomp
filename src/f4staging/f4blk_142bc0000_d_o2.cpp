@@ -4,46 +4,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x142bcd050
-namespace f4m_142bcd050 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a67498;
-void FUN_141b41e60(void *object);
-
-void FUN_142bcd050() { FUN_141b41e60(&DAT_145a67498); }
-}   // namespace f4m_142bcd050
-
-// @f4 0x142bcd060
-namespace f4m_142bcd060 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a67490;
-void FUN_141b41e60(void *object);
-
-void FUN_142bcd060() { FUN_141b41e60(&DAT_145a67490); }
-}   // namespace f4m_142bcd060
-
-// @f4 0x142bcd070
-namespace f4m_142bcd070 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a67488;
-void FUN_141b41e60(void *object);
-
-void FUN_142bcd070() { FUN_141b41e60(&DAT_145a67488); }
-}   // namespace f4m_142bcd070
-
-// @f4 0x142bcd080
-namespace f4m_142bcd080 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a674f0;
-void FUN_141b41e60(void *object);
-
-void FUN_142bcd080() { FUN_141b41e60(&DAT_145a674f0); }
-}   // namespace f4m_142bcd080
-
 // @f4 0x142bcd0d0
 namespace f4m_142bcd0d0 {
 struct NiRefObj {

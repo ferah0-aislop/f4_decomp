@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1429b0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1429b3010
@@ -508,17 +510,8 @@ void RegisterType_BSSplatterExtraData()
 
 // @f4 0x1429b38a0
 namespace f4m_1429b38a0 {
-void FUN_141b41ca0(void* object);
-void FUN_142936bcc(void (*callback)());
-void DAT_142b5b2a0();
-extern uint64_t DAT_1458def68;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void FUN_1429b38a0() {
-    FUN_141b41ca0(&DAT_1458def68);
-    FUN_142936bcc(DAT_142b5b2a0);
-}
+// One definition, two functions: its dynamic initializer 0x1429b38a0 and its atexit destructor 0x142b5b2a0.
+BSFixedString DAT_1458def68;
 }   // namespace f4m_1429b38a0
 
 // @f4 0x1429b38c0

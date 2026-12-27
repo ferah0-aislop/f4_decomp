@@ -916,16 +916,6 @@ void FUN_1410c9550(void *object);
 void FUN_142beb9e0() { FUN_1410c9550(&DAT_145ad8c38); }
 }   // namespace f4m_142beb9e0
 
-// @f4 0x142beb9f0
-namespace f4m_142beb9f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145ad8c30;
-void FUN_141b41e60(void *object);
-
-void FUN_142beb9f0() { FUN_141b41e60(&DAT_145ad8c30); }
-}   // namespace f4m_142beb9f0
-
 // @f4 0x142beba00
 namespace f4m_142beba00 {
 // A global array: the heap block, then the count.  src: modding community (BSTArray layout)

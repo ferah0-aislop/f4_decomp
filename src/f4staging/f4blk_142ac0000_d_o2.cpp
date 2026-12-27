@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142ac0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
 
@@ -54,70 +55,6 @@ uint64_t FUN_142acd980()
     return FUN_142043cf0(DAT_1458d0898, "LockpickingMenu", (void*)&FUN_14129f5f0, 0);
 }
 }   // namespace f4m_142acd980
-
-// @f4 0x142acd9c0
-namespace f4m_142acd9c0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adbf00;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf4780();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142acd9c0()
-{
-    FUN_141b41d40(&DAT_145adbf00, "DebugMode");
-    FUN_142936bcc(FUN_142bf4780);
-}
-}   // namespace f4m_142acd9c0
-
-// @f4 0x142acd9f0
-namespace f4m_142acd9f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adbef8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf4790();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142acd9f0()
-{
-    FUN_141b41d40(&DAT_145adbef8, "ForceLock");
-    FUN_142936bcc(FUN_142bf4790);
-}
-}   // namespace f4m_142acd9f0
-
-// @f4 0x142acda20
-namespace f4m_142acda20 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adbef0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf47a0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142acda20()
-{
-    FUN_141b41d40(&DAT_145adbef0, "RotateLock");
-    FUN_142936bcc(FUN_142bf47a0);
-}
-}   // namespace f4m_142acda20
-
-// @f4 0x142acda50
-namespace f4m_142acda50 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adbee8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf47b0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142acda50()
-{
-    FUN_141b41d40(&DAT_145adbee8, "RotatePick");
-    FUN_142936bcc(FUN_142bf47b0);
-}
-}   // namespace f4m_142acda50
 
 // @f4 0x142acda80
 namespace f4m_142acda80 {
@@ -205,87 +142,59 @@ void InitIdentityMatrix_142acdb20()
 }
 }   // namespace f4m_142acdb20
 
-// @f4 0x142acdb70
-namespace f4m_142acdb70 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adbfd8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf4820();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142acdb70()
-{
-    FUN_141b41d40(&DAT_145adbfd8, "LaunchDurangoUserSignIn");
-    FUN_142936bcc(FUN_142bf4820);
-}
-}   // namespace f4m_142acdb70
-
 // @f4 0x142acdba0
 namespace f4m_142acdba0 {
-// FUN_142acdba0: static initialiser for the "LoadSaveListFinishedFS" node name string; schedules its
-// release at exit.
-
-extern BSFixedString DAT_145adbfe8;
-
-BSFixedString* FUN_141b41d40(BSFixedString* a_string, const char* a_text);
-void FUN_142bf4830();
-int FUN_142936bcc(void (*a_function)());
-
-int FUN_142acdba0()
-{
-    FUN_141b41d40(&DAT_145adbfe8, "LoadSaveListFinishedFS");
-    return FUN_142936bcc(FUN_142bf4830);
-}
+// One definition, two functions: its dynamic initializer 0x142acdba0 and its atexit destructor 0x142bf4830.
+BSFixedString DAT_145adbfe8("LoadSaveListFinishedFS");
 }   // namespace f4m_142acdba0
 
-// @f4 0x142acdc00
-namespace f4m_142acdc00 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adbfd0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf4870();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142acdc00()
-{
-    FUN_141b41d40(&DAT_145adbfd0, "RefreshUserNameAndIconFS");
-    FUN_142936bcc(FUN_142bf4870);
-}
-}   // namespace f4m_142acdc00
-
-// @f4 0x142acdc30
-namespace f4m_142acdc30 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adbfc8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf4880();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142acdc30()
-{
-    FUN_141b41d40(&DAT_145adbfc8, "UserSignEventFS");
-    FUN_142936bcc(FUN_142bf4880);
-}
-}   // namespace f4m_142acdc30
+// @f4 0x142acd9c0
+namespace f4m_142acd9c0 {
+// One definition, two functions: its dynamic initializer 0x142acd9c0 and its atexit destructor 0x142bf4780.
+BSFixedString DAT_145adbf00("DebugMode");
+}   // namespace f4m_142acd9c0
 
 // @f4 0x142acdc60
 namespace f4m_142acdc60 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adbfe0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf4890();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142acdc60()
-{
-    FUN_141b41d40(&DAT_145adbfe0, "ValidateUserFinishedFS");
-    FUN_142936bcc(FUN_142bf4890);
-}
+// One definition, two functions: its dynamic initializer 0x142acdc60 and its atexit destructor 0x142bf4890.
+BSFixedString DAT_145adbfe0("ValidateUserFinishedFS");
 }   // namespace f4m_142acdc60
+
+// @f4 0x142acdb70
+namespace f4m_142acdb70 {
+// One definition, two functions: its dynamic initializer 0x142acdb70 and its atexit destructor 0x142bf4820.
+BSFixedString DAT_145adbfd8("LaunchDurangoUserSignIn");
+}   // namespace f4m_142acdb70
+
+// @f4 0x142acd9f0
+namespace f4m_142acd9f0 {
+// One definition, two functions: its dynamic initializer 0x142acd9f0 and its atexit destructor 0x142bf4790.
+BSFixedString DAT_145adbef8("ForceLock");
+}   // namespace f4m_142acd9f0
+
+// @f4 0x142acda20
+namespace f4m_142acda20 {
+// One definition, two functions: its dynamic initializer 0x142acda20 and its atexit destructor 0x142bf47a0.
+BSFixedString DAT_145adbef0("RotateLock");
+}   // namespace f4m_142acda20
+
+// @f4 0x142acdc30
+namespace f4m_142acdc30 {
+// One definition, two functions: its dynamic initializer 0x142acdc30 and its atexit destructor 0x142bf4880.
+BSFixedString DAT_145adbfc8("UserSignEventFS");
+}   // namespace f4m_142acdc30
+
+// @f4 0x142acda50
+namespace f4m_142acda50 {
+// One definition, two functions: its dynamic initializer 0x142acda50 and its atexit destructor 0x142bf47b0.
+BSFixedString DAT_145adbee8("RotatePick");
+}   // namespace f4m_142acda50
+
+// @f4 0x142acdc00
+namespace f4m_142acdc00 {
+// One definition, two functions: its dynamic initializer 0x142acdc00 and its atexit destructor 0x142bf4870.
+BSFixedString DAT_145adbfd0("RefreshUserNameAndIconFS");
+}   // namespace f4m_142acdc00
 
 // @f4 0x142acdc90
 namespace f4m_142acdc90 {

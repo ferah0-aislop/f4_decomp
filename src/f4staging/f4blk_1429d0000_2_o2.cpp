@@ -1,126 +1,56 @@
 // src/f4staging/f4blk_1429d0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1429d2000
 namespace f4m_1429d2000 {
-void FUN_141b41ca0(void* object);
-void FUN_142936bcc(void (*callback)());
-void DAT_142b6ca60();
-extern uint64_t DAT_1458cd168;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void FUN_1429d2000() {
-    FUN_141b41ca0(&DAT_1458cd168);
-    FUN_142936bcc(DAT_142b6ca60);
-}
+// One definition, two functions: its dynamic initializer 0x1429d2000 and its atexit destructor 0x142b6ca60.
+BSFixedString DAT_1458cd168;
 }   // namespace f4m_1429d2000
 
 // @f4 0x1429d2020
 namespace f4m_1429d2020 {
-void FUN_141b41ca0(void* object);
-void FUN_142936bcc(void (*callback)());
-void DAT_142b6ca70();
-extern uint64_t DAT_1458cd170;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void FUN_1429d2020() {
-    FUN_141b41ca0(&DAT_1458cd170);
-    FUN_142936bcc(DAT_142b6ca70);
-}
+// One definition, two functions: its dynamic initializer 0x1429d2020 and its atexit destructor 0x142b6ca70.
+BSFixedString DAT_1458cd170;
 }   // namespace f4m_1429d2020
 
 // @f4 0x1429d2040
 namespace f4m_1429d2040 {
-void FUN_141b41ca0(void* object);
-void FUN_142936bcc(void (*callback)());
-void DAT_142b6ca80();
-extern uint64_t DAT_1458cd138;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void FUN_1429d2040() {
-    FUN_141b41ca0(&DAT_1458cd138);
-    FUN_142936bcc(DAT_142b6ca80);
-}
+// One definition, two functions: its dynamic initializer 0x1429d2040 and its atexit destructor 0x142b6ca80.
+BSFixedString DAT_1458cd138;
 }   // namespace f4m_1429d2040
 
 // @f4 0x1429d2060
 namespace f4m_1429d2060 {
-void FUN_141b41ca0(void* object);
-void FUN_142936bcc(void (*callback)());
-void DAT_142b6ca90();
-extern uint64_t DAT_1458cd140;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void FUN_1429d2060() {
-    FUN_141b41ca0(&DAT_1458cd140);
-    FUN_142936bcc(DAT_142b6ca90);
-}
+// One definition, two functions: its dynamic initializer 0x1429d2060 and its atexit destructor 0x142b6ca90.
+BSFixedString DAT_1458cd140;
 }   // namespace f4m_1429d2060
 
 // @f4 0x1429d2080
 namespace f4m_1429d2080 {
-void FUN_141b41ca0(void* object);
-void FUN_142936bcc(void (*callback)());
-void DAT_142b6caa0();
-extern uint64_t DAT_1458cd158;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void FUN_1429d2080() {
-    FUN_141b41ca0(&DAT_1458cd158);
-    FUN_142936bcc(DAT_142b6caa0);
-}
+// One definition, two functions: its dynamic initializer 0x1429d2080 and its atexit destructor 0x142b6caa0.
+BSFixedString DAT_1458cd158;
 }   // namespace f4m_1429d2080
 
 // @f4 0x1429d20a0
 namespace f4m_1429d20a0 {
-void FUN_141b41ca0(void* object);
-void FUN_142936bcc(void (*callback)());
-void DAT_142b6cab0();
-extern uint64_t DAT_1458cd160;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void FUN_1429d20a0() {
-    FUN_141b41ca0(&DAT_1458cd160);
-    FUN_142936bcc(DAT_142b6cab0);
-}
+// One definition, two functions: its dynamic initializer 0x1429d20a0 and its atexit destructor 0x142b6cab0.
+BSFixedString DAT_1458cd160;
 }   // namespace f4m_1429d20a0
 
 // @f4 0x1429d20c0
 namespace f4m_1429d20c0 {
-void FUN_141b41ca0(void* object);
-void FUN_142936bcc(void (*callback)());
-void DAT_142b6cac0();
-extern uint64_t DAT_1458cd148;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void FUN_1429d20c0() {
-    FUN_141b41ca0(&DAT_1458cd148);
-    FUN_142936bcc(DAT_142b6cac0);
-}
+// One definition, two functions: its dynamic initializer 0x1429d20c0 and its atexit destructor 0x142b6cac0.
+BSFixedString DAT_1458cd148;
 }   // namespace f4m_1429d20c0
 
 // @f4 0x1429d20e0
 namespace f4m_1429d20e0 {
-void FUN_141b41ca0(void* object);
-void FUN_142936bcc(void (*callback)());
-void DAT_142b6cad0();
-extern uint64_t DAT_1458cd150;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void FUN_1429d20e0() {
-    FUN_141b41ca0(&DAT_1458cd150);
-    FUN_142936bcc(DAT_142b6cad0);
-}
+// One definition, two functions: its dynamic initializer 0x1429d20e0 and its atexit destructor 0x142b6cad0.
+BSFixedString DAT_1458cd150;
 }   // namespace f4m_1429d20e0
 
 // @f4 0x1429d2110
@@ -213,99 +143,41 @@ void FUN_1429d21e0()
 }
 }   // namespace f4m_1429d21e0
 
-// @f4 0x1429d2200
-namespace f4m_1429d2200 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459da188;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6cb00();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d2200()
-{
-    FUN_141b41d40(&DAT_1459da188, "ScriptObject");
-    FUN_142936bcc(FUN_142b6cb00);
-}
-}   // namespace f4m_1429d2200
-
-// @f4 0x1429d2230
-namespace f4m_1429d2230 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1459da168[];
-void FUN_141b41d40(void*, void*);
-void FUN_142936bcc(void (*)());
-void FUN_142b6cb10();
-
-void FUN_1429d2230()
-{
-    FUN_141b41d40(DAT_1459da168, DAT_142c4bb83);
-    FUN_142936bcc(FUN_142b6cb10);
-}
-}   // namespace f4m_1429d2230
-
 // @f4 0x1429d2260
 namespace f4m_1429d2260 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459da180;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6cb30();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d2260()
-{
-    FUN_141b41d40(&DAT_1459da180, "self");
-    FUN_142936bcc(FUN_142b6cb30);
-}
+// One definition, two functions: its dynamic initializer 0x1429d2260 and its atexit destructor 0x142b6cb30.
+BSFixedString DAT_1459da180("self");
 }   // namespace f4m_1429d2260
-
-// @f4 0x1429d2290
-namespace f4m_1429d2290 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459da178;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6cb40();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d2290()
-{
-    FUN_141b41d40(&DAT_1459da178, "::State");
-    FUN_142936bcc(FUN_142b6cb40);
-}
-}   // namespace f4m_1429d2290
-
-// @f4 0x1429d22c0
-namespace f4m_1429d22c0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1459da170[];
-void FUN_141b41d40(void*, void*);
-void FUN_142936bcc(void (*)());
-void FUN_142b6cb50();
-
-void FUN_1429d22c0()
-{
-    FUN_141b41d40(DAT_1459da170, DAT_142c4bb83);
-    FUN_142936bcc(FUN_142b6cb50);
-}
-}   // namespace f4m_1429d22c0
 
 // @f4 0x1429d22f0
 namespace f4m_1429d22f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459da190;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6cb60();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d22f0()
-{
-    FUN_141b41d40(&DAT_1459da190, "conditional");
-    FUN_142936bcc(FUN_142b6cb60);
-}
+// One definition, two functions: its dynamic initializer 0x1429d22f0 and its atexit destructor 0x142b6cb60.
+BSFixedString DAT_1459da190("conditional");
 }   // namespace f4m_1429d22f0
+
+// @f4 0x1429d2200
+namespace f4m_1429d2200 {
+// One definition, two functions: its dynamic initializer 0x1429d2200 and its atexit destructor 0x142b6cb00.
+BSFixedString DAT_1459da188("ScriptObject");
+}   // namespace f4m_1429d2200
+
+// @f4 0x1429d2290
+namespace f4m_1429d2290 {
+// One definition, two functions: its dynamic initializer 0x1429d2290 and its atexit destructor 0x142b6cb40.
+BSFixedString DAT_1459da178("::State");
+}   // namespace f4m_1429d2290
+
+// @f4 0x1429d2230
+namespace f4m_1429d2230 {
+// One definition, two functions: its dynamic initializer 0x1429d2230 and its atexit destructor 0x142b6cb10.
+BSFixedString DAT_1459da168("");
+}   // namespace f4m_1429d2230
+
+// @f4 0x1429d22c0
+namespace f4m_1429d22c0 {
+// One definition, two functions: its dynamic initializer 0x1429d22c0 and its atexit destructor 0x142b6cb50.
+BSFixedString DAT_1459da170("");
+}   // namespace f4m_1429d22c0
 
 // @f4 0x1429d2320
 namespace f4m_1429d2320 {

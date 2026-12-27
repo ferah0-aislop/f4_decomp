@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142a80000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142a804b0
@@ -713,34 +715,14 @@ void FUN_142a80bb0()
 
 // @f4 0x142a80bc0
 namespace f4m_142a80bc0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a65a80;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcaba0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$CRAFT" string and schedules its release.  src: STRING "$CRAFT"
-int FUN_142a80bc0()
-{
-    FUN_141b42740(&DAT_145a65a80, "$CRAFT");
-    return FUN_142936bcc(FUN_142bcaba0);
-}
+// One definition, two functions: its dynamic initializer 0x142a80bc0 and its atexit destructor 0x142bcaba0.
+BSFixedStringCS DAT_145a65a80("$CRAFT");
 }   // namespace f4m_142a80bc0
 
 // @f4 0x142a80bf0
 namespace f4m_142a80bf0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a65a68;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcabb0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$ENTER" string and schedules its release.  src: STRING "$ENTER"
-int FUN_142a80bf0()
-{
-    FUN_141b42740(&DAT_145a65a68, "$ENTER");
-    return FUN_142936bcc(FUN_142bcabb0);
-}
+// One definition, two functions: its dynamic initializer 0x142a80bf0 and its atexit destructor 0x142bcabb0.
+BSFixedStringCS DAT_145a65a68("$ENTER");
 }   // namespace f4m_142a80bf0
 
 // @f4 0x142a80c20
@@ -790,50 +772,20 @@ void FUN_142a80c80()
 
 // @f4 0x142a80ca0
 namespace f4m_142a80ca0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a65a88;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcabc0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$STEAL" string and schedules its release.  src: STRING "$STEAL"
-int FUN_142a80ca0()
-{
-    FUN_141b42740(&DAT_145a65a88, "$STEAL");
-    return FUN_142936bcc(FUN_142bcabc0);
-}
+// One definition, two functions: its dynamic initializer 0x142a80ca0 and its atexit destructor 0x142bcabc0.
+BSFixedStringCS DAT_145a65a88("$STEAL");
 }   // namespace f4m_142a80ca0
 
 // @f4 0x142a80cd0
 namespace f4m_142a80cd0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a65a60;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcabd0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$TAKE" string and schedules its release.  src: STRING "$TAKE"
-int FUN_142a80cd0()
-{
-    FUN_141b42740(&DAT_145a65a60, "$TAKE");
-    return FUN_142936bcc(FUN_142bcabd0);
-}
+// One definition, two functions: its dynamic initializer 0x142a80cd0 and its atexit destructor 0x142bcabd0.
+BSFixedStringCS DAT_145a65a60("$TAKE");
 }   // namespace f4m_142a80cd0
 
 // @f4 0x142a80d00
 namespace f4m_142a80d00 {
-struct BSFixedString;
-extern BSFixedString DAT_145a65a70;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcabe0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$TALK" string and schedules its release.  src: STRING "$TALK"
-int FUN_142a80d00()
-{
-    FUN_141b42740(&DAT_145a65a70, "$TALK");
-    return FUN_142936bcc(FUN_142bcabe0);
-}
+// One definition, two functions: its dynamic initializer 0x142a80d00 and its atexit destructor 0x142bcabe0.
+BSFixedStringCS DAT_145a65a70("$TALK");
 }   // namespace f4m_142a80d00
 
 // @f4 0x142a80d90
@@ -870,18 +822,8 @@ void FUN_142a80dc0()
 
 // @f4 0x142a80df0
 namespace f4m_142a80df0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a65a78;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcac30();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$WORKSHOP" string and schedules its release.  src: STRING "$WORKSHOP"
-int FUN_142a80df0()
-{
-    FUN_141b42740(&DAT_145a65a78, "$WORKSHOP");
-    return FUN_142936bcc(FUN_142bcac30);
-}
+// One definition, two functions: its dynamic initializer 0x142a80df0 and its atexit destructor 0x142bcac30.
+BSFixedStringCS DAT_145a65a78("$WORKSHOP");
 }   // namespace f4m_142a80df0
 
 // @f4 0x142a80ed0

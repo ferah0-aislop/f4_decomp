@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142a80000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x142a8c1a0
 namespace f4m_142a8c1a0 {
@@ -20,19 +22,8 @@ void FUN_142a8c1a0()
 
 // @f4 0x142a8c1d0
 namespace f4m_142a8c1d0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a68d88;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd0e30();
-
-// src: The initializer's string literal supplies the name.
-void InitializeTerminalRunResultsFixedString()
-{
-    FUN_141b41d40(&DAT_145a68d88, "TerminalRunResults");
-    FUN_142936bcc(FUN_142bd0e30);
-}
+// One definition, two functions: its dynamic initializer 0x142a8c1d0 and its atexit destructor 0x142bd0e30.
+BSFixedString DAT_145a68d88("TerminalRunResults");
 }   // namespace f4m_142a8c1d0
 
 // @f4 0x142a8c200
@@ -313,19 +304,8 @@ void FUN_142a8c4d0()
 
 // @f4 0x142a8c4e0
 namespace f4m_142a8c4e0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a68e50;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd1120();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBackLevelFixedString()
-{
-    FUN_141b41d40(&DAT_145a68e50, "BackLevel");
-    FUN_142936bcc(FUN_142bd1120);
-}
+// One definition, two functions: its dynamic initializer 0x142a8c4e0 and its atexit destructor 0x142bd1120.
+BSFixedString DAT_145a68e50("BackLevel");
 }   // namespace f4m_142a8c4e0
 
 // @f4 0x142a8c510
@@ -341,19 +321,8 @@ void FUN_142a8c510()
 
 // @f4 0x142a8c520
 namespace f4m_142a8c520 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a68e58;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd1190();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHolotapeActivateFixedString()
-{
-    FUN_141b41d40(&DAT_145a68e58, "HolotapeActivate");
-    FUN_142936bcc(FUN_142bd1190);
-}
+// One definition, two functions: its dynamic initializer 0x142a8c520 and its atexit destructor 0x142bd1190.
+BSFixedString DAT_145a68e58("HolotapeActivate");
 }   // namespace f4m_142a8c520
 
 // @f4 0x142a8c550

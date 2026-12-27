@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142ac0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142ac3200
@@ -92,19 +94,8 @@ void FUN_142ac34c0()
 
 // @f4 0x142ac3550
 namespace f4m_142ac3550 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adaf18;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142beebb0();
-
-// src: The initializer's string literal supplies the name.
-void InitializePitchOffsetFixedString()
-{
-    FUN_141b41d40(&DAT_145adaf18, "PitchOffset");
-    FUN_142936bcc(FUN_142beebb0);
-}
+// One definition, two functions: its dynamic initializer 0x142ac3550 and its atexit destructor 0x142beebb0.
+BSFixedString DAT_145adaf18("PitchOffset");
 }   // namespace f4m_142ac3550
 
 // @f4 0x142ac3580
@@ -155,86 +146,33 @@ void InitIdentityMatrix_142ac35e0()
 
 // @f4 0x142ac37f0
 namespace f4m_142ac37f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adaf50;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142beecc0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCameraZDownFixedString()
-{
-    FUN_141b41d40(&DAT_145adaf50, "CameraZDown");
-    FUN_142936bcc(FUN_142beecc0);
-}
+// One definition, two functions: its dynamic initializer 0x142ac37f0 and its atexit destructor 0x142beecc0.
+BSFixedString DAT_145adaf50("CameraZDown");
 }   // namespace f4m_142ac37f0
 
 // @f4 0x142ac3820
 namespace f4m_142ac3820 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adaf48;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142beecd0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCameraZUpFixedString()
-{
-    FUN_141b41d40(&DAT_145adaf48, "CameraZUp");
-    FUN_142936bcc(FUN_142beecd0);
-}
+// One definition, two functions: its dynamic initializer 0x142ac3820 and its atexit destructor 0x142beecd0.
+BSFixedString DAT_145adaf48("CameraZUp");
 }   // namespace f4m_142ac3820
 
 // @f4 0x142ac3850
 namespace f4m_142ac3850 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adaf68;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142beece0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeLockToZPlaneFixedString()
-{
-    FUN_141b41d40(&DAT_145adaf68, "LockToZPlane");
-    FUN_142936bcc(FUN_142beece0);
-}
+// One definition, two functions: its dynamic initializer 0x142ac3850 and its atexit destructor 0x142beece0.
+BSFixedString DAT_145adaf68("LockToZPlane");
 }   // namespace f4m_142ac3850
-
-// @f4 0x142ac3880
-namespace f4m_142ac3880 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adaf60;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142beecf0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac3880()
-{
-    FUN_141b41d40(&DAT_145adaf60, "WorldZDown");
-    FUN_142936bcc(FUN_142beecf0);
-}
-}   // namespace f4m_142ac3880
 
 // @f4 0x142ac38b0
 namespace f4m_142ac38b0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adaf58;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142beed00();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac38b0()
-{
-    FUN_141b41d40(&DAT_145adaf58, "WorldZUp");
-    FUN_142936bcc(FUN_142beed00);
-}
+// One definition, two functions: its dynamic initializer 0x142ac38b0 and its atexit destructor 0x142beed00.
+BSFixedString DAT_145adaf58("WorldZUp");
 }   // namespace f4m_142ac38b0
+
+// @f4 0x142ac3880
+namespace f4m_142ac3880 {
+// One definition, two functions: its dynamic initializer 0x142ac3880 and its atexit destructor 0x142beecf0.
+BSFixedString DAT_145adaf60("WorldZDown");
+}   // namespace f4m_142ac3880
 
 // @f4 0x142ac3950
 namespace f4m_142ac3950 {

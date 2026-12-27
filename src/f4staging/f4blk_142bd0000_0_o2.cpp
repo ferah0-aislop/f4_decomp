@@ -491,16 +491,6 @@ void FUN_142bd0bc0()
 }
 }   // namespace f4m_142bd0bc0
 
-// @f4 0x142bd0bd0
-namespace f4m_142bd0bd0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a68c28;
-void FUN_141b41e60(void *object);
-
-void FUN_142bd0bd0() { FUN_141b41e60(&DAT_145a68c28); }
-}   // namespace f4m_142bd0bd0
-
 // @f4 0x142bd0be0
 namespace f4m_142bd0be0 {
 extern int DAT_1438cce00;
@@ -587,16 +577,6 @@ void FUN_142bd0e20()
     DeleteCriticalSection(&DAT_145a68df0);
 }
 }   // namespace f4m_142bd0e20
-
-// @f4 0x142bd0e30
-namespace f4m_142bd0e30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a68d88;
-void FUN_141b41e60(void *object);
-
-void FUN_142bd0e30() { FUN_141b41e60(&DAT_145a68d88); }
-}   // namespace f4m_142bd0e30
 
 // @f4 0x142bd0e40
 namespace f4m_142bd0e40 {

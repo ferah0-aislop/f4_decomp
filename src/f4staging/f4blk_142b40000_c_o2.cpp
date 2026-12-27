@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142b40000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdlib.h>
 #include <windows.h>
+#include "BSFixedString.h"
 
 // @f4 0x142b4c260
 namespace f4m_142b4c260 {
@@ -738,19 +740,8 @@ void dynamic_initializer_for_JobDataA() {
 
 // @f4 0x142b4cc10
 namespace f4m_142b4cc10 {
-class BSFixedString;
-
-extern BSFixedString DAT_146723a58;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c09fd0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMTAFixedString()
-{
-    FUN_141b41d40(&DAT_146723a58, "MTA");
-    FUN_142936bcc(FUN_142c09fd0);
-}
+// One definition, two functions: its dynamic initializer 0x142b4cc10 and its atexit destructor 0x142c09fd0.
+BSFixedString DAT_146723a58("MTA");
 }   // namespace f4m_142b4cc10
 
 // @f4 0x142b4cc40

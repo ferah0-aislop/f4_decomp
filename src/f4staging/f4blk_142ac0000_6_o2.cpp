@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142ac0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x142ac6250
 namespace f4m_142ac6250 {
@@ -407,85 +409,35 @@ uint64_t FUN_142ac6de0()
 }
 }   // namespace f4m_142ac6de0
 
-// @f4 0x142ac6e20
-namespace f4m_142ac6e20 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb228;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf0900();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac6e20()
-{
-    FUN_141b41d40(&DAT_145adb228, "Close");
-    FUN_142936bcc(FUN_142bf0900);
-}
-}   // namespace f4m_142ac6e20
-
-// @f4 0x142ac6e50
-namespace f4m_142ac6e50 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb230;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf0910();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac6e50()
-{
-    FUN_141b41d40(&DAT_145adb230, "PageForward");
-    FUN_142936bcc(FUN_142bf0910);
-}
-}   // namespace f4m_142ac6e50
-
-// @f4 0x142ac6e80
-namespace f4m_142ac6e80 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb220;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf0920();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac6e80()
-{
-    FUN_141b41d40(&DAT_145adb220, "Open");
-    FUN_142936bcc(FUN_142bf0920);
-}
-}   // namespace f4m_142ac6e80
+// @f4 0x142ac6ee0
+namespace f4m_142ac6ee0 {
+// One definition, two functions: its dynamic initializer 0x142ac6ee0 and its atexit destructor 0x142bf0940.
+BSFixedString DAT_145adb238("PageBack");
+}   // namespace f4m_142ac6ee0
 
 // @f4 0x142ac6eb0
 namespace f4m_142ac6eb0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb240;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf0930();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac6eb0()
-{
-    FUN_141b41d40(&DAT_145adb240, "bPageFlipping");
-    FUN_142936bcc(FUN_142bf0930);
-}
+// One definition, two functions: its dynamic initializer 0x142ac6eb0 and its atexit destructor 0x142bf0930.
+BSFixedString DAT_145adb240("bPageFlipping");
 }   // namespace f4m_142ac6eb0
 
-// @f4 0x142ac6ee0
-namespace f4m_142ac6ee0 {
-class BSFixedString;
+// @f4 0x142ac6e20
+namespace f4m_142ac6e20 {
+// One definition, two functions: its dynamic initializer 0x142ac6e20 and its atexit destructor 0x142bf0900.
+BSFixedString DAT_145adb228("Close");
+}   // namespace f4m_142ac6e20
 
-extern BSFixedString DAT_145adb238;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf0940();
-extern int FUN_142936bcc(void (*cleanup)());
+// @f4 0x142ac6e80
+namespace f4m_142ac6e80 {
+// One definition, two functions: its dynamic initializer 0x142ac6e80 and its atexit destructor 0x142bf0920.
+BSFixedString DAT_145adb220("Open");
+}   // namespace f4m_142ac6e80
 
-void FUN_142ac6ee0()
-{
-    FUN_141b41d40(&DAT_145adb238, "PageBack");
-    FUN_142936bcc(FUN_142bf0940);
-}
-}   // namespace f4m_142ac6ee0
+// @f4 0x142ac6e50
+namespace f4m_142ac6e50 {
+// One definition, two functions: its dynamic initializer 0x142ac6e50 and its atexit destructor 0x142bf0910.
+BSFixedString DAT_145adb230("PageForward");
+}   // namespace f4m_142ac6e50
 
 // @f4 0x142ac6f10
 namespace f4m_142ac6f10 {

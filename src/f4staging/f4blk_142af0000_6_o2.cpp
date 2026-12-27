@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142af0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x142af65f0
 namespace f4m_142af65f0 {
@@ -619,39 +621,17 @@ int FUN_142af6cb0()
 }
 }   // namespace f4m_142af6cb0
 
-// @f4 0x142af6d30
-namespace f4m_142af6d30 {
-class BSFixedString;
-
-extern BSFixedString DAT_1465422b8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bff6c0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCustomizationRemapDataFixedString()
-{
-    FUN_141b41d40(&DAT_1465422b8, "CustomizationRemapData");
-    FUN_142936bcc(FUN_142bff6c0);
-}
-}   // namespace f4m_142af6d30
-
 // @f4 0x142af6d60
 namespace f4m_142af6d60 {
-class BSFixedString;
-
-extern BSFixedString DAT_1465422c0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bff6d0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCustomizationRemapNewBonesDataFixedString()
-{
-    FUN_141b41d40(&DAT_1465422c0, "CustomizationRemapNewBonesData");
-    FUN_142936bcc(FUN_142bff6d0);
-}
+// One definition, two functions: its dynamic initializer 0x142af6d60 and its atexit destructor 0x142bff6d0.
+BSFixedString DAT_1465422c0("CustomizationRemapNewBonesData");
 }   // namespace f4m_142af6d60
+
+// @f4 0x142af6d30
+namespace f4m_142af6d30 {
+// One definition, two functions: its dynamic initializer 0x142af6d30 and its atexit destructor 0x142bff6c0.
+BSFixedString DAT_1465422b8("CustomizationRemapData");
+}   // namespace f4m_142af6d30
 
 // @f4 0x142af6de0
 namespace f4m_142af6de0 {
@@ -789,18 +769,8 @@ int FUN_142af6f10()
 
 // @f4 0x142af6f30
 namespace f4m_142af6f30 {
-class BSFixedString;
-
-extern BSFixedString DAT_146542b10;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bff860();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142af6f30()
-{
-    FUN_141b41d40(&DAT_146542b10, "Frame Duration");
-    FUN_142936bcc(FUN_142bff860);
-}
+// One definition, two functions: its dynamic initializer 0x142af6f30 and its atexit destructor 0x142bff860.
+BSFixedString DAT_146542b10("Frame Duration");
 }   // namespace f4m_142af6f30
 
 // @f4 0x142af6f60

@@ -213,16 +213,6 @@ void FUN_142c0a480()
 }
 }   // namespace f4m_142c0a480
 
-// @f4 0x142c0a540
-namespace f4m_142c0a540 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1467326f8;
-void FUN_141b41e60(void *object);
-
-void FUN_142c0a540() { FUN_141b41e60(&DAT_1467326f8); }
-}   // namespace f4m_142c0a540
-
 // @f4 0x142c0a550
 namespace f4m_142c0a550 {
 extern int DAT_146732728;

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142a50000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142a540b0
@@ -55,17 +57,8 @@ void FUN_142a54110()
 
 // @f4 0x142a54130
 namespace f4m_142a54130 {
-void FUN_141b41ca0(void* object);
-void FUN_142936bcc(void (*callback)());
-void DAT_142bb74d0();
-extern uint64_t DAT_145a00ef0;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void FUN_142a54130() {
-    FUN_141b41ca0(&DAT_145a00ef0);
-    FUN_142936bcc(DAT_142bb74d0);
-}
+// One definition, two functions: its dynamic initializer 0x142a54130 and its atexit destructor 0x142bb74d0.
+BSFixedString DAT_145a00ef0;
 }   // namespace f4m_142a54130
 
 // @f4 0x142a541e0
@@ -135,18 +128,8 @@ void FUN_142a54370()
 
 // @f4 0x142a543a0
 namespace f4m_142a543a0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a01298;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bb7650();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a543a0()
-{
-    FUN_141b41d40(&DAT_145a01298, "BTED");
-    FUN_142936bcc(FUN_142bb7650);
-}
+// One definition, two functions: its dynamic initializer 0x142a543a0 and its atexit destructor 0x142bb7650.
+BSFixedString DAT_145a01298("BTED");
 }   // namespace f4m_142a543a0
 
 // @f4 0x142a543d0

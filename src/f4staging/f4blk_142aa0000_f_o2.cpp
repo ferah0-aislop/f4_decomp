@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142aa0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142aaf100
@@ -395,19 +397,8 @@ void FUN_142aaf8e0()
 
 // @f4 0x142aaf8f0
 namespace f4m_142aaf8f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ad3b60;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142be5570();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementSetWarpFixedString()
-{
-    FUN_141b41d40(&DAT_145ad3b60, "IMovementSetWarp");
-    FUN_142936bcc(FUN_142be5570);
-}
+// One definition, two functions: its dynamic initializer 0x142aaf8f0 and its atexit destructor 0x142be5570.
+BSFixedString DAT_145ad3b60("IMovementSetWarp");
 }   // namespace f4m_142aaf8f0
 
 // @f4 0x142aaf920
@@ -647,19 +638,8 @@ void FUN_142aafe50()
 
 // @f4 0x142aafe60
 namespace f4m_142aafe60 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ad3bc0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142be57b0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeITweenerNodeFollowerSetupFixedString()
-{
-    FUN_141b41d40(&DAT_145ad3bc0, "ITweenerNodeFollowerSetup");
-    FUN_142936bcc(FUN_142be57b0);
-}
+// One definition, two functions: its dynamic initializer 0x142aafe60 and its atexit destructor 0x142be57b0.
+BSFixedString DAT_145ad3bc0("ITweenerNodeFollowerSetup");
 }   // namespace f4m_142aafe60
 
 // @f4 0x142aafe90

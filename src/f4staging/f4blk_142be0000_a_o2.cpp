@@ -303,26 +303,6 @@ void FUN_142bea230()
 }
 }   // namespace f4m_142bea230
 
-// @f4 0x142bea240
-namespace f4m_142bea240 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1438cd008;
-void FUN_141b41e60(void *object);
-
-void FUN_142bea240() { FUN_141b41e60(&DAT_1438cd008); }
-}   // namespace f4m_142bea240
-
-// @f4 0x142bea250
-namespace f4m_142bea250 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458cd050;
-void FUN_141b41e60(void *object);
-
-void FUN_142bea250() { FUN_141b41e60(&DAT_1458cd050); }
-}   // namespace f4m_142bea250
-
 // @f4 0x142bea260
 namespace f4m_142bea260 {
 // A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.

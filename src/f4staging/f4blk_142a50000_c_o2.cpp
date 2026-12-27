@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142a50000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142a5c010
@@ -107,216 +109,6 @@ void* FUN_142a5c0d0(void) {
     return FUN_142936bcc(&DAT_142bba880);
 }
 }   // namespace f4m_142a5c0d0
-
-// @f4 0x142a5c0e0
-namespace f4m_142a5c0e0 {
-extern unsigned char DAT_1458cd128[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba890();
-
-void FUN_142a5c0e0()
-{
-    FUN_141b41ca0(DAT_1458cd128);
-    FUN_142936bcc(FUN_142bba890);
-}
-}   // namespace f4m_142a5c0e0
-
-// @f4 0x142a5c100
-namespace f4m_142a5c100 {
-extern unsigned char DAT_145a03158[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba8a0();
-
-void FUN_142a5c100()
-{
-    FUN_141b41ca0(DAT_145a03158);
-    FUN_142936bcc(FUN_142bba8a0);
-}
-}   // namespace f4m_142a5c100
-
-// @f4 0x142a5c120
-namespace f4m_142a5c120 {
-extern unsigned char DAT_145a03150[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba8b0();
-
-void FUN_142a5c120()
-{
-    FUN_141b41ca0(DAT_145a03150);
-    FUN_142936bcc(FUN_142bba8b0);
-}
-}   // namespace f4m_142a5c120
-
-// @f4 0x142a5c140
-namespace f4m_142a5c140 {
-extern unsigned char DAT_1458cd050[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba8c0();
-
-void FUN_142a5c140()
-{
-    FUN_141b41ca0(DAT_1458cd050);
-    FUN_142936bcc(FUN_142bba8c0);
-}
-}   // namespace f4m_142a5c140
-
-// @f4 0x142a5c160
-namespace f4m_142a5c160 {
-extern unsigned char DAT_1458cd120[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba8d0();
-
-void FUN_142a5c160()
-{
-    FUN_141b41ca0(DAT_1458cd120);
-    FUN_142936bcc(FUN_142bba8d0);
-}
-}   // namespace f4m_142a5c160
-
-// @f4 0x142a5c180
-namespace f4m_142a5c180 {
-extern unsigned char DAT_145a03160[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba8e0();
-
-void FUN_142a5c180()
-{
-    FUN_141b41ca0(DAT_145a03160);
-    FUN_142936bcc(FUN_142bba8e0);
-}
-}   // namespace f4m_142a5c180
-
-// @f4 0x142a5c1a0
-namespace f4m_142a5c1a0 {
-extern unsigned char DAT_1458cd130[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba8f0();
-
-void FUN_142a5c1a0()
-{
-    FUN_141b41ca0(DAT_1458cd130);
-    FUN_142936bcc(FUN_142bba8f0);
-}
-}   // namespace f4m_142a5c1a0
-
-// @f4 0x142a5c1c0
-namespace f4m_142a5c1c0 {
-extern unsigned char DAT_1458cd168[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba900();
-
-void FUN_142a5c1c0()
-{
-    FUN_141b41ca0(DAT_1458cd168);
-    FUN_142936bcc(FUN_142bba900);
-}
-}   // namespace f4m_142a5c1c0
-
-// @f4 0x142a5c1e0
-namespace f4m_142a5c1e0 {
-extern unsigned char DAT_1458cd170[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba910();
-
-void FUN_142a5c1e0()
-{
-    FUN_141b41ca0(DAT_1458cd170);
-    FUN_142936bcc(FUN_142bba910);
-}
-}   // namespace f4m_142a5c1e0
-
-// @f4 0x142a5c200
-namespace f4m_142a5c200 {
-extern unsigned char DAT_1458cd138[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba920();
-
-void FUN_142a5c200()
-{
-    FUN_141b41ca0(DAT_1458cd138);
-    FUN_142936bcc(FUN_142bba920);
-}
-}   // namespace f4m_142a5c200
-
-// @f4 0x142a5c220
-namespace f4m_142a5c220 {
-extern unsigned char DAT_1458cd140[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba930();
-
-void FUN_142a5c220()
-{
-    FUN_141b41ca0(DAT_1458cd140);
-    FUN_142936bcc(FUN_142bba930);
-}
-}   // namespace f4m_142a5c220
-
-// @f4 0x142a5c240
-namespace f4m_142a5c240 {
-extern unsigned char DAT_1458cd158[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba940();
-
-void FUN_142a5c240()
-{
-    FUN_141b41ca0(DAT_1458cd158);
-    FUN_142936bcc(FUN_142bba940);
-}
-}   // namespace f4m_142a5c240
-
-// @f4 0x142a5c260
-namespace f4m_142a5c260 {
-extern unsigned char DAT_1458cd160[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba950();
-
-void FUN_142a5c260()
-{
-    FUN_141b41ca0(DAT_1458cd160);
-    FUN_142936bcc(FUN_142bba950);
-}
-}   // namespace f4m_142a5c260
-
-// @f4 0x142a5c280
-namespace f4m_142a5c280 {
-extern unsigned char DAT_1458cd148[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba960();
-
-void FUN_142a5c280()
-{
-    FUN_141b41ca0(DAT_1458cd148);
-    FUN_142936bcc(FUN_142bba960);
-}
-}   // namespace f4m_142a5c280
-
-// @f4 0x142a5c2a0
-namespace f4m_142a5c2a0 {
-extern unsigned char DAT_1458cd150[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bba970();
-
-void FUN_142a5c2a0()
-{
-    FUN_141b41ca0(DAT_1458cd150);
-    FUN_142936bcc(FUN_142bba970);
-}
-}   // namespace f4m_142a5c2a0
 
 // @f4 0x142a5c2c0
 namespace f4m_142a5c2c0 {
@@ -663,194 +455,172 @@ void* FUN_142a5c790(void) {
 }
 }   // namespace f4m_142a5c790
 
+// @f4 0x142a5c8c0
+namespace f4m_142a5c8c0 {
+// One definition, two functions: its dynamic initializer 0x142a5c8c0 and its atexit destructor 0x142bbaad0.
+BSFixedString DAT_1458cd158;
+}   // namespace f4m_142a5c8c0
+
+// @f4 0x142a5c0e0
+namespace f4m_142a5c0e0 {
+// One definition, two functions: its dynamic initializer 0x142a5c0e0 and its atexit destructor 0x142bba890.
+BSFixedString DAT_1458cd128;
+}   // namespace f4m_142a5c0e0
+
+// @f4 0x142a5c100
+namespace f4m_142a5c100 {
+// One definition, two functions: its dynamic initializer 0x142a5c100 and its atexit destructor 0x142bba8a0.
+BSFixedString DAT_145a03158;
+}   // namespace f4m_142a5c100
+
+// @f4 0x142a5c120
+namespace f4m_142a5c120 {
+// One definition, two functions: its dynamic initializer 0x142a5c120 and its atexit destructor 0x142bba8b0.
+BSFixedString DAT_145a03150;
+}   // namespace f4m_142a5c120
+
+// @f4 0x142a5c140
+namespace f4m_142a5c140 {
+// One definition, two functions: its dynamic initializer 0x142a5c140 and its atexit destructor 0x142bba8c0.
+BSFixedString DAT_1458cd050;
+}   // namespace f4m_142a5c140
+
+// @f4 0x142a5c160
+namespace f4m_142a5c160 {
+// One definition, two functions: its dynamic initializer 0x142a5c160 and its atexit destructor 0x142bba8d0.
+BSFixedString DAT_1458cd120;
+}   // namespace f4m_142a5c160
+
+// @f4 0x142a5c180
+namespace f4m_142a5c180 {
+// One definition, two functions: its dynamic initializer 0x142a5c180 and its atexit destructor 0x142bba8e0.
+BSFixedString DAT_145a03160;
+}   // namespace f4m_142a5c180
+
+// @f4 0x142a5c1a0
+namespace f4m_142a5c1a0 {
+// One definition, two functions: its dynamic initializer 0x142a5c1a0 and its atexit destructor 0x142bba8f0.
+BSFixedString DAT_1458cd130;
+}   // namespace f4m_142a5c1a0
+
+// @f4 0x142a5c1c0
+namespace f4m_142a5c1c0 {
+// One definition, two functions: its dynamic initializer 0x142a5c1c0 and its atexit destructor 0x142bba900.
+BSFixedString DAT_1458cd168;
+}   // namespace f4m_142a5c1c0
+
+// @f4 0x142a5c1e0
+namespace f4m_142a5c1e0 {
+// One definition, two functions: its dynamic initializer 0x142a5c1e0 and its atexit destructor 0x142bba910.
+BSFixedString DAT_1458cd170;
+}   // namespace f4m_142a5c1e0
+
+// @f4 0x142a5c200
+namespace f4m_142a5c200 {
+// One definition, two functions: its dynamic initializer 0x142a5c200 and its atexit destructor 0x142bba920.
+BSFixedString DAT_1458cd138;
+}   // namespace f4m_142a5c200
+
+// @f4 0x142a5c220
+namespace f4m_142a5c220 {
+// One definition, two functions: its dynamic initializer 0x142a5c220 and its atexit destructor 0x142bba930.
+BSFixedString DAT_1458cd140;
+}   // namespace f4m_142a5c220
+
+// @f4 0x142a5c240
+namespace f4m_142a5c240 {
+// One definition, two functions: its dynamic initializer 0x142a5c240 and its atexit destructor 0x142bba940.
+BSFixedString DAT_1458cd158;
+}   // namespace f4m_142a5c240
+
+// @f4 0x142a5c260
+namespace f4m_142a5c260 {
+// One definition, two functions: its dynamic initializer 0x142a5c260 and its atexit destructor 0x142bba950.
+BSFixedString DAT_1458cd160;
+}   // namespace f4m_142a5c260
+
+// @f4 0x142a5c280
+namespace f4m_142a5c280 {
+// One definition, two functions: its dynamic initializer 0x142a5c280 and its atexit destructor 0x142bba960.
+BSFixedString DAT_1458cd148;
+}   // namespace f4m_142a5c280
+
+// @f4 0x142a5c2a0
+namespace f4m_142a5c2a0 {
+// One definition, two functions: its dynamic initializer 0x142a5c2a0 and its atexit destructor 0x142bba970.
+BSFixedString DAT_1458cd150;
+}   // namespace f4m_142a5c2a0
+
 // @f4 0x142a5c7a0
 namespace f4m_142a5c7a0 {
-extern unsigned char DAT_1458cd128[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbaa40();
-
-void FUN_142a5c7a0()
-{
-    FUN_141b41ca0(DAT_1458cd128);
-    FUN_142936bcc(FUN_142bbaa40);
-}
+// One definition, two functions: its dynamic initializer 0x142a5c7a0 and its atexit destructor 0x142bbaa40.
+BSFixedString DAT_1458cd128;
 }   // namespace f4m_142a5c7a0
 
 // @f4 0x142a5c7c0
 namespace f4m_142a5c7c0 {
-extern unsigned char DAT_145a03168[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbaa50();
-
-void FUN_142a5c7c0()
-{
-    FUN_141b41ca0(DAT_145a03168);
-    FUN_142936bcc(FUN_142bbaa50);
-}
+// One definition, two functions: its dynamic initializer 0x142a5c7c0 and its atexit destructor 0x142bbaa50.
+BSFixedString DAT_145a03168;
 }   // namespace f4m_142a5c7c0
 
 // @f4 0x142a5c7e0
 namespace f4m_142a5c7e0 {
-extern unsigned char DAT_1458cd120[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbaa60();
-
-void FUN_142a5c7e0()
-{
-    FUN_141b41ca0(DAT_1458cd120);
-    FUN_142936bcc(FUN_142bbaa60);
-}
+// One definition, two functions: its dynamic initializer 0x142a5c7e0 and its atexit destructor 0x142bbaa60.
+BSFixedString DAT_1458cd120;
 }   // namespace f4m_142a5c7e0
 
 // @f4 0x142a5c800
 namespace f4m_142a5c800 {
-extern unsigned char DAT_145a03170[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbaa70();
-
-void FUN_142a5c800()
-{
-    FUN_141b41ca0(DAT_145a03170);
-    FUN_142936bcc(FUN_142bbaa70);
-}
+// One definition, two functions: its dynamic initializer 0x142a5c800 and its atexit destructor 0x142bbaa70.
+BSFixedString DAT_145a03170;
 }   // namespace f4m_142a5c800
 
 // @f4 0x142a5c820
 namespace f4m_142a5c820 {
-extern unsigned char DAT_1458cd130[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbaa80();
-
-void FUN_142a5c820()
-{
-    FUN_141b41ca0(DAT_1458cd130);
-    FUN_142936bcc(FUN_142bbaa80);
-}
+// One definition, two functions: its dynamic initializer 0x142a5c820 and its atexit destructor 0x142bbaa80.
+BSFixedString DAT_1458cd130;
 }   // namespace f4m_142a5c820
 
 // @f4 0x142a5c840
 namespace f4m_142a5c840 {
-extern unsigned char DAT_1458cd168[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbaa90();
-
-void FUN_142a5c840()
-{
-    FUN_141b41ca0(DAT_1458cd168);
-    FUN_142936bcc(FUN_142bbaa90);
-}
+// One definition, two functions: its dynamic initializer 0x142a5c840 and its atexit destructor 0x142bbaa90.
+BSFixedString DAT_1458cd168;
 }   // namespace f4m_142a5c840
 
 // @f4 0x142a5c860
 namespace f4m_142a5c860 {
-extern unsigned char DAT_1458cd170[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbaaa0();
-
-void FUN_142a5c860()
-{
-    FUN_141b41ca0(DAT_1458cd170);
-    FUN_142936bcc(FUN_142bbaaa0);
-}
+// One definition, two functions: its dynamic initializer 0x142a5c860 and its atexit destructor 0x142bbaaa0.
+BSFixedString DAT_1458cd170;
 }   // namespace f4m_142a5c860
 
 // @f4 0x142a5c880
 namespace f4m_142a5c880 {
-extern unsigned char DAT_1458cd138[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbaab0();
-
-void FUN_142a5c880()
-{
-    FUN_141b41ca0(DAT_1458cd138);
-    FUN_142936bcc(FUN_142bbaab0);
-}
+// One definition, two functions: its dynamic initializer 0x142a5c880 and its atexit destructor 0x142bbaab0.
+BSFixedString DAT_1458cd138;
 }   // namespace f4m_142a5c880
 
 // @f4 0x142a5c8a0
 namespace f4m_142a5c8a0 {
-extern unsigned char DAT_1458cd140[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbaac0();
-
-void FUN_142a5c8a0()
-{
-    FUN_141b41ca0(DAT_1458cd140);
-    FUN_142936bcc(FUN_142bbaac0);
-}
+// One definition, two functions: its dynamic initializer 0x142a5c8a0 and its atexit destructor 0x142bbaac0.
+BSFixedString DAT_1458cd140;
 }   // namespace f4m_142a5c8a0
-
-// @f4 0x142a5c8c0
-namespace f4m_142a5c8c0 {
-// Global object built at startup; only its address is used here.
-struct GlobalObject
-{
-    uint64_t objectData;
-};
-
-extern GlobalObject DAT_1458cd158;
-
-void FUN_141b41ca0(GlobalObject* object);
-int FUN_142936bcc(void (*function)());
-void DAT_142bbaad0();
-
-// Startup initializer: constructs the global object and registers its teardown to run at exit.
-void FUN_142a5c8c0()
-{
-    FUN_141b41ca0(&DAT_1458cd158);
-    FUN_142936bcc(DAT_142bbaad0);
-}
-}   // namespace f4m_142a5c8c0
 
 // @f4 0x142a5c8e0
 namespace f4m_142a5c8e0 {
-extern unsigned char DAT_1458cd160[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbaae0();
-
-void FUN_142a5c8e0()
-{
-    FUN_141b41ca0(DAT_1458cd160);
-    FUN_142936bcc(FUN_142bbaae0);
-}
+// One definition, two functions: its dynamic initializer 0x142a5c8e0 and its atexit destructor 0x142bbaae0.
+BSFixedString DAT_1458cd160;
 }   // namespace f4m_142a5c8e0
 
 // @f4 0x142a5c900
 namespace f4m_142a5c900 {
-extern unsigned char DAT_1458cd148[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbaaf0();
-
-void FUN_142a5c900()
-{
-    FUN_141b41ca0(DAT_1458cd148);
-    FUN_142936bcc(FUN_142bbaaf0);
-}
+// One definition, two functions: its dynamic initializer 0x142a5c900 and its atexit destructor 0x142bbaaf0.
+BSFixedString DAT_1458cd148;
 }   // namespace f4m_142a5c900
 
 // @f4 0x142a5c920
 namespace f4m_142a5c920 {
-extern unsigned char DAT_1458cd150[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbab00();
-
-void FUN_142a5c920()
-{
-    FUN_141b41ca0(DAT_1458cd150);
-    FUN_142936bcc(FUN_142bbab00);
-}
+// One definition, two functions: its dynamic initializer 0x142a5c920 and its atexit destructor 0x142bbab00.
+BSFixedString DAT_1458cd150;
 }   // namespace f4m_142a5c920
 
 // @f4 0x142a5c940
@@ -1094,198 +864,86 @@ void* FUN_142a5cbe0(void) {
 
 // @f4 0x142a5cbf0
 namespace f4m_142a5cbf0 {
-extern unsigned char DAT_1458cd128[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbabc0();
-
-void FUN_142a5cbf0()
-{
-    FUN_141b41ca0(DAT_1458cd128);
-    FUN_142936bcc(FUN_142bbabc0);
-}
+// One definition, two functions: its dynamic initializer 0x142a5cbf0 and its atexit destructor 0x142bbabc0.
+BSFixedString DAT_1458cd128;
 }   // namespace f4m_142a5cbf0
 
 // @f4 0x142a5cc10
 namespace f4m_142a5cc10 {
-extern unsigned char DAT_145a03178[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbabd0();
-
-void FUN_142a5cc10()
-{
-    FUN_141b41ca0(DAT_145a03178);
-    FUN_142936bcc(FUN_142bbabd0);
-}
+// One definition, two functions: its dynamic initializer 0x142a5cc10 and its atexit destructor 0x142bbabd0.
+BSFixedString DAT_145a03178;
 }   // namespace f4m_142a5cc10
 
 // @f4 0x142a5cc30
 namespace f4m_142a5cc30 {
-extern unsigned char DAT_1458cd050[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbabe0();
-
-void FUN_142a5cc30()
-{
-    FUN_141b41ca0(DAT_1458cd050);
-    FUN_142936bcc(FUN_142bbabe0);
-}
+// One definition, two functions: its dynamic initializer 0x142a5cc30 and its atexit destructor 0x142bbabe0.
+BSFixedString DAT_1458cd050;
 }   // namespace f4m_142a5cc30
 
 // @f4 0x142a5cc50
 namespace f4m_142a5cc50 {
-extern unsigned char DAT_1458cd120[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbabf0();
-
-void FUN_142a5cc50()
-{
-    FUN_141b41ca0(DAT_1458cd120);
-    FUN_142936bcc(FUN_142bbabf0);
-}
+// One definition, two functions: its dynamic initializer 0x142a5cc50 and its atexit destructor 0x142bbabf0.
+BSFixedString DAT_1458cd120;
 }   // namespace f4m_142a5cc50
 
 // @f4 0x142a5cc70
 namespace f4m_142a5cc70 {
-extern unsigned char DAT_145a03180[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbac00();
-
-void FUN_142a5cc70()
-{
-    FUN_141b41ca0(DAT_145a03180);
-    FUN_142936bcc(FUN_142bbac00);
-}
+// One definition, two functions: its dynamic initializer 0x142a5cc70 and its atexit destructor 0x142bbac00.
+BSFixedString DAT_145a03180;
 }   // namespace f4m_142a5cc70
 
 // @f4 0x142a5cc90
 namespace f4m_142a5cc90 {
-extern unsigned char DAT_1458cd130[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbac10();
-
-void FUN_142a5cc90()
-{
-    FUN_141b41ca0(DAT_1458cd130);
-    FUN_142936bcc(FUN_142bbac10);
-}
+// One definition, two functions: its dynamic initializer 0x142a5cc90 and its atexit destructor 0x142bbac10.
+BSFixedString DAT_1458cd130;
 }   // namespace f4m_142a5cc90
 
 // @f4 0x142a5ccb0
 namespace f4m_142a5ccb0 {
-extern unsigned char DAT_1458cd168[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbac20();
-
-void FUN_142a5ccb0()
-{
-    FUN_141b41ca0(DAT_1458cd168);
-    FUN_142936bcc(FUN_142bbac20);
-}
+// One definition, two functions: its dynamic initializer 0x142a5ccb0 and its atexit destructor 0x142bbac20.
+BSFixedString DAT_1458cd168;
 }   // namespace f4m_142a5ccb0
 
 // @f4 0x142a5ccd0
 namespace f4m_142a5ccd0 {
-extern unsigned char DAT_1458cd170[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbac30();
-
-void FUN_142a5ccd0()
-{
-    FUN_141b41ca0(DAT_1458cd170);
-    FUN_142936bcc(FUN_142bbac30);
-}
+// One definition, two functions: its dynamic initializer 0x142a5ccd0 and its atexit destructor 0x142bbac30.
+BSFixedString DAT_1458cd170;
 }   // namespace f4m_142a5ccd0
 
 // @f4 0x142a5ccf0
 namespace f4m_142a5ccf0 {
-extern unsigned char DAT_1458cd138[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbac40();
-
-void FUN_142a5ccf0()
-{
-    FUN_141b41ca0(DAT_1458cd138);
-    FUN_142936bcc(FUN_142bbac40);
-}
+// One definition, two functions: its dynamic initializer 0x142a5ccf0 and its atexit destructor 0x142bbac40.
+BSFixedString DAT_1458cd138;
 }   // namespace f4m_142a5ccf0
 
 // @f4 0x142a5cd10
 namespace f4m_142a5cd10 {
-extern unsigned char DAT_1458cd140[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbac50();
-
-void FUN_142a5cd10()
-{
-    FUN_141b41ca0(DAT_1458cd140);
-    FUN_142936bcc(FUN_142bbac50);
-}
+// One definition, two functions: its dynamic initializer 0x142a5cd10 and its atexit destructor 0x142bbac50.
+BSFixedString DAT_1458cd140;
 }   // namespace f4m_142a5cd10
 
 // @f4 0x142a5cd30
 namespace f4m_142a5cd30 {
-extern unsigned char DAT_1458cd158[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbac60();
-
-void FUN_142a5cd30()
-{
-    FUN_141b41ca0(DAT_1458cd158);
-    FUN_142936bcc(FUN_142bbac60);
-}
+// One definition, two functions: its dynamic initializer 0x142a5cd30 and its atexit destructor 0x142bbac60.
+BSFixedString DAT_1458cd158;
 }   // namespace f4m_142a5cd30
 
 // @f4 0x142a5cd50
 namespace f4m_142a5cd50 {
-extern unsigned char DAT_1458cd160[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbac70();
-
-void FUN_142a5cd50()
-{
-    FUN_141b41ca0(DAT_1458cd160);
-    FUN_142936bcc(FUN_142bbac70);
-}
+// One definition, two functions: its dynamic initializer 0x142a5cd50 and its atexit destructor 0x142bbac70.
+BSFixedString DAT_1458cd160;
 }   // namespace f4m_142a5cd50
 
 // @f4 0x142a5cd70
 namespace f4m_142a5cd70 {
-extern unsigned char DAT_1458cd148[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbac80();
-
-void FUN_142a5cd70()
-{
-    FUN_141b41ca0(DAT_1458cd148);
-    FUN_142936bcc(FUN_142bbac80);
-}
+// One definition, two functions: its dynamic initializer 0x142a5cd70 and its atexit destructor 0x142bbac80.
+BSFixedString DAT_1458cd148;
 }   // namespace f4m_142a5cd70
 
 // @f4 0x142a5cd90
 namespace f4m_142a5cd90 {
-extern unsigned char DAT_1458cd150[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bbac90();
-
-void FUN_142a5cd90()
-{
-    FUN_141b41ca0(DAT_1458cd150);
-    FUN_142936bcc(FUN_142bbac90);
-}
+// One definition, two functions: its dynamic initializer 0x142a5cd90 and its atexit destructor 0x142bbac90.
+BSFixedString DAT_1458cd150;
 }   // namespace f4m_142a5cd90
 
 // @f4 0x142a5cdb0

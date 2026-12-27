@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142af0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <string.h>
 #include "Setting.h"
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x142af5260
 namespace f4m_142af5260 {
@@ -125,23 +127,6 @@ void FUN_142af54e0()
     FUN_141ba6400(&DAT_14609bd48, "BSProceduralLightningController", &DAT_145c0a830);
 }
 }   // namespace f4m_142af54e0
-
-// @f4 0x142af5500
-namespace f4m_142af5500 {
-class BSFixedString;
-
-extern BSFixedString DAT_14609bdd8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfebe0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSBoneLODFixedString()
-{
-    FUN_141b41d40(&DAT_14609bdd8, "BSBoneLOD");
-    FUN_142936bcc(FUN_142bfebe0);
-}
-}   // namespace f4m_142af5500
 
 // @f4 0x142af5530
 namespace f4m_142af5530 {
@@ -377,23 +362,6 @@ void FUN_142af57d0()
 }
 }   // namespace f4m_142af57d0
 
-// @f4 0x142af57f0
-namespace f4m_142af57f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_14609be70;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfec20();
-
-// src: The initializer's string literal supplies the name.
-void InitializeSEGDATAFixedString()
-{
-    FUN_141b41d40(&DAT_14609be70, "SEGDATA");
-    FUN_142936bcc(FUN_142bfec20);
-}
-}   // namespace f4m_142af57f0
-
 // @f4 0x142af5820
 namespace f4m_142af5820 {
 struct TypeRegistration;
@@ -469,23 +437,6 @@ void FUN_142af58a0()
 }
 }   // namespace f4m_142af58a0
 
-// @f4 0x142af58c0
-namespace f4m_142af58c0 {
-class BSFixedString;
-
-extern BSFixedString DAT_14609bec8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfec30();
-
-// src: The initializer's string literal supplies the name.
-void InitializeINVFixedString()
-{
-    FUN_141b41d40(&DAT_14609bec8, "INV");
-    FUN_142936bcc(FUN_142bfec30);
-}
-}   // namespace f4m_142af58c0
-
 // @f4 0x142af58f0
 namespace f4m_142af58f0 {
 struct TypeRegistration;
@@ -500,23 +451,6 @@ void FUN_142af58f0()
     FUN_141ba6400(&DAT_14609beb8, "BSInvMarker", &DAT_145c08e90);
 }
 }   // namespace f4m_142af58f0
-
-// @f4 0x142af5910
-namespace f4m_142af5910 {
-class BSFixedString;
-
-extern BSFixedString DAT_14609bee0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfec40();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSWFixedString()
-{
-    FUN_141b41d40(&DAT_14609bee0, "BSW");
-    FUN_142936bcc(FUN_142bfec40);
-}
-}   // namespace f4m_142af5910
 
 // @f4 0x142af5940
 namespace f4m_142af5940 {
@@ -610,20 +544,33 @@ void FUN_142af59e0()
 
 // @f4 0x142af5a00
 namespace f4m_142af5a00 {
-class BSFixedString;
-
-extern BSFixedString DAT_14609bf48;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfec50();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSNUScaleFixedString()
-{
-    FUN_141b41d40(&DAT_14609bf48, "BSNUScale");
-    FUN_142936bcc(FUN_142bfec50);
-}
+// One definition, two functions: its dynamic initializer 0x142af5a00 and its atexit destructor 0x142bfec50.
+BSFixedString DAT_14609bf48("BSNUScale");
 }   // namespace f4m_142af5a00
+
+// @f4 0x142af5910
+namespace f4m_142af5910 {
+// One definition, two functions: its dynamic initializer 0x142af5910 and its atexit destructor 0x142bfec40.
+BSFixedString DAT_14609bee0("BSW");
+}   // namespace f4m_142af5910
+
+// @f4 0x142af58c0
+namespace f4m_142af58c0 {
+// One definition, two functions: its dynamic initializer 0x142af58c0 and its atexit destructor 0x142bfec30.
+BSFixedString DAT_14609bec8("INV");
+}   // namespace f4m_142af58c0
+
+// @f4 0x142af5500
+namespace f4m_142af5500 {
+// One definition, two functions: its dynamic initializer 0x142af5500 and its atexit destructor 0x142bfebe0.
+BSFixedString DAT_14609bdd8("BSBoneLOD");
+}   // namespace f4m_142af5500
+
+// @f4 0x142af57f0
+namespace f4m_142af57f0 {
+// One definition, two functions: its dynamic initializer 0x142af57f0 and its atexit destructor 0x142bfec20.
+BSFixedString DAT_14609be70("SEGDATA");
+}   // namespace f4m_142af57f0
 
 // @f4 0x142af5a30
 namespace f4m_142af5a30 {

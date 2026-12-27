@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1429d0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1429d5000
 namespace f4m_1429d5000 {
@@ -310,22 +312,6 @@ void* FUN_1429d52f0(void) {
 }
 }   // namespace f4m_1429d52f0
 
-// @f4 0x1429d5300
-namespace f4m_1429d5300 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daa30;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6dfd0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d5300()
-{
-    FUN_141b41d40(&DAT_1459daa30, "SceneActionResults");
-    FUN_142936bcc(FUN_142b6dfd0);
-}
-}   // namespace f4m_1429d5300
-
 // @f4 0x1429d5330
 namespace f4m_1429d5330 {
 extern uint8_t DAT_142b6dfe0;
@@ -490,19 +476,15 @@ void* FUN_1429d5490(void) {
 
 // @f4 0x1429d54a0
 namespace f4m_1429d54a0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459daae0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6e0b0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d54a0()
-{
-    FUN_141b41d40(&DAT_1459daae0, "ScenePhaseResults");
-    FUN_142936bcc(FUN_142b6e0b0);
-}
+// One definition, two functions: its dynamic initializer 0x1429d54a0 and its atexit destructor 0x142b6e0b0.
+BSFixedString DAT_1459daae0("ScenePhaseResults");
 }   // namespace f4m_1429d54a0
+
+// @f4 0x1429d5300
+namespace f4m_1429d5300 {
+// One definition, two functions: its dynamic initializer 0x1429d5300 and its atexit destructor 0x142b6dfd0.
+BSFixedString DAT_1459daa30("SceneActionResults");
+}   // namespace f4m_1429d5300
 
 // @f4 0x1429d54d0
 namespace f4m_1429d54d0 {
@@ -694,18 +676,8 @@ void FUN_1429d56f0()
 
 // @f4 0x1429d5730
 namespace f4m_1429d5730 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459dabe0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6e160();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429d5730()
-{
-    FUN_141b41d40(&DAT_1459dabe0, "enum_awake");
-    FUN_142936bcc(FUN_142b6e160);
-}
+// One definition, two functions: its dynamic initializer 0x1429d5730 and its atexit destructor 0x142b6e160.
+BSFixedString DAT_1459dabe0("enum_awake");
 }   // namespace f4m_1429d5730
 
 // @f4 0x1429d57e0

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1429b0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1429b92a0
 namespace f4m_1429b92a0 {
@@ -25,18 +27,8 @@ void* FUN_1429b92b0(void) {
 
 // @f4 0x1429b92c0
 namespace f4m_1429b92c0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df538;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5e900();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b92c0()
-{
-    FUN_141b41d40(&DAT_1458df538, "Severed Limbs");
-    FUN_142936bcc(FUN_142b5e900);
-}
+// One definition, two functions: its dynamic initializer 0x1429b92c0 and its atexit destructor 0x142b5e900.
+BSFixedString DAT_1458df538("Severed Limbs");
 }   // namespace f4m_1429b92c0
 
 // @f4 0x1429b9400
@@ -595,37 +587,17 @@ void* FUN_1429b9b30(void) {
 }
 }   // namespace f4m_1429b9b30
 
-// @f4 0x1429b9b40
-namespace f4m_1429b9b40 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458dfa90;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5ede0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b9b40()
-{
-    FUN_141b41d40(&DAT_1458dfa90, "TurnOff");
-    FUN_142936bcc(FUN_142b5ede0);
-}
-}   // namespace f4m_1429b9b40
-
 // @f4 0x1429b9b70
 namespace f4m_1429b9b70 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458dfa88;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5edf0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b9b70()
-{
-    FUN_141b41d40(&DAT_1458dfa88, "Powered");
-    FUN_142936bcc(FUN_142b5edf0);
-}
+// One definition, two functions: its dynamic initializer 0x1429b9b70 and its atexit destructor 0x142b5edf0.
+BSFixedString DAT_1458dfa88("Powered");
 }   // namespace f4m_1429b9b70
+
+// @f4 0x1429b9b40
+namespace f4m_1429b9b40 {
+// One definition, two functions: its dynamic initializer 0x1429b9b40 and its atexit destructor 0x142b5ede0.
+BSFixedString DAT_1458dfa90("TurnOff");
+}   // namespace f4m_1429b9b40
 
 // @f4 0x1429b9ba0
 namespace f4m_1429b9ba0 {

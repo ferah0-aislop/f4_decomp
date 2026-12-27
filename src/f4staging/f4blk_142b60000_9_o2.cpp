@@ -460,36 +460,6 @@ void FUN_141b41e60(void *object);
 void FUN_142b69690() { FUN_141b41e60(&DAT_1459d6d80); }
 }   // namespace f4m_142b69690
 
-// @f4 0x142b696a0
-namespace f4m_142b696a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459d6d10;
-void FUN_141b41e60(void *object);
-
-void FUN_142b696a0() { FUN_141b41e60(&DAT_1459d6d10); }
-}   // namespace f4m_142b696a0
-
-// @f4 0x142b696b0
-namespace f4m_142b696b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459d6d18;
-void FUN_141b41e60(void *object);
-
-void FUN_142b696b0() { FUN_141b41e60(&DAT_1459d6d18); }
-}   // namespace f4m_142b696b0
-
-// @f4 0x142b696c0
-namespace f4m_142b696c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459d6d20;
-void FUN_141b41e60(void *object);
-
-void FUN_142b696c0() { FUN_141b41e60(&DAT_1459d6d20); }
-}   // namespace f4m_142b696c0
-
 // @f4 0x142b697c0
 namespace f4m_142b697c0 {
 struct NiRefObj {
@@ -609,16 +579,6 @@ void FUN_1403e7520(void *object);
 
 void FUN_142b698b0() { FUN_1403e7520(&DAT_1436ea028); }
 }   // namespace f4m_142b698b0
-
-// @f4 0x142b698c0
-namespace f4m_142b698c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459d6e30;
-void FUN_141b41e60(void *object);
-
-void FUN_142b698c0() { FUN_141b41e60(&DAT_1459d6e30); }
-}   // namespace f4m_142b698c0
 
 // @f4 0x142b698d0
 namespace f4m_142b698d0 {
@@ -771,16 +731,6 @@ void DestroyINISetting_bPrimitivesOn()
     DAT_1436ea130.~SettingT();
 }
 }   // namespace f4m_142b699b0
-
-// @f4 0x142b699f0
-namespace f4m_142b699f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459d7480;
-void FUN_141b41e60(void *object);
-
-void FUN_142b699f0() { FUN_141b41e60(&DAT_1459d7480); }
-}   // namespace f4m_142b699f0
 
 // @f4 0x142b69a00
 namespace f4m_142b69a00 {
@@ -1063,16 +1013,6 @@ void SettingDestructor_bDogmeatDropNonCarryItem()
     FUN_141c91ef0(&DAT_1436ea3d0);
 }
 }   // namespace f4m_142b69be0
-
-// @f4 0x142b69ce0
-namespace f4m_142b69ce0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459d70c0;
-void FUN_141b41e60(void *object);
-
-void FUN_142b69ce0() { FUN_141b41e60(&DAT_1459d70c0); }
-}   // namespace f4m_142b69ce0
 
 // @f4 0x142b69cf0
 namespace f4m_142b69cf0 {

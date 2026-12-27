@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142af0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142af4000
@@ -140,20 +142,6 @@ void FUN_142af4290()
     FUN_142936bcc(FUN_142bfe2f0);
 }
 }   // namespace f4m_142af4290
-
-// @f4 0x142af42a0
-namespace f4m_142af42a0 {
-extern unsigned char DAT_145e4fcc8[];
-void FUN_141b41d40(void*, const char*);
-void FUN_142936bcc(void (*)());
-void FUN_142bfe300();
-
-void FUN_142af42a0()
-{
-    FUN_141b41d40(DAT_145e4fcc8, "Meshes\\Marker_Error.NIF");
-    FUN_142936bcc(FUN_142bfe300);
-}
-}   // namespace f4m_142af42a0
 
 // @f4 0x142af42d0
 namespace f4m_142af42d0 {
@@ -299,23 +287,6 @@ void FUN_142af4640()
     FUN_141ba6400(&DAT_145fff0d8, "BSMultiBoundOBB", &DAT_145fff0c8);
 }
 }   // namespace f4m_142af4640
-
-// @f4 0x142af4660
-namespace f4m_142af4660 {
-class BSFixedString;
-
-extern BSFixedString DAT_145fff0f8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfe4e0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSXFixedString()
-{
-    FUN_141b41d40(&DAT_145fff0f8, "BSX");
-    FUN_142936bcc(FUN_142bfe4e0);
-}
-}   // namespace f4m_142af4660
 
 // @f4 0x142af4690
 namespace f4m_142af4690 {
@@ -594,23 +565,6 @@ void FUN_142af48e0()
 }
 }   // namespace f4m_142af48e0
 
-// @f4 0x142af48f0
-namespace f4m_142af48f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_146098cf8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfe530();
-
-// src: The initializer's string literal supplies the name.
-void InitializePAPFixedString()
-{
-    FUN_141b41d40(&DAT_146098cf8, "PAP");
-    FUN_142936bcc(FUN_142bfe530);
-}
-}   // namespace f4m_142af48f0
-
 // @f4 0x142af4920
 namespace f4m_142af4920 {
 struct TypeRegistration;
@@ -713,23 +667,6 @@ void FUN_142af49f0()
     FUN_141ba6400(&DAT_146098d20, "BSMultiStreamInstanceTriShape", &DAT_14609be50);
 }
 }   // namespace f4m_142af49f0
-
-// @f4 0x142af4a10
-namespace f4m_142af4a10 {
-class BSFixedString;
-
-extern BSFixedString DAT_146098d88;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfe5d0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeFRNFixedString()
-{
-    FUN_141b41d40(&DAT_146098d88, "FRN");
-    FUN_142936bcc(FUN_142bfe5d0);
-}
-}   // namespace f4m_142af4a10
 
 // @f4 0x142af4a40
 namespace f4m_142af4a40 {
@@ -872,23 +809,6 @@ void FUN_142af4bf0()
     FUN_141ba6400(&DAT_146098dd0, "BSPortalSharedNode", &DAT_145c08ec0);
 }
 }   // namespace f4m_142af4bf0
-
-// @f4 0x142af4c10
-namespace f4m_142af4c10 {
-class BSFixedString;
-
-extern BSFixedString DAT_146098df0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfe6a0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBGEDFixedString()
-{
-    FUN_141b41d40(&DAT_146098df0, "BGED");
-    FUN_142936bcc(FUN_142bfe6a0);
-}
-}   // namespace f4m_142af4c10
 
 // @f4 0x142af4c40
 namespace f4m_142af4c40 {
@@ -1041,23 +961,6 @@ void FUN_141b10910(void *object);
 void FUN_142af4d70() { FUN_141b10910(&DAT_14609a038); }
 }   // namespace f4m_142af4d70
 
-// @f4 0x142af4d80
-namespace f4m_142af4d80 {
-class BSFixedString;
-
-extern BSFixedString DAT_14609a058;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfe730();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBBXFixedString()
-{
-    FUN_141b41d40(&DAT_14609a058, "BBX");
-    FUN_142936bcc(FUN_142bfe730);
-}
-}   // namespace f4m_142af4d80
-
 // @f4 0x142af4db0
 namespace f4m_142af4db0 {
 struct TypeRegistration;
@@ -1117,20 +1020,45 @@ void FUN_142af4e10()
 
 // @f4 0x142af4f00
 namespace f4m_142af4f00 {
-class BSFixedString;
-
-extern BSFixedString DAT_14609a098;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfe7d0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBOMFixedString()
-{
-    FUN_141b41d40(&DAT_14609a098, "BOM");
-    FUN_142936bcc(FUN_142bfe7d0);
-}
+// One definition, two functions: its dynamic initializer 0x142af4f00 and its atexit destructor 0x142bfe7d0.
+BSFixedString DAT_14609a098("BOM");
 }   // namespace f4m_142af4f00
+
+// @f4 0x142af4d80
+namespace f4m_142af4d80 {
+// One definition, two functions: its dynamic initializer 0x142af4d80 and its atexit destructor 0x142bfe730.
+BSFixedString DAT_14609a058("BBX");
+}   // namespace f4m_142af4d80
+
+// @f4 0x142af4c10
+namespace f4m_142af4c10 {
+// One definition, two functions: its dynamic initializer 0x142af4c10 and its atexit destructor 0x142bfe6a0.
+BSFixedString DAT_146098df0("BGED");
+}   // namespace f4m_142af4c10
+
+// @f4 0x142af48f0
+namespace f4m_142af48f0 {
+// One definition, two functions: its dynamic initializer 0x142af48f0 and its atexit destructor 0x142bfe530.
+BSFixedString DAT_146098cf8("PAP");
+}   // namespace f4m_142af48f0
+
+// @f4 0x142af4a10
+namespace f4m_142af4a10 {
+// One definition, two functions: its dynamic initializer 0x142af4a10 and its atexit destructor 0x142bfe5d0.
+BSFixedString DAT_146098d88("FRN");
+}   // namespace f4m_142af4a10
+
+// @f4 0x142af4660
+namespace f4m_142af4660 {
+// One definition, two functions: its dynamic initializer 0x142af4660 and its atexit destructor 0x142bfe4e0.
+BSFixedString DAT_145fff0f8("BSX");
+}   // namespace f4m_142af4660
+
+// @f4 0x142af42a0
+namespace f4m_142af42a0 {
+// One definition, two functions: its dynamic initializer 0x142af42a0 and its atexit destructor 0x142bfe300.
+BSFixedString DAT_145e4fcc8("Meshes\\Marker_Error.NIF");
+}   // namespace f4m_142af42a0
 
 // @f4 0x142af4f30
 namespace f4m_142af4f30 {

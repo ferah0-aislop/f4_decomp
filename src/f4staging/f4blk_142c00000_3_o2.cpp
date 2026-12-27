@@ -260,26 +260,6 @@ void DestroyINISetting_fDropDownLedgeMaxXYJumpDistance_Pathfinding()
 }
 }   // namespace f4m_142c03210
 
-// @f4 0x142c03250
-namespace f4m_142c03250 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146594b20;
-void FUN_141b41e60(void *object);
-
-void FUN_142c03250() { FUN_141b41e60(&DAT_146594b20); }
-}   // namespace f4m_142c03250
-
-// @f4 0x142c03260
-namespace f4m_142c03260 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146594b18;
-void FUN_141b41e60(void *object);
-
-void FUN_142c03260() { FUN_141b41e60(&DAT_146594b18); }
-}   // namespace f4m_142c03260
-
 // @f4 0x142c03270
 namespace f4m_142c03270 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
@@ -340,26 +320,6 @@ void FUN_14253a950(void *object);
 void FUN_142c032c0() { FUN_14253a950(&DAT_146594b48); }
 }   // namespace f4m_142c032c0
 
-// @f4 0x142c032d0
-namespace f4m_142c032d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146594c50;
-void FUN_141b41e60(void *object);
-
-void FUN_142c032d0() { FUN_141b41e60(&DAT_146594c50); }
-}   // namespace f4m_142c032d0
-
-// @f4 0x142c032e0
-namespace f4m_142c032e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146594c48;
-void FUN_141b41e60(void *object);
-
-void FUN_142c032e0() { FUN_141b41e60(&DAT_146594c48); }
-}   // namespace f4m_142c032e0
-
 // @f4 0x142c032f0
 namespace f4m_142c032f0 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
@@ -419,16 +379,6 @@ void FUN_141b41e60(void *object);
 void FUN_142c03430() { FUN_141b41e60(&DAT_146594ca8); }
 }   // namespace f4m_142c03430
 
-// @f4 0x142c03440
-namespace f4m_142c03440 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146594cd0;
-void FUN_141b41e60(void *object);
-
-void FUN_142c03440() { FUN_141b41e60(&DAT_146594cd0); }
-}   // namespace f4m_142c03440
-
 // @f4 0x142c03450
 namespace f4m_142c03450 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
@@ -474,16 +424,6 @@ void FUN_141b41e60(void *object);
 
 void FUN_142c03640() { FUN_141b41e60(&DAT_146594d18); }
 }   // namespace f4m_142c03640
-
-// @f4 0x142c03650
-namespace f4m_142c03650 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146594d48;
-void FUN_141b41e60(void *object);
-
-void FUN_142c03650() { FUN_141b41e60(&DAT_146594d48); }
-}   // namespace f4m_142c03650
 
 // @f4 0x142c03660
 namespace f4m_142c03660 {

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142a90000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142a92010
@@ -55,238 +57,59 @@ void FUN_142a92080()
 }
 }   // namespace f4m_142a92080
 
-// @f4 0x142a920b0
-namespace f4m_142a920b0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a698f0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bd3c30();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a920b0()
-{
-    FUN_141b41d40(&DAT_145a698f0, "active");
-    FUN_142936bcc(FUN_142bd3c30);
-}
-}   // namespace f4m_142a920b0
-
 // @f4 0x142a920e0
 namespace f4m_142a920e0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69900;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3c40();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCompletedFixedString()
-{
-    FUN_141b41d40(&DAT_145a69900, "completed");
-    FUN_142936bcc(FUN_142bd3c40);
-}
+// One definition, two functions: its dynamic initializer 0x142a920e0 and its atexit destructor 0x142bd3c40.
+BSFixedString DAT_145a69900("completed");
 }   // namespace f4m_142a920e0
 
 // @f4 0x142a92110
 namespace f4m_142a92110 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69928;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3c50();
-
-// src: The initializer's string literal supplies the name.
-void InitializeDescFixedString()
-{
-    FUN_141b41d40(&DAT_145a69928, "desc");
-    FUN_142936bcc(FUN_142bd3c50);
-}
+// One definition, two functions: its dynamic initializer 0x142a92110 and its atexit destructor 0x142bd3c50.
+BSFixedString DAT_145a69928("desc");
 }   // namespace f4m_142a92110
 
 // @f4 0x142a92140
 namespace f4m_142a92140 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a698f8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3c60();
-
-// src: The initializer's string literal supplies the name.
-void InitializeEnabledFixedString()
-{
-    FUN_141b41d40(&DAT_145a698f8, "enabled");
-    FUN_142936bcc(FUN_142bd3c60);
-}
+// One definition, two functions: its dynamic initializer 0x142a92140 and its atexit destructor 0x142bd3c60.
+BSFixedString DAT_145a698f8("enabled");
 }   // namespace f4m_142a92140
 
 // @f4 0x142a92170
 namespace f4m_142a92170 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69930;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3c70();
-
-// src: The initializer's string literal supplies the name.
-void InitializeFailedFixedString()
-{
-    FUN_141b41d40(&DAT_145a69930, "failed");
-    FUN_142936bcc(FUN_142bd3c70);
-}
+// One definition, two functions: its dynamic initializer 0x142a92170 and its atexit destructor 0x142bd3c70.
+BSFixedString DAT_145a69930("failed");
 }   // namespace f4m_142a92170
-
-// @f4 0x142a921a0
-namespace f4m_142a921a0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a698e0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bd3c80();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a921a0()
-{
-    FUN_141b41d40(&DAT_145a698e0, "formID");
-    FUN_142936bcc(FUN_142bd3c80);
-}
-}   // namespace f4m_142a921a0
 
 // @f4 0x142a92210
 namespace f4m_142a92210 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a698e8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3cf0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeInstanceFixedString()
-{
-    FUN_141b41d40(&DAT_145a698e8, "instance");
-    FUN_142936bcc(FUN_142bd3cf0);
-}
+// One definition, two functions: its dynamic initializer 0x142a92210 and its atexit destructor 0x142bd3cf0.
+BSFixedString DAT_145a698e8("instance");
 }   // namespace f4m_142a92210
 
 // @f4 0x142a92270
 namespace f4m_142a92270 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69910;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3d30();
-
-// src: The initializer's string literal supplies the name.
-void InitializeObjectivesFixedString()
-{
-    FUN_141b41d40(&DAT_145a69910, "objectives");
-    FUN_142936bcc(FUN_142bd3d30);
-}
+// One definition, two functions: its dynamic initializer 0x142a92270 and its atexit destructor 0x142bd3d30.
+BSFixedString DAT_145a69910("objectives");
 }   // namespace f4m_142a92270
 
 // @f4 0x142a922a0
 namespace f4m_142a922a0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69938;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3d40();
-
-// src: The initializer's string literal supplies the name.
-void InitializeOrFixedString()
-{
-    FUN_141b41d40(&DAT_145a69938, "or");
-    FUN_142936bcc(FUN_142bd3d40);
-}
+// One definition, two functions: its dynamic initializer 0x142a922a0 and its atexit destructor 0x142bd3d40.
+BSFixedString DAT_145a69938("or");
 }   // namespace f4m_142a922a0
-
-// @f4 0x142a922d0
-namespace f4m_142a922d0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a698d8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bd3d50();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a922d0()
-{
-    FUN_141b41d40(&DAT_145a698d8, "SWFFile");
-    FUN_142936bcc(FUN_142bd3d50);
-}
-}   // namespace f4m_142a922d0
 
 // @f4 0x142a92300
 namespace f4m_142a92300 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69920;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3d60();
-
-// src: The initializer's string literal supplies the name.
-void InitializeSortvalFixedString()
-{
-    FUN_141b41d40(&DAT_145a69920, "sortval");
-    FUN_142936bcc(FUN_142bd3d60);
-}
+// One definition, two functions: its dynamic initializer 0x142a92300 and its atexit destructor 0x142bd3d60.
+BSFixedString DAT_145a69920("sortval");
 }   // namespace f4m_142a92300
 
 // @f4 0x142a92330
 namespace f4m_142a92330 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69918;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3d70();
-
-// src: The initializer's string literal supplies the name.
-void InitializeQuestTargetIDFixedString()
-{
-    FUN_141b41d40(&DAT_145a69918, "questTargetID");
-    FUN_142936bcc(FUN_142bd3d70);
-}
+// One definition, two functions: its dynamic initializer 0x142a92330 and its atexit destructor 0x142bd3d70.
+BSFixedString DAT_145a69918("questTargetID");
 }   // namespace f4m_142a92330
-
-// @f4 0x142a92360
-namespace f4m_142a92360 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a698d0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bd3d80();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a92360()
-{
-    FUN_141b41d40(&DAT_145a698d0, "text");
-    FUN_142936bcc(FUN_142bd3d80);
-}
-}   // namespace f4m_142a92360
-
-// @f4 0x142a92390
-namespace f4m_142a92390 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69908;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bd3d90();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a92390()
-{
-    FUN_141b41d40(&DAT_145a69908, "type");
-    FUN_142936bcc(FUN_142bd3d90);
-}
-}   // namespace f4m_142a92390
 
 // @f4 0x142a923c0
 namespace f4m_142a923c0 {
@@ -399,357 +222,111 @@ void FUN_142a924c0()
 
 // @f4 0x142a924f0
 namespace f4m_142a924f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a699c0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3da0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCurrAPFixedString()
-{
-    FUN_141b41d40(&DAT_145a699c0, "CurrAP");
-    FUN_142936bcc(FUN_142bd3da0);
-}
+// One definition, two functions: its dynamic initializer 0x142a924f0 and its atexit destructor 0x142bd3da0.
+BSFixedString DAT_145a699c0("CurrAP");
 }   // namespace f4m_142a924f0
-
-// @f4 0x142a92520
-namespace f4m_142a92520 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69a30;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bd3db0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a92520()
-{
-    FUN_141b41d40(&DAT_145a69a30, "CurrentHPGain");
-    FUN_142936bcc(FUN_142bd3db0);
-}
-}   // namespace f4m_142a92520
 
 // @f4 0x142a92550
 namespace f4m_142a92550 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69990;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3dc0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCurrHPFixedString()
-{
-    FUN_141b41d40(&DAT_145a69990, "CurrHP");
-    FUN_142936bcc(FUN_142bd3dc0);
-}
+// One definition, two functions: its dynamic initializer 0x142a92550 and its atexit destructor 0x142bd3dc0.
+BSFixedString DAT_145a69990("CurrHP");
 }   // namespace f4m_142a92550
 
 // @f4 0x142a92580
 namespace f4m_142a92580 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a699f0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3dd0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeDateDayFixedString()
-{
-    FUN_141b41d40(&DAT_145a699f0, "DateDay");
-    FUN_142936bcc(FUN_142bd3dd0);
-}
+// One definition, two functions: its dynamic initializer 0x142a92580 and its atexit destructor 0x142bd3dd0.
+BSFixedString DAT_145a699f0("DateDay");
 }   // namespace f4m_142a92580
 
 // @f4 0x142a925b0
 namespace f4m_142a925b0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a699e8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3de0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeDateMonthFixedString()
-{
-    FUN_141b41d40(&DAT_145a699e8, "DateMonth");
-    FUN_142936bcc(FUN_142bd3de0);
-}
+// One definition, two functions: its dynamic initializer 0x142a925b0 and its atexit destructor 0x142bd3de0.
+BSFixedString DAT_145a699e8("DateMonth");
 }   // namespace f4m_142a925b0
 
 // @f4 0x142a925e0
 namespace f4m_142a925e0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a699f8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3df0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeDateYearFixedString()
-{
-    FUN_141b41d40(&DAT_145a699f8, "DateYear");
-    FUN_142936bcc(FUN_142bd3df0);
-}
+// One definition, two functions: its dynamic initializer 0x142a925e0 and its atexit destructor 0x142bd3df0.
+BSFixedString DAT_145a699f8("DateYear");
 }   // namespace f4m_142a925e0
 
 // @f4 0x142a92610
 namespace f4m_142a92610 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a699d8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3e00();
-
-// src: The initializer's string literal supplies the name.
-void InitializeXPProgressPctFixedString()
-{
-    FUN_141b41d40(&DAT_145a699d8, "XPProgressPct");
-    FUN_142936bcc(FUN_142bd3e00);
-}
+// One definition, two functions: its dynamic initializer 0x142a92610 and its atexit destructor 0x142bd3e00.
+BSFixedString DAT_145a699d8("XPProgressPct");
 }   // namespace f4m_142a92610
 
 // @f4 0x142a92640
 namespace f4m_142a92640 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a699b0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3e10();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCapsFixedString()
-{
-    FUN_141b41d40(&DAT_145a699b0, "Caps");
-    FUN_142936bcc(FUN_142bd3e10);
-}
+// One definition, two functions: its dynamic initializer 0x142a92640 and its atexit destructor 0x142bd3e10.
+BSFixedString DAT_145a699b0("Caps");
 }   // namespace f4m_142a92640
 
 // @f4 0x142a92700
 namespace f4m_142a92700 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a699a0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3e80();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCurrWeightFixedString()
-{
-    FUN_141b41d40(&DAT_145a699a0, "CurrWeight");
-    FUN_142936bcc(FUN_142bd3e80);
-}
+// One definition, two functions: its dynamic initializer 0x142a92700 and its atexit destructor 0x142bd3e80.
+BSFixedString DAT_145a699a0("CurrWeight");
 }   // namespace f4m_142a92700
 
 // @f4 0x142a92730
 namespace f4m_142a92730 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a699d0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3e90();
-
-// src: The initializer's string literal supplies the name.
-void InitializeXPLevelFixedString()
-{
-    FUN_141b41d40(&DAT_145a699d0, "XPLevel");
-    FUN_142936bcc(FUN_142bd3e90);
-}
+// One definition, two functions: its dynamic initializer 0x142a92730 and its atexit destructor 0x142bd3e90.
+BSFixedString DAT_145a699d0("XPLevel");
 }   // namespace f4m_142a92730
 
 // @f4 0x142a92760
 namespace f4m_142a92760 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a699c8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3ea0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMaxAPFixedString()
-{
-    FUN_141b41d40(&DAT_145a699c8, "MaxAP");
-    FUN_142936bcc(FUN_142bd3ea0);
-}
+// One definition, two functions: its dynamic initializer 0x142a92760 and its atexit destructor 0x142bd3ea0.
+BSFixedString DAT_145a699c8("MaxAP");
 }   // namespace f4m_142a92760
 
 // @f4 0x142a92790
 namespace f4m_142a92790 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69998;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3eb0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMaxHPFixedString()
-{
-    FUN_141b41d40(&DAT_145a69998, "MaxHP");
-    FUN_142936bcc(FUN_142bd3eb0);
-}
+// One definition, two functions: its dynamic initializer 0x142a92790 and its atexit destructor 0x142bd3eb0.
+BSFixedString DAT_145a69998("MaxHP");
 }   // namespace f4m_142a92790
 
 // @f4 0x142a927c0
 namespace f4m_142a927c0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a699a8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3ec0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMaxWeightFixedString()
-{
-    FUN_141b41d40(&DAT_145a699a8, "MaxWeight");
-    FUN_142936bcc(FUN_142bd3ec0);
-}
+// One definition, two functions: its dynamic initializer 0x142a927c0 and its atexit destructor 0x142bd3ec0.
+BSFixedString DAT_145a699a8("MaxWeight");
 }   // namespace f4m_142a927c0
 
 // @f4 0x142a92820
 namespace f4m_142a92820 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a699b8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3f00();
-
-// src: The initializer's string literal supplies the name.
-void InitializePerkPointsFixedString()
-{
-    FUN_141b41d40(&DAT_145a699b8, "PerkPoints");
-    FUN_142936bcc(FUN_142bd3f00);
-}
+// One definition, two functions: its dynamic initializer 0x142a92820 and its atexit destructor 0x142bd3f00.
+BSFixedString DAT_145a699b8("PerkPoints");
 }   // namespace f4m_142a92820
 
 // @f4 0x142a92850
 namespace f4m_142a92850 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a699e0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3f10();
-
-// src: The initializer's string literal supplies the name.
-void InitializePlayerNameFixedString()
-{
-    FUN_141b41d40(&DAT_145a699e0, "PlayerName");
-    FUN_142936bcc(FUN_142bd3f10);
-}
+// One definition, two functions: its dynamic initializer 0x142a92850 and its atexit destructor 0x142bd3f10.
+BSFixedString DAT_145a699e0("PlayerName");
 }   // namespace f4m_142a92850
 
 // @f4 0x142a92880
 namespace f4m_142a92880 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69a18;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3f20();
-
-// src: The initializer's string literal supplies the name.
-void InitializeSlotResistsFixedString()
-{
-    FUN_141b41d40(&DAT_145a69a18, "SlotResists");
-    FUN_142936bcc(FUN_142bd3f20);
-}
+// One definition, two functions: its dynamic initializer 0x142a92880 and its atexit destructor 0x142bd3f20.
+BSFixedString DAT_145a69a18("SlotResists");
 }   // namespace f4m_142a92880
 
 // @f4 0x142a928b0
 namespace f4m_142a928b0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69a00;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3f30();
-
-// src: The initializer's string literal supplies the name.
-void InitializeTimeHourFixedString()
-{
-    FUN_141b41d40(&DAT_145a69a00, "TimeHour");
-    FUN_142936bcc(FUN_142bd3f30);
-}
+// One definition, two functions: its dynamic initializer 0x142a928b0 and its atexit destructor 0x142bd3f30.
+BSFixedString DAT_145a69a00("TimeHour");
 }   // namespace f4m_142a928b0
 
 // @f4 0x142a928e0
 namespace f4m_142a928e0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69a08;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3f40();
-
-// src: The initializer's string literal supplies the name.
-void InitializeTotalDamagesFixedString()
-{
-    FUN_141b41d40(&DAT_145a69a08, "TotalDamages");
-    FUN_142936bcc(FUN_142bd3f40);
-}
+// One definition, two functions: its dynamic initializer 0x142a928e0 and its atexit destructor 0x142bd3f40.
+BSFixedString DAT_145a69a08("TotalDamages");
 }   // namespace f4m_142a928e0
 
 // @f4 0x142a92910
 namespace f4m_142a92910 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69a10;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd3f50();
-
-// src: The initializer's string literal supplies the name.
-void InitializeTotalResistsFixedString()
-{
-    FUN_141b41d40(&DAT_145a69a10, "TotalResists");
-    FUN_142936bcc(FUN_142bd3f50);
-}
+// One definition, two functions: its dynamic initializer 0x142a92910 and its atexit destructor 0x142bd3f50.
+BSFixedString DAT_145a69a10("TotalResists");
 }   // namespace f4m_142a92910
-
-// @f4 0x142a92940
-namespace f4m_142a92940 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69a20;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bd3f60();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a92940()
-{
-    FUN_141b41d40(&DAT_145a69a20, "type");
-    FUN_142936bcc(FUN_142bd3f60);
-}
-}   // namespace f4m_142a92940
-
-// @f4 0x142a92970
-namespace f4m_142a92970 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69a28;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bd3f70();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a92970()
-{
-    FUN_141b41d40(&DAT_145a69a28, "value");
-    FUN_142936bcc(FUN_142bd3f70);
-}
-}   // namespace f4m_142a92970
 
 // @f4 0x142a929a0
 namespace f4m_142a929a0 {
@@ -1114,53 +691,70 @@ void FUN_142a92e00()
 }
 }   // namespace f4m_142a92e00
 
-// @f4 0x142a92e10
-namespace f4m_142a92e10 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69b68;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bd4130();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a92e10()
-{
-    FUN_141b41d40(&DAT_145a69b68, "Description");
-    FUN_142936bcc(FUN_142bd4130);
-}
-}   // namespace f4m_142a92e10
-
 // @f4 0x142a92e40
 namespace f4m_142a92e40 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69b60;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd4140();
-
-// src: The initializer's string literal supplies the name.
-void InitializeModifierFixedString()
-{
-    FUN_141b41d40(&DAT_145a69b60, "Modifier");
-    FUN_142936bcc(FUN_142bd4140);
-}
+// One definition, two functions: its dynamic initializer 0x142a92e40 and its atexit destructor 0x142bd4140.
+BSFixedString DAT_145a69b60("Modifier");
 }   // namespace f4m_142a92e40
+
+// @f4 0x142a92390
+namespace f4m_142a92390 {
+// One definition, two functions: its dynamic initializer 0x142a92390 and its atexit destructor 0x142bd3d90.
+BSFixedString DAT_145a69908("type");
+}   // namespace f4m_142a92390
+
+// @f4 0x142a922d0
+namespace f4m_142a922d0 {
+// One definition, two functions: its dynamic initializer 0x142a922d0 and its atexit destructor 0x142bd3d50.
+BSFixedString DAT_145a698d8("SWFFile");
+}   // namespace f4m_142a922d0
+
+// @f4 0x142a92970
+namespace f4m_142a92970 {
+// One definition, two functions: its dynamic initializer 0x142a92970 and its atexit destructor 0x142bd3f70.
+BSFixedString DAT_145a69a28("value");
+}   // namespace f4m_142a92970
+
+// @f4 0x142a920b0
+namespace f4m_142a920b0 {
+// One definition, two functions: its dynamic initializer 0x142a920b0 and its atexit destructor 0x142bd3c30.
+BSFixedString DAT_145a698f0("active");
+}   // namespace f4m_142a920b0
+
+// @f4 0x142a92520
+namespace f4m_142a92520 {
+// One definition, two functions: its dynamic initializer 0x142a92520 and its atexit destructor 0x142bd3db0.
+BSFixedString DAT_145a69a30("CurrentHPGain");
+}   // namespace f4m_142a92520
+
+// @f4 0x142a92940
+namespace f4m_142a92940 {
+// One definition, two functions: its dynamic initializer 0x142a92940 and its atexit destructor 0x142bd3f60.
+BSFixedString DAT_145a69a20("type");
+}   // namespace f4m_142a92940
+
+// @f4 0x142a92e10
+namespace f4m_142a92e10 {
+// One definition, two functions: its dynamic initializer 0x142a92e10 and its atexit destructor 0x142bd4130.
+BSFixedString DAT_145a69b68("Description");
+}   // namespace f4m_142a92e10
+
+// @f4 0x142a921a0
+namespace f4m_142a921a0 {
+// One definition, two functions: its dynamic initializer 0x142a921a0 and its atexit destructor 0x142bd3c80.
+BSFixedString DAT_145a698e0("formID");
+}   // namespace f4m_142a921a0
+
+// @f4 0x142a92360
+namespace f4m_142a92360 {
+// One definition, two functions: its dynamic initializer 0x142a92360 and its atexit destructor 0x142bd3d80.
+BSFixedString DAT_145a698d0("text");
+}   // namespace f4m_142a92360
 
 // @f4 0x142a92e70
 namespace f4m_142a92e70 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69b50;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bd4150();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a92e70()
-{
-    FUN_141b41d40(&DAT_145a69b50, "Name");
-    FUN_142936bcc(FUN_142bd4150);
-}
+// One definition, two functions: its dynamic initializer 0x142a92e70 and its atexit destructor 0x142bd4150.
+BSFixedString DAT_145a69b50("Name");
 }   // namespace f4m_142a92e70
 
 // @f4 0x142a92ea0
@@ -1195,18 +789,8 @@ void FUN_142a92ea0()
 
 // @f4 0x142a92f30
 namespace f4m_142a92f30 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a69b58;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bd4160();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a92f30()
-{
-    FUN_141b41d40(&DAT_145a69b58, "Value");
-    FUN_142936bcc(FUN_142bd4160);
-}
+// One definition, two functions: its dynamic initializer 0x142a92f30 and its atexit destructor 0x142bd4160.
+BSFixedString DAT_145a69b58("Value");
 }   // namespace f4m_142a92f30
 
 // @f4 0x142a92f60

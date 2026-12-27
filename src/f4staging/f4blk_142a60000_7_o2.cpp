@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142a60000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x142a67000
 namespace f4m_142a67000 {
@@ -815,18 +817,8 @@ void FUN_142a67d20()
 
 // @f4 0x142a67d80
 namespace f4m_142a67d80 {
-struct BSFixedString;
-extern BSFixedString DAT_145a545a0;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142bbf220();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "ToggleRefID" string and schedules its release.  src: STRING "ToggleRefID"
-int FUN_142a67d80()
-{
-    FUN_141b41d40(&DAT_145a545a0, "ToggleRefID");
-    return FUN_142936bcc(FUN_142bbf220);
-}
+// One definition, two functions: its dynamic initializer 0x142a67d80 and its atexit destructor 0x142bbf220.
+BSFixedString DAT_145a545a0("ToggleRefID");
 }   // namespace f4m_142a67d80
 
 // @f4 0x142a67e20
@@ -1005,18 +997,8 @@ void* FUN_142a67f70(void) {
 
 // @f4 0x142a67f80
 namespace f4m_142a67f80 {
-struct BSFixedString;
-extern BSFixedString DAT_145a57a18;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142bbf330();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "SoundNode" string and schedules its release.  src: STRING "SoundNode"
-int FUN_142a67f80()
-{
-    FUN_141b41d40(&DAT_145a57a18, "SoundNode");
-    return FUN_142936bcc(FUN_142bbf330);
-}
+// One definition, two functions: its dynamic initializer 0x142a67f80 and its atexit destructor 0x142bbf330.
+BSFixedString DAT_145a57a18("SoundNode");
 }   // namespace f4m_142a67f80
 
 // @f4 0x142a67fb0

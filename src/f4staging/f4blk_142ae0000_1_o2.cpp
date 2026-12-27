@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142ae0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x142ae1000
 namespace f4m_142ae1000 {
@@ -29,23 +31,6 @@ void FUN_142ae1010()
 }
 }   // namespace f4m_142ae1010
 
-// @f4 0x142ae1030
-namespace f4m_142ae1030 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b04750;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfc8a0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeX_FixedString()
-{
-    FUN_141b41d40(&DAT_145b04750, "x_");
-    FUN_142936bcc(FUN_142bfc8a0);
-}
-}   // namespace f4m_142ae1030
-
 // @f4 0x142ae1070
 namespace f4m_142ae1070 {
 extern unsigned char DAT_145b04748[];
@@ -59,20 +44,15 @@ void FUN_142ae1070()
 
 // @f4 0x142ae1080
 namespace f4m_142ae1080 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b04758;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfc8c0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIState_FixedString()
-{
-    FUN_141b41d40(&DAT_145b04758, "iState_");
-    FUN_142936bcc(FUN_142bfc8c0);
-}
+// One definition, two functions: its dynamic initializer 0x142ae1080 and its atexit destructor 0x142bfc8c0.
+BSFixedString DAT_145b04758("iState_");
 }   // namespace f4m_142ae1080
+
+// @f4 0x142ae1030
+namespace f4m_142ae1030 {
+// One definition, two functions: its dynamic initializer 0x142ae1030 and its atexit destructor 0x142bfc8a0.
+BSFixedString DAT_145b04750("x_");
+}   // namespace f4m_142ae1030
 
 // @f4 0x142ae10b0
 namespace f4m_142ae10b0 {

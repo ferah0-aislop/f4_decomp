@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1429c0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1429ce000
 namespace f4m_1429ce000 {
@@ -514,22 +516,6 @@ void FUN_1429ce470()
 	FUN_1414a5bf0(DAT_1459d95e0, 0);
 }
 }   // namespace f4m_1429ce470
-
-// @f4 0x1429ce480
-namespace f4m_1429ce480 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459d9608;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6aad0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429ce480()
-{
-    FUN_141b41d40(&DAT_1459d9608, "WaterCurrentGeometryNode");
-    FUN_142936bcc(FUN_142b6aad0);
-}
-}   // namespace f4m_1429ce480
 
 // @f4 0x1429ce4b0
 namespace f4m_1429ce4b0 {
@@ -1243,32 +1229,20 @@ void FUN_1429ced70()
 
 // @f4 0x1429cedf0
 namespace f4m_1429cedf0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459d97f0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b6afe0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429cedf0()
-{
-    FUN_141b41d40(&DAT_1459d97f0, "LowMaxHeightNode");
-    FUN_142936bcc(FUN_142b6afe0);
-}
+// One definition, two functions: its dynamic initializer 0x1429cedf0 and its atexit destructor 0x142b6afe0.
+BSFixedString DAT_1459d97f0("LowMaxHeightNode");
 }   // namespace f4m_1429cedf0
+
+// @f4 0x1429ce480
+namespace f4m_1429ce480 {
+// One definition, two functions: its dynamic initializer 0x1429ce480 and its atexit destructor 0x142b6aad0.
+BSFixedString DAT_1459d9608("WaterCurrentGeometryNode");
+}   // namespace f4m_1429ce480
 
 // @f4 0x1429cee20
 namespace f4m_1429cee20 {
-extern unsigned char DAT_1459d97e8[];
-void FUN_141b41d40(void*, const char*);
-void FUN_142936bcc(void (*)());
-void FUN_142b6aff0();
-
-void FUN_1429cee20()
-{
-    FUN_141b41d40(DAT_1459d97e8, "Data\\MaxHeights");
-    FUN_142936bcc(FUN_142b6aff0);
-}
+// One definition, two functions: its dynamic initializer 0x1429cee20 and its atexit destructor 0x142b6aff0.
+BSFixedString DAT_1459d97e8("Data\\MaxHeights");
 }   // namespace f4m_1429cee20
 
 // @f4 0x1429cee50

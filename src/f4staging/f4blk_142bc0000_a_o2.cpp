@@ -604,66 +604,6 @@ void FUN_141b41e60(void *object);
 void FUN_142bcab90() { FUN_141b41e60(&DAT_145a65ac0); }
 }   // namespace f4m_142bcab90
 
-// @f4 0x142bcaba0
-namespace f4m_142bcaba0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a65a80;
-void FUN_141b427e0(void *object);
-
-void FUN_142bcaba0() { FUN_141b427e0(&DAT_145a65a80); }
-}   // namespace f4m_142bcaba0
-
-// @f4 0x142bcabb0
-namespace f4m_142bcabb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a65a68;
-void FUN_141b427e0(void *object);
-
-void FUN_142bcabb0() { FUN_141b427e0(&DAT_145a65a68); }
-}   // namespace f4m_142bcabb0
-
-// @f4 0x142bcabc0
-namespace f4m_142bcabc0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a65a88;
-void FUN_141b427e0(void *object);
-
-void FUN_142bcabc0() { FUN_141b427e0(&DAT_145a65a88); }
-}   // namespace f4m_142bcabc0
-
-// @f4 0x142bcabd0
-namespace f4m_142bcabd0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a65a60;
-void FUN_141b427e0(void *object);
-
-void FUN_142bcabd0() { FUN_141b427e0(&DAT_145a65a60); }
-}   // namespace f4m_142bcabd0
-
-// @f4 0x142bcabe0
-namespace f4m_142bcabe0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a65a70;
-void FUN_141b427e0(void *object);
-
-void FUN_142bcabe0() { FUN_141b427e0(&DAT_145a65a70); }
-}   // namespace f4m_142bcabe0
-
-// @f4 0x142bcac30
-namespace f4m_142bcac30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a65a78;
-void FUN_141b427e0(void *object);
-
-void FUN_142bcac30() { FUN_141b427e0(&DAT_145a65a78); }
-}   // namespace f4m_142bcac30
-
 // @f4 0x142bcac40
 namespace f4m_142bcac40 {
 struct NiRefObj {

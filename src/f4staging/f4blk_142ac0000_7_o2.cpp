@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142ac0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142ac7090
@@ -768,53 +770,23 @@ uint64_t FUN_142ac7a40()
 }
 }   // namespace f4m_142ac7a40
 
-// @f4 0x142ac7a80
-namespace f4m_142ac7a80 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb578;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf1010();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac7a80()
-{
-    FUN_141b41d40(&DAT_145adb578, "Switch Left");
-    FUN_142936bcc(FUN_142bf1010);
-}
-}   // namespace f4m_142ac7a80
+// @f4 0x142ac7ae0
+namespace f4m_142ac7ae0 {
+// One definition, two functions: its dynamic initializer 0x142ac7ae0 and its atexit destructor 0x142bf1030.
+BSFixedString DAT_145adb588("Take All");
+}   // namespace f4m_142ac7ae0
 
 // @f4 0x142ac7ab0
 namespace f4m_142ac7ab0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb580;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf1020();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac7ab0()
-{
-    FUN_141b41d40(&DAT_145adb580, "Switch Right");
-    FUN_142936bcc(FUN_142bf1020);
-}
+// One definition, two functions: its dynamic initializer 0x142ac7ab0 and its atexit destructor 0x142bf1020.
+BSFixedString DAT_145adb580("Switch Right");
 }   // namespace f4m_142ac7ab0
 
-// @f4 0x142ac7ae0
-namespace f4m_142ac7ae0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb588;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf1030();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac7ae0()
-{
-    FUN_141b41d40(&DAT_145adb588, "Take All");
-    FUN_142936bcc(FUN_142bf1030);
-}
-}   // namespace f4m_142ac7ae0
+// @f4 0x142ac7a80
+namespace f4m_142ac7a80 {
+// One definition, two functions: its dynamic initializer 0x142ac7a80 and its atexit destructor 0x142bf1010.
+BSFixedString DAT_145adb578("Switch Left");
+}   // namespace f4m_142ac7a80
 
 // @f4 0x142ac7b70
 namespace f4m_142ac7b70 {

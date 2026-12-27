@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142ab0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142abc000
@@ -963,19 +965,8 @@ void InitCombatBehaviorTreeAction()
 
 // @f4 0x142abc8f0
 namespace f4m_142abc8f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ad8c30;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142beb9f0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeActionFixedString()
-{
-    FUN_141b41d40(&DAT_145ad8c30, "Action");
-    FUN_142936bcc(FUN_142beb9f0);
-}
+// One definition, two functions: its dynamic initializer 0x142abc8f0 and its atexit destructor 0x142beb9f0.
+BSFixedString DAT_145ad8c30("Action");
 }   // namespace f4m_142abc8f0
 
 // @f4 0x142abc920

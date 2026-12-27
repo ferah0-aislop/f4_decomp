@@ -84,16 +84,6 @@ void FUN_142bdb440()
 }
 }   // namespace f4m_142bdb440
 
-// @f4 0x142bdb510
-namespace f4m_142bdb510 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145aa42f8;
-void FUN_141b41e60(void *object);
-
-void FUN_142bdb510() { FUN_141b41e60(&DAT_145aa42f8); }
-}   // namespace f4m_142bdb510
-
 // @f4 0x142bdb520
 namespace f4m_142bdb520 {
 class Setting;
@@ -170,16 +160,6 @@ void DestroyINISetting_sCellResourceIndexFileList_Archive()
     DAT_14378e778.~SettingT();
 }
 }   // namespace f4m_142bdb620
-
-// @f4 0x142bdb7a0
-namespace f4m_142bdb7a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145aa42d8;
-void FUN_141b41e60(void *object);
-
-void FUN_142bdb7a0() { FUN_141b41e60(&DAT_145aa42d8); }
-}   // namespace f4m_142bdb7a0
 
 // @f4 0x142bdb830
 namespace f4m_142bdb830 {
@@ -612,36 +592,6 @@ void DestroyINISetting_sResourceStartUpArchiveList_Archive()
     DAT_14378e6d0.~SettingT();
 }
 }   // namespace f4m_142bdbaf0
-
-// @f4 0x142bdbb30
-namespace f4m_142bdbb30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145aa42f0;
-void FUN_141b41e60(void *object);
-
-void FUN_142bdbb30() { FUN_141b41e60(&DAT_145aa42f0); }
-}   // namespace f4m_142bdbb30
-
-// @f4 0x142bdbc80
-namespace f4m_142bdbc80 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145aa42e8;
-void FUN_141b41e60(void *object);
-
-void FUN_142bdbc80() { FUN_141b41e60(&DAT_145aa42e8); }
-}   // namespace f4m_142bdbc80
-
-// @f4 0x142bdbf50
-namespace f4m_142bdbf50 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145aa42e0;
-void FUN_141b41e60(void *object);
-
-void FUN_142bdbf50() { FUN_141b41e60(&DAT_145aa42e0); }
-}   // namespace f4m_142bdbf50
 
 // @f4 0x142bdbf60
 namespace f4m_142bdbf60 {

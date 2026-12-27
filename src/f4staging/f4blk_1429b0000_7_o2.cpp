@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1429b0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1429b7050
 namespace f4m_1429b7050 {
@@ -551,679 +553,254 @@ int RegisterSPlayedFutureRetroHolotape() {
 }
 }   // namespace f4m_1429b77d0
 
-// @f4 0x1429b7830
-namespace f4m_1429b7830 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df250;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dc20();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7830()
-{
-    FUN_141b41d40(&DAT_1458df250, "Animals Friended");
-    FUN_142936bcc(FUN_142b5dc20);
-}
-}   // namespace f4m_1429b7830
-
-// @f4 0x1429b7860
-namespace f4m_1429b7860 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df2d8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dc30();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7860()
-{
-    FUN_141b41d40(&DAT_1458df2d8, "Animals Killed");
-    FUN_142936bcc(FUN_142b5dc30);
-}
-}   // namespace f4m_1429b7860
-
-// @f4 0x1429b7890
-namespace f4m_1429b7890 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df370;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dc40();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7890()
-{
-    FUN_141b41d40(&DAT_1458df370, "Armor Improved");
-    FUN_142936bcc(FUN_142b5dc40);
-}
-}   // namespace f4m_1429b7890
-
-// @f4 0x1429b78c0
-namespace f4m_1429b78c0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df3e8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dc50();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b78c0()
-{
-    FUN_141b41d40(&DAT_1458df3e8, "Assaults");
-    FUN_142936bcc(FUN_142b5dc50);
-}
-}   // namespace f4m_1429b78c0
-
-// @f4 0x1429b78f0
-namespace f4m_1429b78f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df320;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dc60();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b78f0()
-{
-    FUN_141b41d40(&DAT_1458df320, "Backstabs");
-    FUN_142936bcc(FUN_142b5dc60);
-}
-}   // namespace f4m_1429b78f0
-
-// @f4 0x1429b7920
-namespace f4m_1429b7920 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df2a8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dc70();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7920()
-{
-    FUN_141b41d40(&DAT_1458df2a8, "Brotherhood of Steel Quests Completed");
-    FUN_142936bcc(FUN_142b5dc70);
-}
-}   // namespace f4m_1429b7920
-
-// @f4 0x1429b7950
-namespace f4m_1429b7950 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df220;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dc80();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7950()
-{
-    FUN_141b41d40(&DAT_1458df220, "Bobbleheads Collected");
-    FUN_142936bcc(FUN_142b5dc80);
-}
-}   // namespace f4m_1429b7950
-
-// @f4 0x1429b7980
-namespace f4m_1429b7980 {
-// Mangled ctor ??0BSFixedString@@QEAA@PEBD@Z binds from this exact name/signature.
-struct BSFixedString {
-    BSFixedString(const char* s) throw();
-};
-
-extern BSFixedString DAT_1458df270;
-extern char DAT_142b5dc90;
-extern void FUN_142936bcc(void*);
-
-void FUN_1429b7980()
-{
-    new (&DAT_1458df270) BSFixedString("Bright Ideas");
-    FUN_142936bcc(&DAT_142b5dc90);
-}
-}   // namespace f4m_1429b7980
-
-// @f4 0x1429b79b0
-namespace f4m_1429b79b0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df420;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dca0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b79b0()
-{
-    FUN_141b41d40(&DAT_1458df420, "Buildings");
-    FUN_142936bcc(FUN_142b5dca0);
-}
-}   // namespace f4m_1429b79b0
-
-// @f4 0x1429b79e0
-namespace f4m_1429b79e0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df1a0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dcb0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b79e0()
-{
-    FUN_141b41d40(&DAT_1458df1a0, "Caps Found");
-    FUN_142936bcc(FUN_142b5dcb0);
-}
-}   // namespace f4m_1429b79e0
-
-// @f4 0x1429b7a10
-namespace f4m_1429b7a10 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df380;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dcc0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7a10()
-{
-    FUN_141b41d40(&DAT_1458df380, "Chems Crafted");
-    FUN_142936bcc(FUN_142b5dcc0);
-}
-}   // namespace f4m_1429b7a10
-
-// @f4 0x1429b7a40
-namespace f4m_1429b7a40 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df1e8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dcd0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7a40()
-{
-    FUN_141b41d40(&DAT_1458df1e8, "Chems Taken");
-    FUN_142936bcc(FUN_142b5dcd0);
-}
-}   // namespace f4m_1429b7a40
-
-// @f4 0x1429b7a70
-namespace f4m_1429b7a70 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df1b8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dce0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7a70()
-{
-    FUN_141b41d40(&DAT_1458df1b8, "Chests Looted");
-    FUN_142936bcc(FUN_142b5dce0);
-}
-}   // namespace f4m_1429b7a70
-
-// @f4 0x1429b7aa0
-namespace f4m_1429b7aa0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df498;
-extern void FUN_141b42740(BSFixedString* value, const char* text);
-extern void FUN_142b5dcf0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7aa0()
-{
-    FUN_141b42740(&DAT_1458df498, "$Combat");
-    FUN_142936bcc(FUN_142b5dcf0);
-}
-}   // namespace f4m_1429b7aa0
-
-// @f4 0x1429b7ad0
-namespace f4m_1429b7ad0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df3d8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dd00();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7ad0()
-{
-    FUN_141b41d40(&DAT_1458df3d8, "Computers Hacked");
-    FUN_142936bcc(FUN_142b5dd00);
-}
-}   // namespace f4m_1429b7ad0
-
-// @f4 0x1429b7b00
-namespace f4m_1429b7b00 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df268;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dd10();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7b00()
-{
-    FUN_141b41d40(&DAT_1458df268, "Cores Ejected");
-    FUN_142936bcc(FUN_142b5dd10);
-}
-}   // namespace f4m_1429b7b00
-
-// @f4 0x1429b7b30
-namespace f4m_1429b7b30 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df210;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dd20();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7b30()
-{
-    FUN_141b41d40(&DAT_1458df210, "Corpses Eaten");
-    FUN_142936bcc(FUN_142b5dd20);
-}
-}   // namespace f4m_1429b7b30
-
-// @f4 0x1429b7b60
-namespace f4m_1429b7b60 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df4a0;
-extern void FUN_141b42740(BSFixedString* value, const char* text);
-extern void FUN_142b5dd30();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7b60()
-{
-    FUN_141b42740(&DAT_1458df4a0, "$Crafting");
-    FUN_142936bcc(FUN_142b5dd30);
-}
-}   // namespace f4m_1429b7b60
-
-// @f4 0x1429b7b90
-namespace f4m_1429b7b90 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df2e0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dd40();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7b90()
-{
-    FUN_141b41d40(&DAT_1458df2e0, "Creatures Killed");
-    FUN_142936bcc(FUN_142b5dd40);
-}
-}   // namespace f4m_1429b7b90
-
-// @f4 0x1429b7bc0
-namespace f4m_1429b7bc0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df2e8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dd50();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7bc0()
-{
-    FUN_141b41d40(&DAT_1458df2e8, "Creatures Killed DLC03");
-    FUN_142936bcc(FUN_142b5dd50);
-}
-}   // namespace f4m_1429b7bc0
-
-// @f4 0x1429b7bf0
-namespace f4m_1429b7bf0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df360;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dd60();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7bf0()
-{
-    FUN_141b41d40(&DAT_1458df360, "Nuka World Creatures Killed");
-    FUN_142936bcc(FUN_142b5dd60);
-}
-}   // namespace f4m_1429b7bf0
-
-// @f4 0x1429b7c20
-namespace f4m_1429b7c20 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df4a8;
-extern void FUN_141b42740(BSFixedString* value, const char* text);
-extern void FUN_142b5dd70();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7c20()
-{
-    FUN_141b42740(&DAT_1458df4a8, "$Crime");
-    FUN_142936bcc(FUN_142b5dd70);
-}
-}   // namespace f4m_1429b7c20
-
-// @f4 0x1429b7c50
-namespace f4m_1429b7c50 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df310;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dd80();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7c50()
-{
-    FUN_141b41d40(&DAT_1458df310, "Critical Strikes");
-    FUN_142936bcc(FUN_142b5dd80);
-}
-}   // namespace f4m_1429b7c50
-
-// @f4 0x1429b7c80
-namespace f4m_1429b7c80 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df2c8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dd90();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7c80()
-{
-    FUN_141b41d40(&DAT_1458df2c8, "DLC01 Quests Completed");
-    FUN_142936bcc(FUN_142b5dd90);
-}
-}   // namespace f4m_1429b7c80
-
-// @f4 0x1429b7cb0
-namespace f4m_1429b7cb0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df188;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dda0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7cb0()
-{
-    FUN_141b41d40(&DAT_1458df188, "Days Passed");
-    FUN_142936bcc(FUN_142b5dda0);
-}
-}   // namespace f4m_1429b7cb0
-
-// @f4 0x1429b7ce0
-namespace f4m_1429b7ce0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df280;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5ddb0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7ce0()
-{
-    FUN_141b41d40(&DAT_1458df280, "Days Survived");
-    FUN_142936bcc(FUN_142b5ddb0);
-}
-}   // namespace f4m_1429b7ce0
-
-// @f4 0x1429b7d10
-namespace f4m_1429b7d10 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df180;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5ddc0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7d10()
-{
-    FUN_141b41d40(&DAT_1458df180, "Dungeons Cleared");
-    FUN_142936bcc(FUN_142b5ddc0);
-}
-}   // namespace f4m_1429b7d10
-
-// @f4 0x1429b7d40
-namespace f4m_1429b7d40 {
-// src: symbol map — BSFixedString::BSFixedString(char const *) at 0x141b41d40.
-extern "C" void FUN_141b41d40(void* self, const char* text);
-
-// src: symbol map — atexit registration wrapper at 0x142936bcc.
-extern "C" bool FUN_142936bcc(const void* callback);
-
-// src: data addresses named by the claim's placeholders.
-extern char DAT_1458df400[];
-extern char DAT_142b5ddd0[];
-
-// src: reasoned name — dynamic initializer for the "Fatman Deaths" fixed string;
-// it constructs the global name and hands its destructor to the atexit wrapper.
-void InitFatmanDeathsName()
-{
-    FUN_141b41d40(DAT_1458df400, "Fatman Deaths");
-    FUN_142936bcc(DAT_142b5ddd0);
-}
-}   // namespace f4m_1429b7d40
-
-// @f4 0x1429b7d70
-namespace f4m_1429b7d70 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df338;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5dde0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7d70()
-{
-    FUN_141b41d40(&DAT_1458df338, "Fits of Rage");
-    FUN_142936bcc(FUN_142b5dde0);
-}
-}   // namespace f4m_1429b7d70
-
-// @f4 0x1429b7da0
-namespace f4m_1429b7da0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df430;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5ddf0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7da0()
-{
-    FUN_141b41d40(&DAT_1458df430, "Food");
-    FUN_142936bcc(FUN_142b5ddf0);
-}
-}   // namespace f4m_1429b7da0
-
-// @f4 0x1429b7dd0
-namespace f4m_1429b7dd0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df388;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5de00();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7dd0()
-{
-    FUN_141b41d40(&DAT_1458df388, "Food Cooked");
-    FUN_142936bcc(FUN_142b5de00);
-}
-}   // namespace f4m_1429b7dd0
-
-// @f4 0x1429b7e00
-namespace f4m_1429b7e00 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df1c8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5de10();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7e00()
-{
-    FUN_141b41d40(&DAT_1458df1c8, "Food Eaten");
-    FUN_142936bcc(FUN_142b5de10);
-}
-}   // namespace f4m_1429b7e00
-
-// @f4 0x1429b7e30
-namespace f4m_1429b7e30 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df350;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5de20();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7e30()
-{
-    FUN_141b41d40(&DAT_1458df350, "Four Leaf Clovers");
-    FUN_142936bcc(FUN_142b5de20);
-}
-}   // namespace f4m_1429b7e30
-
-// @f4 0x1429b7e60
-namespace f4m_1429b7e60 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df1f0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5de30();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7e60()
-{
-    FUN_141b41d40(&DAT_1458df1f0, "Fusion Cores Consumed");
-    FUN_142936bcc(FUN_142b5de30);
-}
-}   // namespace f4m_1429b7e60
-
-// @f4 0x1429b7e90
-namespace f4m_1429b7e90 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df408;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5de40();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7e90()
-{
-    FUN_141b41d40(&DAT_1458df408, "Game Difficulty");
-    FUN_142936bcc(FUN_142b5de40);
-}
-}   // namespace f4m_1429b7e90
-
-// @f4 0x1429b7ec0
-namespace f4m_1429b7ec0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df488;
-extern void FUN_141b42740(BSFixedString* value, const char* text);
-extern void FUN_142b5de50();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7ec0()
-{
-    FUN_141b42740(&DAT_1458df488, "$General");
-    FUN_142936bcc(FUN_142b5de50);
-}
-}   // namespace f4m_1429b7ec0
-
-// @f4 0x1429b7ef0
-namespace f4m_1429b7ef0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df330;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5de60();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7ef0()
-{
-    FUN_141b41d40(&DAT_1458df330, "Grand Slams");
-    FUN_142936bcc(FUN_142b5de60);
-}
-}   // namespace f4m_1429b7ef0
-
-// @f4 0x1429b7f20
-namespace f4m_1429b7f20 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df348;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5de70();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7f20()
-{
-    FUN_141b41d40(&DAT_1458df348, "Grim Reaper Sprints");
-    FUN_142936bcc(FUN_142b5de70);
-}
-}   // namespace f4m_1429b7f20
-
-// @f4 0x1429b7f50
-namespace f4m_1429b7f50 {
-extern unsigned char DAT_1458df440[];
-void FUN_141b41d40(void*, const char*);
-void FUN_142936bcc(void (*)());
-void FUN_142b5de80();
-
-void FUN_1429b7f50()
-{
-    FUN_141b41d40(DAT_1458df440, "Happiness");
-    FUN_142936bcc(FUN_142b5de80);
-}
-}   // namespace f4m_1429b7f50
-
-// @f4 0x1429b7f80
-namespace f4m_1429b7f80 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458df190;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b5de90();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7f80()
-{
-    FUN_141b41d40(&DAT_1458df190, "Hours Slept");
-    FUN_142936bcc(FUN_142b5de90);
-}
-}   // namespace f4m_1429b7f80
-
 // @f4 0x1429b7fb0
 namespace f4m_1429b7fb0 {
-class BSFixedString;
-extern BSFixedString DAT_1458df198;
-
-void FUN_141b41d40(BSFixedString* string, const char* value);
-void FUN_142b5dea0();
-int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7fb0()
-{
-    FUN_141b41d40(&DAT_1458df198, "Hours Waiting");
-    FUN_142936bcc(FUN_142b5dea0);
-}
+// One definition, two functions: its dynamic initializer 0x1429b7fb0 and its atexit destructor 0x142b5dea0.
+BSFixedString DAT_1458df198("Hours Waiting");
 }   // namespace f4m_1429b7fb0
 
 // @f4 0x1429b7fe0
 namespace f4m_1429b7fe0 {
-class BSFixedString;
-extern BSFixedString DAT_1458df2b0;
-
-void FUN_141b41d40(BSFixedString* string, const char* value);
-void FUN_142b5deb0();
-int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429b7fe0()
-{
-    FUN_141b41d40(&DAT_1458df2b0, "Institute Quests Completed");
-    FUN_142936bcc(FUN_142b5deb0);
-}
+// One definition, two functions: its dynamic initializer 0x1429b7fe0 and its atexit destructor 0x142b5deb0.
+BSFixedString DAT_1458df2b0("Institute Quests Completed");
 }   // namespace f4m_1429b7fe0
+
+// @f4 0x1429b7980
+namespace f4m_1429b7980 {
+// One definition, two functions: its dynamic initializer 0x1429b7980 and its atexit destructor 0x142b5dc90.
+BSFixedString DAT_1458df270("Bright Ideas");
+}   // namespace f4m_1429b7980
+
+// @f4 0x1429b7cb0
+namespace f4m_1429b7cb0 {
+// One definition, two functions: its dynamic initializer 0x1429b7cb0 and its atexit destructor 0x142b5dda0.
+BSFixedString DAT_1458df188("Days Passed");
+}   // namespace f4m_1429b7cb0
+
+// @f4 0x1429b7f20
+namespace f4m_1429b7f20 {
+// One definition, two functions: its dynamic initializer 0x1429b7f20 and its atexit destructor 0x142b5de70.
+BSFixedString DAT_1458df348("Grim Reaper Sprints");
+}   // namespace f4m_1429b7f20
+
+// @f4 0x1429b7d40
+namespace f4m_1429b7d40 {
+// One definition, two functions: its dynamic initializer 0x1429b7d40 and its atexit destructor 0x142b5ddd0.
+BSFixedString DAT_1458df400("Fatman Deaths");
+}   // namespace f4m_1429b7d40
+
+// @f4 0x1429b78c0
+namespace f4m_1429b78c0 {
+// One definition, two functions: its dynamic initializer 0x1429b78c0 and its atexit destructor 0x142b5dc50.
+BSFixedString DAT_1458df3e8("Assaults");
+}   // namespace f4m_1429b78c0
+
+// @f4 0x1429b7d70
+namespace f4m_1429b7d70 {
+// One definition, two functions: its dynamic initializer 0x1429b7d70 and its atexit destructor 0x142b5dde0.
+BSFixedString DAT_1458df338("Fits of Rage");
+}   // namespace f4m_1429b7d70
+
+// @f4 0x1429b7f80
+namespace f4m_1429b7f80 {
+// One definition, two functions: its dynamic initializer 0x1429b7f80 and its atexit destructor 0x142b5de90.
+BSFixedString DAT_1458df190("Hours Slept");
+}   // namespace f4m_1429b7f80
+
+// @f4 0x1429b7ad0
+namespace f4m_1429b7ad0 {
+// One definition, two functions: its dynamic initializer 0x1429b7ad0 and its atexit destructor 0x142b5dd00.
+BSFixedString DAT_1458df3d8("Computers Hacked");
+}   // namespace f4m_1429b7ad0
+
+// @f4 0x1429b7bc0
+namespace f4m_1429b7bc0 {
+// One definition, two functions: its dynamic initializer 0x1429b7bc0 and its atexit destructor 0x142b5dd50.
+BSFixedString DAT_1458df2e8("Creatures Killed DLC03");
+}   // namespace f4m_1429b7bc0
+
+// @f4 0x1429b79b0
+namespace f4m_1429b79b0 {
+// One definition, two functions: its dynamic initializer 0x1429b79b0 and its atexit destructor 0x142b5dca0.
+BSFixedString DAT_1458df420("Buildings");
+}   // namespace f4m_1429b79b0
+
+// @f4 0x1429b7e60
+namespace f4m_1429b7e60 {
+// One definition, two functions: its dynamic initializer 0x1429b7e60 and its atexit destructor 0x142b5de30.
+BSFixedString DAT_1458df1f0("Fusion Cores Consumed");
+}   // namespace f4m_1429b7e60
+
+// @f4 0x1429b7a10
+namespace f4m_1429b7a10 {
+// One definition, two functions: its dynamic initializer 0x1429b7a10 and its atexit destructor 0x142b5dcc0.
+BSFixedString DAT_1458df380("Chems Crafted");
+}   // namespace f4m_1429b7a10
+
+// @f4 0x1429b7da0
+namespace f4m_1429b7da0 {
+// One definition, two functions: its dynamic initializer 0x1429b7da0 and its atexit destructor 0x142b5ddf0.
+BSFixedString DAT_1458df430("Food");
+}   // namespace f4m_1429b7da0
+
+// @f4 0x1429b7860
+namespace f4m_1429b7860 {
+// One definition, two functions: its dynamic initializer 0x1429b7860 and its atexit destructor 0x142b5dc30.
+BSFixedString DAT_1458df2d8("Animals Killed");
+}   // namespace f4m_1429b7860
+
+// @f4 0x1429b79e0
+namespace f4m_1429b79e0 {
+// One definition, two functions: its dynamic initializer 0x1429b79e0 and its atexit destructor 0x142b5dcb0.
+BSFixedString DAT_1458df1a0("Caps Found");
+}   // namespace f4m_1429b79e0
+
+// @f4 0x1429b7b60
+namespace f4m_1429b7b60 {
+// One definition, two functions: its dynamic initializer 0x1429b7b60 and its atexit destructor 0x142b5dd30.
+BSFixedStringCS DAT_1458df4a0("$Crafting");
+}   // namespace f4m_1429b7b60
+
+// @f4 0x1429b7ce0
+namespace f4m_1429b7ce0 {
+// One definition, two functions: its dynamic initializer 0x1429b7ce0 and its atexit destructor 0x142b5ddb0.
+BSFixedString DAT_1458df280("Days Survived");
+}   // namespace f4m_1429b7ce0
+
+// @f4 0x1429b7ec0
+namespace f4m_1429b7ec0 {
+// One definition, two functions: its dynamic initializer 0x1429b7ec0 and its atexit destructor 0x142b5de50.
+BSFixedStringCS DAT_1458df488("$General");
+}   // namespace f4m_1429b7ec0
+
+// @f4 0x1429b78f0
+namespace f4m_1429b78f0 {
+// One definition, two functions: its dynamic initializer 0x1429b78f0 and its atexit destructor 0x142b5dc60.
+BSFixedString DAT_1458df320("Backstabs");
+}   // namespace f4m_1429b78f0
+
+// @f4 0x1429b7950
+namespace f4m_1429b7950 {
+// One definition, two functions: its dynamic initializer 0x1429b7950 and its atexit destructor 0x142b5dc80.
+BSFixedString DAT_1458df220("Bobbleheads Collected");
+}   // namespace f4m_1429b7950
+
+// @f4 0x1429b7aa0
+namespace f4m_1429b7aa0 {
+// One definition, two functions: its dynamic initializer 0x1429b7aa0 and its atexit destructor 0x142b5dcf0.
+BSFixedStringCS DAT_1458df498("$Combat");
+}   // namespace f4m_1429b7aa0
+
+// @f4 0x1429b7d10
+namespace f4m_1429b7d10 {
+// One definition, two functions: its dynamic initializer 0x1429b7d10 and its atexit destructor 0x142b5ddc0.
+BSFixedString DAT_1458df180("Dungeons Cleared");
+}   // namespace f4m_1429b7d10
+
+// @f4 0x1429b7bf0
+namespace f4m_1429b7bf0 {
+// One definition, two functions: its dynamic initializer 0x1429b7bf0 and its atexit destructor 0x142b5dd60.
+BSFixedString DAT_1458df360("Nuka World Creatures Killed");
+}   // namespace f4m_1429b7bf0
+
+// @f4 0x1429b7e00
+namespace f4m_1429b7e00 {
+// One definition, two functions: its dynamic initializer 0x1429b7e00 and its atexit destructor 0x142b5de10.
+BSFixedString DAT_1458df1c8("Food Eaten");
+}   // namespace f4m_1429b7e00
+
+// @f4 0x1429b7c50
+namespace f4m_1429b7c50 {
+// One definition, two functions: its dynamic initializer 0x1429b7c50 and its atexit destructor 0x142b5dd80.
+BSFixedString DAT_1458df310("Critical Strikes");
+}   // namespace f4m_1429b7c50
+
+// @f4 0x1429b7e30
+namespace f4m_1429b7e30 {
+// One definition, two functions: its dynamic initializer 0x1429b7e30 and its atexit destructor 0x142b5de20.
+BSFixedString DAT_1458df350("Four Leaf Clovers");
+}   // namespace f4m_1429b7e30
+
+// @f4 0x1429b7e90
+namespace f4m_1429b7e90 {
+// One definition, two functions: its dynamic initializer 0x1429b7e90 and its atexit destructor 0x142b5de40.
+BSFixedString DAT_1458df408("Game Difficulty");
+}   // namespace f4m_1429b7e90
+
+// @f4 0x1429b7a40
+namespace f4m_1429b7a40 {
+// One definition, two functions: its dynamic initializer 0x1429b7a40 and its atexit destructor 0x142b5dcd0.
+BSFixedString DAT_1458df1e8("Chems Taken");
+}   // namespace f4m_1429b7a40
+
+// @f4 0x1429b7dd0
+namespace f4m_1429b7dd0 {
+// One definition, two functions: its dynamic initializer 0x1429b7dd0 and its atexit destructor 0x142b5de00.
+BSFixedString DAT_1458df388("Food Cooked");
+}   // namespace f4m_1429b7dd0
+
+// @f4 0x1429b7830
+namespace f4m_1429b7830 {
+// One definition, two functions: its dynamic initializer 0x1429b7830 and its atexit destructor 0x142b5dc20.
+BSFixedString DAT_1458df250("Animals Friended");
+}   // namespace f4m_1429b7830
+
+// @f4 0x1429b7890
+namespace f4m_1429b7890 {
+// One definition, two functions: its dynamic initializer 0x1429b7890 and its atexit destructor 0x142b5dc40.
+BSFixedString DAT_1458df370("Armor Improved");
+}   // namespace f4m_1429b7890
+
+// @f4 0x1429b7920
+namespace f4m_1429b7920 {
+// One definition, two functions: its dynamic initializer 0x1429b7920 and its atexit destructor 0x142b5dc70.
+BSFixedString DAT_1458df2a8("Brotherhood of Steel Quests Completed");
+}   // namespace f4m_1429b7920
+
+// @f4 0x1429b7a70
+namespace f4m_1429b7a70 {
+// One definition, two functions: its dynamic initializer 0x1429b7a70 and its atexit destructor 0x142b5dce0.
+BSFixedString DAT_1458df1b8("Chests Looted");
+}   // namespace f4m_1429b7a70
+
+// @f4 0x1429b7b30
+namespace f4m_1429b7b30 {
+// One definition, two functions: its dynamic initializer 0x1429b7b30 and its atexit destructor 0x142b5dd20.
+BSFixedString DAT_1458df210("Corpses Eaten");
+}   // namespace f4m_1429b7b30
+
+// @f4 0x1429b7b90
+namespace f4m_1429b7b90 {
+// One definition, two functions: its dynamic initializer 0x1429b7b90 and its atexit destructor 0x142b5dd40.
+BSFixedString DAT_1458df2e0("Creatures Killed");
+}   // namespace f4m_1429b7b90
+
+// @f4 0x1429b7c20
+namespace f4m_1429b7c20 {
+// One definition, two functions: its dynamic initializer 0x1429b7c20 and its atexit destructor 0x142b5dd70.
+BSFixedStringCS DAT_1458df4a8("$Crime");
+}   // namespace f4m_1429b7c20
+
+// @f4 0x1429b7c80
+namespace f4m_1429b7c80 {
+// One definition, two functions: its dynamic initializer 0x1429b7c80 and its atexit destructor 0x142b5dd90.
+BSFixedString DAT_1458df2c8("DLC01 Quests Completed");
+}   // namespace f4m_1429b7c80
+
+// @f4 0x1429b7ef0
+namespace f4m_1429b7ef0 {
+// One definition, two functions: its dynamic initializer 0x1429b7ef0 and its atexit destructor 0x142b5de60.
+BSFixedString DAT_1458df330("Grand Slams");
+}   // namespace f4m_1429b7ef0
+
+// @f4 0x1429b7b00
+namespace f4m_1429b7b00 {
+// One definition, two functions: its dynamic initializer 0x1429b7b00 and its atexit destructor 0x142b5dd10.
+BSFixedString DAT_1458df268("Cores Ejected");
+}   // namespace f4m_1429b7b00
+
+// @f4 0x1429b7f50
+namespace f4m_1429b7f50 {
+// One definition, two functions: its dynamic initializer 0x1429b7f50 and its atexit destructor 0x142b5de80.
+BSFixedString DAT_1458df440("Happiness");
+}   // namespace f4m_1429b7f50

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142b50000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142b50040
 namespace f4m_142b50040 {
@@ -399,19 +401,8 @@ void FUN_142b50440()
 
 // @f4 0x142b50450
 namespace f4m_142b50450 {
-class BSFixedString;
-
-extern BSFixedString DAT_146733850;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c0bc70();
-
-// src: The initializer's string literal supplies the name.
-void InitializeNAFixedString()
-{
-    FUN_141b41d40(&DAT_146733850, "NA");
-    FUN_142936bcc(FUN_142c0bc70);
-}
+// One definition, two functions: its dynamic initializer 0x142b50450 and its atexit destructor 0x142c0bc70.
+BSFixedString DAT_146733850("NA");
 }   // namespace f4m_142b50450
 
 // @f4 0x142b50480
@@ -451,36 +442,14 @@ void FUN_142b50480()
 
 // @f4 0x142b50550
 namespace f4m_142b50550 {
-class BSFixedString;
-
-extern BSFixedString DAT_146733848;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c0bc90();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSSysMonMemOpsFixedString()
-{
-    FUN_141b41d40(&DAT_146733848, "BSSysMonMemOps");
-    FUN_142936bcc(FUN_142c0bc90);
-}
+// One definition, two functions: its dynamic initializer 0x142b50550 and its atexit destructor 0x142c0bc90.
+BSFixedString DAT_146733848("BSSysMonMemOps");
 }   // namespace f4m_142b50550
 
 // @f4 0x142b50580
 namespace f4m_142b50580 {
-class BSFixedString;
-
-extern BSFixedString DAT_146733840;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c0bca0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSSysMonSocketFixedString()
-{
-    FUN_141b41d40(&DAT_146733840, "BSSysMonSocket");
-    FUN_142936bcc(FUN_142c0bca0);
-}
+// One definition, two functions: its dynamic initializer 0x142b50580 and its atexit destructor 0x142c0bca0.
+BSFixedString DAT_146733840("BSSysMonSocket");
 }   // namespace f4m_142b50580
 
 // @f4 0x142b505b0

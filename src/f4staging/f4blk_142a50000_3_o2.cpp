@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142a50000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142a530a0
@@ -795,17 +797,8 @@ void* FUN_142a53a90()
 
 // @f4 0x142a53ab0
 namespace f4m_142a53ab0 {
-void FUN_141b41ca0(void* object);
-void FUN_142936bcc(void (*callback)());
-void DAT_142bb7430();
-extern uint64_t DAT_145a00ea0;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void FUN_142a53ab0() {
-    FUN_141b41ca0(&DAT_145a00ea0);
-    FUN_142936bcc(DAT_142bb7430);
-}
+// One definition, two functions: its dynamic initializer 0x142a53ab0 and its atexit destructor 0x142bb7430.
+BSFixedString DAT_145a00ea0;
 }   // namespace f4m_142a53ab0
 
 // @f4 0x142a53b20

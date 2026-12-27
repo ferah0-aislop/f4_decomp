@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142a60000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x142a6e010
 namespace f4m_142a6e010 {
@@ -172,43 +174,17 @@ void FUN_142a6e190()
 }
 }   // namespace f4m_142a6e190
 
-// @f4 0x142a6e1a0
-namespace f4m_142a6e1a0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a59030;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142bc35f0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "P-Foregrip" string and schedules its release.  src: STRING "P-Foregrip"
-int FUN_142a6e1a0()
-{
-    FUN_141b41d40(&DAT_145a59030, "P-Foregrip");
-    return FUN_142936bcc(FUN_142bc35f0);
-}
-}   // namespace f4m_142a6e1a0
-
 // @f4 0x142a6e1d0
 namespace f4m_142a6e1d0 {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
-extern FixedString DAT_145a59028;
-
-void FUN_141b41d40(FixedString* string, const char* text);
-int FUN_142936bcc(void (*function)());
-void DAT_142bc3600();
-
-// Static initializer: builds the "P-Grip" name and registers its release at exit.
-void FUN_142a6e1d0()
-{
-    FUN_141b41d40(&DAT_145a59028, "P-Grip");
-    FUN_142936bcc(DAT_142bc3600);
-}
+// One definition, two functions: its dynamic initializer 0x142a6e1d0 and its atexit destructor 0x142bc3600.
+BSFixedString DAT_145a59028("P-Grip");
 }   // namespace f4m_142a6e1d0
+
+// @f4 0x142a6e1a0
+namespace f4m_142a6e1a0 {
+// One definition, two functions: its dynamic initializer 0x142a6e1a0 and its atexit destructor 0x142bc35f0.
+BSFixedString DAT_145a59030("P-Foregrip");
+}   // namespace f4m_142a6e1a0
 
 // @f4 0x142a6e200
 namespace f4m_142a6e200 {

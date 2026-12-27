@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142ab0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x142abe000
 namespace f4m_142abe000 {
@@ -1248,19 +1250,8 @@ void FUN_142abec30()
 
 // @f4 0x142abec40
 namespace f4m_142abec40 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ad9ca8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142becde0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMovementFixedString()
-{
-    FUN_141b41d40(&DAT_145ad9ca8, "Movement");
-    FUN_142936bcc(FUN_142becde0);
-}
+// One definition, two functions: its dynamic initializer 0x142abec40 and its atexit destructor 0x142becde0.
+BSFixedString DAT_145ad9ca8("Movement");
 }   // namespace f4m_142abec40
 
 // @f4 0x142abec70

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142ac0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142accb70
@@ -57,75 +59,32 @@ uint64_t FUN_142accbd0()
 
 // @f4 0x142acccd0
 namespace f4m_142acccd0 {
-struct FixedString;
-
-extern FixedString DAT_145adbe50;
-extern void DAT_142bf3fc0();
-
-FixedString* FUN_141b426a0(FixedString* destination);
-int FUN_142936bcc(void (*cleanup)());
-
-int FUN_142acccd0()
-{
-    FUN_141b426a0(&DAT_145adbe50);
-    return FUN_142936bcc(DAT_142bf3fc0);
-}
+// One definition, two functions: its dynamic initializer 0x142acccd0 and its atexit destructor 0x142bf3fc0.
+BSFixedStringCS DAT_145adbe50;
 }   // namespace f4m_142acccd0
 
 // @f4 0x142acccf0
 namespace f4m_142acccf0 {
-extern unsigned char DAT_145adbe48[];
-void FUN_141b426a0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bf3fd0();
-
-void FUN_142acccf0()
-{
-    FUN_141b426a0(DAT_145adbe48);
-    FUN_142936bcc(FUN_142bf3fd0);
-}
+// One definition, two functions: its dynamic initializer 0x142acccf0 and its atexit destructor 0x142bf3fd0.
+BSFixedStringCS DAT_145adbe48;
 }   // namespace f4m_142acccf0
 
 // @f4 0x142accd10
 namespace f4m_142accd10 {
-extern unsigned char DAT_145adbe58[];
-void FUN_141b426a0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bf3fe0();
-
-void FUN_142accd10()
-{
-    FUN_141b426a0(DAT_145adbe58);
-    FUN_142936bcc(FUN_142bf3fe0);
-}
+// One definition, two functions: its dynamic initializer 0x142accd10 and its atexit destructor 0x142bf3fe0.
+BSFixedStringCS DAT_145adbe58;
 }   // namespace f4m_142accd10
 
 // @f4 0x142accd30
 namespace f4m_142accd30 {
-extern unsigned char DAT_145adbe60[];
-void FUN_141b426a0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bf3ff0();
-
-void FUN_142accd30()
-{
-    FUN_141b426a0(DAT_145adbe60);
-    FUN_142936bcc(FUN_142bf3ff0);
-}
+// One definition, two functions: its dynamic initializer 0x142accd30 and its atexit destructor 0x142bf3ff0.
+BSFixedStringCS DAT_145adbe60;
 }   // namespace f4m_142accd30
 
 // @f4 0x142accd50
 namespace f4m_142accd50 {
-extern unsigned char DAT_145adbe68[];
-void FUN_141b426a0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bf4000();
-
-void FUN_142accd50()
-{
-    FUN_141b426a0(DAT_145adbe68);
-    FUN_142936bcc(FUN_142bf4000);
-}
+// One definition, two functions: its dynamic initializer 0x142accd50 and its atexit destructor 0x142bf4000.
+BSFixedStringCS DAT_145adbe68;
 }   // namespace f4m_142accd50
 
 // @f4 0x142acce30

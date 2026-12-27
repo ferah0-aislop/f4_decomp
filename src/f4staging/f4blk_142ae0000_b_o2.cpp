@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142ae0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -7,6 +8,7 @@
 #include <new>
 #include <math.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x142aeb010
 namespace f4m_142aeb010 {
@@ -648,23 +650,6 @@ void InitializeDelayEffectFactory()
 }
 }   // namespace f4m_142aeb720
 
-// @f4 0x142aeb830
-namespace f4m_142aeb830 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b0d5e8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfcd70();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSDelayEffectFixedString()
-{
-    FUN_141b41d40(&DAT_145b0d5e8, "BSDelayEffect");
-    FUN_142936bcc(FUN_142bfcd70);
-}
-}   // namespace f4m_142aeb830
-
 // @f4 0x142aeb860
 namespace f4m_142aeb860 {
 class BSIAudioEffectParameters;
@@ -778,23 +763,6 @@ void InitializeOverdriveEffectFactory()
 }
 }   // namespace f4m_142aeb860
 
-// @f4 0x142aeb970
-namespace f4m_142aeb970 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b0d5a8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfcd90();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSOverdriveFixedString()
-{
-    FUN_141b41d40(&DAT_145b0d5a8, "BSOverdrive");
-    FUN_142936bcc(FUN_142bfcd90);
-}
-}   // namespace f4m_142aeb970
-
 // @f4 0x142aeb9a0
 namespace f4m_142aeb9a0 {
 class BSIAudioEffectParameters;
@@ -907,23 +875,6 @@ void InitializeStateVariableFilterEffectFactory()
     return FUN_142936bcc(DAT_142bfcda0);
 }
 }   // namespace f4m_142aeb9a0
-
-// @f4 0x142aebab0
-namespace f4m_142aebab0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b0d5c8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfcdb0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSStateVariableFilterFixedString()
-{
-    FUN_141b41d40(&DAT_145b0d5c8, "BSStateVariableFilter");
-    FUN_142936bcc(FUN_142bfcdb0);
-}
-}   // namespace f4m_142aebab0
 
 // @f4 0x142aebae0
 namespace f4m_142aebae0 {
@@ -1117,24 +1068,8 @@ void FUN_142aebd20() {
 
 // @f4 0x142aebd90
 namespace f4m_142aebd90 {
-// Interned engine string (BSFixedString: one pointer into the string pool).
-struct FixedString
-{
-    const char* data;
-};
-
-extern FixedString DAT_145b0d698;
-
-void FUN_141b41d40(FixedString* string, const char* text);
-int FUN_142936bcc(void (*function)());
-void DAT_142bfcdf0();
-
-// Dynamic initializer: interns "NullAudio" into the global string and registers its release at exit.
-void FUN_142aebd90()
-{
-    FUN_141b41d40(&DAT_145b0d698, "NullAudio");
-    FUN_142936bcc(DAT_142bfcdf0);
-}
+// One definition, two functions: its dynamic initializer 0x142aebd90 and its atexit destructor 0x142bfcdf0.
+BSFixedString DAT_145b0d698("NullAudio");
 }   // namespace f4m_142aebd90
 
 // @f4 0x142aebdc0
@@ -1208,20 +1143,27 @@ void FUN_142aebe10()
 
 // @f4 0x142aebef0
 namespace f4m_142aebef0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b0d6b0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfcec0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeXAudio2FixedString()
-{
-    FUN_141b41d40(&DAT_145b0d6b0, "XAudio2");
-    FUN_142936bcc(FUN_142bfcec0);
-}
+// One definition, two functions: its dynamic initializer 0x142aebef0 and its atexit destructor 0x142bfcec0.
+BSFixedString DAT_145b0d6b0("XAudio2");
 }   // namespace f4m_142aebef0
+
+// @f4 0x142aebab0
+namespace f4m_142aebab0 {
+// One definition, two functions: its dynamic initializer 0x142aebab0 and its atexit destructor 0x142bfcdb0.
+BSFixedString DAT_145b0d5c8("BSStateVariableFilter");
+}   // namespace f4m_142aebab0
+
+// @f4 0x142aeb970
+namespace f4m_142aeb970 {
+// One definition, two functions: its dynamic initializer 0x142aeb970 and its atexit destructor 0x142bfcd90.
+BSFixedString DAT_145b0d5a8("BSOverdrive");
+}   // namespace f4m_142aeb970
+
+// @f4 0x142aeb830
+namespace f4m_142aeb830 {
+// One definition, two functions: its dynamic initializer 0x142aeb830 and its atexit destructor 0x142bfcd70.
+BSFixedString DAT_145b0d5e8("BSDelayEffect");
+}   // namespace f4m_142aeb830
 
 // @f4 0x142aebf20
 namespace f4m_142aebf20 {

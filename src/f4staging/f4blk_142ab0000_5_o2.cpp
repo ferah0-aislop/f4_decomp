@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142ab0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142ab5000
@@ -1438,36 +1440,14 @@ void FUN_142ab5e10()
 
 // @f4 0x142ab5e20
 namespace f4m_142ab5e20 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ad6f38;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142be8eb0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIProjectilePowerFixedString()
-{
-    FUN_141b41d40(&DAT_145ad6f38, "iProjectilePower");
-    FUN_142936bcc(FUN_142be8eb0);
-}
+// One definition, two functions: its dynamic initializer 0x142ab5e20 and its atexit destructor 0x142be8eb0.
+BSFixedString DAT_145ad6f38("iProjectilePower");
 }   // namespace f4m_142ab5e20
 
 // @f4 0x142ab5e50
 namespace f4m_142ab5e50 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ad6f40;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142be8ec0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeFProjectilePowerFixedString()
-{
-    FUN_141b41d40(&DAT_145ad6f40, "fProjectilePower");
-    FUN_142936bcc(FUN_142be8ec0);
-}
+// One definition, two functions: its dynamic initializer 0x142ab5e50 and its atexit destructor 0x142be8ec0.
+BSFixedString DAT_145ad6f40("fProjectilePower");
 }   // namespace f4m_142ab5e50
 
 // @f4 0x142ab5f40

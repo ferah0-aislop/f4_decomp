@@ -94,16 +94,6 @@ void FUN_142b6f2c0()
 }
 }   // namespace f4m_142b6f2c0
 
-// @f4 0x142b6f2d0
-namespace f4m_142b6f2d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459db198;
-void FUN_141b41e60(void *object);
-
-void FUN_142b6f2d0() { FUN_141b41e60(&DAT_1459db198); }
-}   // namespace f4m_142b6f2d0
-
 // @f4 0x142b6f2e0
 namespace f4m_142b6f2e0 {
 struct MemoryPool;
@@ -325,16 +315,6 @@ void FUN_142b6f4f0()
 {
 }
 }   // namespace f4m_142b6f4f0
-
-// @f4 0x142b6f500
-namespace f4m_142b6f500 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459db3d0;
-void FUN_141b41e60(void *object);
-
-void FUN_142b6f500() { FUN_141b41e60(&DAT_1459db3d0); }
-}   // namespace f4m_142b6f500
 
 // @f4 0x142b6f510
 namespace f4m_142b6f510 {
@@ -1156,16 +1136,6 @@ void FUN_142b6fd20()
 {
 }
 }   // namespace f4m_142b6fd20
-
-// @f4 0x142b6fd30
-namespace f4m_142b6fd30 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1459db518;
-void FUN_141b41e60(void *object);
-
-void FUN_142b6fd30() { FUN_141b41e60(&DAT_1459db518); }
-}   // namespace f4m_142b6fd30
 
 // @f4 0x142b6fd40
 namespace f4m_142b6fd40 {

@@ -281,26 +281,6 @@ void FUN_142bff660()
 }
 }   // namespace f4m_142bff660
 
-// @f4 0x142bff6c0
-namespace f4m_142bff6c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1465422b8;
-void FUN_141b41e60(void *object);
-
-void FUN_142bff6c0() { FUN_141b41e60(&DAT_1465422b8); }
-}   // namespace f4m_142bff6c0
-
-// @f4 0x142bff6d0
-namespace f4m_142bff6d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1465422c0;
-void FUN_141b41e60(void *object);
-
-void FUN_142bff6d0() { FUN_141b41e60(&DAT_1465422c0); }
-}   // namespace f4m_142bff6d0
-
 // @f4 0x142bff6e0
 namespace f4m_142bff6e0 {
 struct ArrayState_142bff6e0
@@ -416,16 +396,6 @@ void FUN_142bff850()
 }
 }   // namespace f4m_142bff850
 
-// @f4 0x142bff860
-namespace f4m_142bff860 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146542b10;
-void FUN_141b41e60(void *object);
-
-void FUN_142bff860() { FUN_141b41e60(&DAT_146542b10); }
-}   // namespace f4m_142bff860
-
 // @f4 0x142bff870
 namespace f4m_142bff870 {
 // src: placeholder name FUN_142bff870 (dynamic atexit destructor of an INI setting; PC_PDB_2019 0x142bff870)
@@ -470,36 +440,6 @@ void FUN_142bff960()
     DAT_143851c40.~SettingT<INIPrefSettingCollection>();
 }
 }   // namespace f4m_142bff960
-
-// @f4 0x142bff9b0
-namespace f4m_142bff9b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146542bd8;
-void FUN_141b41e60(void *object);
-
-void FUN_142bff9b0() { FUN_141b41e60(&DAT_146542bd8); }
-}   // namespace f4m_142bff9b0
-
-// @f4 0x142bff9c0
-namespace f4m_142bff9c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146542ba8;
-void FUN_141b41e60(void *object);
-
-void FUN_142bff9c0() { FUN_141b41e60(&DAT_146542ba8); }
-}   // namespace f4m_142bff9c0
-
-// @f4 0x142bff9d0
-namespace f4m_142bff9d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146542bc0;
-void FUN_141b41e60(void *object);
-
-void FUN_142bff9d0() { FUN_141b41e60(&DAT_146542bc0); }
-}   // namespace f4m_142bff9d0
 
 // @f4 0x142bff9e0
 namespace f4m_142bff9e0 {
@@ -981,16 +921,6 @@ void DestroyINISetting_uNumSimSettleSteps_Cloth()
 	FUN_141c91ef0(&DAT_143851fb0);
 }
 }   // namespace f4m_142bffed0
-
-// @f4 0x142bfff10
-namespace f4m_142bfff10 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146543dc0;
-void FUN_141b41e60(void *object);
-
-void FUN_142bfff10() { FUN_141b41e60(&DAT_146543dc0); }
-}   // namespace f4m_142bfff10
 
 // @f4 0x142bfff20
 namespace f4m_142bfff20 {

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142b30000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142b3a010
@@ -28,37 +30,10 @@ void FUN_142b3a010()
 }
 }   // namespace f4m_142b3a010
 
-// @f4 0x142b3a060
-namespace f4m_142b3a060 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594748;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c025b0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b3a060()
-{
-    FUN_141b41d40(&DAT_146594748, "Tweener Stage");
-    FUN_142936bcc(FUN_142c025b0);
-}
-}   // namespace f4m_142b3a060
-
 // @f4 0x142b3a090
 namespace f4m_142b3a090 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594740;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c025c0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementQueryTweenerFixedString()
-{
-    FUN_141b41d40(&DAT_146594740, "IMovementQueryTweener");
-    FUN_142936bcc(FUN_142c025c0);
-}
+// One definition, two functions: its dynamic initializer 0x142b3a090 and its atexit destructor 0x142c025c0.
+BSFixedString DAT_146594740("IMovementQueryTweener");
 }   // namespace f4m_142b3a090
 
 // @f4 0x142b3a0c0
@@ -148,38 +123,6 @@ void FUN_142b3a2c0()
     DAT_146594730 = DAT_146594728;
 }
 }   // namespace f4m_142b3a2c0
-
-// @f4 0x142b3a2e0
-namespace f4m_142b3a2e0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1465947a0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c02640();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b3a2e0()
-{
-    FUN_141b41d40(&DAT_1465947a0, "Fixed Delta Query Tweener State");
-    FUN_142936bcc(FUN_142c02640);
-}
-}   // namespace f4m_142b3a2e0
-
-// @f4 0x142b3a310
-namespace f4m_142b3a310 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594798;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c02650();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b3a310()
-{
-    FUN_141b41d40(&DAT_146594798, "Fixed Delta Set Correction Data");
-    FUN_142936bcc(FUN_142c02650);
-}
-}   // namespace f4m_142b3a310
 
 // @f4 0x142b3a340
 namespace f4m_142b3a340 {
@@ -408,37 +351,10 @@ void FUN_142b3a800()
 }
 }   // namespace f4m_142b3a800
 
-// @f4 0x142b3a820
-namespace f4m_142b3a820 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594840;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c02740();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b3a820()
-{
-    FUN_141b41d40(&DAT_146594840, "Path Manager Stage");
-    FUN_142936bcc(FUN_142c02740);
-}
-}   // namespace f4m_142b3a820
-
 // @f4 0x142b3a850
 namespace f4m_142b3a850 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594838;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c02750();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementQueryPathingStateFixedString()
-{
-    FUN_141b41d40(&DAT_146594838, "IMovementQueryPathingState");
-    FUN_142936bcc(FUN_142c02750);
-}
+// One definition, two functions: its dynamic initializer 0x142b3a850 and its atexit destructor 0x142c02750.
+BSFixedString DAT_146594838("IMovementQueryPathingState");
 }   // namespace f4m_142b3a850
 
 // @f4 0x142b3a880
@@ -516,37 +432,27 @@ void FUN_142b3aa50()
 
 // @f4 0x142b3aa70
 namespace f4m_142b3aa70 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594890;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c027a0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementQueryStateFixedString()
-{
-    FUN_141b41d40(&DAT_146594890, "IMovementQueryState");
-    FUN_142936bcc(FUN_142c027a0);
-}
+// One definition, two functions: its dynamic initializer 0x142b3aa70 and its atexit destructor 0x142c027a0.
+BSFixedString DAT_146594890("IMovementQueryState");
 }   // namespace f4m_142b3aa70
+
+// @f4 0x142b3a060
+namespace f4m_142b3a060 {
+// One definition, two functions: its dynamic initializer 0x142b3a060 and its atexit destructor 0x142c025b0.
+BSFixedString DAT_146594748("Tweener Stage");
+}   // namespace f4m_142b3a060
 
 // @f4 0x142b3aaa0
 namespace f4m_142b3aaa0 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594888;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c027b0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementSetStateFixedString()
-{
-    FUN_141b41d40(&DAT_146594888, "IMovementSetState");
-    FUN_142936bcc(FUN_142c027b0);
-}
+// One definition, two functions: its dynamic initializer 0x142b3aaa0 and its atexit destructor 0x142c027b0.
+BSFixedString DAT_146594888("IMovementSetState");
 }   // namespace f4m_142b3aaa0
+
+// @f4 0x142b3a2e0
+namespace f4m_142b3a2e0 {
+// One definition, two functions: its dynamic initializer 0x142b3a2e0 and its atexit destructor 0x142c02640.
+BSFixedString DAT_1465947a0("Fixed Delta Query Tweener State");
+}   // namespace f4m_142b3a2e0
 
 // @f4 0x142b3aad0
 namespace f4m_142b3aad0 {
@@ -606,37 +512,27 @@ void FUN_142b3ace0()
 
 // @f4 0x142b3ad00
 namespace f4m_142b3ad00 {
-class BSFixedString;
-
-extern BSFixedString DAT_1465948e0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c02820();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementQueryPathFollowingFixedString()
-{
-    FUN_141b41d40(&DAT_1465948e0, "IMovementQueryPathFollowing");
-    FUN_142936bcc(FUN_142c02820);
-}
+// One definition, two functions: its dynamic initializer 0x142b3ad00 and its atexit destructor 0x142c02820.
+BSFixedString DAT_1465948e0("IMovementQueryPathFollowing");
 }   // namespace f4m_142b3ad00
+
+// @f4 0x142b3a310
+namespace f4m_142b3a310 {
+// One definition, two functions: its dynamic initializer 0x142b3a310 and its atexit destructor 0x142c02650.
+BSFixedString DAT_146594798("Fixed Delta Set Correction Data");
+}   // namespace f4m_142b3a310
 
 // @f4 0x142b3ad30
 namespace f4m_142b3ad30 {
-class BSFixedString;
-
-extern BSFixedString DAT_1465948d8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c02830();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementSetPathFollowingFixedString()
-{
-    FUN_141b41d40(&DAT_1465948d8, "IMovementSetPathFollowing");
-    FUN_142936bcc(FUN_142c02830);
-}
+// One definition, two functions: its dynamic initializer 0x142b3ad30 and its atexit destructor 0x142c02830.
+BSFixedString DAT_1465948d8("IMovementSetPathFollowing");
 }   // namespace f4m_142b3ad30
+
+// @f4 0x142b3a820
+namespace f4m_142b3a820 {
+// One definition, two functions: its dynamic initializer 0x142b3a820 and its atexit destructor 0x142c02740.
+BSFixedString DAT_146594840("Path Manager Stage");
+}   // namespace f4m_142b3a820
 
 // @f4 0x142b3ad60
 namespace f4m_142b3ad60 {

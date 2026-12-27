@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142ab0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdint.h>
 #include <cstdlib>
 #include <cstring>
+#include "BSFixedString.h"
 
 // @f4 0x142ab4010
 namespace f4m_142ab4010 {
@@ -399,36 +401,14 @@ void FUN_142ab4370()
 
 // @f4 0x142ab4380
 namespace f4m_142ab4380 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ad6b60;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142be81e0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMWorldFromModelFeedbackGainFixedString()
-{
-    FUN_141b41d40(&DAT_145ad6b60, "m_worldFromModelFeedbackGain");
-    FUN_142936bcc(FUN_142be81e0);
-}
+// One definition, two functions: its dynamic initializer 0x142ab4380 and its atexit destructor 0x142be81e0.
+BSFixedString DAT_145ad6b60("m_worldFromModelFeedbackGain");
 }   // namespace f4m_142ab4380
 
 // @f4 0x142ab43b0
 namespace f4m_142ab43b0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ad6b40;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142be81f0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMAlignWithGroundRotationFixedString()
-{
-    FUN_141b41d40(&DAT_145ad6b40, "m_alignWithGroundRotation");
-    FUN_142936bcc(FUN_142be81f0);
-}
+// One definition, two functions: its dynamic initializer 0x142ab43b0 and its atexit destructor 0x142be81f0.
+BSFixedString DAT_145ad6b40("m_alignWithGroundRotation");
 }   // namespace f4m_142ab43b0
 
 // @f4 0x142ab43e0
@@ -465,19 +445,8 @@ void InitINISetting_bFootIKFeedback_Animation()
 
 // @f4 0x142ab4440
 namespace f4m_142ab4440 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ad6b48;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142be8240();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMErrorOutTranslationFixedString()
-{
-    FUN_141b41d40(&DAT_145ad6b48, "m_errorOutTranslation");
-    FUN_142936bcc(FUN_142be8240);
-}
+// One definition, two functions: its dynamic initializer 0x142ab4440 and its atexit destructor 0x142be8240.
+BSFixedString DAT_145ad6b48("m_errorOutTranslation");
 }   // namespace f4m_142ab4440
 
 // @f4 0x142ab4470
@@ -527,36 +496,14 @@ void FUN_142ab44d0()
 
 // @f4 0x142ab44f0
 namespace f4m_142ab44f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ad6b58;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142be8250();
-
-// src: The initializer's string literal supplies the name.
-void InitializeFikFootplantedgainFixedString()
-{
-    FUN_141b41d40(&DAT_145ad6b58, "fik_footplantedgain");
-    FUN_142936bcc(FUN_142be8250);
-}
+// One definition, two functions: its dynamic initializer 0x142ab44f0 and its atexit destructor 0x142be8250.
+BSFixedString DAT_145ad6b58("fik_footplantedgain");
 }   // namespace f4m_142ab44f0
 
 // @f4 0x142ab4520
 namespace f4m_142ab4520 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ad6b50;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142be8260();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBHumanoidFootIKDisableFixedString()
-{
-    FUN_141b41d40(&DAT_145ad6b50, "bHumanoidFootIKDisable");
-    FUN_142936bcc(FUN_142be8260);
-}
+// One definition, two functions: its dynamic initializer 0x142ab4520 and its atexit destructor 0x142be8260.
+BSFixedString DAT_145ad6b50("bHumanoidFootIKDisable");
 }   // namespace f4m_142ab4520
 
 // @f4 0x142ab4550

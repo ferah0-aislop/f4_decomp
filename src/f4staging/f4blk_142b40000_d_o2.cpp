@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142b40000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x142b4d010
 namespace f4m_142b4d010 {
@@ -177,19 +179,8 @@ int FUN_142b4d2d0()
 
 // @f4 0x142b4d380
 namespace f4m_142b4d380 {
-class BSFixedString;
-
-extern BSFixedString DAT_1467326f8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c0a540();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBSDynamicObjectQueryManagerFixedString()
-{
-    FUN_141b41d40(&DAT_1467326f8, "BSDynamicObjectQueryManager");
-    FUN_142936bcc(FUN_142c0a540);
-}
+// One definition, two functions: its dynamic initializer 0x142b4d380 and its atexit destructor 0x142c0a540.
+BSFixedString DAT_1467326f8("BSDynamicObjectQueryManager");
 }   // namespace f4m_142b4d380
 
 // @f4 0x142b4d3b0

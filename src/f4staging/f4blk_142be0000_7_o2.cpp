@@ -326,16 +326,6 @@ void DestroyINISetting_fRotationSpeedDeltaSmoothedMaxSpeed_Animation()
 }
 }   // namespace f4m_142be72a0
 
-// @f4 0x142be72e0
-namespace f4m_142be72e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145ad49d0;
-void FUN_141b41e60(void *object);
-
-void FUN_142be72e0() { FUN_141b41e60(&DAT_145ad49d0); }
-}   // namespace f4m_142be72e0
-
 // @f4 0x142be72f0
 namespace f4m_142be72f0 {
 // Same code as 0x142a62da0 (matched). Original name unknown.
@@ -384,16 +374,6 @@ void FUN_140173ae0(void *object);
 
 void FUN_142be73e0() { FUN_140173ae0(&DAT_14379b838); }
 }   // namespace f4m_142be73e0
-
-// @f4 0x142be73f0
-namespace f4m_142be73f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145ad6248;
-void FUN_141b41e60(void *object);
-
-void FUN_142be73f0() { FUN_141b41e60(&DAT_145ad6248); }
-}   // namespace f4m_142be73f0
 
 // @f4 0x142be7400
 namespace f4m_142be7400 {

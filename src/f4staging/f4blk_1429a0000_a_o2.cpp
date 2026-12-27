@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1429a0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1429aa040
@@ -93,81 +95,21 @@ void FUN_1429aa120()
 
 // @f4 0x1429aa1a0
 namespace f4m_1429aa1a0 {
-struct BSFixedString;
-extern BSFixedString DAT_1458d30c8;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142b56de0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int FUN_1429aa1a0()
-{
-    FUN_141b41d40(&DAT_1458d30c8, "ScriptObject");
-    return FUN_142936bcc(FUN_142b56de0);
-}
+// One definition, two functions: its dynamic initializer 0x1429aa1a0 and its atexit destructor 0x142b56de0.
+BSFixedString DAT_1458d30c8("ScriptObject");
 }   // namespace f4m_1429aa1a0
-
-// @f4 0x1429aa230
-namespace f4m_1429aa230 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1458d30a8[];
-void FUN_141b41d40(void*, void*);
-void FUN_142936bcc(void (*)());
-void FUN_142b56e30();
-
-void FUN_1429aa230()
-{
-    FUN_141b41d40(DAT_1458d30a8, DAT_142c4bb83);
-    FUN_142936bcc(FUN_142b56e30);
-}
-}   // namespace f4m_1429aa230
 
 // @f4 0x1429aa440
 namespace f4m_1429aa440 {
-struct BSFixedString;
-extern BSFixedString DAT_1458d30c0;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142b56f80();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "self" string and schedules its release.  src: STRING "self"
-int FUN_1429aa440()
-{
-    FUN_141b41d40(&DAT_1458d30c0, "self");
-    return FUN_142936bcc(FUN_142b56f80);
-}
+// One definition, two functions: its dynamic initializer 0x1429aa440 and its atexit destructor 0x142b56f80.
+BSFixedString DAT_1458d30c0("self");
 }   // namespace f4m_1429aa440
 
 // @f4 0x1429aa470
 namespace f4m_1429aa470 {
-struct BSFixedString;
-extern BSFixedString DAT_1458d30b8;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142b56f90();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int FUN_1429aa470()
-{
-    FUN_141b41d40(&DAT_1458d30b8, "::State");
-    return FUN_142936bcc(FUN_142b56f90);
-}
+// One definition, two functions: its dynamic initializer 0x1429aa470 and its atexit destructor 0x142b56f90.
+BSFixedString DAT_1458d30b8("::State");
 }   // namespace f4m_1429aa470
-
-// @f4 0x1429aa4a0
-namespace f4m_1429aa4a0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1458d30b0[];
-void FUN_141b41d40(void*, void*);
-void FUN_142936bcc(void (*)());
-void FUN_142b56fa0();
-
-void FUN_1429aa4a0()
-{
-    FUN_141b41d40(DAT_1458d30b0, DAT_142c4bb83);
-    FUN_142936bcc(FUN_142b56fa0);
-}
-}   // namespace f4m_1429aa4a0
 
 // @f4 0x1429aa4d0
 namespace f4m_1429aa4d0 {
@@ -1068,34 +1010,14 @@ void* FUN_1429aae20(void) {
 
 // @f4 0x1429aae30
 namespace f4m_1429aae30 {
-struct BSFixedString;
-extern BSFixedString DAT_1458d3508;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142b573d0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "Close" string and schedules its release.  src: STRING "Close"
-int FUN_1429aae30()
-{
-    FUN_141b41d40(&DAT_1458d3508, "Close");
-    return FUN_142936bcc(FUN_142b573d0);
-}
+// One definition, two functions: its dynamic initializer 0x1429aae30 and its atexit destructor 0x142b573d0.
+BSFixedString DAT_1458d3508("Close");
 }   // namespace f4m_1429aae30
 
 // @f4 0x1429aaef0
 namespace f4m_1429aaef0 {
-struct BSFixedString;
-extern BSFixedString DAT_1458d3500;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142b57490();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "Open" string and schedules its release.  src: STRING "Open"
-int FUN_1429aaef0()
-{
-    FUN_141b41d40(&DAT_1458d3500, "Open");
-    return FUN_142936bcc(FUN_142b57490);
-}
+// One definition, two functions: its dynamic initializer 0x1429aaef0 and its atexit destructor 0x142b57490.
+BSFixedString DAT_1458d3500("Open");
 }   // namespace f4m_1429aaef0
 
 // @f4 0x1429aaf20
@@ -1149,19 +1071,21 @@ void FUN_1429aaf80()
 
 // @f4 0x1429aaf90
 namespace f4m_1429aaf90 {
-struct BSFixedString;
-extern BSFixedString DAT_1458d3510;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142b574a0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "OpenClose" string and schedules its release.  src: STRING "OpenClose"
-int FUN_1429aaf90()
-{
-    FUN_141b41d40(&DAT_1458d3510, "OpenClose");
-    return FUN_142936bcc(FUN_142b574a0);
-}
+// One definition, two functions: its dynamic initializer 0x1429aaf90 and its atexit destructor 0x142b574a0.
+BSFixedString DAT_1458d3510("OpenClose");
 }   // namespace f4m_1429aaf90
+
+// @f4 0x1429aa230
+namespace f4m_1429aa230 {
+// One definition, two functions: its dynamic initializer 0x1429aa230 and its atexit destructor 0x142b56e30.
+BSFixedString DAT_1458d30a8("");
+}   // namespace f4m_1429aa230
+
+// @f4 0x1429aa4a0
+namespace f4m_1429aa4a0 {
+// One definition, two functions: its dynamic initializer 0x1429aa4a0 and its atexit destructor 0x142b56fa0.
+BSFixedString DAT_1458d30b0("");
+}   // namespace f4m_1429aa4a0
 
 // @f4 0x1429aafc0
 namespace f4m_1429aafc0 {

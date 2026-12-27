@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142ae0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <string.h>
 #include <windows.h>
+#include "BSFixedString.h"
 
 // @f4 0x142aec0a0
 namespace f4m_142aec0a0 {
@@ -484,52 +486,20 @@ void FUN_142aec690()  // src: PDB 1.10.155
 
 // @f4 0x142aec770
 namespace f4m_142aec770 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b59760;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfd130();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIsBusyFixedString()
-{
-    FUN_141b41d40(&DAT_145b59760, "IsBusy");
-    FUN_142936bcc(FUN_142bfd130);
-}
+// One definition, two functions: its dynamic initializer 0x142aec770 and its atexit destructor 0x142bfd130.
+BSFixedString DAT_145b59760("IsBusy");
 }   // namespace f4m_142aec770
 
 // @f4 0x142aec7a0
 namespace f4m_142aec7a0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b59768;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfd140();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMachineTypeFixedString()
-{
-    FUN_141b41d40(&DAT_145b59768, "MachineType");
-    FUN_142936bcc(FUN_142bfd140);
-}
+// One definition, two functions: its dynamic initializer 0x142aec7a0 and its atexit destructor 0x142bfd140.
+BSFixedString DAT_145b59768("MachineType");
 }   // namespace f4m_142aec7a0
 
 // @f4 0x142aec7d0
 namespace f4m_142aec7d0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b597f0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bfd150();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142aec7d0()
-{
-    FUN_141b41d40(&DAT_145b597f0, "unnamed");
-    FUN_142936bcc(FUN_142bfd150);
-}
+// One definition, two functions: its dynamic initializer 0x142aec7d0 and its atexit destructor 0x142bfd150.
+BSFixedString DAT_145b597f0("unnamed");
 }   // namespace f4m_142aec7d0
 
 // @f4 0x142aec850

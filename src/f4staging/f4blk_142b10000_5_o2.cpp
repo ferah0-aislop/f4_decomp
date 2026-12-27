@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142b10000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x142b15000
 namespace f4m_142b15000 {
@@ -241,50 +243,20 @@ void FUN_142b15400()
 
 // @f4 0x142b15410
 namespace f4m_142b15410 {
-class BSFixedString;
-
-extern BSFixedString DAT_146577ed8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c011f0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b15410()
-{
-    FUN_141b41d40(&DAT_146577ed8, "onCodeObjDestruction");
-    FUN_142936bcc(FUN_142c011f0);
-}
+// One definition, two functions: its dynamic initializer 0x142b15410 and its atexit destructor 0x142c011f0.
+BSFixedString DAT_146577ed8("onCodeObjDestruction");
 }   // namespace f4m_142b15410
 
 // @f4 0x142b15440
 namespace f4m_142b15440 {
-class BSFixedString;
-
-extern BSFixedString DAT_146577ec8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c01200();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b15440()
-{
-    FUN_141b41d40(&DAT_146577ec8, "BGSCodeObj");
-    FUN_142936bcc(FUN_142c01200);
-}
+// One definition, two functions: its dynamic initializer 0x142b15440 and its atexit destructor 0x142c01200.
+BSFixedString DAT_146577ec8("BGSCodeObj");
 }   // namespace f4m_142b15440
 
 // @f4 0x142b15470
 namespace f4m_142b15470 {
-class BSFixedString;
-
-extern BSFixedString DAT_146577ed0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c01210();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b15470()
-{
-    FUN_141b41d40(&DAT_146577ed0, "onCodeObjCreate");
-    FUN_142936bcc(FUN_142c01210);
-}
+// One definition, two functions: its dynamic initializer 0x142b15470 and its atexit destructor 0x142c01210.
+BSFixedString DAT_146577ed0("onCodeObjCreate");
 }   // namespace f4m_142b15470
 
 // @f4 0x142b15b50

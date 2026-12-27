@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142b10000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x142b14060
 namespace f4m_142b14060 {
@@ -478,66 +480,26 @@ void FUN_142b149b0()
 
 // @f4 0x142b149e0
 namespace f4m_142b149e0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1465772c0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c00a20();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b149e0()
-{
-    FUN_141b41d40(&DAT_1465772c0, "P-CCStabilityBack");
-    FUN_142936bcc(FUN_142c00a20);
-}
+// One definition, two functions: its dynamic initializer 0x142b149e0 and its atexit destructor 0x142c00a20.
+BSFixedString DAT_1465772c0("P-CCStabilityBack");
 }   // namespace f4m_142b149e0
 
 // @f4 0x142b14a10
 namespace f4m_142b14a10 {
-class BSFixedString;
-
-extern BSFixedString DAT_1465772b8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c00a30();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b14a10()
-{
-    FUN_141b41d40(&DAT_1465772b8, "P-CCStabilityFront");
-    FUN_142936bcc(FUN_142c00a30);
-}
+// One definition, two functions: its dynamic initializer 0x142b14a10 and its atexit destructor 0x142c00a30.
+BSFixedString DAT_1465772b8("P-CCStabilityFront");
 }   // namespace f4m_142b14a10
 
 // @f4 0x142b14a40
 namespace f4m_142b14a40 {
-class BSFixedString;
-
-extern BSFixedString DAT_1465772c8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c00a40();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b14a40()
-{
-    FUN_141b41d40(&DAT_1465772c8, "P-CCStabilityLeft");
-    FUN_142936bcc(FUN_142c00a40);
-}
+// One definition, two functions: its dynamic initializer 0x142b14a40 and its atexit destructor 0x142c00a40.
+BSFixedString DAT_1465772c8("P-CCStabilityLeft");
 }   // namespace f4m_142b14a40
 
 // @f4 0x142b14a70
 namespace f4m_142b14a70 {
-class BSFixedString;
-
-extern BSFixedString DAT_1465772d0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c00a50();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b14a70()
-{
-    FUN_141b41d40(&DAT_1465772d0, "P-CCStabilityRight");
-    FUN_142936bcc(FUN_142c00a50);
-}
+// One definition, two functions: its dynamic initializer 0x142b14a70 and its atexit destructor 0x142c00a50.
+BSFixedString DAT_1465772d0("P-CCStabilityRight");
 }   // namespace f4m_142b14a70
 
 // @f4 0x142b14aa0
@@ -803,18 +765,8 @@ void FUN_142b14da0()
 
 // @f4 0x142b14dd0
 namespace f4m_142b14dd0 {
-class BSFixedString;
-
-extern BSFixedString DAT_146577398;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c00aa0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b14dd0()
-{
-    FUN_141b41d40(&DAT_146577398, "bhkThreadMemorySource");
-    FUN_142936bcc(FUN_142c00aa0);
-}
+// One definition, two functions: its dynamic initializer 0x142b14dd0 and its atexit destructor 0x142c00aa0.
+BSFixedString DAT_146577398("bhkThreadMemorySource");
 }   // namespace f4m_142b14dd0
 
 // @f4 0x142b14e00

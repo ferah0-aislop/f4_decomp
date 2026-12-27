@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142a60000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x142a6c020
 namespace f4m_142a6c020 {
@@ -269,50 +271,20 @@ void FUN_142a6c3e0()
 
 // @f4 0x142a6c3f0
 namespace f4m_142a6c3f0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a587f8;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142bc2820();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "FootIKEnable" string and schedules its release.  src: STRING "FootIKEnable"
-int FUN_142a6c3f0()
-{
-    FUN_141b41d40(&DAT_145a587f8, "FootIKEnable");
-    return FUN_142936bcc(FUN_142bc2820);
-}
+// One definition, two functions: its dynamic initializer 0x142a6c3f0 and its atexit destructor 0x142bc2820.
+BSFixedString DAT_145a587f8("FootIKEnable");
 }   // namespace f4m_142a6c3f0
 
 // @f4 0x142a6c420
 namespace f4m_142a6c420 {
-struct BSFixedString;
-extern BSFixedString DAT_145a587f0;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142bc2830();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "bIsSynced" string and schedules its release.  src: STRING "bIsSynced"
-int FUN_142a6c420()
-{
-    FUN_141b41d40(&DAT_145a587f0, "bIsSynced");
-    return FUN_142936bcc(FUN_142bc2830);
-}
+// One definition, two functions: its dynamic initializer 0x142a6c420 and its atexit destructor 0x142bc2830.
+BSFixedString DAT_145a587f0("bIsSynced");
 }   // namespace f4m_142a6c420
 
 // @f4 0x142a6c450
 namespace f4m_142a6c450 {
-struct BSFixedString;
-extern BSFixedString DAT_145a58800;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142bc2840();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "bLegCastResults" string and schedules its release.  src: STRING "bLegCastResults"
-int FUN_142a6c450()
-{
-    FUN_141b41d40(&DAT_145a58800, "bLegCastResults");
-    return FUN_142936bcc(FUN_142bc2840);
-}
+// One definition, two functions: its dynamic initializer 0x142a6c450 and its atexit destructor 0x142bc2840.
+BSFixedString DAT_145a58800("bLegCastResults");
 }   // namespace f4m_142a6c450
 
 // @f4 0x142a6c480
@@ -982,18 +954,8 @@ void FUN_142a6cb10()
 
 // @f4 0x142a6cb20
 namespace f4m_142a6cb20 {
-struct BSFixedString;
-extern BSFixedString DAT_145a58960;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142bc2bb0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "UncullBone" string and schedules its release.  src: STRING "UncullBone"
-int FUN_142a6cb20()
-{
-    FUN_141b41d40(&DAT_145a58960, "UncullBone");
-    return FUN_142936bcc(FUN_142bc2bb0);
-}
+// One definition, two functions: its dynamic initializer 0x142a6cb20 and its atexit destructor 0x142bc2bb0.
+BSFixedString DAT_145a58960("UncullBone");
 }   // namespace f4m_142a6cb20
 
 // @f4 0x142a6cbd0

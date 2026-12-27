@@ -174,16 +174,6 @@ extern "C" void FUN_142be92e0()
 }
 }   // namespace f4m_142be92e0
 
-// @f4 0x142be9330
-namespace f4m_142be9330 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145ad7048;
-void FUN_141b41e60(void *object);
-
-void FUN_142be9330() { FUN_141b41e60(&DAT_145ad7048); }
-}   // namespace f4m_142be9330
-
 // @f4 0x142be9b00
 namespace f4m_142be9b00 {
 struct ElementArray {

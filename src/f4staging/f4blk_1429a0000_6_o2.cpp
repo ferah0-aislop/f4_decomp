@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1429a0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1429a6010
 namespace f4m_1429a6010 {
@@ -274,18 +276,8 @@ void FUN_1429a6290()
 
 // @f4 0x1429a62b0
 namespace f4m_1429a62b0 {
-struct BSFixedString;
-extern BSFixedString DAT_1458d0708;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142b545d0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "DestructionNode" string and schedules its release.  src: STRING "DestructionNode"
-int FUN_1429a62b0()
-{
-    FUN_141b41d40(&DAT_1458d0708, "DestructionNode");
-    return FUN_142936bcc(FUN_142b545d0);
-}
+// One definition, two functions: its dynamic initializer 0x1429a62b0 and its atexit destructor 0x142b545d0.
+BSFixedString DAT_1458d0708("DestructionNode");
 }   // namespace f4m_1429a62b0
 
 // @f4 0x1429a62e0

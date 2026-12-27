@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1429a0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1429ab0b0
@@ -50,66 +52,26 @@ void FUN_1429ab110()
 
 // @f4 0x1429ab130
 namespace f4m_1429ab130 {
-struct BSFixedString;
-extern BSFixedString DAT_1458d3520;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142b57540();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "IsOn" string and schedules its release.  src: STRING "IsOn"
-int FUN_1429ab130()
-{
-    FUN_141b41d40(&DAT_1458d3520, "IsOn");
-    return FUN_142936bcc(FUN_142b57540);
-}
+// One definition, two functions: its dynamic initializer 0x1429ab130 and its atexit destructor 0x142b57540.
+BSFixedString DAT_1458d3520("IsOn");
 }   // namespace f4m_1429ab130
 
 // @f4 0x1429ab160
 namespace f4m_1429ab160 {
-struct BSFixedString;
-extern BSFixedString DAT_1458d3518;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142b57550();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "IsOff" string and schedules its release.  src: STRING "IsOff"
-int FUN_1429ab160()
-{
-    FUN_141b41d40(&DAT_1458d3518, "IsOff");
-    return FUN_142936bcc(FUN_142b57550);
-}
+// One definition, two functions: its dynamic initializer 0x1429ab160 and its atexit destructor 0x142b57550.
+BSFixedString DAT_1458d3518("IsOff");
 }   // namespace f4m_1429ab160
 
 // @f4 0x1429ab190
 namespace f4m_1429ab190 {
-struct BSFixedString;
-extern BSFixedString DAT_1458d3548;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142b57560();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "TurnOn" string and schedules its release.  src: STRING "TurnOn"
-int FUN_1429ab190()
-{
-    FUN_141b41d40(&DAT_1458d3548, "TurnOn");
-    return FUN_142936bcc(FUN_142b57560);
-}
+// One definition, two functions: its dynamic initializer 0x1429ab190 and its atexit destructor 0x142b57560.
+BSFixedString DAT_1458d3548("TurnOn");
 }   // namespace f4m_1429ab190
 
 // @f4 0x1429ab1c0
 namespace f4m_1429ab1c0 {
-struct BSFixedString;
-extern BSFixedString DAT_1458d3540;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142b57570();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "TurnOff" string and schedules its release.  src: STRING "TurnOff"
-int FUN_1429ab1c0()
-{
-    FUN_141b41d40(&DAT_1458d3540, "TurnOff");
-    return FUN_142936bcc(FUN_142b57570);
-}
+// One definition, two functions: its dynamic initializer 0x1429ab1c0 and its atexit destructor 0x142b57570.
+BSFixedString DAT_1458d3540("TurnOff");
 }   // namespace f4m_1429ab1c0
 
 // @f4 0x1429ab1f0

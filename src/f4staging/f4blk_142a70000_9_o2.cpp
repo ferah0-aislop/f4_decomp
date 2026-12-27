@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142a70000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x142a79000
 namespace f4m_142a79000 {
@@ -44,341 +46,125 @@ void FUN_142a79050()
 }
 }   // namespace f4m_142a79050
 
+// @f4 0x142a79280
+namespace f4m_142a79280 {
+// One definition, two functions: its dynamic initializer 0x142a79280 and its atexit destructor 0x142bc8550.
+BSFixedString DAT_145a60bd8("HDT_QUEST_FAILED");
+}   // namespace f4m_142a79280
+
 // @f4 0x142a79080
 namespace f4m_142a79080 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60c38;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc84a0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtFlashMeterFixedString()
-{
-    FUN_141b41d40(&DAT_145a60c38, "HDT_FLASH_METER");
-    FUN_142936bcc(FUN_142bc84a0);
-}
+// One definition, two functions: its dynamic initializer 0x142a79080 and its atexit destructor 0x142bc84a0.
+BSFixedString DAT_145a60c38("HDT_FLASH_METER");
 }   // namespace f4m_142a79080
 
 // @f4 0x142a790b0
 namespace f4m_142a790b0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60c28;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc84b0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtHideMeterFixedString()
-{
-    FUN_141b41d40(&DAT_145a60c28, "HDT_HIDE_METER");
-    FUN_142936bcc(FUN_142bc84b0);
-}
+// One definition, two functions: its dynamic initializer 0x142a790b0 and its atexit destructor 0x142bc84b0.
+BSFixedString DAT_145a60c28("HDT_HIDE_METER");
 }   // namespace f4m_142a790b0
 
 // @f4 0x142a790e0
 namespace f4m_142a790e0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60c58;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc84c0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtHideStealthMeterFixedString()
-{
-    FUN_141b41d40(&DAT_145a60c58, "HDT_HIDE_STEALTH_METER");
-    FUN_142936bcc(FUN_142bc84c0);
-}
+// One definition, two functions: its dynamic initializer 0x142a790e0 and its atexit destructor 0x142bc84c0.
+BSFixedString DAT_145a60c58("HDT_HIDE_STEALTH_METER");
 }   // namespace f4m_142a790e0
 
 // @f4 0x142a79110
 namespace f4m_142a79110 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60c08;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc84d0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtHideSubtitleFixedString()
-{
-    FUN_141b41d40(&DAT_145a60c08, "HDT_HIDE_SUBTITLE");
-    FUN_142936bcc(FUN_142bc84d0);
-}
+// One definition, two functions: its dynamic initializer 0x142a79110 and its atexit destructor 0x142bc84d0.
+BSFixedString DAT_145a60c08("HDT_HIDE_SUBTITLE");
 }   // namespace f4m_142a79110
-
-// @f4 0x142a79140
-namespace f4m_142a79140 {
-extern unsigned char DAT_145a60bc0[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bc84e0();
-
-void FUN_142a79140()
-{
-    FUN_141b41ca0(DAT_145a60bc0);
-    FUN_142936bcc(FUN_142bc84e0);
-}
-}   // namespace f4m_142a79140
 
 // @f4 0x142a79160
 namespace f4m_142a79160 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60c40;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc84f0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtLocationDiscoveredFixedString()
-{
-    FUN_141b41d40(&DAT_145a60c40, "HDT_LOCATION_DISCOVERED");
-    FUN_142936bcc(FUN_142bc84f0);
-}
+// One definition, two functions: its dynamic initializer 0x142a79160 and its atexit destructor 0x142bc84f0.
+BSFixedString DAT_145a60c40("HDT_LOCATION_DISCOVERED");
 }   // namespace f4m_142a79160
 
 // @f4 0x142a79190
 namespace f4m_142a79190 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60be0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc8500();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtObjectiveAddedFixedString()
-{
-    FUN_141b41d40(&DAT_145a60be0, "HDT_OBJECTIVE_ADDED");
-    FUN_142936bcc(FUN_142bc8500);
-}
+// One definition, two functions: its dynamic initializer 0x142a79190 and its atexit destructor 0x142bc8500.
+BSFixedString DAT_145a60be0("HDT_OBJECTIVE_ADDED");
 }   // namespace f4m_142a79190
 
 // @f4 0x142a791c0
 namespace f4m_142a791c0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60be8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc8510();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtObjectiveCompletedFixedString()
-{
-    FUN_141b41d40(&DAT_145a60be8, "HDT_OBJECTIVE_COMPLETED");
-    FUN_142936bcc(FUN_142bc8510);
-}
+// One definition, two functions: its dynamic initializer 0x142a791c0 and its atexit destructor 0x142bc8510.
+BSFixedString DAT_145a60be8("HDT_OBJECTIVE_COMPLETED");
 }   // namespace f4m_142a791c0
 
 // @f4 0x142a791f0
 namespace f4m_142a791f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60bf0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc8520();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtObjectiveFailedFixedString()
-{
-    FUN_141b41d40(&DAT_145a60bf0, "HDT_OBJECTIVE_FAILED");
-    FUN_142936bcc(FUN_142bc8520);
-}
+// One definition, two functions: its dynamic initializer 0x142a791f0 and its atexit destructor 0x142bc8520.
+BSFixedString DAT_145a60bf0("HDT_OBJECTIVE_FAILED");
 }   // namespace f4m_142a791f0
 
 // @f4 0x142a79220
 namespace f4m_142a79220 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60bc8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc8530();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtQuestAddedFixedString()
-{
-    FUN_141b41d40(&DAT_145a60bc8, "HDT_QUEST_ADDED");
-    FUN_142936bcc(FUN_142bc8530);
-}
+// One definition, two functions: its dynamic initializer 0x142a79220 and its atexit destructor 0x142bc8530.
+BSFixedString DAT_145a60bc8("HDT_QUEST_ADDED");
 }   // namespace f4m_142a79220
 
 // @f4 0x142a79250
 namespace f4m_142a79250 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60bd0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc8540();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtQuestCompletedFixedString()
-{
-    FUN_141b41d40(&DAT_145a60bd0, "HDT_QUEST_COMPLETED");
-    FUN_142936bcc(FUN_142bc8540);
-}
+// One definition, two functions: its dynamic initializer 0x142a79250 and its atexit destructor 0x142bc8540.
+BSFixedString DAT_145a60bd0("HDT_QUEST_COMPLETED");
 }   // namespace f4m_142a79250
-
-// @f4 0x142a79280
-namespace f4m_142a79280 {
-struct FixedString { const char* text; };
-extern FixedString DAT_145a60bd8;
-void FUN_141b41d40(FixedString* string, const char* text);
-
-void FUN_142bc8550();
-int FUN_142936bcc(void (*cleanup)());
-
-int FUN_142a79280()
-{
-    FUN_141b41d40(&DAT_145a60bd8, "HDT_QUEST_FAILED");
-    return FUN_142936bcc(FUN_142bc8550);
-}
-}   // namespace f4m_142a79280
 
 // @f4 0x142a792b0
 namespace f4m_142a792b0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60c30;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc8560();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtRefreshMetersFixedString()
-{
-    FUN_141b41d40(&DAT_145a60c30, "HDT_REFRESH_METERS");
-    FUN_142936bcc(FUN_142bc8560);
-}
+// One definition, two functions: its dynamic initializer 0x142a792b0 and its atexit destructor 0x142bc8560.
+BSFixedString DAT_145a60c30("HDT_REFRESH_METERS");
 }   // namespace f4m_142a792b0
 
 // @f4 0x142a792e0
 namespace f4m_142a792e0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60c20;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc8570();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtSetForceShowMeterFixedString()
-{
-    FUN_141b41d40(&DAT_145a60c20, "HDT_SET_FORCE_SHOW_METER");
-    FUN_142936bcc(FUN_142bc8570);
-}
+// One definition, two functions: its dynamic initializer 0x142a792e0 and its atexit destructor 0x142bc8570.
+BSFixedString DAT_145a60c20("HDT_SET_FORCE_SHOW_METER");
 }   // namespace f4m_142a792e0
 
 // @f4 0x142a79310
 namespace f4m_142a79310 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60bf8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc8580();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtSetModeFixedString()
-{
-    FUN_141b41d40(&DAT_145a60bf8, "HDT_SET_MODE");
-    FUN_142936bcc(FUN_142bc8580);
-}
+// One definition, two functions: its dynamic initializer 0x142a79310 and its atexit destructor 0x142bc8580.
+BSFixedString DAT_145a60bf8("HDT_SET_MODE");
 }   // namespace f4m_142a79310
 
 // @f4 0x142a79340
 namespace f4m_142a79340 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60c18;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc8590();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtShowHitMarkerFixedString()
-{
-    FUN_141b41d40(&DAT_145a60c18, "HDT_SHOW_HIT_MARKER");
-    FUN_142936bcc(FUN_142bc8590);
-}
+// One definition, two functions: its dynamic initializer 0x142a79340 and its atexit destructor 0x142bc8590.
+BSFixedString DAT_145a60c18("HDT_SHOW_HIT_MARKER");
 }   // namespace f4m_142a79340
 
 // @f4 0x142a79370
 namespace f4m_142a79370 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60c48;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc85a0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtShowLocationFixedString()
-{
-    FUN_141b41d40(&DAT_145a60c48, "HDT_SHOW_LOCATION");
-    FUN_142936bcc(FUN_142bc85a0);
-}
+// One definition, two functions: its dynamic initializer 0x142a79370 and its atexit destructor 0x142bc85a0.
+BSFixedString DAT_145a60c48("HDT_SHOW_LOCATION");
 }   // namespace f4m_142a79370
 
 // @f4 0x142a793a0
 namespace f4m_142a793a0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60c50;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc85b0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtShowStealthMeterFixedString()
-{
-    FUN_141b41d40(&DAT_145a60c50, "HDT_SHOW_STEALTH_METER");
-    FUN_142936bcc(FUN_142bc85b0);
-}
+// One definition, two functions: its dynamic initializer 0x142a793a0 and its atexit destructor 0x142bc85b0.
+BSFixedString DAT_145a60c50("HDT_SHOW_STEALTH_METER");
 }   // namespace f4m_142a793a0
 
 // @f4 0x142a793d0
 namespace f4m_142a793d0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60c00;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc85c0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtShowSubtitleFixedString()
-{
-    FUN_141b41d40(&DAT_145a60c00, "HDT_SHOW_SUBTITLE");
-    FUN_142936bcc(FUN_142bc85c0);
-}
+// One definition, two functions: its dynamic initializer 0x142a793d0 and its atexit destructor 0x142bc85c0.
+BSFixedString DAT_145a60c00("HDT_SHOW_SUBTITLE");
 }   // namespace f4m_142a793d0
 
 // @f4 0x142a79400
 namespace f4m_142a79400 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a60c10;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bc85d0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHdtUpdateHudOpacityFixedString()
-{
-    FUN_141b41d40(&DAT_145a60c10, "HDT_UPDATE_HUD_OPACITY");
-    FUN_142936bcc(FUN_142bc85d0);
-}
+// One definition, two functions: its dynamic initializer 0x142a79400 and its atexit destructor 0x142bc85d0.
+BSFixedString DAT_145a60c10("HDT_UPDATE_HUD_OPACITY");
 }   // namespace f4m_142a79400
+
+// @f4 0x142a79140
+namespace f4m_142a79140 {
+// One definition, two functions: its dynamic initializer 0x142a79140 and its atexit destructor 0x142bc84e0.
+BSFixedString DAT_145a60bc0;
+}   // namespace f4m_142a79140
 
 // @f4 0x142a794f0
 namespace f4m_142a794f0 {

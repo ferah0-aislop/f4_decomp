@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142ab0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142ab8000
 namespace f4m_142ab8000 {
@@ -273,34 +275,14 @@ void FUN_142ab8230()
 
 // @f4 0x142ab8240
 namespace f4m_142ab8240 {
-struct GlobalObject;
-extern GlobalObject DAT_1438cd008;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bea240();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142ab8240()
-{
-    FUN_141b41ca0(&DAT_1438cd008);
-    return FUN_142936bcc(FUN_142bea240);
-}
+// One definition, two functions: its dynamic initializer 0x142ab8240 and its atexit destructor 0x142bea240.
+BSFixedString DAT_1438cd008;
 }   // namespace f4m_142ab8240
 
 // @f4 0x142ab8260
 namespace f4m_142ab8260 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd050;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bea250();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142ab8260()
-{
-    FUN_141b41ca0(&DAT_1458cd050);
-    return FUN_142936bcc(FUN_142bea250);
-}
+// One definition, two functions: its dynamic initializer 0x142ab8260 and its atexit destructor 0x142bea250.
+BSFixedString DAT_1458cd050;
 }   // namespace f4m_142ab8260
 
 // @f4 0x142ab8280

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142b30000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142b3d0a0
@@ -38,19 +40,8 @@ void FUN_142b3d0e0()
 
 // @f4 0x142b3d100
 namespace f4m_142b3d100 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594cd0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c03440();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementQueryFlightFixedString()
-{
-    FUN_141b41d40(&DAT_146594cd0, "IMovementQueryFlight");
-    FUN_142936bcc(FUN_142c03440);
-}
+// One definition, two functions: its dynamic initializer 0x142b3d100 and its atexit destructor 0x142c03440.
+BSFixedString DAT_146594cd0("IMovementQueryFlight");
 }   // namespace f4m_142b3d100
 
 // @f4 0x142b3d130
@@ -190,18 +181,8 @@ void FUN_142b3d7e0()
 
 // @f4 0x142b3d800
 namespace f4m_142b3d800 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594d48;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c03650();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b3d800()
-{
-    FUN_141b41d40(&DAT_146594d48, "IMovementQueryActorAvoidance");
-    FUN_142936bcc(FUN_142c03650);
-}
+// One definition, two functions: its dynamic initializer 0x142b3d800 and its atexit destructor 0x142c03650.
+BSFixedString DAT_146594d48("IMovementQueryActorAvoidance");
 }   // namespace f4m_142b3d800
 
 // @f4 0x142b3d830

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1429c0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1429cc000
@@ -450,50 +452,6 @@ void FUN_1429cc720()
 }
 }   // namespace f4m_1429cc720
 
-// @f4 0x1429cc930
-namespace f4m_1429cc930 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459d6d10;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b696a0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429cc930()
-{
-    FUN_141b41d40(&DAT_1459d6d10, "MaxHeightNode");
-    FUN_142936bcc(FUN_142b696a0);
-}
-}   // namespace f4m_1429cc930
-
-// @f4 0x1429cc960
-namespace f4m_1429cc960 {
-extern unsigned char DAT_1459d6d18[];
-void FUN_141b41d40(void*, const char*);
-void FUN_142936bcc(void (*)());
-void FUN_142b696b0();
-
-void FUN_1429cc960()
-{
-    FUN_141b41d40(DAT_1459d6d18, "Data\\MaxHeights");
-    FUN_142936bcc(FUN_142b696b0);
-}
-}   // namespace f4m_1429cc960
-
-// @f4 0x1429cc990
-namespace f4m_1429cc990 {
-extern unsigned char DAT_1459d6d20[];
-void FUN_141b41d40(void*, const char*);
-void FUN_142936bcc(void (*)());
-void FUN_142b696c0();
-
-void FUN_1429cc990()
-{
-    FUN_141b41d40(DAT_1459d6d20, "Data\\Vis");
-    FUN_142936bcc(FUN_142b696c0);
-}
-}   // namespace f4m_1429cc990
-
 // @f4 0x1429cc9c0
 namespace f4m_1429cc9c0 {
 extern unsigned char DAT_1436e9d00[];
@@ -746,20 +704,6 @@ void FUN_1429cccb0()
     FUN_142936bcc(FUN_142b698b0);
 }
 }   // namespace f4m_1429cccb0
-
-// @f4 0x1429cccc0
-namespace f4m_1429cccc0 {
-extern unsigned char DAT_1459d6e30[];
-void FUN_141b41d40(void*, const char*);
-void FUN_142936bcc(void (*)());
-void FUN_142b698c0();
-
-void FUN_1429cccc0()
-{
-    FUN_141b41d40(DAT_1459d6e30, "NCL");
-    FUN_142936bcc(FUN_142b698c0);
-}
-}   // namespace f4m_1429cccc0
 
 // @f4 0x1429cccf0
 namespace f4m_1429cccf0 {
@@ -1017,19 +961,33 @@ void InitINISetting_bPrimitivesOn()
 
 // @f4 0x1429ccf40
 namespace f4m_1429ccf40 {
-class BSFixedString;
-
-extern BSFixedString DAT_1459d7480;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b699f0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429ccf40()
-{
-    FUN_141b41d40(&DAT_1459d7480, "CurrentPlane");
-    FUN_142936bcc(FUN_142b699f0);
-}
+// One definition, two functions: its dynamic initializer 0x1429ccf40 and its atexit destructor 0x142b699f0.
+BSFixedString DAT_1459d7480("CurrentPlane");
 }   // namespace f4m_1429ccf40
+
+// @f4 0x1429cc930
+namespace f4m_1429cc930 {
+// One definition, two functions: its dynamic initializer 0x1429cc930 and its atexit destructor 0x142b696a0.
+BSFixedString DAT_1459d6d10("MaxHeightNode");
+}   // namespace f4m_1429cc930
+
+// @f4 0x1429cc960
+namespace f4m_1429cc960 {
+// One definition, two functions: its dynamic initializer 0x1429cc960 and its atexit destructor 0x142b696b0.
+BSFixedString DAT_1459d6d18("Data\\MaxHeights");
+}   // namespace f4m_1429cc960
+
+// @f4 0x1429cc990
+namespace f4m_1429cc990 {
+// One definition, two functions: its dynamic initializer 0x1429cc990 and its atexit destructor 0x142b696c0.
+BSFixedString DAT_1459d6d20("Data\\Vis");
+}   // namespace f4m_1429cc990
+
+// @f4 0x1429cccc0
+namespace f4m_1429cccc0 {
+// One definition, two functions: its dynamic initializer 0x1429cccc0 and its atexit destructor 0x142b698c0.
+BSFixedString DAT_1459d6e30("NCL");
+}   // namespace f4m_1429cccc0
 
 // @f4 0x1429ccf70
 namespace f4m_1429ccf70 {

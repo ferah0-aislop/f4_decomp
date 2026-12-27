@@ -130,16 +130,6 @@ void FUN_142c09140()
 }
 }   // namespace f4m_142c09140
 
-// @f4 0x142c09150
-namespace f4m_142c09150 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146722d70;
-void FUN_141b41e60(void *object);
-
-void FUN_142c09150() { FUN_141b41e60(&DAT_146722d70); }
-}   // namespace f4m_142c09150
-
 // @f4 0x142c091b0
 namespace f4m_142c091b0 {
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -250,26 +240,6 @@ void FUN_142c09490()
 }
 }   // namespace f4m_142c09490
 
-// @f4 0x142c094a0
-namespace f4m_142c094a0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146723118;
-void FUN_141b41e60(void *object);
-
-void FUN_142c094a0() { FUN_141b41e60(&DAT_146723118); }
-}   // namespace f4m_142c094a0
-
-// @f4 0x142c094b0
-namespace f4m_142c094b0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146723138;
-void FUN_141b41e60(void *object);
-
-void FUN_142c094b0() { FUN_141b41e60(&DAT_146723138); }
-}   // namespace f4m_142c094b0
-
 // @f4 0x142c094c0
 namespace f4m_142c094c0 {
 // Same code as 0x140043a30 (matched). Original name unknown.
@@ -287,26 +257,6 @@ void FUN_142c094d0()
 {
 }
 }   // namespace f4m_142c094d0
-
-// @f4 0x142c094e0
-namespace f4m_142c094e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146723160;
-void FUN_141b41e60(void *object);
-
-void FUN_142c094e0() { FUN_141b41e60(&DAT_146723160); }
-}   // namespace f4m_142c094e0
-
-// @f4 0x142c09560
-namespace f4m_142c09560 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146723180;
-void FUN_141b41e60(void *object);
-
-void FUN_142c09560() { FUN_141b41e60(&DAT_146723180); }
-}   // namespace f4m_142c09560
 
 // @f4 0x142c09570
 namespace f4m_142c09570 {
@@ -993,16 +943,6 @@ void FUN_142c09e70()
     FUN_141b11250(&DAT_146723b48);
 }
 }   // namespace f4m_142c09e70
-
-// @f4 0x142c09fd0
-namespace f4m_142c09fd0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146723a58;
-void FUN_141b41e60(void *object);
-
-void FUN_142c09fd0() { FUN_141b41e60(&DAT_146723a58); }
-}   // namespace f4m_142c09fd0
 
 // @f4 0x142c09fe0
 namespace f4m_142c09fe0 {

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1429c0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1429c6110
@@ -346,37 +348,17 @@ void FUN_1429c66a0()
 }
 }   // namespace f4m_1429c66a0
 
-// @f4 0x1429c66b0
-namespace f4m_1429c66b0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458e3e08;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b65700();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429c66b0()
-{
-    FUN_141b41d40(&DAT_1458e3e08, "ProjectileNode");
-    FUN_142936bcc(FUN_142b65700);
-}
-}   // namespace f4m_1429c66b0
-
 // @f4 0x1429c66e0
 namespace f4m_1429c66e0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458e3e10;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b65710();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429c66e0()
-{
-    FUN_141b41d40(&DAT_1458e3e10, "##ProjectileNode");
-    FUN_142936bcc(FUN_142b65710);
-}
+// One definition, two functions: its dynamic initializer 0x1429c66e0 and its atexit destructor 0x142b65710.
+BSFixedString DAT_1458e3e10("##ProjectileNode");
 }   // namespace f4m_1429c66e0
+
+// @f4 0x1429c66b0
+namespace f4m_1429c66b0 {
+// One definition, two functions: its dynamic initializer 0x1429c66b0 and its atexit destructor 0x142b65700.
+BSFixedString DAT_1458e3e08("ProjectileNode");
+}   // namespace f4m_1429c66b0
 
 // @f4 0x1429c6710
 namespace f4m_1429c6710 {

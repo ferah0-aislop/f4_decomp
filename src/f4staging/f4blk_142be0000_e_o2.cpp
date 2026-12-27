@@ -679,66 +679,6 @@ void DestroyINISetting_fFirstPersonSittingAngleLimit_Camera()
 }
 }   // namespace f4m_142beea70
 
-// @f4 0x142beebb0
-namespace f4m_142beebb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adaf18;
-void FUN_141b41e60(void *object);
-
-void FUN_142beebb0() { FUN_141b41e60(&DAT_145adaf18); }
-}   // namespace f4m_142beebb0
-
-// @f4 0x142beecc0
-namespace f4m_142beecc0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adaf50;
-void FUN_141b41e60(void *object);
-
-void FUN_142beecc0() { FUN_141b41e60(&DAT_145adaf50); }
-}   // namespace f4m_142beecc0
-
-// @f4 0x142beecd0
-namespace f4m_142beecd0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adaf48;
-void FUN_141b41e60(void *object);
-
-void FUN_142beecd0() { FUN_141b41e60(&DAT_145adaf48); }
-}   // namespace f4m_142beecd0
-
-// @f4 0x142beece0
-namespace f4m_142beece0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adaf68;
-void FUN_141b41e60(void *object);
-
-void FUN_142beece0() { FUN_141b41e60(&DAT_145adaf68); }
-}   // namespace f4m_142beece0
-
-// @f4 0x142beecf0
-namespace f4m_142beecf0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adaf60;
-void FUN_141b41e60(void *object);
-
-void FUN_142beecf0() { FUN_141b41e60(&DAT_145adaf60); }
-}   // namespace f4m_142beecf0
-
-// @f4 0x142beed00
-namespace f4m_142beed00 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adaf58;
-void FUN_141b41e60(void *object);
-
-void FUN_142beed00() { FUN_141b41e60(&DAT_145adaf58); }
-}   // namespace f4m_142beed00
-
 // @f4 0x142beed10
 namespace f4m_142beed10 {
 // FUN_142beed10: exit-time teardown of the global handle table. Walks the 0x200000 entries from

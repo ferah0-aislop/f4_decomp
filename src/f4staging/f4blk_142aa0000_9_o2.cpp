@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142aa0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142aa9030
@@ -1354,19 +1356,8 @@ void FUN_142aa9d80()
 
 // @f4 0x142aa9d90
 namespace f4m_142aa9d90 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ac7c50;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142be0360();
-
-// src: The initializer's string literal supplies the name.
-void InitializeGrenadeTrajectoryFixedString()
-{
-    FUN_141b41d40(&DAT_145ac7c50, "GrenadeTrajectory");
-    FUN_142936bcc(FUN_142be0360);
-}
+// One definition, two functions: its dynamic initializer 0x142aa9d90 and its atexit destructor 0x142be0360.
+BSFixedString DAT_145ac7c50("GrenadeTrajectory");
 }   // namespace f4m_142aa9d90
 
 // @f4 0x142aa9dc0
@@ -1392,18 +1383,8 @@ void FUN_142aa9dd0()
 
 // @f4 0x142aa9de0
 namespace f4m_142aa9de0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ac7c08;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142be03a0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142aa9de0()
-{
-    FUN_141b41d40(&DAT_145ac7c08, "Neck");
-    FUN_142936bcc(FUN_142be03a0);
-}
+// One definition, two functions: its dynamic initializer 0x142aa9de0 and its atexit destructor 0x142be03a0.
+BSFixedString DAT_145ac7c08("Neck");
 }   // namespace f4m_142aa9de0
 
 // @f4 0x142aa9e10

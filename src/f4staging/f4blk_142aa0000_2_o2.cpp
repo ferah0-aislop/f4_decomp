@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142aa0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142aa2010
@@ -15,22 +17,6 @@ int RegisterExitDestructor_PathManagerPositionPlayerAdapter()
     return FUN_142936bcc(DAT_142bdb440);
 }
 }   // namespace f4m_142aa2010
-
-// @f4 0x142aa20e0
-namespace f4m_142aa20e0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145aa42f8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bdb510();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142aa20e0()
-{
-    FUN_141b41d40(&DAT_145aa42f8, "ScriptObject");
-    FUN_142936bcc(FUN_142bdb510);
-}
-}   // namespace f4m_142aa20e0
 
 // @f4 0x142aa2110
 namespace f4m_142aa2110 {
@@ -93,21 +79,6 @@ void InitINISetting_sCellResourceIndexFileList_Archive()
     FUN_142936bcc(FUN_142bdb620);
 }
 }   // namespace f4m_142aa2290
-
-// @f4 0x142aa24d0
-namespace f4m_142aa24d0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_145aa42d8[];
-void FUN_141b41d40(void*, void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bdb7a0();
-
-void FUN_142aa24d0()
-{
-    FUN_141b41d40(DAT_145aa42d8, DAT_142c4bb83);
-    FUN_142936bcc(FUN_142bdb7a0);
-}
-}   // namespace f4m_142aa24d0
 
 // @f4 0x142aa25c0
 namespace f4m_142aa25c0 {
@@ -396,32 +367,24 @@ void InitINISetting_sResourceStartUpArchiveList_Archive()
 
 // @f4 0x142aa2a40
 namespace f4m_142aa2a40 {
-class BSFixedString;
-
-extern BSFixedString DAT_145aa42f0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bdbb30();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142aa2a40()
-{
-    FUN_141b41d40(&DAT_145aa42f0, "self");
-    FUN_142936bcc(FUN_142bdbb30);
-}
+// One definition, two functions: its dynamic initializer 0x142aa2a40 and its atexit destructor 0x142bdbb30.
+BSFixedString DAT_145aa42f0("self");
 }   // namespace f4m_142aa2a40
 
 // @f4 0x142aa2c50
 namespace f4m_142aa2c50 {
-class BSFixedString;
-
-extern BSFixedString DAT_145aa42e8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bdbc80();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142aa2c50()
-{
-    FUN_141b41d40(&DAT_145aa42e8, "::State");
-    FUN_142936bcc(FUN_142bdbc80);
-}
+// One definition, two functions: its dynamic initializer 0x142aa2c50 and its atexit destructor 0x142bdbc80.
+BSFixedString DAT_145aa42e8("::State");
 }   // namespace f4m_142aa2c50
+
+// @f4 0x142aa20e0
+namespace f4m_142aa20e0 {
+// One definition, two functions: its dynamic initializer 0x142aa20e0 and its atexit destructor 0x142bdb510.
+BSFixedString DAT_145aa42f8("ScriptObject");
+}   // namespace f4m_142aa20e0
+
+// @f4 0x142aa24d0
+namespace f4m_142aa24d0 {
+// One definition, two functions: its dynamic initializer 0x142aa24d0 and its atexit destructor 0x142bdb7a0.
+BSFixedString DAT_145aa42d8("");
+}   // namespace f4m_142aa24d0

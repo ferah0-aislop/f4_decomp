@@ -108,16 +108,6 @@ void DestroyINISetting_iMaxNumberOfCubemapsPerFrame_Display()
 }
 }   // namespace f4m_142c0b670
 
-// @f4 0x142c0b6d0
-namespace f4m_142c0b6d0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146733138;
-void FUN_141b41e60(void *object);
-
-void FUN_142c0b6d0() { FUN_141b41e60(&DAT_146733138); }
-}   // namespace f4m_142c0b6d0
-
 // @f4 0x142c0b6e0
 namespace f4m_142c0b6e0 {
 // Same code as 0x141b0f540 (matched). Original name unknown.
@@ -452,16 +442,6 @@ void FUN_142c0bc60()
 }
 }   // namespace f4m_142c0bc60
 
-// @f4 0x142c0bc70
-namespace f4m_142c0bc70 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146733850;
-void FUN_141b41e60(void *object);
-
-void FUN_142c0bc70() { FUN_141b41e60(&DAT_146733850); }
-}   // namespace f4m_142c0bc70
-
 // @f4 0x142c0bc80
 namespace f4m_142c0bc80 {
 // Same code as 0x142a62da0 (matched). Original name unknown.
@@ -471,26 +451,6 @@ void FUN_142928c90(void *object);
 
 void FUN_142c0bc80() { FUN_142928c90(&DAT_1467338b0); }
 }   // namespace f4m_142c0bc80
-
-// @f4 0x142c0bc90
-namespace f4m_142c0bc90 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146733848;
-void FUN_141b41e60(void *object);
-
-void FUN_142c0bc90() { FUN_141b41e60(&DAT_146733848); }
-}   // namespace f4m_142c0bc90
-
-// @f4 0x142c0bca0
-namespace f4m_142c0bca0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146733840;
-void FUN_141b41e60(void *object);
-
-void FUN_142c0bca0() { FUN_141b41e60(&DAT_146733840); }
-}   // namespace f4m_142c0bca0
 
 // @f4 0x142c0bcb0
 namespace f4m_142c0bcb0 {

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142b30000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142b3c050
@@ -544,35 +546,14 @@ void FUN_142b3c8a0()
 
 // @f4 0x142b3c8c0
 namespace f4m_142b3c8c0 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594b20;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c03250();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementDeltaStoreFixedString()
-{
-    FUN_141b41d40(&DAT_146594b20, "IMovementDeltaStore");
-    FUN_142936bcc(FUN_142c03250);
-}
+// One definition, two functions: its dynamic initializer 0x142b3c8c0 and its atexit destructor 0x142c03250.
+BSFixedString DAT_146594b20("IMovementDeltaStore");
 }   // namespace f4m_142b3c8c0
 
 // @f4 0x142b3c8f0
 namespace f4m_142b3c8f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594b18;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c03260();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b3c8f0()
-{
-    FUN_141b41d40(&DAT_146594b18, "IMovementQueryDeltas");
-    FUN_142936bcc(FUN_142c03260);
-}
+// One definition, two functions: its dynamic initializer 0x142b3c8f0 and its atexit destructor 0x142c03260.
+BSFixedString DAT_146594b18("IMovementQueryDeltas");
 }   // namespace f4m_142b3c8f0
 
 // @f4 0x142b3c920
@@ -667,38 +648,17 @@ void FUN_142b3cb00()
 }
 }   // namespace f4m_142b3cb00
 
-// @f4 0x142b3cb10
-namespace f4m_142b3cb10 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594c50;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142c032d0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142b3cb10()
-{
-    FUN_141b41d40(&DAT_146594c50, "Planner Stage");
-    FUN_142936bcc(FUN_142c032d0);
-}
-}   // namespace f4m_142b3cb10
-
 // @f4 0x142b3cb40
 namespace f4m_142b3cb40 {
-class BSFixedString;
-
-extern BSFixedString DAT_146594c48;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142c032e0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIMovementPlannerSetArbitrationFixedString()
-{
-    FUN_141b41d40(&DAT_146594c48, "IMovementPlannerSetArbitration");
-    FUN_142936bcc(FUN_142c032e0);
-}
+// One definition, two functions: its dynamic initializer 0x142b3cb40 and its atexit destructor 0x142c032e0.
+BSFixedString DAT_146594c48("IMovementPlannerSetArbitration");
 }   // namespace f4m_142b3cb40
+
+// @f4 0x142b3cb10
+namespace f4m_142b3cb10 {
+// One definition, two functions: its dynamic initializer 0x142b3cb10 and its atexit destructor 0x142c032d0.
+BSFixedString DAT_146594c50("Planner Stage");
+}   // namespace f4m_142b3cb10
 
 // @f4 0x142b3cb70
 namespace f4m_142b3cb70 {

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142a70000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142a74040
@@ -713,37 +715,17 @@ int RegisterExitDestructor_VATSFaceEmotionManager()
 }
 }   // namespace f4m_142a74a10
 
-// @f4 0x142a74a20
-namespace f4m_142a74a20 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a5f6a0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bc6810();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a74a20()
-{
-    FUN_141b41d40(&DAT_145a5f6a0, "CombatShooting");
-    FUN_142936bcc(FUN_142bc6810);
-}
-}   // namespace f4m_142a74a20
-
 // @f4 0x142a74a50
 namespace f4m_142a74a50 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a5f698;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bc6820();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a74a50()
-{
-    FUN_141b41d40(&DAT_145a5f698, "CombatSighting");
-    FUN_142936bcc(FUN_142bc6820);
-}
+// One definition, two functions: its dynamic initializer 0x142a74a50 and its atexit destructor 0x142bc6820.
+BSFixedString DAT_145a5f698("CombatSighting");
 }   // namespace f4m_142a74a50
+
+// @f4 0x142a74a20
+namespace f4m_142a74a20 {
+// One definition, two functions: its dynamic initializer 0x142a74a20 and its atexit destructor 0x142bc6810.
+BSFixedString DAT_145a5f6a0("CombatShooting");
+}   // namespace f4m_142a74a20
 
 // @f4 0x142a74a80
 namespace f4m_142a74a80 {

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142aa0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdlib.h>
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x142aa4010
 namespace f4m_142aa4010 {
@@ -1542,20 +1544,6 @@ void FUN_142aa4cb0()
 }
 }   // namespace f4m_142aa4cb0
 
-// @f4 0x142aa4cc0
-namespace f4m_142aa4cc0 {
-extern unsigned char DAT_1458cd050[];
-void FUN_141b41ca0(void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bdd090();
-
-void FUN_142aa4cc0()
-{
-    FUN_141b41ca0(DAT_1458cd050);
-    FUN_142936bcc(FUN_142bdd090);
-}
-}   // namespace f4m_142aa4cc0
-
 // @f4 0x142aa4d40
 namespace f4m_142aa4d40 {
 void FUN_142bdd0a0();
@@ -1734,70 +1722,26 @@ void FUN_142aa4f00()
 
 // @f4 0x142aa4f10
 namespace f4m_142aa4f10 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ac67a0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bdd0e0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeFXPickNodeFixedString()
-{
-    FUN_141b41d40(&DAT_145ac67a0, "FXPickNode");
-    FUN_142936bcc(FUN_142bdd0e0);
-}
+// One definition, two functions: its dynamic initializer 0x142aa4f10 and its atexit destructor 0x142bdd0e0.
+BSFixedString DAT_145ac67a0("FXPickNode");
 }   // namespace f4m_142aa4f10
 
 // @f4 0x142aa4f40
 namespace f4m_142aa4f40 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ac67b0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bdd0f0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeFXPickNodeBlendFixedString()
-{
-    FUN_141b41d40(&DAT_145ac67b0, "FXPickNodeBlend");
-    FUN_142936bcc(FUN_142bdd0f0);
-}
+// One definition, two functions: its dynamic initializer 0x142aa4f40 and its atexit destructor 0x142bdd0f0.
+BSFixedString DAT_145ac67b0("FXPickNodeBlend");
 }   // namespace f4m_142aa4f40
 
 // @f4 0x142aa4f70
 namespace f4m_142aa4f70 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ac67b8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bdd100();
-
-// src: The initializer's string literal supplies the name.
-void InitializeFXPickNodeBlendWaterFixedString()
-{
-    FUN_141b41d40(&DAT_145ac67b8, "FXPickNodeBlendWater");
-    FUN_142936bcc(FUN_142bdd100);
-}
+// One definition, two functions: its dynamic initializer 0x142aa4f70 and its atexit destructor 0x142bdd100.
+BSFixedString DAT_145ac67b8("FXPickNodeBlendWater");
 }   // namespace f4m_142aa4f70
 
 // @f4 0x142aa4fa0
 namespace f4m_142aa4fa0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ac67a8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bdd110();
-
-// src: The initializer's string literal supplies the name.
-void InitializeFXPickEndNodeFixedString()
-{
-    FUN_141b41d40(&DAT_145ac67a8, "FXPickEndNode");
-    FUN_142936bcc(FUN_142bdd110);
-}
+// One definition, two functions: its dynamic initializer 0x142aa4fa0 and its atexit destructor 0x142bdd110.
+BSFixedString DAT_145ac67a8("FXPickEndNode");
 }   // namespace f4m_142aa4fa0
 
 // @f4 0x142aa4fd0
@@ -1813,17 +1757,12 @@ void FUN_142aa4fd0() {
 
 // @f4 0x142aa4fe0
 namespace f4m_142aa4fe0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ac6798;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bdd120();
-
-// src: The initializer's string literal supplies the name.
-void InitializeBManualGraphChangeFixedString()
-{
-    FUN_141b41d40(&DAT_145ac6798, "bManualGraphChange");
-    FUN_142936bcc(FUN_142bdd120);
-}
+// One definition, two functions: its dynamic initializer 0x142aa4fe0 and its atexit destructor 0x142bdd120.
+BSFixedString DAT_145ac6798("bManualGraphChange");
 }   // namespace f4m_142aa4fe0
+
+// @f4 0x142aa4cc0
+namespace f4m_142aa4cc0 {
+// One definition, two functions: its dynamic initializer 0x142aa4cc0 and its atexit destructor 0x142bdd090.
+BSFixedString DAT_1458cd050;
+}   // namespace f4m_142aa4cc0

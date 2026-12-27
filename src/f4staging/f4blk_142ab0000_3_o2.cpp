@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142ab0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142ab3000
@@ -144,22 +146,6 @@ void FUN_142ab3330()
 }
 }   // namespace f4m_142ab3330
 
-// @f4 0x142ab3360
-namespace f4m_142ab3360 {
-struct BSFixedString;
-extern BSFixedString DAT_145ad49d0;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142be72e0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "Meshes/Responses/" string and schedules its release.  src: STRING "Meshes/Responses/"
-int FUN_142ab3360()
-{
-    FUN_141b41d40(&DAT_145ad49d0, "Meshes/Responses/");
-    return FUN_142936bcc(FUN_142be72e0);
-}
-}   // namespace f4m_142ab3360
-
 // @f4 0x142ab34a0
 namespace f4m_142ab34a0 {
 extern "C" uint32_t DAT_145a594e0;
@@ -223,20 +209,15 @@ void FUN_142ab3510()
 
 // @f4 0x142ab3520
 namespace f4m_142ab3520 {
-class BSFixedString;
-
-extern BSFixedString DAT_145ad6248;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142be73f0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIFlavorIdleFilterIndexFixedString()
-{
-    FUN_141b41d40(&DAT_145ad6248, "iFlavorIdleFilterIndex");
-    FUN_142936bcc(FUN_142be73f0);
-}
+// One definition, two functions: its dynamic initializer 0x142ab3520 and its atexit destructor 0x142be73f0.
+BSFixedString DAT_145ad6248("iFlavorIdleFilterIndex");
 }   // namespace f4m_142ab3520
+
+// @f4 0x142ab3360
+namespace f4m_142ab3360 {
+// One definition, two functions: its dynamic initializer 0x142ab3360 and its atexit destructor 0x142be72e0.
+BSFixedString DAT_145ad49d0("Meshes/Responses/");
+}   // namespace f4m_142ab3360
 
 // @f4 0x142ab3550
 namespace f4m_142ab3550 {

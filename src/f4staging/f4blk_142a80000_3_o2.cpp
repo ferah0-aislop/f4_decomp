@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142a80000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142a83040
@@ -49,19 +51,8 @@ void FUN_142a830a0()
 
 // @f4 0x142a832d0
 namespace f4m_142a832d0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a670e0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bcbe50();
-
-// src: The initializer's string literal supplies the name.
-void InitializeContainer3DFixedString()
-{
-    FUN_141b41d40(&DAT_145a670e0, "Container3D");
-    FUN_142936bcc(FUN_142bcbe50);
-}
+// One definition, two functions: its dynamic initializer 0x142a832d0 and its atexit destructor 0x142bcbe50.
+BSFixedString DAT_145a670e0("Container3D");
 }   // namespace f4m_142a832d0
 
 // @f4 0x142a83300
@@ -599,50 +590,20 @@ void FUN_142a83f80()
 
 // @f4 0x142a83f90
 namespace f4m_142a83f90 {
-struct GlobalObject;
-extern GlobalObject DAT_145a67260;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bcc460();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a83f90()
-{
-    FUN_141b41ca0(&DAT_145a67260);
-    return FUN_142936bcc(FUN_142bcc460);
-}
+// One definition, two functions: its dynamic initializer 0x142a83f90 and its atexit destructor 0x142bcc460.
+BSFixedString DAT_145a67260;
 }   // namespace f4m_142a83f90
 
 // @f4 0x142a83fb0
 namespace f4m_142a83fb0 {
-struct GlobalObject;
-extern GlobalObject DAT_145a67268;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bcc470();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a83fb0()
-{
-    FUN_141b41ca0(&DAT_145a67268);
-    return FUN_142936bcc(FUN_142bcc470);
-}
+// One definition, two functions: its dynamic initializer 0x142a83fb0 and its atexit destructor 0x142bcc470.
+BSFixedString DAT_145a67268;
 }   // namespace f4m_142a83fb0
 
 // @f4 0x142a83fd0
 namespace f4m_142a83fd0 {
-struct GlobalObject;
-extern GlobalObject DAT_145a67258;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bcc480();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a83fd0()
-{
-    FUN_141b41ca0(&DAT_145a67258);
-    return FUN_142936bcc(FUN_142bcc480);
-}
+// One definition, two functions: its dynamic initializer 0x142a83fd0 and its atexit destructor 0x142bcc480.
+BSFixedString DAT_145a67258;
 }   // namespace f4m_142a83fd0
 
 // @f4 0x142a83ff0

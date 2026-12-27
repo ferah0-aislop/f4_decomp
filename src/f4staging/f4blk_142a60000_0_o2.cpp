@@ -1,70 +1,32 @@
 // src/f4staging/f4blk_142a60000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142a60010
 namespace f4m_142a60010 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd158;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbd40();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60010()
-{
-    FUN_141b41ca0(&DAT_1458cd158);
-    return FUN_142936bcc(FUN_142bbbd40);
-}
+// One definition, two functions: its dynamic initializer 0x142a60010 and its atexit destructor 0x142bbbd40.
+BSFixedString DAT_1458cd158;
 }   // namespace f4m_142a60010
 
 // @f4 0x142a60030
 namespace f4m_142a60030 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd160;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbd50();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60030()
-{
-    FUN_141b41ca0(&DAT_1458cd160);
-    return FUN_142936bcc(FUN_142bbbd50);
-}
+// One definition, two functions: its dynamic initializer 0x142a60030 and its atexit destructor 0x142bbbd50.
+BSFixedString DAT_1458cd160;
 }   // namespace f4m_142a60030
 
 // @f4 0x142a60050
 namespace f4m_142a60050 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd148;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbd60();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60050()
-{
-    FUN_141b41ca0(&DAT_1458cd148);
-    return FUN_142936bcc(FUN_142bbbd60);
-}
+// One definition, two functions: its dynamic initializer 0x142a60050 and its atexit destructor 0x142bbbd60.
+BSFixedString DAT_1458cd148;
 }   // namespace f4m_142a60050
 
 // @f4 0x142a60070
 namespace f4m_142a60070 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd150;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbd70();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60070()
-{
-    FUN_141b41ca0(&DAT_1458cd150);
-    return FUN_142936bcc(FUN_142bbbd70);
-}
+// One definition, two functions: its dynamic initializer 0x142a60070 and its atexit destructor 0x142bbbd70.
+BSFixedString DAT_1458cd150;
 }   // namespace f4m_142a60070
 
 // @f4 0x142a60090
@@ -386,178 +348,68 @@ void FUN_142a60490()
 
 // @f4 0x142a604a0
 namespace f4m_142a604a0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd128;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbe30();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a604a0()
-{
-    FUN_141b41ca0(&DAT_1458cd128);
-    return FUN_142936bcc(FUN_142bbbe30);
-}
+// One definition, two functions: its dynamic initializer 0x142a604a0 and its atexit destructor 0x142bbbe30.
+BSFixedString DAT_1458cd128;
 }   // namespace f4m_142a604a0
 
 // @f4 0x142a604c0
 namespace f4m_142a604c0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd120;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbe40();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a604c0()
-{
-    FUN_141b41ca0(&DAT_1458cd120);
-    return FUN_142936bcc(FUN_142bbbe40);
-}
+// One definition, two functions: its dynamic initializer 0x142a604c0 and its atexit destructor 0x142bbbe40.
+BSFixedString DAT_1458cd120;
 }   // namespace f4m_142a604c0
 
 // @f4 0x142a604e0
 namespace f4m_142a604e0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd130;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbe50();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a604e0()
-{
-    FUN_141b41ca0(&DAT_1458cd130);
-    return FUN_142936bcc(FUN_142bbbe50);
-}
+// One definition, two functions: its dynamic initializer 0x142a604e0 and its atexit destructor 0x142bbbe50.
+BSFixedString DAT_1458cd130;
 }   // namespace f4m_142a604e0
 
 // @f4 0x142a60500
 namespace f4m_142a60500 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd168;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbe60();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60500()
-{
-    FUN_141b41ca0(&DAT_1458cd168);
-    return FUN_142936bcc(FUN_142bbbe60);
-}
+// One definition, two functions: its dynamic initializer 0x142a60500 and its atexit destructor 0x142bbbe60.
+BSFixedString DAT_1458cd168;
 }   // namespace f4m_142a60500
 
 // @f4 0x142a60520
 namespace f4m_142a60520 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd170;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbe70();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60520()
-{
-    FUN_141b41ca0(&DAT_1458cd170);
-    return FUN_142936bcc(FUN_142bbbe70);
-}
+// One definition, two functions: its dynamic initializer 0x142a60520 and its atexit destructor 0x142bbbe70.
+BSFixedString DAT_1458cd170;
 }   // namespace f4m_142a60520
 
 // @f4 0x142a60540
 namespace f4m_142a60540 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd138;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbe80();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60540()
-{
-    FUN_141b41ca0(&DAT_1458cd138);
-    return FUN_142936bcc(FUN_142bbbe80);
-}
+// One definition, two functions: its dynamic initializer 0x142a60540 and its atexit destructor 0x142bbbe80.
+BSFixedString DAT_1458cd138;
 }   // namespace f4m_142a60540
 
 // @f4 0x142a60560
 namespace f4m_142a60560 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd140;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbe90();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60560()
-{
-    FUN_141b41ca0(&DAT_1458cd140);
-    return FUN_142936bcc(FUN_142bbbe90);
-}
+// One definition, two functions: its dynamic initializer 0x142a60560 and its atexit destructor 0x142bbbe90.
+BSFixedString DAT_1458cd140;
 }   // namespace f4m_142a60560
 
 // @f4 0x142a60580
 namespace f4m_142a60580 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd158;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbea0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60580()
-{
-    FUN_141b41ca0(&DAT_1458cd158);
-    return FUN_142936bcc(FUN_142bbbea0);
-}
+// One definition, two functions: its dynamic initializer 0x142a60580 and its atexit destructor 0x142bbbea0.
+BSFixedString DAT_1458cd158;
 }   // namespace f4m_142a60580
 
 // @f4 0x142a605a0
 namespace f4m_142a605a0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd160;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbeb0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a605a0()
-{
-    FUN_141b41ca0(&DAT_1458cd160);
-    return FUN_142936bcc(FUN_142bbbeb0);
-}
+// One definition, two functions: its dynamic initializer 0x142a605a0 and its atexit destructor 0x142bbbeb0.
+BSFixedString DAT_1458cd160;
 }   // namespace f4m_142a605a0
 
 // @f4 0x142a605c0
 namespace f4m_142a605c0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd148;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbec0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a605c0()
-{
-    FUN_141b41ca0(&DAT_1458cd148);
-    return FUN_142936bcc(FUN_142bbbec0);
-}
+// One definition, two functions: its dynamic initializer 0x142a605c0 and its atexit destructor 0x142bbbec0.
+BSFixedString DAT_1458cd148;
 }   // namespace f4m_142a605c0
 
 // @f4 0x142a605e0
 namespace f4m_142a605e0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd150;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbed0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a605e0()
-{
-    FUN_141b41ca0(&DAT_1458cd150);
-    return FUN_142936bcc(FUN_142bbbed0);
-}
+// One definition, two functions: its dynamic initializer 0x142a605e0 and its atexit destructor 0x142bbbed0.
+BSFixedString DAT_1458cd150;
 }   // namespace f4m_142a605e0
 
 // @f4 0x142a60600
@@ -763,210 +615,80 @@ void FUN_142a607c0()
 
 // @f4 0x142a607d0
 namespace f4m_142a607d0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd128;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbf80();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a607d0()
-{
-    FUN_141b41ca0(&DAT_1458cd128);
-    return FUN_142936bcc(FUN_142bbbf80);
-}
+// One definition, two functions: its dynamic initializer 0x142a607d0 and its atexit destructor 0x142bbbf80.
+BSFixedString DAT_1458cd128;
 }   // namespace f4m_142a607d0
 
 // @f4 0x142a607f0
 namespace f4m_142a607f0 {
-struct GlobalObject;
-extern GlobalObject DAT_145a03200;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbf90();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a607f0()
-{
-    FUN_141b41ca0(&DAT_145a03200);
-    return FUN_142936bcc(FUN_142bbbf90);
-}
+// One definition, two functions: its dynamic initializer 0x142a607f0 and its atexit destructor 0x142bbbf90.
+BSFixedString DAT_145a03200;
 }   // namespace f4m_142a607f0
 
 // @f4 0x142a60810
 namespace f4m_142a60810 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd120;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbfa0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60810()
-{
-    FUN_141b41ca0(&DAT_1458cd120);
-    return FUN_142936bcc(FUN_142bbbfa0);
-}
+// One definition, two functions: its dynamic initializer 0x142a60810 and its atexit destructor 0x142bbbfa0.
+BSFixedString DAT_1458cd120;
 }   // namespace f4m_142a60810
 
 // @f4 0x142a60830
 namespace f4m_142a60830 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd130;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbfb0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60830()
-{
-    FUN_141b41ca0(&DAT_1458cd130);
-    return FUN_142936bcc(FUN_142bbbfb0);
-}
+// One definition, two functions: its dynamic initializer 0x142a60830 and its atexit destructor 0x142bbbfb0.
+BSFixedString DAT_1458cd130;
 }   // namespace f4m_142a60830
 
 // @f4 0x142a60850
 namespace f4m_142a60850 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd168;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbfc0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60850()
-{
-    FUN_141b41ca0(&DAT_1458cd168);
-    return FUN_142936bcc(FUN_142bbbfc0);
-}
+// One definition, two functions: its dynamic initializer 0x142a60850 and its atexit destructor 0x142bbbfc0.
+BSFixedString DAT_1458cd168;
 }   // namespace f4m_142a60850
 
 // @f4 0x142a60870
 namespace f4m_142a60870 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd170;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbfd0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60870()
-{
-    FUN_141b41ca0(&DAT_1458cd170);
-    return FUN_142936bcc(FUN_142bbbfd0);
-}
+// One definition, two functions: its dynamic initializer 0x142a60870 and its atexit destructor 0x142bbbfd0.
+BSFixedString DAT_1458cd170;
 }   // namespace f4m_142a60870
 
 // @f4 0x142a60890
 namespace f4m_142a60890 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd138;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbfe0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60890()
-{
-    FUN_141b41ca0(&DAT_1458cd138);
-    return FUN_142936bcc(FUN_142bbbfe0);
-}
+// One definition, two functions: its dynamic initializer 0x142a60890 and its atexit destructor 0x142bbbfe0.
+BSFixedString DAT_1458cd138;
 }   // namespace f4m_142a60890
 
 // @f4 0x142a608b0
 namespace f4m_142a608b0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd140;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbbff0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a608b0()
-{
-    FUN_141b41ca0(&DAT_1458cd140);
-    return FUN_142936bcc(FUN_142bbbff0);
-}
+// One definition, two functions: its dynamic initializer 0x142a608b0 and its atexit destructor 0x142bbbff0.
+BSFixedString DAT_1458cd140;
 }   // namespace f4m_142a608b0
 
 // @f4 0x142a608d0
 namespace f4m_142a608d0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd158;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc000();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a608d0()
-{
-    FUN_141b41ca0(&DAT_1458cd158);
-    return FUN_142936bcc(FUN_142bbc000);
-}
+// One definition, two functions: its dynamic initializer 0x142a608d0 and its atexit destructor 0x142bbc000.
+BSFixedString DAT_1458cd158;
 }   // namespace f4m_142a608d0
 
 // @f4 0x142a608f0
 namespace f4m_142a608f0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd160;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc010();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a608f0()
-{
-    FUN_141b41ca0(&DAT_1458cd160);
-    return FUN_142936bcc(FUN_142bbc010);
-}
+// One definition, two functions: its dynamic initializer 0x142a608f0 and its atexit destructor 0x142bbc010.
+BSFixedString DAT_1458cd160;
 }   // namespace f4m_142a608f0
 
 // @f4 0x142a60910
 namespace f4m_142a60910 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd148;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc020();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60910()
-{
-    FUN_141b41ca0(&DAT_1458cd148);
-    return FUN_142936bcc(FUN_142bbc020);
-}
+// One definition, two functions: its dynamic initializer 0x142a60910 and its atexit destructor 0x142bbc020.
+BSFixedString DAT_1458cd148;
 }   // namespace f4m_142a60910
 
 // @f4 0x142a60930
 namespace f4m_142a60930 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd150;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc030();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60930()
-{
-    FUN_141b41ca0(&DAT_1458cd150);
-    return FUN_142936bcc(FUN_142bbc030);
-}
+// One definition, two functions: its dynamic initializer 0x142a60930 and its atexit destructor 0x142bbc030.
+BSFixedString DAT_1458cd150;
 }   // namespace f4m_142a60930
 
 // @f4 0x142a60950
 namespace f4m_142a60950 {
-struct GlobalObject;
-extern GlobalObject DAT_145a03208;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc040();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60950()
-{
-    FUN_141b41ca0(&DAT_145a03208);
-    return FUN_142936bcc(FUN_142bbc040);
-}
+// One definition, two functions: its dynamic initializer 0x142a60950 and its atexit destructor 0x142bbc040.
+BSFixedString DAT_145a03208;
 }   // namespace f4m_142a60950
 
 // @f4 0x142a60970
@@ -1196,242 +918,92 @@ void FUN_142a60b80()
 
 // @f4 0x142a60b90
 namespace f4m_142a60b90 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd128;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc100();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60b90()
-{
-    FUN_141b41ca0(&DAT_1458cd128);
-    return FUN_142936bcc(FUN_142bbc100);
-}
+// One definition, two functions: its dynamic initializer 0x142a60b90 and its atexit destructor 0x142bbc100.
+BSFixedString DAT_1458cd128;
 }   // namespace f4m_142a60b90
 
 // @f4 0x142a60bb0
 namespace f4m_142a60bb0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458ceba0;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc110();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60bb0()
-{
-    FUN_141b41ca0(&DAT_1458ceba0);
-    return FUN_142936bcc(FUN_142bbc110);
-}
+// One definition, two functions: its dynamic initializer 0x142a60bb0 and its atexit destructor 0x142bbc110.
+BSFixedString DAT_1458ceba0;
 }   // namespace f4m_142a60bb0
 
 // @f4 0x142a60bd0
 namespace f4m_142a60bd0 {
-struct GlobalObject;
-extern GlobalObject DAT_145a03210;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc120();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60bd0()
-{
-    FUN_141b41ca0(&DAT_145a03210);
-    return FUN_142936bcc(FUN_142bbc120);
-}
+// One definition, two functions: its dynamic initializer 0x142a60bd0 and its atexit destructor 0x142bbc120.
+BSFixedString DAT_145a03210;
 }   // namespace f4m_142a60bd0
 
 // @f4 0x142a60bf0
 namespace f4m_142a60bf0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd120;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc130();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60bf0()
-{
-    FUN_141b41ca0(&DAT_1458cd120);
-    return FUN_142936bcc(FUN_142bbc130);
-}
+// One definition, two functions: its dynamic initializer 0x142a60bf0 and its atexit destructor 0x142bbc130.
+BSFixedString DAT_1458cd120;
 }   // namespace f4m_142a60bf0
 
 // @f4 0x142a60c10
 namespace f4m_142a60c10 {
-struct GlobalObject;
-extern GlobalObject DAT_1458ceba8;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc140();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60c10()
-{
-    FUN_141b41ca0(&DAT_1458ceba8);
-    return FUN_142936bcc(FUN_142bbc140);
-}
+// One definition, two functions: its dynamic initializer 0x142a60c10 and its atexit destructor 0x142bbc140.
+BSFixedString DAT_1458ceba8;
 }   // namespace f4m_142a60c10
 
 // @f4 0x142a60c30
 namespace f4m_142a60c30 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd130;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc150();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60c30()
-{
-    FUN_141b41ca0(&DAT_1458cd130);
-    return FUN_142936bcc(FUN_142bbc150);
-}
+// One definition, two functions: its dynamic initializer 0x142a60c30 and its atexit destructor 0x142bbc150.
+BSFixedString DAT_1458cd130;
 }   // namespace f4m_142a60c30
 
 // @f4 0x142a60c50
 namespace f4m_142a60c50 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd168;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc160();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60c50()
-{
-    FUN_141b41ca0(&DAT_1458cd168);
-    return FUN_142936bcc(FUN_142bbc160);
-}
+// One definition, two functions: its dynamic initializer 0x142a60c50 and its atexit destructor 0x142bbc160.
+BSFixedString DAT_1458cd168;
 }   // namespace f4m_142a60c50
 
 // @f4 0x142a60c70
 namespace f4m_142a60c70 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd170;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc170();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60c70()
-{
-    FUN_141b41ca0(&DAT_1458cd170);
-    return FUN_142936bcc(FUN_142bbc170);
-}
+// One definition, two functions: its dynamic initializer 0x142a60c70 and its atexit destructor 0x142bbc170.
+BSFixedString DAT_1458cd170;
 }   // namespace f4m_142a60c70
 
 // @f4 0x142a60c90
 namespace f4m_142a60c90 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd138;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc180();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60c90()
-{
-    FUN_141b41ca0(&DAT_1458cd138);
-    return FUN_142936bcc(FUN_142bbc180);
-}
+// One definition, two functions: its dynamic initializer 0x142a60c90 and its atexit destructor 0x142bbc180.
+BSFixedString DAT_1458cd138;
 }   // namespace f4m_142a60c90
 
 // @f4 0x142a60cb0
 namespace f4m_142a60cb0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd140;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc190();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60cb0()
-{
-    FUN_141b41ca0(&DAT_1458cd140);
-    return FUN_142936bcc(FUN_142bbc190);
-}
+// One definition, two functions: its dynamic initializer 0x142a60cb0 and its atexit destructor 0x142bbc190.
+BSFixedString DAT_1458cd140;
 }   // namespace f4m_142a60cb0
 
 // @f4 0x142a60cd0
 namespace f4m_142a60cd0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd158;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc1a0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60cd0()
-{
-    FUN_141b41ca0(&DAT_1458cd158);
-    return FUN_142936bcc(FUN_142bbc1a0);
-}
+// One definition, two functions: its dynamic initializer 0x142a60cd0 and its atexit destructor 0x142bbc1a0.
+BSFixedString DAT_1458cd158;
 }   // namespace f4m_142a60cd0
 
 // @f4 0x142a60cf0
 namespace f4m_142a60cf0 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd160;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc1b0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60cf0()
-{
-    FUN_141b41ca0(&DAT_1458cd160);
-    return FUN_142936bcc(FUN_142bbc1b0);
-}
+// One definition, two functions: its dynamic initializer 0x142a60cf0 and its atexit destructor 0x142bbc1b0.
+BSFixedString DAT_1458cd160;
 }   // namespace f4m_142a60cf0
 
 // @f4 0x142a60d10
 namespace f4m_142a60d10 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd148;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc1c0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60d10()
-{
-    FUN_141b41ca0(&DAT_1458cd148);
-    return FUN_142936bcc(FUN_142bbc1c0);
-}
+// One definition, two functions: its dynamic initializer 0x142a60d10 and its atexit destructor 0x142bbc1c0.
+BSFixedString DAT_1458cd148;
 }   // namespace f4m_142a60d10
 
 // @f4 0x142a60d30
 namespace f4m_142a60d30 {
-struct GlobalObject;
-extern GlobalObject DAT_1458cd150;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc1d0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60d30()
-{
-    FUN_141b41ca0(&DAT_1458cd150);
-    return FUN_142936bcc(FUN_142bbc1d0);
-}
+// One definition, two functions: its dynamic initializer 0x142a60d30 and its atexit destructor 0x142bbc1d0.
+BSFixedString DAT_1458cd150;
 }   // namespace f4m_142a60d30
 
 // @f4 0x142a60d50
 namespace f4m_142a60d50 {
-struct GlobalObject;
-extern GlobalObject DAT_145a03218;
-void FUN_141b41ca0(GlobalObject* object);
-void FUN_142bbc1e0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-int FUN_142a60d50()
-{
-    FUN_141b41ca0(&DAT_145a03218);
-    return FUN_142936bcc(FUN_142bbc1e0);
-}
+// One definition, two functions: its dynamic initializer 0x142a60d50 and its atexit destructor 0x142bbc1e0.
+BSFixedString DAT_145a03218;
 }   // namespace f4m_142a60d50
 
 // @f4 0x142a60d70

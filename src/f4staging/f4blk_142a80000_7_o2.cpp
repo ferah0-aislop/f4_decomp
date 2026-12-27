@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142a80000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142a87000
@@ -429,629 +431,236 @@ void FUN_142a878c0()
 }
 }   // namespace f4m_142a878c0
 
+// @f4 0x142a87f30
+namespace f4m_142a87f30 {
+// One definition, two functions: its dynamic initializer 0x142a87f30 and its atexit destructor 0x142bceff0.
+BSFixedStringCS DAT_145a68160("$wt");
+}   // namespace f4m_142a87f30
+
 // @f4 0x142a878d0
 namespace f4m_142a878d0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68230;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcedd0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "ammoCount" string and schedules its release.  src: STRING "ammoCount"
-int FUN_142a878d0()
-{
-    FUN_141b42740(&DAT_145a68230, "ammoCount");
-    return FUN_142936bcc(FUN_142bcedd0);
-}
+// One definition, two functions: its dynamic initializer 0x142a878d0 and its atexit destructor 0x142bcedd0.
+BSFixedStringCS DAT_145a68230("ammoCount");
 }   // namespace f4m_142a878d0
 
 // @f4 0x142a87900
 namespace f4m_142a87900 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68228;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcede0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "ammoText" string and schedules its release.  src: STRING "ammoText"
-int FUN_142a87900()
-{
-    FUN_141b42740(&DAT_145a68228, "ammoText");
-    return FUN_142936bcc(FUN_142bcede0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87900 and its atexit destructor 0x142bcede0.
+BSFixedStringCS DAT_145a68228("ammoText");
 }   // namespace f4m_142a87900
 
 // @f4 0x142a87930
 namespace f4m_142a87930 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68210;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcedf0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "canFavorite" string and schedules its release.  src: STRING "canFavorite"
-int FUN_142a87930()
-{
-    FUN_141b42740(&DAT_145a68210, "canFavorite");
-    return FUN_142936bcc(FUN_142bcedf0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87930 and its atexit destructor 0x142bcedf0.
+BSFixedStringCS DAT_145a68210("canFavorite");
 }   // namespace f4m_142a87930
 
 // @f4 0x142a87960
 namespace f4m_142a87960 {
-struct BSFixedString;
-extern BSFixedString DAT_145a681d8;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcee00();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "formID" string and schedules its release.  src: STRING "formID"
-int FUN_142a87960()
-{
-    FUN_141b42740(&DAT_145a681d8, "formID");
-    return FUN_142936bcc(FUN_142bcee00);
-}
+// One definition, two functions: its dynamic initializer 0x142a87960 and its atexit destructor 0x142bcee00.
+BSFixedStringCS DAT_145a681d8("formID");
 }   // namespace f4m_142a87960
 
 // @f4 0x142a87990
 namespace f4m_142a87990 {
-struct BSFixedString;
-extern BSFixedString DAT_145a681d0;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcee10();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "componentOwners" string and schedules its release.  src: STRING "componentOwners"
-int FUN_142a87990()
-{
-    FUN_141b42740(&DAT_145a681d0, "componentOwners");
-    return FUN_142936bcc(FUN_142bcee10);
-}
+// One definition, two functions: its dynamic initializer 0x142a87990 and its atexit destructor 0x142bcee10.
+BSFixedStringCS DAT_145a681d0("componentOwners");
 }   // namespace f4m_142a87990
 
 // @f4 0x142a879c0
 namespace f4m_142a879c0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68158;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcee20();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "components" string and schedules its release.  src: STRING "components"
-int FUN_142a879c0()
-{
-    FUN_141b42740(&DAT_145a68158, "components");
-    return FUN_142936bcc(FUN_142bcee20);
-}
+// One definition, two functions: its dynamic initializer 0x142a879c0 and its atexit destructor 0x142bcee20.
+BSFixedStringCS DAT_145a68158("components");
 }   // namespace f4m_142a879c0
 
 // @f4 0x142a879f0
 namespace f4m_142a879f0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68100;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcee30();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "count" string and schedules its release.  src: STRING "count"
-int FUN_142a879f0()
-{
-    FUN_141b42740(&DAT_145a68100, "count");
-    return FUN_142936bcc(FUN_142bcee30);
-}
+// One definition, two functions: its dynamic initializer 0x142a879f0 and its atexit destructor 0x142bcee30.
+BSFixedStringCS DAT_145a68100("count");
 }   // namespace f4m_142a879f0
 
 // @f4 0x142a87a20
 namespace f4m_142a87a20 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68148;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcee40();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "damageType" string and schedules its release.  src: STRING "damageType"
-int FUN_142a87a20()
-{
-    FUN_141b42740(&DAT_145a68148, "damageType");
-    return FUN_142936bcc(FUN_142bcee40);
-}
+// One definition, two functions: its dynamic initializer 0x142a87a20 and its atexit destructor 0x142bcee40.
+BSFixedStringCS DAT_145a68148("damageType");
 }   // namespace f4m_142a87a20
 
 // @f4 0x142a87a50
 namespace f4m_142a87a50 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68128;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcee50();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "diffRating" string and schedules its release.  src: STRING "diffRating"
-int FUN_142a87a50()
-{
-    FUN_141b42740(&DAT_145a68128, "diffRating");
-    return FUN_142936bcc(FUN_142bcee50);
-}
+// One definition, two functions: its dynamic initializer 0x142a87a50 and its atexit destructor 0x142bcee50.
+BSFixedStringCS DAT_145a68128("diffRating");
 }   // namespace f4m_142a87a50
 
 // @f4 0x142a87a80
 namespace f4m_142a87a80 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68120;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcee60();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "difference" string and schedules its release.  src: STRING "difference"
-int FUN_142a87a80()
-{
-    FUN_141b42740(&DAT_145a68120, "difference");
-    return FUN_142936bcc(FUN_142bcee60);
-}
+// One definition, two functions: its dynamic initializer 0x142a87a80 and its atexit destructor 0x142bcee60.
+BSFixedStringCS DAT_145a68120("difference");
 }   // namespace f4m_142a87a80
 
 // @f4 0x142a87ab0
 namespace f4m_142a87ab0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68130;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcee70();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "duration" string and schedules its release.  src: STRING "duration"
-int FUN_142a87ab0()
-{
-    FUN_141b42740(&DAT_145a68130, "duration");
-    return FUN_142936bcc(FUN_142bcee70);
-}
+// One definition, two functions: its dynamic initializer 0x142a87ab0 and its atexit destructor 0x142bcee70.
+BSFixedStringCS DAT_145a68130("duration");
 }   // namespace f4m_142a87ab0
 
 // @f4 0x142a87ae0
 namespace f4m_142a87ae0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68108;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcee80();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "equipState" string and schedules its release.  src: STRING "equipState"
-int FUN_142a87ae0()
-{
-    FUN_141b42740(&DAT_145a68108, "equipState");
-    return FUN_142936bcc(FUN_142bcee80);
-}
+// One definition, two functions: its dynamic initializer 0x142a87ae0 and its atexit destructor 0x142bcee80.
+BSFixedStringCS DAT_145a68108("equipState");
 }   // namespace f4m_142a87ae0
 
 // @f4 0x142a87b10
 namespace f4m_142a87b10 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68208;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcee90();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "FavIconType" string and schedules its release.  src: STRING "FavIconType"
-int FUN_142a87b10()
-{
-    FUN_141b42740(&DAT_145a68208, "FavIconType");
-    return FUN_142936bcc(FUN_142bcee90);
-}
+// One definition, two functions: its dynamic initializer 0x142a87b10 and its atexit destructor 0x142bcee90.
+BSFixedStringCS DAT_145a68208("FavIconType");
 }   // namespace f4m_142a87b10
 
 // @f4 0x142a87b40
 namespace f4m_142a87b40 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68200;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bceea0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "FavoritesList" string and schedules its release.  src: STRING "FavoritesList"
-int FUN_142a87b40()
-{
-    FUN_141b42740(&DAT_145a68200, "FavoritesList");
-    return FUN_142936bcc(FUN_142bceea0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87b40 and its atexit destructor 0x142bceea0.
+BSFixedStringCS DAT_145a68200("FavoritesList");
 }   // namespace f4m_142a87b40
 
 // @f4 0x142a87b70
 namespace f4m_142a87b70 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68110;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bceeb0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "favorite" string and schedules its release.  src: STRING "favorite"
-int FUN_142a87b70()
-{
-    FUN_141b42740(&DAT_145a68110, "favorite");
-    return FUN_142936bcc(FUN_142bceeb0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87b70 and its atexit destructor 0x142bceeb0.
+BSFixedStringCS DAT_145a68110("favorite");
 }   // namespace f4m_142a87b70
 
 // @f4 0x142a87ba0
 namespace f4m_142a87ba0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68150;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bceec0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "filterFlag" string and schedules its release.  src: STRING "filterFlag"
-int FUN_142a87ba0()
-{
-    FUN_141b42740(&DAT_145a68150, "filterFlag");
-    return FUN_142936bcc(FUN_142bceec0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87ba0 and its atexit destructor 0x142bceec0.
+BSFixedStringCS DAT_145a68150("filterFlag");
 }   // namespace f4m_142a87ba0
 
 // @f4 0x142a87bd0
 namespace f4m_142a87bd0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a680f0;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bceed0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "formID" string and schedules its release.  src: STRING "formID"
-int FUN_142a87bd0()
-{
-    FUN_141b42740(&DAT_145a680f0, "formID");
-    return FUN_142936bcc(FUN_142bceed0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87bd0 and its atexit destructor 0x142bceed0.
+BSFixedStringCS DAT_145a680f0("formID");
 }   // namespace f4m_142a87bd0
 
 // @f4 0x142a87c00
 namespace f4m_142a87c00 {
-struct BSFixedString;
-extern BSFixedString DAT_145a681e8;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bceee0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "SelectedItemHPGain" string and schedules its release.  src: STRING "SelectedItemHPGain"
-int FUN_142a87c00()
-{
-    FUN_141b42740(&DAT_145a681e8, "SelectedItemHPGain");
-    return FUN_142936bcc(FUN_142bceee0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87c00 and its atexit destructor 0x142bceee0.
+BSFixedStringCS DAT_145a681e8("SelectedItemHPGain");
 }   // namespace f4m_142a87c00
 
 // @f4 0x142a87c30
 namespace f4m_142a87c30 {
-struct BSFixedString;
-extern BSFixedString DAT_145a681e0;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bceef0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "HolotapePlaying" string and schedules its release.  src: STRING "HolotapePlaying"
-int FUN_142a87c30()
-{
-    FUN_141b42740(&DAT_145a681e0, "HolotapePlaying");
-    return FUN_142936bcc(FUN_142bceef0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87c30 and its atexit destructor 0x142bceef0.
+BSFixedStringCS DAT_145a681e0("HolotapePlaying");
 }   // namespace f4m_142a87c30
 
 // @f4 0x142a87c60
 namespace f4m_142a87c60 {
-struct BSFixedString;
-extern BSFixedString DAT_145a681c8;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcef00();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "InvComponents" string and schedules its release.  src: STRING "InvComponents"
-int FUN_142a87c60()
-{
-    FUN_141b42740(&DAT_145a681c8, "InvComponents");
-    return FUN_142936bcc(FUN_142bcef00);
-}
+// One definition, two functions: its dynamic initializer 0x142a87c60 and its atexit destructor 0x142bcef00.
+BSFixedStringCS DAT_145a681c8("InvComponents");
 }   // namespace f4m_142a87c60
 
 // @f4 0x142a87c90
 namespace f4m_142a87c90 {
-struct BSFixedString;
-extern BSFixedString DAT_145a680d0;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcef10();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "InvFilter" string and schedules its release.  src: STRING "InvFilter"
-int FUN_142a87c90()
-{
-    FUN_141b42740(&DAT_145a680d0, "InvFilter");
-    return FUN_142936bcc(FUN_142bcef10);
-}
+// One definition, two functions: its dynamic initializer 0x142a87c90 and its atexit destructor 0x142bcef10.
+BSFixedStringCS DAT_145a680d0("InvFilter");
 }   // namespace f4m_142a87c90
 
 // @f4 0x142a87cc0
 namespace f4m_142a87cc0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a680d8;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcef20();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "InvSelectedItems" string and schedules its release.  src: STRING "InvSelectedItems"
-int FUN_142a87cc0()
-{
-    FUN_141b42740(&DAT_145a680d8, "InvSelectedItems");
-    return FUN_142936bcc(FUN_142bcef20);
-}
+// One definition, two functions: its dynamic initializer 0x142a87cc0 and its atexit destructor 0x142bcef20.
+BSFixedStringCS DAT_145a680d8("InvSelectedItems");
 }   // namespace f4m_142a87cc0
 
 // @f4 0x142a87cf0
 namespace f4m_142a87cf0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a680c8;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcef30();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "InvItems" string and schedules its release.  src: STRING "InvItems"
-int FUN_142a87cf0()
-{
-    FUN_141b42740(&DAT_145a680c8, "InvItems");
-    return FUN_142936bcc(FUN_142bcef30);
-}
+// One definition, two functions: its dynamic initializer 0x142a87cf0 and its atexit destructor 0x142bcef30.
+BSFixedStringCS DAT_145a680c8("InvItems");
 }   // namespace f4m_142a87cf0
 
 // @f4 0x142a87d20
 namespace f4m_142a87d20 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68218;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcef40();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "isLegendary" string and schedules its release.  src: STRING "isLegendary"
-int FUN_142a87d20()
-{
-    FUN_141b42740(&DAT_145a68218, "isLegendary");
-    return FUN_142936bcc(FUN_142bcef40);
-}
+// One definition, two functions: its dynamic initializer 0x142a87d20 and its atexit destructor 0x142bcef40.
+BSFixedStringCS DAT_145a68218("isLegendary");
 }   // namespace f4m_142a87d20
 
 // @f4 0x142a87d50
 namespace f4m_142a87d50 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68170;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcef50();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$acc" string and schedules its release.  src: STRING "$acc"
-int FUN_142a87d50()
-{
-    FUN_141b42740(&DAT_145a68170, "$acc");
-    return FUN_142936bcc(FUN_142bcef50);
-}
+// One definition, two functions: its dynamic initializer 0x142a87d50 and its atexit destructor 0x142bcef50.
+BSFixedStringCS DAT_145a68170("$acc");
 }   // namespace f4m_142a87d50
 
 // @f4 0x142a87d80
 namespace f4m_142a87d80 {
-struct BSFixedString;
-extern BSFixedString DAT_145a681b0;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcef60();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$charge" string and schedules its release.  src: STRING "$charge"
-int FUN_142a87d80()
-{
-    FUN_141b42740(&DAT_145a681b0, "$charge");
-    return FUN_142936bcc(FUN_142bcef60);
-}
+// One definition, two functions: its dynamic initializer 0x142a87d80 and its atexit destructor 0x142bcef60.
+BSFixedStringCS DAT_145a681b0("$charge");
 }   // namespace f4m_142a87d80
 
 // @f4 0x142a87db0
 namespace f4m_142a87db0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68188;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcef70();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$dmg" string and schedules its release.  src: STRING "$dmg"
-int FUN_142a87db0()
-{
-    FUN_141b42740(&DAT_145a68188, "$dmg");
-    return FUN_142936bcc(FUN_142bcef70);
-}
+// One definition, two functions: its dynamic initializer 0x142a87db0 and its atexit destructor 0x142bcef70.
+BSFixedStringCS DAT_145a68188("$dmg");
 }   // namespace f4m_142a87db0
 
 // @f4 0x142a87de0
 namespace f4m_142a87de0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a681a8;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcef80();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$dr" string and schedules its release.  src: STRING "$dr"
-int FUN_142a87de0()
-{
-    FUN_141b42740(&DAT_145a681a8, "$dr");
-    return FUN_142936bcc(FUN_142bcef80);
-}
+// One definition, two functions: its dynamic initializer 0x142a87de0 and its atexit destructor 0x142bcef80.
+BSFixedStringCS DAT_145a681a8("$dr");
 }   // namespace f4m_142a87de0
 
 // @f4 0x142a87e10
 namespace f4m_142a87e10 {
-struct BSFixedString;
-extern BSFixedString DAT_145a681a0;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcef90();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$HP" string and schedules its release.  src: STRING "$HP"
-int FUN_142a87e10()
-{
-    FUN_141b42740(&DAT_145a681a0, "$HP");
-    return FUN_142936bcc(FUN_142bcef90);
-}
+// One definition, two functions: its dynamic initializer 0x142a87e10 and its atexit destructor 0x142bcef90.
+BSFixedStringCS DAT_145a681a0("$HP");
 }   // namespace f4m_142a87e10
 
 // @f4 0x142a87e40
 namespace f4m_142a87e40 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68198;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcefa0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$health" string and schedules its release.  src: STRING "$health"
-int FUN_142a87e40()
-{
-    FUN_141b42740(&DAT_145a68198, "$health");
-    return FUN_142936bcc(FUN_142bcefa0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87e40 and its atexit destructor 0x142bcefa0.
+BSFixedStringCS DAT_145a68198("$health");
 }   // namespace f4m_142a87e40
 
 // @f4 0x142a87e70
 namespace f4m_142a87e70 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68178;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcefb0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$rng" string and schedules its release.  src: STRING "$rng"
-int FUN_142a87e70()
-{
-    FUN_141b42740(&DAT_145a68178, "$rng");
-    return FUN_142936bcc(FUN_142bcefb0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87e70 and its atexit destructor 0x142bcefb0.
+BSFixedStringCS DAT_145a68178("$rng");
 }   // namespace f4m_142a87e70
 
 // @f4 0x142a87ea0
 namespace f4m_142a87ea0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68190;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcefc0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "%u/%u" string and schedules its release.  src: STRING "%u/%u"
-int FUN_142a87ea0()
-{
-    FUN_141b42740(&DAT_145a68190, "%u/%u");
-    return FUN_142936bcc(FUN_142bcefc0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87ea0 and its atexit destructor 0x142bcefc0.
+BSFixedStringCS DAT_145a68190("%u/%u");
 }   // namespace f4m_142a87ea0
 
 // @f4 0x142a87ed0
 namespace f4m_142a87ed0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68180;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcefd0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$ROF" string and schedules its release.  src: STRING "$ROF"
-int FUN_142a87ed0()
-{
-    FUN_141b42740(&DAT_145a68180, "$ROF");
-    return FUN_142936bcc(FUN_142bcefd0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87ed0 and its atexit destructor 0x142bcefd0.
+BSFixedStringCS DAT_145a68180("$ROF");
 }   // namespace f4m_142a87ed0
 
 // @f4 0x142a87f00
 namespace f4m_142a87f00 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68168;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcefe0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "$val" string and schedules its release.  src: STRING "$val"
-int FUN_142a87f00()
-{
-    FUN_141b42740(&DAT_145a68168, "$val");
-    return FUN_142936bcc(FUN_142bcefe0);
-}
+// One definition, two functions: its dynamic initializer 0x142a87f00 and its atexit destructor 0x142bcefe0.
+BSFixedStringCS DAT_145a68168("$val");
 }   // namespace f4m_142a87f00
-
-// @f4 0x142a87f30
-namespace f4m_142a87f30 {
-struct FixedString
-{
-    const char* text;
-};
-
-extern FixedString DAT_145a68160;
-FixedString* FUN_141b42740(FixedString* destination, const char* text);
-void FUN_142bceff0();
-void FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a87f30()
-{
-    FUN_141b42740(&DAT_145a68160, "$wt");
-    return FUN_142936bcc(FUN_142bceff0);
-}
-}   // namespace f4m_142a87f30
 
 // @f4 0x142a87f60
 namespace f4m_142a87f60 {
-struct BSFixedString;
-extern BSFixedString DAT_145a680f8;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcf000();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "nodeID" string and schedules its release.  src: STRING "nodeID"
-int FUN_142a87f60()
-{
-    FUN_141b42740(&DAT_145a680f8, "nodeID");
-    return FUN_142936bcc(FUN_142bcf000);
-}
+// One definition, two functions: its dynamic initializer 0x142a87f60 and its atexit destructor 0x142bcf000.
+BSFixedStringCS DAT_145a680f8("nodeID");
 }   // namespace f4m_142a87f60
 
 // @f4 0x142a87f90
 namespace f4m_142a87f90 {
-struct BSFixedString;
-extern BSFixedString DAT_145a681b8;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcf010();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "PaperdollSection" string and schedules its release.  src: STRING "PaperdollSection"
-int FUN_142a87f90()
-{
-    FUN_141b42740(&DAT_145a681b8, "PaperdollSection");
-    return FUN_142936bcc(FUN_142bcf010);
-}
+// One definition, two functions: its dynamic initializer 0x142a87f90 and its atexit destructor 0x142bcf010.
+BSFixedStringCS DAT_145a681b8("PaperdollSection");
 }   // namespace f4m_142a87f90
 
 // @f4 0x142a87fc0
 namespace f4m_142a87fc0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a68140;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcf020();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "precision" string and schedules its release.  src: STRING "precision"
-int FUN_142a87fc0()
-{
-    FUN_141b42740(&DAT_145a68140, "precision");
-    return FUN_142936bcc(FUN_142bcf020);
-}
+// One definition, two functions: its dynamic initializer 0x142a87fc0 and its atexit destructor 0x142bcf020.
+BSFixedStringCS DAT_145a68140("precision");
 }   // namespace f4m_142a87fc0
 
 // @f4 0x142a87ff0
 namespace f4m_142a87ff0 {
-struct BSFixedString;
-extern BSFixedString DAT_145a681f8;
-void FUN_141b42740(BSFixedString* string, const char* text);
-void FUN_142bcf030();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "scaleWithDuration" string and schedules its release.  src: STRING "scaleWithDuration"
-int FUN_142a87ff0()
-{
-    FUN_141b42740(&DAT_145a681f8, "scaleWithDuration");
-    return FUN_142936bcc(FUN_142bcf030);
-}
+// One definition, two functions: its dynamic initializer 0x142a87ff0 and its atexit destructor 0x142bcf030.
+BSFixedStringCS DAT_145a681f8("scaleWithDuration");
 }   // namespace f4m_142a87ff0

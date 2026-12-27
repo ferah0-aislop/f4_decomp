@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142a90000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142a9e000
@@ -657,22 +659,6 @@ void FUN_142a9e560()
 }
 }   // namespace f4m_142a9e560
 
-// @f4 0x142a9e580
-namespace f4m_142a9e580 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a73ae0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bd8f50();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142a9e580()
-{
-    FUN_141b41d40(&DAT_145a73ae0, "Water");
-    FUN_142936bcc(FUN_142bd8f50);
-}
-}   // namespace f4m_142a9e580
-
 // @f4 0x142a9e5b0
 namespace f4m_142a9e5b0 {
 extern unsigned char DAT_145a73a90[];
@@ -871,190 +857,75 @@ void InitINISetting_sIntroSequence_General()
 
 // @f4 0x142a9e990
 namespace f4m_142a9e990 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a73be8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd9180();
-
-// src: The initializer's string literal supplies the name.
-void InitializeDayFixedString()
-{
-    FUN_141b41d40(&DAT_145a73be8, "Day");
-    FUN_142936bcc(FUN_142bd9180);
-}
+// One definition, two functions: its dynamic initializer 0x142a9e990 and its atexit destructor 0x142bd9180.
+BSFixedString DAT_145a73be8("Day");
 }   // namespace f4m_142a9e990
 
 // @f4 0x142a9e9c0
 namespace f4m_142a9e9c0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a73c10;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd9190();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHour12FixedString()
-{
-    FUN_141b41d40(&DAT_145a73c10, "Hour12");
-    FUN_142936bcc(FUN_142bd9190);
-}
+// One definition, two functions: its dynamic initializer 0x142a9e9c0 and its atexit destructor 0x142bd9190.
+BSFixedString DAT_145a73c10("Hour12");
 }   // namespace f4m_142a9e9c0
 
 // @f4 0x142a9e9f0
 namespace f4m_142a9e9f0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a73c08;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd91a0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeHourFixedString()
-{
-    FUN_141b41d40(&DAT_145a73c08, "Hour");
-    FUN_142936bcc(FUN_142bd91a0);
-}
+// One definition, two functions: its dynamic initializer 0x142a9e9f0 and its atexit destructor 0x142bd91a0.
+BSFixedString DAT_145a73c08("Hour");
 }   // namespace f4m_142a9e9f0
 
 // @f4 0x142a9ea20
 namespace f4m_142a9ea20 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a73c18;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd91b0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMeridiemFixedString()
-{
-    FUN_141b41d40(&DAT_145a73c18, "Meridiem");
-    FUN_142936bcc(FUN_142bd91b0);
-}
+// One definition, two functions: its dynamic initializer 0x142a9ea20 and its atexit destructor 0x142bd91b0.
+BSFixedString DAT_145a73c18("Meridiem");
 }   // namespace f4m_142a9ea20
 
 // @f4 0x142a9ea50
 namespace f4m_142a9ea50 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a73c20;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd91c0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMinutesFixedString()
-{
-    FUN_141b41d40(&DAT_145a73c20, "Minutes");
-    FUN_142936bcc(FUN_142bd91c0);
-}
+// One definition, two functions: its dynamic initializer 0x142a9ea50 and its atexit destructor 0x142bd91c0.
+BSFixedString DAT_145a73c20("Minutes");
 }   // namespace f4m_142a9ea50
 
 // @f4 0x142a9ea80
 namespace f4m_142a9ea80 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a73bf0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd91d0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMonthFixedString()
-{
-    FUN_141b41d40(&DAT_145a73bf0, "Month");
-    FUN_142936bcc(FUN_142bd91d0);
-}
+// One definition, two functions: its dynamic initializer 0x142a9ea80 and its atexit destructor 0x142bd91d0.
+BSFixedString DAT_145a73bf0("Month");
 }   // namespace f4m_142a9ea80
 
 // @f4 0x142a9eab0
 namespace f4m_142a9eab0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a73bf8;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd91e0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeMonthWordFixedString()
-{
-    FUN_141b41d40(&DAT_145a73bf8, "MonthWord");
-    FUN_142936bcc(FUN_142bd91e0);
-}
+// One definition, two functions: its dynamic initializer 0x142a9eab0 and its atexit destructor 0x142bd91e0.
+BSFixedString DAT_145a73bf8("MonthWord");
 }   // namespace f4m_142a9eab0
 
 // @f4 0x142a9eae0
 namespace f4m_142a9eae0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a73c28;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd91f0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeTimeSpanFixedString()
-{
-    FUN_141b41d40(&DAT_145a73c28, "TimeSpan");
-    FUN_142936bcc(FUN_142bd91f0);
-}
+// One definition, two functions: its dynamic initializer 0x142a9eae0 and its atexit destructor 0x142bd91f0.
+BSFixedString DAT_145a73c28("TimeSpan");
 }   // namespace f4m_142a9eae0
 
 // @f4 0x142a9eb10
 namespace f4m_142a9eb10 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a73c30;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd9200();
-
-// src: The initializer's string literal supplies the name.
-void InitializeTimerFixedString()
-{
-    FUN_141b41d40(&DAT_145a73c30, "Timer");
-    FUN_142936bcc(FUN_142bd9200);
-}
+// One definition, two functions: its dynamic initializer 0x142a9eb10 and its atexit destructor 0x142bd9200.
+BSFixedString DAT_145a73c30("Timer");
 }   // namespace f4m_142a9eb10
 
 // @f4 0x142a9eb40
 namespace f4m_142a9eb40 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a73be0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd9210();
-
-// src: The initializer's string literal supplies the name.
-void InitializeWeekdayFixedString()
-{
-    FUN_141b41d40(&DAT_145a73be0, "Weekday");
-    FUN_142936bcc(FUN_142bd9210);
-}
+// One definition, two functions: its dynamic initializer 0x142a9eb40 and its atexit destructor 0x142bd9210.
+BSFixedString DAT_145a73be0("Weekday");
 }   // namespace f4m_142a9eb40
 
 // @f4 0x142a9eb70
 namespace f4m_142a9eb70 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a73c00;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bd9220();
-
-// src: The initializer's string literal supplies the name.
-void InitializeYearFixedString()
-{
-    FUN_141b41d40(&DAT_145a73c00, "Year");
-    FUN_142936bcc(FUN_142bd9220);
-}
+// One definition, two functions: its dynamic initializer 0x142a9eb70 and its atexit destructor 0x142bd9220.
+BSFixedString DAT_145a73c00("Year");
 }   // namespace f4m_142a9eb70
+
+// @f4 0x142a9e580
+namespace f4m_142a9e580 {
+// One definition, two functions: its dynamic initializer 0x142a9e580 and its atexit destructor 0x142bd8f50.
+BSFixedString DAT_145a73ae0("Water");
+}   // namespace f4m_142a9e580
 
 // @f4 0x142a9ec10
 namespace f4m_142a9ec10 {

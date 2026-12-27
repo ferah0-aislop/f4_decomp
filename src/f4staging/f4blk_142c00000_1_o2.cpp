@@ -282,36 +282,6 @@ void FUN_142c011d0()
 }
 }   // namespace f4m_142c011d0
 
-// @f4 0x142c011f0
-namespace f4m_142c011f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146577ed8;
-void FUN_141b41e60(void *object);
-
-void FUN_142c011f0() { FUN_141b41e60(&DAT_146577ed8); }
-}   // namespace f4m_142c011f0
-
-// @f4 0x142c01200
-namespace f4m_142c01200 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146577ec8;
-void FUN_141b41e60(void *object);
-
-void FUN_142c01200() { FUN_141b41e60(&DAT_146577ec8); }
-}   // namespace f4m_142c01200
-
-// @f4 0x142c01210
-namespace f4m_142c01210 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_146577ed0;
-void FUN_141b41e60(void *object);
-
-void FUN_142c01210() { FUN_141b41e60(&DAT_146577ed0); }
-}   // namespace f4m_142c01210
-
 // @f4 0x142c012a0
 namespace f4m_142c012a0 {
 class Setting;

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142ac0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142acb4c0
@@ -221,18 +223,8 @@ void FUN_142acb790()
 
 // @f4 0x142acb7a0
 namespace f4m_142acb7a0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adbe40;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf33e0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142acb7a0()
-{
-    FUN_141b41d40(&DAT_145adbe40, "LoadingMenuZoomTarget");
-    FUN_142936bcc(FUN_142bf33e0);
-}
+// One definition, two functions: its dynamic initializer 0x142acb7a0 and its atexit destructor 0x142bf33e0.
+BSFixedString DAT_145adbe40("LoadingMenuZoomTarget");
 }   // namespace f4m_142acb7a0
 
 // @f4 0x142acb8f0

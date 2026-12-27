@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1429b0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1429be010
 namespace f4m_1429be010 {
@@ -881,53 +883,23 @@ void FUN_1429beb80()
 }
 }   // namespace f4m_1429beb80
 
-// @f4 0x1429beba0
-namespace f4m_1429beba0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458e1b10;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b618b0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429beba0()
-{
-    FUN_141b41d40(&DAT_1458e1b10, "IMovementPlayerControls");
-    FUN_142936bcc(FUN_142b618b0);
-}
-}   // namespace f4m_1429beba0
+// @f4 0x1429bec00
+namespace f4m_1429bec00 {
+// One definition, two functions: its dynamic initializer 0x1429bec00 and its atexit destructor 0x142b618d0.
+BSFixedString DAT_1458e1b20("Set Player Controls");
+}   // namespace f4m_1429bec00
 
 // @f4 0x1429bebd0
 namespace f4m_1429bebd0 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458e1b18;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b618c0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429bebd0()
-{
-    FUN_141b41d40(&DAT_1458e1b18, "IMovementPlayerControlsFilter");
-    FUN_142936bcc(FUN_142b618c0);
-}
+// One definition, two functions: its dynamic initializer 0x1429bebd0 and its atexit destructor 0x142b618c0.
+BSFixedString DAT_1458e1b18("IMovementPlayerControlsFilter");
 }   // namespace f4m_1429bebd0
 
-// @f4 0x1429bec00
-namespace f4m_1429bec00 {
-class BSFixedString;
-
-extern BSFixedString DAT_1458e1b20;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142b618d0();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_1429bec00()
-{
-    FUN_141b41d40(&DAT_1458e1b20, "Set Player Controls");
-    FUN_142936bcc(FUN_142b618d0);
-}
-}   // namespace f4m_1429bec00
+// @f4 0x1429beba0
+namespace f4m_1429beba0 {
+// One definition, two functions: its dynamic initializer 0x1429beba0 and its atexit destructor 0x142b618b0.
+BSFixedString DAT_1458e1b10("IMovementPlayerControls");
+}   // namespace f4m_1429beba0
 
 // @f4 0x1429bec30
 namespace f4m_1429bec30 {

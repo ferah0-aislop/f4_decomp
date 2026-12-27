@@ -1,25 +1,16 @@
 // src/f4staging/f4blk_142ae0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <locale.h>
 #include <windows.h>
+#include "BSFixedString.h"
 
 // @f4 0x142ae00c0
 namespace f4m_142ae00c0 {
-class BSFixedString;
-extern BSFixedString DAT_145b02e50;
-
-void FUN_141b41d40(BSFixedString* string, const char* value);
-void FUN_142bfc0f0();
-int FUN_142936bcc(void (*cleanup)());
-
-// src: reasoned from the "BShkbAnimationGraph" string literal.
-void InitializeBShkbAnimationGraphFixedString()
-{
-    FUN_141b41d40(&DAT_145b02e50, "BShkbAnimationGraph");
-    FUN_142936bcc(FUN_142bfc0f0);
-}
+// One definition, two functions: its dynamic initializer 0x142ae00c0 and its atexit destructor 0x142bfc0f0.
+BSFixedString DAT_145b02e50("BShkbAnimationGraph");
 }   // namespace f4m_142ae00c0
 
 // @f4 0x142ae0100
@@ -33,37 +24,10 @@ void FUN_142ae0100()
 }
 }   // namespace f4m_142ae0100
 
-// @f4 0x142ae0110
-namespace f4m_142ae0110 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b02d08;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bfc110();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ae0110()
-{
-    FUN_141b41d40(&DAT_145b02d08, "$-NoMoreVariables-$");
-    FUN_142936bcc(FUN_142bfc110);
-}
-}   // namespace f4m_142ae0110
-
 // @f4 0x142ae0140
 namespace f4m_142ae0140 {
-class BSFixedString;
-extern BSFixedString DAT_145b02d00;
-
-void FUN_141b41d40(BSFixedString* string, const char* value);
-void FUN_142bfc140();
-int FUN_142936bcc(void (*cleanup)());
-
-// src: reasoned from the "iState" string literal.
-void InitializeIStateFixedString()
-{
-    FUN_141b41d40(&DAT_145b02d00, "iState");
-    FUN_142936bcc(FUN_142bfc140);
-}
+// One definition, two functions: its dynamic initializer 0x142ae0140 and its atexit destructor 0x142bfc140.
+BSFixedString DAT_145b02d00("iState");
 }   // namespace f4m_142ae0140
 
 // @f4 0x142ae0170
@@ -415,19 +379,8 @@ void FUN_142ae07c0()
 
 // @f4 0x142ae07d0
 namespace f4m_142ae07d0 {
-class BSFixedString;
-extern BSFixedString DAT_145b02eb8;
-
-void FUN_141b41d40(BSFixedString* string, const char* value);
-void FUN_142bfc480();
-int FUN_142936bcc(void (*cleanup)());
-
-// src: reasoned from the "AnimationSpeedInformationDBData" string literal.
-void InitializeAnimationSpeedInformationDBDataFixedString()
-{
-    FUN_141b41d40(&DAT_145b02eb8, "AnimationSpeedInformationDBData");
-    FUN_142936bcc(FUN_142bfc480);
-}
+// One definition, two functions: its dynamic initializer 0x142ae07d0 and its atexit destructor 0x142bfc480.
+BSFixedString DAT_145b02eb8("AnimationSpeedInformationDBData");
 }   // namespace f4m_142ae07d0
 
 // @f4 0x142ae0800
@@ -678,19 +631,8 @@ void FUN_142ae0a30()
 
 // @f4 0x142ae0a70
 namespace f4m_142ae0a70 {
-class BSFixedString;
-extern BSFixedString DAT_145b02fb0;
-
-void FUN_141b41d40(BSFixedString* string, const char* value);
-void FUN_142bfc680();
-int FUN_142936bcc(void (*cleanup)());
-
-// src: reasoned from the "AnimationStanceDBData" string literal.
-void InitializeAnimationStanceDBDataFixedString()
-{
-    FUN_141b41d40(&DAT_145b02fb0, "AnimationStanceDBData");
-    FUN_142936bcc(FUN_142bfc680);
-}
+// One definition, two functions: its dynamic initializer 0x142ae0a70 and its atexit destructor 0x142bfc680.
+BSFixedString DAT_145b02fb0("AnimationStanceDBData");
 }   // namespace f4m_142ae0a70
 
 // @f4 0x142ae0aa0
@@ -816,36 +758,14 @@ void FUN_142ae0b10(void)
 
 // @f4 0x142ae0be0
 namespace f4m_142ae0be0 {
-class BSFixedString;
-extern BSFixedString DAT_145b03108;
-
-void FUN_141b41d40(BSFixedString* string, const char* value);
-void FUN_142bfc6b0();
-int FUN_142936bcc(void (*cleanup)());
-
-// src: reasoned from the "AnimationBoneTransform" string literal.
-void InitializeAnimationBoneTransformFixedString()
-{
-    FUN_141b41d40(&DAT_145b03108, "AnimationBoneTransform");
-    FUN_142936bcc(FUN_142bfc6b0);
-}
+// One definition, two functions: its dynamic initializer 0x142ae0be0 and its atexit destructor 0x142bfc6b0.
+BSFixedString DAT_145b03108("AnimationBoneTransform");
 }   // namespace f4m_142ae0be0
 
 // @f4 0x142ae0c10
 namespace f4m_142ae0c10 {
-class BSFixedString;
-extern BSFixedString DAT_145b03100;
-
-void FUN_141b41d40(BSFixedString* string, const char* value);
-void FUN_142bfc6c0();
-int FUN_142936bcc(void (*cleanup)());
-
-// src: reasoned from the "NiPoint3" string literal.
-void InitializeNiPoint3FixedString()
-{
-    FUN_141b41d40(&DAT_145b03100, "NiPoint3");
-    FUN_142936bcc(FUN_142bfc6c0);
-}
+// One definition, two functions: its dynamic initializer 0x142ae0c10 and its atexit destructor 0x142bfc6c0.
+BSFixedString DAT_145b03100("NiPoint3");
 }   // namespace f4m_142ae0c10
 
 // @f4 0x142ae0c40
@@ -921,22 +841,6 @@ void FUN_142ae0cc0()
 }
 }   // namespace f4m_142ae0cc0
 
-// @f4 0x142ae0cd0
-namespace f4m_142ae0cd0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b03148;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bfc770();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ae0cd0()
-{
-    FUN_141b41d40(&DAT_145b03148, "Meshes/AnimTextData/AnimationFileData/");
-    FUN_142936bcc(FUN_142bfc770);
-}
-}   // namespace f4m_142ae0cd0
-
 // @f4 0x142ae0d00
 namespace f4m_142ae0d00 {
 extern float DAT_145b031ec;
@@ -1006,23 +910,6 @@ void FUN_142ae0da0()
 }
 }   // namespace f4m_142ae0da0
 
-// @f4 0x142ae0e30
-namespace f4m_142ae0e30 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b03560;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfc7d0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeCollectionAnimationSpeedContourNameFixedString()
-{
-    FUN_141b41d40(&DAT_145b03560, "CollectionAnimationSpeedContourName");
-    FUN_142936bcc(FUN_142bfc7d0);
-}
-}   // namespace f4m_142ae0e30
-
 // @f4 0x142ae0e60
 namespace f4m_142ae0e60 {
 extern float DAT_145b03544;
@@ -1046,39 +933,35 @@ void FUN_142ae0e80()
 }
 }   // namespace f4m_142ae0e80
 
-// @f4 0x142ae0ea0
-namespace f4m_142ae0ea0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b03550;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfc7e0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeIndividualClipAnimationSpeedContourFixedString()
-{
-    FUN_141b41d40(&DAT_145b03550, "IndividualClipAnimationSpeedContour");
-    FUN_142936bcc(FUN_142bfc7e0);
-}
-}   // namespace f4m_142ae0ea0
-
 // @f4 0x142ae0ed0
 namespace f4m_142ae0ed0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145b03558;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bfc7f0();
-
-// src: The initializer's string literal supplies the name.
-void InitializeSpeedSampledAnimationSpeedContourFixedString()
-{
-    FUN_141b41d40(&DAT_145b03558, "SpeedSampledAnimationSpeedContour");
-    FUN_142936bcc(FUN_142bfc7f0);
-}
+// One definition, two functions: its dynamic initializer 0x142ae0ed0 and its atexit destructor 0x142bfc7f0.
+BSFixedString DAT_145b03558("SpeedSampledAnimationSpeedContour");
 }   // namespace f4m_142ae0ed0
+
+// @f4 0x142ae0ea0
+namespace f4m_142ae0ea0 {
+// One definition, two functions: its dynamic initializer 0x142ae0ea0 and its atexit destructor 0x142bfc7e0.
+BSFixedString DAT_145b03550("IndividualClipAnimationSpeedContour");
+}   // namespace f4m_142ae0ea0
+
+// @f4 0x142ae0e30
+namespace f4m_142ae0e30 {
+// One definition, two functions: its dynamic initializer 0x142ae0e30 and its atexit destructor 0x142bfc7d0.
+BSFixedString DAT_145b03560("CollectionAnimationSpeedContourName");
+}   // namespace f4m_142ae0e30
+
+// @f4 0x142ae0110
+namespace f4m_142ae0110 {
+// One definition, two functions: its dynamic initializer 0x142ae0110 and its atexit destructor 0x142bfc110.
+BSFixedString DAT_145b02d08("$-NoMoreVariables-$");
+}   // namespace f4m_142ae0110
+
+// @f4 0x142ae0cd0
+namespace f4m_142ae0cd0 {
+// One definition, two functions: its dynamic initializer 0x142ae0cd0 and its atexit destructor 0x142bfc770.
+BSFixedString DAT_145b03148("Meshes/AnimTextData/AnimationFileData/");
+}   // namespace f4m_142ae0cd0
 
 // @f4 0x142ae0f00
 namespace f4m_142ae0f00 {

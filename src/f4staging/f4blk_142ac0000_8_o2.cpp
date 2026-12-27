@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142ac0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142ac80a0
@@ -482,101 +484,41 @@ void FUN_142ac8d90()
 }
 }   // namespace f4m_142ac8d90
 
-// @f4 0x142ac8da0
-namespace f4m_142ac8da0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb7f0;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf1b10();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac8da0()
-{
-    FUN_141b41d40(&DAT_145adb7f0, "SetHealthMeterPercent");
-    FUN_142936bcc(FUN_142bf1b10);
-}
-}   // namespace f4m_142ac8da0
-
-// @f4 0x142ac8dd0
-namespace f4m_142ac8dd0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb808;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf1b20();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac8dd0()
-{
-    FUN_141b41d40(&DAT_145adb808, "StartMagickaBlinking");
-    FUN_142936bcc(FUN_142bf1b20);
-}
-}   // namespace f4m_142ac8dd0
+// @f4 0x142ac8e30
+namespace f4m_142ac8e30 {
+// One definition, two functions: its dynamic initializer 0x142ac8e30 and its atexit destructor 0x142bf1b50.
+BSFixedString DAT_145adb810("StartStaminaBlinking");
+}   // namespace f4m_142ac8e30
 
 // @f4 0x142ac8e00
 namespace f4m_142ac8e00 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb7f8;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf1b30();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac8e00()
-{
-    FUN_141b41d40(&DAT_145adb7f8, "SetMagickaMeterPercent");
-    FUN_142936bcc(FUN_142bf1b30);
-}
+// One definition, two functions: its dynamic initializer 0x142ac8e00 and its atexit destructor 0x142bf1b30.
+BSFixedString DAT_145adb7f8("SetMagickaMeterPercent");
 }   // namespace f4m_142ac8e00
-
-// @f4 0x142ac8e30
-namespace f4m_142ac8e30 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb810;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf1b50();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac8e30()
-{
-    FUN_141b41d40(&DAT_145adb810, "StartStaminaBlinking");
-    FUN_142936bcc(FUN_142bf1b50);
-}
-}   // namespace f4m_142ac8e30
-
-// @f4 0x142ac8e60
-namespace f4m_142ac8e60 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb818;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf1b60();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac8e60()
-{
-    FUN_141b41d40(&DAT_145adb818, "FadeOutStamina");
-    FUN_142936bcc(FUN_142bf1b60);
-}
-}   // namespace f4m_142ac8e60
 
 // @f4 0x142ac8e90
 namespace f4m_142ac8e90 {
-class BSFixedString;
-
-extern BSFixedString DAT_145adb800;
-extern void FUN_141b41d40(BSFixedString* value, const char* text);
-extern void FUN_142bf1b70();
-extern int FUN_142936bcc(void (*cleanup)());
-
-void FUN_142ac8e90()
-{
-    FUN_141b41d40(&DAT_145adb800, "SetStaminaMeterPercent");
-    FUN_142936bcc(FUN_142bf1b70);
-}
+// One definition, two functions: its dynamic initializer 0x142ac8e90 and its atexit destructor 0x142bf1b70.
+BSFixedString DAT_145adb800("SetStaminaMeterPercent");
 }   // namespace f4m_142ac8e90
+
+// @f4 0x142ac8dd0
+namespace f4m_142ac8dd0 {
+// One definition, two functions: its dynamic initializer 0x142ac8dd0 and its atexit destructor 0x142bf1b20.
+BSFixedString DAT_145adb808("StartMagickaBlinking");
+}   // namespace f4m_142ac8dd0
+
+// @f4 0x142ac8e60
+namespace f4m_142ac8e60 {
+// One definition, two functions: its dynamic initializer 0x142ac8e60 and its atexit destructor 0x142bf1b60.
+BSFixedString DAT_145adb818("FadeOutStamina");
+}   // namespace f4m_142ac8e60
+
+// @f4 0x142ac8da0
+namespace f4m_142ac8da0 {
+// One definition, two functions: its dynamic initializer 0x142ac8da0 and its atexit destructor 0x142bf1b10.
+BSFixedString DAT_145adb7f0("SetHealthMeterPercent");
+}   // namespace f4m_142ac8da0
 
 // @f4 0x142ac8ec0
 namespace f4m_142ac8ec0 {

@@ -778,16 +778,6 @@ void FUN_141b41e60(void *object);
 void FUN_142bcbb80() { FUN_141b41e60(&DAT_145a67120); }
 }   // namespace f4m_142bcbb80
 
-// @f4 0x142bcbe50
-namespace f4m_142bcbe50 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a670e0;
-void FUN_141b41e60(void *object);
-
-void FUN_142bcbe50() { FUN_141b41e60(&DAT_145a670e0); }
-}   // namespace f4m_142bcbe50
-
 // @f4 0x142bcbe60
 namespace f4m_142bcbe60 {
 struct NiRefObj {

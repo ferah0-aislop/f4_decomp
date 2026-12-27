@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142a80000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142a85560
 namespace f4m_142a85560 {
@@ -66,109 +68,41 @@ void FUN_142a855e0()
 }
 }   // namespace f4m_142a855e0
 
+// @f4 0x142a857d0
+namespace f4m_142a857d0 {
+// One definition, two functions: its dynamic initializer 0x142a857d0 and its atexit destructor 0x142bcd080.
+BSFixedString DAT_145a674f0("LookAtHead_OnGain");
+}   // namespace f4m_142a857d0
+
 // @f4 0x142a85620
 namespace f4m_142a85620 {
-struct BSFixedString;
-extern BSFixedString DAT_145a674a0;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142bccfb0();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "ScriptObject" string and schedules its release.  src: STRING "ScriptObject"
-int FUN_142a85620()
-{
-    FUN_141b41d40(&DAT_145a674a0, "ScriptObject");
-    return FUN_142936bcc(FUN_142bccfb0);
-}
+// One definition, two functions: its dynamic initializer 0x142a85620 and its atexit destructor 0x142bccfb0.
+BSFixedString DAT_145a674a0("ScriptObject");
 }   // namespace f4m_142a85620
-
-// @f4 0x142a85650
-namespace f4m_142a85650 {
-// src: modding community (shared symbol map)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string) throw();
-
-    const char* data;
-};
-
-extern BSFixedString DAT_145a67480;
-
-void FUN_142bccfc0();
-int FUN_142936bcc(void (*function)());
-
-// Constructs the empty fixed string DAT_145a67480 and schedules its destructor FUN_142bccfc0 for exit.
-void FUN_142a85650()
-{
-    new (&DAT_145a67480) BSFixedString("");
-    FUN_142936bcc(FUN_142bccfc0);
-}
-}   // namespace f4m_142a85650
 
 // @f4 0x142a85740
 namespace f4m_142a85740 {
-struct BSFixedString;
-extern BSFixedString DAT_145a67498;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142bcd050();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "self" string and schedules its release.  src: STRING "self"
-int FUN_142a85740()
-{
-    FUN_141b41d40(&DAT_145a67498, "self");
-    return FUN_142936bcc(FUN_142bcd050);
-}
+// One definition, two functions: its dynamic initializer 0x142a85740 and its atexit destructor 0x142bcd050.
+BSFixedString DAT_145a67498("self");
 }   // namespace f4m_142a85740
 
 // @f4 0x142a85770
 namespace f4m_142a85770 {
-struct BSFixedString;
-extern BSFixedString DAT_145a67490;
-void FUN_141b41d40(BSFixedString* string, const char* text);
-void FUN_142bcd060();
-int FUN_142936bcc(void (*function)());
-
-// Builds the global "::State" string and schedules its release.  src: STRING "::State"
-int FUN_142a85770()
-{
-    FUN_141b41d40(&DAT_145a67490, "::State");
-    return FUN_142936bcc(FUN_142bcd060);
-}
+// One definition, two functions: its dynamic initializer 0x142a85770 and its atexit destructor 0x142bcd060.
+BSFixedString DAT_145a67490("::State");
 }   // namespace f4m_142a85770
+
+// @f4 0x142a85650
+namespace f4m_142a85650 {
+// One definition, two functions: its dynamic initializer 0x142a85650 and its atexit destructor 0x142bccfc0.
+BSFixedString DAT_145a67480("");
+}   // namespace f4m_142a85650
 
 // @f4 0x142a857a0
 namespace f4m_142a857a0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_145a67488[];
-void FUN_141b41d40(void*, void*);
-void FUN_142936bcc(void (*)());
-void FUN_142bcd070();
-
-void FUN_142a857a0()
-{
-    FUN_141b41d40(DAT_145a67488, DAT_142c4bb83);
-    FUN_142936bcc(FUN_142bcd070);
-}
+// One definition, two functions: its dynamic initializer 0x142a857a0 and its atexit destructor 0x142bcd070.
+BSFixedString DAT_145a67488("");
 }   // namespace f4m_142a857a0
-
-// @f4 0x142a857d0
-namespace f4m_142a857d0 {
-class BSFixedString;
-
-extern BSFixedString DAT_145a674f0;
-extern BSFixedString* FUN_141b41d40(BSFixedString* string, const char* text);
-extern int FUN_142936bcc(void (*callback)());
-extern void FUN_142bcd080();
-
-// src: The initializer's string literal supplies the name.
-void InitializeLookAtHeadOnGainFixedString()
-{
-    FUN_141b41d40(&DAT_145a674f0, "LookAtHead_OnGain");
-    FUN_142936bcc(FUN_142bcd080);
-}
-}   // namespace f4m_142a857d0
 
 // @f4 0x142a85860
 namespace f4m_142a85860 {

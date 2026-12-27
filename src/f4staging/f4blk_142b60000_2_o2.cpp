@@ -99,26 +99,6 @@ void DestroyINISetting_iNumSteps_Dismemberment()
 }
 }   // namespace f4m_142b62040
 
-// @f4 0x142b62080
-namespace f4m_142b62080 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458e29e8;
-void FUN_141b41e60(void *object);
-
-void FUN_142b62080() { FUN_141b41e60(&DAT_1458e29e8); }
-}   // namespace f4m_142b62080
-
-// @f4 0x142b62090
-namespace f4m_142b62090 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458e2a00;
-void FUN_141b41e60(void *object);
-
-void FUN_142b62090() { FUN_141b41e60(&DAT_1458e2a00); }
-}   // namespace f4m_142b62090
-
 // @f4 0x142b620a0
 namespace f4m_142b620a0 {
 class Setting;
@@ -848,26 +828,6 @@ void FUN_1402f5a10(void *object);
 
 void FUN_142b62dd0() { FUN_1402f5a10(&DAT_1436e2118); }
 }   // namespace f4m_142b62dd0
-
-// @f4 0x142b62de0
-namespace f4m_142b62de0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458e3068;
-void FUN_141b41e60(void *object);
-
-void FUN_142b62de0() { FUN_141b41e60(&DAT_1458e3068); }
-}   // namespace f4m_142b62de0
-
-// @f4 0x142b62df0
-namespace f4m_142b62df0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458e3070;
-void FUN_141b41e60(void *object);
-
-void FUN_142b62df0() { FUN_141b41e60(&DAT_1458e3070); }
-}   // namespace f4m_142b62df0
 
 // @f4 0x142b62e00
 namespace f4m_142b62e00 {

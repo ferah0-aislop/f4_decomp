@@ -403,26 +403,6 @@ void FUN_140358590(void *object);
 void FUN_142b656f0() { FUN_140358590(&DAT_1436e5798); }
 }   // namespace f4m_142b656f0
 
-// @f4 0x142b65700
-namespace f4m_142b65700 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458e3e08;
-void FUN_141b41e60(void *object);
-
-void FUN_142b65700() { FUN_141b41e60(&DAT_1458e3e08); }
-}   // namespace f4m_142b65700
-
-// @f4 0x142b65710
-namespace f4m_142b65710 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_1458e3e10;
-void FUN_141b41e60(void *object);
-
-void FUN_142b65710() { FUN_141b41e60(&DAT_1458e3e10); }
-}   // namespace f4m_142b65710
-
 // @f4 0x142b65720
 namespace f4m_142b65720 {
 // Same code as 0x142a62da0 (matched). Original name unknown.
