@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_ALL_CLASSES
 #include <new>
 #include <float.h>
 #include "MemoryManager.h"
@@ -5,12 +6,6 @@
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include "ActorValue.h"
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS();
-    ~BSFixedStringCS();
-    BSStringPool::Entry *pData;
-};
 
 struct TESFullName {
     struct Methods {

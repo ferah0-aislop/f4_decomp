@@ -1,19 +1,15 @@
 // src/f4staging/f4blk_142770000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142771250
 namespace f4m_142771250 {
 // src: PC_PDB_2019 0x142771250
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 class BSBitReader;
 
@@ -233,12 +229,6 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 namespace f4m_142771420 {
 // src: PC_PDB_2019 0x142771420
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 class BSBitReader;
 
@@ -466,12 +456,6 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 namespace f4m_1427716b0 {
 // src: PC_PDB_2019 0x1427716b0
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 class BSBitReader;
 
@@ -703,11 +687,6 @@ public:
     unsigned __int64 uiBitOffset;
 };
 
-class BSFixedString {
-public:
-    void* pData;
-    ~BSFixedString();
-};
 
 template <class F>
 class BSTThreadScrapFunction {
@@ -889,12 +868,6 @@ void BSScript::Internal::CodeTasklet::HandleCast(BSBitReader& akArgStream)
 namespace f4m_142771d50 {
 // src: PC_PDB_2019 0x142771d50
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 class BSBitReader;
 

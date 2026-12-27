@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include "Setting.h"
+#include "BSFixedString.h"
 
 enum BSEventNotifyControl
 {
@@ -59,11 +60,6 @@ public:
     T* pPtr;
 };
 
-class BSFixedString
-{
-public:
-    void* pData;
-};
 
 extern BSFixedString DAT_145adcd70; // sOnContainerChangedEventC
 extern BSFixedString DAT_145adcd90; // sOnItemAddedEventC

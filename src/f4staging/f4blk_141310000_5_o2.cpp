@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141310000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <atomic>
 #include <stdint.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413150e0
 namespace f4m_1413150e0 {
@@ -545,11 +547,6 @@ public:
     uint32_t uiLength;
 };
 
-class BSFixedString {
-public:
-    const char* QString() const;
-    BSFixedString& operator=(const char* str);
-};
 
 namespace BSScript {
 class Object {
@@ -772,13 +769,6 @@ namespace f4m_1413159a0 {
 // Builds the description "%s%s listening for event %s from %s" of an event registration in stack buffers and stores
 // the resulting string in a_result.  src: string in the executable
 
-class BSFixedString  // src: RTTI
-{
-public:
-	BSFixedString& operator=(const char* a_string);
-
-	const char* data;  // 00
-};
 
 struct FormattedString
 {
@@ -1044,11 +1034,6 @@ int FUN_141315c60(Lambda_141315c60* self, const void* __formal, CustomEventTarge
 
 // @f4 0x141315cd0
 namespace f4m_141315cd0 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct FormatBuffer
@@ -1248,12 +1233,6 @@ int CustomEventLogFunctor::operator()(
 
 // @f4 0x141315f20
 namespace f4m_141315f20 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* text);
-    const char* data;
-};
 
 struct NamedThing
 {

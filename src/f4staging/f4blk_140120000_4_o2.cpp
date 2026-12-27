@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140120000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x140124060
 namespace f4m_140124060 {
@@ -679,10 +681,6 @@ void FUN_140124a60(HashMap_140124a60* map)
 namespace f4m_140124b30 {
 extern "C" long _InterlockedCompareExchange(long* destination, long exchange, long comparand);
 
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 struct RefCounted
 {
@@ -724,10 +722,6 @@ void FUN_140124b30(Object* object)
 namespace f4m_140124bc0 {
 extern "C" long _InterlockedCompareExchange(long* destination, long exchange, long comparand);
 
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 struct RefCounted
 {

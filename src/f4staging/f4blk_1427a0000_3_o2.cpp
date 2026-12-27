@@ -4,6 +4,7 @@
 #include <new>
 #include <string.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1427a3030
 namespace f4m_1427a3030 {
@@ -104,10 +105,6 @@ void FUN_1427a3130(SortList* list, void* context)
 
 // @f4 0x1427a31b0
 namespace f4m_1427a31b0 {
-class BSFixedString {
-public:
-	void* pData;
-};
 
 template <class T>
 class BSTScrapSet {

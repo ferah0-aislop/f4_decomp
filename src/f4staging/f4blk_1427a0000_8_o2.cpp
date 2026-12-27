@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1427a0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1427a8060
 namespace f4m_1427a8060 {
@@ -591,13 +593,6 @@ struct RefCounted
 	long iRefCount;
 };
 
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 inline void* operator new(unsigned __int64, void* apWhere) throw()
 {
 	return apWhere;

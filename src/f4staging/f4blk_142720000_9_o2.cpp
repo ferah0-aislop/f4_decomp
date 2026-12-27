@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x142729000
 namespace f4m_142729000 {
@@ -97,10 +98,6 @@ Object_1427290e0* FUN_1427290e0(Object_1427290e0* object, void* unused, void* so
 
 // @f4 0x142729110
 namespace f4m_142729110 {
-struct BSFixedString
-{
-    uint8_t unknown000[0x8];
-};
 
 struct Object
 {

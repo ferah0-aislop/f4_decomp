@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1402bb080
 namespace f4m_1402bb080 {
@@ -1081,9 +1082,6 @@ uint64_t FUN_1402bbec0(uint64_t arg1)
 namespace f4m_1402bbf30 {
 struct StringPoolEntry;
 
-struct BSFixedString {
-    StringPoolEntry* entry;
-};
 
 struct NiExtraData {
     const void* dispatch;

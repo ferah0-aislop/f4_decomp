@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x141b860c0
 namespace f4m_141b860c0 {
@@ -161,12 +162,6 @@ ErrorCode LooseFileAsyncStream::DoOpen()
 
 // @f4 0x141b86c10
 namespace f4m_141b86c10 {
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;    // string pool entry; type not needed here
-};
 
 class BSSystemFile {
 public:

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142110000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142117910
 namespace f4m_142117910 {
@@ -124,13 +126,6 @@ bool Streamer_142117910::ConsumeToSchedule(StreamRequest_142117910** appDeadHead
 
 // @f4 0x142117b10
 namespace f4m_142117b10 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arRhs);
-
-    const char* pData;
-};
 
 extern char DAT_1438cc980[];        // MemoryManager singleton storage
 extern unsigned int DAT_1438cce00;  // its init fence
@@ -286,12 +281,6 @@ namespace ScaleformFile
 namespace f4m_142117fc0 {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 namespace ScaleformFile { struct FileData; struct DBTraits {}; }
 

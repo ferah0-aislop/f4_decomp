@@ -1,16 +1,13 @@
 // src/f4staging/f4blk_1407b0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1407bf810
 namespace f4m_1407bf810 {
 class BGSTerrainChunk;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BGSBtrDB { struct DBTraits { struct ArgsType { uint8_t unk00[0x20]; ~ArgsType(); }; }; }
 

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140190000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x14019e140
 namespace f4m_14019e140 {
@@ -29,13 +31,6 @@ struct Unknown14019e140Functor {
     BSScrapArrayAllocator* allocator;
 };
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& aRHS);
-
-    const char* data;
-};
 
 namespace AnimationClipDataSingleton {
 
@@ -155,13 +150,7 @@ uint32_t BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::Add<const BSFixed
 // @f4 0x14019e340
 namespace f4m_14019e340 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
 
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c49db8[];
@@ -220,11 +209,6 @@ uint32_t Unknown14019e340Array::FUN_14019e340(const BSFixedString& aP0, const BS
 // @f4 0x14019eb30
 namespace f4m_14019eb30 {
 class ScrapHeap;
-class BSFixedString {
-    const void* pData;
-public:
-    BSFixedString(const BSFixedString&);
-};
 struct SubgraphIdentifier { unsigned __int64 value; };
 class AnimationClipDataSingleton {
 public:
@@ -276,11 +260,6 @@ void BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::C
 namespace f4m_14019ee20 {
 class TESIdleForm;
 class ScrapHeap;
-class BSFixedString {
-    const void* pData;
-public:
-    BSFixedString(const BSFixedString&);
-};
 struct SubgraphIdentifier { unsigned __int64 value; };
 struct CollectQualifyingIdlesHelperData {
     SubgraphIdentifier identifier;

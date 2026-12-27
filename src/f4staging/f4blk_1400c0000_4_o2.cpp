@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400c4000
 namespace f4m_1400c4000 {
@@ -273,14 +274,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: RTTI (BSExtraData)
 class BSExtraData

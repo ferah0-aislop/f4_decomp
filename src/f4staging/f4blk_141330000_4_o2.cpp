@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x141334010
 namespace f4m_141334010 {
@@ -773,7 +774,6 @@ namespace f4m_1413348d0 {
 extern void* DAT_142d90478;
 extern void* DAT_142d90518;
 
-struct BSFixedString { void* unk00; };
 extern "C" void FUN_141b41d70(BSFixedString* self, const BSFixedString* src);
 extern "C" void FUN_1426ed160(void* object);
 

@@ -327,10 +327,7 @@ bool FUN_141339520(unsigned int* apValue, void** appObject)
 // @f4 0x141339590
 namespace f4m_141339590 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);
@@ -662,10 +659,6 @@ enum ForEachResult {
 };
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-};
 
 class BSStorage {
 public:

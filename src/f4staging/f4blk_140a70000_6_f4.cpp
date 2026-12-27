@@ -1,14 +1,16 @@
 // src/f4staging/f4blk_140a70000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <type_traits>
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a76600
 namespace f4m_140a76600 {
-class BSFixedString {const char* data;public:~BSFixedString();};
 class BGSSoundDescriptorForm;
 struct HUDPerkVaultBoyData {
     BSFixedString SwfName;
@@ -53,14 +55,6 @@ HUDPerkVaultBoy::~HUDPerkVaultBoy() {}
 namespace f4m_140a766a0 {
 // src: PC_PDB_2019 0x140a766a0
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    const char* QString() const;
-    const char* pData;
-};
 
 class BGSSoundDescriptorForm;
 
@@ -257,15 +251,6 @@ struct Params {
 } // namespace GFx
 } // namespace Scaleform
 
-class BSFixedString {
-public:
-    BSFixedString() {}
-    BSFixedString(const char* value);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString() {}
-
-    const char* data;
-};
 
 struct FixedStringStorage {
     uint64_t raw;
@@ -347,7 +332,7 @@ void HUDPerkVaultBoy::onLastFrame(const Scaleform::GFx::FunctionHandler::Params&
 
     if (curPerkSwfEvent.valid)
     {
-        if (reinterpret_cast<BSFixedString*>(&curPerkSwfEvent.swfName.raw)->data == reinterpret_cast<BSFixedString*>(&swfName.raw)->data)
+        if (reinterpret_cast<BSFixedString*>(&curPerkSwfEvent.swfName.raw)->pData == reinterpret_cast<BSFixedString*>(&swfName.raw)->pData)
         {
             queueUnloadSwfAfterFadeOut = true;
             FUN_140a22ce0(this);
@@ -419,11 +404,6 @@ namespace Scaleform
     }
 }
 
-class BSFixedStringCS_140a76cb0
-{
-public:
-    void* pData;
-};
 
 class UsesBSGFXFunctionHandler_140a76cb0;
 

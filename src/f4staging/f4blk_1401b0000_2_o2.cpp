@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1401b0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -1070,12 +1071,6 @@ namespace f4m_1401b2f10 {
 // Prefix of a localized-string token: "<ID=".
 extern const char DAT_142c5cf58[];
 
-class BSFixedStringCS
-{
-public:
-    unsigned int QLength() const;
-    const char * QString() const;
-};
 
 class BGSLocalizedString
 {

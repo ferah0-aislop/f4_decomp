@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141b84010
 namespace f4m_141b84010 {
@@ -67,10 +68,6 @@ void LooseFileLocation::BuildCannonicalNames(const char* apPath, char* apDirName
 
 // @f4 0x141b840c0
 namespace f4m_141b840c0 {
-class BSFixedString {
-public:
-    const char* QString() const;
-};
 
 class BSSystemFile {
 public:
@@ -395,15 +392,6 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoCreateAsyncStream(
 namespace f4m_141b845a0 {
 // src: PC_PDB_2019 0x141b845a0 (BSResource::LooseFileLocation::DoTraversePrefix)
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    const char* pData;  // 00
-};
 
 namespace BSResource
 {

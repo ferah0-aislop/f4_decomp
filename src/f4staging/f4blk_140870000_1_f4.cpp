@@ -1,23 +1,13 @@
 // src/f4staging/f4blk_140870000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x140871540
 namespace f4m_140871540 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& arString);
-    const char* QString() const;
-
-private:
-    const char* pData;
-};
 
 struct __type_info_node;
 
@@ -65,18 +55,6 @@ const BSFixedString& CombatBehaviorTreeValueNode<unsigned int>::GetClassType()
 
 // @f4 0x140871640
 namespace f4m_140871640 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& arString);
-    const char* QString() const;
-
-private:
-    const char* pData;
-};
 
 struct __type_info_node;
 

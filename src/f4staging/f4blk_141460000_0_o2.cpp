@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141460590
 namespace f4m_141460590 {
@@ -135,10 +136,7 @@ bool FUN_1414607d0(unsigned int* apValue, void** appObject)
 // @f4 0x141460840
 namespace f4m_141460840 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);
@@ -377,10 +375,7 @@ Variable FUN_141460840(const void* form, IVirtualMachine* vm)
 // @f4 0x141460ca0
 namespace f4m_141460ca0 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);

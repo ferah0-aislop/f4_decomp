@@ -8,6 +8,7 @@
 #include <DirectXMath.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c44010
 namespace f4m_141c44010 {
@@ -284,10 +285,6 @@ void* FUN_141c441a0()
 
 // @f4 0x141c44260
 namespace f4m_141c44260 {
-class BSFixedString {
-public:
-    void* pData;
-};
 
 
 class NiTimeController;

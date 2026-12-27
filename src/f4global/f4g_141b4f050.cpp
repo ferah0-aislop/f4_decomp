@@ -1,7 +1,9 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include <new>
+#include "BSFixedString.h"
 
 // The engine heap.  src: modding community (MemoryManager)
 class MemoryManager {
@@ -33,13 +35,6 @@ struct Unknown141b4f050Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A pooled string.  src: PC_PDB_2019 BSFixedString
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-
-    const char* pData;
-};
 
 // A fixed-size string.  src: PC_PDB_2019 BSStaticStringT<260>
 template <int N>

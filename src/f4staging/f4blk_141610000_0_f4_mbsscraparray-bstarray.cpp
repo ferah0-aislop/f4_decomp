@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141610410
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,11 +21,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
 
 class NiQuaternion {
 public:

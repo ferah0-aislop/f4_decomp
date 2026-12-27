@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140160000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
+#include "BSFixedString.h"
 
 // @f4 0x14016f080
 namespace f4m_14016f080 {
@@ -59,12 +61,6 @@ extern "C" Result_14016f0e0* FUN_14016f0e0(Result_14016f0e0* self, void* param_r
 
 // @f4 0x14016f210
 namespace f4m_14016f210 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString) throw();
-    void* pData;
-};
 
 class BGSSoundDescriptorForm;
 

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x14002c030
 namespace f4m_14002c030 {
@@ -296,7 +297,6 @@ namespace f4m_14002c3f0 {
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-class BSFixedString { const char* data; };
 
 template<class T, unsigned Count>
 class BSTSmallArray {

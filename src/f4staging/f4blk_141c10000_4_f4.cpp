@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141c10000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141c14240
 namespace f4m_141c14240 {
@@ -26,16 +28,7 @@ protected:
 };
 
 // src: PDB 1.10.155 (member, the constructors, assignment and the destructor); a private stand-in until include/ has it
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
 
-private:
-    void* pData;
-};
 
 // src: PDB 1.10.155 (base, members, the constructor, the virtual destructor, IsKeyMatch and their parameters)
 class NiTextKeyMatch : public NiRefObject

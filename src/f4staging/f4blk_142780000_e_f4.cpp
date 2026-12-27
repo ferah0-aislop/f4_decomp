@@ -1,34 +1,18 @@
 // src/f4staging/f4blk_142780000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <utility>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14278e260
 namespace f4m_14278e260 {
-struct BSFixedString;
 void FUN_141b41ca0(BSFixedString *);
 void FUN_141b41e60(BSFixedString *);
 void FUN_141b41ed0(BSFixedString *, const BSFixedString *);
 
-struct BSFixedString
-{
-    const char *entry;
-    BSFixedString()
-    {
-        FUN_141b41ca0(this);
-    }
-    ~BSFixedString()
-    {
-        FUN_141b41e60(this);
-    }
-    BSFixedString &operator=(const BSFixedString &other)
-    {
-        FUN_141b41ed0(this, &other);
-        return *this;
-    }
-};
 
 namespace BSScript
 {

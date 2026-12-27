@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142700000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <stdlib.h>
 #include <intrin.h>
 #include <stddef.h>
+#include "BSFixedString.h"
 
 // @f4 0x1427010b0
 namespace f4m_1427010b0 {
@@ -103,12 +105,6 @@ uint32_t BSScript_BoundScript_PropertySettingArrayScrap::AddUninitialized()
 
 // @f4 0x1427012f0
 namespace f4m_1427012f0 {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    uint8_t unknown000[8];
-};
 
 struct Entry
 {
@@ -133,13 +129,6 @@ void FUN_1427012f0(Entry* entry, Source* source, uint32_t index)
 
 // @f4 0x142701380
 namespace f4m_142701380 {
-// src: Bethesda's BSFixedString (destructor is an import)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    void* data;
-};
 
 struct FUN_142701380_Value
 {
@@ -292,7 +281,6 @@ void FUN_142701490(void* apArg1, void* apArg2, uint8_t apArg3)
 
 // @f4 0x1427014d0
 namespace f4m_1427014d0 {
-class BSFixedString { const void* entry; };
 
 namespace BSScript {
     class BoundScript {

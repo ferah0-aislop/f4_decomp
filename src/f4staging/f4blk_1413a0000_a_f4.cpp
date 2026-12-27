@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1413a0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <utility>
 #include "MemoryManager.h"
@@ -7,6 +8,7 @@
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413aa0a0
 namespace f4m_1413aa0a0 {
@@ -73,14 +75,6 @@ bool FUN_1413aa0a0(Variable_1413aa0a0& arSelf,
 
 // @f4 0x1413aa900
 namespace f4m_1413aa900 {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -245,15 +239,7 @@ namespace BSStringPool
 }
 
 // src: PC_PDB_2019 0x141b41ca0, 0x141b41d40, 0x141b41e60; src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32
 {
@@ -956,17 +942,10 @@ namespace GameScript
 
 // @f4 0x1413aac00
 namespace f4m_1413aac00 {
-class BSFixedString;
 void FUN_141b41ca0(BSFixedString* string) throw();
 
 // A pooled, shared string.  src: modding community
-class BSFixedString {
-public:
-    BSFixedString() throw() { FUN_141b41ca0(this); }
-    ~BSFixedString() throw();
 
-    void* data;
-};
 
 namespace BSScript {
 
@@ -1114,13 +1093,7 @@ bool FUN_1413aac00(VirtualMachine* machine, uint32_t stackId, BGSLocation* locat
 // @f4 0x1413aad90
 namespace f4m_1413aad90 {
 // The engine's interned string.  src: PC_PDB_2019
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-    void* pData;
-};
 
 class BGSKeyword : public TESForm {};
 

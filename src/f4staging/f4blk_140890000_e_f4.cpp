@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140890000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -636,14 +637,6 @@ bool CombatController::CanChangeTarget() const
 
 // @f4 0x14089ea60
 namespace f4m_14089ea60 {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 struct Block64
 {
@@ -1280,11 +1273,6 @@ public:
     float targetTime;
 };
 
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
 template <class Key, class Value>
 class BSTHashMap

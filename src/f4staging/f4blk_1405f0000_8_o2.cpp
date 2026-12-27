@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1405f80a0
 namespace f4m_1405f80a0 {
@@ -265,9 +266,7 @@ class TESForm;
 class TESQuest;
 
 // src: PC_PDB_2019, alias name field
-class BSFixedString {
-    const char* data;
-};
+
 
 // src: PC_PDB_2019 0x1405f8580
 class BGSBaseAlias {

@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -16,6 +17,7 @@
 #include <stdlib.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141251020
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -33,13 +35,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer;
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;   // 0x0 (BSStringPool::Entry*)
-};
 
 
 // gamebryo/corelibs/nimain/nipoint3.h: the SIMD point (16-byte aligned, w unused)

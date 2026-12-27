@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x140f37170
 namespace f4m_140f37170 {
@@ -513,12 +514,6 @@ void DestroySmallArrayElements(SmallBufferArray* array, uint32_t index, uint32_t
 
 // @f4 0x140f37770
 namespace f4m_140f37770 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
 
 void FUN_141b41e60(BSFixedString* item);
 
@@ -553,12 +548,6 @@ void BSFixedStringArray::FUN_140f37770(uint32_t first, uint32_t count)
 
 // @f4 0x140f377c0
 namespace f4m_140f377c0 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
 
 void FUN_141b41e60(BSFixedString* item);
 
@@ -673,11 +662,6 @@ bool FUN_140f37930(SaveStream_140f37930* stream, ItemArray_140f37930* items)
 
 // @f4 0x140f379c0
 namespace f4m_140f379c0 {
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400b0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1400b6840
@@ -16,11 +17,7 @@ struct MemoryContextScope {
 };
 
 // class key unknown (no RTTI)
-class BSFixedString {
-public:
-    // BSFixedString::operator<<(char*)  // src: modding community (Buffout 4 PDB)
-    void FUN_141b41e70(char* value);
-};
+
 
 // src: RTTI (class key)
 class TESTexture {
@@ -35,6 +32,6 @@ public:
 void TESTexture::SetTextureName(char* value)
 {
     MemoryContextScope context(98);
-    bSFixedString.FUN_141b41e70(value);
+    bSFixedString.operator<<(value);
 }
 }   // namespace f4m_1400b6840

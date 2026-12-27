@@ -1,23 +1,16 @@
 // src/f4staging/f4blk_1406c0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSPointerHandle.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406ca0c0
 namespace f4m_1406ca0c0 {
 class Actor;
 class BGSProcedureDialogueExecState;
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes: pData); constructor and destructor are out of line
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 // src: PC_PDB_2019 (BSCRC32::GenerateCRC)
 namespace BSCRC32

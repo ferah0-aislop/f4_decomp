@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1409f0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1409fd380
 namespace f4m_1409fd380 {
@@ -93,11 +95,7 @@ namespace f4m_1409fda70 {
 extern void* AllocateDefaultAlignedBytes(size_t aSize);
 
 // src: PC_PDB_2019 0x1409fda70
-class BSFixedStringCS {
-public:
-    const char* data;
-    const char* QString() const;
-};
+
 
 extern "C" {
     extern BSFixedStringCS DAT_145a5fdc0;

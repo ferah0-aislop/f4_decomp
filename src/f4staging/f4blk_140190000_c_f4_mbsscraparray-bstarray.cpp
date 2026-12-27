@@ -2,9 +2,11 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14019c530
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -13,17 +15,6 @@ namespace f4m_14019c530 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// The engine's interned string handle, with the members this needs.  src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    void* pData;
-};
 
 // The engine array template, with the members this needs.  src: PC_PDB_2019 (BSTArray)
 template <class T, class Allocator>

@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1406aa040
 namespace f4m_1406aa040 {
@@ -886,18 +887,14 @@ typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 
 // src: f4decomp symbol map (class name); its members are not used here
-class BSFixedString
-{
-public:
-    const char* _data;
-};
+
 
 void FUN_141b10830(uint32_t* hash, const void* key, uint32_t seed);  // the engine's hash of a 64-bit key
 
 inline uint32_t HashKey(const BSFixedString& key)
 {
     uint32_t hash;
-    FUN_141b10830(&hash, key._data, 0);
+    FUN_141b10830(&hash, key.pData, 0);
     return hash;
 }
 

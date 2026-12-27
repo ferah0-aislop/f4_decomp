@@ -4,20 +4,13 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400ce7f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_1400ce7f0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (8 bytes: pData); members bound in the shared symbol map
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-
-    void* pData;
-};
 
 class BSMagicShaderParticles;
 

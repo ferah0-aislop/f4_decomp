@@ -3,11 +3,13 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140606ba0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,11 +20,6 @@ namespace f4m_140606ba0 {
 
 // Average melee attack length for a race holding a weapon, from the attack animations the race can play.
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* pData;
-};
 
 class IKeywordFormBase {
 public:

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x142810020
 namespace f4m_142810020 {
@@ -836,7 +837,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 struct NiRTTI;
 namespace BSStringPool { struct Entry; }
-class BSFixedString { BSStringPool::Entry* entry; };
 struct NiBound { NiPoint3 center; float radius; };
 class NiTransform {
     float rotation[3][4];

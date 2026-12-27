@@ -1,13 +1,6 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-class BSFixedString {
-    const char *text;
-
-  public:
-    BSFixedString(const BSFixedString &);
-    ~BSFixedString();
-    BSFixedString &operator=(const BSFixedString &);
-    const char *QString() const;
-};
+#include "BSFixedString.h"
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 struct MemoryContext {
     unsigned previous;

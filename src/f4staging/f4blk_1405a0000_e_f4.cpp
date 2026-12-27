@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1405a0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -7,6 +8,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1405ae800
 namespace f4m_1405ae800 {
@@ -331,12 +333,6 @@ struct Unk200 {
     Unk40 unk1C0;
 };
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS& operator=(const BSFixedStringCS& arOther);
-
-    void* pData;
-};
 
 class BGSLocalizedString : public BSFixedStringCS {
 public:

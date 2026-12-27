@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141470000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14147b100
 #pragma push_macro("VSLOT")
@@ -25,13 +27,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class FixedLengthMemoryManagementPol;
 
@@ -365,13 +360,6 @@ extern unsigned DAT_1438cce00;
 extern void FUN_141b0f450(char *, unsigned *);
 extern void *FUN_141b0efd0(MemoryManager *, size_t, unsigned, bool);
 extern void *FUN_14147e820(void *, unsigned);
-class BSFixedString {
-  void *entry;
-
-public:
-  BSFixedString();
-  ~BSFixedString();
-};
 class BSStorage {
 public:
   virtual ~BSStorage();

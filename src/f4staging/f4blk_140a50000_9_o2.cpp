@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140a50000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140a593f0
 namespace f4m_140a593f0 {
@@ -25,12 +27,6 @@ void FUN_140a593f0(NiAVObject* apArg1)
 
 // @f4 0x140a59410
 namespace f4m_140a59410 {
-class BSFixedString
-{
-public:
-	~BSFixedString();
-	void* pData;
-};
 void FUN_141b427e0(void* apThis);
 
 void FUN_140a59410(char* apThis)
@@ -917,12 +913,6 @@ void NamedEntry140a59db0::FUN_140a59db0()
 
 // @f4 0x140a59dd0
 namespace f4m_140a59dd0 {
-class BSFixedString
-{
-public:
-	~BSFixedString();
-	void* pData;
-};
 void FUN_141b427e0(void* apThis);
 
 void FUN_140a59dd0(char* apThis)

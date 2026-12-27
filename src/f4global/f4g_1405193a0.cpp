@@ -1,5 +1,7 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 struct SCRIPT_PARAMETER;
 class TESObjectREFR;
@@ -84,11 +86,6 @@ public:
     bool UpdateGeomArray(unsigned int auiFlags) throw();
 };
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apData) throw();
-    void* data;
-};
 
 class BSScrapArrayAllocator {
 public:

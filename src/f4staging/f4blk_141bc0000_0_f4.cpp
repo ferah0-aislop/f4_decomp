@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141bc0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141bc02d0
 namespace f4m_141bc02d0 {
@@ -56,15 +58,6 @@ class NiAVObjectPalette : public NiObject
 {
 protected:
     void FUN_141bc9ac0(NiStream&);
-};
-class BSFixedString
-{
-    const char* data;
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-    const char* QString() const;
 };
 class BSTDefaultScatterTable;
 template<class Key, class Value, class Policy> class BSTHashMap
@@ -140,15 +133,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& kString);
-
-    BSStringPool::Entry* pData;
-};
 
 struct BSTScatterTableDefaultKVStorage {};
 
@@ -461,12 +445,6 @@ public:
 };
 
 class NiAVObject : public NiObject {};
-class BSFixedString {
-    const char* data;
-public:
-    BSFixedString();
-    ~BSFixedString();
-};
 extern class BSFixedString & FUN_141b41ed0(BSFixedString *self, class BSFixedString const & aRhs);
 extern char const * FUN_141b41fe0(BSFixedString const *self);
 struct PaletteMap {

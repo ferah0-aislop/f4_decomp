@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141730000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -136,18 +137,12 @@ template struct BSTTuple<BSFixedString, BShkbUtils::ClipGeneratorSaveData>;
 namespace f4m_1417311a0 {
 // Initializes a name/value entry: copies a_name into +0x00, and a_source's string and 32-bit value into +0x08/+0x10.
 
-struct BSFixedString
-{
-	void FUN_141b41d70(const BSFixedString& a_source);
-
-	const char* data;  // 00
-};
 
 struct NamedValue
 {
 	void Copy(const NamedValue& a_source)
 	{
-		name.FUN_141b41d70(a_source.name);
+		name.BSFixedString::BSFixedString(a_source.name);
 		value = a_source.value;
 	}
 
@@ -165,7 +160,7 @@ struct NamedEntry
 
 NamedEntry* NamedEntry::FUN_1417311a0(const BSFixedString& a_name, const NamedValue& a_source)
 {
-	name.FUN_141b41d70(a_name);
+	name.BSFixedString::BSFixedString(a_name);
 	value.Copy(a_source);
 	return this;
 }
@@ -173,13 +168,6 @@ NamedEntry* NamedEntry::FUN_1417311a0(const BSFixedString& a_name, const NamedVa
 
 // @f4 0x1417311e0
 namespace f4m_1417311e0 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);
-
-    const char* pData;
-};
 
 struct NiPoint4
 {
@@ -226,14 +214,6 @@ BSTTuple<BSFixedString, BShkbUtils::SavedDirectAtModifierData>::BSTTuple(const B
 
 // @f4 0x141731290
 namespace f4m_141731290 {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& arString);
-	~BSFixedString();
-
-	void* pData;
-};
 
 namespace BShkbUtils
 {
@@ -970,14 +950,6 @@ namespace f4m_141731e00 {
 // src: PC_PDB_2019 0x141731e00 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class BSFixedString
-{
-public:
-    BSFixedString(BSFixedString const&);
-    ~BSFixedString();
-
-    uint8_t data[0x8];
-};
 
 namespace BShkbUtils {
 class SavedManualSelectorGeneratorData

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142740000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <functional>
+#include "BSFixedString.h"
 
 // @f4 0x14274c060
 namespace f4m_14274c060 {
@@ -45,11 +47,6 @@ int Target_14274c060::FUN_14274c060(void** obj)
 
 // @f4 0x14274c0c0
 namespace f4m_14274c0c0 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct FormatBuffer
@@ -159,11 +156,6 @@ int FUN_14274c1b0(Ctx_14274c1b0* self, uint64_t* handle)
 
 // @f4 0x14274c210
 namespace f4m_14274c210 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct FormatBuffer
@@ -241,13 +233,6 @@ namespace f4m_14274c370 {
 // FUN_14274c370: formats a name from two parts into a 1 KB stack string and
 // assigns the result (or an empty string) to a BSFixedString.
 
-class BSFixedString
-{
-public:
-	BSFixedString& operator=(const char* a_string);
-
-	void* data;
-};
 
 struct FormatBuffer
 {
@@ -333,11 +318,6 @@ bool ValueVisitor::FUN_14274c400(ValueArray& output)
 
 // @f4 0x14274c4a0
 namespace f4m_14274c4a0 {
-// Stand-in for an interned string handle: one pointer, assigned from a text pointer.
-struct BSFixedString
-{
-    const char* handle;
-};
 
 // Stand-in for the owner: two object pointers, each resolved through the same lookup.
 struct Owner
@@ -563,13 +543,8 @@ extern "C" void FUN_14274cba0(Cls_14274cad0* self, void* arg)
 
 // @f4 0x14274cc70
 namespace f4m_14274cc70 {
-class BSFixedString;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 void FUN_14274cc70(uint64_t *a1,uint8_t *a2);
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 
 uint8_t * FUN_141b41e70(uint8_t *, char *);
 

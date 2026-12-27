@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140810000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include "BaseFormComponent.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140813800
 namespace f4m_140813800 {
@@ -196,12 +198,7 @@ struct AllocatorContext {
 };
 
 // src: RTTI (class name)
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    const char* data;
-};
 
 // src: PC_PDB_2019 (type of GetMatchingSyncEvent's first parameter)
 struct SubgraphIdentifier {
@@ -459,17 +456,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 class BSTObjectArenaScrapAllocBase
 {

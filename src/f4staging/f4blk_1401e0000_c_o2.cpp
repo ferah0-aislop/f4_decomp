@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401e0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -9,6 +10,7 @@
 #include <atomic>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1401ec030
 namespace f4m_1401ec030 {
@@ -70,12 +72,7 @@ struct BSTHashMap {
 };
 
 // A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
 
-    const char* data;
-};
 
 // The empty string.  src: reasoned (.data)
 extern BSFixedString DAT_145c08f00;
@@ -99,13 +96,7 @@ BSGeometrySegmentFlagData::BSGeometrySegmentFlagData() : name(DAT_145c08f00)
 namespace f4m_1401ec0c0 {
 // The engine's interned string; its copy constructor lives in the shared
 // symbol map.  src: reasoned name (shared symbol map)
-class BSFixedString
-{
-public:
-    void* data;  // 0x00
 
-    __declspec(nothrow) BSFixedString(const BSFixedString& aOther);
-};
 
 #pragma pack(push, 4)
 // The object being constructed.  src: reasoned name

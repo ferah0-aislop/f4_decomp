@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f10000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140f1e0d0
 namespace f4m_140f1e0d0 {
@@ -901,12 +903,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer { T* object; };
 namespace BSStringPool { struct Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString& operator=(const BSFixedString& source);
-private:
-    BSStringPool::Entry* entry;
-};
 
 class ActionInput {
 protected:

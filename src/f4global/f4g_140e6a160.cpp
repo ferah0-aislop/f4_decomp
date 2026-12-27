@@ -1,21 +1,14 @@
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <stddef.h>
+#include "BSFixedString.h"
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* pData;
-};
-class BSFixedStringCS {
-public:
-    ~BSFixedStringCS();
-    const char* pData;
-};
 
 template <class T>
 class NiPointer {

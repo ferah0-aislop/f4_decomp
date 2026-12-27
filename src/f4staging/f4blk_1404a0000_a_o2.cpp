@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1404a0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <stdint.h>
@@ -52,10 +53,7 @@ extern "C" void FUN_140152030(void* self);
 extern "C" void FUN_141b41ca0(void* str);
 
 // A fixed string (8-byte pointer).  src: reasoned name
-struct BSFixedString {
-    void* m_pData;
-    ~BSFixedString();
-};
+
 
 // Builds and destroys a temporary BGSFootstep.  src: reasoned name
 void FUN_1404aa060()

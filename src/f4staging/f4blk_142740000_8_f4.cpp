@@ -1,21 +1,17 @@
 // src/f4staging/f4blk_142740000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x142748070
 namespace f4m_142748070 {
-struct BSFixedString;
 void FUN_141b41ca0(BSFixedString *);
 void FUN_141b41e60(BSFixedString *);
 
-struct BSFixedString {
-  const char *entry;
-  BSFixedString() { FUN_141b41ca0(this); }
-  ~BSFixedString() { FUN_141b41e60(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;
@@ -249,13 +245,7 @@ namespace f4m_142748420 {
 // FUN_142748420  // src: PDB 1.10.155 BSScript::Internal::VirtualMachine::SaveStructs
 
 // src: PDB 1.10.155 (the decorated name in the listing is not in the BSScript namespace)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-    void* data;
-};
 
 namespace BSScript {
 
@@ -403,15 +393,9 @@ bool FUN_142748420(BSScript::Internal::VirtualMachine* vm, void* arg)
 
 // @f4 0x142748530
 namespace f4m_142748530 {
-struct BSFixedString;
 void FUN_141b41ca0(BSFixedString *);
 void FUN_141b41e60(BSFixedString *);
 
-struct BSFixedString {
-  const char *entry;
-  BSFixedString() { FUN_141b41ca0(this); }
-  ~BSFixedString() { FUN_141b41e60(this); }
-};
 
 namespace BSScript {
 struct MessageMethods;
@@ -628,15 +612,9 @@ bool VirtualMachine::LoadStructs(const BSStorage &aStorage,
 
 // @f4 0x142748970
 namespace f4m_142748970 {
-struct BSFixedString;
 void FUN_141b41ca0(BSFixedString *);
 void FUN_141b41e60(BSFixedString *);
 
-struct BSFixedString {
-  const char *entry;
-  BSFixedString() { FUN_141b41ca0(this); }
-  ~BSFixedString() { FUN_141b41e60(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;
@@ -829,15 +807,6 @@ bool FUN_142748970(VM *vm, IStore *store, unsigned count, bool *arraysValid) {
 
 // @f4 0x142748d00
 namespace f4m_142748d00 {
-// src: PC_PDB_2019 (BSFixedString: the pooled string entry; constructor 0x141b41ca0, destructor 0x141b41e60)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSContainer
 {

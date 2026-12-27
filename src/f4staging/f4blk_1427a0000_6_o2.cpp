@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1427a0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdlib.h>
 #include <intrin.h>
@@ -387,10 +388,6 @@ void ResourceArray::FUN_1427a6700()
 
 // @f4 0x1427a67b0
 namespace f4m_1427a67b0 {
-struct BSFixedString {
-    ~BSFixedString();
-    const char* data;
-};
 
 struct Entry {
     BSFixedString key;
@@ -507,10 +504,6 @@ void FUN_1427a6850(HashMap_1427a6850* map)
 
 // @f4 0x1427a6920
 namespace f4m_1427a6920 {
-struct BSFixedString {
-    ~BSFixedString();
-    const char* data;
-};
 
 struct Entry {
     BSFixedString key;
@@ -596,13 +589,6 @@ struct RefCounted
 	long iRefCount;
 };
 
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 inline void* operator new(unsigned __int64, void* apWhere) throw()
 {
 	return apWhere;

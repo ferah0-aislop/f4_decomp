@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1404081d0
 namespace f4m_1404081d0 {
@@ -618,13 +619,6 @@ private:
 
 class TESBoundObject : public TESForm {};
 
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-
-private:
-    const char* data;
-};
 
 namespace BSResource {
 struct ID;

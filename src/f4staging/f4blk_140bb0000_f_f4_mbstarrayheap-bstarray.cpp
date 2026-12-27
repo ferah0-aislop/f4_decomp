@@ -2,9 +2,12 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bbfa30
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -130,29 +133,8 @@ namespace BSStringPool
 }
 
 // src: PC_PDB_2019 0x141b41e60 (the destructor); src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
 
-    const char* QString() const;
 
-    BSStringPool::Entry* pData;
-};
-
-// src: PC_PDB_2019 0x141b426a0 (class BSFixedStringCS and the constructor), 0x141b427e0 (the destructor), 0x141b42a90
-// (QLength), 0x141b42900 (QString); src: PDB 1.10.155 (its member)
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS();
-    ~BSFixedStringCS();
-
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 0x1412c1230
 namespace UIUtils

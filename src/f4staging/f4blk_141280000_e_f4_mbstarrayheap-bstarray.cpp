@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -32,19 +33,6 @@ public:
     struct Entry;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, QString); a private stand-in until include/ has it
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(BSFixedString&& arString);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSResource
 {
@@ -530,19 +518,6 @@ public:
     struct Entry;
 };
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, QString); a private stand-in until include/ has it
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(BSFixedString&& arString);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSResource
 {

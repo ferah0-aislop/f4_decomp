@@ -5,6 +5,7 @@
 #include <float.h>
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141259250
 namespace f4m_141259250 {
@@ -103,7 +104,6 @@ public:
     unsigned flags, renderObjects, fadeNodeDepth;
     NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
-class BSFixedString { const char *name; };
 class SimpleAnimationGraphManagerHolder { char graphState[0x18]; };
 struct Rect { float left,top,right,bottom; };
 extern float DAT_1436f1054,DAT_1436f1070,DAT_1436f1074,DAT_1436f1078;

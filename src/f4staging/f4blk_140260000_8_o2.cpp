@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+#include "BSFixedString.h"
 
 // @f4 0x1402680a0
 namespace f4m_1402680a0 {
@@ -220,14 +221,6 @@ namespace NVFlex
 
 // @f4 0x140268b90
 namespace f4m_140268b90 {
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41fe0
-    const char* QString() const;
-
-    const char* data;
-};
 
 // src: PC_PDB_2019 0x1400431d0
 int FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);

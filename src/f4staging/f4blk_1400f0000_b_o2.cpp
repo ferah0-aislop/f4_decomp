@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <cstdint>
+#include "BSFixedString.h"
 
 // @f4 0x1400fb020
 namespace f4m_1400fb020 {
@@ -92,7 +93,6 @@ namespace f4m_1400fb180 {
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 
 struct BGSLocation;
-struct BSFixedString { char data[16]; };
 enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_UPDATE = 0, UI_MESSAGE_TYPE_SHOW = 1 };
 struct LoadingEvent { unsigned char flag; };
 

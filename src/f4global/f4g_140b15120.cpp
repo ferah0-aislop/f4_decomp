@@ -1,18 +1,11 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140b15120
 
 extern "C" int atexit(void (*)());
 
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    BSFixedString(char const* apText) throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(BSFixedString const& arOther) throw();
-    char const* m_data;
-};
 
 namespace UserEvents
 {
@@ -62,7 +55,7 @@ bool ExamineConfirmMenu::ShouldHandleEvent(InputEvent const* apEvent)
         atexit(DAT_142bcbfa0);
     }
 
-    if (apEvent->GetName()->m_data != DAT_145a671a8.m_data)
+    if (apEvent->GetName()->pData != DAT_145a671a8.pData)
     {
         if (!(DAT_145a671a0 & 1))
         {
@@ -71,12 +64,12 @@ bool ExamineConfirmMenu::ShouldHandleEvent(InputEvent const* apEvent)
             atexit(DAT_142bcbf90);
         }
 
-        if (apEvent->GetName()->m_data != DAT_145a67198.m_data)
+        if (apEvent->GetName()->pData != DAT_145a67198.pData)
         {
-            if (apEvent->eEventType != 0 || apEvent->pUserData != UserEvents::QActivate().m_data)
+            if (apEvent->eEventType != 0 || apEvent->pUserData != UserEvents::QActivate().pData)
             {
                 BSFixedString const* cancel = &UserEvents::QCancel();
-                if (apEvent->GetName()->m_data != cancel->m_data)
+                if (apEvent->GetName()->pData != cancel->pData)
                     return false;
             }
         }

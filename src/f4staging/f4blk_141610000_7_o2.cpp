@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141610000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include <new>
 #include <utility>
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141617050
 namespace f4m_141617050 {
@@ -742,13 +744,7 @@ inline void GameHeapFree(void* memory)
 }
 
 // Interned engine string.
-struct BSFixedString
-{
-    const char* data;
 
-    ~BSFixedString() { FUN_141b41e60(this); }
-    static void FUN_141b41e60(BSFixedString* string) throw();
-};
 
 // Object holding a name after its first field.
 struct NamedEntry
@@ -958,12 +954,6 @@ void FUN_141618190(void* p, bool flag);
 void FUN_141b11250(void* p);
 void FUN_141b10fc0(void* p);
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 struct Holder_141617ad0
 {

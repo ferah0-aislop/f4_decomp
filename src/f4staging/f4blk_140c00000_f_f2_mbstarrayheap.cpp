@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c00000_f_f2_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -8,6 +9,7 @@
 #include <windows.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c0fef0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -32,15 +34,7 @@ namespace BSStringPool
 
 // src: PC_PDB_2019 0x141b41d40 (the constructor from a string), 0x141b41e70 (the assignment from a string),
 // 0x141b41e60 (the destructor); src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    BSFixedString& operator=(const char* apString);
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;
-};
 
 // not in the PDB: an always-inlined free operator leaves no record; the game compares the entry pointers (equal strings share one
 // pool entry)
@@ -51,15 +45,7 @@ inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
 
 // src: PC_PDB_2019 0x141b42770 (the copy constructor), 0x141b427c0 (the move constructor), 0x141b427e0 (the
 // destructor); src: PDB 1.10.155 (its member)
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS(const BSFixedStringCS& arString);
-    BSFixedStringCS(BSFixedStringCS&& arString);
-    ~BSFixedStringCS();
 
-    BSStringPool::Entry* pData;
-};
 
 struct PipboyValueChangedEvent;
 namespace BGSInventoryListEvent

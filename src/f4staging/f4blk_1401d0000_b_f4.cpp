@@ -1,20 +1,12 @@
 // src/f4staging/f4blk_1401d0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1401db230
 namespace f4m_1401db230 {
-// A string whose storage is shared and lifetime-managed by the BSFixedString routines.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // The lip-synch database passes no per-request user arguments: this tag type is empty.
 struct LipSynchAnimArgs
@@ -99,11 +91,6 @@ int FUN_1401db230(AnimDBBase* self, const char* apNameText, AnimEntry* apEntry, 
 // @f4 0x1401db330
 namespace f4m_1401db330 {
 class LipSynchAnim;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace LipSynchAnimDB { struct DBTraits {}; }
 
@@ -210,11 +197,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 64>::ReleaseRequest(
 // @f4 0x1401db3e0
 namespace f4m_1401db3e0 {
 class LipSynchAnim;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace LipSynchAnimDB { struct DBTraits {}; }
 

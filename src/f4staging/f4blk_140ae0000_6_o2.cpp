@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ae6290
 namespace f4m_140ae6290 {
@@ -113,13 +114,6 @@ void FUN_140ae6290(Object* apArg1)
 
 // @f4 0x140ae6350
 namespace f4m_140ae6350 {
-// src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString& FUN_141b41e70(const char* text);  // assigns from text
-
-    void* data;
-};
 
 // src: reasoned name. An object with two names at +0x220 and +0x228.
 class NamedPair {
@@ -134,8 +128,8 @@ public:
 // Sets both names.
 void NamedPair::FUN_140ae6350(const char* firstText, const char* secondText)
 {
-    first.FUN_141b41e70(firstText);
-    second.FUN_141b41e70(secondText);
+    first.operator<<(firstText);
+    second.operator<<(secondText);
 }
 }   // namespace f4m_140ae6350
 

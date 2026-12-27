@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140afa980
 #pragma push_macro("SF_INLINE")
@@ -185,14 +186,7 @@ public:
 }  // namespace Scaleform
 
 // The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    unsigned int QLength() const;
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
-};
+
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {

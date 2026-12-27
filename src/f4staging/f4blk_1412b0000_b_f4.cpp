@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1412b0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1412bb4a0
@@ -33,14 +35,6 @@ struct BSStringT_char_1_DynamicMemoryManagementPol
     uint8_t pad0C[0x4];
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    uint8_t data[0x8];
-};
 
 namespace DialogueMenuUtils {
 class DialogueMessageData : public IUIMessageData

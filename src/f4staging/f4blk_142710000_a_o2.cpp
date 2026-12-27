@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142710000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x14271a010
 namespace f4m_14271a010 {
@@ -641,12 +643,7 @@ void FUN_14271a260(Object* apArg1)
 // @f4 0x14271a3d0
 namespace f4m_14271a3d0 {
 // The engine's fixed string; only its destructor is used here.  src: reasoned name
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    void* m_data;
-};
 
 // One element of the 0x28-byte variable array.  src: reasoned name
 struct ScriptVariable {
@@ -898,12 +895,6 @@ namespace f4m_14271a910 {
 // Private stand-ins for the engine types the shared headers do not carry yet.
 // The owning object holds a name table at offset 0x08.
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* data;
-};
 
 // One 24-byte entry of the table.
 struct NameEntry {
@@ -1136,15 +1127,7 @@ public:
 };
 
 // A string from the global string pool.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    // BSFixedString::QString  // src: modding community (Buffout 4 PDB)
-    const char* FUN_141b41fe0();
-    // BSFixedString::operator=  // src: modding community (Buffout 4 PDB)
-    BSFixedString& FUN_141b41ed0(BSFixedString& other);
 
-    const char* data;
-};
 
 // A hash table: names to indexes.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -1172,7 +1155,7 @@ struct FindName {
     {
         found = index == wanted;
         if (found) {
-            name.FUN_141b41ed0(key);
+            name.operator=(key);
         }
         return found ? BSContainer::kStop : BSContainer::kContinue;
     }

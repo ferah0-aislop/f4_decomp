@@ -1,21 +1,18 @@
 // src/f4staging/f4blk_141310000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141314390
 namespace f4m_141314390 {
 // Papyrus save game: reads a list of script names, each with the object type IDs
 // that were bound to it, rebuilds a name -> type-set map and hands it to the caller.
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* data;
-};
 
 struct CachedString_FUN_141b41ca0 {
     CachedString_FUN_141b41ca0();
@@ -265,7 +262,7 @@ bool FUN_141317c50(TypeMap_FUN_141318370* map, MapEntry* entries, uint32_t hash,
     uint32_t mask = map->capacity - 1;
     MapEntry* e = &entries[hash & mask];
     if (!e->next) {
-        e->key.data = key->str.data;
+        e->key.pData = key->str.pData;
         e->value.ptr = value->ptr;
         if (value->ptr) _InterlockedIncrement(&value->ptr->refCount);
         e->next = map->sentinel;
@@ -274,7 +271,7 @@ bool FUN_141317c50(TypeMap_FUN_141318370* map, MapEntry* entries, uint32_t hash,
     }
     MapEntry* p = e;
     do {
-        if (p->key.data == key->str.data) {
+        if (p->key.pData == key->str.pData) {
             p->value.ptr = value->ptr;
             return true;
         }
@@ -290,10 +287,10 @@ bool FUN_141317c50(TypeMap_FUN_141318370* map, MapEntry* entries, uint32_t hash,
     } while (!slot);
     --map->free;
     uint32_t homeHash;
-    FUN_141b10830(&homeHash, e->key.data, 0);
+    FUN_141b10830(&homeHash, e->key.pData, 0);
     MapEntry* home = &entries[homeHash & (map->capacity - 1)];
     if (e == home) {
-        slot->key.data = key->str.data;
+        slot->key.pData = key->str.pData;
         slot->value.ptr = value->ptr;
         slot->next = e->next;
         e->next = slot;
@@ -302,7 +299,7 @@ bool FUN_141317c50(TypeMap_FUN_141318370* map, MapEntry* entries, uint32_t hash,
         while (prev->next != e) prev = prev->next;
         memcpy_s(slot, sizeof(MapEntry), e, sizeof(MapEntry));
         prev->next = slot;
-        e->key.data = key->str.data;
+        e->key.pData = key->str.pData;
         e->value.ptr = value->ptr;
         e->next = map->sentinel;
     }
@@ -468,7 +465,7 @@ bool FUN_141314390(SaveStream* stream, LoadContext* context, ErrorLog* log, bool
                 TypeSetPtr value(holder);
                 set.base.Swap(value->set.base);
                 uint32_t hash;
-                FUN_141b10830(&hash, name.str.data, 0);
+                FUN_141b10830(&hash, name.str.pData, 0);
                 bool inserted;
                 while (!FUN_141317c50(&map.base, map.base.entries, hash, &name, &value, &inserted))
                     FUN_14131aa90(&map.base);

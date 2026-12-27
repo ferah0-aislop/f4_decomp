@@ -201,7 +201,6 @@ public:
     NiBinaryStream* m_pkIstr;
     template<class T> void Read(T& value) { m_pkIstr->Read(&value, sizeof(T)); }
 };
-class BSFixedString;
 class MemoryManager;
 class NiKeyBasedInterpolator;
 class NiObject;
@@ -233,7 +232,6 @@ class NiKeyBasedInterpolator {
 class NiQuatTransform {
     float translate[3], rotation[4], scale;
 };
-class BSFixedString { const char* entry; };
 class BSTreadTransfInterpolator : public NiKeyBasedInterpolator {
     struct LinkInfo {
         LinkInfo();

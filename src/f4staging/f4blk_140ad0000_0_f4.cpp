@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140ad0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <type_traits>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140ad0440
 namespace f4m_140ad0440 {
@@ -25,14 +27,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
 };
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // An input context (values not needed here).  src: PC_PDB_2019 UserEvents::INPUT_CONTEXT_ID
 namespace UserEvents {

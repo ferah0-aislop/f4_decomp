@@ -1,12 +1,13 @@
 // src/f4staging/f4blk_1406b0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1406b0470
 namespace f4m_1406b0470 {
-class BSFixedString { public: BSFixedString(); const char* data; };
 class IAIWorldLocationHandle { public: virtual ~IAIWorldLocationHandle(); };
 class IPackageData { public: virtual ~IPackageData(); };
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};

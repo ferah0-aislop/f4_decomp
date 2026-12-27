@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140fa5210
 namespace f4m_140fa5210 {
@@ -315,11 +316,6 @@ int FUN_142936bcc(void (*func)());
 
 class NiAVObject;
 
-class BSFixedString
-{
-public:
-    const char* m_pch;
-};
 extern BSFixedString DAT_145ad6c40;
 
 class BeamProjectileBase

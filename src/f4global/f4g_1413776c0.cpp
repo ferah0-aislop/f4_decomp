@@ -1,15 +1,11 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 namespace BSStringPool { class Entry; }
 class GameVM;
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 #include <stddef.h>
 
 

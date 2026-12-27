@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140640000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <stdlib.h>
@@ -8,15 +9,10 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140646520
 namespace f4m_140646520 {
-class BSFixedString {
-    const char* data;
-public:
-    BSFixedString(const char*);
-    BSFixedString& operator=(const BSFixedString&);
-};
 class NiTexture : public NiRefObject {};
 template<class T>
 class NiPointer {

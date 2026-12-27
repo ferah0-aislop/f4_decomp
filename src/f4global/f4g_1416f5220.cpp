@@ -1,18 +1,11 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x1416f5220
 // `anonymous namespace'::SubGraphCharacterPropertySymbolMap::getExternal (BSAnimation/BSBehaviorGraphSwapSingleton.cpp):
 // maps a sub-graph character property ID to the parent character's ID with the same property name (-1 if none).
 
-// src: PC_PDB_2019 (BSFixedString, reduced)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 bool operator==(const BSFixedString& arLHS, const char* apRHS);
 

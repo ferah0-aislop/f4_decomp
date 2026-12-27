@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_140ca0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ca1170
 namespace f4m_140ca1170 {
@@ -178,12 +181,6 @@ bool FUN_140ca13e0(void* apArg)
 
 // @f4 0x140ca1460
 namespace f4m_140ca1460 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* data;
-};
 
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
@@ -615,22 +612,10 @@ public:
 };
 
 // src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    const char* QString() const;
 
-    void* pString;
-};
 
 // src: PC_PDB_2019
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
 
-    void* pString;
-};
 
 // src: PC_PDB_2019
 class DialogueResponse
@@ -704,26 +689,10 @@ public:
 void** AssignStringHandle(void** apHandle, const char* apString);
 
 // src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
 
-    void* pString;
-};
 
 // src: PC_PDB_2019
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS& operator=(const char* apString)
-    {
-        AssignStringHandle(&pString, apString);
-        return *this;
-    }
 
-    void* pString;
-};
 
 // src: PC_PDB_2019
 class DialogueResponse

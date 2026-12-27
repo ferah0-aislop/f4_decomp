@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140a7a020
 namespace f4m_140a7a020 {
@@ -750,9 +751,6 @@ struct QueueLock {
         _InterlockedDecrement(count);
     }
   }
-};
-struct BSFixedString {
-  const char *text;
 };
 extern void FUN_141b41e60(BSFixedString *);
 struct Message {

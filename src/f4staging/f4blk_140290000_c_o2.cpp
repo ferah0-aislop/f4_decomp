@@ -7,17 +7,10 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14029c1f0
 namespace f4m_14029c1f0 {
-class BSFixedString
-{
-public:
-    unsigned int QLength() const throw();
-    const char* QString() const throw();
-
-    void* pData;
-};
 
 class NiPoint4
 {

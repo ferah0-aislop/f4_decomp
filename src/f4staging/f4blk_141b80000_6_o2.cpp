@@ -354,7 +354,6 @@ BSResource::ErrorCode BSResource::LooseFileStream::DoRead(void* apBuffer, uint64
 // @f4 0x141b864a0
 namespace f4m_141b864a0 {
 class BSStringPool { public: class Entry; };
-class BSFixedString { BSStringPool::Entry* pData; };
 class BSEventFlag;
 namespace BSResource { namespace { class LooseFileStream; } }
 

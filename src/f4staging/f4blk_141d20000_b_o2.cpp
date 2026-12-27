@@ -4,6 +4,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x141d2b380
 namespace f4m_141d2b380 {
@@ -26,10 +27,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class BSFixedString
-{
-    const char* m_data;
-};
 
 class NiExtraData : public NiObject
 {

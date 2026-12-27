@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140020000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14002b010
 namespace f4m_14002b010 {
@@ -149,11 +151,6 @@ struct AnimationDataCleanupEvent {};
 template <class T>
 class BSTEventSource;
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 struct ImportantEventData {};
 
@@ -368,11 +365,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-class BSFixedString
-{
-public:
-    void* pData;
-};
 
 namespace BSContainer
 {
@@ -915,13 +907,7 @@ const char* FUN_141b41fe0(const void* str) throw();
 void FUN_141b10d00(BSTArrayBase* base) throw();
 
 // src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string) throw();
 
-    const char* data;
-};
 
 enum { SMALL_ARRAY_INLINE = 0x80000000 };
 

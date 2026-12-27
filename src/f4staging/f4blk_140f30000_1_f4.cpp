@@ -1,19 +1,13 @@
 // src/f4staging/f4blk_140f30000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140f31840
 namespace f4m_140f31840 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<32> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c62ea8[];

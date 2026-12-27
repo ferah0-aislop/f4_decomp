@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x140adb050
 namespace f4m_140adb050 {
@@ -1777,11 +1778,7 @@ namespace BSStringPool
 }
 
 // src: PDB 1.10.155 (class, member)
-class BSFixedString
-{
-private:
-    BSStringPool::Entry* pData;
-};
+
 
 // src: PDB 1.10.155 (struct, members)
 struct HUDEnemyHealthDisplayData

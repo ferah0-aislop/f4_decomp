@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140b30000_c_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x140b3c000
 namespace f4m_140b3c000 {
@@ -14,17 +16,6 @@ struct BSStringPool
     struct Entry;
 };
 
-// src: PC_PDB_2019 0x141b41d40, 0x140158810; src: PDB 1.10.155 (member, constructor, destructor, QEmptyString)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    static const BSFixedString& QEmptyString();
-
-    BSStringPool::Entry* pData;
-};
 
 extern unsigned int DAT_145a67538;  // UserEvents::QLeft::LeftStr guard bit
 extern BSFixedString DAT_145a67530; // UserEvents::QLeft::LeftStr (src: PDB 1.10.155)

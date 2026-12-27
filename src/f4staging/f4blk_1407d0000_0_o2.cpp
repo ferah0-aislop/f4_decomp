@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1407d0200
 namespace f4m_1407d0200 {
@@ -96,10 +97,6 @@ void FUN_1407d0390(Object* object, void* source, void* context, bool flag, uint3
 
 // @f4 0x1407d0400
 namespace f4m_1407d0400 {
-// Handle string (one 64-bit handle word).
-struct BSFixedString {
-    uint64_t handle;
-};
 
 // Provider with a virtual query in slot 3.
 struct Provider {

@@ -1,5 +1,7 @@
 // src/f4staging/f4blk_140ba0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <cstdint>
 #include "BSSpinLock.h"
@@ -60,12 +62,6 @@ struct Params {
 }
 }
 
-class BSFixedStringCS {
-public:
-    const char* data;
-    BSFixedStringCS(const char* s);
-    ~BSFixedStringCS();
-};
 
 class DynamicMemoryManagementPol {
 public:
@@ -111,14 +107,6 @@ void FUN_140ba91f0(void* self, Scaleform::GFx::Params& params) {
 
 // @f4 0x140ba93f0
 namespace f4m_140ba93f0 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class RefHandle
 {

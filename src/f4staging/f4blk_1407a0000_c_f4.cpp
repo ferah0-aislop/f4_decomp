@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1407a0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1407ac220
 namespace f4m_1407ac220 {
@@ -124,12 +126,6 @@ bool Streamer_1407ac220::ConsumeToSchedule(StreamRequest_1407ac220** appDeadHead
 namespace f4m_1407ac750 {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 class BGSDistantObjectBlock;
 namespace BGSBtoDB {
@@ -223,12 +219,6 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSRes
 
 // @f4 0x1407ac940
 namespace f4m_1407ac940 {
-class BSFixedString {
-public:
-    void* pData;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 class BGSDistantObjectBlock;
 class BGSTerrainNode;
@@ -344,13 +334,6 @@ void BSResource::EntryDBBase<BtoTraits>::ForceLoadEntry(BtoEntry* apEntry, IEntr
 
 // @f4 0x1407ace30
 namespace f4m_1407ace30 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* data;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {

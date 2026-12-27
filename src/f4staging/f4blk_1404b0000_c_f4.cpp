@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1404b0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1404bc020
 namespace f4m_1404bc020 {
@@ -99,7 +101,6 @@ extern void* FUN_141b0efd0(MemoryManager*, size_t, unsigned, bool);
 
 class TESForm;
 class BSIMusicType;
-class BSFixedString;
 extern void FUN_140151e30(TESForm*);
 extern void FUN_1404bc060(BSIMusicType*);
 extern void FUN_141b41ca0(BSFixedString*);
@@ -131,11 +132,6 @@ public:
     int typeStatus;
 };
 
-class BSFixedString {
-public:
-    BSFixedString() { FUN_141b41ca0(this); }
-    const char* data;
-};
 
 class BGSMusicType : public TESForm, public BSIMusicType {
 public:

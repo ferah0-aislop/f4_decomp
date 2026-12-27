@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140cf0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140cf5120
 namespace f4m_140cf5120 {
@@ -829,12 +831,7 @@ namespace f4m_140cf5b80 {
 // A pooled string handle. It is one machine word wide, which is what places the two handles
 // of an entry at +0x00 and +0x08 with the entry's payload right after them; only its
 // destructor is called here. The type is not in include/ yet (Q5).
-struct BSFixedString
-{
-    ~BSFixedString();
 
-    const char* text; // +0x00
-};
 
 // One record of the table: two string handles and, at +0x10, the block that belongs to the
 // pair rather than to the record.
@@ -1010,10 +1007,7 @@ void HashMap_140cf5c70::FUN_140cf5c70(void (*a_visit)(HashMapEntry_140cf5c70*, R
 namespace f4m_140cf5d40 {
 // The engine's fixed string; the table destructs one per cleared entry.
 // src: RTTI/symbol (??1BSFixedString@@QEAA@XZ)
-class BSFixedString {
-public:
-    ~BSFixedString();
-};
+
 
 extern "C" MemoryManager DAT_1438cc980;
 extern "C" uint32_t DAT_1438cce00;

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141280000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <atomic>
+#include "BSFixedString.h"
 
 // @f4 0x141284000
 namespace f4m_141284000 {
@@ -348,11 +350,7 @@ void FUN_141b0f450(HeapManager* heap, int* state);
 void FUN_141b0f2e0(HeapManager* heap, void* block, bool aligned);
 
 // Pooled string handle; its destructor releases the pool entry.
-struct BSFixedString
-{
-    const char* data;
-    void FUN_141b41e60();
-};
+
 
 // Queue of pending location texts.
 struct LocationTextQueue
@@ -376,7 +374,7 @@ struct HUDLocationText
 HUDLocationText* HUDLocationText::FUN_141284450(uint32_t flags)
 {
     reinterpret_cast<LocationTextQueue*>(reinterpret_cast<char*>(this) + 0x110)->FUN_140a4ac40();
-    reinterpret_cast<BSFixedString*>(reinterpret_cast<char*>(this) + 0x108)->FUN_141b41e60();
+    reinterpret_cast<BSFixedString*>(reinterpret_cast<char*>(this) + 0x108)->~BSFixedString();
     FUN_140a04fa0();
     if (flags & 1)
     {

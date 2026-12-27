@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x141c3e0b0
 namespace f4m_141c3e0b0 {
@@ -258,7 +259,6 @@ public:
     size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
 };
 
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -289,11 +289,6 @@ public:
     bool FUN_141c2bcf0(NiStream& stream);   // NiInterpolator::RegisterStreamables, the base class's own
 };
 
-class BSFixedString
-{
-public:
-    void* data;
-};
 
 // src: RTTI (NiLookAtInterpolator); a private stand-in until include/ has the type.
 class NiLookAtInterpolator : public NiInterpolator

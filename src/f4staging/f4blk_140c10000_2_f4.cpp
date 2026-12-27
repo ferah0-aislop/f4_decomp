@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140c120f0
 namespace f4m_140c120f0 {
@@ -428,9 +429,6 @@ struct PipboyString : PipboyValue {
 };
 extern void FUN_141b10830(unsigned &aiCRC, unsigned __int64 auiData,
                           unsigned aInitialValue);
-struct BSFixedString {
-  const char *data;
-};
 struct MemberMapStorage {
   struct Entry {
     BSFixedString key;
@@ -444,13 +442,13 @@ struct MemberMapStorage {
   Entry *entries;
   __forceinline Entry *Find(const BSFixedString &key) const {
     unsigned hash;
-    FUN_141b10830(hash, (unsigned __int64)key.data, 0);
+    FUN_141b10830(hash, (unsigned __int64)key.pData, 0);
     Entry *match = 0;
     if (entries) {
       Entry *e = entries + ((capacity - 1) & hash);
       if (e && e->next) {
         do {
-          if (e->key.data == key.data) {
+          if (e->key.pData == key.pData) {
             match = e;
             break;
           }

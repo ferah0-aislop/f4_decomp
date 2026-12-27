@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1426e62d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -14,12 +15,6 @@ class ScrapHeap;
 
 namespace BSStringPool { struct Entry; }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
 class BSScrapArrayAllocator {

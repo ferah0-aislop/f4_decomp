@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -270,13 +271,7 @@ namespace FixedStrings
 }
 
 // src: PDB 1.10.155 (class, the member, the destructor)
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
 
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 0x1401b2cf0 (the constructor), 0x1401b2e10 (QString); src: PDB 1.10.155 (class, the member)
 class BGSLocalizedString

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c131c0
 namespace f4m_141c131c0 {
@@ -116,12 +117,7 @@ uint8_t FUN_141c133b0(uint64_t arg1,uint64_t arg2)
 // @f4 0x141c136f0
 namespace f4m_141c136f0 {
 // src: PC_PDB_2019 (class name and member)
-class BSFixedString {
-public:
-    const char* QString() const;
 
-    void* pData;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned field.
 class NiInterpolator {

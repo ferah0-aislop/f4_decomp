@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140a00000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a01430
 namespace f4m_140a01430 {
@@ -23,13 +25,6 @@ public:
 class FunctionHandler { public: struct Params; };
 } }
 
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS(const char* s) throw();
-    ~BSFixedStringCS() throw();
-    void* pNode;
-};
 
 class BSGFxObject
 {
@@ -163,11 +158,6 @@ namespace Scaleform
     }
 }
 
-class BSFixedStringCS_140a76cb0
-{
-public:
-    void* pData;
-};
 
 class UsesBSGFXFunctionHandler_140a76cb0;
 

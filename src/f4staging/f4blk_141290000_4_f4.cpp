@@ -1,19 +1,15 @@
 // src/f4staging/f4blk_141290000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1412943a0
 namespace f4m_1412943a0 {
 class BSShaderData;
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(BSFixedString&& arOther);
-    ~BSFixedString();
-};
 
 namespace BSMaterialDB { struct DBTraits {}; }
 
@@ -157,12 +153,6 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>:
 namespace f4m_1412944a0 {
 class NiTexture;
 template <class T> class NiPointer { public: T* m_pObject; };
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(BSFixedString&& arOther);
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -382,16 +372,6 @@ uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DB
 
 // @f4 0x1412947a0
 namespace f4m_1412947a0 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString constructors and destructor)
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    BSFixedString(const BSFixedString& other);
-    BSFixedString(BSFixedString&& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c4a948[];
@@ -484,11 +464,6 @@ void NewInventoryMenuItemMaterialSwapTextureLoadTask::AddTexture(const char* apT
 // @f4 0x141294ab0
 namespace f4m_141294ab0 {
 class BSShaderData;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSMaterialDB { struct DBTraits {}; }
 
@@ -596,11 +571,6 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abDeallocat
 namespace f4m_141294b80 {
 class NiTexture;
 template <class T> class NiPointer { public: T* m_pObject; };
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 
@@ -707,11 +677,6 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abDeallocat
 // @f4 0x141294da0
 namespace f4m_141294da0 {
 namespace BSMaterialDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;
@@ -794,11 +759,6 @@ void BSTArray<MaterialHandleEntry, BSTSmallArrayHeapAllocator<24> >::DestructIte
 // @f4 0x141294e40
 namespace f4m_141294e40 {
 namespace BSTextureDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;

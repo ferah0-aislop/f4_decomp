@@ -1,19 +1,14 @@
 // src/f4staging/f4blk_140e70000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e71920
 namespace f4m_140e71920 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 namespace BehaviorNameRemappingSingleton {
     bool GetRemappedBehaviorName(BSFixedString& arRootBehaviorName) throw();
@@ -110,13 +105,6 @@ bool AIProcess::GetSubGraphIdleManagerRoots(bool abForFirst, BSScrapArray<BSFixe
 
 // @f4 0x140e71aa0
 namespace f4m_140e71aa0 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 namespace BehaviorNameRemappingSingleton {
     bool GetRemappedBehaviorName(BSFixedString& arRootBehaviorName) throw();
@@ -229,13 +217,6 @@ bool AIProcess::GetSubGraphRootData(bool abOnlyCollectActiveRoots, BSScrapArray<
 
 // @f4 0x140e71c50
 namespace f4m_140e71c50 {
-class BSFixedString {
-public:
-    uint64_t value;
-
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-};
 
 struct SubgraphIdentifier {
     uint64_t value;

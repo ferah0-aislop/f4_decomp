@@ -1,20 +1,14 @@
 // src/f4staging/f4blk_141470000_b_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
+#include "BSFixedString.h"
 
 // @f4 0x14147bd80
 namespace f4m_14147bd80 {
 // src: modding community (the engine's pooled string handle)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
 
-    void* pData;
-};
 
 class FixedLengthMemoryManagementPol {};
 

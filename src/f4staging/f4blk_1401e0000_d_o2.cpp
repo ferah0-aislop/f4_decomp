@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401e0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -11,6 +12,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1401ed020
 namespace f4m_1401ed020 {
@@ -690,13 +692,6 @@ void FUN_1401ed820(Arr* arr, uint32_t start, uint32_t len)
 
 // @f4 0x1401ed8b0
 namespace f4m_1401ed8b0 {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-    BSFixedString& operator=(const BSFixedString& other) throw();
-    const char* pData;
-};
 
 struct BSTScatterTableDefaultKVStorage;
 template <class K> struct BSTScatterTableDefaultHashPolicy;

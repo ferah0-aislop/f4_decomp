@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <utility>
+#include "BSFixedString.h"
 
 // @f4 0x1413cc010
 namespace f4m_1413cc010 {
@@ -1421,9 +1422,6 @@ template bool NativeFunction0<BSScript::StaticFunctionTag, bool>::MarshallAndDis
 
 // @f4 0x1413cca70
 namespace f4m_1413cca70 {
-struct BSFixedString {
-    uint64_t field_00;
-};
 
 struct NativeFunctionOwner {
     uint64_t field_00;

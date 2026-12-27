@@ -1,16 +1,12 @@
 // src/f4staging/f4blk_1405f0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405fe3f0
 namespace f4m_1405fe3f0 {
-class BSFixedString
-{
-public:
-    unsigned int QLength() const throw();
-    const char* pData;
-};
 
 class TESModel
 {
@@ -85,12 +81,6 @@ int Table_1405fe450::FUN_1405fe450(int index, bool alt)
 
 // @f4 0x1405fe910
 namespace f4m_1405fe910 {
-class BSFixedString {
-  const char *data;
-
-public:
-  ~BSFixedString();
-};
 class TESModel {
 public:
   virtual ~TESModel();

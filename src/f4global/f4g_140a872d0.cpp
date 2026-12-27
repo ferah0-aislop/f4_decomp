@@ -1,4 +1,6 @@
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -12,13 +14,6 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const BSFixedStringCS& a_other);
-    ~BSFixedStringCS();
-
-    void* data;
-};
 
 struct HUDNotificationDisplayData {
     BSFixedStringCS PrefixText;

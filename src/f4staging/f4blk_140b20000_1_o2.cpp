@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b215a0
 namespace f4m_140b215a0 {
@@ -86,12 +87,7 @@ public:
 }  // namespace Scaleform
 
 // The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-    const char* data;
-};
+
 
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {

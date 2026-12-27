@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140080000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <new>
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x140089110
 namespace f4m_140089110 {
@@ -295,12 +297,6 @@ extern "C" {
     void* FUN_1400aa190(void* mem, void* msg, void* quest, unsigned int inst);
 }
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const char* text) throw();
-    BSFixedStringCS& operator=(const BSFixedStringCS& other) throw();
-    char data[8];
-};
 extern "C" BSFixedStringCS DAT_1458d0680;
 
 class TESQuest;

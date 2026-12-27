@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140e60000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -9,6 +11,7 @@
 #include <new>
 #include <float.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e690c0
 namespace f4m_140e690c0 {
@@ -107,18 +110,8 @@ template <class K, class V> struct BSTHashMap {
     BSTHashMap() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&DAT_1436d2f10), pTable(0) {}
 };
 
-struct BSFixedString;
 extern void FUN_141b41ca0(BSFixedString *self);
-struct BSFixedString {
-    const void *pData;
-    BSFixedString() { FUN_141b41ca0(this); }
-};
-struct BSFixedStringCS;
 extern void FUN_141b426a0(BSFixedStringCS *self);
-struct BSFixedStringCS {
-    const void *pData;
-    BSFixedStringCS() { FUN_141b426a0(this); }
-};
 struct BSPathingLocation;
 extern void FUN_142488da0(BSPathingLocation *self);
 struct BSPathingLocation {

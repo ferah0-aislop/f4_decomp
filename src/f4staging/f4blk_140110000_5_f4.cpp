@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x140115440
 namespace f4m_140115440 {
@@ -137,11 +138,6 @@ public:
   const char *c_str() const { return pString ? pString : ""; }
 };
 
-class BSFixedString {
-public:
-  const char *QString() const;
-  void *data;
-};
 
 struct FixedStringArray : BSTArrayHeapAllocator, BSTArrayBase {
   struct iterator {

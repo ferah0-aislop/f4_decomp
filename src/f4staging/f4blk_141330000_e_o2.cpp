@@ -5,13 +5,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14133e030
 namespace f4m_14133e030 {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* handle;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -47,7 +44,7 @@ void* FUN_14133e030(CachedErrorMessageStandIn* self, void* name) {
         FUN_141b41d40(&DAT_1458d4170, text);
         FUN_142936bcc(FUN_142b57d10);
     }
-    if (self->name.handle == DAT_1458d4170.handle) {
+    if (self->name.pData == DAT_1458d4170.pData) {
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;

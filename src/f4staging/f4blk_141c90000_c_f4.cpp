@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c90000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
@@ -12,12 +13,6 @@
 namespace f4m_141c9c0c0 {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
 
 class NiTexture;
 

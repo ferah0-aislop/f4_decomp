@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140a00000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <memory>
 #include <new>
@@ -8,15 +9,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140a05030
 namespace f4m_140a05030 {
-class BSFixedStringCS {
-public:
-    ~BSFixedStringCS();
-
-    const char* data;
-};
 
 template <class T>
 class BSTOptional {

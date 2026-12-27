@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140be3550
 namespace f4m_140be3550 {
@@ -301,13 +302,7 @@ public:
 };
 
 // The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::QString  src: PC_PDB_2019 (bound name)
-    const char* QString() const;
 
-    void* data;
-};
 
 // Changes a display object's display info and writes it back when it goes out of scope.  src: PC_PDB_2019 (class
 // name); size src: reasoned (the frame)

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b90000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <wchar.h>
@@ -8,6 +9,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b98000
 namespace f4m_141b98000 {
@@ -69,7 +71,7 @@ BSStringT_141b98000& BSStringT_141b98000::Append(const char* apStr) {
 namespace f4m_141b98190 {
 // Reference: saved FNV nimaterialcolorcontroller.cpp retained-member deleting teardown; target adds pre-cleanup, fixed string lifetime and global object-count decrement.
 struct Ref {virtual void slot0();virtual void DeleteThis();long count;};inline void Release(Ref* p){if(p && !_InterlockedDecrement(&p->count))p->DeleteThis();}
-struct BSFixedString {void* data;~BSFixedString();};struct MemoryManager {void FUN_141b0f450(int*);void Deallocate(void*,bool);};extern MemoryManager DAT_1438cc980;extern int DAT_1438cce00;extern long DAT_145c08e70;extern const unsigned char DAT_142e14668[],DAT_142c4cc38[];
+struct MemoryManager {void FUN_141b0f450(int*);void Deallocate(void*,bool);};extern MemoryManager DAT_1438cc980;extern int DAT_1438cce00;extern long DAT_145c08e70;extern const unsigned char DAT_142e14668[],DAT_142c4cc38[];
 // src: original RTTI NiObjectNET and NiRefObject vtable transitions. Explicit ABI storage prefix.
 struct NiObjectNET {const void* vtable;long references;unsigned fieldc;BSFixedString name;Ref* controller;void FUN_141b97ae0();NiObjectNET* FUN_141b98190(unsigned);};
 NiObjectNET* NiObjectNET::FUN_141b98190(unsigned flags){vtable=DAT_142e14668;FUN_141b97ae0();Release(controller);name.~BSFixedString();vtable=DAT_142c4cc38;_InterlockedDecrement(&DAT_145c08e70);if(flags&1){if(DAT_1438cce00!=2)DAT_1438cc980.FUN_141b0f450(&DAT_1438cce00);DAT_1438cc980.Deallocate(this,false);}return this;}

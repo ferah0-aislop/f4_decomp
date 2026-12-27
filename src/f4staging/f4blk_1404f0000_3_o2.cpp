@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1404f0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "Actor.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1404f3160
 namespace f4m_1404f3160 {
@@ -960,13 +962,6 @@ class NiObjectNET;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 
-class BSFixedString {
-public:
-  BSFixedString(const char *apString) throw();
-  ~BSFixedString() throw();
-  const char *QString() const throw();
-  const char *pString;
-};
 
 class NiControllerSequence {
   struct Methods {

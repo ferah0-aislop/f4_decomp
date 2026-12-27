@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141400000_f_f4_mnipoint3.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
@@ -8,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14140ff30
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -20,14 +22,6 @@ class NiAVObject : public NiRefObject
 {
 };
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 // src: PC_PDB_2019 (NiPoint3A)
 __declspec(align(16)) class NiPoint3A : public NiPoint3

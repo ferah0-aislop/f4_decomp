@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1426f0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <intrin.h>
@@ -29,13 +30,7 @@ namespace f4m_1426fe820 {
 namespace BSStringPool { class Entry; }
 
 // src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    BSFixedString() throw();
-    BSFixedString(const BSFixedString& arOther) throw();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
+
 
 // src: PC_PDB_2019 (class name)
 class BSIntrusiveRefCounted {
@@ -198,13 +193,7 @@ struct Unknown1426fee70ContextScope {
 };
 
 // The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
 
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c49db8[];

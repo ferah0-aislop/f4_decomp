@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400301e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -13,10 +14,6 @@ namespace f4m_1400301e0 {
 
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSStringPool::Entry* pData;
-};
 
 class BGSKeyword;
 struct BSTObjectArenaScrapAlloc;

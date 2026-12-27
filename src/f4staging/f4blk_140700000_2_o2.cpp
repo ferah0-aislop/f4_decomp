@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140702000
 namespace f4m_140702000 {
@@ -975,14 +976,6 @@ public:
     uint8_t pad08[0x20 - 0x08];
 };
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

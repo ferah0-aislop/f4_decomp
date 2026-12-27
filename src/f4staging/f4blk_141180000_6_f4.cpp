@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141180000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1411864c0
 namespace f4m_1411864c0 {
@@ -134,12 +136,6 @@ TreeNodeResult FUN_1411864c0(const char* a_name, const ActorFlagOrFlyStateExpres
 
 // @f4 0x1411865d0
 namespace f4m_1411865d0 {
-struct BSFixedString
-{
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct NodeData
 {
@@ -327,12 +323,6 @@ TreeNodeResult FUN_1411866d0(const char* a_name, const StateFlagOrActorFlagExpre
 
 // @f4 0x1411867d0
 namespace f4m_1411867d0 {
-struct BSFixedString
-{
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct NodeData
 {
@@ -393,12 +383,6 @@ void* FUN_1411867d0(void* result, const char* name, const NodeData* data, Owner*
 
 // @f4 0x1411868d0
 namespace f4m_1411868d0 {
-struct BSFixedString
-{
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct NodeData
 {
@@ -459,12 +443,6 @@ void* FUN_1411868d0(void* result, const char* name, const NodeData* data, Owner*
 
 // @f4 0x1411869d0
 namespace f4m_1411869d0 {
-struct BSFixedString
-{
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct NodeData
 {

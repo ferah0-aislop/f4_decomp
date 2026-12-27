@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <cstring>
+#include "BSFixedString.h"
 
 // @f4 0x1414751b0
 namespace f4m_1414751b0 {
@@ -568,11 +569,6 @@ int FUN_141475d60(void* object, void* object2)
 
 // @f4 0x141475dc0
 namespace f4m_141475dc0 {
-class BSFixedString {
-public:
-    const char* QString() const;
-    const char* m_data;
-};
 
 namespace BSStorageDefs {
     enum ErrorCode {

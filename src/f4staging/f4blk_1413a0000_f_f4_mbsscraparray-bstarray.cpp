@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -9,6 +10,7 @@
 #include "BSSimpleList.h"
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413af080
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -24,15 +26,7 @@ namespace BSStringPool { class Entry; }
 
 // Private stand-in (the shared header's class is incomplete): layout and
 // members from the recorded class layout.
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
-    unsigned int QLength() const;
-    BSStringPool::Entry* pData;
-};
+
 
 template <class T, int N, class P>
 class BSStringT {

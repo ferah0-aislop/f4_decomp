@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141cf0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cf9070
 namespace f4m_141cf9070 {
@@ -308,9 +310,6 @@ int32_t FUN_141cf93c0(SortedPointerArray* entries, ArrayEntry* const& entry, Ent
 
 // @f4 0x141cf9400
 namespace f4m_141cf9400 {
-class BSFixedString {
-    const char* data;
-};
 class BSBoneLODTuple {
     unsigned distance;
     BSFixedString boneName;
@@ -423,12 +422,6 @@ namespace f4m_141cf9550 {
 void FUN_141b10fc0(BSTArrayBase* base);
 void FUN_141b11250(BSTArrayHeapAllocator* allocator);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct NamedEntry {
     uint64_t key;
@@ -611,7 +604,6 @@ template void BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::ConstructDefaultI
 
 // @f4 0x141cf9830
 namespace f4m_141cf9830 {
-struct BSFixedString { ~BSFixedString(); void* data; };
 struct KeyedString_141cf9830 { void* key; BSFixedString value; };
 struct KeyedStringArray_141cf9830 { KeyedString_141cf9830* data; void DestroyRange(uint32_t index, uint32_t count); };
 void KeyedStringArray_141cf9830::DestroyRange(uint32_t index, uint32_t count) { KeyedString_141cf9830* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~KeyedString_141cf9830(); }
@@ -749,12 +741,6 @@ void KeyedHandleArray::FUN_141cf9960(unsigned int a_index, const KeyedHandle* a_
 
 // @f4 0x141cf9980
 namespace f4m_141cf9980 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct KeyedString {
     uint64_t key;           // 0x00

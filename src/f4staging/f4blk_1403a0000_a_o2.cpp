@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1403aa0d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -1715,14 +1716,6 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* FUN_141b41fe0() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {

@@ -1,19 +1,13 @@
 // src/f4staging/f4blk_1414a0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1414ac3b0
 namespace f4m_1414ac3b0 {
-class BSFixedString
-{
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString& arRHS);
-  ~BSFixedString();
-  void* data;
-};
 
 class BSAnimationDBData;
 
@@ -285,17 +279,6 @@ Entry_1414ac9b0* Streamer_1414ac9b0::PopBestRequest(CArgs_1414ac9b0* apArgs) {
 
 // @f4 0x1414acb90
 namespace f4m_1414acb90 {
-class BSFixedString
-{
-public:
-    BSFixedString() { FUN_141b41ca0(); }
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void FUN_141b41ca0();
-
-    void* data;
-};
 
 extern BSFixedString DAT_145adfad8;
 

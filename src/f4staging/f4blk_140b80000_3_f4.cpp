@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140b80000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
 #include <stdint.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b832b0
 namespace f4m_140b832b0 {
@@ -311,14 +313,6 @@ BSEventNotifyControl HolotapeMenu::ProcessEvent(const MenuOpenCloseEvent& arEven
 namespace f4m_140b83550 {
 class TESForm;
 
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* text);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 class ExtraTextDisplayData
 {
@@ -375,14 +369,6 @@ const TESForm* HolotapeMenu::GetTextReplaceForm(const char* apStringKey)
 
 // @f4 0x140b83650
 namespace f4m_140b83650 {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 namespace Scaleform
 {
@@ -540,13 +526,6 @@ namespace f4m_140b83dd0 {
 // place. BSFixedString's copy constructor is bound by name; the pair and the array are private stand-ins in own
 // words.
 
-class BSFixedString  // src: symbol map
-{
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 struct StringPair
 {

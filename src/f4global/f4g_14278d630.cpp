@@ -1,22 +1,15 @@
 // BSScript::UnlinkedTypes::Function::SetFromFunction (0x14278d630): fills an unlinked function from a live IFunction:
 // names, flags, argument names and types, and for script functions the locals and the unpacked instruction stream.
 // No exception frame in the game: builds without /EHsc.
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <stdlib.h>
 #include <new>
+#include "BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    const char* pData;
-};
 
 class ScrapHeap
 {

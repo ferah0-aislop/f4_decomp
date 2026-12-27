@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x140295140
 namespace f4m_140295140 {
@@ -64,12 +65,6 @@ void FUN_140295140(Unk295140* self)
 
 // @f4 0x140295550
 namespace f4m_140295550 {
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    const char* pData;
-};
 
 class BaseFormComponent
 {

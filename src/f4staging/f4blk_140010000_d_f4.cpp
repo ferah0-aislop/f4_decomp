@@ -1,27 +1,14 @@
 // src/f4staging/f4blk_140010000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
 #include "Setting.h"
+#include "BSFixedString.h"
 
 // @f4 0x14001d380
 namespace f4m_14001d380 {
-struct BSFixedString {
-  const char *entry;
-  BSFixedString() { FUN_141b41ca0(); }
-  BSFixedString(const BSFixedString &other) { FUN_141b41d70(other); }
-  ~BSFixedString() { FUN_141b41e60(); }
-  BSFixedString &operator=(const BSFixedString &other) {
-    FUN_141b41ed0(other);
-    return *this;
-  }
-  const char *FUN_141b41fe0() const;
-  void FUN_141b41ca0();
-  void FUN_141b41d70(const BSFixedString &);
-  void FUN_141b41ed0(const BSFixedString &);
-  void FUN_141b41e60();
-};
 struct Setting;
 typedef Setting *Value;
 struct TreeEntry {
@@ -70,13 +57,13 @@ bool FUN_14001d380(Tree *tree, TreePage *page, unsigned &split,
   if (count) {
     do {
       unsigned mid = (first + last) / 2;
-      const char *incoming = key.FUN_141b41fe0();
-      if (incoming <= page->records[mid].key.FUN_141b41fe0())
+      const char *incoming = key.QString();
+      if (incoming <= page->records[mid].key.QString())
         last = mid;
       else
         first = mid + 1;
     } while (first < last);
-    if (last < count && page->records[last].key.entry == key.entry) {
+    if (last < count && page->records[last].key.pData == key.pData) {
       result.added = 0;
       if (!unique) {
         page->records[last].value = value;
@@ -147,17 +134,9 @@ bool FUN_14001d380(Tree *tree, TreePage *page, unsigned &split,
 
 // @f4 0x14001d750
 namespace f4m_14001d750 {
-class BSFixedString;
 extern BSFixedString* FUN_141b41ca0(BSFixedString*);
 extern BSFixedString* FUN_141b41d70(BSFixedString*, const BSFixedString&);
 extern void FUN_141b41e60(BSFixedString*);
-class BSFixedString {
-    const char* data;
-public:
-    BSFixedString() { FUN_141b41ca0(this); }
-    BSFixedString(const BSFixedString& key) { FUN_141b41d70(this, key); }
-    ~BSFixedString() { FUN_141b41e60(this); }
-};
 
 struct SettingMapEntry {
     BSFixedString key;

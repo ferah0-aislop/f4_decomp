@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142750000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14275b0c0
 namespace f4m_14275b0c0 {
@@ -491,14 +493,6 @@ extern "C" void FUN_141b0f2e0(void* manager, void* object, bool unk);
 extern "C" uint32_t DAT_1438cce00;
 extern "C" uint8_t DAT_1438cc980[];
 
-// The engine's fixed string, used as the base class.  src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* m_pData;  // 0x00
-};
 
 // A reference-counted object.  src: reasoned name
 struct RefObject

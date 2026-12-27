@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x1408060a0
 namespace f4m_1408060a0 {
@@ -435,13 +436,6 @@ void FUN_140806670(void* apArg1, void* apArg2, uint8_t apArg3)
 
 // @f4 0x140806710
 namespace f4m_140806710 {
-// The game's reference-counted string handle.
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
 
 // Destroys the fixed string at `item`.
 void FUN_141b41e60(BSFixedString* item);

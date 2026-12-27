@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -10,6 +11,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141401e70
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -28,14 +30,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSScript
 {

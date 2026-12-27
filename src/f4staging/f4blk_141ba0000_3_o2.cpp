@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141ba0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -64,13 +65,6 @@ public:
     T* m_pObject;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& src);
-
-    const char* pString;
-};
 
 class NiPoint4
 {

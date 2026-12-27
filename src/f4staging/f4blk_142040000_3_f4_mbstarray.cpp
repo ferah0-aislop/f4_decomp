@@ -6,15 +6,13 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142043530
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_142043530 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-    const void* pData;
-};
 
 namespace InterfaceStrings { const BSFixedString& QPauseMenu(); }
 

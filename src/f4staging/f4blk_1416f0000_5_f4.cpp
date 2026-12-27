@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1416f0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "Setting.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1416f5010
 namespace f4m_1416f5010 {
@@ -311,12 +313,6 @@ namespace
 
 // @f4 0x1416f5320
 namespace f4m_1416f5320 {
-class BSFixedString {
-public:
-    BSFixedString(const char*);
-    ~BSFixedString();
-    const char* data;
-};
 namespace BSCRC32 { void GenerateCRC(unsigned int&, uint64_t, unsigned int); }
 extern const char DAT_142c4bb83[];
 
@@ -365,12 +361,12 @@ struct PropertyMap {
 
     const Entry* find(const BSFixedString& name) const {
         unsigned hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(name.data), 0);
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(name.pData), 0);
         const Entry* entry = entries ? &entries[(capacity - 1) & hash] : 0;
         if (!entry || !entry->next)
             return 0;
         do {
-            if (entry->value.name.data == name.data)
+            if (entry->value.name.pData == name.pData)
                 break;
             entry = entry->next;
             // Q14: A null link ends the loop; a non-null sentinel returns a miss directly.
@@ -559,15 +555,6 @@ void FUN_1416f56f0(const BShkbAnimationGraph& arAnimationGraphC,
 namespace f4m_1416f5dd0 {
 // src: PC_PDB_2019 0x1416f5dd0
 
-class BSFixedString
-{
-public:
-    void const* pData;   // 0x0
-
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString const& arOther);
-};
 
 class hkaSkeleton : public hkReferencedObject
 {

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141b50000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <string.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b55290
 namespace f4m_141b55290 {
@@ -521,11 +523,6 @@ unsigned __int64 BSFile::WriteString(BSStringT<char, -1, DynamicMemoryManagement
 namespace f4m_141b557d0 {
 // src: PC_PDB_2019 0x141b557d0
 
-class BSFixedStringWCS {
-public:
-    unsigned int QLength() const;
-    wchar_t const* QString() const;
-};
 
 class NiBinaryStream {
 public:
@@ -567,13 +564,7 @@ unsigned __int64 BSFile::WriteString(BSFixedStringWCS const& arString, bool abBi
 // @f4 0x141b55840
 namespace f4m_141b55840 {
 // src: PC_PDB_2019 0x141b55840
-class BSFixedStringCS
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-    void* pData;
-};
+
 
 class BSFile
 {

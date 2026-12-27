@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141630000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141634040
 namespace f4m_141634040 {
@@ -428,14 +430,6 @@ namespace f4m_141634de0 {
 // BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllocator<24> >::~BSTArray()
 // (BSAnimation/BShkbAnimationGraph.cpp): destroys the elements, frees the storage and the BSTArrayBase part.
 
-// src: symbol map (~BSFixedString is bound)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayBase destructor (not declared by the shared header yet).
 void FUN_141b10fc0(BSTArrayBase* base);

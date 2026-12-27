@@ -1,20 +1,16 @@
 // src/f4staging/f4blk_142760000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <functional>
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x14276f080
 namespace f4m_14276f080 {
 // src: PC_PDB_2019 0x14276f080
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 class BSBitReader {
 public:
@@ -309,12 +305,6 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 namespace f4m_14276f3d0 {
 // src: PC_PDB_2019 0x14276f3d0
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 class BSBitReader;
 
@@ -535,12 +525,6 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 namespace f4m_14276f710 {
 // src: PC_PDB_2019 0x14276f710
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 class BSBitReader;
 
@@ -1043,12 +1027,6 @@ void CodeTasklet::HandleIntegerSubtract(ByteCode::PackedInstructionStream* instr
 namespace f4m_14276fdd0 {
 // src: PC_PDB_2019 0x14276fdd0
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 class BSBitReader;
 

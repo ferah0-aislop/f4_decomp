@@ -3,15 +3,12 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141359590
 namespace f4m_141359590 {
 // A pooled string handle.
-class BSFixedString
-{
-public:
-    const void* data;
-};
+
 
 // An intrusive reference to a counted object.
 template <class T>

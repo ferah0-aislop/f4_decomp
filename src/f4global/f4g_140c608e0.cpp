@@ -1,4 +1,6 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 extern "C" int atexit(void (*)());
 
@@ -7,14 +9,6 @@ class InputEvent;
 class ButtonEvent;
 class MenuModeChangeEvent;
 
-class BSFixedString {
-public:
-    BSFixedString() throw();
-    BSFixedString(char const* aText) throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(BSFixedString const& arOther) throw();
-    char const* m_data;                 // +0x00
-};
 
 class ValueModifierEffect {
 public:
@@ -85,7 +79,7 @@ bool JetpackEffect::ShouldHandleEvent(InputEvent const* apEvent)
             new (&DAT_145a65840) BSFixedString(DAT_142cbd274);
             atexit(&DAT_142bcaa30);
         }
-        if (apEvent->GetName().m_data == DAT_145a65840.m_data)
+        if (apEvent->GetName().pData == DAT_145a65840.pData)
             return true;
     }
     return false;

@@ -1,21 +1,16 @@
 // src/f4staging/f4blk_141380000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14138b150
 namespace f4m_14138b150 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 class TESActorBase : public TESForm
 {
@@ -244,11 +239,6 @@ namespace f4m_14138b8a0 {
 // None, actor is the player, dead, has no AI process, or is in a dialogue) and otherwise hands
 // the pair to the combat manager.
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* data;
-};
 
 class ErrorMessageCore_FUN_14270a120 {
 public:
@@ -669,13 +659,6 @@ public:
     T* m_pObject;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 class Actor;
 class TESObjectREFR;
@@ -1347,13 +1330,6 @@ extern const char DAT_142d94cf0[];
 
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript
 {

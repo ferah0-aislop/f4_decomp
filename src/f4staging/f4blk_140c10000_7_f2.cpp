@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140c10000_7_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140c17e10
@@ -10,12 +12,6 @@ namespace BSStringPool
     struct Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedStringCS: one pool entry pointer)
-class BSFixedStringCS
-{
-public:
-    BSStringPool::Entry* pData;   // 00
-};
 
 typedef BSFixedStringCS BSFixedString;
 

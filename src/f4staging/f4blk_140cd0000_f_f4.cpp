@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140cd0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140cdf570
 namespace f4m_140cdf570 {
@@ -214,13 +216,6 @@ extern const char DAT_142d36b10[];
 extern void SaveGameWarning(const char *,...);
 extern const void *DAT_142c4a948[], *DAT_142c496c8[], *DAT_142c49db8[];
 struct ArrayAllocation { const void **vtable; void *allocator; };
-class BSFixedString {
-    const char *pData;
-public:
-    BSFixedString(const char *);
-    BSFixedString(BSFixedString &&);
-    ~BSFixedString();
-};
 template<class T> class BSScrapArray {
 public:
     void *pScrapHeap; T *pBuffer; unsigned uiAllocSize;

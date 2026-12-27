@@ -9,10 +9,6 @@
 
 // @f4 0x1402d8080
 namespace f4m_1402d8080 {
-// BSFixedString: a single reference-counted string handle.  // src: F4SE
-struct BSFixedString {
-    void* m_data;
-};
 
 // BGSMaterialSwap::Entry, the mapped value stored in the material swap table.  // src: PDB 1.10.155
 struct BGSMaterialSwapEntry {

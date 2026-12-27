@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400c9030
 namespace f4m_1400c9030 {
@@ -485,14 +486,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class, member, QString and its parameter)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, the size, 0x4)
 struct BSIntrusiveRefCounted

@@ -1,13 +1,7 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-    void* unk00;                     
-};
 
 struct BSPathingStreamRead { virtual void unk00base(); };
 

@@ -1,25 +1,15 @@
 // src/f4staging/f4blk_141350000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x14135d050
 namespace f4m_14135d050 {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 class FixedLengthMemoryManagementPol {};
 
@@ -188,16 +178,6 @@ void lambda_6a687ddff64d23766f697065ce3dd808::operator()(BSFixedString& arMessag
 namespace f4m_14135d310 {
 // src: PC_PDB_2019 0x14135d310
 
-class BSFixedString {
-public:
-    const char* m_data;
-
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-    BSFixedString& operator=(const char* rhs);
-    const char* QString() const;
-};
 
 class FixedLengthMemoryManagementPol {
 };

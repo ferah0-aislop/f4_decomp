@@ -1,5 +1,8 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <memory>
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140ae2ed0
 // Queues one HUD message. The message is built out of the HUD heap (the
@@ -10,21 +13,7 @@ extern unsigned int DAT_1438cce00;
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 extern class UIMessageQueue* DAT_1458d0ac8;
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arOther);
 
-    void* pData;                    // 0x00
-};
-
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS();
-
-    void* pData;                    // 0x00
-};
 
 enum UI_MESSAGE_TYPE
 {

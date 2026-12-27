@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x14009bfa0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, layouts, virtual slots; the save
@@ -12,7 +13,6 @@
 // Private stand-ins over include/ BSTArray.h and BSSimpleList.h until include/ has these types.
 
 class TESForm;
-class BSFixedString;
 class TESObjectREFR;
 class Actor;
 class TESModel;
@@ -540,13 +540,6 @@ public:
     uint32_t QSize() const { return size; }
 };
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 class TESPackage : public TESForm
 {

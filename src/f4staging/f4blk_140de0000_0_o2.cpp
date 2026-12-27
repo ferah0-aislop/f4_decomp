@@ -1,20 +1,15 @@
 // src/f4staging/f4blk_140de0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140de0040
 namespace f4m_140de0040 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorCCNormDotUpChannel;
@@ -58,13 +53,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorCCNormDotUpChannel>::BS
 
 // @f4 0x140de00a0
 namespace f4m_140de00a0 {
-// src: Bethesda's BSFixedString (copy constructor is an import)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    void* data;
-};
 
 // src: Bethesda's intrusive reference count base
 struct BSIntrusiveRefCounted
@@ -126,13 +114,6 @@ ActorDirectionDataChannel* ActorDirectionDataChannel::FUN_140de00a0(const BSFixe
 
 // @f4 0x140de0180
 namespace f4m_140de0180 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorLeftWeaponSpeedChannel;
@@ -176,13 +157,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorLeftWeaponSpeedChannel>
 
 // @f4 0x140de01e0
 namespace f4m_140de01e0 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorPitchChannel;
@@ -226,13 +200,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorPitchChannel>::BSTAnima
 
 // @f4 0x140de0240
 namespace f4m_140de0240 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorPitchDeltaChannel;
@@ -276,13 +243,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorPitchDeltaChannel>::BST
 
 // @f4 0x140de02a0
 namespace f4m_140de02a0 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorRollChannel;
@@ -371,13 +331,6 @@ void* FUN_140de0370(Object* arChannelName, void* arObject, void* arInitialVal, O
 
 // @f4 0x140de03f0
 namespace f4m_140de03f0 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorTimeDeltaChannel;
@@ -525,13 +478,6 @@ void* FUN_140de04c0(Object* arChannelName, void* arObject, void* arInitialVal, O
 
 // @f4 0x140de0540
 namespace f4m_140de0540 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorWeaponSpeedChannel;
@@ -575,14 +521,6 @@ template BSTAnimationGraphDataChannel<Actor, float, ActorWeaponSpeedChannel>::BS
 
 // @f4 0x140de05a0
 namespace f4m_140de05a0 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    // members
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorCCOnStairsChannel;
@@ -626,14 +564,6 @@ template BSTAnimationGraphDataChannel<Actor, bool, ActorCCOnStairsChannel>::BSTA
 
 // @f4 0x140de0600
 namespace f4m_140de0600 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    // members
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorCCSuportChannel;

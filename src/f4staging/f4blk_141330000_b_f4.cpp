@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141330000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -7,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x14133b490
 namespace f4m_14133b490 {
@@ -272,20 +274,6 @@ void FUN_14133b8a0(Owner* owner, const uint64_t* arKeyToFind, const Lambda* aFun
 namespace f4m_14133bb40 {
 void** AssignStringHandle(void** appHandle, const char* apString);
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS();
-    BSFixedStringCS(const char* apString);
-    ~BSFixedStringCS();
-    BSFixedStringCS& operator=(const BSFixedStringCS& arOther);
-    BSFixedStringCS& operator=(const char* apString)
-    {
-        AssignStringHandle(&pData, apString);
-        return *this;
-    }
-
-    void* pData;
-};
 
 class BSFixedString {
 public:

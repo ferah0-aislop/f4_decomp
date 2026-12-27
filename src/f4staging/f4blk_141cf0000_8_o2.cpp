@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141cf0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -283,16 +284,9 @@ BSBoneLODExtraData* FUN_141cf8cc0(BSBoneLODExtraData* self)
 
 // @f4 0x141cf8cd0
 namespace f4m_141cf8cd0 {
-struct BSFixedString;
 extern void FUN_141b41d70(BSFixedString* name, const BSFixedString* other);
 extern void FUN_141b41e60(BSFixedString* name);
 
-struct BSFixedString {
-    const char* data;
-
-    BSFixedString(const BSFixedString& other) { FUN_141b41d70(this, &other); }
-    ~BSFixedString() { FUN_141b41e60(this); }
-};
 
 struct Entry141cf8cd0 {
     uint32_t id;

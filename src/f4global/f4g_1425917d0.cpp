@@ -1,15 +1,11 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // The kit has no BSFixedString header, so the member is a private stand-in with the same
 // class name and a declared destructor: the mangled call resolves to BSFixedString::~BSFixedString
 // through the shared symbol map.
-class BSFixedString
-{
-public:
-    ~BSFixedString();
 
-    const char* m_pData;
-};
 
 // src: PC_PDB_2019 0x1425917d0
 // BSPlatform::BSAsyncRequestBase::~BSAsyncRequestBase()  - virtual destructor, 64-byte object.

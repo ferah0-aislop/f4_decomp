@@ -60,10 +60,7 @@ bool FUN_1413f50b0(void* entry)
 // @f4 0x1413f50e0
 namespace f4m_1413f50e0 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1402d0000_3_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402d37f0
 namespace f4m_1402d37f0 {
@@ -28,11 +30,7 @@ namespace BSContainer
 }
 
 // src: PDB 1.10.155 (class BGSLocalizedString: member and QString; size 0x8)
-class BSFixedStringCS
-{
-public:
-    void* pData;
-};
+
 
 class BGSLocalizedString
 {

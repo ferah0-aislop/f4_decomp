@@ -1,20 +1,19 @@
 // src/f4staging/f4blk_140120000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <memory>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140128110
 namespace f4m_140128110 {
 extern "C" long _InterlockedCompareExchange(long* destination, long exchange, long comparand);
 
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 struct RefCounted
 {
@@ -98,14 +97,8 @@ protected:
     uint32_t capacity;
 };
 
-class BSFixedStringCS;
 extern void FUN_141b427e0(BSFixedStringCS* string);
 
-class BSFixedStringCS {
-    const char* text;
-public:
-    ~BSFixedStringCS() { FUN_141b427e0(this); }
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

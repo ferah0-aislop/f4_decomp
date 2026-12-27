@@ -7,6 +7,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1417166e0
 namespace f4m_1417166e0 {
@@ -262,12 +263,6 @@ inline MemoryManager& MemoryManager::GetSingleton() {
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* pData;
-};
 
 enum IO_TASK_PRIORITY {
     IO_TASK_PRIORITY_CRITICAL,

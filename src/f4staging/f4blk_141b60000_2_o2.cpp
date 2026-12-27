@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141b60000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <cstdint>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b62060
 namespace f4m_141b62060 {
@@ -223,11 +225,7 @@ void* FUN_141b62690(void* apArg1, void* apArg2)
 namespace f4m_141b626c0 {
 // The engine's interned string; its copy constructor is in the shared symbol map.
 // src: reasoned name (shared symbol map)
-class BSFixedString {
-public:
-    void* data;  // +0x00
-    __declspec(nothrow) BSFixedString(const BSFixedString& other);
-};
+
 
 // A named value: a string followed by a pointer payload.
 // src: reasoned name

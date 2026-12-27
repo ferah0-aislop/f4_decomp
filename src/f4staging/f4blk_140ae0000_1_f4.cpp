@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140ae0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140ae1380
 namespace f4m_140ae1380 {
@@ -14,13 +16,6 @@ public:
     static const char* GetDisplayFullName(TESBoundObject& arObject, const ExtraDataList& arExtra);
 };
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const char* apString);
-    ~BSFixedStringCS();
-
-    const char* pData;
-};
 
 struct HUDInventoryChangeMessageEvent {
     TESBoundObject* pObject;
@@ -98,11 +93,6 @@ namespace f4m_140ae1890 {
 extern "C" void* DAT_142d08be0[];
 extern "C" void* DAT_142c496c8[];
 
-class BSFixedStringCS {
-public:
-    const char* s;
-    BSFixedStringCS(const BSFixedStringCS& o);
-};
 
 struct HUDInventoryChangeMessageEvent {
     uint64_t f00;

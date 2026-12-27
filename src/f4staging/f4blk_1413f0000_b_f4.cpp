@@ -5,16 +5,12 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413fb0b0
 namespace f4m_1413fb0b0 {
 // src: PC_PDB_2019 0x1413fb0b0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

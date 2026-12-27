@@ -1,18 +1,13 @@
 // src/f4staging/f4blk_140000000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140004150
 namespace f4m_140004150 {
-class BSFixedString;
 extern void FUN_141b41ca0(BSFixedString *string);
-class BSFixedString {
-public:
-  BSFixedString() { FUN_141b41ca0(this); }
-  ~BSFixedString();
-  const char *data;
-};
 struct CachedRecordInfo {
   void *value;
   uint32_t group;
@@ -36,13 +31,6 @@ void TransferCachedRecord(void *owner, const void *key) {
 
 // @f4 0x140004930
 namespace f4m_140004930 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* data;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -247,13 +235,6 @@ bool BSResource::EntryDBBase<
 
 // @f4 0x140004ab0
 namespace f4m_140004ab0 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* data;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140310000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14031c050
 namespace f4m_14031c050 {
@@ -795,11 +797,6 @@ extern LEVELED_OBJECT *DAT_1458e36e0;
 extern void FUN_1401556a0(void *arpPairs, class TESFile *apFile) throw();
 extern bool FUN_14007e950(ContainerItemExtra *self, class TESFile *apFile) throw();
 
-class BSFixedStringCS {
-public:
-  const char *pText;
-  ~BSFixedStringCS() throw();
-};
 class BGSLocalizedString : public BSFixedStringCS {
 public:
   BGSLocalizedString() throw();

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140c10000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140c10370
@@ -12,20 +14,16 @@ void GenerateCRC(unsigned int &aiCRC, unsigned __int64 auiData,
                  unsigned int aInitialValue) throw();
 }
 
-class BSFixedString {
-public:
-  const char *data;
-};
 
 __forceinline void HashKey(unsigned &hash, int key) {
   BSCRC32::GenerateCRC(hash, (unsigned)key, 0);
 }
 __forceinline void HashKey(unsigned &hash, const BSFixedString &key) {
-  BSCRC32::GenerateCRC(hash, (unsigned __int64)key.data, 0);
+  BSCRC32::GenerateCRC(hash, (unsigned __int64)key.pData, 0);
 }
 __forceinline bool KeyEquals(int a, int b) { return a == b; }
 __forceinline bool KeyEquals(const BSFixedString &a, const BSFixedString &b) {
-  return a.data == b.data;
+  return a.pData == b.pData;
 }
 
 template <class Key, class Value> struct ScatterTable {
@@ -241,12 +239,6 @@ struct PipboyString : PipboyValue {
 };
 extern void FUN_141b10830(unsigned &aiCRC, unsigned __int64 auiData,
                           unsigned aInitialValue) throw();
-class BSFixedString {
-public:
-  BSFixedString(const char*) throw();
-  ~BSFixedString() throw();
-  const char *data;
-};
 struct MemberMapStorage {
   struct Entry {
     BSFixedString key;
@@ -260,13 +252,13 @@ struct MemberMapStorage {
   Entry *entries;
   __forceinline Entry *Find(const BSFixedString &key) const {
     unsigned hash;
-    FUN_141b10830(hash, (unsigned __int64)key.data, 0);
+    FUN_141b10830(hash, (unsigned __int64)key.pData, 0);
     Entry *match = 0;
     if (entries) {
       Entry *e = entries + ((capacity - 1) & hash);
       if (e && e->next) {
         do {
-          if (e->key.data == key.data) {
+          if (e->key.pData == key.pData) {
             match = e;
             break;
           }

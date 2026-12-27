@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140f90000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140f95010
 namespace f4m_140f95010 {
@@ -242,14 +244,6 @@ void FUN_140f951a0(const SourceQueue &source, BlockQueue &destination) {
 
 // @f4 0x140f953e0
 namespace f4m_140f953e0 {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* pData;   // 00
-};
 
 struct BSTObjectArenaScrapAlloc
 {

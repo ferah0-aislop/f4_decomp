@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141610000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "NiObject.h"
 #include <stdint.h>
 #include <utility>
+#include "BSFixedString.h"
 
 // @f4 0x1416150c0
 namespace f4m_1416150c0 {
@@ -551,11 +553,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apuiInitFence);
 };
 
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -737,13 +734,6 @@ NiObject* FUN_141615ad0(NiObject* object1, NiObject* object2, NiObject* object3)
 
 // @f4 0x141615b20
 namespace f4m_141615b20 {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct FUN_141615b20
 {
@@ -763,13 +753,6 @@ FUN_141615b20::FUN_141615b20(void* apA, const BSFixedString& aName, void* const&
 
 // @f4 0x141615b60
 namespace f4m_141615b60 {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct FUN_141615b60
 {
@@ -789,13 +772,6 @@ FUN_141615b60::FUN_141615b60(void* apA, const BSFixedString& aName, void* const&
 
 // @f4 0x141615ba0
 namespace f4m_141615ba0 {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct FUN_141615ba0
 {
@@ -815,15 +791,10 @@ FUN_141615ba0::FUN_141615ba0(void* apA, const BSFixedString& aName, void* const&
 
 // @f4 0x141615be0
 namespace f4m_141615be0 {
-struct BSFixedString;
 void FUN_141b41d70(BSFixedString* string, const BSFixedString* source) throw();
 
 // A pooled, shared string.  src: modding community
-struct BSFixedString {
-    BSFixedString(const BSFixedString& other) throw() { FUN_141b41d70(this, &other); }
 
-    void* data;
-};
 
 // The settings an entry starts with.
 struct EntryInfo {
@@ -915,7 +886,6 @@ RecordHead* FUN_141615e90(RecordHead* self, const int* value, void* other)
 
 // @f4 0x141615f90
 namespace f4m_141615f90 {
-class BSFixedString { void* entry; public: BSFixedString(const char*); };
 class NiPoint3;
 class NiQuaternion;
 template<class T,class U> class BSTTuple;

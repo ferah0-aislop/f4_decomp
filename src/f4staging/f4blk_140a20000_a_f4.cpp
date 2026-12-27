@@ -78,35 +78,9 @@ struct BSTValueRequestEvent;
 template <class Event>
 struct BSTValueEventValue;
 // A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return FUN_141b41ed0(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& FUN_141b41ed0(const BSFixedString& other);
-
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { FUN_141b42770(other); }
-    ~BSFixedStringCS() { FUN_141b427e0(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return FUN_141b42850(other); }
 
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& FUN_141b42850(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void FUN_141b42770(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void FUN_141b427e0();
-
-    void* data;
-};
 
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void FUN_141b10fc0(BSTArrayBase* array);

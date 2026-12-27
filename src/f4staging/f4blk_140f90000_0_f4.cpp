@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f90000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
@@ -223,13 +224,6 @@ void KillSDM()
 
 // @f4 0x140f90690
 namespace f4m_140f90690 {
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString();
-  ~BSFixedString();
-  const char *QString() const;
-};
 class BSTObjectArenaScrapAllocBase {
 public:
   void *pScrapHeap;
@@ -764,11 +758,6 @@ namespace f4m_140f90e10 {
 // names and a flag byte (the second list also a 4-byte value, from version 0x27 on); only
 // entries whose names are all valid are kept. Both lists are then handed to the owner.
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 void FUN_141b11be0(void* allocator);
 void FUN_141b10fc0(void* base);

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140050000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -33,14 +34,6 @@ struct hkRefPtr_BGSMotorAction_Action
     uint64_t unk00;   // 00
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString(BSFixedString const&);
-    ~BSFixedString();
-
-    uint8_t data[0x8];
-};
 
 struct hkVector4f
 {
@@ -116,11 +109,7 @@ struct BSTDerivedCreator {
 void FUN_141b41ca0(void* string);
 
 // A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSFixedString {
-    BSFixedString() { FUN_141b41ca0(this); }
 
-    const char* data;
-};
 
 // An action run when an object is set up.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class InitActionI {

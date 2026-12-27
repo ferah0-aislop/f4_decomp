@@ -1,14 +1,9 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
-struct BSFixedString {
-    ~BSFixedString();
-    const char* data;
-};
 
-struct BSFixedStringCS {
-    ~BSFixedStringCS();
-    const char* data;
-};
 
 struct _SmallArr_140a8c770 {
     ~_SmallArr_140a8c770() { Clear_140a8c770(); }

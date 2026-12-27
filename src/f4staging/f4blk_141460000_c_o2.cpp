@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141460000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <atomic>
@@ -7,6 +8,7 @@
 #include <functional>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x14146c010
 namespace f4m_14146c010 {
@@ -371,11 +373,6 @@ void FUN_14146c220(uint8_t* self, uint8_t* a1, uint64_t a2, uint8_t* a3, uint8_t
 
 // @f4 0x14146c330
 namespace f4m_14146c330 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct FormatBuffer

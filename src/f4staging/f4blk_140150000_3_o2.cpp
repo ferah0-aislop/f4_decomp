@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <windows.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140153120
 namespace f4m_140153120 {
@@ -357,10 +358,6 @@ struct AutoScrapBuffer
     void* data;
 };
 
-struct BSFixedString
-{
-    const char* data;
-};
 
 extern TESDataHandler* DAT_1458cf080;
 

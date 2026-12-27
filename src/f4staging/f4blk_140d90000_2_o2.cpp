@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d90000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
@@ -21,7 +22,6 @@ class TESTopic;
 class TESTopicInfo;
 class PlayerCamera;
 class SubtitleManager;
-class BSFixedStringCS : public BSFixedString {};
 template<unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle { public: unsigned value; };
 template<class T, class B> class BSPointerHandle : public B {
 public:

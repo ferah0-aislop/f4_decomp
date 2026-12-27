@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142780000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x14278b4e0
 namespace f4m_14278b4e0 {
@@ -49,14 +51,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class BSFixedString and its members)
-class BSFixedString
-{
-public:
-    ~BSFixedString();   // src: PC_PDB_2019 0x141b41e60
-
-    BSStringPool::Entry* pData;   // 00
-};
 
 // src: PDB 1.10.155 (namespace BSContainer, enumeration ForEachResult)
 namespace BSContainer

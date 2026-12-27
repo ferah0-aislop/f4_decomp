@@ -1,19 +1,12 @@
 // src/f4staging/f4blk_142700000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14270b000
 namespace f4m_14270b000 {
-class BSFixedString {
-  const char *data;
-
-public:
-  BSFixedString();
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &);
-  const char *QString() const;
-};
 extern BSFixedString DAT_14671e730, DAT_14671e740, DAT_14671e738, DAT_14671e748,
     DAT_14671e750;
 extern const char *DAT_1438bd970;
@@ -97,16 +90,6 @@ void FormatError(const char *asSelfName, const char *asObjName,
 
 // @f4 0x14270b250
 namespace f4m_14270b250 {
-class BSFixedString {
-  const char *data;
-
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &);
-  const char *QString() const;
-};
 
 
 
@@ -194,17 +177,6 @@ namespace f4m_14270b440 {
 // Formats one cached script error message: a source name, the severity and the
 // message supplied by the thread's script stack.
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
-
-private:
-    const char* m_data;
-};
 
 class MessageSource {
 public:

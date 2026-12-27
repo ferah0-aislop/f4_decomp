@@ -12,6 +12,7 @@
 #include <atomic>
 #include <ctype.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x14014f040
 namespace f4m_14014f040 {
@@ -264,7 +265,6 @@ class TESBoundObject : public TESObject {
 };
 class TESBoundAnimObject : public TESBoundObject {};
 
-class BSFixedString { const char* data; };
 class BGSLocalizedString { BSFixedString string; };
 class TESFullName : public BaseFormComponent { BGSLocalizedString fullName; };
 namespace BSResource { struct ID; }

@@ -44,10 +44,6 @@ public:
 };
 }
 
-struct BSFixedString {
-    const char* QString() const;
-    const char* data;
-};
 
 struct NiTexture {
     const char* GetFormatString() const;

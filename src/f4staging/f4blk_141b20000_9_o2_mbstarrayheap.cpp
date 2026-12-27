@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b29d00
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -11,10 +12,6 @@ namespace f4m_141b29d00 {
 
 enum INPUT_DEVICE {};
 
-class BSFixedString {
-public:
-    const char* pData;   // name is a guess
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

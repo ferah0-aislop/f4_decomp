@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140160000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14016af20
 namespace f4m_14016af20 {
@@ -32,32 +34,7 @@ namespace BSStringPool
 class BSFixedStringCS;
 
 // src: PDB 1.10.155 (class, members, the constructors, the destructor, the assignments, the conversion and the accessors)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arString);
-    BSFixedString(BSFixedString&& arString);
-    BSFixedString(const BSFixedStringCS& arString);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& arString);
-    BSFixedString& operator=(BSFixedString&& arString);
-    BSFixedString& operator=(const BSFixedStringCS& arString);
-    BSFixedString& operator<<(const char* apString);
-
-    operator const char*() const;
-    bool operator!() const;
-
-    const char* QString() const;
-    unsigned int QLength() const;
-    bool QEmpty() const;
-    static const BSFixedString& QEmptyString();
-    int Compare(const BSFixedString& arString) const;
-
-    BSStringPool::Entry* pData;
-};
 
 
 // src: PDB 1.10.155 (struct, members at their offsets, the size, 0x18)

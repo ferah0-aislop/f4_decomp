@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140a30000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a37360
 namespace f4m_140a37360 {
@@ -286,9 +288,7 @@ struct HUDMarkerData {
 };
 
 // A Scaleform string handle.  src: PDB 1.10.155
-struct BSFixedStringCS {
-    void* data;
-};
+
 
 // HUDFloatingQuestMarkers::QuestMarker: a shader FX target with marker data, a frame label and a colour flag.
 // src: PDB 1.10.155

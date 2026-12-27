@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1426e3e90
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -26,14 +28,6 @@ struct MemoryContextScope
     uint32_t uiPrevious;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSStorageDefs
 {

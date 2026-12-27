@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140cf0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140cf7180
 namespace f4m_140cf7180 {
@@ -53,14 +55,8 @@ namespace f4m_140cf71e0 {
 // src: reasoned name. Constructor of a small record holding an id, a BSFixedString name and an owner
 // pointer, built from (owner, id, name); no RTTI or string names the record.
 
-struct BSFixedString;
 void FUN_141b41d70(BSFixedString* self, const BSFixedString* rhs);   // BSFixedString copy constructor
 
-struct BSFixedString
-{
-    BSFixedString(const BSFixedString& rhs) { FUN_141b41d70(this, &rhs); }
-    const char* data;
-};
 
 struct NamedIdRecord_140cf71e0
 {

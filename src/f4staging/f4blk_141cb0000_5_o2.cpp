@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141cb0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -486,11 +487,6 @@ struct TextureHeader {
 };
 }
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager : public BSBTreeFile::MemoryPager {};
@@ -1391,13 +1387,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-// BSFixedString.h layout; private copy only to declare the destructor the header does not declare yet
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;   // 0x00
-};
 
 namespace BSResource {
 struct FileID {

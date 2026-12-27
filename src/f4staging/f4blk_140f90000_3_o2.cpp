@@ -465,13 +465,6 @@ BSContainer::ForEachResult ResourceCollector::FUN_140f93d30(ResourceObject* obje
 namespace f4m_140f93e30 {
 // src: PC_PDB_2019 0x140f93e30
 
-struct BSFixedString
-{
-    void* pData;
-
-    uint32_t FUN_141b42170() const;
-    const char* FUN_141b41fe0() const;
-};
 
 const char* FUN_140053f30(const char* string, const char* search);
 
@@ -496,14 +489,14 @@ void FUN_140f93e30(BSStaticString260& arFilePathString, const BSFixedString& arP
 {
     BSStaticString260 snewKeyword;
     const char* empty = DAT_142c4bb83;
-    if ((arPrefixC.FUN_141b42170()) && (arFilePathString.GetLength() > arPrefixC.FUN_141b42170())) {
-            const char* prefix = arPrefixC.FUN_141b41fe0();
+    if ((arPrefixC.QLength()) && (arFilePathString.GetLength() > arPrefixC.QLength())) {
+            const char* prefix = arPrefixC.QString();
             const char* found = FUN_140053f30(arFilePathString.c_str(), prefix);
             if (found)
             {
                 const char* path = arFilePathString.c_str();
                 snewKeyword.FUN_14003b0a0(
-                    path + (found - arFilePathString.c_str()) + arPrefixC.FUN_141b42170(), 0);
+                    path + (found - arFilePathString.c_str()) + arPrefixC.QLength(), 0);
             }
         }
     if (snewKeyword.GetLength())

@@ -1,15 +1,11 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 #include "BSReadWriteLock.h"
 #include <new>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
-class BSFixedString {
-public:
-    BSFixedString(const char *apString);
-    ~BSFixedString();
-    const char *pString;
-};
 
 namespace Scaleform { namespace GFx {
 class Value {

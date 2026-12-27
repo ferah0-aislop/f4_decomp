@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142720000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x142723bb0
 namespace f4m_142723bb0 {
@@ -40,16 +42,6 @@ protected:
     static void UpdateInitState(char* apBuffer, uint32_t* apFence);
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    const char* data;
-};
 
 class BSStorage
 {

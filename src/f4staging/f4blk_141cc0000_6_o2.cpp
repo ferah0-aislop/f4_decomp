@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141cc0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141cc60c0
 namespace f4m_141cc60c0 {
@@ -90,12 +92,6 @@ BSOStream::~BSOStream() throw()
 
 // @f4 0x141cc6190
 namespace f4m_141cc6190 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arRhs);
-    const char* pData;
-};
 
 struct BSIOStreamTraits;
 
@@ -182,11 +178,6 @@ public:
     T* pObj;
 };
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& rhs);
-    void* data;
-};
 
 struct BSIOStreamTraits {
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;

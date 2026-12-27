@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1403f0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdlib.h>
 #include <new>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1403f6b80
 namespace f4m_1403f6b80 {
@@ -283,14 +285,6 @@ const BGSLocalizedString& TESObjectREFR::GetMapNameForLocation() const
 
 // @f4 0x1403f6c70
 namespace f4m_1403f6c70 {
-// src: Bethesda's BSFixedString (constructor and destructor are imports)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    void* data;
-};
 
 void* FUN_141c93980(void* node, const BSFixedString& name, bool a, bool b);
 

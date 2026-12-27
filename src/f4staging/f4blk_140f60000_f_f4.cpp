@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x140f6f150
 namespace f4m_140f6f150 {
@@ -117,12 +118,6 @@ bool UseStimpakHandler::executeHandler(Actor& arActor, const BSFixedString&)
 namespace f4m_140f6f770 {
 // src: PC_PDB_2019 0x140f6f770
 
-class BSFixedString
-{
-public:
-    uint32_t FUN_141b42170() const;
-    const char* FUN_141b41fe0() const;
-};
 
 class TESForm;
 class TESObjectWEAP;
@@ -198,9 +193,9 @@ protected:
 bool WeaponAttachHandler::executeHandler(Actor& arActor, const BSFixedString& arPayload)
 {
     BGSEquipIndex kEquipIndex;
-    kEquipIndex = arPayload.FUN_141b42170() == 0
+    kEquipIndex = arPayload.QLength() == 0
         ? arActor.FUN_140dffdd0(static_cast<TESObjectWEAP*>(0))
-        : BGSEquipIndex(static_cast<uint32_t>(atoi(arPayload.FUN_141b41fe0())));
+        : BGSEquipIndex(static_cast<uint32_t>(atoi(arPayload.QString())));
 
     BGSObjectInstanceT<TESObjectWEAP> kWeapon(arActor.FUN_140dffd00(kEquipIndex));
     if (kWeapon.pObject)

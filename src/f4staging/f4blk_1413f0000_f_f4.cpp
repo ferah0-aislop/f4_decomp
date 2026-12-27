@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1413f0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -12,6 +13,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413ff920
 #pragma push_macro("VSLOT")
@@ -27,14 +29,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSScript
 {
@@ -302,14 +296,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSScript
 {

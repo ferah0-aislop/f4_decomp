@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSTEventSink.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141cb69b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -21,14 +23,6 @@ namespace f4m_141cb69b0 {
 // layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
 class NiTexture;
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-
-    void* pData;  // 00
-};
 class NiAVObject;
 class NiNode;
 class NiDefaultAVObjectPalette;

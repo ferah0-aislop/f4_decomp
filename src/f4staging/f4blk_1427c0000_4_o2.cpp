@@ -122,7 +122,6 @@ extern "C" void FUN_1427c4490(Cls_1427c4490* self)
 // @f4 0x1427c4550
 namespace f4m_1427c4550 {
 class BSEffectShaderProperty;
-class BSFixedString;
 class BSGeometry;
 class BSLightingShaderProperty;
 class BSShaderData;
@@ -133,10 +132,6 @@ void * AllocateDefaultAlignedBytes(unsigned __int64);
 class BSEffectShaderProperty {
 public:
     void LoadTextures(bool);
-};
-class BSFixedString {
-public:
-    unsigned int QLength() const;
 };
 class BSLightingShaderProperty {
 public:

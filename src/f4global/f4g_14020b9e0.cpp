@@ -1,5 +1,6 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "hkPlanarPrelude.h"
 extern const float DAT_142c66a48;
 extern const float DAT_142c66a4c;
@@ -56,7 +57,6 @@ class BGSSoundTagComponent;
 struct BGSTransform;
 struct BGSWaterCollisionManager__AutoWater;
 struct BSConnectPoint__Parent;
-class BSFixedStringCS;
 struct BSJobs__JobList;
 struct BSModelDB__HandleListHead;
 struct BSModelDB__HandleListHead__HandleList;
@@ -380,10 +380,6 @@ public:
 static_assert(sizeof(BGSKeyword) == 40, "size of BGSKeyword");
 static_assert(offsetof(BGSKeyword, iFormID) == 20, "iFormID offset");
 static_assert(offsetof(BGSKeyword, cFormType) == 26, "cFormType offset");
-class BSFixedStringCS {
-public:
-    BSStringPool__Entry *pData;
-};
 struct BGSLocalizedString {
     BSFixedStringCS StringData;
 };

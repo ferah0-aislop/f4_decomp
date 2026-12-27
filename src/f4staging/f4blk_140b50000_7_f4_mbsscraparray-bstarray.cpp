@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x140b57310
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,17 +21,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class BSFixedString, kit flag-only Q5: destructor and QString)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    // src: PC_PDB_2019 0x141b41fe0
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (class template BSTArrayConstIterator)
 template <class TIterElem>

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140a80000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -11,13 +12,6 @@
 
 // @f4 0x140a84330
 namespace f4m_140a84330 {
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const BSFixedStringCS&);
-    ~BSFixedStringCS();
-    const char* QString() const;
-    const char* data;
-};
 template<class T,class Allocator=BSTArrayHeapAllocator>
 class BSTArray : public Allocator,public BSTArrayBase {
 public: ~BSTArray();
@@ -537,7 +531,6 @@ HUDQuestUpdates::HUDQuestUpdates(const Scaleform::GFx::Value& arFlashObject, con
 
 // @f4 0x140a848a0
 namespace f4m_140a848a0 {
-class BSFixedStringCS {const char* data;public:~BSFixedStringCS();};
 struct HUDNotificationDisplayData {BSFixedStringCS PrefixText,MessageText;};
 template<class T> class BSTOptional {
  typename std::aligned_storage<sizeof(T),__alignof(T)>::type storage;bool initialized;
@@ -570,15 +563,6 @@ HUDQuestUpdates::~HUDQuestUpdates() {}
 
 // @f4 0x140a84960
 namespace f4m_140a84960 {
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const BSFixedStringCS&);
-    ~BSFixedStringCS();
-    const char* QString() const;
-
-private:
-    const char* data;
-};
 
 namespace Scaleform {
 namespace GFx {

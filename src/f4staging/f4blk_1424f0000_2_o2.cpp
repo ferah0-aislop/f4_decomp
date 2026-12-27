@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1424f0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1424f2030
 namespace f4m_1424f2030 {
@@ -1080,9 +1082,7 @@ StaticObject* FUN_1424f2bd0()
 // @f4 0x1424f2d10
 namespace f4m_1424f2d10 {
 // src: PC_PDB_2019 0x1424f2d10
-struct BSFixedString {
-    ~BSFixedString();
-};
+
 
 struct IMovementInterface {
 };

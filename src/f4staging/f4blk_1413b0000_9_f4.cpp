@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1413b0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413b9130
 namespace f4m_1413b9130 {
@@ -12,17 +14,6 @@ namespace BSStringPool
 class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    BSStringPool::Entry* pData;
-};
 
 struct BSIntrusiveRefCounted
 {
@@ -201,15 +192,6 @@ public:
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 namespace BSContainer
 {
@@ -804,14 +786,6 @@ void st_Debug_EnableDetection(BSScript::IVirtualMachine* apVM, unsigned int auiS
 
 // @f4 0x1413b99b0
 namespace f4m_1413b99b0 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer)
 template <class T> class BSTSmartPointer

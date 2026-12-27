@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140620000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140629040
 namespace f4m_140629040 {
@@ -117,12 +119,6 @@ ConcreteFormFactory<TESTopicInfo, 79>::~ConcreteFormFactory()
 
 // @f4 0x1406293d0
 namespace f4m_1406293d0 {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 
 class BSScrapArrayAllocator
 {

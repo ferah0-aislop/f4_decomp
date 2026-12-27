@@ -1,19 +1,14 @@
 // src/f4staging/f4blk_140e80000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e885b0
 namespace f4m_140e885b0 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c4a948[];
@@ -86,13 +81,7 @@ public:
 };
 
 // src: PC_PDB_2019
-class BSFixedString {
-public:
-    // src: PC_PDB_2019
-    BSFixedString(const BSFixedString& other);
 
-    uint64_t unk00;
-};
 
 // src: PC_PDB_2019 0x140e88660
 template <>
@@ -184,15 +173,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes; its destructor and pointer comparison)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 (SubGraphIdleRootData, 24 bytes: the root's name at 0x8, two flags at 0x10 and 0x11; names assumed)
 struct SubGraphIdleRootData

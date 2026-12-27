@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1402d0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
@@ -95,11 +96,6 @@ extern "C" const unsigned char DAT_142c496c8[];
 
 struct TESFile;  // src: PDB 1.10.155
 
-// BSFixedStringCS  // src: PDB 1.10.155
-struct BSFixedStringCS
-{
-    const char* pString;
-};
 
 // BGSLocalizedString  // src: PDB 1.10.155
 struct BGSLocalizedString
@@ -193,13 +189,7 @@ namespace f4m_1402d4900 {
 class BGSKeyword;
 
 // A string handle that is copied through the string pool.  // src: PDB 1.10.155
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS& operator=(const BSFixedStringCS& arOther);   // 0x141b42850
 
-    BSStringPool::Entry* pData;   // 0x00
-};
 
 // A localized string, as the rule text of a naming rule.  // src: PDB 1.10.155
 struct BGSLocalizedString

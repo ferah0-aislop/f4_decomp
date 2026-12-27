@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141b90000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -9,12 +10,7 @@
 namespace f4m_141b9f0b0 {
 // An interned engine string; only its destruction is needed here.
 // src: RTTI (??1BSFixedString@@QEAA@XZ)
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    void* data; // +0x00
-};
 
 // One entry of the string-keyed map: a hash word, the key and the value.
 // src: reasoned name

@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_1405d0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405d4000
 namespace f4m_1405d4000 {
@@ -670,14 +672,7 @@ extern int DAT_1438cce00;
 void FUN_141b0f450(void* manager, int* state) throw();
 
 // src: RTTI
-class BSFixedString
-{
-public:
-	BSFixedString(const char* string) throw();
-	~BSFixedString() throw();
 
-	const char* data;
-};
 
 // Stand-in for a stored BSFixedString; its assignment is FUN_141b41ed0.
 class StoredName_FUN_141b41ed0

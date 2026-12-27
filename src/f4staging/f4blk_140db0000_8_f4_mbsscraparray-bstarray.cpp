@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x140db8a90
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,16 +20,6 @@ namespace f4m_140db8a90 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSFixedString: the interned string with its out-of-line constructors and destructor)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 extern unsigned int DAT_1458d4178;      // guard of the shared empty string
 extern BSFixedString DAT_1458d4170;     // the shared empty string

@@ -1,4 +1,6 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x141243ea0 -- FirstPersonState::HandleEvent
 // Virtual slot 8. Decorated target: ?HandleEvent@FirstPersonState@@UEAAXPEBVButtonEvent@@@Z
@@ -7,15 +9,6 @@ inline void* operator new(size_t, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 extern "C" int atexit(void (*)());
 
-class BSFixedString
-{
-public:
-    BSFixedString(char const* text) throw();
-    BSFixedString(BSFixedString const& other) throw();
-    ~BSFixedString() throw();
-
-    void* unk00;
-};
 
 class ButtonEvent
 {
@@ -134,7 +127,7 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
             new (&DAT_145a673b0) BSFixedString(DAT_142d1c0d8);
             atexit(&DAT_142bcc800);
         }
-        if (event->getName()->unk00 == DAT_145a673b0.unk00)
+        if (event->getName()->pData == DAT_145a673b0.pData)
         {
             camera->Force3rdPerson();
             Set3rdPersonSittingValues();
@@ -149,7 +142,7 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
         new (&DAT_145a59220) BSFixedString(DAT_142d07bd0);
         atexit(&DAT_142bc3ae0);
     }
-    if (event->getName()->unk00 != DAT_145a59220.unk00)
+    if (event->getName()->pData != DAT_145a59220.pData)
         goto done;
 
     if (!DAT_1459da218->unk8b)

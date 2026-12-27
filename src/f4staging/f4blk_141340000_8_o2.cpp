@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141340000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <stdarg.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x141348010
 namespace f4m_141348010 {
@@ -646,13 +648,6 @@ namespace f4m_1413485d0 {
 // otherwise the run's pairs are destroyed and the pairs after them move down. The array uses include/ BSTArray.h;
 // BSFixedString's destructor is bound by name; the pair and the owning struct are private stand-ins in own words.
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    uint8_t unknown000[0x8];
-};
 
 struct StringPair
 {

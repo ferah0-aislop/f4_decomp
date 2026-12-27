@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140620000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140624070
 namespace f4m_140624070 {
@@ -587,14 +589,6 @@ bool ScatterTable_Remove_140624860(ScatterTable140624860* table, ScatterTableEnt
 
 // @f4 0x140624960
 namespace f4m_140624960 {
-// BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (dtor name)
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
-};
 
 struct ScatterTableEntry140624960
 {

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141350000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <algorithm>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141354080
 namespace f4m_141354080 {
@@ -100,11 +102,6 @@ bool FUN_141354080(ArgsSource* arArgs, BSTArray<BSScript::Variable, BSScrapArray
 
 // @f4 0x141354310
 namespace f4m_141354310 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct FormatBuffer
@@ -171,10 +168,7 @@ bool FUN_141354400(unsigned int* apValue, void** appObject)
 // @f4 0x141354470
 namespace f4m_141354470 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);

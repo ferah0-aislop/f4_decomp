@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140839130
 namespace f4m_140839130 {
@@ -36,10 +37,6 @@ struct ObjectWithHandleRef
     NiRefObject handleRef;
 };
 
-struct BSFixedString // src: PDB 1.10.155
-{
-    const char* m_pString;
-};
 
 // Fields used by this destructor, at their real offsets.  // src: PDB 1.10.155
 struct DialogueCameraState

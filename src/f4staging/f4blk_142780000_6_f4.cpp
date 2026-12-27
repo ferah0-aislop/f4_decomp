@@ -1,20 +1,13 @@
 // src/f4staging/f4blk_142780000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x142786160
 namespace f4m_142786160 {
-// BSFixedString: a pooled engine string, one pointer wide (the game's own constructor and assignment are called).
-class BSFixedString
-{
-public:
-	BSFixedString(const char* a_string);
-	BSFixedString& operator=(const char* a_string);
-
-	const char* m_data;
-};
 
 // A function-local static empty string, guarded by hand: the string, then its guard word.
 extern BSFixedString DAT_1458d4170;
@@ -58,7 +51,7 @@ void BooleanComparisonError::FUN_142786160(void* a_result)
 		FUN_142936bcc(FUN_142b57d10);
 	}
 
-	if (m_name.m_data == DAT_1458d4170.m_data)
+	if (m_name.pData == DAT_1458d4170.pData)
 	{
 		char buffer[1024];
 		FUN_14270ac20(m_owner->m_context->m_unk10, "Boolean values cannot be greater than another", 2, buffer, 1024);

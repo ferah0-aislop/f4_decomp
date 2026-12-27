@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <memory>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1412af7f0
 namespace f4m_1412af7f0 {
@@ -196,13 +197,7 @@ public:
 }  // namespace Scaleform
 
 // The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
+
 
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {

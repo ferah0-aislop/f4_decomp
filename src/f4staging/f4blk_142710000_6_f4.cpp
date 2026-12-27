@@ -1,17 +1,14 @@
 // src/f4staging/f4blk_142710000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142716430
 namespace f4m_142716430 {
-struct BSFixedString
-{
-    void* data;                                    
-    ~BSFixedString();
-};
 
 struct BSScrapArrayAllocator_142716430
 {

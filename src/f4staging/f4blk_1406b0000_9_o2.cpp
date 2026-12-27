@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1406b0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406b9000
 namespace f4m_1406b9000 {
@@ -56,11 +58,6 @@ void BGSProcedureTreeSimultaneousExecState_ChildInfoArray::FUN_1406b9040()
 
 // @f4 0x1406b93e0
 namespace f4m_1406b93e0 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 struct Entry_1406b93e0 {
     BSFixedString key;

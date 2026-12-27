@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141279010
 namespace f4m_141279010 {
@@ -71,9 +72,6 @@ extern void* DAT_1458cec18;
 extern void* DAT_145a644e0;
 extern float DAT_143782628;
 
-struct BSFixedString {
-    uint8_t pad00[0x10];
-};
 
 struct HUDDataBase {
     uint8_t pad00[0x18];

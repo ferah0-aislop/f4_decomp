@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141470000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141470180
 namespace f4m_141470180 {
@@ -18,12 +20,6 @@ struct StringFormatter
 
 void FUN_140550b00(StringFormatter* formatter, const char* format, uint32_t first, uint32_t second, uint32_t third);
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* source);
-    const char* data;
-};
 
 struct Params
 {
@@ -58,12 +54,6 @@ struct StringFormatter
 
 void FUN_140550b00(StringFormatter* formatter, const char* format, uint32_t first, uint32_t second, uint32_t third);
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* source);
-    const char* data;
-};
 
 struct Params
 {
@@ -86,13 +76,6 @@ void FUN_141470210(Params* object, BSFixedString* output)
 
 // @f4 0x1414702a0
 namespace f4m_1414702a0 {
-// An interned string handle.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* string);
-
-    const char* data;
-};
 
 extern const char DAT_142c4bb83[];
 
@@ -133,12 +116,6 @@ namespace f4m_141470360 {
 extern const char DAT_142db5880[];
 extern const char DAT_142c4bb83[];
 
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* string);
-
-    void* data;
-};
 
 struct FormName;
 void FUN_1426ec040(FormName* form, char* buffer, uint32_t size, uint32_t flags);
@@ -375,10 +352,6 @@ void TimerMessageCapture::FUN_1414706e0(void* a_out)
 
 // @f4 0x1414707f0
 namespace f4m_1414707f0 {
-class BSFixedString {
- const char* pData;
-public:BSFixedString& operator=(const char*);
-};
 template<class T,int Length>class FixedLengthMemoryManagementPol {
 protected:T pMemberString[Length];
 };

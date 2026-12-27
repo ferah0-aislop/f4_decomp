@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402b0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <xmmintrin.h>
@@ -8,6 +9,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402bc0a0
 namespace f4m_1402bc0a0 {
@@ -278,11 +280,6 @@ void ScrapArr_1402bc4b0::FUN_1402bc4b0() {
 
 // @f4 0x1402bc690
 namespace f4m_1402bc690 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* data;
-};
 
 struct Node {
     BSFixedString keys[6];

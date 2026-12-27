@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140520000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140528520
 namespace f4m_140528520 {
@@ -34,15 +36,6 @@ void FUN_141b10d00(BSTArrayBase* base) throw();
 void FUN_141b10fc0(BSTArrayBase* base) throw();
 bool FUN_141b10d50(BSTArrayBase* base, Unknown140528520Functor& functor, uint32_t count, uint32_t itemSize);
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-
-    const char* pData;
-};
 
 // A BSScrapArray<BSFixedString>.  src: PC_PDB_2019 BSScrapArray
 class Unknown140528520StringArray {
@@ -285,15 +278,6 @@ void FUN_141b10d00(BSTArrayBase* base) throw();
 void FUN_141b10fc0(BSTArrayBase* base) throw();
 bool FUN_141b10d50(BSTArrayBase* base, Unknown1405288f0Functor& functor, uint32_t count, uint32_t itemSize);
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-
-    const char* pData;
-};
 
 // A BSScrapArray<BSFixedString>.  src: PC_PDB_2019 BSScrapArray
 class Unknown1405288f0StringArray {
@@ -549,15 +533,6 @@ void FUN_141b10d00(BSTArrayBase* base) throw();
 void FUN_141b10fc0(BSTArrayBase* base) throw();
 bool FUN_141b10d50(BSTArrayBase* base, Unknown140528cd0Functor& functor, uint32_t count, uint32_t itemSize);
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-
-    const char* pData;
-};
 
 // A BSScrapArray<BSFixedString>.  src: PC_PDB_2019 BSScrapArray
 class Unknown140528cd0StringArray {

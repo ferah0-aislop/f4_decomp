@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c20000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
@@ -768,14 +769,6 @@ void PipboyMapData::PopulateDoors(PipboyArray& markers) {
 
 // @f4 0x140c25e90
 namespace f4m_140c25e90 {
-class BSFixedStringCS {
-    BSStringPool::Entry *pData;
-
-  public:
-    BSFixedStringCS(const BSFixedStringCS &) throw();
-    BSFixedStringCS &operator=(const BSFixedStringCS &) throw();
-    ~BSFixedStringCS() throw();
-};
 class BGSLocalizedString : public BSFixedStringCS {
   public:
     bool QEmpty() const throw();

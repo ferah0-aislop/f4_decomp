@@ -2,8 +2,10 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x14279a8d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -16,12 +18,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-// BSFixedString.h is flag-only under Q5; private definition provides ~BSFixedString (0x141b41e60).
-class BSFixedString {
-public:
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint64_t aValue, uint32_t aSeed);

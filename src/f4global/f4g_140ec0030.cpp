@@ -1,14 +1,7 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-private:
-    const char* data;
-};
 
 bool operator==(const BSFixedString&, const char*);
 extern "C" const char DAT_142c4bb83[];

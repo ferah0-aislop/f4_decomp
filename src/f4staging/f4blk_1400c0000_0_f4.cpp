@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1400c0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -7,6 +8,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1400c0050
 namespace f4m_1400c0050 {
@@ -257,15 +259,6 @@ public:
 extern MemoryManager DAT_1438cc980;
 extern unsigned DAT_1438cce00;
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-
-    const char* data;
-};
 
 class TESForm;
 
@@ -324,7 +317,7 @@ void ExtraTextDisplayData::SetTextPair(const BSFixedString& arString, TESForm* a
             end = begin + array->base.size;
         }
         for (TextPair* it = begin; it != end; ++it) {
-            if (it->first.data == arString.data) {
+            if (it->first.pData == arString.pData) {
                 it->second = apForm;
                 return;
             }
@@ -390,16 +383,7 @@ struct Unknown1400c0e80Functor {
 void** AssignStringHandle(void** apHandle, const char* apString);
 
 // The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-    uint32_t QLength() const;
 
-    void* pHandle;
-};
 
 // The case-sensitive pooled string handle.  src: f4decomp_symbols.json
 class BSFixedStringCS {

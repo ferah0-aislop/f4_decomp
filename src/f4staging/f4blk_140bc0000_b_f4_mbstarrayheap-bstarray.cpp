@@ -3,10 +3,12 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bcbdd0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -118,14 +120,6 @@ public:
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
 };
 
-// src: PDB 1.10.155 (class BSFixedStringCS: the member and QString, the size 0x8)
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (FixedLengthMemoryManagementPol: the member buffer, the constructor, the
 // destructor and Deallocate)

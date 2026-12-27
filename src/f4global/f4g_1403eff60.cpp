@@ -4,6 +4,7 @@
 // their entries. The TESForm virtual list and fields follow TESForm.h, the TESObjectREFR base list and fields
 // TESObjectREFR.h (private copies, because the member functions used here are not in the shared classes yet).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
@@ -366,12 +367,6 @@ class TESBoundAnimObject : public TESBoundObject
 {
 };
 
-// src: PC_PDB_2019 BSFixedStringCS (bssystem/bsfixedstring.h:221, size 0x8)
-class BSFixedStringCS
-{
-public:
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 BGSLocalizedString (shared/misc/bgslocalizedstring.h:65, size 0x8)
 class BGSLocalizedString

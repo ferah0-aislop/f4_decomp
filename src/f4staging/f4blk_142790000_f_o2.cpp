@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142790000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14279f040
 namespace f4m_14279f040 {
@@ -185,14 +187,7 @@ int FUN_14279f960(Context_14279f960* ctx, void* flag)
 // @f4 0x14279fa50
 namespace f4m_14279fa50 {
 // An interned string: the pointer names a shared, reference-counted string block.
-// src: RTTI (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* text);
 
-    void* data;  // 0x00
-};
 
 // A script object descriptor; the declared type name sits at offset 0x10.
 // src: reasoned name (Papyrus type descriptor used in signature checks)
@@ -362,13 +357,6 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 const char* FUN_141b41fe0(void* name);
 extern const char DAT_143083080[];
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-
-    const char* data;
-};
 
 struct Object_14279fcd0
 {

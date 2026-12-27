@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141150000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x14115c290
 namespace f4m_14115c290 {
@@ -13,13 +15,6 @@ extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();
 
-class BSFixedString {
-public:
-    BSFixedString(const char* text) throw();
-    ~BSFixedString() throw();
-    BSFixedString& FUN_141b41fc0(const BSFixedString& other) throw();
-    const char* data;
-};
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
 class Actor;
@@ -183,7 +178,7 @@ inline TreeNode* CreateObject1(const A& arg) {
 template <class V, class E>
 inline TreeBuilder CreateValueNode(const char* name, const E& e, TreeNode* child) {
     TreeNode* node = new CombatBehaviorTreeValueNodeT<V, E>(child, e);
-    child->name.FUN_141b41fc0(BSFixedString(name));
+    child->name.operator=((BSFixedString&&)(BSFixedString(name)));
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ValueNode - %s", name);
     return TreeBuilder(buffer, node);
@@ -193,7 +188,7 @@ template <class V, class E, class A, class B>
 inline TreeBuilder CreateValueNode2(const char* name, const A& a, const B& b, TreeNode* child) {
     E e(a, b);
     TreeNode* node = new CombatBehaviorTreeValueNodeT<V, CombatBehaviorExpression<E> >(child, e);
-    child->name.FUN_141b41fc0(BSFixedString(name));
+    child->name.operator=((BSFixedString&&)(BSFixedString(name)));
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ValueNode - %s", name);
     return TreeBuilder(buffer, node);
@@ -203,7 +198,7 @@ template <class V, class E, class A>
 inline TreeBuilder CreateValueNode1(const char* name, const A& a, TreeNode* child) {
     E e(a);
     TreeNode* node = new CombatBehaviorTreeValueNodeT<V, CombatBehaviorExpression<E> >(child, e);
-    child->name.FUN_141b41fc0(BSFixedString(name));
+    child->name.operator=((BSFixedString&&)(BSFixedString(name)));
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ValueNode - %s", name);
     return TreeBuilder(buffer, node);

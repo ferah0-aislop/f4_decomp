@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1405a0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdlib.h>
 #include "BSTArray.h"
@@ -7,21 +8,12 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1405aa020
 namespace f4m_1405aa020 {
 class TESForm;
 
-class BSFixedString
-{
-public:
-	BSFixedString();
-	BSFixedString(const char* apString);
-	~BSFixedString();
-	BSFixedString& operator=(BSFixedString&& arString);
-
-	const char* pData;
-};
 
 template <class T>
 class NiTMallocInterface
@@ -344,13 +336,7 @@ void Owner::FUN_1405aa690(){Node* pos=map.First();while(pos){Value* value;map.Ne
 // @f4 0x1405aad20
 namespace f4m_1405aad20 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* QString() const;
 
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c49db8[];

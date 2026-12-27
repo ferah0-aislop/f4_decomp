@@ -1,20 +1,16 @@
 // Source: disassembly of 0x1405ab070; PDB function facts (parameter apActionData) and PDB class layouts of
 // TESIdleManager, BGSActionData, ActionInput, ActionOutput, TESIdleForm, IDLE_DATA; shared TESForm.h; decorated names of every callee.
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 namespace BSStringPool {
     class Entry;
 }
 
-// Q5: private copy of the layout-only shared BSFixedString (the shared header declares no members yet)
-class BSFixedString {
-public:
-    BSFixedString& operator=(const BSFixedString& arString);   // src: PC_PDB_2019 BSFixedString::operator= (decorated callee)
-    BSStringPool::Entry* pData;   // 0x0
-};
 bool operator==(const BSFixedString& arString, const char* apText);   // src: decorated callee ??8@YA_NAEBVBSFixedString@@PEBD@Z
 
 class TESObjectREFR;

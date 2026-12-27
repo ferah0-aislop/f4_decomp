@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b96520
 namespace f4m_141b96520 {
@@ -66,13 +67,6 @@ NiObject* NiExtraData::CreateObject() {
 namespace f4m_141b969f0 {
 // src: PC_PDB_2019 0x141b969f0
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_pcString;
-};
 
 class BSReadWriteLock
 {

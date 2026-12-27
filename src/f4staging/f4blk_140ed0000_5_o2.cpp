@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140ed0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ed5070
 namespace f4m_140ed5070 {
@@ -313,13 +315,6 @@ InitializedOwner140ed5500* FUN_140ed5500(InitializedOwner140ed5500* self)
 
 // @f4 0x140ed5530
 namespace f4m_140ed5530 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class PlayerControllerXRawChannel;
@@ -408,13 +403,6 @@ void* FUN_140ed5590(Object* arChannelName, void* arObject, void* arInitialVal, O
 
 // @f4 0x140ed5680
 namespace f4m_140ed5680 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class PlayerControllerYRawChannel;
@@ -511,14 +499,6 @@ namespace f4m_140ed5840 {
 
 class Actor;
 
-class BSFixedString // size 0x8
-{
-public:
-    BSFixedString(const BSFixedString& arOther) throw();
-    ~BSFixedString() throw();
-
-    void* pData;
-};
 
 // BSIntrusiveRefCounted
 struct BSIntrusiveRefCounted_140ed5840

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x142793030
 namespace f4m_142793030 {
@@ -309,10 +310,7 @@ extern "C" char DAT_142c4bb83[];
 extern "C" uint8_t DAT_142b57d10[];
 
 // An interned fixed string.  src: reasoned name
-struct BSFixedString
-{
-    const void* m_pData;  // 0x00
-};
+
 
 extern "C" BSFixedString DAT_1458d4170;
 extern "C" uint32_t DAT_1458d4178;
@@ -335,7 +333,7 @@ void FUN_1427933e0(OpcodeInfo* info, BSFixedString* out)
         FUN_142936bcc(DAT_142b57d10);
     }
 
-    if (info->m_kStr10.m_pData == DAT_1458d4170.m_pData)
+    if (info->m_kStr10.pData == DAT_1458d4170.pData)
     {
         char buffer[0x400];
         FUN_1400431d0(buffer, 0x400, "Unknown opcode: 0x%Xh", **info->m_pField08);

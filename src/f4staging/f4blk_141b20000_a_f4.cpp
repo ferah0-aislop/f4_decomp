@@ -1,18 +1,12 @@
 // src/f4staging/f4blk_141b20000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141b2a920
 namespace f4m_141b2a920 {
-// An interned string handle.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 struct NamedSetting {
     BSFixedString name;

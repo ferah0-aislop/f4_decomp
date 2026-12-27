@@ -1,21 +1,15 @@
 // src/f4staging/f4blk_142750000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <memory>
+#include "BSFixedString.h"
 
 // @f4 0x14275f340
 namespace f4m_14275f340 {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };
@@ -197,14 +191,6 @@ BSContainer::ForEachResult WriteStackTableFunctor::operator()(unsigned int auiSt
 namespace f4m_14275f520 {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };

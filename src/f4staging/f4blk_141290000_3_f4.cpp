@@ -1,18 +1,15 @@
 // src/f4staging/f4blk_141290000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x141293780
 namespace f4m_141293780 {
 class BSShaderData;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSMaterialDB { struct DBTraits {}; }
 
@@ -83,11 +80,6 @@ BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1>::Hand
 // @f4 0x1412937e0
 namespace f4m_1412937e0 {
 class NiTexture;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 

@@ -1,28 +1,16 @@
 // src/f4staging/f4blk_140530000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1405335a0
 namespace f4m_1405335a0 {
-// src: PC_PDB_2019 (BSFixedString: the interned string and its out-of-line members)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-    BSFixedString& operator=(const char* apString);
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    void* pData;
-};
 
 extern unsigned int DAT_1458d4178;      // guard of the shared empty string
 extern BSFixedString DAT_1458d4170;     // the shared empty string

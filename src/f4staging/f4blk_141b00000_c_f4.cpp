@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141b00000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141b0c080
 namespace f4m_141b0c080 {
@@ -84,13 +86,6 @@ template<> bool BSTList<Json::Value, BSTListHeapAllocator>::AddBack(const Json::
 
 // @f4 0x141b0cb00
 namespace f4m_141b0cb00 {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    const char* data;
-};
 extern const void* DAT_142e0a838[];
 extern const char DAT_142e0a848[];
 extern unsigned int DAT_1438442c8;

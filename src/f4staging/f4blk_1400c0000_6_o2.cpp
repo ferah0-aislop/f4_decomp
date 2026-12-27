@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400c6060
 namespace f4m_1400c6060 {
@@ -1291,12 +1292,6 @@ struct CollisionObject
     CollisionVtbl* vtbl;
 };
 
-class BSFixedString
-{
-public:
-    void* pData;
-    BSFixedString(const char* text);
-};
 
 struct NiAVObject;
 struct SceneVtbl

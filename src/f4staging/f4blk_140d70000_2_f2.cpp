@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140d720c0
 namespace f4m_140d720c0 {
@@ -14,11 +15,7 @@ namespace f4m_140d720c0 {
 
 
 // A game string handle: points at interned text.
-class BSFixedString
-{
-public:
-    const char* m_pData;    // 0x00
-};
+
 
 // A node of the animation graph.
 class AnimNode

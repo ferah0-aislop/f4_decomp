@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1404b0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1404b0270
 namespace f4m_1404b0270 {
@@ -252,13 +254,6 @@ public:
     };
 };
 
-// src: f4decomp_symbols.json (BSFixedStringCS destructor)
-class BSFixedStringCS {
-public:
-    ~BSFixedStringCS();
-
-    const char* pString;
-};
 
 // src: f4decomp_symbols.json (BGSLocalizedString members)
 class BGSLocalizedString : public BSFixedStringCS {

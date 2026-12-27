@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142050000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1420500c0
 namespace f4m_1420500c0 {
@@ -82,13 +84,6 @@ extern "C" UIMessage_142050220* FUN_142050220(UIMessage_142050220* self, const v
 namespace f4m_142050260 {
 extern void* DAT_142eaeea0[]; // ??_7UIMessage@@6B@
 
-// src: Bethesda's BSFixedString (destructor is an import)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    void* data;
-};
 
 // src: RTTI
 class UIMessage

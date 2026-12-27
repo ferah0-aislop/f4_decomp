@@ -418,9 +418,6 @@ void FUN_141418c00(Wrapper* wrapper, void* owner, Allocator* allocator, Query* q
 
 // @f4 0x141418cd0
 namespace f4m_141418cd0 {
-struct BSFixedString {
-    const char* data;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject();

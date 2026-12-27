@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_141ba0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <string.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141ba4850
 namespace f4m_141ba4850 {
@@ -218,15 +220,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSResource
 {
@@ -370,16 +363,7 @@ private:
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> ResourceStreamPtr;
 
 // src: PC_PDB_2019 constructor, destructor and assignment signatures.
-class BSFixedString {
-public:
-    BSFixedString();
-    explicit BSFixedString(char const* text);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString const& other);
 
-private:
-    char const* pData; // src: reasoned name for the interned string pointer.
-};
 
 extern char DAT_1438cc980[];
 extern char const DAT_142e1541c[];

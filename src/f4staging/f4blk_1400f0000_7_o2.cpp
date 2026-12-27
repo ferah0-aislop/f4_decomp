@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSTEventSink.h"
 #include <windows.h>
+#include "BSFixedString.h"
 
 // @f4 0x1400f70a0
 namespace f4m_1400f70a0 {
@@ -347,10 +348,6 @@ void* FUN_1400f7a80(Object* obj)
 
 // @f4 0x1400f7a90
 namespace f4m_1400f7a90 {
-struct BSFixedString
-{
-    void* __restrict data;
-};
 
 struct TESWorldSpace;
 struct TESObjectCELL;

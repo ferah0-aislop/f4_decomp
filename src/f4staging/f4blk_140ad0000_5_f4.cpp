@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140ad0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
 #include "Setting.h"
 #include <memory>
+#include "BSFixedString.h"
 
 // @f4 0x140ad5170
 namespace f4m_140ad5170 {
@@ -177,15 +179,6 @@ extern SettingT<INISettingCollection> fMaxSubtitleWidth;
 extern const float DAT_142c4b1a0; // Half of the width increase, applied to the text origin.
 extern const float DAT_142c4b7a8; // Maximum width increase per pass.
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const BSFixedStringCS& rhs);
-    ~BSFixedStringCS();
-    const char* QString() const;
-
-private:
-    const void* entry;
-};
 
 namespace Scaleform {
 namespace GFx {

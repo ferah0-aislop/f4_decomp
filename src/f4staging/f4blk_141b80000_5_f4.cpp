@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141b80000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141b85410
 namespace f4m_141b85410 {
@@ -22,13 +24,7 @@ namespace BSStringPool {
 
 // Q5: private copy of the layout-only shared BSFixedString (the shared header declares no members yet); methods by
 // their symbol-map names
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 BSSystemFile (16 bytes)
 class BSSystemFile {

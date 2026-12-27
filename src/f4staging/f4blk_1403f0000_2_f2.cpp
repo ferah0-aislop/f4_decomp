@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <float.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1403f2c70
 namespace f4m_1403f2c70 {
@@ -41,14 +42,6 @@ class NiObjectGroup;
 class NiControllerManager;
 class NiCamera;
 
-// The engine's interned string handle.  src: PC_PDB_2019 (BSFixedString)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41fe0
-    const char* QString() const;
-
-    void* pData;
-};
 
 // The root of the scene-graph classes.  src: RTTI (NiObject); virtual function names: modding community
 // src: PC_PDB_2019 (NiUpdateData)

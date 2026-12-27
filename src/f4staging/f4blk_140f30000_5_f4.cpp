@@ -1,19 +1,13 @@
 // src/f4staging/f4blk_140f30000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140f35150
 namespace f4m_140f35150 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c52e70[];
@@ -272,14 +266,6 @@ ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription::ActiveSet
 
 // @f4 0x140f35460
 namespace f4m_140f35460 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c52e70[];
@@ -539,14 +525,6 @@ ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription
 // @f4 0x140f358f0
 namespace f4m_140f358f0 {
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c6ca70[];
@@ -824,14 +802,6 @@ ActiveSetForStaticPathDescription::ActiveSetForStaticPathDescription()
 
 // @f4 0x140f35dd0
 namespace f4m_140f35dd0 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
 // src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
@@ -923,14 +893,6 @@ void MovementControllerActiveSetDescription::FUN_140f35dd0(const BSFixedString& 
 
 // @f4 0x140f35ec0
 namespace f4m_140f35ec0 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
 // src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
@@ -1022,14 +984,6 @@ void MovementControllerActiveSetDescription::FUN_140f35ec0(const BSFixedString& 
 
 // @f4 0x140f35fb0
 namespace f4m_140f35fb0 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor, destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
 // src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)

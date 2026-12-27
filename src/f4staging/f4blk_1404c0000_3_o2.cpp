@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1404c0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x1404c30a0
 namespace f4m_1404c30a0 {
@@ -170,14 +172,6 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* FUN_141b41fe0() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {
@@ -354,7 +348,7 @@ bool BGSTextureSet::Load(TESFile* file)
         chunk = file->FUN_1401316e0();
     }
     for (uint32_t i = 0; i < 8; ++i)
-        FUN_141c96fb0(m_textures[i].m_textureName.FUN_141b41fe0(), &m_textureIDs[i]);
+        FUN_141c96fb0(m_textures[i].m_textureName.QString(), &m_textureIDs[i]);
     FUN_140153d70(true);
     outer.Restore();
     return true;
@@ -464,11 +458,6 @@ void* GetOptionalEmbeddedMember(Record_1404c3690* record)
 
 // @f4 0x1404c3800
 namespace f4m_1404c3800 {
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    void* pData;
-};
 
 struct TextureEntry {
     BSFixedString name;
@@ -669,15 +658,6 @@ extern "C" __declspec(thread) char tlsLead_1404c3c10[0x9c0];
 extern "C" __declspec(thread) int32_t DAT_146a8c9c0;
 extern char DAT_142c4bb83[];
 
-class BSFixedString
-{
-public:
-    const char* data;                                    
-
-    BSFixedString& operator=(const char* text);
-    unsigned int QLength() const;
-    const char* QString() const;
-};
 
 struct NameProvider_1404c3c10
 {

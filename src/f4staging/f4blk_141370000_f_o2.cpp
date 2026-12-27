@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141370000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14137f030
 namespace f4m_14137f030 {
@@ -648,14 +650,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 namespace BSStorageDefs
 {
@@ -829,7 +823,6 @@ template class BSMemStorageAllocated<BSMemStorageHeapAllocator>;
 
 // @f4 0x14137fb40
 namespace f4m_14137fb40 {
-struct BSFixedString { void* data; ~BSFixedString(); };
 struct Entry { void* key; BSFixedString name; };
 void FUN_141b114b0(void*);
 void FUN_141b10fc0(void*);

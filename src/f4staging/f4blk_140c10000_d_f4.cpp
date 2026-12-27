@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140c10000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c1d900
 namespace f4m_140c1d900 {
@@ -25,22 +27,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-class BSFixedString
-{
-public:
-	const char* QString() const;
 
-	void* pData;
-};
-
-class BSFixedStringCS
-{
-public:
-	BSFixedStringCS(const char* apText);
-	~BSFixedStringCS();
-
-	void* pData;
-};
 
 class PipboyValue
 {

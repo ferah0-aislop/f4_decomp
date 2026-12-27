@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413fe100
 namespace f4m_1413fe100 {
@@ -479,14 +480,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSScript
 {

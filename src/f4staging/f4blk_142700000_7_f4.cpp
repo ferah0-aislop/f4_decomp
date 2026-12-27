@@ -1,23 +1,17 @@
 // src/f4staging/f4blk_142700000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1427074b0
 namespace f4m_1427074b0 {
 // The engine's interned string handle.  src: modding community
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const char* string);
 
-    const char* data;
-};
 
 void FUN_141b10d00(BSTArrayBase* base);   // BSTArrayBase constructor
 void FUN_141b10fc0(BSTArrayBase* base);   // BSTArrayBase destructor
@@ -156,7 +150,7 @@ bool Binder_1427074b0::FUN_1427074b0(Node_1427074b0** list, Target_1427074b0* ta
                 result = false;
                 break;
             }
-            if (node.object->name.data == name.data)
+            if (node.object->name.pData == name.pData)
             {
                 NameArray_1427074b0 names;
                 FUN_1426f43a0(node.object, &names);
@@ -178,17 +172,7 @@ namespace BSStringPool
 }
 
 // src: PC_PDB_2019 0x141b41ca0, 0x141b41e60, 0x141b41e70, 0x141b41fe0; src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-    BSFixedString& operator<<(const char* apString);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 
 // src: PDB 1.10.155 (class, the reference count, IncRef and DecRef)

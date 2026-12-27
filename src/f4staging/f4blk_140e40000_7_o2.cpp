@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e47050
 namespace f4m_140e47050 {
@@ -461,12 +462,6 @@ extern "C" bool FUN_140e47980(Cls_140e47980* self, void* arg)
 
 // @f4 0x140e479e0
 namespace f4m_140e479e0 {
-class BSFixedString {
-public:
-    uint32_t QLength() const;
-
-    const char* pData;
-};
 
 namespace Movement {
 struct MaxSpeeds {

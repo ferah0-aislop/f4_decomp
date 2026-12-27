@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1403f62f0
 namespace f4m_1403f62f0 {
@@ -200,12 +201,6 @@ struct NiRTTI
 
 extern NiRTTI DAT_145fff100;
 
-class BSFixedString
-{
-public:
-    const char* pData;
-    uint32_t QLength() const;
-};
 
 class NiNode;
 
@@ -691,11 +686,6 @@ public:
 class NiLight : public NiAVObject {};
 class BSLight;
 
-class BSFixedString {
-public:
-  const char *pData;
-  unsigned int QLength() const throw();
-};
 
 class TESObjectREFR;
 class TESObjectLIGH {

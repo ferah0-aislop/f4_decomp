@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141380000_b_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14138bfb0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -47,14 +49,6 @@ public:
 // BSStringT<char,-1,DynamicMemoryManagementPol>::SPrintF.
 __declspec(noalias) int FUN_14006e490(BSString* apString, const char* apFormat, ...);
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 // An array position.
 template <class T> class BSTArrayIterator

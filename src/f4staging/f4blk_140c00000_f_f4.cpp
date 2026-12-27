@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c00000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
@@ -87,12 +88,6 @@ inline MemoryManager& GetMemoryManager() {
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const BSFixedStringCS& arOther);
-    ~BSFixedStringCS();
-    void* pData;
-};
 
 extern const BSFixedString DAT_145a69390;   // item card entry key (float value)
 extern const BSFixedString DAT_145a69398;   // item card entry key (int value)

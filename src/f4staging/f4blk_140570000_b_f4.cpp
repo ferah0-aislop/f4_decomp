@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140570000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -22,7 +23,6 @@ class BGSMessage;
 class TESCondition;
 class BGSLocation;
 class BGSStoryEvent;
-class BSFixedStringCS;
 class BSExtraData;
 class BGSRefAlias;
 class Actor;
@@ -183,11 +183,6 @@ public:
     unsigned char cEtype;
 };
 
-class BSFixedStringCS {
-public:
-    unsigned QLength() const;
-    BSStringPool::Entry* pData;
-};
 
 class ExtraTextDisplayData : public BSExtraData {
 public:

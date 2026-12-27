@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cdf900
 namespace f4m_141cdf900 {
@@ -181,12 +182,6 @@ NiAVObject *BSTestObjects::CreateCappedCylinder(float afBaseRadius, float afTopR
 namespace f4m_141cdff60 {
 // src: PC_PDB_2019 0x141cdff60
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* pData;
-};
 
 struct NiRTTI
 {

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140560000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1405660a0
 namespace f4m_1405660a0 {
@@ -155,13 +157,7 @@ public:
     void* head;
 };
 // A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
+
 
 // A head part: a piece of a face (hair, eyes, brows...).  src: PC_PDB_2019 (class name); bases src: the game's
 // vtables; layout src: PC_PDB_2019 (field offsets)

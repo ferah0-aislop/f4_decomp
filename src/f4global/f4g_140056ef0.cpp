@@ -1,8 +1,10 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include <memory>
+#include "BSFixedString.h"
 
 class NiAVObject;
 
@@ -20,12 +22,6 @@ struct LOADED_REF_DATA
 };
 
 namespace BSStringPool { class Entry; }
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString&);
-    BSStringPool::Entry* pData;
-};
 
 class InitActionI
 {

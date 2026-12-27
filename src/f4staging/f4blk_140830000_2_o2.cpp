@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140830000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -8,6 +9,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140832000
 namespace f4m_140832000 {
@@ -65,12 +67,6 @@ void Anonymous_namespace_LooseAudioRegistrarSDMBase::KillSDM()
 namespace f4m_140832060 {
 extern const char DAT_142d064e0[];
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apData) throw();
-    ~BSFixedString() throw();
-    const char* pData;
-};
 
 namespace BSResource {
     enum ErrorCode { E_ERROR_NONE = 0 };

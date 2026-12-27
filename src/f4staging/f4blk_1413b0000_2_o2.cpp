@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413b2080
 namespace f4m_1413b2080 {
@@ -111,10 +112,7 @@ bool FUN_1413b2280(void* apArg)
 // @f4 0x1413b22b0
 namespace f4m_1413b22b0 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);

@@ -5,6 +5,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1424e80e0
 namespace f4m_1424e80e0 {
@@ -868,9 +869,6 @@ class MovementHandlerArbiter
 {
 };
 
-class BSFixedString
-{
-};
 
 template <class Derived, class Base>
 struct BSTDerivedCreator

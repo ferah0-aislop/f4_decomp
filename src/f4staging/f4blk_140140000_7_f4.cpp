@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140140000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140147430
@@ -16,11 +17,7 @@ struct MemoryContextScope {
 };
 
 // class key unknown (no RTTI)
-class BSFixedString {
-public:
-    // BSFixedString::operator<<(char*)  // src: modding community (Buffout 4 PDB)
-    void FUN_141b41e70(char* value);
-};
+
 
 // src: RTTI (class key)
 class BGSTextureModel {
@@ -35,6 +32,6 @@ public:
 void BGSTextureModel::SetModel(char* value)
 {
     MemoryContextScope context(98);
-    bSFixedString.FUN_141b41e70(value);
+    bSFixedString.operator<<(value);
 }
 }   // namespace f4m_140147430

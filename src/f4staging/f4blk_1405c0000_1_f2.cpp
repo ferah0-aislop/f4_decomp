@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <cmath>
 #include <math.h>
+#include "BSFixedString.h"
 
 // @f4 0x1405c1880
 namespace f4m_1405c1880 {
@@ -127,17 +128,12 @@ void NPCAutoCalc::DistributePoints(TESNPC* apActor, int aiLevel, AVWeightPairLis
 
 // @f4 0x1405c1fa0
 namespace f4m_1405c1fa0 {
-class BSFixedString;
 class TESNPC;
 class TESRace;
 namespace BGSCharacterMorph {
 struct Preset;
 }
 uint64_t FUN_1405c1fa0(uint64_t *a1,uint32_t a2,float a3);
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-};
 class TESNPC {
 public:
     float GetMorphSliderValue(unsigned int) const;

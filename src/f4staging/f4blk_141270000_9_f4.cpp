@@ -1,5 +1,7 @@
 // src/f4staging/f4blk_141270000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -23,16 +25,6 @@ struct Unknown141279160Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// An interned string.  src: f4decomp_symbols.json (BSFixedString constructors, destructor, QString)
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* QString() const;
-
-    const char* data;
-};
 
 // The name of a HUD mode.  src: PC_PDB_2019 HUDMenu (HUDModesA element type)
 class HUDModeType : public BSFixedString {
@@ -434,13 +426,7 @@ public:
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 // The engine's shared string that keeps the case.  src: PC_PDB_2019 (class name)
-class BSFixedStringCS {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedStringCS(const char* string);
-    ~BSFixedStringCS();
-    void* pData;
-};
+
 
 // The game's helpers for menus.  src: PC_PDB_2019 (namespace name)
 namespace UIUtils {
@@ -485,11 +471,6 @@ void HUDMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 
 // @f4 0x141279470
 namespace f4m_141279470 {
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
 struct PickRefStateChangedEvent
 {

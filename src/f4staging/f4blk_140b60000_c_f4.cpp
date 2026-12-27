@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140b60000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <functional>
 #include "BSTArray.h"
 #include <string.h>
 #include "BSScrapArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140b6c020
 #pragma push_macro("SF_INLINE")
@@ -604,14 +606,6 @@ extern bool FUN_1420b1d20(void *, void *, Value *, const char *, const Value *,
                           size_t, bool) throw();
 extern unsigned FUN_1420a1e60(void *, void *) throw();
 extern bool FUN_1420a5b50(void *, void *, unsigned, Value *) throw();
-class BSFixedString {
-public:
-  BSFixedString() throw();
-  BSFixedString(const BSFixedString &) throw();
-  ~BSFixedString() throw();
-  const char *QString() const throw();
-  const char *data;
-};
 class BSSystemFileStorage {
 public:
   BSSystemFileStorage(const char *, unsigned, unsigned) throw();
@@ -689,7 +683,7 @@ template <class T> struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase {
     const unsigned count = size;
     unsigned found = ~0u;
     for (unsigned i = 0; i < count && found == ~0u; ++i)
-      if (static_cast<T *>(data)[i].data == item.data)
+      if (static_cast<T *>(data)[i].pData == item.pData)
         found = i;
     if (found == ~0u) {
       struct Functor {

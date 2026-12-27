@@ -1,25 +1,19 @@
 // src/f4staging/f4blk_142740000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427464e0
 namespace f4m_1427464e0 {
 // BSScript::Internal::VirtualMachine::LoadStructTable (0x1427464e0): reads the save's struct handle table and creates
 // an empty struct of the named type for every handle.
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;   // the thread's memory context id
 
@@ -733,12 +727,6 @@ public:
     }
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 

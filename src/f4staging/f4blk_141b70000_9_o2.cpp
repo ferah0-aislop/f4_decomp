@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b791c0
 namespace f4m_141b791c0 {
@@ -403,11 +404,6 @@ struct TextureHeader {
 };
 }
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager;

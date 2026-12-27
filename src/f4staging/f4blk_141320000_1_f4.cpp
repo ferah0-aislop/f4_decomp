@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141320000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x141321000
@@ -8,16 +10,6 @@ namespace f4m_141321000 {
 // Real name (PC_PDB_2019 0x141321000): <lambda_ed07b502b210e8c707dedb26a94ba3a4>::operator()
 // in Game/Script/BGSGameScriptObjectBindPolicy.cpp; the lambda body is written as a functor struct.
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-    const char* QString() const;
-
-    void* data;
-};
 
 extern const char DAT_142c4bb83[];      // ""
 extern const char DAT_142d8fd30[];      // error format string

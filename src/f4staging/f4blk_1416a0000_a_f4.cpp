@@ -1,15 +1,13 @@
 // src/f4staging/f4blk_1416a0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1416aa090
 namespace f4m_1416aa090 {
-struct BSFixedString {
-    const char* data;
-    ~BSFixedString();
-};
 
 class hkbAnimationBindingWithTriggers : public hkReferencedObject {};
 

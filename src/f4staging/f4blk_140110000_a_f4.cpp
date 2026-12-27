@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140110000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -687,15 +688,6 @@ namespace f4m_14011af30 {
 extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
-// A case-sensitive pooled string.  src: f4decomp_symbols.json (BSFixedStringCS)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const char* apString);
-    BSFixedStringCS(BSFixedStringCS&& arString);
-    ~BSFixedStringCS();
-
-    const char* pString;
-};
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
 class BSScrapArrayAllocator {

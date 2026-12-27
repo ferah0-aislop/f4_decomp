@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140330000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <string.h>
 #include <stddef.h>
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140336050
 namespace f4m_140336050 {
@@ -27,8 +29,6 @@ struct BGSPreviewTransform;
 struct BGSSoundDescriptorForm;
 struct BGSSoundTagComponent;
 struct BGSTransform;
-struct BSFixedString;
-struct BSFixedStringCS;
 struct BSResource__ID;
 struct BSStringPool__Entry;
 struct BSTArray_BGSMod__Template__Item___BSTArrayHeapAllocator_;
@@ -69,9 +69,6 @@ struct BGSKeywordForm {
 static_assert(sizeof(BGSKeywordForm) == 32, "size of BGSKeywordForm");
 static_assert(offsetof(BGSKeywordForm, pKeywordsA) == 16, "pKeywordsA offset");
 static_assert(offsetof(BGSKeywordForm, uiNumKeywords) == 24, "uiNumKeywords offset");
-struct BSFixedStringCS {
-    BSStringPool__Entry *pData;
-};
 static_assert(sizeof(BSFixedStringCS) == 8, "size of BSFixedStringCS");
 static_assert(offsetof(BSFixedStringCS, pData) == 0, "pData offset");
 struct BGSLocalizedString {
@@ -84,9 +81,6 @@ struct BGSLocalizedStringDL {
 };
 static_assert(sizeof(BGSLocalizedStringDL) == 4, "size of BGSLocalizedStringDL");
 static_assert(offsetof(BGSLocalizedStringDL, uiID) == 0, "uiID offset");
-struct BSFixedString {
-    BSStringPool__Entry *pData;
-};
 static_assert(sizeof(BSFixedString) == 8, "size of BSFixedString");
 static_assert(offsetof(BSFixedString, pData) == 0, "pData offset");
 struct TESIcon {

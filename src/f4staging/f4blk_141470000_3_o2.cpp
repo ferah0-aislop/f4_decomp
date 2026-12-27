@@ -738,10 +738,6 @@ void* FUN_141473860(MessageObject* object, void* destination)
 
 // @f4 0x1414738e0
 namespace f4m_1414738e0 {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* handle;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -777,7 +773,7 @@ void* FUN_1414738e0(CachedErrorMessageStandIn* self, void* name) {
         FUN_141b41d40(&DAT_1458d4170, text);
         FUN_142936bcc(FUN_142b57d10);
     }
-    if (self->name.handle == DAT_1458d4170.handle) {
+    if (self->name.pData == DAT_1458d4170.pData) {
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;

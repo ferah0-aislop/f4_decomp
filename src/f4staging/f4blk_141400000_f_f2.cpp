@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <functional>
+#include "BSFixedString.h"
 
 // @f4 0x14140fdb0
 namespace f4m_14140fdb0 {
@@ -11,15 +12,7 @@ class ActorValueInfo;
 class TESFile;
 
 // src: PC_PDB_2019 (fixed string constructor and destructor)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-private:
-    const char* data;
-};
 
 // src: modding community (localized string storage)
 class BGSLocalizedString

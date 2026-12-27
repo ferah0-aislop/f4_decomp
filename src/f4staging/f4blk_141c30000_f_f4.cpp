@@ -1,20 +1,16 @@
 // src/f4staging/f4blk_141c30000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c3f1d0
 namespace f4m_141c3f1d0 {
 // src: modding community, interned string wrapper.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text) throw();
-    ~BSFixedString() throw();
-    const char* data;
-};
+
 
 // src: RTTI and modding community, reference-counted object base.
 // src: modding community, interpolation time cached by the base class.

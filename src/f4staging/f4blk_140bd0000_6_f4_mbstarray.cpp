@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -10,6 +12,7 @@
 #include "NiPoint3.h"
 #include <memory>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bd69b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -20,15 +23,7 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;
-};
-
-class BSFixedStringCS : public BSFixedString {
-};
 
 
 template <class T>

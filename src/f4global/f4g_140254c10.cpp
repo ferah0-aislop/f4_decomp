@@ -1,14 +1,8 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
+#include "BSFixedString.h"
 
-class BSFixedString
-{
-public:
-	BSFixedString(const char* apString);
-	~BSFixedString();
-
-	void* pData;
-};
 
 // BSTBTreePolicy<BSFixedString, Setting*, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>
 // ::ExtractValueFunctor: stores the found value.

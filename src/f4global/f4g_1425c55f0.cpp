@@ -1,20 +1,15 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 
 #include <emmintrin.h>
 #include <functional>
 #include <utility>
+#include "BSFixedString.h"
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray;
 
-class BSFixedString { // src: RTTI
-public:
-    BSFixedString();
-
-private:
-    const char* data;
-};
 
 namespace BSPlatform {
 class BSCreationClubManager;

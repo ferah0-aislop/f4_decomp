@@ -1,15 +1,8 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
+#include "BSFixedString.h"
 
-// src: PC_PDB_2019 (BSFixedString, reduced)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 // src: PC_PDB_2019 (BSTBTreePolicy<...>::ExtractValueFunctor: copies the value of the entry found)
 template <class T>

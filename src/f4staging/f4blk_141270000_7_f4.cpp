@@ -1,17 +1,14 @@
 // src/f4staging/f4blk_141270000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141277050
 namespace f4m_141277050 {
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* text;
-};
 
 void FUN_1400244d0(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
@@ -443,12 +440,6 @@ bool HelpMessageManager::Data::IsInContext() const
 // @f4 0x141277960
 namespace f4m_141277960 {
 class BGSMessage;
-class BSFixedString {
-    const char* data;
-public:
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString();
-};
 class HelpMessageManager {
 public:
     class Data {

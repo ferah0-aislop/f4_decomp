@@ -3,16 +3,12 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413d61d0
 namespace f4m_1413d61d0 {
 // src: PC_PDB_2019 0x1414398b0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -476,11 +472,6 @@ template bool NativeFunction1<StaticFunctionTag, float, float>::StubHandler<floa
 namespace f4m_1413d6260 {
 // src: PC_PDB_2019 0x1414398b0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

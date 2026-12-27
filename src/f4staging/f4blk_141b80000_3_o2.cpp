@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141b80000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -7,6 +8,7 @@
 #include <new>
 #include <stdint.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x141b83000
 namespace f4m_141b83000 {
@@ -319,14 +321,6 @@ namespace f4m_141b83380 {
 // strings after the run move down over it and the size drops by the run's length. The array uses include/BSTArray.h;
 // BSFixedString's destructor is bound by name in the symbol map (its one pointer member as in CommonLibF4).
 
-// src: symbol map (class and destructor names); member after CommonLibF4 BSFixedString.h
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* _data;
-};
 
 struct FixedStringArray
 {

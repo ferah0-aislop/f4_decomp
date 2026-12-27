@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140f6cc10
 namespace f4m_140f6cc10 {
@@ -50,7 +51,6 @@ struct EquipInst
     uint64_t m10;
 };
 
-struct BSFixedString {};
 
 struct BowZoomStartHandler
 {

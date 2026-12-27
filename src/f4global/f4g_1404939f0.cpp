@@ -1,13 +1,9 @@
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
+#include "BSFixedString.h"
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS& operator=(const BSFixedStringCS& arString);
-
-    void* pData;
-};
 
 class BGSLocalizedString : public BSFixedStringCS {
 public:

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c30000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <vector>
@@ -746,12 +747,6 @@ void PipboyObject::RemoveMember(const BSFixedString& arName)
 
 // @f4 0x140c31460
 namespace f4m_140c31460 {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pString;
-};
 
 namespace BSCRC32
 {
@@ -1289,10 +1284,6 @@ class BSBinarySerializer {
 public:
   BSByteBuffer *buffer;
 };
-class BSFixedString {
-public:
-  const char *text;
-};
 class PipboyValue {
 public:
   virtual ~PipboyValue();
@@ -1541,9 +1532,6 @@ public:
     }
 };
 
-class BSFixedString {
-    const char* data;
-};
 
 template <class Key, class Value>
 struct BSTHashMap {
@@ -1696,14 +1684,6 @@ namespace BSContainer
     };
 }
 
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-
-    void* data;
-};
 
 class BSByteBuffer
 {

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1401e0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -196,14 +197,6 @@ void FUN_1401e4680(Container* container, void* context)
 
 // @f4 0x1401e4af0
 namespace f4m_1401e4af0 {
-class BSFixedString
-{
-public:
-	BSFixedString(const char*);
-	~BSFixedString();
-
-	void* data;
-};
 
 
 
@@ -326,12 +319,6 @@ void ScreenSplatter::Update() {
 // @f4 0x1401e4d30
 namespace f4m_1401e4d30 {
 class MemoryManager;
-class BSFixedString {
-    const char* value;
-public:
-    BSFixedString(const char*);
-    ~BSFixedString();
-};
 extern BSFixedString DAT_1458def68;
 extern char DAT_1438cc980[];
 extern unsigned DAT_1438cce00;

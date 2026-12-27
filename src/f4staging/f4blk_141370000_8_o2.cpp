@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141370000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -7,6 +8,7 @@
 #include <new>
 #include <ctype.h>
 #include <functional>
+#include "BSFixedString.h"
 
 // @f4 0x1413781c0
 namespace f4m_1413781c0 {
@@ -787,11 +789,6 @@ char* FUN_141378970(char* p0, char* p1, void* p2, char* p3)
 
 // @f4 0x141378ad0
 namespace f4m_141378ad0 {
-// Stand-in for an interned string handle: one pointer, assigned from a text pointer.
-struct BSFixedString
-{
-    const char* handle;
-};
 
 // Stand-in for the owner: two object pointers, each resolved through the same lookup.
 struct Owner
@@ -831,9 +828,6 @@ void FUN_141378ad0(Owner* owner, BSFixedString* target, void* unusedContext)
 
 // @f4 0x141378b80
 namespace f4m_141378b80 {
-struct BSFixedString {
-    uint64_t bits;
-};
 
 // Text builder: a character buffer followed by the resulting string pointer and its length.
 struct TextBuilder {
@@ -878,9 +872,6 @@ void FUN_141378b80(NodeOuter* self, BSFixedString* result) {
 
 // @f4 0x141378c40
 namespace f4m_141378c40 {
-struct BSFixedString {
-    uint64_t bits;
-};
 
 // Text builder: a character buffer followed by the resulting string pointer and its length.
 struct TextBuilder {
@@ -925,9 +916,6 @@ void FUN_141378c40(NodeOuter* self, BSFixedString* result) {
 
 // @f4 0x141378d00
 namespace f4m_141378d00 {
-struct BSFixedString {
-    uint64_t bits;
-};
 
 // Text builder: a character buffer followed by the resulting string pointer and its length.
 struct TextBuilder {
@@ -974,14 +962,6 @@ void FUN_141378d00(NodeOuter* self, BSFixedString* result) {
 namespace f4m_141378dc0 {
 // src: PC_PDB_2019 0x141378dc0
 
-class BSFixedString {
-public:
-    const char* pData;
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char*);
-    const char* QString() const;
-};
 
 template <class T, int N, class Policy>
 class BSStringT;
@@ -1044,12 +1024,6 @@ void FUN_141378dc0(const Lambda* self, BSFixedString& arError) throw()
 
 // @f4 0x141378f00
 namespace f4m_141378f00 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-    const char* pData;
-};
 
 class FixedLengthMemoryManagementPol;
 

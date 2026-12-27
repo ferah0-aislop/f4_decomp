@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1405e2ab0
 namespace f4m_1405e2ab0 {
@@ -212,9 +213,6 @@ protected:
     BGSStoryManagerTreeForm* parent;
 };
 
-class BSFixedString {
-    const char* text;
-};
 
 class TESFullName {
 protected:

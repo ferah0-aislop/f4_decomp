@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
@@ -11,6 +12,7 @@
 #include <memory>
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140a1be10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -222,11 +224,6 @@ public:
 } // namespace GFx
 } // namespace Scaleform
 
-class BSFixedStringCS {
-public:
-  ~BSFixedStringCS();
-  const void *pData;
-};
 
 // Scaleform's global heap (Memory::pGlobalHeap) has no map name; Free is its virtual slot 12.
 class ScaleformHeap {

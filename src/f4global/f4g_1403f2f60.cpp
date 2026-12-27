@@ -1,6 +1,7 @@
 // src: PC_PDB_2019 0x1403f2f60 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -16,6 +17,7 @@
 #include <new>
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -73,15 +75,7 @@ class NiAVObjectPalette;
 class BSAnimNoteListener;
 
 // src: PDB 1.10.155 (class, the member, the constructors, the destructor; parameter names are ours where the PDB gives none)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;  // 00
-};
 
 // src: PDB 1.10.155 (class, the members, the constructor)
 class NiUpdateData

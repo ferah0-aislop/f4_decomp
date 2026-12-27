@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140ab0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x140ab1500
 namespace f4m_140ab1500 {
@@ -299,13 +301,6 @@ HUDRollover::HUDRollover(const Scaleform::GFx::Value& arFlashObject, const char*
 
 // @f4 0x140ab1820
 namespace f4m_140ab1820 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 class ShowRolloverParameters {
 public:

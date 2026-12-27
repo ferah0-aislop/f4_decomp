@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 class BGSBaseAlias;
 class BGSDialogueBranch;
@@ -27,9 +28,7 @@ public:
 };
 
 // src: modding community
-struct BSFixedString {
-    const char* data;
-};
+
 
 // src: RTTI
 class TESFullName {

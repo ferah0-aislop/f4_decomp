@@ -1,12 +1,13 @@
 // src/f4staging/f4blk_1405f0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405fe110
 namespace f4m_1405fe110 {
-class BSFixedString { public: const char* data; ~BSFixedString(); };
-class BSFixedStringCS { public: const char* data; ~BSFixedStringCS(); };
 class BaseFormComponent { public: virtual ~BaseFormComponent() {} };
 class TESForm { public: virtual ~TESForm(); char formData[24]; };
 class TESFullName : public BaseFormComponent { public: BSFixedStringCS cFullName; };

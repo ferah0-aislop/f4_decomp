@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x140025020
 namespace f4m_140025020 {
@@ -501,9 +502,6 @@ void FUN_1400256f0(void* self, void* arg)
 
 // @f4 0x140025720
 namespace f4m_140025720 {
-struct BSFixedString {
-    const void* entry;
-};
 
 struct Setting {
     const void* dispatch;

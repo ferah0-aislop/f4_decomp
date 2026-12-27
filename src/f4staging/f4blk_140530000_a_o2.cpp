@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14053a430
 namespace f4m_14053a430 {
@@ -120,11 +121,7 @@ public:
 };
 
 // The engine's immutable string.
-class BSFixedString
-{
-public:
-    void* m_data;
-};
+
 
 // A reference-counted pointer to a RefObject.
 struct RefPtr

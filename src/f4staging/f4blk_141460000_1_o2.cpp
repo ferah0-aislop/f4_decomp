@@ -262,9 +262,6 @@ void FUN_1414619c0(Holder* holder, void* context, Sink* sink, Source* source)
 
 // @f4 0x141461a90
 namespace f4m_141461a90 {
-struct BSFixedString {
-    const char* data;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject();

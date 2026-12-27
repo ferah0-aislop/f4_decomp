@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <cstdint>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141277120
 namespace f4m_141277120 {
@@ -234,13 +235,7 @@ public:
 };
 
 // src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    const char* QString() const;
 
-    const char* m_data;
-};
 
 class BGSMessage;
 
@@ -442,9 +437,6 @@ uint32_t FUN_141277ab0(Array_141277ab0* array, uint64_t* key)
 
 // @f4 0x141277b00
 namespace f4m_141277b00 {
-struct BSFixedString {
-    __int64* pData;
-};
 
 // HelpMessageManager::Data is 64 bytes with a BSFixedString member at offset 8
 // src: PDB 1.10.155

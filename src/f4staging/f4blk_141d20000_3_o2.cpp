@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d20000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -12,6 +13,7 @@
 #include <string.h>
 #include "NiPoint2.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141d23130
 namespace f4m_141d23130 {
@@ -160,16 +162,7 @@ namespace f4m_141d23310 {
 // Creates a small texture filled with a solid colour, random grey noise or caller-supplied values.
 
 // src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41d40
-    BSFixedString(const char* text);
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
 
-    const char* data;
-};
 
 // src: PC_PDB_2019
 class MemoryManager

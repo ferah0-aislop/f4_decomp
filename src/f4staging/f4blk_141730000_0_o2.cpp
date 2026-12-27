@@ -831,10 +831,7 @@ namespace f4m_141730840 {
 // CreateIntervalSaveInformationHelper  // src: PC_PDB_2019 0x141730840
 
 // A string handle whose storage is interned. // src: PDB 1.10.155
-struct BSFixedString
-{
-    const char* m_handle;
-};
+
 
 extern "C" void FUN_141b41ca0(BSFixedString* self); // BSFixedString::BSFixedString
 extern "C" void FUN_141b41d70(BSFixedString* self, const BSFixedString* source); // copy ctor

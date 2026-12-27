@@ -1,5 +1,7 @@
 // src/f4staging/f4blk_140b00000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -20,21 +22,7 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const BSFixedStringCS& a_other);
-    ~BSFixedStringCS();
 
-    void* data;
-};
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 struct SaveLoadMessageStringData {
     BSFixedStringCS MessageString;
@@ -230,10 +218,7 @@ struct BSTOptional {
 class SaveLoadMessageStringEvent;
 
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    void* data;
-};
+
 
 // The value of SaveLoadMessageStringEvent: two strings.  src: modding community (Buffout 4 PDB, name); layout src:
 // reasoned (a BSFixedStringCS, then a BSFixedString)

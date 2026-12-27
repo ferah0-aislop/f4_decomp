@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x142766010
 namespace f4m_142766010 {
@@ -146,10 +147,6 @@ void* FUN_142766190(MessageObject* object, void* destination)
 
 // @f4 0x142766210
 namespace f4m_142766210 {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* handle;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -185,7 +182,7 @@ void* FUN_142766210(CachedErrorMessageStandIn* self, void* name) {
         FUN_141b41d40(&DAT_1458d4170, text);
         FUN_142936bcc(FUN_142b57d10);
     }
-    if (self->name.handle == DAT_1458d4170.handle) {
+    if (self->name.pData == DAT_1458d4170.pData) {
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
@@ -201,10 +198,6 @@ void* FUN_142766210(CachedErrorMessageStandIn* self, void* name) {
 
 // @f4 0x1427662e0
 namespace f4m_1427662e0 {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* handle;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -240,7 +233,7 @@ void* FUN_1427662e0(CachedErrorMessageStandIn* self, void* name) {
         FUN_141b41d40(&DAT_1458d4170, text);
         FUN_142936bcc(FUN_142b57d10);
     }
-    if (self->name.handle == DAT_1458d4170.handle) {
+    if (self->name.pData == DAT_1458d4170.pData) {
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
@@ -362,10 +355,6 @@ void FUN_142766430(Object_142766430* object, void* owner)
 
 // @f4 0x142766500
 namespace f4m_142766500 {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* handle;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -401,7 +390,7 @@ void* FUN_142766500(CachedErrorMessageStandIn* self, void* name) {
         FUN_141b41d40(&DAT_1458d4170, text);
         FUN_142936bcc(FUN_142b57d10);
     }
-    if (self->name.handle == DAT_1458d4170.handle) {
+    if (self->name.pData == DAT_1458d4170.pData) {
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
@@ -774,10 +763,6 @@ void CachedErrorMessage_142766a10::GetMessage(BSFixedString* out)
 
 // @f4 0x142766ac0
 namespace f4m_142766ac0 {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* handle;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -813,7 +798,7 @@ void* FUN_142766ac0(CachedErrorMessageStandIn* self, void* name) {
         FUN_141b41d40(&DAT_1458d4170, text);
         FUN_142936bcc(FUN_142b57d10);
     }
-    if (self->name.handle == DAT_1458d4170.handle) {
+    if (self->name.pData == DAT_1458d4170.pData) {
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;

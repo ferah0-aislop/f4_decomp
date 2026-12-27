@@ -1,21 +1,16 @@
 // src/f4staging/f4blk_140360000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSNonReentrantSpinLock.h"
 #include "BSTEventSink.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14036a400
 namespace f4m_14036a400 {
-class BSFixedString
-{
-public:
-  BSFixedString();
-  ~BSFixedString();
-  void* data;
-};
 
 namespace BGSCombinedCellGeometryDB {
   class Data;
@@ -134,13 +129,6 @@ namespace f4m_14036a4b0 {
 
 namespace BSStringPool { class Entry; }
 
-// BSFixedString.h is layout only (members not declared yet, Q5 flag-only): private copy with ctor/dtor.
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 template <class T>
 class BSTAtomicValue {

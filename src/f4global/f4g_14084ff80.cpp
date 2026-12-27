@@ -1,7 +1,9 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x14084ff80
 // CombatBehaviorTreeChargingCloseMovement::Initialize
@@ -10,16 +12,6 @@
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
 
-// src: PC_PDB_2019 BSFixedString
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    BSFixedString& operator=(BSFixedString&& arOther);
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 // "Fallback", by address: as a literal its text is the same, but the alignment padding after it differs in this object.
 extern "C" const char DAT_142d09648[];

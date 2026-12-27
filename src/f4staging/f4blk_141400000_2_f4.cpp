@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141400000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -10,6 +11,7 @@
 #include <stdlib.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1414022e0
 namespace f4m_1414022e0 {
@@ -444,14 +446,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSScript
 {
@@ -639,14 +633,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSScript
 {
@@ -828,14 +814,6 @@ BSScript::Variable GameScript::ClearDestructionFunctor::operator()()
 
 // @f4 0x141402950
 namespace f4m_141402950 {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -1014,14 +992,6 @@ struct BSTThreadScrapSTLAllocator
 
 void FUN_141b41ca0(void* string) throw();   // BSFixedString default constructor
 
-class BSFixedString
-{
-public:
-    BSFixedString() { FUN_141b41ca0(this); }
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 class BGSKeyword;
 class TESObjectREFR;

@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140b10000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
 #include <memory>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b17220
 namespace f4m_140b17220 {
@@ -355,13 +357,7 @@ public:
 }  // namespace Scaleform
 
 // The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
+
 
 // The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum HUDColorTypes {
@@ -1179,13 +1175,7 @@ public:
 }  // namespace Scaleform
 
 // The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    const char* data;
-};
+
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {

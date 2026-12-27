@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1402a0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402a6030
 namespace f4m_1402a6030 {
@@ -149,12 +151,6 @@ extern "C" void FUN_1402a6130(Cls_1402a6130* self, Cls_1402a6130* other)
 
 // @f4 0x1402a61f0
 namespace f4m_1402a61f0 {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* text);
-
-    const char* data;
-};
 
 struct TESFile;
 uint32_t FUN_1401316e0(TESFile* file);
@@ -475,13 +471,6 @@ extern "C" void FUN_1402a6720(Cls_1402a6720* self, Cls_1402a6720* other)
 
 // @f4 0x1402a6800
 namespace f4m_1402a6800 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString::operator=)
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* text);
-
-    const char* data;
-};
 
 // A plugin file being read chunk by chunk.
 class Unknown1402a6800File;

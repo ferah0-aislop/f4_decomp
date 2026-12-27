@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14144e030
 namespace f4m_14144e030 {
@@ -140,11 +141,6 @@ ScriptNativeFunction1_A* ScriptNativeFunction1_A::FUN_14144e030(const char* a_na
 namespace f4m_14144e400 {
 // src: PC_PDB_2019 0x14144e400
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

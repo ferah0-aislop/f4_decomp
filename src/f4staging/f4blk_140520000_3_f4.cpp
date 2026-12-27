@@ -4,13 +4,10 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140523c40
 namespace f4m_140523c40 {
-class BSFixedString {
-public:
-  const char *data;
-};
 extern const char *FUN_141b41fe0(const BSFixedString *);
 
 struct NiRTTI {

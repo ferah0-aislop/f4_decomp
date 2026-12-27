@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413be040
 namespace f4m_1413be040 {
@@ -246,9 +247,6 @@ template bool NativeFunction1<BSScript::StaticFunctionTag, void, bool>::Marshall
 
 // @f4 0x1413be230
 namespace f4m_1413be230 {
-struct BSFixedString {
-    uint64_t field_00;
-};
 
 struct NativeFunctionOwner {
     uint64_t field_00;

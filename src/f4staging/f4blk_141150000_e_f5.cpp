@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14115ef50
 namespace f4m_14115ef50 {
@@ -219,7 +220,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -373,10 +373,6 @@ public:
 };
 
 class BSStringPool { public: struct Entry; };
-class BSFixedString
-{
-    BSStringPool::Entry* pData;  // name inferred
-};
 
 class BGSAction;
 class ActorMagicCaster

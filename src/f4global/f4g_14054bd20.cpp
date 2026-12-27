@@ -1,8 +1,10 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdlib.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -25,16 +27,7 @@ namespace BSStringPool
 }
 
 // src: PDB 1.10.155 (members and the methods used)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apText);
-    ~BSFixedString();
-    const char* QString() const;
 
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted

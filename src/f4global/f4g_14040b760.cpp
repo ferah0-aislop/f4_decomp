@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -7,6 +8,7 @@
 #include "BSExtraData.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 
 template <class H> class BSPointerHandleManager {
@@ -61,10 +63,6 @@ template <class T> struct WritePolicy {
     static void Unlock(T &lock) { lock.UnlockWrite(); }
 };
 class TESBoundObject : public TESForm {};
-class BSFixedStringCS {
-  public:
-    const char *QString() const;
-};
 class ExtraTextDisplayData : public BSExtraData {
   public:
     char displayData[0x48 - 0x18];

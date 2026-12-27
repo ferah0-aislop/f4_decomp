@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400e0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -8,18 +9,12 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400e7130
 namespace f4m_1400e7130 {
 // Appends a BSFixedString built from a C string to an owner's string array and returns the new element's index.
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-
-    void* data;
-};
 
 struct FixedStringArrayOwner
 {

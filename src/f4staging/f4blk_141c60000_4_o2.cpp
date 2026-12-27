@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include <stddef.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c640b0
 namespace f4m_141c640b0 {
@@ -1745,7 +1746,6 @@ public:
     size_t absoluteCurrentPos;   // src: CommonLibF4 NiBinaryStream.h
 };
 
-class BSFixedString;
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
@@ -1769,11 +1769,6 @@ public:
     NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
 };
 
-class BSFixedString
-{
-public:
-    void* data;
-};
 
 // src: RTTI (NiPSysModifier); the name field as the NIF format names it (NifTools nif.xml).
 class NiPSysModifier : public NiObject

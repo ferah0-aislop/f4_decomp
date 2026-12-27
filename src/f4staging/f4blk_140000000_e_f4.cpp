@@ -1,22 +1,16 @@
 // src/f4staging/f4blk_140000000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14000e040
 namespace f4m_14000e040 {
 // src: PC_PDB_2019 0x14000e040 (BSResource::EntryDBBase<BSModelDB traits>::ForceLoadEntry)
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // load option bits of the model database arguments; the defaults are set by the constructor
 struct ArgsFlags_14000e040
@@ -68,13 +62,6 @@ void FUN_14000e040(uint8_t* self, Entry_14000e040* entry)
 
 // @f4 0x14000e330
 namespace f4m_14000e330 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* data;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -280,11 +267,6 @@ bool BSResource::EntryDBBase<
 // @f4 0x14000ebd0
 namespace f4m_14000ebd0 {
 class NiNode;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSModelDB { struct DBTraits {}; }
 

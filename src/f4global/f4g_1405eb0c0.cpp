@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 struct BSReadWriteLock { uint32_t writerThread; uint32_t lockState; };
 
 class BGSBaseAlias;
@@ -28,9 +29,7 @@ public:
 };
 
 // src: modding community
-struct BSFixedString {
-    const char* data;
-};
+
 
 // src: RTTI
 class TESFullName {

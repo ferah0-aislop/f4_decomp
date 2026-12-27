@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1426e0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1426e90f0
 namespace f4m_1426e90f0 {
@@ -529,15 +531,6 @@ enum ForEachResult
 };
 }
 
-// src: PC_PDB_2019 (BSFixedString: one pooled string entry)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    const void* pData;
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer: one intrusive pointer)
 template <class T>

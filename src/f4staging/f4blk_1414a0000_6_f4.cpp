@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1414a0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -140,11 +141,6 @@ extern void FUN_141b10fc0(BSTArrayBase *),
 extern void FUN_141717990(void *), FUN_1414ab860(void *, bool),
     FUN_1414ab920(void *, bool);
 extern void FUN_14054a210(void *), FUN_1414aa060(void *), FUN_1414a9fa0(void *);
-class BSFixedString {
-public:
-  void *entry;
-  ~BSFixedString();
-};
 struct StringArray : BSTArrayHeapAllocator, BSTArrayBase {
   ~StringArray() {
     BSFixedString *p = static_cast<BSFixedString *>(data);

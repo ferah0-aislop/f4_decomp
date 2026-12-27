@@ -1,4 +1,6 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 namespace BSContainer
 {
@@ -15,14 +17,6 @@ namespace BSStringPool
 class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString: the pooled string entry; assignment bound in the symbol map)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arRHS);
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32
 {

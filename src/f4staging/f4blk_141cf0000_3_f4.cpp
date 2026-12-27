@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141cf0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <time.h>
+#include "BSFixedString.h"
 
 // @f4 0x141cf37f0
 namespace f4m_141cf37f0 {
@@ -30,14 +32,6 @@ inline MemoryManager& GetMemoryManager()
     return DAT_1438cc980;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* pString;
-};
 
 // a list entry (named as in the shared symbol map)
 class Entry_141b473a0
@@ -105,15 +99,6 @@ BSLog::BSLog(const char* apName, const char* apPath, bool abUnk, unsigned int au
 
 // @f4 0x141cf3990
 namespace f4m_141cf3990 {
-class BSFixedString {
-public:
-    void *entry;
-    BSFixedString();
-    ~BSFixedString();
-    const char *QString() const;
-    BSFixedString &operator=(const char *);
-    BSFixedString &operator=(const BSFixedString &);
-};
 class BSSystemFile {
 public:
     enum AccessMode { Write = 2 };

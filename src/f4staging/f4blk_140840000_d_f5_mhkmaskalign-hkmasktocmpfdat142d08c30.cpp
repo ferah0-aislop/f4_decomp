@@ -13,6 +13,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiPoint3A.h"
+#include "BSFixedString.h"
 
 // @f4 0x14084d300
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -257,14 +258,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 BSFixedString  (bscore/bsfixedstring.h)
-class BSFixedString
-{
-public:
-    static const BSFixedString& QEmptyString();     // 0x140158810
-
-    const char* pData;
-};
 
 class BGSKeyword;
 class TBO_InstanceData;

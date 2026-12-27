@@ -1,4 +1,5 @@
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
@@ -6,6 +7,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x14057b9d0, Shared/TESForms/Character/BGSRefAlias.cpp (names, layouts, local names).
 
@@ -27,13 +29,6 @@ public:
     bool GetChunkData(void* data, uint32_t size);
     unsigned char storage[0x2b8];
     uint32_t chunkSize;                   // 0x2b8
-};
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
-    const void* pData;
 };
 namespace BSCRC32 { void GenerateCRC(unsigned& crc, uint64_t value, unsigned start); }
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x140b6a380
 namespace f4m_140b6a380 {
@@ -361,7 +362,6 @@ struct UserPaths {
 UserPaths* FUN_14292ca40();
 inline const char* Documents() { return FUN_14292ca40()->documents; }
 
-struct BSFixedString { const char* data; };
 void FUN_141b41d40(BSFixedString*, const char*);
 void FUN_141b41e70(BSFixedString*, const char*);
 void FUN_141b41e60(BSFixedString*);

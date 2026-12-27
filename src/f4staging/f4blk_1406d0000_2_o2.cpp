@@ -4,6 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1406d2260
 namespace f4m_1406d2260 {
@@ -162,10 +163,6 @@ void BGSProcedureFindExecState_Unk2(State* self)
 
 // @f4 0x1406d28d0
 namespace f4m_1406d28d0 {
-class BSFixedString {
-public:
-    const char* QString() const;
-};
 
 class BGSSaveGameBuffer {
 public:

@@ -1,4 +1,5 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -7,10 +8,6 @@
 #include "NiPointer.h"
 
 inline BaseFormComponent::~BaseFormComponent() {}
-class BSFixedStringCS : public BSFixedString {
-public:
-  ~BSFixedStringCS();
-};
 class TESFullName : public BaseFormComponent {
 public:
   BSFixedStringCS cFullName;

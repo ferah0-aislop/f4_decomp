@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140070000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x14007a000
 namespace f4m_14007a000 {
@@ -298,11 +300,6 @@ void FUN_14007a340(void* self)
 
 // @f4 0x14007a390
 namespace f4m_14007a390 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 struct ResourceEntryBucket {
     uint32_t lock;

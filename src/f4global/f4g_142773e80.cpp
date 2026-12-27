@@ -1,14 +1,9 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* m_pData;
-};
 
 class BSBitReader {
 public:

@@ -1,8 +1,10 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTEventSource.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -14,7 +16,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BSFixedString;
 namespace BSStringPool
 {
     class Entry;
@@ -197,14 +198,7 @@ public:
 
 // src: PDB 1.10.155 (class, members, the default constructor and the destructor): a private stand-in
 // because the shared header declares the layout only
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (the destructor, the constructors, virtual slot 1, methods operator=, the size, 0x8)
 namespace BSScript

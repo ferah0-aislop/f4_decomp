@@ -1,11 +1,7 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
-class BSFixedString {
-    void* m_data;
-public:
-    BSFixedString(char const* aText) throw();
-    BSFixedString& operator=(BSFixedString const& arOther) throw();
-};
 
 class Inventory3DManager {
 public:

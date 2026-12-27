@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140570000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405703f0
 namespace f4m_1405703f0 {
@@ -145,13 +147,7 @@ public:
     void* head;
 };
 // A shared, case-sensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedStringCS {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedStringCS();
-    ~BSFixedStringCS();
-    const char* data;
-};
+
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void FUN_141b10d00(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)

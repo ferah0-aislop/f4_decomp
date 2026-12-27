@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1426f0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
@@ -198,13 +199,6 @@ namespace f4m_1426ff320 {
 // src: reasoned name. Destroys the named entries stored inline after the header (count in the upper 29 bits of the
 // word at +0x10) and sets the count to zero, keeping the low flag bits.
 
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 struct EntryValue1426ff320;
 void FUN_1426fe570(EntryValue1426ff320* value) throw();   // value destructor
@@ -910,14 +904,6 @@ void NodeTree::FUN_1426ffef0(TreeNode** slot, void* context, bool release)
 
 // @f4 0x1426fffe0
 namespace f4m_1426fffe0 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 void FUN_1426fd360(void* dst, const void* src) throw();
 

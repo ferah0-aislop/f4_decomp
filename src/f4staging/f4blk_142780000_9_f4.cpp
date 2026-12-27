@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142780000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142789120
 namespace f4m_142789120 {
@@ -21,13 +23,6 @@ public:
   }
   BitWord FUN_1405503a0(size_t width);
   unsigned FUN_140550350();
-};
-class BSFixedString {
-public:
-  const char *entry;
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-  BSFixedString &FUN_141b41ed0(const BSFixedString &);
 };
 namespace BSScript {
 namespace ByteCode {
@@ -69,7 +64,7 @@ bool BSScript::ByteCode::Argument::ReadBitStream(Argument &arOutArgument,
         reinterpret_cast<const BSFixedString &>(uitempFixedStringStorage);
     if (IsString(previous))
       reinterpret_cast<BSFixedString *>(arOutArgument.cValBuffer)
-          ->FUN_141b41ed0(value);
+          ->operator=(value);
     else
       ::new (arOutArgument.cValBuffer) BSFixedString(value);
   } else {

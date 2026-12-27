@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1404a0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1404a3100
 namespace f4m_1404a3100 {
@@ -241,13 +243,6 @@ struct NiBound {
   }
 };
 extern const NiPoint3 DAT_145c08da0, DAT_1438487e0;
-class BSFixedString {
-public:
-  BSFixedString(const char *);
-  ~BSFixedString();
-  const char *entry;
-  const char *FUN_141b41fe0() const;
-};
 struct CameraTransform {
   char transformState[0xd0];
   NiPoint3 direction;
@@ -335,8 +330,8 @@ void BGSCameraShot::SetCameraLocation(NiAVObject *apLocation) {
     NiBound nodeBound;
     char nodeName[260];
     FormatTextBuffer(nodeName, sizeof(nodeName), "Don't follow location, '%s'",
-                     apLocation->name.FUN_141b41fe0()
-                         ? apLocation->name.FUN_141b41fe0()
+                     apLocation->name.QString()
+                         ? apLocation->name.QString()
                          : "NO NAME");
     if (DAT_1438cce00 != 2)
       FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
@@ -393,12 +388,6 @@ struct NiBound {
   }
 };
 
-class BSFixedString {
-public:
-  BSFixedString(const char *);
-  ~BSFixedString();
-  const char *pEntry;
-};
 
 class NiAVObject {
 public:

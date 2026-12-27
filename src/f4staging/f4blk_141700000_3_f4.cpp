@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141700000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1417036f0
 namespace f4m_1417036f0 {
@@ -77,14 +79,6 @@ void LinkSubBehaviorSymbols(hkbBehaviorGraph &arRootSubBehavior,
 
 // @f4 0x141703c80
 namespace f4m_141703c80 {
-class BSFixedString {
-public:
-  BSFixedString(const char *);
-  BSFixedString(const BSFixedString &);
-  BSFixedString &operator=(const BSFixedString &);
-  ~BSFixedString();
-  const char *data;
-};
 
 extern void FUN_141b10830(unsigned int &aiCRC, unsigned __int64 auiData,
                           unsigned int aInitialValue);
@@ -129,7 +123,7 @@ struct BSTScatterTableBase {
   bool updateExisting(Entry *entry, const BSFixedString &key,
                       const int &value) {
     do {
-      if (entry->key.data == key.data) {
+      if (entry->key.pData == key.pData) {
         entry->value = value;
         return true;
       }
@@ -139,7 +133,7 @@ struct BSTScatterTableBase {
   }
   __forceinline void SetAt(const BSFixedString &key, const int &value) {
     unsigned secondHash;
-    FUN_141b10830(secondHash, (unsigned __int64)key.data, 0);
+    FUN_141b10830(secondHash, (unsigned __int64)key.pData, 0);
     const unsigned hash = secondHash;
     for (;;) {
       Entry *cells = entries;
@@ -155,7 +149,7 @@ struct BSTScatterTableBase {
         Entry *slot = getFree(cells);
         if (slot) {
           unsigned homeHash;
-          FUN_141b10830(homeHash, (unsigned __int64)entry->key.data, 0);
+          FUN_141b10830(homeHash, (unsigned __int64)entry->key.pData, 0);
           Entry *home = cells + (size_t(homeHash) & (capacity - 1));
           if (entry == home) {
             new (slot) Entry(key, value, entry->next);
@@ -217,13 +211,6 @@ void RetrieveEventNamesAndIDsFromSymbolLinker(
 
 // @f4 0x141703ed0
 namespace f4m_141703ed0 {
-class BSFixedString {
-public:
-  BSFixedString(const char *);
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-  const char *data;
-};
 
 extern void FUN_141b10830(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 extern void FUN_14170e690(void *self);
@@ -265,7 +252,7 @@ struct BSTScatterTableBase {
   }
   bool updateExisting(Entry *entry, const BSFixedString &key, const int &value) {
     do {
-      if (entry->key.data == key.data) {
+      if (entry->key.pData == key.pData) {
         entry->value = value;
         return true;
       }
@@ -275,7 +262,7 @@ struct BSTScatterTableBase {
   }
   __forceinline void SetAt(const BSFixedString &key, const int &value) {
     unsigned secondHash;
-    FUN_141b10830(secondHash, (unsigned __int64)key.data, 0);
+    FUN_141b10830(secondHash, (unsigned __int64)key.pData, 0);
     const unsigned hash = secondHash;
     for (;;) {
       Entry *cells = entries;
@@ -291,7 +278,7 @@ struct BSTScatterTableBase {
         Entry *slot = getFree(cells);
         if (slot) {
           unsigned homeHash;
-          FUN_141b10830(homeHash, (unsigned __int64)entry->key.data, 0);
+          FUN_141b10830(homeHash, (unsigned __int64)entry->key.pData, 0);
           Entry *home = cells + (size_t(homeHash) & (capacity - 1));
           if (entry == home) {
             new (slot) Entry(key, value, entry->next);

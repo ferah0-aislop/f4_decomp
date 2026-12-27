@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141d90000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x141d91060
@@ -8,15 +10,6 @@ namespace f4m_141d91060 {
 // True when the named object under `root` (or `root` itself when no name is given or nothing has that name) has a
 // positive value at +0x88. Looks the name up with the node's virtual GetObjectByName (slot 46). Real names unknown.
 
-// src: symbol map (BSFixedString constructor and destructor are bound)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string) throw();
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 // src: RTTI (NiAVObject)
 class NiAVObject141d91060

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142710000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x142711120
 namespace f4m_142711120 {
@@ -132,10 +134,6 @@ void* FUN_142711920(void*** holder, void* result, void* argument)
 
 // @f4 0x142711970
 namespace f4m_142711970 {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* str);
-};
 
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 void* FUN_141b41fe0(void* p);
@@ -163,13 +161,8 @@ void Holder::FUN_142711970(BSFixedString* __restrict str)
 
 // @f4 0x142711a40
 namespace f4m_142711a40 {
-class BSFixedString;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 void FUN_142711a40(uint64_t *a1,uint8_t *a2);
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 
 uint8_t * FUN_141b41e70(uint8_t *, char *);
 
@@ -226,10 +219,6 @@ void lambda_a37fb42c2da9174967d3aa76047bd6c6::operator()(void* arsError) const
 
 // @f4 0x142711bc0
 namespace f4m_142711bc0 {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* str);
-};
 
 int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 void* FUN_141b41fe0(void* p);
@@ -257,13 +246,8 @@ void Holder::FUN_142711bc0(BSFixedString* __restrict str)
 
 // @f4 0x142711c90
 namespace f4m_142711c90 {
-class BSFixedString;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 void FUN_142711c90(uint64_t *a1,uint8_t *a2);
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 
 uint8_t * FUN_141b41e70(uint8_t *, char *);
 
@@ -380,12 +364,7 @@ BSContainer::ForEachResult FillEmptyStringSlotFunctor::operator()(const BSFixedS
 
 // @f4 0x142711fc0
 namespace f4m_142711fc0 {
-class BSFixedString;
 int FUN_142711fc0(uint64_t *a1,uint8_t *a2,uint32_t a3);
-class BSFixedString {
-public:
-    static BSFixedString const & QEmptyString();
-};
 
 uint8_t * FUN_141b41ed0(uint8_t *, uint8_t *);
 

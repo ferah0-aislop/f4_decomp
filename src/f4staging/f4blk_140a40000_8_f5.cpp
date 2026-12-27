@@ -1,17 +1,13 @@
 // src/f4staging/f4blk_140a40000_8_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140a48bf0
 namespace f4m_140a48bf0 {
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-};
 struct Guard {
   BSSpinLock *lock;
   Guard(BSSpinLock &l) : lock(&l) { lock->Lock(); }

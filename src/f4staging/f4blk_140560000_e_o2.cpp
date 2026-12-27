@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140560000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x14056e010
 namespace f4m_14056e010 {
@@ -256,13 +258,6 @@ enum NOTE_TYPE
     kNoteTypeScene = 3
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-
-    const char* m_pData;
-};
 
 extern const char DAT_142c4bb83;
 extern __declspec(thread) unsigned int DAT_146a8c9c0;

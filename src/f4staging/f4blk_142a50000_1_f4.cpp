@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142a50000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142a51030
 namespace f4m_142a51030 {
@@ -182,12 +184,7 @@ SettingT<GameSettingCollection> uSPECIALPoints("uSPECIALPoints", 35u);
 // @f4 0x142a519b0
 namespace f4m_142a519b0 {
 // A pooled, case-insensitive string handle.  src: modding community
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-    const char* data;
-};
+
 
 class BShkNonTransformController;
 class BGShkPhonemeController;

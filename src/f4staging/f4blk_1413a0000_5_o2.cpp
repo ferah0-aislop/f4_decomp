@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1413a5060
 namespace f4m_1413a5060 {
@@ -939,10 +940,7 @@ TESQuest* GetOwningQuest(BSScript::IVirtualMachine*, unsigned int, BGSBaseAlias*
 // @f4 0x1413a5b70
 namespace f4m_1413a5b70 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);

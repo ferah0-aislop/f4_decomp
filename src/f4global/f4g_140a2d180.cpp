@@ -1,4 +1,6 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -12,13 +14,6 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 struct HUDEnemyHealthDisplayData {
     BSFixedString TargetName;

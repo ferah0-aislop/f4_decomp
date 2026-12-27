@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140f94a80
 namespace f4m_140f94a80 {
@@ -11,11 +12,6 @@ class NiRefObject;
 
 class BSStringPoolEntry;
 
-class BSFixedString
-{
-public:
-    BSStringPoolEntry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {

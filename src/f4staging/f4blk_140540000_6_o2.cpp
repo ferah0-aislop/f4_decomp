@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <xutility>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140546080
 namespace f4m_140546080 {
@@ -588,13 +589,6 @@ public:
 
 extern ConsoleLog* DAT_1458e0ae0;  // the console log singleton
 
-// src: modding community (BSFixedString: a pointer to a pooled string entry)
-class BSFixedString {
-public:
-    const char* FUN_141b41fe0() const;  // c_str: the entry's text, or null when empty
-
-    void* data;
-};
 
 // src: reasoned name. An entry with an enabled flag at +0x4c and a name at +0x208, listed on the console.
 class NamedToggleEntry {
@@ -616,7 +610,7 @@ void PrintToggleEntryVisitor::FUN_1405468b0(NamedToggleEntry* const& entry)
 {
     NamedToggleEntry* item = entry;
     bool isEnabled = item->enabled;
-    const char* text = item->name.FUN_141b41fe0();
+    const char* text = item->name.QString();
     DAT_1458e0ae0->FUN_141262e90("   %s %s", text, isEnabled ? ": ENABLED" : "");
 }
 }   // namespace f4m_1405468b0

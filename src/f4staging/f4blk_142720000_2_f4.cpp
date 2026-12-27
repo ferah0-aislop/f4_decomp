@@ -1,20 +1,15 @@
 // src/f4staging/f4blk_142720000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x142722d70
 namespace f4m_142722d70 {
-class BSFixedString;
 void FUN_141b41ca0(BSFixedString *);
 void FUN_141b41e60(BSFixedString *);
 
-class BSFixedString {
-public:
-  const char *entry;
-  BSFixedString() { FUN_141b41ca0(this); }
-  ~BSFixedString() { FUN_141b41e60(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;

@@ -1,19 +1,15 @@
 // src/f4staging/f4blk_1413e0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413ea350
 namespace f4m_1413ea350 {
 // GameScript::`anonymous namespace'::mem_Faction_SendAssaultAlarm
 // src: PC_PDB_2019 0x1413ea350
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
+
 
 class BSHandleRefObject
 {
@@ -324,14 +320,6 @@ namespace GameScript
 
 // @f4 0x1413ea570
 namespace f4m_1413ea570 {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript
 {

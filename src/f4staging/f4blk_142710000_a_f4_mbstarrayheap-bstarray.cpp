@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14271a270
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -24,19 +25,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (member pData)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arString);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted

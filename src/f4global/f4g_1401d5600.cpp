@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 MemoryManager. All used allocation methods have canonical bindings.
 class IMemoryHeap; class BSSmallBlockAllocator;
@@ -60,7 +61,6 @@ public:
 };
 
 namespace BSStringPool { class Entry; }
-class BSFixedString { public: BSStringPool::Entry* pData; };
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class Policy> class BSTSmartPointer { public: T* pPtr; };
 namespace BSResource

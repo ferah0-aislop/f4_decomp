@@ -1,7 +1,9 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <string>
 #include <vector>
+#include "BSFixedString.h"
 
 inline void* operator new(size_t auiSize)
 {
@@ -13,14 +15,6 @@ inline void operator delete(void* apMemory)
     MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-    void* pData;
-};
 
 namespace BSResource {
 class Stream {

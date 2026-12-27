@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1405b0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405b81b0
 namespace f4m_1405b81b0 {
@@ -34,13 +36,6 @@ public:
     virtual void CopyComponent(BaseFormComponent* source, TESForm* owner);
 };
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS& operator=(const BSFixedStringCS& source);
-
-private:
-    const char* text;
-};
 
 class CreatureSounds {
 public:

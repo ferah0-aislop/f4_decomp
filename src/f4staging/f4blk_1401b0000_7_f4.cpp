@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1401b0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <stdlib.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1401b79d0
 namespace f4m_1401b79d0 {
@@ -16,10 +18,6 @@ extern const char* DAT_1436d9528;
 extern bool DAT_1436d95f8;
 extern "C" __declspec(thread) int DAT_146a8c9c0;
 
-struct BSFixedStringCS {
-    const char* QString() const;
-    unsigned QLength() const;
-};
 extern BSFixedStringCS DAT_1458d4ad8;
 int BSsprintf(char*, size_t, const char*, ...);
 

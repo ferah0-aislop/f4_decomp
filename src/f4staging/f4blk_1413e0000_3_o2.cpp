@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1413e0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -836,9 +837,6 @@ template bool NativeFunction0<BSScript::Object, bool>::MarshallAndDispatch(
 
 // @f4 0x1413e3870
 namespace f4m_1413e3870 {
-struct BSFixedString {
-    uint64_t field_00;
-};
 
 struct NativeFunctionOwner {
     uint64_t field_00;
@@ -896,9 +894,6 @@ uint64_t FUN_1413e3870(NativeFunctionOwner* owner, void* first, void* second, in
 
 // @f4 0x1413e3940
 namespace f4m_1413e3940 {
-struct BSFixedString {
-    uint64_t field_00;
-};
 
 struct NativeFunctionOwner {
     uint64_t field_00;
@@ -1175,9 +1170,6 @@ template bool NativeFunction1<BSScript::Object, void, TESForm*>::MarshallAndDisp
 
 // @f4 0x1413e3c00
 namespace f4m_1413e3c00 {
-struct BSFixedString {
-    uint64_t field_00;
-};
 
 struct NativeFunctionOwner {
     uint64_t field_00;
@@ -1325,15 +1317,6 @@ uint64_t FUN_1413e3cd0(Source_1413e3cd0* source, void* arg2, uint64_t arg3, uint
 namespace f4m_1413e3de0 {
 // src: PC_PDB_2019 0x1413e3de0
 
-class BSFixedString
-{
-public:
-    BSFixedString(char const* text);
-    ~BSFixedString();
-
-private:
-    char const* pData;
-};
 
 // Real fixed image locations from the disassembly (pack data_names: DAT_1458d4170 = "BSFixedString empty").
 extern "C" BSFixedString DAT_1458d4170;   // the function-local static BSFixedString empty("")

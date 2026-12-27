@@ -7,15 +7,10 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c00ab0
 namespace f4m_140c00ab0 {
-class BSFixedString {
-public:
-    const char* QString() const;
-private:
-    const void* data;
-};
 
 namespace Scaleform {
 template<class T> class Ptr { T* pObject; };

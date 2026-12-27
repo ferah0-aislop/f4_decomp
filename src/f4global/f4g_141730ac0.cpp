@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
-class BSFixedString {const char* pData;};
+#include "BSFixedString.h"
 extern bool operator==(const BSFixedString&,const char*);
 class GeneratorNameStorage {const char* m_stringAndFlag;public:const char* cString() const {return reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(m_stringAndFlag)&~static_cast<uintptr_t>(1));}};
 class hkbGenerator

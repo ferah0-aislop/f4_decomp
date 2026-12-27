@@ -76,7 +76,6 @@ void FUN_141b2a1c0()
 
 // @f4 0x141b2a730
 namespace f4m_141b2a730 {
-class BSFixedString { const char* data; };
 
 class ControlMap {
 public:
@@ -204,7 +203,6 @@ namespace f4m_141b2a9d0 {
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-class BSFixedString { const char* data; };
 
 class ControlMap {
 public:
@@ -340,11 +338,7 @@ unsigned int FindFirstGreaterEqualSorted<ControlMap::UserEventMapping, UserEvent
 // @f4 0x141b2ab50
 namespace f4m_141b2ab50 {
 // Types used by ControlMap::UserEventMapping that the shared headers do not declare.
-class BSFixedString
-{
-public:
-    const char* data; // 0x00
-};
+
 
 namespace UserEvents
 {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406c4020
 namespace f4m_1406c4020 {
@@ -39,14 +40,6 @@ public:
     uint8_t pad08[0x20 - 0x08];
 };
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

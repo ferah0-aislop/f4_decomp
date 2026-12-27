@@ -1,5 +1,7 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 extern char DAT_1438cc980[];                                  // MemoryManager::cbuffer (PC_PDB_2019 data name)
 extern unsigned int DAT_1438cce00;                            // MemoryManager::uiinitFence
@@ -14,14 +16,6 @@ inline MemoryManager& QMemoryManager()
 
 inline void __cdecl operator delete(void* apMemory) throw() { QMemoryManager().Deallocate(apMemory, false); }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pString;
-};
 
 namespace bnet
 {

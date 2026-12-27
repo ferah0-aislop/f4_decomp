@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <type_traits>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c97190
 namespace f4m_141c97190 {
@@ -302,14 +303,7 @@ extern "C" int FUN_141c97460(Cls_141c97460* self, uint8_t flag)
 // @f4 0x141c97510
 namespace f4m_141c97510 {
 // src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    const char* QString() const;
 
-private:
-    const char* data;
-};
 
 // src: PC_PDB_2019
 // src: PC_PDB_2019

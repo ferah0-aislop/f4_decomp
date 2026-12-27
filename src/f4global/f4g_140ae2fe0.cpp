@@ -1,6 +1,8 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <memory>
+#include "BSFixedString.h"
 
 // The engine's global operator new goes through its memory manager.
 inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
@@ -21,14 +23,6 @@ namespace BSStringPool
 class Entry;
 }
 
-// src: PC_PDB_2019 (class BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 (class BSFixedStringCS, 8 bytes)
 class BSFixedStringCS

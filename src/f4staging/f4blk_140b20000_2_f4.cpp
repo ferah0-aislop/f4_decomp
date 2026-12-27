@@ -1,20 +1,16 @@
 // src/f4staging/f4blk_140b20000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <new>
 #include <type_traits>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b22470
 namespace f4m_140b22470 {
-class BSFixedStringCS {
-    const char* data;
-
-public:
-    const char* QString() const;
-};
 
 namespace Scaleform {
 namespace GFx {

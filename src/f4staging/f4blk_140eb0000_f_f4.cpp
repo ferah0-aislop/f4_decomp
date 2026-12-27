@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140eb0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140ebf810
 #pragma push_macro("CH")
@@ -26,13 +28,6 @@ extern unsigned int FUN_140ec9b80(void *self, void *aP0);
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;
 
-class BSFixedString {
-public:
-    BSFixedString(const char *s);
-    BSFixedString(const BSFixedString &o);
-    ~BSFixedString();
-    const char *data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     BSTSmartPointerIntrusiveRefCount() : refCount(0) {}

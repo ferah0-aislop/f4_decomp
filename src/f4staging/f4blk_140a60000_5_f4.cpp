@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140a60000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -24,10 +25,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
 };
 
-class BSFixedStringCS {
-public:
-    const char* pData;
-};
 
 class TESQuest;
 class BGSQuestObjective;

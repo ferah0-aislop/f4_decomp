@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1402d0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1402d1610
 namespace f4m_1402d1610 {
@@ -310,15 +312,7 @@ public:
     uint32_t saved;
 };
 // A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString();
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& other);
-    const char* data;
-};
+
 // A lock that many readers or one writer can hold.  src: PC_PDB_2019 (class name); layout src: reasoned
 class BSReadWriteLock {
 public:
@@ -392,11 +386,6 @@ BGSDefaultObject::BGSDefaultObject(const char* apEditorID, uint8_t aeType, const
 
 // @f4 0x1402d1cf0
 namespace f4m_1402d1cf0 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 class TESForm {
 public:
     virtual ~TESForm();
@@ -448,7 +437,6 @@ class TESForm{public:virtual void slot0();virtual void slot1();virtual void slot
 void FUN_140154520(TESForm*,TESFile*);void FUN_140153d70(TESForm*,bool);void FUN_140154230(TESForm*,TESFile*);void FUN_1401544d0(TESForm*,TESFile*);void FUN_140051400(void*,TESFile*);
 extern __declspec(thread) int DAT_146a8c9c0;class AllocationContext{public:int previous;AllocationContext():previous(DAT_146a8c9c0){DAT_146a8c9c0=98;}~AllocationContext(){DAT_146a8c9c0=previous;}};
 class MemoryManager{public:class AutoScrapBuffer{public:void*data;AutoScrapBuffer(size_t,size_t);~AutoScrapBuffer();};};
-class BSFixedString{public:const char*data;BSFixedString(const char*);~BSFixedString();BSFixedString&operator=(const BSFixedString&);};
 bool FUN_140131a50(TESFile*,char*);
 class BGSDefaultObject:public TESForm{public:TESForm*pForm;unsigned char eType;BSFixedString cFormEditorID;virtual bool Load(TESFile*);};
 bool BGSDefaultObject::Load(TESFile*apFile){if(apFile){FUN_140154520(this,apFile);int chunk=FUN_1401316e0(apFile);while(chunk){switch(chunk){

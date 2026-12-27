@@ -2,6 +2,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <float.h>
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140430040
 
@@ -72,12 +73,6 @@ public:
     uint16_t sMaxLen;
 };
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 bool operator==(const BSFixedString& arLeft, const char* apRight);
 

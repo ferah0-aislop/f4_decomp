@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141bbc240
 namespace f4m_141bbc240 {
@@ -63,14 +64,6 @@ namespace f4m_141bbc2f0 {
 // src: PC_PDB_2019 0x141bbc2f0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    const char* pString;
-};
 
 class NiBinaryStream
 {

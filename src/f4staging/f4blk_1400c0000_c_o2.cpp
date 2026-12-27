@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1400c0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1400cc000
 namespace f4m_1400cc000 {
@@ -392,15 +394,10 @@ void FUN_1400ccef0(ItemTable_1400ccef0* table, uint32_t index, uint32_t count, v
 
 // @f4 0x1400ccf70
 namespace f4m_1400ccf70 {
-struct BSFixedString;
 void FUN_141b41d70(BSFixedString* string, const BSFixedString* source) throw();
 
 // A pooled, shared string.  src: modding community
-struct BSFixedString {
-    BSFixedString(const BSFixedString& other) throw() { FUN_141b41d70(this, &other); }
 
-    void* data;
-};
 
 // Two strings that belong together.
 struct StringPair {

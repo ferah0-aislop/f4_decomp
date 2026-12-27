@@ -3,6 +3,7 @@
 // TESFullName, BGSLocalizedString, BSFixedStringCS, BGSKeywordForm, BGSEncounterZone and ENCOUNTER_ZONE_DATA from the
 // PC_PDB_2019 class layouts (library pdb_class); callees by their map names.
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "ACTOR_CRITICAL_STAGE.h"
@@ -33,6 +34,7 @@
 #include "BSSimpleList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -150,11 +152,6 @@ public:
     unsigned char ucProcessLevel;   // 0xdf
 };
 
-// src: PC_PDB_2019 BSFixedStringCS (0x8)
-class BSFixedStringCS {
-public:
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 BGSLocalizedString (0x8)
 class BGSLocalizedString {

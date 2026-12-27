@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c55020
 namespace f4m_141c55020 {
@@ -385,10 +386,6 @@ namespace f4m_141c55350 {
 extern const unsigned char DAT_142e24fb8[];
 
 struct BSStringPoolEntry;
-struct BSFixedString
-{
-    BSStringPoolEntry* pData;
-};
 
 void FUN_141c1fb10(void* p);
 void FUN_141b41ca0(BSFixedString* p);

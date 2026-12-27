@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140b80000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -10,14 +11,6 @@ namespace f4m_140b8e200 {
 // src: PC_PDB_2019 0x140b8e200 (function name, parameters)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-// src: PC_PDB_2019 0x141b42900 (class BSFixedStringCS and QString); src: PDB 1.10.155 (its member)
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 (BSTArrayConstIterator and BSTArray's const begin() / end(), the shared map's names for other element types); src: PDB 1.10.155 (the member)
 template <class T>
@@ -997,13 +990,7 @@ public:
 }  // namespace Scaleform
 
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* FUN_141b42900() const;
 
-    void* data;
-};
 
 // The name of the filter member.  src: reasoned
 extern BSFixedStringCS DAT_145a680d0;
@@ -1026,7 +1013,7 @@ public:
 void PipboyInventoryMenu::UpdatePageFilter()
 {
     Scaleform::GFx::Value filter(DAT_142d22640[DAT_145a6809c]);
-    dataObj->SetMember(DAT_145a680d0.FUN_141b42900(), filter);
+    dataObj->SetMember(DAT_145a680d0.QString(), filter);
 }
 }   // namespace f4m_140b8e890
 
@@ -1103,13 +1090,7 @@ namespace Scaleform {
 }
 
 // A case-sensitive pooled string.  src: PC_PDB_2019
-class BSFixedStringCS {
-public:
-    // src: PC_PDB_2019 0x141b42900
-    const char* QString() const;
 
-    const char* data;
-};
 
 // The name of the stored-selection array member.
 extern BSFixedStringCS DAT_145a680d8;
@@ -1147,12 +1128,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 namespace Scaleform
 {
@@ -1386,12 +1361,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 namespace Scaleform
 {

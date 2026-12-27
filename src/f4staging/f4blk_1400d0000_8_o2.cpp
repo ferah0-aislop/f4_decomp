@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1400d0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <cstdint>
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400d8060
 namespace f4m_1400d8060 {
@@ -1289,10 +1291,6 @@ void NiCamera::FUN_1400d8eb0(bool enable)
 
 // @f4 0x1400d8f00
 namespace f4m_1400d8f00 {
-struct BSFixedString {
-    const char* data;
-    ~BSFixedString();
-};
 struct QueueElem_1400d8f00 {
     BSFixedString name;
     uint64_t payload[2];

@@ -1,6 +1,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
 #include "MemoryManager.h"
@@ -9,6 +10,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <math.h>
+#include "BSFixedString.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 #define VPAD10(t) VPAD(t##0) VPAD(t##1) VPAD(t##2) VPAD(t##3) VPAD(t##4) VPAD(t##5) VPAD(t##6) VPAD(t##7) VPAD(t##8) VPAD(t##9)
@@ -65,13 +67,6 @@ public:
     T* pPtr;
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& aRhs);
-    ~BSFixedString();
-    void* pData;
-};
 
 class NiPoint4 {
 public:

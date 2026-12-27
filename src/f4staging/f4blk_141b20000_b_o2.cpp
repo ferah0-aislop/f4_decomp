@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141b20000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x141b2b020
 namespace f4m_141b2b020 {
@@ -233,12 +235,6 @@ extern int DAT_1438cce00;
 void FUN_141b0f450(HeapManager* manager, int* state);
 void FUN_141b0f2e0(HeapManager* manager, void* memory, bool aligned);
 
-struct BSFixedString
-{
-    const char* data;  // 00
-
-    void FUN_141b41e60();
-};
 
 // Object whose only owned member is a pooled string at the start.
 struct NamedEntry
@@ -251,7 +247,7 @@ struct NamedEntry
 // Deleting destructor: releases the name, then frees the block when bit 0 of flags is set.
 NamedEntry* NamedEntry::FUN_141b2b3d0(uint32_t flags)
 {
-    name.FUN_141b41e60();
+    name.~BSFixedString();
     if (flags & 1)
     {
         if (DAT_1438cce00 != 2)

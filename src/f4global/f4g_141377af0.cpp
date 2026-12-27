@@ -1,16 +1,12 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 class GameVM;
-struct BSFixedString;
 void FUN_141b41ca0(BSFixedString *);
 void FUN_141b41e60(BSFixedString *);
-struct BSFixedString {
-  const char *entry;
-  BSFixedString() { FUN_141b41ca0(this); }
-  ~BSFixedString() { FUN_141b41e60(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;

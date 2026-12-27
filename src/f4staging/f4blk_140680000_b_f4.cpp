@@ -683,11 +683,7 @@ void BSFaceGenUtils::PrepareHeadGeometry(const TESNPC* apNPC, NiAVObject* apHead
 // @f4 0x14068bfc0
 namespace f4m_14068bfc0 {
 // src: PDB 1.10.155 (class layouts and virtual methods)
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-    const void* pData;
-};
+
 
 struct NiRTTI;
 class NiNode;

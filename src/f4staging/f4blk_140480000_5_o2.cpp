@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140480000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x140485000
 namespace f4m_140485000 {
@@ -1155,11 +1157,6 @@ ScratchScatterTable* ScratchScatterTable::FUN_140485e20()
 
 // @f4 0x140485f80
 namespace f4m_140485f80 {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &source);
-  const char *data;
-};
 // src: reasoned — constructs a tagged name/value record with a copied fixed
 // string.
 struct TaggedNameRecord {

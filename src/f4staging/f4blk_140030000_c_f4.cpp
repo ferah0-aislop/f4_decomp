@@ -6,6 +6,7 @@
 #include <string.h>
 #include "Actor.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x14003c3f0
 namespace f4m_14003c3f0 {
@@ -428,11 +429,6 @@ enum LIMB_ENUM
 };
 }
 
-class BSFixedString
-{
-public:
-    const char* data;
-};
 
 class NiAVObject
 {

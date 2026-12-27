@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x14278f290
 namespace f4m_14278f290 {
@@ -585,10 +586,7 @@ int FUN_14278f8e0()
 // @f4 0x14278f8f0
 namespace f4m_14278f8f0 {
 // src: RTTI
-struct BSFixedString
-{
-    char* data;
-};
+
 
 struct Value_14278f8f0
 {

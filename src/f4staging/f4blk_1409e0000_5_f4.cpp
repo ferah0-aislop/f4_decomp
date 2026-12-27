@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x1409e5100
 namespace f4m_1409e5100 {
@@ -257,11 +258,7 @@ extern "C" unsigned int DAT_1438cce00;
 extern "C" void FUN_141b0f450(char* pInitState, unsigned int* pInitFence);
 
 // src: PDB 1.10.155
-class BSFixedString
-{
-public:
-    void* pData;
-};
+
 
 struct NiMatrix3
 {

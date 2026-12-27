@@ -1,17 +1,13 @@
 // src/f4staging/f4blk_140f20000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x140f28150
 namespace f4m_140f28150 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 class TESObjectREFR;
 class BGSAction;
 class TESIdleForm;
@@ -97,12 +93,6 @@ bool MovementControllerNPC::StopIdle(float afIdleStopTime) const
 
 // @f4 0x140f28620
 namespace f4m_140f28620 {
-class BSFixedString {
-    const char* value;
-public:
-    BSFixedString(const char*);
-    ~BSFixedString();
-};
 
 struct IMovementInterface {
     virtual ~IMovementInterface();

@@ -8,14 +8,10 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSFixedString.h"
 
 // @f4 0x1416ef000
 namespace f4m_1416ef000 {
-class BSFixedString {
-public:
-  unsigned int QLength() const throw();
-  const char *data;
-};
 
 namespace AnimationSpeedInformationTypes {
 enum GraphSpeedInputResponse { kNone = 0, kExact = 1, kAdjusted = 2 };

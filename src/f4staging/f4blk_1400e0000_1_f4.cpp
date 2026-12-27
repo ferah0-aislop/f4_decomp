@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400e1500
 namespace f4m_1400e1500 {
@@ -1066,11 +1067,6 @@ public:
     struct Entry;
 };
 
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-};
 
 // The heap block of a BSTArray that keeps up to N bytes of elements inside the array object.
 // Layout: capacity at +0, its top bit set while the elements use the local buffer at +8.

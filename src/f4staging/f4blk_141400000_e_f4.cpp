@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14140e8e0
 #pragma push_macro("VSLOT")
@@ -18,14 +19,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BSIntrusiveRefCounted
 {

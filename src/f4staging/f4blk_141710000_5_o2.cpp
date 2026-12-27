@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141710000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <Windows.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141715020
 namespace f4m_141715020 {
@@ -577,16 +579,8 @@ void Holder_1417157a0::FUN_1417157a0()
 
 // @f4 0x141715830
 namespace f4m_141715830 {
-class BSFixedString;
 void FUN_141b41e60(BSFixedString* str) throw();
 
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw() { FUN_141b41e60(this); }
-
-    const char* data;  // 00
-};
 
 // Reference counts share one word: the low half counts references, the high half must be non-zero to count.
 class SharedBlock141715830

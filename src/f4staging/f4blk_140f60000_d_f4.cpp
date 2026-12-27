@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "BSFixedString.h"
 
 // @f4 0x140f6d030
 namespace f4m_140f6d030 {
@@ -219,11 +220,6 @@ public:
     struct Entry;
 };
 
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-};
 
 class NiAVObject;
 class bhkWorld;
@@ -980,11 +976,6 @@ public:
     struct Entry;
 };
 
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-};
 
 class NiAVObject;
 class AIProcessData;

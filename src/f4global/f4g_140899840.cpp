@@ -12,6 +12,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -404,11 +405,6 @@ public:
     float z;
 };
 
-class BSFixedString
-{
-public:
-    const char* pData;
-};
 
 class NiAVObject;
 class BGSProjectile;

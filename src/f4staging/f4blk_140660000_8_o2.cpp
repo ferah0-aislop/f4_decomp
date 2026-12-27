@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <atomic>
+#include "BSFixedString.h"
 
 // @f4 0x140668040
 namespace f4m_140668040 {
@@ -137,11 +138,6 @@ private:
 
 extern "C" bool FUN_141ac81f0(const BSSoundHandle*);
 
-class BSFixedString
-{
-private:
-    const char* data;
-};
 
 namespace FaceEmotionalIdles
 {

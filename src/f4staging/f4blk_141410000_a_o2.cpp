@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141410000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x14141a060
@@ -147,12 +149,6 @@ namespace f4m_14141a550 {
 // The _Func_impl vtable.  src: RTTI (_Func_impl lambda_d82ec403d6fa397ed31c217cc4b28817)
 extern "C" char DAT_142db0ea8[];
 
-// The engine's interned string.  src: RTTI (BSFixedString)
-class BSFixedString {
-public:
-    void* m_pData;   // +0x00
-    BSFixedString(const BSFixedString& other);
-};
 
 // The captured callable.  src: RTTI (_Callable_obj lambda_d82ec403d6fa397ed31c217cc4b28817)
 struct Lambda {
@@ -203,12 +199,6 @@ namespace f4m_14141a8a0 {
 // The _Func_impl vtable.  src: RTTI (_Func_impl lambda_d82ec403d6fa397ed31c217cc4b28817)
 extern "C" char DAT_142db0ea8[];
 
-// The engine's interned string.  src: RTTI (BSFixedString)
-class BSFixedString {
-public:
-    void* m_pData;   // +0x00
-    BSFixedString(const BSFixedString& other);
-};
 
 // The captured callable.  src: RTTI (_Callable_obj lambda_d82ec403d6fa397ed31c217cc4b28817)
 struct Lambda {
@@ -248,12 +238,6 @@ namespace f4m_14141ade0 {
 // The _Func_impl vtable.  src: RTTI (_Func_impl lambda_d82ec403d6fa397ed31c217cc4b28817)
 extern "C" char DAT_142db0ea8[];
 
-// The engine's interned string.  src: RTTI (BSFixedString)
-class BSFixedString {
-public:
-    void* m_pData;   // +0x00
-    BSFixedString(const BSFixedString& other);
-};
 
 // The captured callable.  src: RTTI (_Callable_obj lambda_d82ec403d6fa397ed31c217cc4b28817)
 struct Lambda {

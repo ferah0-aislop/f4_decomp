@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "Setting.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ec70e0
 namespace f4m_140ec70e0 {
@@ -96,9 +97,6 @@ struct NiNode;
 struct NiAVObject;
 struct BSGeometry;
 struct BSShaderMaterial;
-struct BSFixedString {
-  const void *entry;
-};
 extern const char *FUN_141b41fe0(const BSFixedString *);
 
 struct NiObjectMethods {

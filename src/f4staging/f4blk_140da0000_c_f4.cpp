@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140da0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140dac560
 namespace f4m_140dac560 {
@@ -255,15 +257,6 @@ private:
     char requestFields[0x140 - 0xc];
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-
-private:
-    const char* data;
-};
 
 class TESIdleForm : public TESForm {
 public:

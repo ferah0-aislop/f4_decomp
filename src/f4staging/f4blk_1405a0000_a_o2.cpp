@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1405a0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1405aa0f0
 namespace f4m_1405aa0f0 {
@@ -58,12 +60,6 @@ public:
     }
 };
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* pData;
-};
 
 class TESFile;
 
@@ -412,15 +408,6 @@ unsigned int FUN_1405aaac0(unsigned __int64 auiArg0, Arg1* apArg1)
 
 // @f4 0x1405aab00
 namespace f4m_1405aab00 {
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(const BSFixedString& other) throw();
-    const char* QString() const throw();
-    const char* data;
-};
 
 class NiAVObject;
 class IDLE_ANIM_ROOT;
@@ -480,15 +467,6 @@ IDLE_ANIM_ROOT* TESIdleManager::GetIdleAnimRoot(TESForm* apForm) const throw()
 
 // @f4 0x1405aabb0
 namespace f4m_1405aabb0 {
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(const BSFixedString& other) throw();
-    const char* QString() const throw();
-    const char* data;
-};
 
 class NiAVObject;
 class IDLE_ANIM_ROOT;

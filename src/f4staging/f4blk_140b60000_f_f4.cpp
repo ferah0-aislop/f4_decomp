@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140b60000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <functional>
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x140b6f2a0
 namespace f4m_140b6f2a0 {
@@ -637,13 +639,6 @@ void ModManager::SteamAuthLinkCallback(int result)
 
 // @f4 0x140b6fb70
 namespace f4m_140b6fb70 {
-class BSFixedString {
-public:
-    BSFixedString(const char* name);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c4a948[];
@@ -809,7 +804,7 @@ public:
         if (n) {
             BSFixedString* items = static_cast<BSFixedString*>(allocator.data);
             for (; i < n && found == 0xffffffff; ++i, ++items)
-                if (items->data == value.data)
+                if (items->pData == value.pData)
                     found = i;
         }
         return found;

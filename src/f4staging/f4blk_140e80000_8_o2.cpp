@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140e88060
 namespace f4m_140e88060 {
@@ -639,7 +640,6 @@ template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
 struct SubgraphIdentifier { size_t identifier; };
-class BSFixedString { const char* data; };
 
 struct SubGraphIdleRootData {
     SubgraphIdentifier subGraphID;

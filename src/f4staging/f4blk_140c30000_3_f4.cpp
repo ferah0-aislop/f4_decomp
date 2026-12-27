@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c30000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Actor.h"
@@ -214,12 +215,6 @@ void PipboyPerksData::Populate(bool)
 
 // @f4 0x140c33930
 namespace f4m_140c33930 {
-class BSFixedStringCS {
-  public:
-    BSFixedStringCS(const char*);
-    ~BSFixedStringCS();
-    BSStringPool::Entry* pData;
-};
 class TESDescription {
   public:
     void* component;

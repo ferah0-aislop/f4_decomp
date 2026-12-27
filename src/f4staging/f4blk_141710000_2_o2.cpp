@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141710000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <atomic>
 #include <string.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141712010
 namespace f4m_141712010 {
@@ -522,12 +524,6 @@ NamedHandle* FUN_141712bc0(NamedHandle* destination, const char* name, const Han
 
 // @f4 0x141712c50
 namespace f4m_141712c50 {
-class BSFixedString {
-public:
-    void* data;
-    // Copy constructor body.
-    BSFixedString* FUN_141b41d70(const BSFixedString& other);
-};
 
 // Reference word: a 16-bit count and 16 bits of flags.
 union RefCountWord {
@@ -571,7 +567,7 @@ struct NamedEntry {
 
 NamedEntry* NamedEntry::FUN_141712c50(void* newValue, const BSFixedString& newName, const SharedHandle& handle)
 {
-    name.FUN_141b41d70(newName);
+    name.BSFixedString::BSFixedString(newName);
     shared.entry = handle.entry;
     if (handle.entry && handle.entry->GetFlags() != 0)
         handle.entry->IncRef();

@@ -1,16 +1,13 @@
 // src/f4staging/f4blk_140000000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140006150
 namespace f4m_140006150 {
 class BSAnimationDBData;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BShkbHkxDB { struct DBTraits {}; }
 
@@ -117,11 +114,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 1024>::ReleaseRequest(
 
 // @f4 0x140006210
 namespace f4m_140006210 {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSStaticTriShapeDB { struct DBTraits {}; struct CpuBuffer; }
 
@@ -235,11 +227,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 16384>::ReleaseRequestList(
 // @f4 0x140006310
 namespace f4m_140006310 {
 class BSAnimationDBData;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BShkbHkxDB { struct DBTraits {}; }
 

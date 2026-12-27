@@ -1,16 +1,13 @@
 // src/f4staging/f4blk_142b30000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "Setting.h"
+#include "BSFixedString.h"
 
 // @f4 0x142b3a100
 namespace f4m_142b3a100 {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
@@ -51,7 +48,7 @@ void FUN_1424e95b0(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 
@@ -85,11 +82,6 @@ int InitMovementTweenerArbiterCreator_142b3a100() {
 
 // @f4 0x142b3a380
 namespace f4m_142b3a380 {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
@@ -130,7 +122,7 @@ void FUN_140282630(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 
@@ -171,11 +163,6 @@ SettingT<INISettingCollection> bWarnIfHighLevelSearchFailsS("bWarnIfHighLevelSea
 
 // @f4 0x142b3a8f0
 namespace f4m_142b3a8f0 {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
@@ -216,7 +203,7 @@ void FUN_1424e95b0(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 
@@ -250,11 +237,6 @@ int InitMovementPathManagerArbiterCreator_142b3a8f0() {
 
 // @f4 0x142b3ab10
 namespace f4m_142b3ab10 {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
@@ -295,7 +277,7 @@ void FUN_140282630(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 
@@ -329,11 +311,6 @@ int InitMovementAgentActorStateCreator_142b3ab10() {
 
 // @f4 0x142b3ae40
 namespace f4m_142b3ae40 {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
@@ -374,7 +351,7 @@ void FUN_140282630(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1416a0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -87,15 +88,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes; its destructor and pointer comparison)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 (LoadingIdleAnimData, 40 bytes)
 struct LoadingIdleAnimData
@@ -218,15 +210,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes; its destructor and pointer comparison)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 (LoadedIdleAnimData, 40 bytes: its key at 0x20; names assumed)
 struct LoadedIdleAnimData
@@ -282,7 +265,6 @@ template void BSTArray<LoadedIdleAnimData>::ConditionalRemove<lambda_c6e46cb0d47
 
 // @f4 0x1416a9390
 namespace f4m_1416a9390 {
-class BSFixedString { public: const char* text; BSFixedString(); BSFixedString& operator=(const BSFixedString&); };
 
 
 struct Entry;
@@ -347,13 +329,7 @@ namespace f4m_1416a94f0 {
 // Constructs a run of idle animation load records in place, each from the same arguments.
 
 // A pooled, reference-counted string.  src: PC_PDB_2019
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
 
-    const char* data;
-};
 
 class BSAnimationDBData;
 
@@ -480,13 +456,6 @@ template void BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator>::ConstructIte
 
 // @f4 0x1416a95d0
 namespace f4m_1416a95d0 {
-class BSFixedString  // src: RTTI
-{
-public:
-	BSFixedString(const BSFixedString& a_rhs);
-
-	const char* data;  // 00
-};
 
 struct OwnedObject;
 

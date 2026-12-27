@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1412d0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -7,15 +8,10 @@
 #include <stdlib.h>
 #include <intrin.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1412d5280
 namespace f4m_1412d5280 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-    const char* data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -100,12 +96,6 @@ void FragmentSystem::SetTopicInfoBeginFragment(uint32_t auiTopicInfoFormID, cons
 
 // @f4 0x1412d53f0
 namespace f4m_1412d53f0 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-    const char* data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -695,12 +685,6 @@ bool GameScript::FragmentSystem::GetTopicInfoEndFragment(unsigned int auiTopicIn
 
 // @f4 0x1412d5900
 namespace f4m_1412d5900 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-    const char* data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -785,12 +769,6 @@ void FragmentSystem::SetSceneBeginFragment(uint32_t auiSceneFormID, const BSFixe
 
 // @f4 0x1412d5a70
 namespace f4m_1412d5a70 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-    const char* data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -960,13 +938,6 @@ public:
     long iRefCount;
 };
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);

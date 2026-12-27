@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142780000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142788000
 namespace f4m_142788000 {
@@ -1376,23 +1378,10 @@ void FUN_142788be0(ScrapAllocator*, void* block)
 
 // @f4 0x142788cb0
 namespace f4m_142788cb0 {
-class BSFixedString;
 void FUN_141b41ed0(BSFixedString* string, const BSFixedString* source) throw();
 
 // A pooled, shared string.  src: modding community
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    ~BSFixedString() throw();
 
-    BSFixedString& operator=(const BSFixedString& other) throw()
-    {
-        FUN_141b41ed0(this, &other);
-        return *this;
-    }
-
-    void* data;
-};
 
 #pragma pack(push, 4)
 // A value that is either a string (types 1, 2 and 8) or a plain 32-bit value (types 0 and 3 to 7).

@@ -1,16 +1,13 @@
 // src/f4staging/f4blk_1400e0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400ee320
 namespace f4m_1400ee320 {
 namespace BSTextureDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;
@@ -92,13 +89,6 @@ void BSTArray<TextureHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItem
 
 // @f4 0x1400ee6d0
 namespace f4m_1400ee6d0 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-private:
-    const char* text;
-};
 
 struct TextureEntry {
     void* texture;

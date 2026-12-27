@@ -4,6 +4,7 @@
 // TESObjectTREE, TESBoundObject, BGSModelMaterialSwap, TESModel, TESFullName, TESProduceForm, BaseTreeData, OBJ_TREE;
 // shared TESObjectREFR.h, NiRefObject.h, NiPoint3.h, BSFixedString.h, BSTArray.h, BSTArray_inst.h, BSSpinLock.h.
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -323,12 +324,6 @@ public:
     float fColorRemappingIndex;
 };
 
-// src: PC_PDB_2019 BSFixedStringCS
-class BSFixedStringCS
-{
-public:
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 BGSLocalizedString
 class BGSLocalizedString

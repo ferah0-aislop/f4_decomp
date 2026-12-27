@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140574810
 namespace f4m_140574810 {
@@ -58,13 +59,6 @@ struct AllocContextGuard
     }
 };
 
-class BSFixedString
-{
-public:
-    const char* m_pData;
-
-    const char* QString() const;
-};
 
 class TESQuest;
 

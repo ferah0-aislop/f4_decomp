@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_140bc0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x140bcc050
 namespace f4m_140bcc050 {
@@ -49,15 +52,6 @@ namespace BSTArrayInternal {
 void SwapElements(void *apBuffer1, void *apBuffer2, void *apBufferTemp, unsigned aiElemSize);
 }
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const BSFixedStringCS &arOther);
-    ~BSFixedStringCS();
-    const char *QString() const;
-
-private:
-    const char *pData;
-};
 
 struct BSTObjectArenaScrapAllocBase {
     BSTObjectArenaScrapAllocBase();
@@ -334,17 +328,6 @@ void HackingGame::ChooseGameWords() {
 
 // @f4 0x140bcce20
 namespace f4m_140bcce20 {
-class BSFixedString {
-public:
-  const char *entry;
-  BSFixedString(const char *);
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-};
-class BSFixedStringCS {
-public:
-  const char *entry;
-};
 class TerminalMenu;
 class TutorialEvent {
 public:

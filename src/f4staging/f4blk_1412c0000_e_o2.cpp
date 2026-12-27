@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412ce090
 namespace f4m_1412ce090 {
@@ -173,10 +174,7 @@ public:
 };
 
 // A string from the global string pool.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    const char* data;
-};
+
 
 // The reference count policy of a smart pointer.  src: modding community (Buffout 4 PDB, name)
 template <class T>

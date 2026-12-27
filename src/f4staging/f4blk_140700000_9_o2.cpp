@@ -8,6 +8,7 @@
 #include <atomic>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140709070
 namespace f4m_140709070 {
@@ -1073,14 +1074,6 @@ inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
 }
 
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1296,15 +1289,6 @@ void BGSProcedureUseIdleMarkerExecState::SaveGame(BGSSaveFormBuffer* apSaveGameB
 
 // @f4 0x140709d00
 namespace f4m_140709d00 {
-// src: symbol map (BSFixedString); constructor and destructor are out of line
-class BSFixedString
-{
-public:
-    void FUN_141b41ca0();       // constructor (empty string)
-    void FUN_141b41e60();       // destructor
-
-    const char* m_data;
-};
 
 // src: symbol map (BSCRC32::GenerateCRC)
 namespace BSCRC32
@@ -1456,13 +1440,13 @@ public:
     Entry* Find(const Key& key) const
     {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, (uint64_t)key.m_data, 0);
+        BSCRC32::GenerateCRC(hash, (uint64_t)key.pData, 0);
         Entry* result = 0;
         if (m_entries) {
             Entry* entry = &m_entries[hash & (m_capacity - 1)];
             if (entry && entry->next) {
                 do {
-                    if (entry->key.m_data == key.m_data) {
+                    if (entry->key.pData == key.pData) {
                         result = entry;
                         break;
                     }

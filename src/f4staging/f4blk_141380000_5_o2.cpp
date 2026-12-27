@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <utility>
+#include "BSFixedString.h"
 
 // @f4 0x141385000
 namespace f4m_141385000 {
@@ -123,10 +124,7 @@ bool FUN_141385100(ManagedObject* const& object)
 // @f4 0x141385160
 namespace f4m_141385160 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);

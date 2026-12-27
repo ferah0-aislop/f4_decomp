@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include <cstdint>
+#include "BSFixedString.h"
 
 // @f4 0x1410c8050
 namespace f4m_1410c8050 {
@@ -197,14 +198,6 @@ public:
     TESForm* pForm;                 // 28
 };
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: symbol map (BSTSmallArray<T, N>); the local buffer is used while bit 31 of the capacity word is set
 template <class T, uint32_t N>

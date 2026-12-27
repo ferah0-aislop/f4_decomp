@@ -1,7 +1,10 @@
 // src/f4staging/f4blk_1402d0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402d6100
 namespace f4m_1402d6100 {
@@ -11,14 +14,7 @@ bool FUN_141b10ff0(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t it
 bool FUN_141b11070(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
 // src: PC_PDB_2019 (class name)
-class BSFixedStringCS
-{
-public:
-    // src: PC_PDB_2019
-    ~BSFixedStringCS();
 
-    uint64_t unk00;
-};
 
 // src: PC_PDB_2019 (class name)
 class BGSKeywordForm
@@ -105,16 +101,6 @@ extern const float DAT_142c48d68;
 
 void FUN_141b10830(uint32_t& crc, uint64_t data, uint32_t seed) throw();    // BSCRC32::GenerateCRC
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-
-    void* pData;
-};
 
 struct Entry
 {

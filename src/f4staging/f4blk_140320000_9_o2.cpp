@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140320000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -666,11 +667,6 @@ unsigned __int64 FUN_1403296b0(Object* apThis)
 
 // @f4 0x140329740
 namespace f4m_140329740 {
-class BSFixedStringCS {
-public:
-    BSStringPool::Entry* pData;
-    ~BSFixedStringCS();
-};
 class BGSLocalizedString {
 public:
     BSFixedStringCS StringData;

@@ -14,6 +14,7 @@
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140ec0380 (function name, parameter)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -28,7 +29,6 @@ class BGSScene;
 class BGSSoundDescriptorForm;
 class BSAnimationGraphManager;
 class BSFaceGenNiNode;
-class BSFixedString;
 class NiAVObject;
 class TESTopicInfo;
 class TESBoundObject;
@@ -184,11 +184,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class, member, the object pointer)
-class BSFixedString
-{
-public:
-    void* pData;
-};
+
 
 // src: PDB 1.10.155 (base, members, Find and the bone accessors; the size, 0x180)
 class BSFlattenedBoneTree : public NiNode

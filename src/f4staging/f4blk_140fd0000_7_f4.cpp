@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140fd7470
 namespace f4m_140fd7470 {
@@ -401,12 +402,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    void* pData;
-};
 
 class TESModel
 {

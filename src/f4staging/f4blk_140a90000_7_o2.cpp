@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140a90000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSTSmallArrayHeapAllocator_8.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a97280
 namespace f4m_140a97280 {
@@ -267,14 +269,6 @@ void BSTArray<InventoryUserUIInterfaceEntry>::ConstructItems<const InventoryUser
 
 // @f4 0x140a97600
 namespace f4m_140a97600 {
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS& operator=(const BSFixedStringCS& arOther);
-
-private:
-    const char* pData;
-};
 
 class InventoryItemDisplayData
 {

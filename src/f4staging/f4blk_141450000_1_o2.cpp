@@ -6,6 +6,7 @@
 #include <utility>
 #include <intrin.h>
 #include <cstdint>
+#include "BSFixedString.h"
 
 // @f4 0x141451030
 namespace f4m_141451030 {
@@ -921,11 +922,6 @@ bool FUN_141451c40(Holder* holder, void* value)
 
 // @f4 0x141451c80
 namespace f4m_141451c80 {
-// Stand-in for an interned string handle: one pointer, assigned from a text pointer.
-struct BSFixedString
-{
-    const char* handle;
-};
 
 // Stand-in for the owner: two object pointers, each resolved through the same lookup.
 struct Owner

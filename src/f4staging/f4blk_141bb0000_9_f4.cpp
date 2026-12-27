@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141bb0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -7,6 +8,7 @@
 #include "NiRefObject.h"
 #include <memory>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141bb91c0
 namespace f4m_141bb91c0 {
@@ -566,16 +568,6 @@ bool FUN_141bb9770(Provider* provider, void** result, uint64_t* value) {
 
 // @f4 0x141bb9a50
 namespace f4m_141bb9a50 {
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-    BSFixedString& operator=(BSFixedString&& other);
-
-private:
-    const char* m_text;
-};
 
 class NiBinaryStream {
 public:
@@ -632,20 +624,6 @@ public:
     };
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* pcString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& kString);
-    BSFixedString& operator=(BSFixedString&& kString);
-    static const BSFixedString& QEmptyString();
-
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    const char* pString;
-};
 
 class NiBinaryStream
 {

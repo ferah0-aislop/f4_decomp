@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140d50000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140d555c0
@@ -53,14 +55,6 @@ uint8_t FUN_140d555c0(uint64_t a1,char *a2,uint64_t *a3)
 
 // @f4 0x140d558e0
 namespace f4m_140d558e0 {
-// An interned string.  src: f4decomp_symbols.json (BSFixedString constructor and destructor)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {

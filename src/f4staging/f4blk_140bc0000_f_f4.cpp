@@ -1,19 +1,12 @@
 // src/f4staging/f4blk_140bc0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140bcf380
 namespace f4m_140bcf380 {
-// A case-sensitive shared engine string.  src: modding community (BSFixedStringCS)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const BSFixedStringCS& other);
-    ~BSFixedStringCS();
-    BSFixedStringCS& operator=(const BSFixedStringCS& other);
-
-    void* data;
-};
 
 // One entry of a string heap: a name ordered by its priority.  src: reasoned name
 struct Unknown140bcf380Entry {

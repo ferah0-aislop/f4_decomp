@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140570000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140570230
 namespace f4m_140570230 {
@@ -301,10 +303,6 @@ extern const unsigned char DAT_142cb6578[]; // BGSPerk vftable for TESDescriptio
 extern const unsigned char DAT_142cb65b8[]; // BGSPerk vftable for TESIcon
 extern const unsigned char DAT_142c4bf38[]; // BaseFormComponent vftable
 
-struct BSFixedString
-{
-    void* data;
-};
 
 struct TESForm
 {
@@ -603,8 +601,6 @@ struct ConditionItem1405706e0 {
 class TESCondition {
 };
 
-class BSFixedStringCS {
-};
 
 extern "C" void FUN_14072aec0(void*);
 extern "C" void FUN_141b111f0(void*);

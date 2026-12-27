@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140138260
 namespace f4m_140138260 {
@@ -285,11 +286,7 @@ struct MemoryContextScope {
 };
 
 // class key unknown (no RTTI)
-class BSFixedString {
-public:
-    // BSFixedString::operator<<(char*)  // src: modding community (Buffout 4 PDB)
-    void FUN_141b41e70(char* value);
-};
+
 
 // src: RTTI (class key)
 class BGSBehaviorGraphModel {
@@ -304,6 +301,6 @@ public:
 void BGSBehaviorGraphModel::SetModel(char* value)
 {
     MemoryContextScope context(98);
-    bSFixedString.FUN_141b41e70(value);
+    bSFixedString.operator<<(value);
 }
 }   // namespace f4m_140138860

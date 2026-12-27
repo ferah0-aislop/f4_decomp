@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141310000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141317070
 namespace f4m_141317070 {
@@ -355,10 +357,7 @@ void FUN_1413173b0(Container* container, void (*callback)(Slot*, void**), bool r
 // @f4 0x141317470
 namespace f4m_141317470 {
 // Generic shapes for a table of named, reference-counted entries.
-struct BSFixedString {
-    uint64_t handle;
-    ~BSFixedString();
-};
+
 
 struct RefTarget {
     uint32_t refCount;

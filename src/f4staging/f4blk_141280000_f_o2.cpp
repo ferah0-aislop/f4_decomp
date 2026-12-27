@@ -16,9 +16,7 @@ struct NiRTTI {
 };
 
 // An interned string holding an object's name.  // src: PDB 1.10.155
-struct BSFixedString {
-    const char* m_pcData; // 0x00
-};
+
 
 struct NiTimeController;
 struct NiNode;

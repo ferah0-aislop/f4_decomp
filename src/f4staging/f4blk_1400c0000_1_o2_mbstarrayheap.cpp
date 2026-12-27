@@ -7,6 +7,7 @@
 #include <string.h>
 #include <pshpack1.h>
 #include <poppack.h>
+#include "BSFixedString.h"
 
 // @f4 0x1400c1170
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -57,14 +58,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (class, member, QString and its parameter)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (struct template, members at their offsets, the size, 0x10)
 template <class TFirst, class TSecond>

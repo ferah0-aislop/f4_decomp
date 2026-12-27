@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -40,11 +41,6 @@ public:
     static bool GetSmartPointer(const SpeakerHandle&, NiPointer<T>&);
 };
 
-class BSFixedStringCS {
-public:
-    BSStringPool::Entry* pData;
-    ~BSFixedStringCS();
-};
 
 struct SubtitleInfo {
     SpeakerHandle hSpeaker;

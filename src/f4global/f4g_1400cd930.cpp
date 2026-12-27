@@ -1,12 +1,8 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arOther);
-    const char* pData;
-};
 
 struct BSTObjectArenaScrapAlloc
 {

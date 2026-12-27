@@ -1,11 +1,12 @@
 // src/f4staging/f4blk_1427d0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1427db010
 namespace f4m_1427db010 {
-class BSFixedString;
 class BSTriShape;
 class NiColorA;
 class NiObjectNET;
@@ -21,13 +22,6 @@ extern class BSTriShape *FUN_141d26960(
     class NiColorA *apLandscapeData1, class NiColorA *apLandscapeData2,
     float *apEyeData, bool aGeneratePositionData);
 extern void FUN_141b97820(NiObjectNET *self, class BSFixedString &&amName);
-class BSFixedString {
-  const char *data;
-
-public:
-  BSFixedString(const char *);
-  ~BSFixedString();
-};
 class NiObjectNET {};
 class BSTriShape : public NiObjectNET {};
 class NiPoint3 {

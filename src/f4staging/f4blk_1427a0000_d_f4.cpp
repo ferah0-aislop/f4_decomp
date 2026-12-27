@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1427a0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427ad130
 namespace f4m_1427ad130 {
@@ -494,14 +496,6 @@ inline void* HeapAllocate(uint64_t size)
     return ((MemoryManager*)DAT_1438cc980)->Allocate(size, 0, false);
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class QueryJob_FUN_1427b3990
 {

@@ -1,20 +1,14 @@
 // src/f4staging/f4blk_140190000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1401961c0
 namespace f4m_1401961c0 {
-class BSFixedString
-{
-public:
-    BSFixedString(BSFixedString&& amOther);
-    ~BSFixedString();
-
-    struct BSStringPoolEntry* pData;
-};
 
 class NiNode;
 
@@ -249,12 +243,6 @@ template void ModelCollection::Add(ModelCollection::HandleType&&, bool, BSFixedS
 
 // @f4 0x140196e80
 namespace f4m_140196e80 {
-class BSFixedString {
-public:
-    void* pData;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 class NiNode;
 namespace BSModelDB {

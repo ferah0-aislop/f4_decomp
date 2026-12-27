@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1400a0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include "BSTSmallArrayHeapAllocator_8.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400a4090
 namespace f4m_1400a4090 {
@@ -582,14 +584,6 @@ namespace f4m_1400a4ed0 {
 // BSTArray<BSFixedString, BSTArrayHeapAllocator>::CopyTo<BSFixedString, BSTObjectArenaScrapAlloc, 32>
 // (Shared/ExtraData/ExtraDataList.cpp): empties the destination arena, then appends this array's strings to it.
 
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc

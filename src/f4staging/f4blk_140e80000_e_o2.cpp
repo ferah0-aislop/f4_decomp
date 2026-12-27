@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140e80000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140e8e0b0
 namespace f4m_140e8e0b0 {
@@ -88,11 +90,6 @@ void FUN_140e8e0b0(EventSinkLists* source, void* sink)
 
 // @f4 0x140e8e280
 namespace f4m_140e8e280 {
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 struct SubgraphIdentifier { size_t identifier; };
 struct SubGraphIdleRootData {
@@ -240,14 +237,8 @@ EntryIterator EntryArray_140e8e4a0::FUN_140e8e4a0(const EntryIterator& a_where)
 
 // @f4 0x140e8e530
 namespace f4m_140e8e530 {
-class BSFixedString;
 extern void FUN_141b41e60(BSFixedString*);
 
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString() { FUN_141b41e60(this); }
-};
 
 struct SubgraphIdentifier { size_t identifier; };
 struct SubGraphIdleRootData {

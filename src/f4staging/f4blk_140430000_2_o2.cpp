@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140432170
 namespace f4m_140432170 {
@@ -232,14 +233,6 @@ public:
     bool bPredestroyed;
 };
 
-class BSFixedString
-{
-public:
-    const char* QString() const;  // src: PC_PDB_2019 0x141b41fe0
-
-private:
-    const char* data;
-};
 
 class NiTextKeyExtraData;
 class NiControllerManager;

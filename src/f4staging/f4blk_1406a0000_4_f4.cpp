@@ -7,6 +7,7 @@
 #include <new>
 #include <string.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406a4750
 namespace f4m_1406a4750 {
@@ -580,16 +581,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    BSFixedString& operator=(const BSFixedString& other);
-    ~BSFixedString();
-
-    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
-
-    BSStringPool::Entry* pData;
-};
 
 
 struct BSTScatterTableDefaultKVStorage {

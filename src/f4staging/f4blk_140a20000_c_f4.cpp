@@ -1,28 +1,20 @@
 // src/f4staging/f4blk_140a20000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140a2c400
 namespace f4m_140a2c400 {
 // BSTOptional<HUDEnemyHealthDisplayData> copy constructor.  src: PDB 1.10.155
 
-struct BSFixedString;  // src: PDB 1.10.155
 
 void FUN_141b41d70(BSFixedString* self, const BSFixedString* rhs);
 
-struct BSFixedString
-{
-    void* pData;
-
-    BSFixedString(const BSFixedString& arRHS)
-    {
-        FUN_141b41d70(this, &arRHS);
-    }
-};
 
 struct HUDEnemyHealthDisplayData  // src: PDB 1.10.155
 {
@@ -185,13 +177,7 @@ class HUDEnemyHealthDisplayEvent;
 template <class Event>
 struct BSTValueEventValue;
 // A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
 
-    void* data;
-};
 
 // The value of HUDEnemyHealthDisplayEvent: a string, two 32-bit values and three bytes.  src: modding community
 // (Buffout 4 PDB, name); layout src: reasoned (copied as a BSFixedString, two dwords and three bytes)

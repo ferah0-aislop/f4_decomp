@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141370000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <functional>
 #include <utility>
+#include "BSFixedString.h"
 
 // @f4 0x141378650
 namespace f4m_141378650 {
@@ -147,18 +149,6 @@ bool RefEventArgumentLambda::operator()(BSScrapArray<BSScript::Variable>& arArgs
 
 // @f4 0x1413789b0
 namespace f4m_1413789b0 {
-class BSFixedString
-{
-public:
-	BSFixedString();
-	~BSFixedString();
-	BSFixedString& operator=(const char* apString);
-
-	unsigned int QLength() const;
-	const char* QString() const;
-
-	const char* pData;
-};
 
 class FixedLengthMemoryManagementPol;
 

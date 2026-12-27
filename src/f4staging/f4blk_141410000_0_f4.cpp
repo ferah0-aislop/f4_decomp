@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141410580
 namespace f4m_141410580 {
@@ -250,14 +251,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BSIntrusiveRefCounted
 {
@@ -536,11 +529,7 @@ class FormOrInventoryObj;
 }
 
 // A pooled string handle.
-class BSFixedString
-{
-public:
-    const void* data;
-};
+
 
 struct BSTSmartPointerIntrusiveRefCount;
 

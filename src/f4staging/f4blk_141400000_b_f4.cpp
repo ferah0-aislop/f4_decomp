@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141400000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x14140b360
 namespace f4m_14140b360 {
@@ -86,14 +88,6 @@ public:
 class TESBoundObject;
 class TESObjectCELL;
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 
 // src: PC_PDB_2019 (TESForm)
@@ -728,15 +722,6 @@ Actor* mem_ObjectReference_PlaceActorAtMe(BSScript::IVirtualMachine* apVM, unsig
 
 // @f4 0x14140b960
 namespace f4m_14140b960 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 namespace BSScript
 {

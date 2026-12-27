@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1410cf900
 namespace f4m_1410cf900 {
@@ -290,9 +291,6 @@ extern "C" __declspec(thread) CombatBehaviorThread *DAT_146a8c8f0;
 class CombatBehaviorAccessors {
   public:
     static void Fail();
-};
-class BSFixedString {
-    const char *data;
 };
 extern "C" BSFixedString DAT_1458d52b8;
 class BGSAction;

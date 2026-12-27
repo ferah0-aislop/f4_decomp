@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140a50000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140a5f760
 namespace f4m_140a5f760 {
@@ -90,22 +92,7 @@ public:
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { FUN_141b42770(other); }
-    ~BSFixedStringCS() { FUN_141b427e0(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return FUN_141b42850(other); }
 
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& FUN_141b42850(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void FUN_141b42770(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void FUN_141b427e0();
-
-    void* data;
-};
 
 // The value of HUDEnemyHealthDisplayEvent: a string, two floats and three bytes.  src: modding community (Buffout 4
 // PDB, name); layout src: reasoned (copied as a BSFixedString, two floats and three bytes)

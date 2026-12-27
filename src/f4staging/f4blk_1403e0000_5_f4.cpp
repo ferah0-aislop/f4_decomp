@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1403e5290
 namespace f4m_1403e5290 {
@@ -29,11 +30,6 @@ inline MemoryManager& GetMemoryManager()
     return DAT_1438cc980;
 }
 
-class BSFixedString
-{
-public:
-    const char* pString;
-};
 
 extern const BSFixedString DAT_1459d6e30;   // the extra data's name
 

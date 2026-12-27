@@ -8,6 +8,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c9a000
 namespace f4m_141c9a000 {
@@ -828,9 +829,7 @@ void FUN_141c9ae90(void* p1, void* p2, void* p3, char p4, char p5, int p6, char 
 // @f4 0x141c9aef0
 namespace f4m_141c9aef0 {
 // Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
+
 
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {

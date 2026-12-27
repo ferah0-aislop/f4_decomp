@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140be10d0
 namespace f4m_140be10d0 {
@@ -1425,11 +1426,6 @@ public:
 };
 
 
-class BSFixedString {
-public:
-    unsigned QLength() const throw();
-    const char* data;
-};
 
 class VatsEffectTarget {
 public:

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140d43170
 namespace f4m_140d43170 {
@@ -302,9 +303,6 @@ uint32_t ValueArray::FUN_140d437c0(Visitor* visitor)
 
 // @f4 0x140d43840
 namespace f4m_140d43840 {
-struct BSFixedString {
-    void* data;
-};
 
 const char* FUN_141b41fe0(BSFixedString** str);
 void FUN_14011d180(const char* text);

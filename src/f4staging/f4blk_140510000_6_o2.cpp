@@ -5,6 +5,7 @@
 #include <functional>
 #include <string.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140516360
 namespace f4m_140516360 {
@@ -16,10 +17,6 @@ class ExtraDataList;
 class BSExtraData;
 BSExtraData* GetOutfitItemExtraData(const ExtraDataList*);
 
-class BSFixedString {
-public:
-    const char* QString() const;
-};
 
 class DynamicMemoryManagementPol;
 template <class Char, int Size, class Policy> class BSStringT {

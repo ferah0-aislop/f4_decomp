@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1412a0000_a_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1412aa4c0
@@ -133,10 +134,6 @@ Scaleform::GFx::Event* GFxConvertHandler::GetGFxKeyboardEvent(unsigned int aKeyC
 
 // @f4 0x1412aa7d0
 namespace f4m_1412aa7d0 {
-struct BSFixedString
-{
-    const char* text;
-};
 
 struct ButtonEvent
 {
@@ -207,11 +204,11 @@ void CameraZoomHandler::HandleEvent(const ButtonEvent* apEvent)
         }
 
         const BSFixedString* name = apEvent->vf10();
-        if (name->text != DAT_145a673a0.text)
+        if (name->pData != DAT_145a673a0.pData)
         {
             const BSFixedString& zoomOut = FUN_140b3ba40();
             name = apEvent->vf10();
-            if (name->text != zoomOut.text)
+            if (name->pData != zoomOut.pData)
                 return;
         }
 

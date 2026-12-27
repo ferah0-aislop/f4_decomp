@@ -1,18 +1,14 @@
 // src/f4staging/f4blk_140e00000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e04190
 namespace f4m_140e04190 {
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString() throw();
-  ~BSFixedString() throw();
-};
 class TESIdleForm;
 class BGSAction;
 class TESObjectREFR;
@@ -195,14 +191,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer { T* object; };
 namespace BSStringPool { struct Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* entry;
-};
 
 class ActionInput {
 public:
@@ -316,7 +304,6 @@ bool Actor::ExitCover()
 // @f4 0x140e04fb0
 namespace f4m_140e04fb0 {
 class BGSAction;
-class BSFixedString {public:const char* data;BSFixedString();~BSFixedString();};
 class ActionInput {
 public:
  enum ACTIONPRIORITY {kNormal=2};

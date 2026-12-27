@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141013370
 namespace f4m_141013370 {
@@ -52,11 +53,6 @@ public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arspPointer);
 };
 
-class BSFixedString
-{
-public:
-    const char* pData;
-};
 
 class IAnimationGraphManagerHolder
 {

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1412e0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1412e91b0
 namespace f4m_1412e91b0 {
@@ -283,13 +285,7 @@ int32_t FUN_1412e9470(ErrorObject* self, ErrorArgument* argument)
 // @f4 0x1412e9560
 namespace f4m_1412e9560 {
 // src: modding community (shared symbol map)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
 
-    const char* data;
-};
 
 struct Source_1412e9560
 {

@@ -3,15 +3,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140bc70c0
 namespace f4m_140bc70c0 {
 // src: PC_PDB_2019 0x140bc70c0
 
-class BSFixedString {
-public:
-    const char* data;
-};
 
 class ScaleformValue {
 public:
@@ -167,7 +164,7 @@ TerminalMenu::~TerminalMenu()
     DAT_145a68c38 = 0;
 
     Renderer* renderer = FUN_140ae5ca0(this->menuName);
-    if (renderer && this->menuName.data == FUN_14204c570().data) {
+    if (renderer && this->menuName.pData == FUN_14204c570().pData) {
         FUN_140ae5ad0(renderer);
     } else {
         const BSFixedString& overrideName = FUN_14204c5d0();

@@ -5,6 +5,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141250390
 namespace f4m_141250390 {
@@ -200,13 +201,6 @@ class NiAVObject : public NiRefObject
 
 class NiNode;
 
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-
-    const char* pString;   // name is a guess
-};
 
 class BSUtilities
 {

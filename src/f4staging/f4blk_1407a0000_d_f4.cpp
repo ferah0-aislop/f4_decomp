@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1407a0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x1407ad1e0
 namespace f4m_1407ad1e0 {
@@ -153,17 +155,6 @@ namespace f4m_1407ad370 {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString();
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class BGSTerrainNode;
 class BGSDistantObjectBlock;
@@ -796,11 +787,6 @@ NiTexture* BGSBtoDB::DBTraits::ArgsType::QSpecular() const
 // @f4 0x1407adf00
 namespace f4m_1407adf00 {
 class BGSDistantObjectBlock;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BGSBtoDB { struct DBTraits { struct ArgsType { uint8_t unk00[0x28]; ~ArgsType(); }; }; }
 
@@ -907,11 +893,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequest(
 // @f4 0x1407adfc0
 namespace f4m_1407adfc0 {
 class BGSDistantObjectBlock;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BGSBtoDB { struct DBTraits { struct ArgsType { uint8_t unk00[0x28]; ~ArgsType(); }; }; }
 

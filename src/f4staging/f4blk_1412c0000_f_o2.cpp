@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1412c0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412cf070
 namespace f4m_1412cf070 {
@@ -274,13 +276,6 @@ void* FUN_1412cf7b0(CachedErrorMessageImpl* object, void* lambda)
 
 // @f4 0x1412cf830
 namespace f4m_1412cf830 {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct FUN_1412cf830
 {
@@ -300,13 +295,6 @@ FUN_1412cf830::FUN_1412cf830(const FUN_1412cf830& aOther) :
 
 // @f4 0x1412cf870
 namespace f4m_1412cf870 {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct FUN_1412cf870
 {
@@ -351,13 +339,6 @@ char* FUN_1412cf8d0(char* p0, char* p1)
 
 // @f4 0x1412cf930
 namespace f4m_1412cf930 {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct FUN_1412cf930
 {
@@ -624,13 +605,7 @@ RefPtr_1412cfb60* FUN_1412cfb60(RefPtr_1412cfb60* self, const RefPtr_1412cfb60* 
 // @f4 0x1412cfc70
 namespace f4m_1412cfc70 {
 // The engine's pooled string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
 
-    const char* data;
-};
 
 class GameScript
 {

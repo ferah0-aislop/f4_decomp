@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402a5030
 namespace f4m_1402a5030 {
@@ -1029,9 +1030,7 @@ extern "C" void* FUN_1402a5f70(Obj_1402a5f70* self, void* arg)
 // @f4 0x1402a5fb0
 namespace f4m_1402a5fb0 {
 // Forward declarations for types not in shared headers
-struct BSFixedString {
-    void *StringData;
-};
+
 
 struct TESCondition;
 

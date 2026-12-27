@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1420f0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -7,6 +8,7 @@
 #include <memory>
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1420f0040
 namespace f4m_1420f0040 {
@@ -125,14 +127,6 @@ void Class::toString(ASString& result) {
 namespace f4m_1420f0290 {
 namespace BSStringPool { class Entry; }
 
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS& operator=(const BSFixedStringCS&);
-    const char* QString() const;
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace Scaleform {
 class RefCountImplCore

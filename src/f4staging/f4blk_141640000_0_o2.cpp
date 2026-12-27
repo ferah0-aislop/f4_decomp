@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141640000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141640030
 namespace f4m_141640030 {
@@ -48,11 +50,7 @@ void FUN_141640070(ChainTarget* target, void* payload, void* key, void** link)
 // @f4 0x1416400d0
 namespace f4m_1416400d0 {
 // src: PC_PDB_2019 0x1416400d0
-class BSFixedString
-{
-public:
-	void* pData;
-};
+
 
 namespace BShkbUtils
 {
@@ -363,13 +361,6 @@ void ScrapArr_1416405c0::DestructItems(uint32_t idx, uint32_t count) {
 
 // @f4 0x141640610
 namespace f4m_141640610 {
-// A pooled string.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct NamedValue {
     BSFixedString name;

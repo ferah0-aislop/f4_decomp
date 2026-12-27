@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c29010
 namespace f4m_140c29010 {
@@ -498,10 +499,6 @@ struct BSStringPool {
 	struct Entry;
 };
 
-class BSFixedString {
-public:
-	BSStringPool::Entry* pData;
-};
 
 template <class T, int N>
 class DynamicMemoryManagementPol {};

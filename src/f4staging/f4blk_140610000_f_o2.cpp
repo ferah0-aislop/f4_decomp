@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140610000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <string.h>
 #include "BSFixedString.h"
@@ -368,7 +369,6 @@ extern char DAT_1438cc980[];
 extern void FUN_141b0f450(char *, unsigned *);
 extern void FUN_141b0f2e0(MemoryManager *, void *, bool);
 
-class BSFixedStringCS { public: const char *data; ~BSFixedStringCS(); };
 class BGSLocalizedString : public BSFixedStringCS {};
 struct TOPIC_INFO_SCENEDATA { unsigned scene, phase; };
 struct TOPIC_INFO_QUESTSTAGEDATA { unsigned quest, stage; };

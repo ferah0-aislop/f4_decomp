@@ -1,4 +1,5 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -13,6 +14,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140003110
 inline void operator delete(void* apPtr)
@@ -66,7 +68,6 @@ class BSAnimationGraphManager;
 struct BSAnimationUpdateData;
 enum BSEventNotifyControl;
 class BSFaceGenNiNode;
-class BSFixedString;
 class BShkbAnimationGraph;
 class BipedAnim;
 class DialogueResponse;
@@ -393,15 +394,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141b41ca0, 0x141b41e60; src: PDB 1.10.155 (member). A private copy of the kit's
-// BSFixedString (flag-only): the kit header declares no constructor or destructor.
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted

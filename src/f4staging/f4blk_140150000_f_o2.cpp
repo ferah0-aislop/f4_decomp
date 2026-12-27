@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140150000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -1073,12 +1074,7 @@ namespace f4m_14015fd60 {
 
 // A pooled string handle: one machine word, released through the shared five-byte destructor
 // thunk. The type is not in include/ yet (Q5).
-struct BSFixedString
-{
-    ~BSFixedString();
 
-    const char* text; // +0x00
-};
 
 // A vtable, insofar as this function knows about one: it only ever stores the address of one.
 struct Vftable

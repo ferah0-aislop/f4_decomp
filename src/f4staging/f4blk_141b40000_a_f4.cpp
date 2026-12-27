@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141b40000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b4a560
 namespace f4m_141b4a560 {
@@ -122,10 +124,6 @@ __forceinline MemoryManager &heap() {
 
 __forceinline void Free(void *memory) { heap().Deallocate(memory, false); }
 
-struct BSFixedString {
-  ~BSFixedString();
-  const char *data;
-};
 struct LockedHandle {
   char state[0x58];
   volatile bool bRunning;

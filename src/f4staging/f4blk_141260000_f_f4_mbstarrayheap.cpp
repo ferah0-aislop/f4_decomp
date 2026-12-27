@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141260000_f_f4_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -9,6 +11,7 @@
 #include "TESForm.h"
 #include <new>
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x14126f6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -40,16 +43,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class BSFixedString and its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // The symbol information lists no equality operator for this class; the comparison the game
 // makes is on the interned entry pointers, written here as a free inline operator.
@@ -58,15 +51,6 @@ inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
     return aLhs.pData == aRhs.pData;
 }
 
-// src: PDB 1.10.155 (class BSFixedStringCS and its member)
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS();
-    ~BSFixedStringCS();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace InterfaceStrings
 {

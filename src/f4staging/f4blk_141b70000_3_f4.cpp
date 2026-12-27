@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141b70000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141b73300
 namespace f4m_141b73300 {
@@ -76,12 +78,7 @@ namespace BSContainer {
 }
 
 // src: PC_PDB_2019 (class and member names)
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    const char* pData;
-};
 
 namespace BSResource {
     class SDirectory2 {
@@ -129,13 +126,6 @@ template BSContainer::ForEachResult BSTArray<BSResource::SDirectory2::Cursor*, B
 
 // @f4 0x141b736b0
 namespace f4m_141b736b0 {
-// The engine's pooled string handle.  src: PC_PDB_2019 BSFixedString, f4decomp_symbols.json (its constructor)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c4a948[];
@@ -1181,13 +1171,6 @@ void FUN_141b736b0(const char* apNameTextList, const Unknown141b736b0AddName& ar
 
 // @f4 0x141b73810
 namespace f4m_141b73810 {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* pData;
-};
 
 struct BSTSetKeyValuePolicy;
 
@@ -1302,12 +1285,6 @@ template void TraverseNameTextList<NameCollectorFunctor>(const char*, const Name
 
 // @f4 0x141b73ff0
 namespace f4m_141b73ff0 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 namespace BSResource {
     class __declspec(novtable) Stream {

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141370000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include <type_traits>
 #include <windows.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413730b0
 namespace f4m_1413730b0 {
@@ -355,13 +357,6 @@ enum ForEachResult {
 };
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class BSStorage;
 
@@ -573,11 +568,6 @@ void GameVM::LoadGame(const BSStorage& aStorage) {
 
 // @f4 0x141373e80
 namespace f4m_141373e80 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* data;
-};
 
 struct CachedString_FUN_141b41ca0 {
     CachedString_FUN_141b41ca0();
@@ -727,14 +717,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141b41ca0
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-private:
-    const char* data;
-};
 
 namespace BSScript {
 

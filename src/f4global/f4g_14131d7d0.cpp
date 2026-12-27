@@ -1,7 +1,9 @@
 // src: PC_PDB_2019 0x14131d7d0
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // Converts a merged bound script's saved property values into script variables for a game object.
 
@@ -32,13 +34,7 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-    void* pData;
-};
 
 // src: PC_PDB_2019 (class name)
 class ScrapHeap {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140f36190
 namespace f4m_140f36190 {
@@ -62,11 +63,7 @@ void FUN_140f361f0(ElementArray* object, uint32_t index, uint32_t count, void* a
 // @f4 0x140f36250
 namespace f4m_140f36250 {
 // An interned, reference-counted string; the object is one pointer to the string pool entry.  src: CommonLibF4
-class BSFixedString
-{
-public:
-    const void* _data;
-};
+
 
 // The callee: BSFixedString's copy constructor (keeps the shared string pool entry alive).  src: PDB 1.10.155
 void FUN_141b41d70(BSFixedString* pThis, const BSFixedString* aOther);

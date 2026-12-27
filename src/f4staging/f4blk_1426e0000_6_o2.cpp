@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1426e0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1426e62a0
 namespace f4m_1426e62a0 {
@@ -364,7 +366,6 @@ bool ScatterTable_1426e69f0::ConditionalRemoveAt(ScatterEntry_1426e69f0* entries
 // @f4 0x1426e6b80
 namespace f4m_1426e6b80 {
 struct BSTSmartPointerIntrusiveRefCount {};
-class BSFixedString { public: ~BSFixedString() throw(); void* data; };
 class BSScrapArrayAllocator { public: void* allocator; void* data; uint64_t capacity; };
 namespace BSScript { class BoundScript; }
 

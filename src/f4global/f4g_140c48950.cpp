@@ -1,16 +1,8 @@
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 
-class BSFixedStringCS {
-public:
-  BSFixedStringCS();
-  BSFixedStringCS(const char *);
-  BSFixedStringCS(const BSFixedStringCS &);
-  ~BSFixedStringCS();
-  BSFixedStringCS &operator=(BSFixedStringCS &&);
-  BSStringPool::Entry *pData;
-};
 bool operator==(const BSFixedStringCS &, const char *);
 bool operator!=(const BSFixedStringCS &, const char *);
 

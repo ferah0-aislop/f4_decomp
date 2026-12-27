@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1400fb360
 namespace f4m_1400fb360 {
@@ -16,12 +17,6 @@ struct MemoryContextTracker
     uint32_t uiSavedContext;
 };
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    void* pData;
-};
 
 namespace InterfaceStrings
 {

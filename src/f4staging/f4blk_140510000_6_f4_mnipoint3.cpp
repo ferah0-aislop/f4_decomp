@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x1405165f0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -18,14 +19,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// Private copy (the kit header does not declare QString yet).
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSContainer
 {

@@ -1,16 +1,11 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x141c196a0
 // NiControllerSequence::IDTag's vector deleting destructor: walk the tag array backwards,
 // destroy every tag's five strings, then hand the block back to the memory manager.
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* m_pcStr;              // +0x00
-};
 
 class MemoryManager
 {

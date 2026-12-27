@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406e6070
 namespace f4m_1406e6070 {
@@ -12,11 +13,7 @@ class PathingRequest;
 class BSTSmartPointerIntrusiveRefCount;
 
 // src: PC_PDB_2019 0x141b41fe0
-class BSFixedString
-{
-public:
-    const char* QString() const;
-};
+
 
 // src: RTTI
 class BGSSaveGameBuffer

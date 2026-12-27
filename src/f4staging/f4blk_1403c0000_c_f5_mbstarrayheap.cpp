@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403c0000_c_f5_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiExtraData.h"
@@ -152,14 +153,7 @@ protected:
 };
 
 // src: PDB 1.10.155 (member, the constructor with its parameter, the destructor)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apData);
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (members, the destructor, GetSize, GetAt and its parameter)
 template <class T, class TInterface>

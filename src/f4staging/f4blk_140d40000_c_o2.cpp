@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x140d4c030
 namespace f4m_140d4c030 {
@@ -537,12 +538,6 @@ template void BSTArray<BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrus
 
 // @f4 0x140d4cd60
 namespace f4m_140d4cd60 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
 
 void FUN_141b41e60(BSFixedString* item);
 
@@ -577,12 +572,6 @@ void BSFixedStringArray::FUN_140d4cd60(uint32_t first, uint32_t count)
 
 // @f4 0x140d4cdb0
 namespace f4m_140d4cdb0 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* handle;
-};
 
 void FUN_141b41e60(BSFixedString* item);
 

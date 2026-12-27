@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "BSFixedString.h"
 
 // @f4 0x141e240e0
 namespace f4m_141e240e0 {
@@ -30,12 +31,6 @@ void DecommitRegionTail(int /* managerState */, uint64_t* state) {
 namespace f4m_141e24150 {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* address, size_t size, uint32_t type, uint32_t protect);
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* data;
-};
 
 extern BSFixedString DAT_146577398;     // AllocNameC
 

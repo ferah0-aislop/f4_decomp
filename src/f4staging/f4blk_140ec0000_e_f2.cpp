@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <string.h>
 #include <math.h>
+#include "BSFixedString.h"
 
 // @f4 0x140ecefb0
 namespace f4m_140ecefb0 {
@@ -15,13 +16,6 @@ extern SettingT<INISettingCollection> fPipboyEffectColorSaturationMesh;
 extern SettingT<INISettingCollection> strPipboyScreenGlowEffect;
 
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* data;
-};
 
 class BSShaderMaterial
 {

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140260000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <windows.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1402695a0
 namespace f4m_1402695a0 {
@@ -483,13 +485,7 @@ void NVFlex_SpawnCreatureEventArray::FUN_140269f90()
 // @f4 0x140269fd0
 namespace f4m_140269fd0 {
 // The engine's pooled string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
 
-    const char* data;
-};
 
 class NVFlex
 {

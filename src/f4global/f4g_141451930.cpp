@@ -1,13 +1,8 @@
 // latentST_Utility_CallGlobalFunction (BGSUtilityBindings.cpp); std::function is written out as stand-ins.
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& arOther);
-	~BSFixedString();
-	void* pData;
-};
+#include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
 

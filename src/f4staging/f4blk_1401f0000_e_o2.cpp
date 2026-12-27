@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiTransform.h"
 #include "hkPlanarPrelude.h"
+#include "BSFixedString.h"
 
 // @f4 0x1401fe310
 namespace f4m_1401fe310 {
@@ -456,11 +457,6 @@ void __fastcall FUN_1401fec30(const NiTransform* arCurTransf,
 namespace f4m_1401fec90 {
 // FUN_ placeholder not needed: real name is in an anonymous namespace.
 class BSStringPoolEntry;
-class BSFixedString {
-public:
-    const char* QString() const;
-    char* pData;
-};
 extern const char DAT_142c639c8[];
 extern const char DAT_142c639c0[];
 const char* BSstristr(const char* a, const char* b);

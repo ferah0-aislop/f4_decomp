@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1412d0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412d20a0
 namespace f4m_1412d20a0 {
@@ -104,7 +106,6 @@ void FUN_1412d21f0(char* arg0)
 
 // @f4 0x1412d2230
 namespace f4m_1412d2230 {
-struct BSFixedString { ~BSFixedString(); void* data; };
 struct KeyedString_1412d2230 { void* key; BSFixedString value; };
 struct KeyedStringArray_1412d2230 { KeyedString_1412d2230* data; void DestroyRange(uint32_t index, uint32_t count); };
 void KeyedStringArray_1412d2230::DestroyRange(uint32_t index, uint32_t count) { KeyedString_1412d2230* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~KeyedString_1412d2230(); }

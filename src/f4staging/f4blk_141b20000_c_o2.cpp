@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141b20000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b2c000
 namespace f4m_141b2c000 {
@@ -460,10 +462,6 @@ extern "C" void FUN_141b2c9f0(Cls_141b2c9f0* self)
 
 // @f4 0x141b2cb40
 namespace f4m_141b2cb40 {
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 struct InputEvent
 {
@@ -486,12 +484,7 @@ void FUN_141b2cb40(DerivedEvent* event)
 // @f4 0x141b2cb80
 namespace f4m_141b2cb80 {
 // The engine's fixed string; only its destructor is used here.  src: RTTI
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    void* m_data;
-};
 
 // The input event object whose two strings are released.  src: reasoned name
 struct InputEvent {
@@ -517,10 +510,6 @@ void DestroyInputEvent(InputEvent* self)
 
 // @f4 0x141b2cbb0
 namespace f4m_141b2cbb0 {
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 struct InputEvent
 {
@@ -542,10 +531,6 @@ void FUN_141b2cbb0(DerivedEvent* event)
 
 // @f4 0x141b2cbe0
 namespace f4m_141b2cbe0 {
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 struct InputEvent
 {

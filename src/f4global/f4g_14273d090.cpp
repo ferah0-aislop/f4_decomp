@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 extern char DAT_1438cc980[];          // MemoryManager singleton storage
 extern unsigned int DAT_1438cce00;    // MemoryManager init fence
@@ -28,11 +29,6 @@ inline void operator delete(void* p)
 
 namespace BSStringPool { class Entry; }
 
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32
 {

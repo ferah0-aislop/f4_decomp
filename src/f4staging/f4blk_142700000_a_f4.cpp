@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142700000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -271,12 +272,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    void* pData;
-};
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
@@ -555,16 +550,6 @@ void ErrorLogger::PostCachedError(const ICachedErrorMessage& aErrorFunctor, Seve
 
 // @f4 0x14270ac20
 namespace f4m_14270ac20 {
-class BSFixedString {
-  const char *data;
-
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &);
-  const char *QString() const;
-};
 
 struct BSTObjectArenaScrapAllocBase {
   void *heap;

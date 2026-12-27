@@ -1,22 +1,17 @@
 // src/f4staging/f4blk_141c10000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c121f0
 namespace f4m_141c121f0 {
-class BSFixedString {
-public:
-    BSFixedString(const char* pcString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 template <class T>
 class NiPointer {
@@ -271,15 +266,6 @@ struct NiMemObject {
     return manager().Allocate(bytes, 0, false);
   }
   static void operator delete[](void *p) { manager().Deallocate(p, false); }
-};
-class BSFixedString {
-public:
-  const char *data;
-  void FUN_141b41ca0();
-  BSFixedString() { FUN_141b41ca0(); }
-  ~BSFixedString();
-  BSFixedString &FUN_141b41ed0(const BSFixedString &);
-  BSFixedString &operator=(const BSFixedString &s) { return FUN_141b41ed0(s); }
 };
 class NiObject;
 void FUN_141b94ee0(NiObject *);

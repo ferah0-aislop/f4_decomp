@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140af0000_1_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
@@ -216,14 +217,6 @@ namespace f4m_140af17c0 {
 // src: PC_PDB_2019 0x140af17c0 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types)
 
-// src: PC_PDB_2019 0x141b42900 (class BSFixedStringCS and QString); src: PDB 1.10.155 (its member)
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 namespace Scaleform
 {

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140e90000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include <stdint.h>
 #include <time.h>
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140e950a0
 namespace f4m_140e950a0 {
@@ -79,13 +81,6 @@ void *FUN_140e950f0(RegisterObject *self, void *creator)
 
 // @f4 0x140e95140
 namespace f4m_140e95140 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorCopyGraphVariableChannel;
@@ -129,13 +124,6 @@ template BSTAnimationGraphDataChannel<Actor, int, ActorCopyGraphVariableChannel>
 
 // @f4 0x140e951a0
 namespace f4m_140e951a0 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorCopyGraphVariableChannel;

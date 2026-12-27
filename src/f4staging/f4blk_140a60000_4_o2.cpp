@@ -4,6 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a64330
 namespace f4m_140a64330 {
@@ -789,10 +790,7 @@ private:
 };
 
 // src: Event payload types from the value setter signatures and model layout.
-class BSFixedString
-{
-    const char* text;
-};
+
 
 namespace nsHUDTypes
 {

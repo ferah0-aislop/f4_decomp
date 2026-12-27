@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -6,6 +7,7 @@
 #include "TESForm.h"
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x1401c4150 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -58,16 +60,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 0x141b41ca0, 0x141b41e60, 0x141b41fe0; src: PDB 1.10.155 (its member and QString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted

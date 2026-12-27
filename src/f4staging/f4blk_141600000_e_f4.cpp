@@ -8,6 +8,7 @@
 #include <new>
 #include "BSReadWriteLock.h"
 #include "BSTEventSource.h"
+#include "BSFixedString.h"
 
 // @f4 0x14160e050
 namespace f4m_14160e050 {
@@ -17,12 +18,6 @@ struct _FILETIME
     unsigned long dwHighDateTime;
 };
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    void* pData;   // name is a guess
-};
 
 namespace BSStringUtilities
 {

@@ -1,17 +1,15 @@
 // src/f4staging/f4blk_140670000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1406725e0
 namespace f4m_1406725e0 {
 // A pooled, case-insensitive string handle.  src: modding community
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
+
 
 void FUN_141b10fc0(BSTArrayBase* base);
 void FUN_141b11250(BSTArrayHeapAllocator* allocator);

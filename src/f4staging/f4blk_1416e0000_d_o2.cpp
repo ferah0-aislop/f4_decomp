@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1416e0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
 #include <new>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1416ed000
 namespace f4m_1416ed000 {
@@ -376,12 +378,7 @@ Object_1416ed770* FUN_1416ed770(Object_1416ed770* object, void* source)
 // @f4 0x1416ed7a0
 namespace f4m_1416ed7a0 {
 // A shared, interned game string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
 
-    void* data;
-};
 
 namespace AnimationSpeedInformationTypes {
 // Two flags: not applied yet, enabled.  src: reasoned (stored as one 16-bit 0x100)

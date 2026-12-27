@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14162e070
 namespace f4m_14162e070 {
@@ -373,11 +374,7 @@ namespace f4m_14162e6f0 {
 
 // Private stand-ins until include/ has these types (Q5).
 // An interned string: the pool entry it names.  src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    const void* pData;   // 0x00
-};
+
 
 // A four-float vector: one SSE register.  src: PC_PDB_2019
 class hkVector4f
@@ -617,10 +614,6 @@ namespace BShkbUtils {
     hkbVariableValueSet* GetCurrentVariableSetFromGraph(hkbBehaviorGraph* apGraph);
 }
 
-class BSFixedString {
-public:
-    const void* pData;
-};
 
 // Name to variable index scatter table.
 struct VariableIndexTable {

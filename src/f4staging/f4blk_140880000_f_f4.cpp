@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14088f6e0
 namespace f4m_14088f6e0 {
@@ -195,7 +196,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
@@ -286,7 +286,6 @@ struct CombatBehaviorThread
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
-class BSFixedString { public: const char* pData; };
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
 class TESObject : public TESForm

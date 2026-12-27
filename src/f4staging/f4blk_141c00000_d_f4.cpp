@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141c00000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
 #include <string.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c0d120
 namespace f4m_141c0d120 {
@@ -812,13 +814,6 @@ bool NiControllerManager::AddSequence(NiControllerSequence* pkSequence, const BS
 
 // @f4 0x141c0d690
 namespace f4m_141c0d690 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    void* pData;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);

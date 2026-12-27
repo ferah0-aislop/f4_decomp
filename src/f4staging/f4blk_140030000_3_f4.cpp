@@ -1,19 +1,15 @@
 // src/f4staging/f4blk_140030000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1400330c0
 namespace f4m_1400330c0 {
 // src: PC_PDB_2019 0x1400330c0
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arSource);
-
-    void* pData;
-};
 
 struct BSTObjectArenaScrapAlloc {
     void* Allocate(unsigned int auiSize) const;
@@ -289,7 +285,6 @@ public:
     enum Role : int;
 };
 class BGSKeyword;
-class BSFixedString;
 struct SubgraphIdentifier;
 template<class T> class BSScrapArray;
 template<class T, unsigned N> class BSTSmallArray;
@@ -312,11 +307,6 @@ struct SubgraphIdentifier {
     SubgraphIdentifier() { FUN_1414a5bd0(this); }
 };
 
-class BSFixedString {
-    const char* data;
-public:
-    BSFixedString(const BSFixedString& other) { FUN_141b41d70(this, other); }
-};
 
 template<unsigned N>
 class BSTSmallArrayHeapAllocator {

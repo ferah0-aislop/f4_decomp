@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141d60000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -17,17 +18,8 @@ namespace f4m_141d68130 {
 // Takes a name unless it is null, empty or "0": hands the name and an empty BSFixedString to FUN_141d6a670, which
 // fills and applies it. Real name unknown.
 
-class BSFixedString;
 void FUN_141b41ca0(BSFixedString* string) throw();   // BSFixedString()
 
-class BSFixedString
-{
-public:
-    BSFixedString() { FUN_141b41ca0(this); }
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct NameRequest
 {

@@ -82,13 +82,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 extern const char DAT_142d0bf80[];     // "ValueNode - %s"
 
 // src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string) throw();
 
-    const char* data;
-};
 
 // A temporary BSFixedString; the destructor is FUN_141b41e60.
 class BSFixedString_FUN_141b41e60;

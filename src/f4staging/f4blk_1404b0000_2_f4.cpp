@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1404b0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404b23c0
 namespace f4m_1404b23c0 {
@@ -102,14 +104,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (BSFixedString, reduced)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;   // 00
-};
 
 // src: PC_PDB_2019 (BaseFormComponent: slot 3 is ClearDataComponent)
 class BaseFormComponent
@@ -241,14 +235,6 @@ BGSMaterialType::~BGSMaterialType()
 
 // @f4 0x1404b2fa0
 namespace f4m_1404b2fa0 {
-// An interned string handle.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 void FUN_141b41fc0(BSFixedString* destination, const BSFixedString& source);
 

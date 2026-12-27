@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141338b00
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -14,14 +15,6 @@ namespace f4m_141338b00 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSStorageDefs
 {

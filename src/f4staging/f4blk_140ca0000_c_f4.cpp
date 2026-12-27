@@ -1,8 +1,11 @@
 // src/f4staging/f4blk_140ca0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140cac870
 namespace f4m_140cac870 {
@@ -15,16 +18,6 @@ extern void FUN_141b10fc0(BSTArrayBase *);
 extern void FUN_141b11250(BSTArrayHeapAllocator *);
 extern int FUN_140cb4020(void *, void *);
 
-class BSFixedString {
-public:
-  void *entry;
-  ~BSFixedString();
-};
-class BSFixedStringCS {
-public:
-  void *entry;
-  ~BSFixedStringCS();
-};
 struct Preset {
   BSFixedStringCS name;
   BSFixedString displayName;

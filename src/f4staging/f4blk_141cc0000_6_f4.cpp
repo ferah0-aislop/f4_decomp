@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141cc0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdlib>
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x141cc62b0
 namespace f4m_141cc62b0 {
@@ -14,13 +16,6 @@ namespace f4m_141cc62b0 {
 // BSTIOStream::TIStream<BSIOStreamTraits>::~TIStream() (BSMain/BSIOStream.cpp): releases the traits' name string and
 // then the stream reference (the stream keeps its reference count in the top 20 bits of its flags).
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 
 namespace BSResource
 {
@@ -93,14 +88,6 @@ namespace BSTIOStream
 
 // @f4 0x141cc66d0
 namespace f4m_141cc66d0 {
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* text);
-
-private:
-    const void* entry;
-};
 
 enum FurnitureAnimationFilterTypes : unsigned int
 {
@@ -147,11 +134,6 @@ const BSFixedString& GetFurnitureAnimationFilterName(FurnitureAnimationFilterTyp
 
 // @f4 0x141cc6bf0
 namespace f4m_141cc6bf0 {
-class BSFixedString {
-public:
-    BSFixedString(const char*);
-    const char* data;
-};
 extern unsigned int DAT_1438cce00, DAT_1458d4178;
 extern char DAT_1438cc980[];
 extern BSFixedString DAT_146098d88, DAT_1458d4170;

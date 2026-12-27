@@ -150,11 +150,7 @@ extern const char DAT_143080910[];            // "Array remove count must be an 
 extern unsigned DAT_1458d4178;                // one-time-initialization guard of the shared empty name
 
 // A script string: one handle to a reference-counted character buffer. // src: CommonLibF4
-class BSFixedString
-{
-public:
-	const char* _data;
-};
+
 
 extern BSFixedString DAT_1458d4170;           // the shared empty script string
 
@@ -205,7 +201,7 @@ void FUN_142785250(CachedArrayErrorMessage* apError, BSFixedString* arMessage)
 	{
 		char apOut[1024];
 
-		if (apError->sCachedValue._data == DAT_1458d4170._data)
+		if (apError->sCachedValue.pData == DAT_1458d4170.pData)
 		{
 			FUN_14270ac20(apError->Functor->__this->pStack, DAT_143080910, 2, apOut, 0x400);
 			FUN_141b41e70(&apError->sCachedValue, apOut);
@@ -822,11 +818,7 @@ extern const char DAT_1430801d8[];            // "Arrays cannot be greater than 
 extern unsigned DAT_1458d4178;                // one-time-initialization guard of the shared empty name
 
 // A script string: one handle to a reference-counted character buffer. // src: CommonLibF4
-class BSFixedString
-{
-public:
-	const char* _data;
-};
+
 
 extern BSFixedString DAT_1458d4170;           // the shared empty script string
 
@@ -877,7 +869,7 @@ void FUN_142785ae0(CachedArrayErrorMessage* apError, BSFixedString* arMessage)
 	{
 		char apOut[1024];
 
-		if (apError->sCachedValue._data == DAT_1458d4170._data)
+		if (apError->sCachedValue.pData == DAT_1458d4170.pData)
 		{
 			FUN_14270ac20(apError->Functor->__this->pStack, DAT_1430801d8, 2, apOut, 0x400);
 			FUN_141b41e70(&apError->sCachedValue, apOut);

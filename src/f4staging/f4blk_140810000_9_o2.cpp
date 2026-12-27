@@ -366,9 +366,7 @@ public:
 };
 
 // src: PC_PDB_2019
-class BSFixedString {
-    const char* text;
-};
+
 
 void FUN_141b41e60(BSFixedString* string);
 void FUN_141b10fc0(BSTArrayBase* array);

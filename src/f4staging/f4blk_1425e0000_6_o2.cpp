@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1425e0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #define _VARIADIC_MAX 10
 #include <stdint.h>
@@ -7,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <bitset>
+#include "BSFixedString.h"
 
 // @f4 0x1425e6000
 namespace f4m_1425e6000 {
@@ -170,15 +172,7 @@ public:
 };
 
 // src: PDB 1.10.155
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-private:
-    const void* data;
-};
 
 namespace bnet
 {
@@ -414,11 +408,6 @@ struct Sub_FUN_1425ada40 {
     Sub_FUN_1425ada40(const Sub_FUN_1425ada40& o);
     ~Sub_FUN_1425ada40();
 };
-class BSFixedString {
-public:
-    BSFixedString(BSFixedString&& o);
-    void* pStr;
-};
 namespace BSPlatform {
 enum BNetResult { BNetResult_None };
 class BSAsyncRequestBase {
@@ -456,11 +445,6 @@ struct Sub_FUN_1425ada40 {
     Sub_FUN_1425ada40(const Sub_FUN_1425ada40& o);
     ~Sub_FUN_1425ada40();
 };
-class BSFixedString {
-public:
-    BSFixedString(BSFixedString&& o);
-    void* pStr;
-};
 namespace BSPlatform {
 enum BNetResult { BNetResult_None };
 class BSAsyncRequestBase {
@@ -489,7 +473,7 @@ template class BSAsyncRequest<std::function<void(BNetResult, unsigned __int64, c
 namespace f4m_1425e65b0 {
 // BSPlatform::BSAsyncRequestBase's move constructor: moves the bnet operation proxy and the name, copies the rest.
 // src: the class and constructor names are from the shared map; member names are reasoned.
-class BSFixedString { public: BSFixedString(); BSFixedString(BSFixedString&& other); ~BSFixedString(); const char* data; };
+
 template <class T> inline T&& move_1425e65b0(T& v) { return static_cast<T&&>(v); }
 namespace bnet {
 class AsyncOperationProxy_FUN_1425ada40 {

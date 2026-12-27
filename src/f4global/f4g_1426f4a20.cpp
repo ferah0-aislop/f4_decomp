@@ -1,11 +1,13 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global new over its memory manager.
 inline void* operator new(unsigned __int64 aSize)
@@ -55,19 +57,7 @@ namespace BSStringPool
 
 // src: PDB 1.10.155 (class BSFixedString, its member and QString; the kit's BSFixedString.h is flag-only and
 // declares no member, so this private stand-in carries the PDB's)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // BSFixedString::QEmptyString in the 1.10.155 PDB (src: PC_PDB_2019 for the name BSShaderDataEmptyPath, the shared map's name for
 // it): the function and its function-local static `empty` bind under that name

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1407b0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1407b60e0
 namespace f4m_1407b60e0 {
@@ -310,11 +312,6 @@ Entry_1407b6390* Streamer_1407b6390::PopRequestIfSameOrBetter(uint32_t auiPriori
 // @f4 0x1407b6e60
 namespace f4m_1407b6e60 {
 class BGSDistantTreeBlock;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BGSBttDB { struct DBTraits {}; }
 

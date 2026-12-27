@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140810000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140817500
 namespace f4m_140817500 {
@@ -27,12 +29,7 @@ struct BSTObjectArenaScrapAlignAlloc : public BSTObjectArenaScrapAllocBase {
 };
 
 // The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::~BSFixedString  // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-    void* data;
-};
+
 
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141350000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include <memory>
+#include "BSFixedString.h"
 
 // @f4 0x1413580b0
 namespace f4m_1413580b0 {
@@ -365,11 +367,6 @@ public:
     ScrapHeap* GetThreadScrapHeap();
 };
 
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* apString);
-    void* pData;
-};
 
 namespace BSResource {
     unsigned int QPathSeparator();

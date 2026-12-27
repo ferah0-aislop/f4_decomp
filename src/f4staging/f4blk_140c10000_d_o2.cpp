@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c10000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -601,12 +602,7 @@ L_91:
 // @f4 0x140c1dd90
 namespace f4m_140c1dd90 {
 // A pooled, case-insensitive game string.  src: modding community
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    const char* data;
-};
 
 struct LogValue;
 struct LogEntry {

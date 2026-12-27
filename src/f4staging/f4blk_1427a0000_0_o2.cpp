@@ -10,12 +10,7 @@
 // @f4 0x1427a04a0
 namespace f4m_1427a04a0 {
 // A string from the global string pool: one pointer to its pool entry.
-class BSFixedString {
-public:
-    const char* QString() const;
 
-    void* pData;
-};
 
 // The engine's dynamic array: the allocator's block at +0, the element count at +0x10.
 template <class T, class Allocator>
@@ -511,10 +506,6 @@ void FUN_1427a0d00(HashTable* table, VisitOwner** ownerRef) {
 
 // @f4 0x1427a0e20
 namespace f4m_1427a0e20 {
-// BSFixedString: an interned string, one pointer wide.  src: PDB 1.10.155
-struct BSFixedString {
-    const void* pData;
-};
 
 // An entry in the scatter table.  src: PDB 1.10.155
 struct ScatterEntry {

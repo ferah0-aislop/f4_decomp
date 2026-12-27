@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a491a0
 namespace f4m_140a491a0 {
@@ -63,9 +64,6 @@ struct QueueLock {
   }
 };
 
-struct BSFixedString {
-  const char *text;
-};
 extern void FUN_141b41e60(BSFixedString *);
 struct Message {
   BSFixedString text;

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141330000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -801,13 +802,6 @@ extern "C" char DAT_142c4bb83[];
 extern "C" void DAT_142b57d10();
 extern "C" unsigned int DAT_1458d4178;
 
-class BSFixedString {
-public:
-    void* m_data;
-    BSFixedString();
-    BSFixedString(char const*);
-    BSFixedString& operator=(BSFixedString const&);
-};
 extern "C" BSFixedString DAT_1458d4170;
 
 inline void* operator new(size_t, void* apWhere) throw() { return apWhere; }
@@ -834,7 +828,7 @@ void FUN_1413359c0(Impl* self, BSFixedString& arMessage) throw()
         new (&DAT_1458d4170) BSFixedString(DAT_142c4bb83);
         atexit(&DAT_142b57d10);
     }
-    if (self->m_msg.m_data == DAT_1458d4170.m_data)
+    if (self->m_msg.pData == DAT_1458d4170.pData)
     {
         LambdaCtx* ctx = self->m_functor;
         ObjB* b = ctx->p8->p10;
@@ -852,12 +846,7 @@ void FUN_1413359c0(Impl* self, BSFixedString& arMessage) throw()
 namespace f4m_141335a70 {
 // Stand-in for the engine's interned string.  The members below are the ctor, the
 // C-string assignment and the copy assignment (src: symbol map / RTTI).
-struct BSFixedString {
-    void FUN_141b41d40(const char* text);
-    void FUN_141b41e70(const char* text);
-    BSFixedString& FUN_141b41ed0(const BSFixedString& other);
-    const char* data;
-};
+
 
 extern "C" {
 extern BSFixedString DAT_1458d4170;
@@ -882,17 +871,17 @@ BSFixedString& FUN_141335a70(CachedErrorMessageImpl* self, BSFixedString& out)
     uint32_t flags = DAT_1458d4178;
     if (!(flags & 1)) {
         DAT_1458d4178 = flags | 1;
-        DAT_1458d4170.FUN_141b41d40(DAT_142c4bb83);
+        DAT_1458d4170.BSFixedString::BSFixedString(DAT_142c4bb83);
         FUN_142936bcc(&DAT_142b57d10);
     }
 
-    if (self->message.data == DAT_1458d4170.data) {
+    if (self->message.pData == DAT_1458d4170.pData) {
         char text[0x400];
         uint64_t saveId = **self->saveIdPtr;
         FormatTextBuffer(text, sizeof(text), DAT_142d90580, saveId);
-        self->message.FUN_141b41e70(text);
+        self->message.operator<<(text);
     }
-    return out.FUN_141b41ed0(self->message);
+    return out.operator=(self->message);
 }
 }   // namespace f4m_141335a70
 

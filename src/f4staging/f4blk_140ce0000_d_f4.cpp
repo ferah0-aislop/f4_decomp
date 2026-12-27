@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140ced6f0
 namespace f4m_140ced6f0 {
@@ -21,7 +22,6 @@ class PlayerCharacter;
 class IMessageBoxCallback;
 struct SavefileMetadata;
 struct BSString;
-class BSFixedString;
 class BSScrapArrayAllocator;
 
 extern unsigned DAT_1438cce00;
@@ -107,10 +107,6 @@ struct ScopedInventoryChangeMessageContext {
   bool value;
 };
 
-class BSFixedString {
-public:
-  const char *data;
-};
 
 struct BSString {
   char *pString;

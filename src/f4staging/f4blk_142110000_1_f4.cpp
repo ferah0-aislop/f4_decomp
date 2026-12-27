@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142110000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142111000
 namespace f4m_142111000 {
@@ -676,13 +678,7 @@ inline MemoryManager& MemoryManager::Instance()
 }
 
 // src: PC_PDB_2019
-class BSFixedStringWCS {
-public:
-    // src: PC_PDB_2019 0x141b42c00
-    ~BSFixedStringWCS();
 
-    const char* data;
-};
 
 // src: PC_PDB_2019
 struct BSTScatterTableDefaultKVStorage {

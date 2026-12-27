@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141270000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -10,6 +11,7 @@
 #include <new>
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14127ae00
 namespace f4m_14127ae00 {
@@ -25,15 +27,7 @@ public:
 };
 
 // src: PDB 1.10.155 (member, the constructor, the destructor)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, DecRefCount, IncRefCount; the destructor in slot 0, DeleteThis in slot 1)
 class NiRefObject

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141470000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "TESObjectREFR.h"
@@ -7,6 +8,7 @@
 #include <math.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14147b410
 namespace f4m_14147b410 {
@@ -88,14 +90,6 @@ extern const char DAT_142db5e08[];
 extern const char DAT_142db5e18[];
 extern const char DAT_142db5e28[];
 
-class BSFixedString {  // src: PDB 1.10.155
-public:
-    void* pData;  // BSStringPool::Entry*
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(const char* aString) throw();
-    const char* QString() const throw();
-};
 
 namespace BSScript {
 

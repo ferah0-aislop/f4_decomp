@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140500000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
+#include "BSFixedString.h"
 
 // @f4 0x14050d5d0
 namespace f4m_14050d5d0 {
@@ -245,7 +247,6 @@ struct TESFileContainer { const TESFileArray* pSourceFiles; }; // member name in
 class BaseFormComponent;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
-class BSFixedString;
 struct BSTDefaultScatterTable;
 template<class K, class V, class Table> class BSTHashMap;
 
@@ -337,13 +338,6 @@ struct ConditionCheckParams {
 };
 
 class BSStringPool { public: class Entry; };
-class BSFixedString {
-public:
-    explicit BSFixedString(const char*);
-    ~BSFixedString();
-private:
-    BSStringPool::Entry* pData;
-};
 
 class ConsoleLog {
 public:
@@ -469,15 +463,6 @@ struct ConditionCheckParams
     void* data[13];
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 class ConsoleLog
 {

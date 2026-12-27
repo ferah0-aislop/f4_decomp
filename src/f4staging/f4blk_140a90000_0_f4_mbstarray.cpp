@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140a90000_0_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -95,11 +96,6 @@ public:
     if (DAT_145a5f758)
       DAT_145a5f758->source.UnregisterSink(this);
   }
-};
-class BSFixedStringCS {
-public:
-  unsigned QLength() const;
-  void *pData;
 };
 template <class Event> class BSTValueEventSource {
 public:

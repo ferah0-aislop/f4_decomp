@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSFixedString.h"
 
 // @f4 0x140fcb6d0
 namespace f4m_140fcb6d0 {
@@ -13,10 +14,6 @@ class IntrusiveSharedObject : public NiRefObject {};
 
 class NiAVObject : public IntrusiveSharedObject {};
 
-class BSFixedString {
-public:
-    const char* pString;
-};
 
 class BSUtilities {
 public:

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142720000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x142724640
 namespace f4m_142724640 {
@@ -56,12 +58,7 @@ void FUN_142724700(Reader_142724700* reader, void* message)
 // @f4 0x142724780
 namespace f4m_142724780 {
 // A one-pointer string value.  src: reasoned name
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* text) throw();
 
-    void* data;
-};
 
 // A version record: a 0x30-byte header followed by the major and minor bytes.
 // src: reasoned name
@@ -153,13 +150,6 @@ extern "C" void* FUN_1427248f0(FUN_1427248f0_Struct* self, void* out)
 
 // @f4 0x142724990
 namespace f4m_142724990 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-
-    const char* data;
-};
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 const char* FUN_141b41fe0(void* name);
@@ -302,12 +292,7 @@ extern "C" void FUN_142724bd0(void* self, void* out)
 // @f4 0x142724c70
 namespace f4m_142724c70 {
 // src: the imports' mangled names
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* text);
-    void* data;
-};
+
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
 const char* FUN_141b41fe0(const void* name); // the text of a name
@@ -404,13 +389,6 @@ void FUN_142724e10(Context_14279cc70* context, void* message)
 
 // @f4 0x142724ea0
 namespace f4m_142724ea0 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-
-    const char* data;
-};
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 const char* FUN_141b41fe0(void* object);

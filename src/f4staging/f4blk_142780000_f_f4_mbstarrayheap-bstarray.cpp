@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14278f780
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -25,19 +27,7 @@ namespace BSStringPool
 
 // src: PC_PDB_2019 0x141b41e60; src: PDB 1.10.155 (its member). The kit's BSFixedString.h is flag-only and
 // declares no destructor, so this private stand-in carries the PDB's members.
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& arString);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 0x141b107a0
 namespace BSCRC32

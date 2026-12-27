@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140a50000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <emmintrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140a5c180
 namespace f4m_140a5c180 {
@@ -81,14 +84,6 @@ void BSTValueEventSource<ConditionBoyEvent>::BroadcastEvent()
 
 // @f4 0x140a5c390
 namespace f4m_140a5c390 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 struct SDMName;
 SDMName* FUN_141b42770(SDMName* name, const SDMName& other);
@@ -284,35 +279,9 @@ struct BSTValueRequestEvent;
 template <class Event>
 struct BSTValueEventValue;
 // A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return FUN_141b41ed0(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& FUN_141b41ed0(const BSFixedString& other);
-
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { FUN_141b42770(other); }
-    ~BSFixedStringCS() { FUN_141b427e0(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return FUN_141b42850(other); }
 
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& FUN_141b42850(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void FUN_141b42770(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void FUN_141b427e0();
-
-    void* data;
-};
 
 // The value of SaveLoadMessageStringEvent: two strings.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (a
 // BSFixedStringCS, then a BSFixedString)
@@ -386,12 +355,6 @@ void BSTValueEventSource<SaveLoadMessageStringEvent>::ClearValue()
 
 // @f4 0x140a5cb00
 namespace f4m_140a5cb00 {
-// src: symbol map - BSFixedString (its copy constructor is in the map).
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    const char* data;
-};
 
 struct Name140a5cb00;
 // Copy constructor of the first name's string type.

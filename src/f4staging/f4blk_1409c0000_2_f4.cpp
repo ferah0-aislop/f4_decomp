@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1409c0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
 #include "Setting.h"
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x1409c25f0
 namespace f4m_1409c25f0 {
@@ -12,18 +14,6 @@ void* operator new[](size_t);
 
 namespace BSStringPool { class Entry; }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char*);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-    unsigned int QLength() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 // Field names describe their uses in the file format.
 struct EmotionalStateData
@@ -247,12 +237,7 @@ void FaceEmotionalIdles::ReadFromFilename(const char* fileName)
 // @f4 0x1409c2e90
 namespace f4m_1409c2e90 {
 // src: PC_PDB_2019 0x141b41d40
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
 
-    const char* data;  // src: Interned string pointer used by the hash.
-};
 
 class MovementAgent {
 public:
@@ -350,7 +335,7 @@ void InitSDM()
         const MovementAgentCreator* creator = &DAT_145a5e3a0;
         MovementAgentFactoryTable& table = FUN_140282470().creators;
         unsigned int crc;
-        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(DAT_145a5e380.data), 0);
+        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(DAT_145a5e380.pData), 0);
         const unsigned int hash = crc;
         NoOpPreviousValueFunctor previous;
         while (!FUN_1402816e0(table, table.entries, hash, DAT_145a5e380, creator, previous)) {
@@ -374,7 +359,7 @@ void InitSDM()
         const MovementAgentCreator* creator = &DAT_145a5e3b0;
         MovementAgentFactoryTable& table = FUN_140282470().creators;
         unsigned int crc;
-        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(DAT_145a5e390.data), 0);
+        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(DAT_145a5e390.pData), 0);
         const unsigned int hash = crc;
         NoOpPreviousValueFunctor previous;
         while (!FUN_1402816e0(table, table.entries, hash, DAT_145a5e390, creator, previous)) {

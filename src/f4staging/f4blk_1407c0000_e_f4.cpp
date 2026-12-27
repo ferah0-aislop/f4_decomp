@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1407c0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1407ce4c0
 namespace f4m_1407ce4c0 {
@@ -123,14 +125,6 @@ bool Table_1407ce4c0::FUN_1407ce4c0(Node_1407ce4c0** rejected)
 
 // @f4 0x1407ce9e0
 namespace f4m_1407ce9e0 {
-class BSFixedString
-{
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString& arRHS);
-  ~BSFixedString();
-  void* data;
-};
 
 class BGSTerrainVisibilityData;
 
@@ -248,13 +242,6 @@ void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
 
 // @f4 0x1407cef50
 namespace f4m_1407cef50 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* data;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {

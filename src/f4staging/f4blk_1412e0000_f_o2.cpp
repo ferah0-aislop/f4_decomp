@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1412e0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -229,13 +230,7 @@ bool FUN_1412ef1a0(Context1412ef1a0* self, void* arg, bool* output)
 // @f4 0x1412ef2d0
 namespace f4m_1412ef2d0 {
 // src: modding community (shared symbol map)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
 
-    const char* data;
-};
 
 struct LocalString_1412ef2d0
 {

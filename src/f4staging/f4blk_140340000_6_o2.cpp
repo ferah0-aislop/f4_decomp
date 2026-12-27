@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140346110
 namespace f4m_140346110 {
@@ -376,14 +377,6 @@ public:
     float m_colorRemappingIndex;        // 38 MODC
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* FUN_141b41fe0() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {

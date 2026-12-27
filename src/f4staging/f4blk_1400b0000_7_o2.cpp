@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400b7040
 namespace f4m_1400b7040 {
@@ -239,9 +240,7 @@ class BGSObjectInstance;
 class TESForm;
 
 // src: modding community
-class BSFixedString {
-    const char* data; // src: modding community
-};
+
 
 // src: modding community
 class BSExtraData {

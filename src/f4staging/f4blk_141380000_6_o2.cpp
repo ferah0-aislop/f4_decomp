@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141380000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x141386000
 namespace f4m_141386000 {
@@ -174,10 +176,7 @@ extern "C" void* FUN_141b41ca0(void* self);
 extern "C" char DAT_142d8dfc8[];
 
 // Ownership-checked string; only its destructor is needed here.  src: reasoned name
-class BSFixedString {
-public:
-    ~BSFixedString();
-};
+
 
 // The script error interface the message is delivered to.  src: reasoned name
 struct TargetVtbl {

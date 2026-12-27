@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141400000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -9,6 +10,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x14140d0d0
 namespace f4m_14140d0d0 {
@@ -152,14 +154,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BSIntrusiveRefCounted
 {
@@ -488,12 +482,6 @@ struct ObjRefArg {
     unsigned short unk10;
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 namespace BSScript {
 namespace ErrorLogger {
@@ -680,13 +668,6 @@ bool FUN_14140dbb0(RefObject_14140dbb0 *object, int32_t value, void *firstSource
 
 // @f4 0x14140dee0
 namespace f4m_14140dee0 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class ActorValueInfo {
 public:

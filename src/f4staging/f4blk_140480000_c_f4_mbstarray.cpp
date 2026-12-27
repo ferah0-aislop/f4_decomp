@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14048c2f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -218,10 +219,6 @@ public:
   unsigned char cFormType;
 };
 
-class BSFixedString {
-public:
-  void *pData;
-};
 
 class TESTexture {
 public:

@@ -4,6 +4,7 @@
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1407ac080
 namespace f4m_1407ac080 {
@@ -279,9 +280,7 @@ void FUN_1407ac5b0(void* target, void* arg2, void* arg3, bool arg4, void* arg5)
 // @f4 0x1407ac610
 namespace f4m_1407ac610 {
 // Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
+
 
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {

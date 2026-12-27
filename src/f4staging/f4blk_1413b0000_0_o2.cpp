@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1413b0050
 namespace f4m_1413b0050 {
@@ -878,9 +879,6 @@ template bool NativeFunction0<BGSMessage, void>::MarshallAndDispatch(
 
 // @f4 0x1413b0b50
 namespace f4m_1413b0b50 {
-struct BSFixedString {
-    uint64_t field_00;
-};
 
 struct NativeFunctionOwner {
     uint64_t field_00;

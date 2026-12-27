@@ -1,6 +1,8 @@
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "TESForm.h"
 #include "Setting.h"
+#include "BSFixedString.h"
 
 class BGSKeyword : public TESForm
 {
@@ -23,13 +25,6 @@ public:
     uint16_t sMaxLen;
 };
 
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-
-    const char* pData;
-};
 
 class BGSLocalizedString : public BSFixedStringCS
 {

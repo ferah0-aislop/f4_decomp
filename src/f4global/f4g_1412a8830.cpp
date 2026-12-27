@@ -1,11 +1,9 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 inline void* operator new(size_t size, void* address) { return address; }
 
-struct BSFixedString {
-    BSFixedString(const char* text) throw();
-    void* unk00; 
-};
 
 struct Interface_1412a8830 {
     virtual void unk00();

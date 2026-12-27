@@ -2,10 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140f32110
 namespace f4m_140f32110 {
-struct BSFixedString { const char* value; };
 void FUN_141b10d00(BSTArrayBase*);
 void FUN_141b10fc0(BSTArrayBase*);
 void FUN_141b41d70(BSFixedString*, const BSFixedString*);
@@ -173,7 +173,6 @@ Registry* FUN_140f32110(Registry* registry)
 
 // @f4 0x140f325f0
 namespace f4m_140f325f0 {
-struct BSFixedString { const char* value; };
 void FUN_141b10d00(BSTArrayBase*);
 void FUN_141b10fc0(BSTArrayBase*);
 void FUN_141b41d70(BSFixedString*, const BSFixedString*);

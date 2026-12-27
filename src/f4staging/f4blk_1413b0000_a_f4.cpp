@@ -1,21 +1,14 @@
 // src/f4staging/f4blk_1413b0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x1413ba460
 namespace f4m_1413ba460 {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer;

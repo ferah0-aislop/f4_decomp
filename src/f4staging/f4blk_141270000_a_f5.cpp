@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141270000_a_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x14127a3e0
 namespace f4m_14127a3e0 {
@@ -23,13 +25,6 @@ public:
 };
 
 namespace BSStringPool { struct Entry; }
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 class NiAVObject
 {

@@ -3,6 +3,7 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 class NiAVObject;
 class TESObjectCELL;
@@ -12,14 +13,6 @@ namespace BSStringPool
 class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;   // src: PC_PDB_2019 0x141b41fe0
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 (TESBoundObject, a TESForm; the base object a reference places)
 class TESBoundObject : public TESForm

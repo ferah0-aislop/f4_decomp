@@ -7,6 +7,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400bf040
 namespace f4m_1400bf040 {
@@ -398,14 +399,6 @@ TESPackage* ExtraAliasInstanceArray::FindCurrentPackage(Actor* apActor)
 
 // @f4 0x1400bfb40
 namespace f4m_1400bfb40 {
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const throw();
-
-    const char* pData;
-};
 
 // src: modding community (BSTArray<T, Allocator>, reduced to what this function reads)
 template <class T, class Allocator = BSTArrayHeapAllocator>

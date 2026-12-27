@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142580000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14258c050
 namespace f4m_14258c050 {
@@ -10,12 +12,6 @@ namespace f4m_14258c050 {
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 
 struct Member08_14258c050;
@@ -91,12 +87,6 @@ namespace f4m_14258c0f0 {
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 template <class T, class Alloc = BSTArrayHeapAllocator> class BSTArray {};
 class DynamicMemoryManagementPol {};
@@ -170,12 +160,6 @@ namespace f4m_14258c190 {
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 template <class T, class Alloc = BSTArrayHeapAllocator> class BSTArray {};
 class DynamicMemoryManagementPol {};
@@ -249,12 +233,6 @@ namespace f4m_14258c230 {
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 
 struct Member08_14258c230;
@@ -330,12 +308,6 @@ namespace f4m_14258c2d0 {
 
 extern "C" __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 
 struct Member08_14258c2d0;

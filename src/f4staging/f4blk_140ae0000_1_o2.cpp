@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140ae0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140ae1160
 namespace f4m_140ae1160 {
@@ -466,10 +468,6 @@ SmallArray60* FUN_140ae1640(SmallArray60* array)
 
 // @f4 0x140ae1670
 namespace f4m_140ae1670 {
-// A fixed game string holds one pointer to its character data.
-struct BSFixedStringCS {
-    const char* data;
-};
 
 // Defined in another unit.
 void FUN_141b42770(BSFixedStringCS* dest, const BSFixedStringCS* src);

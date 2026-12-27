@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141cc0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x141ccb000
 namespace f4m_141ccb000 {
@@ -828,13 +830,6 @@ BehaviorGraphExtraData* FUN_141ccb680()
 
 // @f4 0x141ccb730
 namespace f4m_141ccb730 {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 // Stand-in for BSExtraData; its destructor is FUN_141b96670.
 class ExtraDataBase_FUN_141b96670

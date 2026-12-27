@@ -6,6 +6,7 @@
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include "NiMatrix3.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c94030
 namespace f4m_141c94030 {
@@ -65,12 +66,6 @@ void Object_141c94030::FUN_141c94030(const char* name)
 
 // @f4 0x141c94100
 namespace f4m_141c94100 {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 class NiControllerSequence
 {

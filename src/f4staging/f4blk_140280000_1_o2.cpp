@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140280000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -8,6 +9,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include <cstdint>
+#include "BSFixedString.h"
 
 // @f4 0x140281220
 namespace f4m_140281220 {
@@ -325,7 +327,7 @@ bool FUN_140281590(void** handle)
 // @f4 0x1402815d0
 namespace f4m_1402815d0 {
 // src: PC_PDB_2019 0x1402815d0
-struct BSFixedString { void* data; ~BSFixedString(); };
+
 struct Entry { BSFixedString key; void* value; void* extra; };
 struct Table {
     uint8_t pad0[4];
@@ -886,9 +888,6 @@ void FUN_140281dd0(void)
 
 // @f4 0x140281de0
 namespace f4m_140281de0 {
-struct BSFixedString {
-    ~BSFixedString();
-};
 
 struct ScatterEntry140281de0 {
     BSFixedString key;

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140540000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x14054e080
 namespace f4m_14054e080 {
@@ -239,13 +241,6 @@ extern "C" void FUN_14054e390(Cls_14054e390* self, uint8_t flag)
 
 // @f4 0x14054e3f0
 namespace f4m_14054e3f0 {
-// BSFixedString (8 bytes)
-struct BSFixedString {
-    // BSFixedString::BSFixedString  // src: modding community (Buffout 4 PDB)
-    void FUN_141b41ca0();
-
-    uint8_t bytes[8];
-};
 class ScrapHeap;
 
 // BSTArray<BSFixedString, BSScrapArrayAllocator>
@@ -259,7 +254,7 @@ void BSFixedStringArrayScrap::ConstructDefaultItems(uint32_t start, uint32_t cou
     BSFixedString* item = &static_cast<BSFixedString*>(data)[start];
     for (uint32_t i = 0; i < count; i++) {
         if (item) {
-            item->FUN_141b41ca0();
+            item->BSFixedString::BSFixedString();
         }
         ++item;
     }
@@ -293,7 +288,6 @@ namespace f4m_14054e570 {
 // src: PC_PDB_2019 0x14054e570
 void FUN_1426ef070(void* self, const void* str);
 
-struct BSFixedString { uint64_t pad[2]; };
 struct IVirtualMachine { uint8_t pad; };
 
 union TypeWord
@@ -380,7 +374,6 @@ namespace f4m_14054e650 {
 // src: PC_PDB_2019 0x14054e570
 void FUN_1426ef070(void* self, const void* str);
 
-struct BSFixedString { uint64_t pad[2]; };
 struct IVirtualMachine { uint8_t pad; };
 
 union TypeWord
@@ -519,12 +512,6 @@ extern "C" void FUN_14054e7f0(void* self, Cls_14054e7f0* obj)
 
 // @f4 0x14054e8a0
 namespace f4m_14054e8a0 {
-class BSFixedString {
-public:
-    void* pData;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 class BSAnimationDBData;
 

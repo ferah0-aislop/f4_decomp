@@ -323,7 +323,6 @@ void FUN_141d67790(void)
 // @f4 0x141d67870
 namespace f4m_141d67870 {
 namespace BSStringPool { struct Entry; }
-class BSFixedString { const BSStringPool::Entry* entry; };
 
 class NiExtraData : public NiObject {
 public:

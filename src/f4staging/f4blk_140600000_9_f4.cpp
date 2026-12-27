@@ -1,20 +1,15 @@
 // src/f4staging/f4blk_140600000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140609120
 namespace f4m_140609120 {
 // Appends a BSFixedString built from a C string to an owner's string array and returns the new element's index.
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-
-    void* data;
-};
 
 struct FixedStringArrayOwner_140609120
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x14133a1b0
 namespace f4m_14133a1b0 {
@@ -392,11 +393,7 @@ namespace GameScript
 }
 
 // src: PDB 1.10.155 - the interned string handle held in every scatter-table slot.
-class BSFixedString
-{
-public:
-	const char* pString;   // 00
-};
+
 
 // src: PDB 1.10.155 - the handler the recorded events belong to.
 class EventHandlerPrefixSource
@@ -543,11 +540,7 @@ namespace GameScript
 }
 
 // src: PDB 1.10.155 - the interned string handle held in every scatter-table slot.
-class BSFixedString
-{
-public:
-	const char* pString;   // 00
-};
+
 
 // src: PDB 1.10.155 - the handler the recorded events belong to.
 class EventHandlerPrefixSource

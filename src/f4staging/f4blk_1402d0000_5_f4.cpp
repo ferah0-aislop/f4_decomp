@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1402d0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402d5280
 namespace f4m_1402d5280 {
@@ -96,11 +98,6 @@ namespace f4m_1402d5800 {
 extern "C" void* DAT_142c4a948[];
 extern "C" void* DAT_142c496c8[];
 
-class BSFixedStringCS {
-public:
-    const char* s;
-    BSFixedStringCS(const BSFixedStringCS& o);
-};
 
 class BGSKeywordForm {
 public:

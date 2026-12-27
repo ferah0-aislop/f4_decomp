@@ -1,22 +1,16 @@
 // src/f4staging/f4blk_141300000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <functional>
 #include <memory>
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413081b0
 namespace f4m_1413081b0 {
-class BSFixedString {
-  const char *data;
-
-public:
-  BSFixedString();
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &);
-};
 struct TESQuestStageEvent {
   void *spCallback;
   unsigned uiFormID;
@@ -222,13 +216,6 @@ FragmentEventHandler::ProcessEvent(const TESQuestStageEvent &aEvt,
 
 // @f4 0x1413083a0
 namespace f4m_1413083a0 {
-class BSFixedString {
-  const char *data;
-
-public:
-  BSFixedString();
-  ~BSFixedString();
-};
 struct TESSceneActionEvent {
   unsigned uiSceneFormID, uiActionID, uiQuestFormID, uiRefAliasID;
   unsigned short usQuestStageID;
@@ -460,14 +447,6 @@ FragmentEventHandler::ProcessEvent(const TESSceneActionEvent &aEvt,
 
 // @f4 0x141308610
 namespace f4m_141308610 {
-class BSFixedString {
-  const char *data;
-
-public:
-  BSFixedString();
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &);
-};
 struct TESSceneEvent {
   unsigned uiSceneFormID;
   unsigned eType;
@@ -760,13 +739,6 @@ public:
 typedef std::function<bool(BSScrapArray<BSScript::Variable> &)>
     ArgumentFunction;
 
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString();
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &);
-};
 struct TESForm {
   char state[26];
   unsigned char formType;

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c440e0
 namespace f4m_140c440e0 {
@@ -106,10 +107,6 @@ void FUN_141b0f450(void* heap, void* initState);
 void* FUN_141b0efd0(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 void FUN_141b10830(uint32_t* hash, void* key, uint32_t seed);
 
-struct BSFixedString
-{
-    void* data;
-};
 
 // member names
 extern BSFixedString DAT_145a69ce0;
@@ -192,8 +189,8 @@ struct MemberMap
     {
         PipboyBoolValue* result = 0;
         uint32_t hash;
-        FUN_141b10830(&hash, key.data, 0);
-        MemberEntry* e = FindEntry(hash, key.data);
+        FUN_141b10830(&hash, key.pData, 0);
+        MemberEntry* e = FindEntry(hash, key.pData);
         if (e)
             result = e->value;
         return result;

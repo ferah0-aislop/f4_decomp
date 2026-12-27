@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <cstring>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1401860a0
 namespace f4m_1401860a0 {
@@ -532,11 +533,6 @@ int Owner_1401866a0::FUN_1401866a0(Entry_1401866a0* entry)
 namespace f4m_140186730 {
 // 0x140186730
 
-class BSFixedString {
-public:
-    const char* data;
-    const char* QString() const;
-};
 
 class IntrusiveSharedObject {
 public:

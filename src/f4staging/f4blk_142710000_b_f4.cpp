@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142710000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <BSSpinLock.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x14271b860
 namespace f4m_14271b860 {
@@ -23,14 +25,6 @@ public:
     };
 };
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-    unsigned int QLength() const;
-    const char* QString() const;
-};
 
 namespace BSScript {
 
@@ -130,16 +124,6 @@ void Struct::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abObj
 namespace f4m_14271bb70 {
 int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...);
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char* string);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    const char* data;
-};
 
 namespace BSStorageDefs {
 enum ErrorCode {

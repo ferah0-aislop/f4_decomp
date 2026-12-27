@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141300000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141309390
 namespace f4m_141309390 {
@@ -252,13 +254,6 @@ bool FragmentArgsLambda::FUN_1413097b0(ScriptArgumentArray& arArgs) const
 
 // @f4 0x1413098e0
 namespace f4m_1413098e0 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string) throw();
-
-    const char* data;
-};
 
 extern const char DAT_142c4bb83[];
 extern const char DAT_142c96ea0[];   // "<null>"
@@ -395,12 +390,6 @@ public:
     unsigned int uiLength;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-    void* pData;
-};
 
 struct SceneInfo_141309990
 {
@@ -425,14 +414,6 @@ void Lambda_141309990::operator()(BSFixedString& arOut) const
 
 // @f4 0x141309a60
 namespace f4m_141309a60 {
-class BSFixedString
-{
-public:
-	~BSFixedString();
-	BSFixedString& operator=(const char* text);
-
-	void* data;
-};
 
 extern const char DAT_142c4bb83[];
 
@@ -492,10 +473,6 @@ BSFixedString& SceneRef_FUN_141309a60::FUN_141309a60(BSFixedString* out)
 
 // @f4 0x141309b10
 namespace f4m_141309b10 {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* string);
-};
 
 struct FUN_141309b10_Info {
     char unknown0[0x10];
@@ -560,10 +537,7 @@ bool FUN_141309c20(unsigned int* apValue, void** appObject)
 // @f4 0x141309c90
 namespace f4m_141309c90 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);

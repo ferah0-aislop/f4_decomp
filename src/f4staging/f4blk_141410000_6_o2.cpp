@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141416250
 namespace f4m_141416250 {
@@ -508,10 +509,7 @@ bool FUN_141416a30(unsigned int* apValue, void** appObject)
 // @f4 0x141416aa0
 namespace f4m_141416aa0 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1400c0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1400c86e0
 namespace f4m_1400c86e0 {
@@ -45,15 +47,6 @@ void FUN_141b10d00(BSTArrayBase* base) throw();
 void FUN_141b10fc0(BSTArrayBase* base) throw();
 bool FUN_141b10d50(BSTArrayBase* base, const Unknown1400c86e0Functor& functor, uint32_t count, uint32_t itemSize);
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-    const char* pData;
-};
 
 // The in-place buffer of a fixed-length string.  src: PC_PDB_2019 FixedLengthMemoryManagementPol<char,260>
 struct Unknown1400c86e0Buffer {

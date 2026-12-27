@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdio.h>
+#include "BSFixedString.h"
 
 // @f4 0x1412a2280
 namespace f4m_1412a2280 {
@@ -225,11 +226,6 @@ struct AutoScrapBuffer
     void* pPtr;
 };
 
-class BSFixedString
-{
-public:
-    const char* pString;
-};
 
 struct NiTexture
 {

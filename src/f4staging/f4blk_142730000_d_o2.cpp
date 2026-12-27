@@ -589,11 +589,6 @@ public:
     T* pPtr;
 };
 
-class BSFixedString
-{
-public:
-    void* pData;
-};
 
 namespace BSScript {
 

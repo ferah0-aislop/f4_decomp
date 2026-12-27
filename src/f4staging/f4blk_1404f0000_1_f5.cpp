@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1404f0000_1_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <math.h>
+#include "BSFixedString.h"
 
 // @f4 0x1404f1270
 namespace f4m_1404f1270 {
@@ -22,13 +24,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 enum STAGGER_MAGNITUDE {
     STAGGER_NONE = 0,

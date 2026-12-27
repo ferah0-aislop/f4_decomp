@@ -1,21 +1,14 @@
 // src/f4staging/f4blk_141c10000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
 #include "NiRefObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c15ba0
 namespace f4m_141c15ba0 {
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    void* pData;
-};
 
 // the empty string literal "" the static below is built from (the terminator of another literal in the image)
 extern const char DAT_142c4bb83[];

@@ -1,12 +1,13 @@
 // src/f4staging/f4blk_1400b0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400b2970
 namespace f4m_1400b2970 {
-struct BSFixedString { ~BSFixedString(); void* data; };
 struct StringPair_1400b2970 { BSFixedString key; BSFixedString value; };
 struct StringPairArray_1400b2970 { StringPair_1400b2970* data; void DestroyRange(uint32_t index, uint32_t count); };
 void StringPairArray_1400b2970::DestroyRange(uint32_t index, uint32_t count) { StringPair_1400b2970* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~StringPair_1400b2970(); }
@@ -18,11 +19,6 @@ class BSTSmallArrayHeapAllocatorCore;
 extern void FUN_141b10fc0(BSTArrayBase* self);
 extern void FUN_141b11be0(BSTSmallArrayHeapAllocatorCore* self);
 
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 class BSTSmallArrayHeapAllocatorCore {
     unsigned uiAllocSize : 31;
     unsigned uiUsingInternalBuffer : 1;

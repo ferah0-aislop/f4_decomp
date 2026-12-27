@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141130000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14113f080
 namespace f4m_14113f080 {
@@ -57,11 +59,6 @@ int FUN_14113f080(Closure_14070dfe0* apThis, int, const uint32_t& ahRef) {
 
 // @f4 0x14113f590
 namespace f4m_14113f590 {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];
@@ -94,16 +91,6 @@ namespace f4m_14113f640 {
 // the result are private stand-ins in own words; BSFixedString's constructor and destructor and FormatTextBuffer are
 // bound by name; the format text is a shared global.
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-    void FUN_141b41fc0(const BSFixedString& other);   // assignment
-
-    uint8_t unknown000[0x8];
-};
 
 struct Node
 {
@@ -126,7 +113,7 @@ Result* FUN_14113f640(Result* result, const char* name, Creator* creator, Contex
     Node* node = FUN_141140a70(creator, 0);
     char text[0x104];
     FormatTextBuffer(text, sizeof(text), DAT_142d0ca68, name);
-    node->name.FUN_141b41fc0(BSFixedString(text));
+    node->name.operator=((BSFixedString&&)(BSFixedString(text)));
     FUN_1410cb9e0(node, context);
     FUN_1410c95a0(result, name, context);
     return result;
@@ -137,19 +124,7 @@ Result* FUN_14113f640(Result* result, const char* name, Creator* creator, Contex
 namespace f4m_14113f6f0 {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text, assignment from text and the
 // destructor are bound by name; the move construction and move assignment are called by their addresses.
-class BSFixedString
-{
-public:
-	BSFixedString(const char* a_string);
-	BSFixedString& operator=(const char* a_string);
 
-	BSFixedString() {}
-	~BSFixedString();
-	BSFixedString* FUN_141b41e40(BSFixedString* a_other);
-	BSFixedString& FUN_141b41fc0(BSFixedString&& a_other);
-
-	const char* m_data;
-};
 
 extern int DAT_1438cce00;
 extern MemoryManager DAT_1438cc980;
@@ -242,7 +217,7 @@ TreeNodeResult FUN_14113f6f0(const char* a_name, const SettingFunctionChanceExpr
 
 	char buffer[260];
 	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.FUN_141b41fc0(BSFixedString(buffer));
+	node->m_name.operator=(BSFixedString(buffer));
 	FUN_1410cb9e0(node, a_builder);
 	return FUN_1410c95a0(a_name, a_builder);
 }

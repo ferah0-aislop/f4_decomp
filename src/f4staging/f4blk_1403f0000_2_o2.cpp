@@ -1,12 +1,13 @@
 // src/f4staging/f4blk_1403f0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1403f2800
 namespace f4m_1403f2800 {
-class BSFixedString;
 class IAnimationGraphManagerHolder;
 class NiAVObject;
 class NiControllerManager;
@@ -81,12 +82,6 @@ struct NiObjectPointer {
         old->Release();
     }
   }
-};
-class BSFixedString {
-public:
-  const char *str;
-  BSFixedString(const char *) throw();
-  ~BSFixedString() throw();
 };
 class NiControllerSequence {
   struct Methods {

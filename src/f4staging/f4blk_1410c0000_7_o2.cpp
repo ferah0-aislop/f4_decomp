@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1410c7030
 namespace f4m_1410c7030 {
@@ -674,16 +675,6 @@ CombatBehaviorThread::~CombatBehaviorThread()
 
 // @f4 0x1410c7930
 namespace f4m_1410c7930 {
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    void FUN_141b41ca0();       // constructor (empty string)
-    void FUN_141b41e60();       // destructor
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: PC_PDB_2019 (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
@@ -1383,16 +1374,6 @@ bool AreBehaviorNodesRelated(const void *first, const void *second) {
 
 // @f4 0x1410c7de0
 namespace f4m_1410c7de0 {
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    void FUN_141b41ca0();       // constructor (empty string)
-    void FUN_141b41e60();       // destructor
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: PC_PDB_2019 (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
@@ -1614,16 +1595,6 @@ void Node::FUN_1410c7ec0() {
 
 // @f4 0x1410c7f30
 namespace f4m_1410c7f30 {
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    void FUN_141b41ca0();       // constructor (empty string)
-    void FUN_141b41e60();       // destructor
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: PC_PDB_2019 (BGSLoadGameBuffer)
 class BGSLoadGameBuffer

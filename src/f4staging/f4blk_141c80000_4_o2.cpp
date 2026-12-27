@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141c84180
 namespace f4m_141c84180 {
@@ -982,11 +983,6 @@ struct TextureHeader {
 };
 }
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager;

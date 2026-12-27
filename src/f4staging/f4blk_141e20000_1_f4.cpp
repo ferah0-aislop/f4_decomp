@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSFixedString.h"
 
 // @f4 0x141e21b10
 namespace f4m_141e21b10 {
@@ -23,11 +24,6 @@ public:
   CriticalSection CriticalSection_;
 };
 
-class BSFixedString {
-public:
-  const char *QString() const;
-  const char *pString;
-};
 
 struct IMemoryStore;
 extern void FUN_141b1dfc0(IMemoryStore *);

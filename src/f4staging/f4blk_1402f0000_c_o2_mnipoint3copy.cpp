@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <new>
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402fc980
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -176,14 +177,6 @@ public:
     float m_colorRemappingIndex;        // 38 MODC
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* FUN_141b41fe0() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {

@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
@@ -10,6 +11,7 @@
 #include <math.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14079fe60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -20,11 +22,6 @@ namespace f4m_14079fe60 {
 
 // check with /O2 /GS- /MD /GR /fp:fast (no /EHsc: not an EH function)
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* pData;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

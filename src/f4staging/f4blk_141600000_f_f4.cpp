@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14160fa50
 namespace f4m_14160fa50 {
@@ -20,12 +21,6 @@ inline MemoryManager& GetMemoryManager()
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class BSFixedString {
-public:
-    uint32_t QLength() const;
-
-    void* pData;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& auiCRC, uint64_t auiData, uint32_t auiSeed);

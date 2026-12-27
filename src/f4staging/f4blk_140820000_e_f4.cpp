@@ -1,21 +1,14 @@
 // src/f4staging/f4blk_140820000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14082e300
 namespace f4m_14082e300 {
-// BSFixedString.h declares no members yet; this copy adds the constructor and destructor the function calls.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* pString);   // src: PC_PDB_2019 0x141b41d40
-    ~BSFixedString();                     // src: PC_PDB_2019 0x141b41e60
-
-    void* pData;   // 0x0
-};
 
 int BSsprintf(char* pBuffer, size_t uiSize, const char* pFormat, ...);   // src: PC_PDB_2019 0x1400431d0
 

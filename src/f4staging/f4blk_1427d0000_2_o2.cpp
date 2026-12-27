@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427d2190
 namespace f4m_1427d2190 {
@@ -188,7 +189,6 @@ class NiCollisionObject;
 struct NiRTTI;
 namespace BSStringPool { struct Entry; }
 
-class BSFixedString { BSStringPool::Entry* entry; };
 struct NiBound { NiPoint3 center; float radius; };
 class NiPoint3A;
 class NiMatrix3 {

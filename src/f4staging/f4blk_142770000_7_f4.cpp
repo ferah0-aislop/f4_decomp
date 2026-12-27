@@ -1,22 +1,14 @@
 // src/f4staging/f4blk_142770000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x142777530
 namespace f4m_142777530 {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString
-{
-public:
-	BSFixedString();
-	BSFixedString(const BSFixedString& arOther);
-	~BSFixedString();
-	BSFixedString& operator=(const BSFixedString& arOther);
-
-	BSStringPool::Entry* pData;   // +0x00
-};
 
 namespace BSScript
 {
@@ -334,13 +326,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSStringPool::Entry* pData;
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -559,14 +544,6 @@ bool BSScript::Internal::CodeTasklet::SetVariable(
 
 // @f4 0x142777b10
 namespace f4m_142777b10 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    const char* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 

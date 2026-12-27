@@ -1,17 +1,13 @@
 // src/f4staging/f4blk_141430000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x141432870
 namespace f4m_141432870 {
 // src: PC_PDB_2019 0x141432870
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -474,11 +470,6 @@ template bool NativeFunction0<TESObjectREFR, int>::StubHandler<int, false, Nativ
 namespace f4m_141432930 {
 // src: PC_PDB_2019 0x141432930
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -941,11 +932,6 @@ template bool NativeFunction1<TESObjectREFR, int, BSFixedString const &>::StubHa
 namespace f4m_1414329f0 {
 // src: PC_PDB_2019 0x1414329f0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -1408,11 +1394,6 @@ template bool NativeFunction2<TESObjectREFR, int, BGSKeyword *, BGSKeyword *>::S
 namespace f4m_141432ac0 {
 // src: PC_PDB_2019 0x141432ac0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -1875,11 +1856,6 @@ template bool NativeFunction0<TESObjectREFR, unsigned int>::StubHandler<unsigned
 namespace f4m_141432b80 {
 // src: PC_PDB_2019 0x141432b80
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -2342,11 +2318,6 @@ template bool NativeFunction1<TESObjectREFR, unsigned int, unsigned int>::StubHa
 namespace f4m_141432c40 {
 // src: PC_PDB_2019 0x141432c40
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -2809,11 +2780,6 @@ template bool NativeFunction2<TESObjectREFR, unsigned int, BGSKeyword *, unsigne
 namespace f4m_141432d10 {
 // src: PC_PDB_2019 0x141432d10
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -3276,11 +3242,6 @@ template bool NativeFunction10<TESObjectREFR, unsigned int, BGSKeyword *, BGSMes
 namespace f4m_141432e50 {
 // src: PC_PDB_2019 0x141432e50
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -3743,11 +3704,6 @@ template bool NativeFunction1<TESObjectREFR, unsigned int, TESForm *>::StubHandl
 namespace f4m_141432f10 {
 // src: PC_PDB_2019 0x141432f10
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -4210,11 +4166,6 @@ template bool NativeFunction0<TESObjectREFR, float>::StubHandler<float, false, N
 namespace f4m_141432fd0 {
 // src: PC_PDB_2019 0x141432fd0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

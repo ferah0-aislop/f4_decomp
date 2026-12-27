@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140bc0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x140bcd3f0
 namespace f4m_140bcd3f0 {
@@ -147,18 +150,6 @@ public:
   void SetDisplayText(const char *apText);
 };
 
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString(const char *);
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-};
-class BSFixedStringCS {
-public:
-  const char *pData;
-  const char *QString() const;
-};
 class TutorialEvent {
 public:
   BSFixedString name;

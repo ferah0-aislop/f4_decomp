@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140b90000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -14,15 +15,6 @@ namespace f4m_140b9a210 {
 using Scaleform::GFx::Movie;
 using Scaleform::GFx::Value;
 
-class BSFixedStringCS {
-  BSStringPool::Entry *pData;
-
-public:
-  BSFixedStringCS(const BSFixedStringCS &);
-  BSFixedStringCS(BSFixedStringCS &&);
-  ~BSFixedStringCS();
-  const char *QString() const;
-};
 
 template<class T, int MaxLen> class DynamicMemoryManagementPol {};
 

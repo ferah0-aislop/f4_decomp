@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -16,10 +17,6 @@ namespace f4m_140cb1d90 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 class BGSTextureSet;
-class BSFixedStringCS {
-public:
-  BSStringPool::Entry *pData;
-};
 class BGSLocalizedString {
 public:
   BSFixedStringCS StringData;

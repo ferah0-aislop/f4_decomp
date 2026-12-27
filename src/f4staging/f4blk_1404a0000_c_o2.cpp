@@ -11,6 +11,7 @@
 #include <string.h>
 #include "Setting.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404ac130
 namespace f4m_1404ac130 {
@@ -1524,12 +1525,6 @@ void FUN_1404ace70(void* param_rcx, int32_t param_edx) {
 namespace f4m_1404acea0 {
 // src: PC_PDB_2019 0x1404acea0
 
-class BSFixedString
-{
-public:
-	unsigned int QLength() const;
-	const char* pData;
-};
 
 class TESModel
 {

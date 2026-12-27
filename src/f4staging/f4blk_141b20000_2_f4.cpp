@@ -1,27 +1,19 @@
 // src/f4staging/f4blk_141b20000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141b22690
 namespace f4m_141b22690 {
 // src: PC_PDB_2019 0x141b22690
 // Lambda in BSDevices/BSInputEnableManager.cpp mapping a user-event flag to its name.
 
-class BSFixedString
-{
-public:
-	BSFixedString(const char* apString);
-	~BSFixedString();
-	BSFixedString& operator=(const BSFixedString& arString);
-	BSFixedString& operator=(const char* apString);
-
-	const char* pData;
-};
 
 struct FlagReferenceC
 {

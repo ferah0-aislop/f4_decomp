@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "BSFixedString.h"
 
 // @f4 0x141dd60f0
 namespace f4m_141dd60f0 {
@@ -632,13 +633,7 @@ extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(
     unsigned long flProtect);
 
 // Interned string handle used for memory allocation tags.
-class BSFixedString
-{
-public:
-    const char* QString() const;
 
-    void* pData;
-};
 
 extern BSFixedString DAT_1465655d0;
 

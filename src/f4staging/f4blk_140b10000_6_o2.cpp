@@ -1,8 +1,11 @@
 // src/f4staging/f4blk_140b10000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140b16420
 namespace f4m_140b16420 {
@@ -645,19 +648,7 @@ void FUN_140b16e00(char* p0)
 
 // @f4 0x140b16e30
 namespace f4m_140b16e30 {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-    void* pData;
-};
 
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS() throw();
-    void* pData;
-};
 
 class TESForm;
 class TESBoundObject;

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140e80000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
@@ -622,7 +623,6 @@ HandleBinding::HandleBinding(TESObjectREFR* ref, void* data) : data(data) {
 // @f4 0x140e8b800
 namespace f4m_140e8b800 {
 namespace BSStringPool { struct Entry; }
-class BSFixedString { const BSStringPool::Entry* entry; };
 
 class NiObject : public NiRefObject {};
 
@@ -873,12 +873,6 @@ namespace f4m_140e8bb80 {
 void FUN_141b10fc0(BSTArrayBase* array);
 void FUN_141b11250(BSTArrayHeapAllocator* allocator);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct SubgraphIdentifier {
     uint64_t identifier;

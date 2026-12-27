@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140bd0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bd2030
 namespace f4m_140bd2030 {
@@ -548,14 +550,8 @@ void FUN_140bd27f0(Owner* owner, uint32_t index, uint32_t count)
 
 // @f4 0x140bd2830
 namespace f4m_140bd2830 {
-class BSFixedStringCS;
 extern void FUN_141b427e0(BSFixedStringCS* string);
 
-class BSFixedStringCS {
-    const char* text;
-public:
-    ~BSFixedStringCS() { FUN_141b427e0(this); }
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -575,16 +571,10 @@ void BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::DestructItems(
 
 // @f4 0x140bd2870
 namespace f4m_140bd2870 {
-class BSFixedStringCS;
 extern void FUN_141b427e0(BSFixedStringCS*);
 extern void FUN_141b10fc0(BSTArrayBase*);
 extern void FUN_141b11250(BSTArrayHeapAllocator*);
 
-class BSFixedStringCS {
-    const char* data;
-public:
-    ~BSFixedStringCS() { FUN_141b427e0(this); }
-};
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

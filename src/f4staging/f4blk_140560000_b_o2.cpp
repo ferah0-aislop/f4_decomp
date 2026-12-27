@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140560000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14056b090
 namespace f4m_14056b090 {
@@ -431,12 +433,6 @@ void FUN_14056b700(ScatterTable* table, const uint64_t* key, uint64_t value, uin
 
 // @f4 0x14056b810
 namespace f4m_14056b810 {
-// Constructor of a small alias record: vtable pointer, a BSFixedString name, an owner pointer, an id and two zeroed fields.
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    void* data;
-};
 
 extern char DAT_142cb5488;
 

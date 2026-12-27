@@ -1,16 +1,13 @@
 // src/f4staging/f4blk_140190000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140199410
 namespace f4m_140199410 {
-class BSFixedString {
-public:
-  ~BSFixedString() throw();
-  const char *data;
-};
 
 class BSScrapArrayAllocator {
 public:
@@ -267,11 +264,6 @@ extern "C" {
 
 class TESIdleForm;
 
-class BSFixedString {
-public:
-    void* pData;
-    ~BSFixedString();
-};
 
 struct SubgraphIdentifier {
     void* pData;
@@ -642,12 +634,6 @@ public:
     }
 };
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 class TESRace;
 enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140dc0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140dca3e0
@@ -238,12 +240,6 @@ int ResolveSelectorValue(unsigned int selector, void* object, void* data)
 
 // @f4 0x140dcac70
 namespace f4m_140dcac70 {
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    void* data;
-};
 
 extern uint32_t DAT_1437925c0;
 extern void* DAT_1458e0ad8;

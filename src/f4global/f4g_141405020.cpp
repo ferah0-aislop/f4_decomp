@@ -1,8 +1,10 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 template<unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -39,7 +41,6 @@ inline void operator delete(void* apPtr)
 // types; untouched ranges are gaps named by their offset)
 
 class BSStorage;
-class BSFixedString;
 class ExtraDataList;
 
 namespace BSStringPool
@@ -47,14 +48,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 class BGSInventoryList;
 class TESObjectCELL;
 struct LOADED_REF_DATA;

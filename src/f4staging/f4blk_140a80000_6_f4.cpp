@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140a80000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a862a0
 namespace f4m_140a862a0 {
@@ -73,26 +75,9 @@ struct BSTValueRequestEvent;
 template <class Event>
 struct BSTValueEventValue;
 // A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
 
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { FUN_141b42770(other); }
-    ~BSFixedStringCS() { FUN_141b427e0(); }
 
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void FUN_141b42770(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void FUN_141b427e0();
-
-    void* data;
-};
 
 // What a HUD notification shows: two strings.  src: reasoned (destroyed as two BSFixedStringCS)
 struct HUDNotificationDisplayData {
@@ -187,13 +172,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return DAT_1438cc980;
 }
 
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-
-    const char* pString;
-};
 
 template <class T>
 class BSTOptional
@@ -353,13 +331,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return DAT_1438cc980;
 }
 
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-
-    const char* pString;
-};
 
 template <class T>
 class BSTOptional

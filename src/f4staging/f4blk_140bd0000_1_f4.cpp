@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140bd0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140bd1260
 namespace f4m_140bd1260 {
@@ -27,12 +29,7 @@ struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 };
 
 // The engine's ref-counted string handle, case-sensitive.  src: PC_PDB_2019 (class name)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::~BSFixedStringCS  // src: PC_PDB_2019 0x141b427e0
-    ~BSFixedStringCS();
-    void* data;
-};
+
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: PC_PDB_2019 (class name)

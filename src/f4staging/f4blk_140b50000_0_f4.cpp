@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140b50000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <functional>
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140b50010
 namespace f4m_140b50010 {
@@ -1146,14 +1148,7 @@ public:
 
 
 // The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* data;
-};
+
 
 // The system's file calls.  src: PC_PDB_2019 (class name)
 class BSSystemFile {

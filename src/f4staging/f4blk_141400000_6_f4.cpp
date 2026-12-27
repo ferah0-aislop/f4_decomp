@@ -1,22 +1,14 @@
 // src/f4staging/f4blk_141400000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x141406840
 namespace f4m_141406840 {
-class BSFixedString;
 void FUN_141b41ca0(BSFixedString* string);
 
-class BSFixedString {
-public:
-    __forceinline BSFixedString() {
-        FUN_141b41ca0(this);
-    }
-    ~BSFixedString();
-
-    const char* data;
-};
 
 namespace BSScript {
     class ErrorMessage;
@@ -142,15 +134,6 @@ float FUN_141406840(BSScript::IVirtualMachine* vm, uint32_t stackID, ActorView* 
 namespace f4m_1414068f0 {
 // src: PC_PDB_2019 0x1414068f0
 
-class BSFixedString
-{
-public:
-	BSFixedString();
-	~BSFixedString();
-
-private:
-	const char*	m_data;
-};
 
 class TESObjectREFR;
 

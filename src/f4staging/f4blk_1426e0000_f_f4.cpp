@@ -1,19 +1,14 @@
 // src/f4staging/f4blk_1426e0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1426ef070
 namespace f4m_1426ef070 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& rhs);
-
-    const char* data;
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -134,10 +129,7 @@ namespace f4m_1426ef530 {
 // src: PC_PDB_2019 0x1426ef530
 
 // src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    void* pData;
-};
+
 
 namespace BSScript {
 // src: PC_PDB_2019 (class name)
@@ -328,10 +320,7 @@ namespace f4m_1426ef6f0 {
 // src: PC_PDB_2019 0x1426ef6f0
 
 // src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    void* pData;
-};
+
 
 namespace BSStorageDefs {
 // src: PC_PDB_2019 (enum name)
@@ -660,12 +649,6 @@ struct MemoryContextScope {
     int32_t saved;
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RC = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {

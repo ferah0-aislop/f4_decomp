@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ce0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -14,16 +15,6 @@
 namespace f4m_140cec500 {
 // BGSSaveLoadThread::ExecuteTask  src: PDB 1.10.155 0x140cec500
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    uint32_t QLength() const;
-    const char* QString() const;
-
-private:
-    const char* data;
-};
 
 class BGSSaveLoadFile;
 
@@ -167,14 +158,7 @@ extern uint32_t DAT_143789d28;
 extern uint32_t DAT_1436dba00;
 
 // A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString();
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    const char* data;
-};
+
 // A thread of the engine.  src: PC_PDB_2019 (class name)
 class BSThread {
 public:
@@ -346,13 +330,6 @@ public:
     BSTArrayBase base;
 };
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 class NiRefObject
 {

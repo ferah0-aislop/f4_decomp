@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140370000_9_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1403791f0
@@ -160,14 +161,6 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-    const char* FUN_141b41fe0() const;                            // the string (c_str)
-
-    const char* m_data;
-};
 
 class TESTexture
 {

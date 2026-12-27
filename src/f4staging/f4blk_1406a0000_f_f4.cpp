@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406af1a0
 namespace f4m_1406af1a0 {
@@ -195,9 +196,6 @@ public:
 };
 class IAITarget : public IAIWorldLocationHandle, public IPackageData {};
 struct BSStringPool { struct Entry; };
-class BSFixedString {
-    BSStringPool::Entry* pData;
-};
 template<class T>
 class BGSNamedPackageData : public T {
     BSFixedString name; // name inferred

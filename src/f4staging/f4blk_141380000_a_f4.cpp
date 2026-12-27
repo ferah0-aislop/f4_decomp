@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141380000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -8,6 +9,7 @@
 #include <stdlib.h>
 #include <new>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14138a100
 namespace f4m_14138a100 {
@@ -688,15 +690,6 @@ void PapyrusDispatch_14138a6e0(VM_14138a6e0* vm, uint32_t stackId, void* self, v
 namespace f4m_14138aa40 {
 // Papyrus: swaps the texture set used by an actor's eye geometry.
 
-class BSFixedString
-{
-public:
-    BSFixedString();                       // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString(const char* a_string);   // src: PC_PDB_2019 0x141b41d40
-    ~BSFixedString();                      // src: PC_PDB_2019 0x141b41e60
-
-    const char* data;
-};
 
 class BSGeometry;
 

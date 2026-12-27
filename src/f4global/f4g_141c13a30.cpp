@@ -1,20 +1,14 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 void* NiMalloc(size_t stSizeInBytes);
 void NiFree(void* pvMem);
 
-class BSFixedString {
-public:
-    BSFixedString(const char* pcString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& kString);
-
-    void* pData;
-};
 bool operator==(const BSFixedString& kLHS, const char* pcRHS);
 
 

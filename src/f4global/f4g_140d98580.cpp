@@ -1,4 +1,5 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AIProcess.h"
 #include "ActorState.h"
@@ -7,6 +8,7 @@
 #include "Setting.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 class ActorMover;
 class BGSAction;
@@ -28,14 +30,6 @@ inline NiPointer<T> GetSmartPointerFromHandle(const BSPointerHandle<T, BSUntyped
     BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arHandle, sp);
     return sp;
 }
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (ActionInput)
 class ActionInput {

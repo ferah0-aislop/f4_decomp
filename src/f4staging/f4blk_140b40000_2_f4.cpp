@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b40000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -10,6 +11,7 @@
 #include "Setting.h"
 #include "TESFileContainer.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b42670
 namespace f4m_140b42670 {
@@ -279,15 +281,7 @@ public:
 
 // src: PC_PDB_2019 0x141b41d40, 0x141b41e60 (the constructor from a C string and the destructor); src: PDB 1.10.155 (its
 // member)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-private:
-    BSStringPool::Entry* pData;
-};
 
 
 // src: PDB 1.10.155 (class, base, the destructor, IsActor, the members): the shared header's TESForm declares no

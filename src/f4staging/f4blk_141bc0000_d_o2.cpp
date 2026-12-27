@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141bcd180
 namespace f4m_141bcd180 {
@@ -1104,13 +1105,6 @@ bool NiSkinInstance::FUN_141bcdec0(NiObject* object)
 
 // @f4 0x141bcdfd0
 namespace f4m_141bcdfd0 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 class NiCloningProcess;
 

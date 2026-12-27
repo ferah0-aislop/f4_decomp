@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142710000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x14271b030
 namespace f4m_14271b030 {
@@ -53,7 +55,6 @@ int FUN_14271b0f0(void* apArg1)
 namespace f4m_14271b110 {
 // Reference: saved FNV nimaterialcolorcontroller.cpp scalar-deleting retained-member teardown; target member sequence independently resolved.
 struct Child {virtual ~Child();long count;};inline void Release(Child* p){if(p && !_InterlockedDecrement(&p->count))delete p;}
-struct BSFixedString {void* data;~BSFixedString();};
 struct Member20 {void* field0;void* field8;void* field10;void* field18;void FUN_14271afb0();};
 struct Member40 {void* field0;void FUN_141b4a410();};
 struct MemoryManager {void FUN_141b0f450(int*);void Deallocate(void*,bool);};extern MemoryManager DAT_1438cc980;extern int DAT_1438cce00;extern const unsigned char DAT_14307bf38[];
@@ -99,9 +100,6 @@ struct Variable {
     void* unk8;
 };
 
-struct BSFixedString {
-    void* ptr;
-};
 
 struct StructVar {
     Variable value;

@@ -1,30 +1,25 @@
 // src/f4staging/f4blk_140a40000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
 #include <memory>
 #include "Setting.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a4e550
 namespace f4m_140a4e550 {
 // src: PC_PDB_2019 0x140a4e550
-class BSFixedStringCS {
-public:
-    const char* data;
-    BSFixedStringCS(const char*);
-    BSFixedStringCS(const BSFixedStringCS&);
-    BSFixedStringCS& operator=(const BSFixedStringCS&);
-    ~BSFixedStringCS();
-    const char* QString() const;
-};
+
 namespace Scaleform { namespace GFx { class Value { char state[32]; }; } }
 namespace UIUtils { void SetText(Scaleform::GFx::Value&,const char*,bool,bool); }
 struct CachedLabel {
     BSFixedStringCS label;
     bool present;
     bool Set(const BSFixedStringCS& incoming) {
-        unsigned unchanged = present && label.data == incoming.data ? 1u : 0u;
+        unsigned unchanged = present && label.pData == incoming.pData ? 1u : 0u;
         bool changed = !static_cast<unsigned char>(unchanged);
         if (changed) {
             if (present) label = incoming;
@@ -303,17 +298,6 @@ std::unique_ptr<BSGFxShaderFXTarget> BSGFxObject::AcquireOptionalMember<BSGFxSha
 
 // @f4 0x140a4eef0
 namespace f4m_140a4eef0 {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    const char* pString;
-};
 
 // A HUD mode: its name.  src: PC_PDB_2019 (HUDModeType layout)
 class HUDModeType {
@@ -407,17 +391,6 @@ namespace f4m_140a4eff0 {
 extern const void* DAT_142c4a948[];
 extern const void* DAT_142c496c8[];
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    const char* data;
-};
 
 // A named HUD mode.  src: PC_PDB_2019 (HUDModeType layout)
 class HUDModeType {

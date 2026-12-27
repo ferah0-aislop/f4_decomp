@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140b00000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
 #include "BSSpinLock.h"
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x140b05150
 namespace f4m_140b05150 {
@@ -31,12 +34,6 @@ public:
     }
 };
 }}
-class BSFixedStringCS {
-    const char* data;
-public:
-    BSFixedStringCS& operator=(const BSFixedStringCS& rhs);
-    const char* QString() const;
-};
 class BSGFxObject {
     char ObjectState[0x38];
 public:
@@ -113,14 +110,6 @@ private:
     BSTArrayBase base;
 };
 
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const char* text);
-    ~BSFixedStringCS();
-
-private:
-    const char* data;
-};
 
 class BSGFxFunctionBase;
 class UsesBSGFXFunctionHandler {
@@ -184,13 +173,6 @@ ButtonHintDataWithClone::ButtonHintDataWithClone(const Scaleform::GFx::Value& ob
 
 // @f4 0x140b053e0
 namespace f4m_140b053e0 {
-class BSFixedStringCS {
-public:
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    const char* pData;
-};
 
 namespace Scaleform {
 namespace GFx {
@@ -355,18 +337,6 @@ Scaleform::GFx::Value ButtonHintDataWithClone::CreateClone(Scaleform::GFx::Movie
 
 // @f4 0x140b05c90
 namespace f4m_140b05c90 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-private:
-    const char* entry;
-};
-class BSFixedStringCS {
-public:
-    ~BSFixedStringCS();
-private:
-    const char* entry;
-};
 
 class ButtonBarMenuUpdateEvent;
 class SaveLoadMessageStringEvent;

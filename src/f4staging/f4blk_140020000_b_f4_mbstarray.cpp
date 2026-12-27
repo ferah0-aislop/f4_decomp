@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140020000_b_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14002b110
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -14,12 +16,6 @@ namespace f4m_14002b110 {
 
 namespace BSStringPool { class Entry; }
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

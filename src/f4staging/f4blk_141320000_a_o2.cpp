@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141320000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <utility>
@@ -193,11 +194,6 @@ bool HolotapeChatterCallback::FUN_14132a1c0(BSScrapArray<BSScript::Variable>& ar
 
 // @f4 0x14132a320
 namespace f4m_14132a320 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct FormatBuffer
@@ -363,11 +359,7 @@ int FUN_14132a3d0(Context_14132a3d0* context, Message_14132a3d0* message, Output
 // @f4 0x14132a570
 namespace f4m_14132a570 {
 // The game's interned string type; its assignment operator is out of line.
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* rhs);
-};
+
 
 extern const char DAT_142c4bb83; // empty fallback string
 
@@ -448,10 +440,7 @@ bool FUN_14132a6b0(unsigned int* apValue, void** appObject)
 // @f4 0x14132a720
 namespace f4m_14132a720 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);
@@ -883,9 +872,6 @@ void FUN_14132acc0(Wrapper* wrapper, void* owner, Allocator* allocator, Query* q
 
 // @f4 0x14132ad90
 namespace f4m_14132ad90 {
-struct BSFixedString {
-    const char* data;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject();

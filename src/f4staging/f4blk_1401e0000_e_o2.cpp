@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1401e0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1401ee010
 namespace f4m_1401ee010 {
@@ -723,12 +725,6 @@ bool FUN_1401eecf0(Form* reference)
 
 // @f4 0x1401eed60
 namespace f4m_1401eed60 {
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString(const char *apString) throw();
-  ~BSFixedString() throw();
-};
 
 class Actor;
 class ActorValueInfo;

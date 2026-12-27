@@ -1,4 +1,6 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x14258fb70
 // BSPlatform::BSAsyncRequestBase::BSAsyncRequestBase(bnet::AsyncOperationProxy&& aAsyncProxy)
@@ -10,15 +12,6 @@ extern "C" void FUN_1425ada40(void* pThis, void* pOther);
 // src: msvcr110 __imp__Xtime_get_ticks 0x142c17808
 extern "C" __declspec(dllimport) __int64 __cdecl _Xtime_get_ticks(void);
 
-// The kit has no BSFixedString header.
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* m_pData;
-};
 
 namespace bnet
 {

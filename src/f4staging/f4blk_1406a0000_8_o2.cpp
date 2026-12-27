@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1406a0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406a8030
 namespace f4m_1406a8030 {
@@ -66,13 +68,6 @@ void BGSPackageDataNameMap::SetPublic(uint8_t aucUID, bool abPublic)
 
 // @f4 0x1406a80c0
 namespace f4m_1406a80c0 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-
-    const char* data;
-};
 
 struct Entry_1406a80c0
 {
@@ -248,13 +243,6 @@ namespace f4m_1406a8460 {
 // also lets go of the entry block. Every slot is free afterwards. The table is a private stand-in of BSTScatterTable
 // (field names after CommonLibF4 BSTHashMap.h); BSFixedString's destructor is bound by name.
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    uint8_t unknown000[0x8];
-};
 
 class ScatterTable
 {
@@ -474,12 +462,6 @@ void AllocatorArray::FUN_1406a87a0()
 
 // @f4 0x1406a8830
 namespace f4m_1406a8830 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct NamedEntry {
     BSFixedString key;

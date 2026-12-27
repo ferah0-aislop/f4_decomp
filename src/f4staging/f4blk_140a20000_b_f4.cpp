@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140a20000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <type_traits>
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a2b1e0
 namespace f4m_140a2b1e0 {
@@ -295,14 +297,6 @@ namespace f4m_140a2b980 {
 // name, health and background percentages and the warning colour, and lines the legendary and skull icons up after
 // the label.
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* QString() const;
-
-    const char* data;
-};
 
 class BSGFxObject {
 public:

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1405b4500
 namespace f4m_1405b4500 {
@@ -175,14 +176,6 @@ namespace f4m_1405b46f0 {
 // TESNPC::GetMorphNameForSlider
 // src: PDB 1.10.155
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-private:
-    void* m_data;
-};
 
 struct Owner_140604490;
 

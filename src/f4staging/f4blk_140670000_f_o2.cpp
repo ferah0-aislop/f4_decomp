@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140670000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x14067f080
 namespace f4m_14067f080 {
@@ -221,14 +223,7 @@ bool FUN_14067f670(ManagedObject* const& object)
 // @f4 0x14067f750
 namespace f4m_14067f750 {
 // Stand-in for the engine string type whose constructor runs first.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* str);
 
-private:
-    const char* m_data;
-};
 
 // Stand-in record; the target is its constructor (no PDB name).
 struct Object_14067f750

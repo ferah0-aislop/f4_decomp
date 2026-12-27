@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_1400e0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400ea190
 namespace f4m_1400ea190 {
@@ -204,12 +206,7 @@ struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 };
 
 // The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::~BSFixedString  // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-    void* data;
-};
+
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: PC_PDB_2019 (class name)
@@ -440,11 +437,6 @@ BSFaceGenPendingHeadData::~BSFaceGenPendingHeadData() {
 // @f4 0x1400eaba0
 namespace f4m_1400eaba0 {
 class NiTexture;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 

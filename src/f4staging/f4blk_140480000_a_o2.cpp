@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140480000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "Setting.h"
 #include <math.h>
+#include "BSFixedString.h"
 
 // @f4 0x14048a400
 namespace f4m_14048a400 {
@@ -307,12 +309,6 @@ struct NiColorA {
     float r, g, b, a;
 };
 
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char*);
-private:
-    const char* pData;
-};
 
 class TESTexture : public BaseFormComponent {
 public:

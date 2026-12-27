@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140a80000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140a8a040
 namespace f4m_140a8a040 {
@@ -287,17 +289,8 @@ public:
 }} // namespace Scaleform::GFx
 
 // ---- BSFixedString / BSFixedStringCS (private stand-ins)
-class BSFixedString {
-public:
-    const char* QString() const;
-    void* m_data;
-};
 
-class BSFixedStringCS {
-public:
-    unsigned QLength() const;
-    void* m_data;
-};
+
 
 // ---- engine types used by the calls (private stand-ins; sizes from the PDB field spans)
 class BSGFxObject : public Scaleform::GFx::Value {

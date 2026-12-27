@@ -1,16 +1,11 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x141c4a570
 // BSTreadTransfInterpolator::LinkInfo's vector deleting destructor: walk the
 // link array backwards, destroy each link's name string, then release the block.
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* m_pcStr;              // +0x00
-};
 
 class MemoryManager
 {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141477030
 namespace f4m_141477030 {
@@ -560,10 +561,6 @@ class IVMSaveLoadInterface;
 struct IHandleReaderWriter;
 }
 
-class BSFixedString {
-public:
-	void* pData;
-};
 
 namespace GameScript {
 namespace Internal {

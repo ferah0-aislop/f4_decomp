@@ -1,6 +1,8 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include <new>
 #include <string>
+#include "BSFixedString.h"
 
 extern void FUN_1409ff0a0(std::string *self, std::string &&right);
 
@@ -26,15 +28,6 @@ template <> inline void string::_Copy(size_t capacity, size_t oldLength) {
 }
 
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char *);
-    ~BSFixedString();
-    BSFixedString &operator=(const BSFixedString &);
-    BSFixedString &operator=(BSFixedString &&);
-    const char *data;
-};
 struct KeyFunctor {
     const void *const *vtable;
     BSTArrayHeapAllocator *allocator;

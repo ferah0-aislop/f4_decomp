@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140600000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14060c050
 namespace f4m_14060c050 {
@@ -272,15 +274,7 @@ namespace BGSHeadPart {
 }
 
 // The engine's interned string handle (PC_PDB_2019: 8 bytes).
-class BSFixedString {
-public:
-    BSFixedString()
-    {
-        FUN_141b41ca0(this);
-    }
 
-    void* pData;              // 0x0
-};
 
 // A localized string: an interned string handle, set up by the engine's own constructor.
 class BGSLocalizedString {
@@ -865,13 +859,7 @@ ItemArray::~ItemArray() throw()
 // @f4 0x14060cb20
 namespace f4m_14060cb20 {
 // The engine's pooled string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
 
-    const char* data;
-};
 
 // An element of the array; its fields are not identified yet.
 struct EquipSlotData

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141350000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
@@ -8,17 +9,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x14135b850
 namespace f4m_14135b850 {
-class BSFixedString
-{
-public:
-    BSFixedString();    // src: PC_PDB_2019 0x141b41ca0
-    ~BSFixedString();   // src: PC_PDB_2019 0x141b41e60
-
-    const char* data;
-};
 
 class PlayerCharacter : public Actor
 {
@@ -349,9 +343,6 @@ extern unsigned int DAT_1438cce00;
 extern void FUN_141b0f450(char *, unsigned int *) throw();
 extern void FUN_141b0f2e0(MemoryManager *, void *, bool) throw();
 
-struct BSFixedString {
-    const char *entry;
-};
 extern const char *FUN_141b41fe0(const BSFixedString *) throw();
 
 namespace BSScript {

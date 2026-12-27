@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140ebb890
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -13,12 +14,6 @@ namespace f4m_140ebb890 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apStr);  // 0x141b41d40
-    ~BSFixedString();
-    void* pData;
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {

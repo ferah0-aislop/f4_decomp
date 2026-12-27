@@ -1,15 +1,12 @@
 // src/f4staging/f4blk_1416e0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1416ec6d0
 namespace f4m_1416ec6d0 {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &other);
-  const char *data;
-};
 
 struct NamedStateEntry {
   explicit NamedStateEntry(const BSFixedString &value)
@@ -55,12 +52,6 @@ namespace BSStringPool
     struct Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* pcString);
-    BSStringPool::Entry* pData;
-};
 
 class NiBinaryStream
 {

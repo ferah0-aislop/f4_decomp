@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
@@ -168,12 +169,7 @@ public:
 };
 
 // A string value of a pipboy object that keeps its text itself
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS(const char* apchString);
-    void* pData;   // 0x00
-};
+
 
 // One primitive value of a pipboy object.  src: PC_PDB_2019 (slots)
 template <class T>

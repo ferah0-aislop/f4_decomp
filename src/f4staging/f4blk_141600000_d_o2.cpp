@@ -7,6 +7,7 @@
 #include <new>
 #include <stdlib.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x14160d070
 namespace f4m_14160d070 {
@@ -465,7 +466,6 @@ namespace f4m_14160d760 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BSAnimationGraphLoadScrapper;
-class BSFixedString { const char* m_data; };
 
 // src: PC_PDB_2019 (IBSTCreator<T>)
 template <class T>

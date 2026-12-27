@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140630000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <windows.h>
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x140634030
 namespace f4m_140634030 {
@@ -843,12 +845,6 @@ namespace f4m_140634ae0 {
 // src: PC_PDB_2019 0x140634ae0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* pData;
-};
 
 class TESForm
 {

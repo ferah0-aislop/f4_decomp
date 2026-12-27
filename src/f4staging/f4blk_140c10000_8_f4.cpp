@@ -1,19 +1,12 @@
 // src/f4staging/f4blk_140c10000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140c18df0
 namespace f4m_140c18df0 {
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const BSFixedStringCS& other);
-    BSFixedStringCS(BSFixedStringCS&& other);
-    ~BSFixedStringCS();
-    const char* QString() const;
-
-    const char* data;
-};
 
 struct TESBoundObject {
     uint64_t unk00;

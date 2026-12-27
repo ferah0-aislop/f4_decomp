@@ -1,5 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
 #include <string.h>
@@ -8,6 +10,7 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x1405febe0, Shared/TESForms/Character/TESRace.cpp (names, layouts, local names).
 
@@ -35,23 +38,6 @@ struct RACE_DATA
 
 class BGSKeyword : public TESForm {};
 
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const char* text);
-    BSFixedString& operator=(const BSFixedString& other);
-    const void* pData;
-};
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-    const void* pData;
-};
 
 class TESFile
 {

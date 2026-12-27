@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141db0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "hkPlanarPrelude.h"
@@ -18,15 +19,7 @@ class Entry;
 // src: PDB 1.10.155 (class BSFixedString: the member pData, the copy and assignment, QString and the destructor)
 // The interned-string handle: the shared header gives only the entry pointer, so the copy, assignment, text and
 // destruction used here are declared on this stand-in, at the same layout.
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& rhs);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* QString() const;
 
-    BSStringPool::Entry* pData;
-};
 
 class BSTriShape;
 class BSDynamicTriShape;

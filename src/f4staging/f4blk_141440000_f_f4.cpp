@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <utility>
+#include "BSFixedString.h"
 
 // @f4 0x14144f010
 namespace f4m_14144f010 {
@@ -158,11 +159,6 @@ namespace f4m_14144f240 {
 // handle. Names after CommonLibF4 (BSScript.h: Object, ObjectTypeInfo, IObjectHandlePolicy, IVirtualMachine,
 // ObjectBindPolicy; BSTSmartPointer.h); private stand-ins until include/ has them, unnamed slots by offset.
 
-class BSFixedString
-{
-public:
-    uint8_t unknown000[0x8];
-};
 
 class ObjectTypeInfo
 {

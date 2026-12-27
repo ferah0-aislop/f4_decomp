@@ -3,15 +3,12 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1402fa050
 namespace f4m_1402fa050 {
 struct BSResource_ID;
 
-struct BSFixedString {
-    uint32_t hash;
-    uint32_t padding;
-};
 
 struct BaseFormComponent {
     void *__vftable;

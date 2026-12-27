@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1412ca560
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -19,13 +20,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& asOther);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x141002000
 namespace f4m_141002000 {
@@ -725,10 +726,6 @@ namespace f4m_141002d40 {
 // src: PDB 1.10.155
 struct CombatBlackboardMemberBase;
 
-// src: PDB 1.10.155 -- Bethesda ref-counted string, a single data pointer.
-struct BSFixedString {
-    const void* data;
-};
 
 // src: PDB 1.10.155 -- BSFixedString::BSFixedString(BSFixedString* dst, const BSFixedString* src)
 extern void FUN_141b41d70(BSFixedString* dst, const BSFixedString* src);

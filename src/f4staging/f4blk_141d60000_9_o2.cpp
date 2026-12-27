@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d60000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
@@ -16,12 +17,6 @@
 namespace f4m_141d69050 {
 // 0x141d69050
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-    const char* QString() const;
-};
 
 class MemoryManager {
 protected:

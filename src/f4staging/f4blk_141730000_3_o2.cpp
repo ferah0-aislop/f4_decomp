@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141730000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x141733750
 namespace f4m_141733750 {
@@ -170,11 +172,6 @@ int FUN_141733b00(int64_t argument1,uint64_t argument2)
 
 // @f4 0x141733b40
 namespace f4m_141733b40 {
-class BSFixedString {
-public:
-    const char* pData;
-    BSFixedString(const BSFixedString& other);
-};
 
 namespace BShkbUtils {
 struct SavedIntervalTransitionInfo {
@@ -453,11 +450,6 @@ void* FUN_141733f00(BSTObjectArenaScrapAlloc* self)
 
 // @f4 0x141733f90
 namespace f4m_141733f90 {
-class BSFixedString
-{
-public:
-    const char* pString;
-};
 
 namespace BShkbUtils {
 struct ClipGeneratorSaveData

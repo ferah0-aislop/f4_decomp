@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140620000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <cstdint>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140628080
 namespace f4m_140628080 {
@@ -671,13 +673,6 @@ namespace f4m_140628ea0 {
 // left with no entries and no capacity. The table is a private stand-in of BSTScatterTable (field names after
 // CommonLibF4 BSTHashMap.h); BSFixedString's destructor and MemoryManager::Deallocate are bound by name.
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    uint8_t unknown000[0x8];
-};
 
 extern MemoryManager DAT_1438cc980;   // the main heap
 extern int32_t DAT_1438cce00;         // its initialization state

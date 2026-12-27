@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140bf0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -9,13 +10,6 @@
 namespace f4m_140bf9040 {
 namespace BSStringPool { class Entry; }
 
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSContainer
 {

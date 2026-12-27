@@ -1,17 +1,14 @@
 // src/f4staging/f4blk_141c80000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141c8a150
 namespace f4m_141c8a150 {
 namespace BSStaticTriShapeDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;
@@ -95,12 +92,6 @@ void BSTArray<StaticTriShapeHandleEntry, BSTSmallArrayHeapAllocator<48> >::Destr
 namespace f4m_141c8a7c0 {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 struct BSStaticTriShapeDB { struct CpuBuffer; struct DBTraits {}; };
 

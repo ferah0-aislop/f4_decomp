@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "BSFixedString.h"
 
 // @f4 0x14016d240
 namespace f4m_14016d240 {
@@ -13,11 +14,6 @@ namespace f4m_14016d240 {
 class NiAVObject;
 class BSISoundDescriptor { public: struct ExtraResolutionData; };
 
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-    const char* pData;
-};
 
 class BSUtilities {
 public:

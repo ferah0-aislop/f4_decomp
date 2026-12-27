@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140b00000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b06030
 namespace f4m_140b06030 {
@@ -271,11 +273,6 @@ public:
 class FunctionHandler { public: struct Params; };
 } }
 
-class BSFixedStringCS
-{
-public:
-    void* pData;
-};
 
 extern char DAT_1438cc980;      // the memory manager
 extern unsigned int DAT_1438cce00;       // its initialization state (2 = ready)

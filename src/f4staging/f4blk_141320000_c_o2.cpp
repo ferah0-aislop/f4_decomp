@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14132c060
 namespace f4m_14132c060 {
@@ -28,10 +29,6 @@ public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
-class BSFixedString {
-public:
-    void* m_data;
-};
 
 struct InventoryTableEntry {
     unsigned int key;

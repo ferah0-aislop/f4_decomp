@@ -1,18 +1,14 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "havok_base.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSNonReentrantSpinLock.h"
 #include <new>
+#include "BSFixedString.h"
 
 extern const char DAT_142e43708[];  // "HavokJobs"
 namespace BSStringPool { class Entry; }
-class BSFixedString {
-public:
-    BSFixedString(const char*);
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 class BSEventFlag { void* hEvent; };
 
 inline void* operator new(size_t size)

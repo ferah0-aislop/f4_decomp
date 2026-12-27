@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1413b0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -7,16 +8,6 @@
 
 // @f4 0x1413be6b0
 namespace f4m_1413be6b0 {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -665,15 +656,6 @@ BSEventNotifyControl LatentPlayerMover::ProcessEvent(const BGSActorCellEvent& ar
 
 // @f4 0x1413bebb0
 namespace f4m_1413bebb0 {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    unsigned int QLength() const;
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -814,14 +796,6 @@ bool LatentPlayerMover::TryMovePlayer(const BSFixedString& astrDest, MOVE_TYPE a
 namespace f4m_1413bece0 {
 extern const char DAT_142c4bb83[];
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* str);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 namespace BSScript
 {

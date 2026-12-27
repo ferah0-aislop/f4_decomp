@@ -1,20 +1,15 @@
 // src/f4staging/f4blk_142770000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x142773170
 #pragma push_macro("POST_COMPARE_ERROR_142773170")
 namespace f4m_142773170 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* m_pData;
-};
 
 class BSBitReader {
 public:
@@ -261,12 +256,6 @@ void BSScript::Internal::CodeTasklet::HandleCompareGTE(BSBitReader& akArgStream)
 namespace f4m_142773640 {
 // src: PC_PDB_2019 0x142773640
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 class BSBitReader {
 public:
@@ -503,12 +492,6 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 namespace f4m_142773780 {
 // src: PC_PDB_2019 0x142773780
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 class BSBitReader {
 public:
@@ -894,11 +877,6 @@ public:
     unsigned __int64 uiBitOffset;
 };
 
-class BSFixedString {
-public:
-    void* pData;
-    ~BSFixedString();
-};
 
 namespace BSScript {
 
@@ -1032,15 +1010,6 @@ bool BSScript::Internal::CodeTasklet::HandleReturn(BSBitReader& akArgStream)
 namespace f4m_142773a90 {
 // src: PC_PDB_2019 0x142773a90
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char* s);
-    ~BSFixedString();
-    uint32_t QLength() const;
-    const char* QString() const;
-    const char* data;
-};
 
 class MemoryManager {
 public:

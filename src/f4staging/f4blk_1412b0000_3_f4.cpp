@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1412b0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -135,14 +136,6 @@ public:
 extern BSReadWriteLock DAT_145adc4b8;   // the subtitle lock
 extern uint32_t DAT_1438cce04;          // the null pointer-handle value
 
-// src: PC_PDB_2019 (BSFixedStringCS, reduced)
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-
-    const char* pData;   // 00
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR>, reduced)
 struct ObjectRefHandle
@@ -307,7 +300,6 @@ public:
 
 extern BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
-class BSFixedStringCS { BSStringPool::Entry* pData; };
 struct SubtitleInfo {
     BSPointerHandle<TESObjectREFR> hSpeaker; // name inferred
     BSFixedStringCS text; // name inferred

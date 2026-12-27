@@ -1,20 +1,17 @@
 // src/f4staging/f4blk_141320000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141325100
 namespace f4m_141325100 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager*, int*);
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 class ScrapHeap;
 class BSScrapArrayAllocator {
 public:

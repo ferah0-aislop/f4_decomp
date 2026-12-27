@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
@@ -25,11 +26,6 @@ class TESFile {
     CHUNK_ID GetTESChunk();
     bool GetChunkData(void *, unsigned);
     bool NextChunk();
-};
-class BSFixedStringCS {
-  public:
-    const char *pData;
-    ~BSFixedStringCS();
 };
 class BGSLocalizedString : public BSFixedStringCS {
   public:

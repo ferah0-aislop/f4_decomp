@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "Actor.h"
 #include "ActorValue.h"
 #include "IKeywordFormBase.h"
@@ -113,10 +114,7 @@ class SpellItem;
 class TESAmmo;
 class TESLevItem;
 // src: PC_PDB_2019 TESObjectWEAP base classes through WeaponData
-class BSFixedStringCS {
-public:
-  BSStringPool::Entry *pData;
-};
+
 class BGSLocalizedString {
 public:
   BSFixedStringCS StringData;

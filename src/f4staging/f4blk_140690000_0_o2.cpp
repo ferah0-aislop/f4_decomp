@@ -242,10 +242,6 @@ public:
     return !size ? 0 : static_cast<T *>(data) + size;
   }
 };
-class BSFixedString {
-public:
-  const char *value;
-};
 namespace BGSCharacterMorph {
 struct Slider {
   BSFixedString morphNames[2];
@@ -301,8 +297,8 @@ int lambda_174deb3653c65a5bca6baf64c542baf8::operator()(
       float otherValue = firstValue;
       for (unsigned candidate : other->sliders) {
         Slider *otherSlider = FUN_140604490(race, candidate);
-        if (slider->morphNames[0].value == otherSlider->morphNames[0].value &&
-            slider->morphNames[1].value == otherSlider->morphNames[1].value) {
+        if (slider->morphNames[0].pData == otherSlider->morphNames[0].pData &&
+            slider->morphNames[1].pData == otherSlider->morphNames[1].pData) {
           otherID = candidate;
           otherValue = FUN_1405b4470(second, candidate);
           break;

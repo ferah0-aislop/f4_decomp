@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x14016d160
 namespace f4m_14016d160 {
@@ -238,14 +239,6 @@ class BGSSoundDescriptorForm;
 class TESActorBase;
 class EquippedItem;
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESBoundObject: GetSoundForTag in vtable slot 93)
 class TESBoundObject : public TESForm

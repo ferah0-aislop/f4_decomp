@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1412b0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1412b4380
 namespace f4m_1412b4380 {
@@ -318,14 +320,8 @@ template BSTArrayIterator<SubtitleInfo> BSTArray<SubtitleInfo, BSTArrayHeapAlloc
 
 // @f4 0x1412b49d0
 namespace f4m_1412b49d0 {
-class BSFixedStringCS;
 extern void FUN_141b427e0(BSFixedStringCS*);
 
-class BSFixedStringCS {
-    const char* data;
-public:
-    ~BSFixedStringCS() { FUN_141b427e0(this); }
-};
 
 struct SubtitleInfo {
     unsigned char speakerData[8];

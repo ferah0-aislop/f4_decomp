@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141b20000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -8,6 +9,7 @@
 #include <new>
 #include <stdlib.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141b21020
 namespace f4m_141b21020 {
@@ -16,14 +18,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    static const BSFixedString& QEmptyString();
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSStorageDefs
 {
@@ -297,14 +291,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
 };
@@ -442,15 +428,6 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    const char* pData;
-};
 
 // Holds a lock for the lifetime of the object.
 

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140520000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140526080
 namespace f4m_140526080 {
@@ -172,6 +174,6 @@ bool Script::ShowInventoryVarsFunction(const SCRIPT_PARAMETER *apParameters, con
 // @f4 0x140526c00
 namespace f4m_140526c00 {
 // src: F03 script command ABI; target BSFixedString constructor/destructor symbols.
-struct BSFixedString{const char* value;BSFixedString(const char*);~BSFixedString();};struct Manager{void FUN_14204cb90(const BSFixedString&,unsigned);};extern Manager* DAT_1458d0ac8;extern bool FUN_1404e37d0(void*,void*,unsigned*,void*,void*,void*,void*,...);
+struct Manager{void FUN_14204cb90(const BSFixedString&,unsigned);};extern Manager* DAT_1458d0ac8;extern bool FUN_1404e37d0(void*,void*,unsigned*,void*,void*,void*,void*,...);
 bool FUN_140526c00(void* params,void* data,void* object,void* containing,void* script,void* events,double* result,unsigned* offset){char text[0x104];if(!FUN_1404e37d0(params,data,offset,object,containing,script,events,text))return false;Manager* manager=DAT_1458d0ac8;manager->FUN_14204cb90(BSFixedString(text),1);return true;}
 }   // namespace f4m_140526c00

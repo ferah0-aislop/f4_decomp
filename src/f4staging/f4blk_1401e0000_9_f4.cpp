@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1401e0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1401e9080
 namespace f4m_1401e9080 {
@@ -256,13 +258,7 @@ struct NiPointer {
 class NiAVObject : public NiRefObject {
 };
 
-class BSFixedString;
 extern void FUN_141b41e60(BSFixedString*) throw();
-class BSFixedString {
-    const char* entry;
-public:
-    ~BSFixedString() { FUN_141b41e60(this); }
-};
 
 class SegmentMap;
 extern void FUN_1401ec390(SegmentMap*) throw();

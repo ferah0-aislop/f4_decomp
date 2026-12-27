@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x14140d630
 namespace f4m_14140d630 {
@@ -43,10 +44,7 @@ struct RefrOrInventoryObj
 };
 
 // src: PDB 1.10.155
-struct BSFixedString
-{
-    unsigned __int64 data;
-};
+
 
 // src: PDB 1.10.155
 struct CachedErrorMessage

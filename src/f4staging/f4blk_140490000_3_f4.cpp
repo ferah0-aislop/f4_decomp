@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140490000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x140493070
 namespace f4m_140493070 {
@@ -81,13 +83,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-
-    void* pData;  // 0x00
-};
 
 // Runs the enclosed code in a memory context and restores the thread's previous
 // context on the way out.

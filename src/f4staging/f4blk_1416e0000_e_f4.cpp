@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x1416eecb0
 namespace f4m_1416eecb0 {
@@ -17,11 +18,7 @@ struct BSStringPool
 };
 
 // src: PDB 1.10.155 (member); a private stand-in: only the pool entry is read here
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-};
+
 
 // src: PDB 1.10.155 (namespace and function names)
 namespace BSCRC32

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142740000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -111,13 +112,6 @@ unsigned lambda_930cba5d84e5ab0d55e2fed36d85771f::operator()(const AttachedScrip
 
 // @f4 0x14274d910
 namespace f4m_14274d910 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& aRhs);
-    const char* pData;
-};
 
 namespace BSStorageDefs {
 enum ErrorCode { kNone = 0 };
@@ -319,12 +313,6 @@ BSContainer::ForEachResult FUN_14274d910(SaveStructLambda* self, const BSScript:
 
 // @f4 0x14274dd00
 namespace f4m_14274dd00 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* pData;
-};
 
 namespace BSStorageDefs {
 enum ErrorCode { kNone = 0 };

@@ -1,5 +1,7 @@
 // src: PC_PDB_2019 0x140195f40
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 extern "C" {
 extern char DAT_1438cc980;
@@ -7,11 +9,6 @@ extern unsigned int DAT_1438cce00;
 extern void (*DAT_142c5bb78)(void*);
 }
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* m_pData;
-};
 
 void f4_free(void* p);
 

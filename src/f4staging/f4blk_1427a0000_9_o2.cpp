@@ -1097,9 +1097,6 @@ BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCo
 namespace f4m_1427a9e00 {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefPolicy> class BSTSmartPointer {

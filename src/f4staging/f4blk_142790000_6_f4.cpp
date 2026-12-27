@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142790000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -123,15 +124,7 @@ bool FindTypeForFunctionDefinition(const BSTSmartPointer<ObjectTypeInfo>& apSour
 // @f4 0x142796b60
 namespace f4m_142796b60 {
 // src: modding community (the engine's pooled string handle)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
 
-    void* pData;
-};
 
 class FixedLengthMemoryManagementPol {};
 
@@ -293,14 +286,6 @@ namespace BSStringPool
 class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString: the pooled string entry; assignment bound in the symbol map)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arRHS);
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32
 {

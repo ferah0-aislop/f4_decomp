@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140e62b60
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -143,9 +144,6 @@ public:
   }
 };
 
-class BSFixedString {
-  const char *data;
-};
 class BGSHeadPart {
 public:
   char headPartData[0x170];

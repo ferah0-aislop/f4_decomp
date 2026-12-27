@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141630000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141637030
 namespace f4m_141637030 {
@@ -74,10 +76,6 @@ namespace f4m_1416370d0 {
 // BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedStateMachineData,
 // BSTScatterTableDefaultKVStorage> >, 8> > via its destructor. // src: PC_PDB_2019 0x1416370d0
 
-struct BSFixedString {
-	const char* pData;
-	~BSFixedString();
-};
 
 struct SavedStateMachineData {
 	BSFixedString first;
@@ -147,11 +145,6 @@ namespace BSStringPool {
 struct Entry;
 }
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 namespace BShkbUtils {
 struct SavedSyncClipGenData {
@@ -587,15 +580,10 @@ void FUN_141637970(Object* obj)
 
 // @f4 0x1416379b0
 namespace f4m_1416379b0 {
-struct BSFixedString;
 void FUN_141b41e60(BSFixedString* string) throw();
 
 // A pooled, shared string.  src: modding community
-struct BSFixedString {
-    ~BSFixedString() throw() { FUN_141b41e60(this); }
 
-    void* data;
-};
 
 class BSScrapArrayAllocator;
 void FUN_141b114b0(BSScrapArrayAllocator* allocator) throw();

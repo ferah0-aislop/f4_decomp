@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141260000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
 #include <memory>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141263490
 namespace f4m_141263490 {
@@ -240,13 +242,6 @@ ContainerMenu::ContainerMenu(const UIMessage&)
 namespace f4m_1412638c0 {
 // FUN_1412638c0: the container menu's message handler (open, close, item changes, updates).
 
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    void* data;
-};
 
 struct MenuModeEvent {
     MenuModeEvent(const BSFixedString& text) : name(text), arg(0) {}

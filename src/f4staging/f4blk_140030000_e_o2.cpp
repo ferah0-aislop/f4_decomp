@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x14003e040
 namespace f4m_14003e040 {
@@ -772,12 +773,6 @@ namespace f4m_14003eb90 {
 // sub-segments of the current segment according to the health threshold encoded in each sub-segment's user index
 // (or hides damaged decal sub-segments), recording what changed.
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* data;
-};
 
 class NiExtraData {
 public:

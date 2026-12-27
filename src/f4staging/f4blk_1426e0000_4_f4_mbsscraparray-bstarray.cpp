@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1426e40e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,12 +21,7 @@ namespace f4m_1426e40e0 {
 
 // Private BSFixedString: the shared header declares no members; the function
 // calls its default constructor and destructor (out of line in the listing).
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  const char *data;
-};
+
 
 // Private BSStorage: only the virtual slots this function calls are named.
 class BSStorage {

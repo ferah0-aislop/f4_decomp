@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <stddef.h>
+#include "BSFixedString.h"
 
 // @f4 0x1406bf000
 namespace f4m_1406bf000 {
@@ -255,7 +256,6 @@ namespace f4m_1406bf130 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IProcedureTreeExecState;
-class BSFixedString { const char* m_data; };
 
 // src: PC_PDB_2019 (IBSTCreator<T>)
 template <class T>
@@ -363,7 +363,6 @@ namespace f4m_1406bf210 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IProcedureTreeItem;
-class BSFixedString { const char* m_data; };
 
 // src: PC_PDB_2019 (IBSTCreator<T>)
 template <class T>
@@ -1522,10 +1521,6 @@ void FUN_1406bf790(int64_t argument1)
 
 // @f4 0x1406bf810
 namespace f4m_1406bf810 {
-class BSFixedString {
-public:
-    const char* data;
-};
 
 class IProcedureTreeExecState {
 public:

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1407c0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1407cf270
 namespace f4m_1407cf270 {
@@ -159,17 +161,6 @@ namespace f4m_1407cf420 {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString();
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class BGSTerrainVisibilityData;
 
@@ -470,11 +461,6 @@ Entry_1407cf510* Streamer_1407cf510::PopRequestIfSameOrBetter(uint32_t auiPriori
 // @f4 0x1407cfbc0
 namespace f4m_1407cfbc0 {
 class BGSTerrainVisibilityData;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BGSTerrainVisibilityDataDB { struct DBTraits {}; }
 
@@ -581,11 +567,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 64>::ReleaseRequest(
 // @f4 0x1407cfc70
 namespace f4m_1407cfc70 {
 class BGSTerrainVisibilityData;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BGSTerrainVisibilityDataDB { struct DBTraits {}; }
 

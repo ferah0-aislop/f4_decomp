@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141370000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <emmintrin.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x14137e050
 namespace f4m_14137e050 {
@@ -742,12 +744,6 @@ public:
 	long refCount;  // 08
 };
 
-struct BSFixedString
-{
-	void FUN_141b41e60() throw();
-
-	const char* data;  // 00
-};
 
 namespace TESObjectREFRDef
 {
@@ -776,7 +772,7 @@ void AliasFunctor14137eee0::FUN_14137eee0()
 	RefCounted* held = object;
 	if (held && _InterlockedDecrement(&held->refCount) == 0)
 		held->DeleteThis(1);
-	name.FUN_141b41e60();
+	name.~BSFixedString();
 	this->TESObjectREFRDef::IAliasFunctor::~IAliasFunctor();
 }
 }   // namespace f4m_14137eee0

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140600000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x14060f080
 namespace f4m_14060f080 {
@@ -41,7 +43,6 @@ void BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3> >
 
 // @f4 0x14060f0d0
 namespace f4m_14060f0d0 {
-struct BSFixedString { ~BSFixedString(); void* data; };
 struct KeyedString_14060f0d0 { void* key; BSFixedString value; };
 struct KeyedStringArray_14060f0d0 { KeyedString_14060f0d0* data; void DestroyRange(uint32_t index, uint32_t count); };
 void KeyedStringArray_14060f0d0::DestroyRange(uint32_t index, uint32_t count) { KeyedString_14060f0d0* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~KeyedString_14060f0d0(); }
@@ -49,7 +50,6 @@ void KeyedStringArray_14060f0d0::DestroyRange(uint32_t index, uint32_t count) { 
 
 // @f4 0x14060f110
 namespace f4m_14060f110 {
-class BSFixedString { const void* entry; };
 namespace InteractionUtils {
     struct InteractionCombatData {
         unsigned char interactionData[24];

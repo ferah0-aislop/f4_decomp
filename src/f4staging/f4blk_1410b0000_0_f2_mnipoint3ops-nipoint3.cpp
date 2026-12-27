@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1410b0570
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -23,10 +24,7 @@ class BGSKeyword;
 class Actor;
 
 // src: modding community
-class BSFixedString
-{
-    const char* data;
-};
+
 
 
 // src: PC_PDB_2019 0x140db8e40

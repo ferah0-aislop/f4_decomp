@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141340000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -12,14 +13,6 @@
 
 // @f4 0x1413423b0
 namespace f4m_1413423b0 {
-// src: PC_PDB_2019 (class BSFixedString, 8 bytes); the destructor is bound in the shared symbol map
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (class name); only the destructor is called here
 class BSLog
@@ -551,11 +544,6 @@ public:
     void* Allocate(size_t aSize, unsigned int aAlign, bool abAligned);
 };
 
-class BSFixedString {
-public:
-    const char* data;
-    const char* QString() const;
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, uint64_t aData, unsigned int aInitial);
@@ -642,7 +630,7 @@ public:
             entry_type* pCur = &pEntries[uiIdx];
             if (pCur && pCur->next != pFound) {
                 do {
-                    if (pCur->key.data == arKey.data) {
+                    if (pCur->key.pData == arKey.pData) {
                         pFound = pCur;
                         break;
                     }

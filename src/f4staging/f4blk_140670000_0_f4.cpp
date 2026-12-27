@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140670000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140670900
 namespace f4m_140670900 {
@@ -169,11 +171,6 @@ FffTriFileDataS::~FffTriFileDataS()
 namespace f4m_140670b90 {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSFaceGenDB { namespace TRI { struct DBTraits {}; class TriData; } }
 

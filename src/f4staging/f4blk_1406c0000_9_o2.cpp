@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <atomic>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1406c9050
 namespace f4m_1406c9050 {
@@ -1095,14 +1096,6 @@ inline ActorPointer LookupActor(const ActorHandle& h)
     return actor;
 }
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

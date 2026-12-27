@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141380000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141381040
 namespace f4m_141381040 {
@@ -37,11 +39,6 @@ void BSTEventSinkGameScript_StatsEventPtrArray::Clear(bool freeMemory)
 
 // @f4 0x141381080
 namespace f4m_141381080 {
-struct BSFixedString
-{
-    uint64_t unknown000;
-    ~BSFixedString();
-};
 
 struct Object
 {

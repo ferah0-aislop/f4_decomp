@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141c10000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -7,6 +8,7 @@
 #include "MemoryManager.h"
 #include <stdlib.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141c132b0
 namespace f4m_141c132b0 {
@@ -618,16 +620,6 @@ namespace f4m_141c137e0 {
 // NiControllerSequence::AddInterpolator: fills an IDTag from the five name
 // strings and forwards to the IDTag overload of AddInterpolator.
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-
-private:
-    const char* m_data;
-};
 
 class NiInterpolator;
 

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <emmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14003d120
 namespace f4m_14003d120 {
@@ -34,10 +35,6 @@ public:
 
 class BGSKeyword : public TESForm {};
 
-class BSFixedString {
-public:
-    const char* text;
-};
 
 struct NiPoint3 {
     NiPoint3() {}

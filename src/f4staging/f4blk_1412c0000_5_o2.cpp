@@ -5,6 +5,7 @@
 #include <string>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412c5020
 namespace f4m_1412c5020 {
@@ -636,10 +637,7 @@ bool FUN_1412c5b50(unsigned int* apValue, void** appObject)
 // @f4 0x1412c5bc0
 namespace f4m_1412c5bc0 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "Setting.h"
+#include "BSFixedString.h"
 
 // @f4 0x14129e2c0
 namespace f4m_14129e2c0 {
@@ -65,9 +66,6 @@ class BSInputEventUser {
 
 public:
   virtual ~BSInputEventUser();
-};
-class BSFixedString {
-  const char *value;
 };
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:

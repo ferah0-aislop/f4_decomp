@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <new>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x141d660b0
 namespace f4m_141d660b0 {
@@ -170,13 +171,7 @@ namespace f4m_141d668b0 {
 // Saves a BSConnectPoint::Children extra-data block: the base data, a flag, the child count and each child name.
 
 // A reference-counted engine string.  src: modding community
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41fe0
-    const char* QString() const;
 
-    void* data;  // 00
-};
 
 // A byte stream the NIF writer saves into.  src: RTTI (class key)
 class NiBinaryStream {
@@ -394,11 +389,6 @@ void FUN_141d66960(void)
 
 // @f4 0x141d66970
 namespace f4m_141d66970 {
-class BSFixedString {
-public:
-    BSFixedString(const char* text);       // 0x141b41d40
-    const char* data;
-};
 
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;

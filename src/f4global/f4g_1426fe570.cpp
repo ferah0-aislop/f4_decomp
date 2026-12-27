@@ -1,4 +1,6 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 extern char DAT_1438cc980[];  // cbuffer
 extern unsigned int DAT_1438cce00;  // uiinitFence
@@ -24,14 +26,6 @@ inline void operator delete[](void* apMemory)
     MemoryManager::GetSingleton().Deallocate(apMemory, false);
 }
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 namespace BSScript
 {

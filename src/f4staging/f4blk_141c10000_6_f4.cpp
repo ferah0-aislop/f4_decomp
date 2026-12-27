@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141c10000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiExtraData.h"
 #include <intrin.h>
@@ -21,11 +22,6 @@ public:
       FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
     FUN_141b0f2e0(reinterpret_cast<MemoryManager *>(DAT_1438cc980), p, false);
   }
-};
-class BSFixedString {
-public:
-  const char *data;
-  ~BSFixedString();
 };
 class NiObject {
 public:
@@ -117,17 +113,7 @@ namespace f4m_141c16cd0 {
 
 // src: PDB 1.10.155 (member, the constructor from text, the destructor, QString); a private stand-in until include/
 // has it
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-    const char* QString() const;
-
-private:
-    void* pData;
-};
 
 // src: PDB 1.10.155 (members, GetBaseRTTI): a class's run-time type: its name and its base class's type
 class NiRTTI

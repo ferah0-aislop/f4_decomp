@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14128e120
 namespace f4m_14128e120 {
@@ -88,11 +89,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-class BSFixedString {
-public:
-    void* pData;
-    const char* QString() const;
-};
 
 class NiRefObject {
 public:

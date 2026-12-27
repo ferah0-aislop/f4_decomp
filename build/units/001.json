@@ -2709,7 +2709,7 @@
 "??_C@_0N@JJEIDEJ@bBlockPipboy?$AA@":"0x142d8bba0",
 "?DAT_142bf5080@@3EA":"0x142bf5080",
 "?DAT_145aa4388@@3PEAUHolder_1412a8830@@EA":"0x145aa4388",
-"?DAT_145adc2d0@@3UBSFixedString@@A":"0x145adc2d0",
+"?DAT_145adc2d0@@3VBSFixedString@@A":"0x145adc2d0",
 "?DAT_145adc2d8@@3HA":"0x145adc2d8",
 "?FUN_142936bcc@@YAXPEAX@Z":"0x142936bcc"
 }
@@ -9411,8 +9411,8 @@
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z":"0x141b10d80",
 "?DAT_142c496c8@@3PAPEBXA":"0x142c496c8",
 "?DAT_142c49db8@@3PAPEBXA":"0x142c49db8",
-"?FUN_141b41ca0@@YAXPEAUBSFixedString@@@Z":"0x141b41ca0",
-"?FUN_141b41e60@@YAXPEAUBSFixedString@@@Z":"0x141b41e60",
+"??0BSFixedString@@QEAA@XZ":"0x141b41ca0",
+"??1BSFixedString@@QEAA@XZ":"0x141b41e60",
 "?FUN_14270a120@@YAXPEAVICachedErrorMessage@BSScript@@@Z":"0x14270a120",
 "?FUN_14270a140@@YAXPEAVICachedErrorMessage@BSScript@@@Z":"0x14270a140",
 "?LoadAndCreate@DelayFunctor@GameScript@@SA_NAEBVBSStorage@@IAEAV?$BSTSmartPointer@VDelayFunctor@GameScript@@UBSTSmartPointerIntrusiveRefCount@@@@AEA_N@Z":"0x1412d4710",
@@ -10917,7 +10917,7 @@
 ],
 "symbols":{
 "??0TypeInfo@BSScript@@QEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z":"0x1426fcb40",
-"?DAT_145ade770@@3UBSFixedString@@A":"0x145ade770"
+"?DAT_145ade770@@3VBSFixedString@@A":"0x145ade770"
 }
 },
 {

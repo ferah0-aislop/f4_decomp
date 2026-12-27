@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141c60000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <type_traits>
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x141c6b210
 namespace f4m_141c6b210 {
@@ -634,14 +636,7 @@ NiObject* NiPSysBoundUpdateModifier::CreateObject()
 // @f4 0x141c6b870
 namespace f4m_141c6b870 {
 // src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
-class BSFixedString
-{
-public:
-	BSFixedString(const char* string) throw();
-	~BSFixedString() throw();
 
-	const char* data;
-};
 
 // Stand-in for NiPSysModifier (src: RTTI); its constructor is FUN_141c651d0.
 class NiPSysModifier_FUN_141c651d0

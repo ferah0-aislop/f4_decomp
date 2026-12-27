@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141410000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1414104e0
 namespace f4m_1414104e0 {
@@ -89,7 +91,6 @@ void FUN_1414106f0(uint64_t a0, uint32_t a1, uint64_t a2, uint64_t a3, uint32_t 
 
 // @f4 0x141410a30
 namespace f4m_141410a30 {
-struct BSFixedString;
 struct AnimEvent;
 struct AnimCallbackMgr;
 struct IVirtualMachine;
@@ -106,16 +107,6 @@ void FUN_141359110(const TESForm* form, const char* msg, IVirtualMachine* vm, ui
 uint32_t FUN_1404de1a0(const TypeInfo* self) throw();
 void FUN_1426f0960(Variable* self) throw();
 
-struct BSFixedString {
-    const char* data;
-
-    BSFixedString(const BSFixedString& other) throw() {
-        FUN_141b41d70(this, other);
-    }
-    ~BSFixedString() throw() {
-        FUN_141b41e60(this);
-    }
-};
 
 struct AnimEvent {
     uint32_t formID;

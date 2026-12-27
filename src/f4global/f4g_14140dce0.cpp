@@ -1,8 +1,10 @@
 // ObjectReference script binding (BGSTESObjectREFRBindings.cpp); std::function and the functors are stand-ins.
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 (class ScrapHeap; Allocate 0x141b13f70)
 class ScrapHeap
@@ -303,13 +305,6 @@ public:
 	virtual void v3a();
 	virtual void v3b();
 	virtual void PostError(const BSScript::ICachedErrorMessage& arMessage, unsigned int auiStackID, int aiSeverity);
-};
-class BSFixedString
-{
-public:
-	BSFixedString();
-	~BSFixedString();
-	void* pData;
 };
 
 struct __declspec(novtable) ErrorMessage_14140dce0 : ErrorMessageBase_14140dce0

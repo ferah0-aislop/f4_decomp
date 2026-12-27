@@ -3,11 +3,13 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14127b640
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -24,14 +26,7 @@ namespace f4m_14127b640 {
 // ---------------------------------------------------------------------------
 
 // Interned string handle. The shared header does not declare its members yet.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-    ~BSFixedString();
 
-    const void* pData;
-};
 
 class NiColor
 {

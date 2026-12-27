@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140280000_e_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <math.h>
+#include "BSFixedString.h"
 
 // @f4 0x14028e8a0
 namespace f4m_14028e8a0 {
@@ -10,7 +12,6 @@ class TESRegionData { public:
     bool bOverride,bIgnore; unsigned char cPriority;
     bool SetPriority(unsigned char);
 };
-class BSFixedStringCS { const char* data; public: BSFixedStringCS& operator=(const BSFixedStringCS&); };
 class TESRegionDataMap : public TESRegionData {
     BSFixedStringCS MapName;
 public: virtual void BlendInto(const TESRegionData*,unsigned);

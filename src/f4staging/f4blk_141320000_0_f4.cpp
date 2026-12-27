@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141320000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x141320500
@@ -98,18 +100,6 @@ int BindPropertyArrayElement(PropertyArrayBinding* binding, void* aElementValue)
 
 // @f4 0x141320c20
 namespace f4m_141320c20 {
-class BSFixedString
-{
-public:
-    BSFixedString() { FUN_141b41ca0(); }
-    ~BSFixedString();
-    BSFixedString& operator=(const char* text);
-
-    void FUN_141b41ca0();
-    const char* FUN_141b41fe0() const;
-
-    void* data;
-};
 
 int FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
 
@@ -221,8 +211,8 @@ void StructBindError::FUN_141320c20(BSFixedString& message) const
     target->provider->GetTypeNameSource()->GetTypeName(target->type, attachedTo);
     char text[512];
     FormatTextBuffer(text, sizeof(text), "%s %s on script %s attached to %s cannot be bound because a struct of type %s could not be created",
-        *kind, propertyName->FUN_141b41fe0(), target->script->name.FUN_141b41fe0(), attachedTo.FUN_141b41fe0(),
-        (*structType)->name.FUN_141b41fe0());
+        *kind, propertyName->QString(), target->script->name.QString(), attachedTo.QString(),
+        (*structType)->name.QString());
     message = text;
 }
 }   // namespace f4m_141320c20
@@ -235,16 +225,7 @@ namespace f4m_141320e50 {
 // Builds the "script object attached to" message and stores it in the result string.
 
 // The engine's fixed string (one data pointer).
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    BSFixedString& operator=(const char* str);
 
-private:
-    void* m_data;
-};
 
 // The engine's printf-style message builder.
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);

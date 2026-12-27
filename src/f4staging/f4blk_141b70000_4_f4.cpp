@@ -1,12 +1,13 @@
 // src/f4staging/f4blk_141b70000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b74500
 namespace f4m_141b74500 {
-class BSFixedString {public:const char* data;BSFixedString();BSFixedString(BSFixedString&&);~BSFixedString();BSFixedString& operator=(const BSFixedString&);};
 namespace BSResource {
 struct FileID {unsigned uiFile,uiExt;};struct ID:FileID {unsigned uiDir;ID(const ID& other){uiFile=other.uiFile;uiExt=other.uiExt;uiDir=other.uiDir;}};class Location;
 namespace Archive2 {class Index {public:

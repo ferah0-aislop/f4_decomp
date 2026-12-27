@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
@@ -10,6 +11,7 @@
 #include "MagicTarget.h"
 #include "ActorState.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14080c080
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -21,14 +23,6 @@ namespace f4m_14080c080 {
 
 namespace BSStringPool { class Entry; }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 
 template <class Event>

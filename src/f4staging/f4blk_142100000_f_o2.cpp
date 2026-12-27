@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <wchar.h>
+#include "BSFixedString.h"
 
 // @f4 0x14210f0d0
 namespace f4m_14210f0d0 {
@@ -196,11 +197,6 @@ extern "C" void FUN_14210f2b0(Cls_14210f2b0* self)
 
 // @f4 0x14210f310
 namespace f4m_14210f310 {
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-    const void* pData;
-};
 
 class UI {
 public:

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140620000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1406273e0
 namespace f4m_1406273e0 {
@@ -23,15 +25,7 @@ struct Unknown1406273e0Functor {
 extern const char DAT_142c4bb83[];
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer members)
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedStringCS members)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const char* apString);
-    BSFixedStringCS(BSFixedStringCS&& arString);
-    ~BSFixedStringCS();
 
-    const char* pString;
-};
 
 // A BSTArray<BSFixedStringCS, BSScrapArrayAllocator>.  src: PC_PDB_2019 (BSTArray layout)
 struct Unknown1406273e0Array {

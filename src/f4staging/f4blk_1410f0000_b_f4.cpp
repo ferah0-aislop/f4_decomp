@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1410f0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1410fb490
 namespace f4m_1410fb490 {
@@ -13,13 +15,6 @@ extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();
 
-class BSFixedString {
-public:
-    BSFixedString(const char* text) throw();
-    ~BSFixedString() throw();
-    BSFixedString& FUN_141b41fc0(const BSFixedString& other) throw();
-    const char* data;
-};
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
 class Actor;
@@ -199,7 +194,7 @@ inline NodeHolder CreateHeld1(A arg) {
 template <class T, class V, class E>
 inline TreeBuilder CreateValueNode(const char* name, const E& e, TreeNode* child) {
     TreeNode* node = new CombatBehaviorTreeValueNodeT<V, E>(child, e);
-    child->name.FUN_141b41fc0(BSFixedString(name));
+    child->name.operator=((BSFixedString&&)(BSFixedString(name)));
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ValueNode - %s", name);
     return TreeBuilder(buffer, node);
@@ -210,7 +205,7 @@ inline TreeBuilder CreateConditional(const char* name, const E& e, bool flag, Tr
     TreeNode* node = new CombatBehaviorTreeConditionalNode<E>(e, flag);
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "ConditionalNode - %s", name);
-    node->name.FUN_141b41fc0(BSFixedString(buffer));
+    node->name.operator=((BSFixedString&&)(BSFixedString(buffer)));
     FUN_1410cb9e0(node, child);
     return TreeBuilder(name, child);
 }
@@ -220,7 +215,7 @@ inline TreeBuilder CreateRandom(const char* name, const E& e, bool flag, TreeNod
     TreeNode* node = new CombatBehaviorTreeConditionalNode<E>(e, flag);
     char buffer[260];
     FormatTextBuffer(buffer, sizeof(buffer), "RandomNode - %s", name);
-    node->name.FUN_141b41fc0(BSFixedString(buffer));
+    node->name.operator=((BSFixedString&&)(BSFixedString(buffer)));
     FUN_1410cb9e0(node, child);
     return TreeBuilder(name, child);
 }

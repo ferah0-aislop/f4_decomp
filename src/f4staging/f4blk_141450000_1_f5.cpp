@@ -1,18 +1,12 @@
 // src/f4staging/f4blk_141450000_1_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
+#include "BSFixedString.h"
 
 // @f4 0x141451d10
 namespace f4m_141451d10 {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-
-    void* pData;
-};
 
 enum CALENDAR_MONTH
 {

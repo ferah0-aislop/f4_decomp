@@ -1,15 +1,8 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
-// src: PC_PDB_2019 (BSFixedString: the pooled string pointer)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pData;   // 0x00
-};
 
 // src: PC_PDB_2019 (BSCRC32 is a namespace)
 namespace BSCRC32

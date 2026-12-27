@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1404c0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404c2d70
 namespace f4m_1404c2d70 {
@@ -131,13 +133,7 @@ public:
     void* textureName;
 };
 // A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
+
 // A reference-counted object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class NiRefObject {
 public:
@@ -251,13 +247,6 @@ public:
 	MEM_CONTEXT eOldContext;
 };
 
-class BSFixedString
-{
-public:
-	BSFixedString& operator=(const char* apString);
-
-	const char* pString;
-};
 
 class BaseFormComponent
 {

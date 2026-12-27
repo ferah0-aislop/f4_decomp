@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140ed0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "BSFixedString.h"
 
 // @f4 0x140ed5240
 namespace f4m_140ed5240 {
@@ -63,14 +65,6 @@ void Obj_140ed5240::TargetFunc(void** cfgPtr) {
 
 // @f4 0x140ed5610
 namespace f4m_140ed5610 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    // members
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class PlayerControllerXSumChannel;
@@ -124,14 +118,6 @@ template BSTAnimationGraphDataChannel<Actor, float, PlayerControllerXSumChannel>
 
 // @f4 0x140ed5760
 namespace f4m_140ed5760 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    // members
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class PlayerControllerYSumChannel;
@@ -185,14 +171,6 @@ template BSTAnimationGraphDataChannel<Actor, float, PlayerControllerYSumChannel>
 
 // @f4 0x140ed57d0
 namespace f4m_140ed57d0 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    // members
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class PlayerDirectionSmoothedChannel;

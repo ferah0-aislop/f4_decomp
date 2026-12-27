@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142710000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <functional>
+#include "BSFixedString.h"
 
 // @f4 0x14271c590
 namespace f4m_14271c590 {
@@ -66,17 +68,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* text);
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 class FixedLengthMemoryManagementPol;
 

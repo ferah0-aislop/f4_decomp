@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140b90000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140b92800
@@ -9,11 +11,7 @@ namespace f4m_140b92800 {
 class BSFixedString;
 
 // A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* FUN_141b42900() const;
-};
+
 
 // A primitive value in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -107,7 +105,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<long, int32_t>(PipboyObject* object, c
                                                  Scaleform::GFx::Value& out)
 {
     PipboyPrimitiveValue<int32_t>* member = object->FUN_140b856d0(memberName);
-    out.SetMember(fieldName.FUN_141b42900(), Scaleform::GFx::Value(static_cast<long>(member->value)));
+    out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<long>(member->value)));
 }
 }   // namespace f4m_140b92800
 
@@ -117,11 +115,7 @@ namespace f4m_140b92890 {
 class BSFixedString;
 
 // A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* FUN_141b42900() const;
-};
+
 
 // A primitive value in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -215,7 +209,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<unsigned long, uint32_t>(PipboyObject*
                                                  Scaleform::GFx::Value& out)
 {
     PipboyPrimitiveValue<uint32_t>* member = object->FUN_140b8ad80(memberName);
-    out.SetMember(fieldName.FUN_141b42900(), Scaleform::GFx::Value(static_cast<unsigned long>(member->value)));
+    out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<unsigned long>(member->value)));
 }
 }   // namespace f4m_140b92890
 
@@ -225,11 +219,7 @@ namespace f4m_140b92920 {
 class BSFixedString;
 
 // A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* FUN_141b42900() const;
-};
+
 
 // A primitive value in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -323,7 +313,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<double, float>(PipboyObject* object, c
                                                  Scaleform::GFx::Value& out)
 {
     PipboyPrimitiveValue<float>* member = object->FUN_1409fc280(memberName);
-    out.SetMember(fieldName.FUN_141b42900(), Scaleform::GFx::Value(static_cast<double>(member->value)));
+    out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<double>(member->value)));
 }
 }   // namespace f4m_140b92920
 
@@ -333,11 +323,7 @@ namespace f4m_140b929b0 {
 class BSFixedString;
 
 // A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* FUN_141b42900() const;
-};
+
 
 // A primitive value in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -431,7 +417,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<bool, bool>(PipboyObject* object, cons
                                                  Scaleform::GFx::Value& out)
 {
     PipboyPrimitiveValue<bool>* member = object->FUN_1409fc310(memberName);
-    out.SetMember(fieldName.FUN_141b42900(), Scaleform::GFx::Value(static_cast<bool>(member->value)));
+    out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<bool>(member->value)));
 }
 }   // namespace f4m_140b929b0
 
@@ -441,11 +427,7 @@ namespace f4m_140b92a40 {
 class BSFixedString;
 
 // A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* FUN_141b42900() const;
-};
+
 
 // A primitive value in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -540,7 +522,7 @@ void PipboySubMenu::UpdateSimpleDataEntryIfPresent<unsigned long, uint32_t>(Pipb
 {
     PipboyPrimitiveValue<uint32_t>* member = object->FUN_140b8ad80(memberName);
     if (member) {
-        out.SetMember(fieldName.FUN_141b42900(), Scaleform::GFx::Value(static_cast<unsigned long>(member->value)));
+        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<unsigned long>(member->value)));
     }
 }
 }   // namespace f4m_140b92a40
@@ -551,11 +533,7 @@ namespace f4m_140b92ad0 {
 class BSFixedString;
 
 // A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* FUN_141b42900() const;
-};
+
 
 // A primitive value in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -650,7 +628,7 @@ void PipboySubMenu::UpdateSimpleDataEntryIfPresent<double, float>(PipboyObject* 
 {
     PipboyPrimitiveValue<float>* member = object->FUN_1409fc280(memberName);
     if (member) {
-        out.SetMember(fieldName.FUN_141b42900(), Scaleform::GFx::Value(static_cast<double>(member->value)));
+        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<double>(member->value)));
     }
 }
 }   // namespace f4m_140b92ad0
@@ -661,11 +639,7 @@ namespace f4m_140b92b70 {
 class BSFixedString;
 
 // A case-sensitive fixed string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    // BSFixedStringCS::QString  // src: modding community (Buffout 4 PDB)
-    const char* FUN_141b42900() const;
-};
+
 
 // A primitive value in the Pipboy data model.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -760,7 +734,7 @@ void PipboySubMenu::UpdateSimpleDataEntryIfPresent<bool, bool>(PipboyObject* obj
 {
     PipboyPrimitiveValue<bool>* member = object->FUN_1409fc310(memberName);
     if (member) {
-        out.SetMember(fieldName.FUN_141b42900(), Scaleform::GFx::Value(static_cast<bool>(member->value)));
+        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<bool>(member->value)));
     }
 }
 }   // namespace f4m_140b92b70

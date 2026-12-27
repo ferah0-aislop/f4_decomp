@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141270000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "Setting.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x14127c020
 namespace f4m_14127c020 {
@@ -509,11 +511,6 @@ HUDPowerArmorLowBatterWarningText::HUDPowerArmorLowBatterWarningText(const Scale
 
 // @f4 0x14127c900
 namespace f4m_14127c900 {
-struct BSFixedString {
-    void* data;
-    BSFixedString(const char* text) throw();
-    ~BSFixedString() throw();
-};
 
 struct NameEntry {
     void* name;
@@ -556,7 +553,7 @@ bool FUN_14127c900(uint8_t* self, uint8_t* event)
     if (*(void**)(event + 0x18) == DAT_145a60c48) {
         uint8_t* text = event + 0x28;
         BSFixedString name(FUN_141b42900(text));
-        bool matched = *(void**)(self + 0x108) == name.data;
+        bool matched = *(void**)(self + 0x108) == name.pData;
         if (!matched) {
             NameSet* set = (NameSet*)(self + 0x110);
             NameChunk* chunk = set->head;
@@ -570,7 +567,7 @@ bool FUN_14127c900(uint8_t* self, uint8_t* event)
                     if (notFound != 1) {
                         break;
                     }
-                    matched = cur->name == name.data;
+                    matched = cur->name == name.pData;
                     notFound = matched ? 0 : 1;
                     ++cur;
                     if (cur >= end) {

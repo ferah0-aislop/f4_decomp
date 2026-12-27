@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1406a0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -573,15 +574,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (QString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-private:
-    void* pData;
-};
 
 // src: PDB 1.10.155 (the virtual destructor, slots 1 to 6, SaveGame in slot 7, slots 8 to 10, QType in slot 11)
 class IPackageData
@@ -954,14 +946,7 @@ namespace BSStringPool
 }
 
 // The engine's interned string handle; the shared header does not declare its destructor yet (Q5: private copy).
-// src: PC_PDB_2019 (BSFixedString, 8 bytes)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // A heap-allocated BSTArray (the members this file uses).
 // src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>)
@@ -1039,12 +1024,6 @@ void BGSPackageDataNameMap::Copy(BGSPackageDataNameMap& arOtherMap)
 
 // @f4 0x1406a7fc0
 namespace f4m_1406a7fc0 {
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* pData;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {

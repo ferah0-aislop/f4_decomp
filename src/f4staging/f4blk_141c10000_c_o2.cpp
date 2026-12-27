@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c1c000
 namespace f4m_141c1c000 {
@@ -530,14 +531,6 @@ public:
     unsigned char unknown008[0x8];
 };
 
-// src: CommonLibF4 BSFixedString.h (RTTI names it as a template argument)
-class BSFixedString
-{
-public:
-    const char* FUN_141b41fe0() const;   // the string's text
-
-    void* data;
-};
 
 // src: RTTI (NiAVObject; base NiObjectNET); the name field after CommonLibF4 NiObjectNET.h
 class NiAVObject : public NiObject
@@ -559,7 +552,7 @@ public:
 
 const char* NiMultiTargetTransformController::FUN_141c1c7e0(uint16_t index)
 {
-    return extraTargets[index]->name.FUN_141b41fe0();
+    return extraTargets[index]->name.QString();
 }
 }   // namespace f4m_141c1c7e0
 

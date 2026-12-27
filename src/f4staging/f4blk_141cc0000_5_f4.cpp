@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141cc0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x141cc51d0
 namespace f4m_141cc51d0 {
@@ -192,14 +194,6 @@ BSIStream_141cc5b30* BSIStream_141cc5b30::Ctor(const char* fileName, void* loc, 
 
 // @f4 0x141cc5c70
 namespace f4m_141cc5c70 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSResource
 {
@@ -352,13 +346,6 @@ BSIStream::BSIStream(const BSTSmartPointer<BSResource::Stream>& arspSream, bool 
 
 // @f4 0x141cc5dc0
 namespace f4m_141cc5dc0 {
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	const char* pData;
-};
 
 namespace BSResource
 {
@@ -449,14 +436,6 @@ BSIStream::~BSIStream()
 
 // @f4 0x141cc5e60
 namespace f4m_141cc5e60 {
-class BSFixedString {
-public:
-    explicit BSFixedString(const char*);
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString();
-private:
-    const char* data;
-};
 namespace BSResource {
 class Location;
 enum ErrorCode { kSuccess };
@@ -548,7 +527,6 @@ BSOStream::BSOStream(const char* path, BSResource::Location* location)
 // @f4 0x141cc5f80
 namespace f4m_141cc5f80 {
 extern "C" void FUN_141b41d70(void*, const void*);
-class BSFixedString {public:const char* pData;BSFixedString();BSFixedString(const BSFixedString&);~BSFixedString();};
 struct BSTSmartPointerIntrusiveRefCount{};
 template<class T,class Policy>class BSTSmartPointer {public:T* pPtr;__forceinline BSTSmartPointer(const BSTSmartPointer& other):pPtr(other.pPtr){if(other.pPtr)other.pPtr->IncRefCount();}__forceinline ~BSTSmartPointer(){if(pPtr)pPtr->DecRefCount();}};
 namespace BSResource {

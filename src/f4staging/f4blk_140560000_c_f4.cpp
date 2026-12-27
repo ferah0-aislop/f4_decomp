@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140560000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x14056c830
@@ -9,14 +11,6 @@ namespace f4m_14056c830 {
 // BGSMovementType::~BGSMovementType (Shared/TESForms/Character/BGSMovementType.cpp): takes the type out of the
 // name -> movement type map before the form data is cleared.
 
-// src: PC_PDB_2019 (BSFixedString, reduced)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // src: PC_PDB_2019 (BSCRC32)
 namespace BSCRC32
@@ -58,7 +52,7 @@ struct MovementTypeMap
     bool erase(const BSFixedString& key)
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, (unsigned __int64)key.data, 0);
+        BSCRC32::GenerateCRC(hash, (unsigned __int64)key.pData, 0);
         AlwaysMatchFunctor functor;
         return ConditionalRemoveAt_FUN_14056d040(entries, hash, key, functor);
     }

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1406b0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1406b54b0
 namespace f4m_1406b54b0 {
@@ -362,13 +364,6 @@ namespace f4m_1406b5990 {
 // also lets go of the entry block. Every slot is free afterwards. The table is a private stand-in of BSTScatterTable
 // (field names after CommonLibF4 BSTHashMap.h); BSFixedString's destructor is bound by name.
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    uint8_t unknown000[0x8];
-};
 
 class ScatterTable
 {

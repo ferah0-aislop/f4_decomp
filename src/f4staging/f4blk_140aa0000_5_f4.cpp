@@ -1,12 +1,12 @@
 // src/f4staging/f4blk_140aa0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x140aa5f10
 namespace f4m_140aa5f10 {
-class BSFixedString { public: ~BSFixedString(); const char* data; };
-class BSFixedStringCS { public: ~BSFixedStringCS(); const char* data; };
 
 struct _SmallArr_140a8c770 {
     ~_SmallArr_140a8c770() { Clear_140a8c770(); }

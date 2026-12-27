@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c20000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include "BSFixedString.h"
@@ -906,12 +907,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(ObjectRefHandle& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-class BSFixedStringCS : public BSFixedString
-{
-public:
-    BSFixedStringCS(const char* apString);
-    ~BSFixedStringCS();
-};
 
 class MapMarkerData
 {

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x140160010
 namespace f4m_140160010 {
@@ -240,13 +241,6 @@ namespace BSFaceGenUtils
     bool VerifyFileOkay(const char* apPath, bool abCheckPath);
 }
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;  // 0x00
-};
 
 class FixedLengthMemoryManagementPol
 {

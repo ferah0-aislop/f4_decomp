@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141290000_7_o2_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "Setting.h"
+#include "BSFixedString.h"
 
 // @f4 0x141297120
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -18,12 +20,6 @@ __declspec(dllimport) short __stdcall GetAsyncKeyState(int);
 }
 
 namespace BSStringPool { class Entry; }
-class BSFixedStringCS {
-public:
-    unsigned int QLength() const;
-    const char *QString() const;
-    BSStringPool::Entry *pData;
-};
 
 class NiPoint2 {
 public:

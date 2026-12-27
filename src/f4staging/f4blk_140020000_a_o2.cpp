@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14002a000
 namespace f4m_14002a000 {
@@ -730,15 +731,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (QString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-private:
-    void* pData;
-};
 
 // src: PDB 1.10.155 (the virtual destructor, slots 1 to 22, QType and SaveGame in slots 23 and 24)
 class IAIWorldLocation

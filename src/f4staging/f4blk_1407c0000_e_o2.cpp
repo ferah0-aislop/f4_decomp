@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1407ce0c0
 namespace f4m_1407ce0c0 {
@@ -494,9 +495,7 @@ void FUN_1407ce840(void* target, void* arg2, void* arg3, bool arg4, void* arg5)
 // @f4 0x1407ce8a0
 namespace f4m_1407ce8a0 {
 // Handle string used as a local; its constructor and destructor are engine functions.
-struct BSFixedString {
-    uint64_t handle;
-};
+
 
 // Reference-counted object (count word at +0xc, release through slot 0).
 struct RefCountedObject {

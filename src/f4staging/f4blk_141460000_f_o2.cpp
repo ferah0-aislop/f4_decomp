@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141460000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x14146f030
 namespace f4m_14146f030 {
@@ -167,10 +169,6 @@ struct Source_14146f490 {
     uint32_t secondary;                      
 };
 
-struct BSFixedString {
-    ~BSFixedString();
-    void* data;                              
-};
 
 struct Capture_14146f490 {
     Source_14146f490* source;                
@@ -355,14 +353,6 @@ int32_t State_14146f490::operator()(Source_14146f490* source, uint32_t argument,
 
 // @f4 0x14146f6e0
 namespace f4m_14146f6e0 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSStorageDefs
 {
@@ -601,12 +591,7 @@ BSContainer::ForEachResult SaveTimerLambda::FUN_14146f6e0(const GameScript::Scri
 // @f4 0x14146f910
 namespace f4m_14146f910 {
 // A pooled, shared string.  src: shared symbol map (class name and assignment), modding community
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* text);
 
-    void* data;
-};
 
 // A string that formats into a buffer of its own.
 struct FormattedText {
@@ -658,11 +643,6 @@ public:
 };
 }
 
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* apData);
-    const char* data;
-};
 
 template <class T>
 class FixedLengthMemoryManagementPol {
@@ -1023,11 +1003,6 @@ void FUN_14146fbb0(Context_14146fbb0* context, String_14146fbb0* out)
 namespace f4m_14146fcb0 {
 class ScriptObject;
 
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* text);
-    const char* data;
-};
 
 // Game-side script virtual machine; FUN_141374f40 reads its current timer clock.
 class GameScriptVM {
@@ -1082,11 +1057,6 @@ void TimerDescriber::FUN_14146fcb0(BSFixedString& text) {
 
 // @f4 0x14146fdb0
 namespace f4m_14146fdb0 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct FormatBuffer

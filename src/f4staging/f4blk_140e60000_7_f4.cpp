@@ -7,17 +7,10 @@
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e679c0
 namespace f4m_140e679c0 {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    uint32_t QLength() const;
-
-    void* data;  // 00
-};
 
 class BSAnimationGraphManager
 {

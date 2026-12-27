@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140282020
 namespace f4m_140282020 {
@@ -327,7 +328,6 @@ namespace f4m_140282470 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class MovementAgent;
-class BSFixedString { const char* m_data; };
 
 // src: PC_PDB_2019 (IBSTCreator<T>)
 template <class T>

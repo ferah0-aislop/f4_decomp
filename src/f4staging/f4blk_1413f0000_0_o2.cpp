@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1413f0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1413f0050
 namespace f4m_1413f0050 {
@@ -196,9 +198,6 @@ unsigned __int64 FUN_1413f0390(void*, void*, const Record_1413f0390* self)
 
 // @f4 0x1413f05d0
 namespace f4m_1413f05d0 {
-struct BSFixedString {
-    const char* data;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject();
@@ -504,13 +503,7 @@ bool FUN_1413f09d0(Variable* value)
 // @f4 0x1413f0a40
 namespace f4m_1413f0a40 {
 // The engine's fixed string (only its destructor is needed here).  src: reasoned name
-class BSFixedString
-{
-public:
-    ~BSFixedString();
 
-    void* m_pData;  // 0x00
-};
 
 // The flag word with the error bit.  src: reasoned name
 struct ErrorFlags

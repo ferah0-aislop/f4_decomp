@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x14014d060
 namespace f4m_14014d060 {
@@ -637,13 +638,6 @@ const char* TESBipedModelForm_GetIcon(TESForm* apObj, TESObjectREFR* apRef)
 namespace f4m_14014d930 {
 enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    uint32_t QLength() const;
-    const char* pString;
-};
 
 struct SexIcon
 {
@@ -727,12 +721,6 @@ extern "C" void* FUN_14014da10(void* self, void* a2)
 
 // @f4 0x14014dad0
 namespace f4m_14014dad0 {
-struct BSFixedString
-{
-    const void* data;
-
-    uint32_t FUN_141b42170() const;
-};
 
 // One 0x40-byte model entry: the model path at +0x08.
 struct BipedModel
@@ -777,7 +765,7 @@ BipedModel* FUN_14014dad0(TESForm* form, TESObjectREFR* ref)
         return &biped->models[0];
     TESNPC* npc = ref->FUN_14047ed60();
     int sex = npc ? npc->FUN_1405a2560() : 0;
-    if (biped->models[sex].model.FUN_141b42170() == 0 && sex == 1)
+    if (biped->models[sex].model.QLength() == 0 && sex == 1)
         sex = 0;
     return &biped->models[sex];
 }
@@ -848,10 +836,7 @@ const char *GetPreferredSlotText(const void *object, int32_t index) {
 namespace f4m_14014dc90 {
 // A reference-counted engine string; only its address is used here.
 // src: reasoned name (the constructors that fill it build a pooled string)
-class BSFixedString {
-public:
-    const void* data;
-};
+
 
 // src: RTTI (class key TESModel)
 class TESModel {

@@ -7,6 +7,7 @@
 #include <new>
 #include <string.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140d55030
 namespace f4m_140d55030 {
@@ -647,14 +648,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const throw();
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer: the data at 0x8, its capacity at 0x10, the write position at 0x14)
 class BGSSaveGameBuffer

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142740000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -58,16 +59,6 @@ template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    const char* QString() const;
-    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
-    bool operator!=(const BSFixedString& arOther) const { return pData != arOther.pData; }
-    const char* pData;
-};
 
 int FormatTextBuffer(char* apBuffer, size_t aiBufferSize, const char* apFormat, ...);
 

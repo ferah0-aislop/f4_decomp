@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1427aa550
 namespace f4m_1427aa550 {
@@ -567,10 +568,6 @@ void FUN_1427aace0(SearchTree* tree, TreeNode* parent, TreeNode* node,
 namespace f4m_1427aadd0 {
 namespace BSStringPool { struct Entry; }
 
-class BSFixedString {
-public:
-    BSStringPool::Entry* pData;
-};
 
 template <class T> class BSTScrapSet { public: struct Entry; };
 

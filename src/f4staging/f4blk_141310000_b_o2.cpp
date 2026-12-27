@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141310000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14131b040
 namespace f4m_14131b040 {
@@ -578,13 +580,7 @@ void FUN_14131ba90(ScrapAllocator*, void* block)
 // @f4 0x14131baf0
 namespace f4m_14131baf0 {
 // The engine's fixed string; only its destructor is needed here.  src: reasoned name
-class BSFixedString
-{
-public:
-    ~BSFixedString();
 
-    void* m_pData;  // 0x00
-};
 
 // The manager instance and its initialisation guard.  src: reasoned name
 extern "C" uint8_t DAT_1438cc980[];
@@ -664,10 +660,7 @@ extern "C" const char* FUN_141b41fe0(void* pName);
 extern "C" void FUN_141cf3d20(void* pResource, const char* pName, bool bFlag);
 
 // Ownership-checked string; only its destructor is needed here.  src: reasoned name
-class BSFixedString {
-public:
-    ~BSFixedString();
-};
+
 
 // The eight bytes of a name string.  src: reasoned name
 struct NameHolder {

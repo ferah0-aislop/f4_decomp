@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x140493020
 namespace f4m_140493020 {
@@ -707,13 +708,7 @@ namespace f4m_140493690 {
 // Returns the world-map texture name, using the parent when map data is inherited.
 
 // Q5: private types the shared headers lack.
-class BSFixedString {
-public:
-	const char* QString() const;
 
-private:
-	void* _data;
-};
 
 class TESWorldSpace {
 public:

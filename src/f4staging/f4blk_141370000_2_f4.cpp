@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141370000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSSpinLock.h"
@@ -25,12 +26,6 @@ struct MemoryContext {
     DAT_146a8c9c0 = id;
   }
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
-};
-class BSFixedString {
-public:
-  const char *entry;
-  BSFixedString(const char *);
-  const char *QString() const;
 };
 namespace BSScript {
 class ErrorLogger {
@@ -74,13 +69,13 @@ struct LoggerMap {
   Entry *entries;
   __forceinline Entry *find(const BSFixedString &key) const {
     unsigned hash;
-    FUN_141b10830(hash, reinterpret_cast<size_t>(key.entry), 0);
+    FUN_141b10830(hash, reinterpret_cast<size_t>(key.pData), 0);
     Entry *found = 0;
     if (entries) {
       Entry *entry = entries + (hash & (capacity - 1));
       if (entry && entry->next) {
         do {
-          if (entry->key.entry == key.entry) {
+          if (entry->key.pData == key.pData) {
             found = entry;
             break;
           }
@@ -102,7 +97,7 @@ struct LoggerMap {
   __forceinline void set(const BSFixedString &name,
                          BSScript::ErrorLogger *const &value) {
     unsigned hash;
-    FUN_141b10830(hash, reinterpret_cast<size_t>(name.entry), 0);
+    FUN_141b10830(hash, reinterpret_cast<size_t>(name.pData), 0);
     unsigned hashValue = hash;
     struct NoOpPreviousValueFunctor {
     } previous;

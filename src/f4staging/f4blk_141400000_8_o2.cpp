@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141408110
 namespace f4m_141408110 {
@@ -298,10 +299,6 @@ uint32_t FUN_141408880(char* arg0, char* arg1, char* arg2)
 
 // @f4 0x141408a30
 namespace f4m_141408a30 {
-struct BSFixedString
-{
-    void* entry; // +0x0
-};
 
 struct ICachedErrorMessage
 {

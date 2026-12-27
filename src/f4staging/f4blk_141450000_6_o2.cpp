@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141450000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x141456060
@@ -621,10 +622,6 @@ namespace f4m_141456500 {
 class StringTable;    // the caller's interned-string table; only passed to the accessors
 class ScriptValue;    // one argument slot; this function only ever moves the pointer around
 
-struct BSFixedString
-{
-    const char* text;             // 0x00
-};
 
 struct CallArguments
 {

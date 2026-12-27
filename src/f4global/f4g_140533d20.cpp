@@ -1,4 +1,5 @@
 // src: PC_PDB_2019 0x140533d20
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -6,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
@@ -20,15 +22,6 @@ struct ConsoleLog {
 extern ConsoleLog* DAT_1458e0ae0;
 extern void* DAT_142ca2388;
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* QString() const;
-
-    void* pData;
-};
 
 template <class T, class P = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {

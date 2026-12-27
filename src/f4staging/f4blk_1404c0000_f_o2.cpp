@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1404cf2e0
 namespace f4m_1404cf2e0 {
@@ -102,10 +103,6 @@ public:
     static bool GetPCMiscStatConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue);
 };
 
-struct BSFixedString
-{
-    const char* text;
-};
 
 struct FindStatByCRC
 {
@@ -154,7 +151,7 @@ bool Script::GetPCMiscStatConditionFunction(ConditionCheckParams& arData, void* 
         FUN_142936bcc(&DAT_142b57d10);
     }
 
-    if (finder.key.text != DAT_1458d4170.text && FUN_1401e1600(&finder.key, &value)) {
+    if (finder.key.pData != DAT_1458d4170.pData && FUN_1401e1600(&finder.key, &value)) {
         float result = (float)value;
         afReturnValue = result;
         if (DAT_146a8c830 != 0) {

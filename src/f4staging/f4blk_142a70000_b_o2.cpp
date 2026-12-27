@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142a70000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142a7b0b0
@@ -429,13 +431,6 @@ namespace f4m_142a7b980 {
 // Static initializer: sets the three camera state names ("All", "VATS", "VATSPlayback") from their lazily created
 // constant strings, then registers the names' exit-time teardown.
 
-struct BSFixedString
-{
-	void FUN_141b41d40(const char* a_text);             // construct from text
-	void FUN_141b41d70(const BSFixedString& a_other);   // assign
-
-	void* data;  // 00
-};
 
 int FUN_142936bcc(void (*a_func)());
 
@@ -459,26 +454,26 @@ void FUN_142a7b980()
 	uint32_t guard = DAT_145a621d8;
 	if (!(guard & 1)) {
 		DAT_145a621d8 = guard | 1;
-		DAT_145a621d0.FUN_141b41d40("All");
+		DAT_145a621d0.BSFixedString::BSFixedString("All");
 		FUN_142936bcc(FUN_142bc9770);
 	}
-	DAT_145a626e8.FUN_141b41d70(DAT_145a621d0);
+	DAT_145a626e8.BSFixedString::BSFixedString(DAT_145a621d0);
 
 	guard = DAT_145a62398;
 	if (!(guard & 1)) {
 		DAT_145a62398 = guard | 1;
-		DAT_145a62390.FUN_141b41d40("VATS");
+		DAT_145a62390.BSFixedString::BSFixedString("VATS");
 		FUN_142936bcc(FUN_142bc99c0);
 	}
-	DAT_145a626f0.FUN_141b41d70(DAT_145a62390);
+	DAT_145a626f0.BSFixedString::BSFixedString(DAT_145a62390);
 
 	guard = DAT_145a623a8;
 	if (!(guard & 1)) {
 		DAT_145a623a8 = guard | 1;
-		DAT_145a623a0.FUN_141b41d40("VATSPlayback");
+		DAT_145a623a0.BSFixedString::BSFixedString("VATSPlayback");
 		FUN_142936bcc(FUN_142bc99d0);
 	}
-	DAT_145a626f8.FUN_141b41d70(DAT_145a623a0);
+	DAT_145a626f8.BSFixedString::BSFixedString(DAT_145a623a0);
 
 	FUN_142936bcc(FUN_142bc9b50);
 }

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1413c0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413c00e0
 namespace f4m_1413c00e0 {
@@ -13,13 +15,6 @@ namespace f4m_1413c00e0 {
 
 int FormatTextBuffer(char* dst, size_t size, const char* fmt, ...);
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    const char* data;
-};
 
 class TESForm {
 public:
@@ -141,13 +136,6 @@ public:
     float z;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESForm)
 class TESForm
@@ -445,13 +433,6 @@ class BSHandleRefObject : public NiRefObject
 };
 
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESForm)
 class TESForm
@@ -728,13 +709,6 @@ class BSHandleRefObject : public NiRefObject
 };
 
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESForm)
 class TESForm
@@ -1032,13 +1006,6 @@ class BSHandleRefObject : public NiRefObject
 };
 
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESForm)
 class TESForm

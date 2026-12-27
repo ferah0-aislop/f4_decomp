@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405dca50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -39,14 +40,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class, member, QString); a private stand-in because the shared header declares no member
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PDB 1.10.155 (class, PrintLine and its parameters)
 class ConsoleLog

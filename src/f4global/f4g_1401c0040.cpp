@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include "OBJ_REFR.h"
 #include "BSTEventSink.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x1401c0040 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -22,14 +24,7 @@ namespace BSStringPool
 
 // src: PC_PDB_2019 (class BSFixedString: its constructor from a string 0x141b41d40 and destructor 0x141b41e60); src: PDB
 // 1.10.155 (the member)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -468,7 +463,6 @@ class NiControllerManager;
 class NiUpdateData;
 class PerformOpFunc;
 class NiAlphaProperty;
-class BSFixedString;
 class NiCullingProcess;
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, the destructor, virtual slots 2 to 39 with their parameters

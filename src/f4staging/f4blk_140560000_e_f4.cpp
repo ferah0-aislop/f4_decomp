@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140560000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x14056e330
 namespace f4m_14056e330 {
@@ -159,13 +161,7 @@ public:
     uint8_t pad08[0x10];
 };
 // A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
+
 
 class BGSSoundDescriptorForm;
 // A note or holotape.  src: PC_PDB_2019 (class name, bases and layout)
@@ -238,12 +234,6 @@ public:
     };
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* text);
-    void* data;
-};
 
 class NoteFormBase
 {

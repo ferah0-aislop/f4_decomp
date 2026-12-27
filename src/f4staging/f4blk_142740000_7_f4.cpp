@@ -1,22 +1,17 @@
 // src/f4staging/f4blk_142740000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x142747290
 namespace f4m_142747290 {
-class BSFixedString;
 void FUN_141b41ca0(BSFixedString *);
 void FUN_141b41e60(BSFixedString *);
 
-class BSFixedString {
-public:
-  const char *entry;
-  BSFixedString() { FUN_141b41ca0(this); }
-  ~BSFixedString() { FUN_141b41e60(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;
@@ -175,13 +170,6 @@ namespace f4m_142747e20 {
 
 class BSStorage;
 
-// src: PC_PDB_2019 (class BSFixedString, 8 bytes); private copy: needs the constructor and destructor
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };

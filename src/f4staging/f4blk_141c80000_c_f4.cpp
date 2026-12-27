@@ -1,16 +1,13 @@
 // src/f4staging/f4blk_141c80000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141c8c400
 namespace f4m_141c8c400 {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const BSFixedString& arOther);
-};
 
 struct RingQueue_140004d30;
 void* RingQueuePop_140004d30(RingQueue_140004d30* apQueue);

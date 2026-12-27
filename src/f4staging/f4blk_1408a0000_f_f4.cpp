@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1408af000
 namespace f4m_1408af000 {
@@ -17,13 +18,7 @@ class CombatCoverSearchDebugData;
 class BSTSmartPointerIntrusiveRefCount { };
 
 // A counted string the game keeps in a fixed-string cache.
-class BSFixedString
-{
-public:
-    const char* QString() const;
 
-    void* pData;                    // 0x00
-};
 
 // The raw save block a save game buffer writes into.
 class BGSSaveLoadBuffer
@@ -182,10 +177,7 @@ void CombatCoveredPathDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
 // @f4 0x1408af0f0
 namespace f4m_1408af0f0 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    void* pHandle;
-};
+
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {

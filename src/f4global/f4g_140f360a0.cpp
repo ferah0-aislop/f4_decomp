@@ -1,19 +1,13 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256>> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142d47ad8[];
 extern const void* DAT_142c496c8[];
 
-// A pooled string.  src: f4decomp_symbols.json (BSFixedString copy constructor and destructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 // The allocator of a BSTSmallArray with room for 256 bytes in place: the top bit of the capacity word says the items
 // are in the local buffer.  src: RTTI (BSTSmallArrayHeapAllocator<256>)

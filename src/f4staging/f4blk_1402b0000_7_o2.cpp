@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1402b0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
 #include "NiRefObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402b7380
 namespace f4m_1402b7380 {
@@ -928,13 +930,6 @@ namespace f4m_1402b7fe0 {
 // The map and its nodes are private stand-ins in own words (a spare node's first child link holds the next spare);
 // BSFixedString's destructor is bound by name.
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const void* data;
-};
 
 struct MapNode
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141240000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -10,6 +11,7 @@
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14124b180
 namespace f4m_14124b180 {
@@ -701,15 +703,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 class NiAVObject;
 class NiNode;
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (BSUtilities)
 class BSUtilities

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1400b0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1400b71e0
 namespace f4m_1400b71e0 {
@@ -178,19 +180,10 @@ extern void *FUN_141b0efd0(MemoryManager *self, unsigned __int64 aSize,
 extern void FUN_141b10fd0(BSTArrayHeapAllocator *self) throw();
 extern void FUN_141b10d00(BSTArrayBase *self) throw();
 
-class BSFixedString;
 extern void FUN_141b41ca0(BSFixedString *self) throw();
 extern BSFixedString &FUN_141b41ed0(BSFixedString *self,
                                     const BSFixedString &aRhs) throw();
 
-class BSFixedString {
-public:
-  const char *pString;
-  BSFixedString() { FUN_141b41ca0(this); }
-  BSFixedString &operator=(const BSFixedString &aRhs) {
-    return FUN_141b41ed0(this, aRhs);
-  }
-};
 
 template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
   BSTArray() {

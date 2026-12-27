@@ -1,17 +1,14 @@
 // src/f4staging/f4blk_1400f0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400f1cd0
 namespace f4m_1400f1cd0 {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BGSCombinedCellGeometryDB { namespace ModelDB { struct DBTraits { struct StorageType { uint64_t unk00; }; struct ArgsType { uint8_t unk00[0x18]; ~ArgsType(); }; }; } }
 
@@ -117,13 +114,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 4096>::ReleaseRequest(
 
 // @f4 0x1400f1d90
 namespace f4m_1400f1d90 {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class TaskObject;
 
@@ -210,11 +200,6 @@ void SlotPool::FUN_1400f1d90(PoolSlot* slot)
 // @f4 0x1400f1e50
 namespace f4m_1400f1e50 {
 class NiTexture;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureDB { struct DBTraits {}; }
 

@@ -6,6 +6,7 @@
 #include <memory>
 #include <stdint.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14204d000
 namespace f4m_14204d000 {
@@ -58,12 +59,6 @@ enum ForEachResult
 };
 }
 
-class BSFixedString
-{
-public:
-    void* pData;
-    unsigned int QLength() const;
-};
 
 // One queued message: its vtable, its name and the message type.
 struct QueuedMessage

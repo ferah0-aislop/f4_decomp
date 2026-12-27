@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1425b0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1425bd2b0
 namespace f4m_1425bd2b0 {
@@ -561,11 +563,6 @@ namespace f4m_1425bd6d0 {
 // vtable, destroy the name string and release the observer.
 void FUN_142597100(void *observer);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
 
 namespace bnet {
 enum BNetError { BNetErrorNone };
@@ -631,11 +628,6 @@ namespace f4m_1425bd750 {
 // vtable, destroy the name string and release the observer.
 void FUN_142597100(void *observer);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
 
 namespace bnet {
 enum BNetError { BNetErrorNone };

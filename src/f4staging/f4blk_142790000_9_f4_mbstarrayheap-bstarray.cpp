@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1427993c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -28,18 +30,7 @@ namespace BSStringPool
 // src: PC_PDB_2019 0x141b41d70, 0x141b41fe0, 0x141b41e60; src: PDB 1.10.155 (class BSFixedString, its member, the
 // constructors, the destructor and QString; the kit's BSFixedString.h is flag-only and declares no member, so this
 // private stand-in carries the PDB's members)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& arString);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (operator== over two BSFixedString, the free function), with the body of the game's own copy; the
 // parameter names are ours

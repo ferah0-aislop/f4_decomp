@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141720000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "BSFixedString.h"
 
 // @f4 0x14172f2f0
 namespace f4m_14172f2f0 {
@@ -98,12 +100,7 @@ void FUN_14172f2f0(hkbCharacter* arCharacter, const void* arLoadData,
 // @f4 0x14172f360
 namespace f4m_14172f360 {
 // src: PC_PDB_2019 0x14172f360
-class BSFixedString {
-public:
-    BSFixedString(const char* s) throw();
-    ~BSFixedString() throw();
-    const char* p;
-};
+
 struct BSTObjectArenaScrapAlloc {};
 template<class T, class A, unsigned N> class BSTObjectArena { public: char pad[16]; };
 template<class T, class A, unsigned N>
@@ -172,15 +169,6 @@ namespace f4m_14172f480 {
 // Copies the name of entry index (its tagged text pointer at +0x60, low bit masked off) into the caller's string and
 // reports whether the result is non-empty. Real name unknown.
 
-// src: symbol map (BSFixedString(const char*) and ~BSFixedString are bound)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 void FUN_141b41fc0(BSFixedString* string, const BSFixedString& rhs) throw();   // BSFixedString assignment
 uint32_t FUN_141b42170(const BSFixedString* string);                   // length

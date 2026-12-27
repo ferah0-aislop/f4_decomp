@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141620000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x14162b0b0
 namespace f4m_14162b0b0 {
@@ -784,11 +786,7 @@ void FUN_14162b900(Table* table, Callback callback, bool freeStorage)
 // @f4 0x14162b9a0
 namespace f4m_14162b9a0 {
 // src: symbol map (destructor symbol)
-struct BSFixedString
-{
-    ~BSFixedString();
-    const char* data;   // 0x00
-};
+
 
 // One chained hash-map slot with two string handles.  src: reasoned name
 struct MapEntry_14162b9a0
@@ -1114,11 +1112,6 @@ void FUN_14162be00(HashMap_14162be00* map, EntryCallback_14162be00 callback, boo
 
 // @f4 0x14162bec0
 namespace f4m_14162bec0 {
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* text;
-};
 
 void FUN_141b14580(void* heap, void* block) throw();
 
@@ -1183,10 +1176,6 @@ void Owner_14162bec0::FUN_14162bec0(Callback_14162bec0 callback, bool freeMemory
 
 // @f4 0x14162bf70
 namespace f4m_14162bf70 {
-struct BSFixedString {
-    void* m_pData;
-    ~BSFixedString();
-};
 
 struct SavedTweenerModifierData {
     unsigned char _pad[0x68];

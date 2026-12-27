@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140bc0000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140bc0bf0
@@ -77,12 +79,6 @@ public:
 } // namespace GFx
 } // namespace Scaleform
 
-class BSFixedString {
-public:
-  BSFixedString(const char *apString) throw();
-  ~BSFixedString() throw();
-  const char *pString;
-};
 
 class InputEvent {
 public:

@@ -1,21 +1,15 @@
 // src/f4staging/f4blk_1414a0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1414ad1e0
 namespace f4m_1414ad1e0 {
 // src: PC_PDB_2019 0x1414ad1e0
 
-class BSFixedString {
-public:
-    BSFixedString(char const* text);
-    BSFixedString(BSFixedString const& other);
-    ~BSFixedString();
-
-    void* value;
-};
 
 extern "C" bool FUN_1414ad9e0(void* self, void* entry, unsigned int priority, void const* args);
 extern "C" bool FUN_1414acb90(void* self, unsigned int priority, bool exact);
@@ -94,12 +88,6 @@ ErrorCode EntryDBBase::QueueToStreamer(char const* apNameText, Entry* apEntry, u
 namespace f4m_1414ad9e0 {
 namespace BSStringPool { class Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
 
 class BSAnimationDBData;
 

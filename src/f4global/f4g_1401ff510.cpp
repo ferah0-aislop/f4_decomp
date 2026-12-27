@@ -1,4 +1,5 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -10,20 +11,13 @@
 #include "BSTArray.h"
 #include "OBJ_REFR.h"
 #include <new>
+#include "BSFixedString.h"
 
 namespace BSStringPool
 {
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString: the interned string handle; the constructor from text is bound in the map)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apText);
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 class NiAVObject;
 class TESObjectCELL;

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1405a0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1405ab380
 namespace f4m_1405ab380 {
@@ -175,13 +177,6 @@ struct Unknown1405abdd0Functor {
 // BSTArrayBase::SetAllocSize  src: f4decomp_symbols.json
 bool FUN_141b10f40(BSTArrayBase* base, const Unknown1405abdd0Functor& functor, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 // The files that define a form.  src: PC_PDB_2019 TESForm (field type)
 class TESFileContainer {

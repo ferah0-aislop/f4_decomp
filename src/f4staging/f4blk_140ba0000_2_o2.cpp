@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ba0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -7,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ba2170
 namespace f4m_140ba2170 {
@@ -321,9 +323,7 @@ extern "C" void* DAT_146577eb0;
 extern "C" void FUN_140b325a0(void* self);
 
 // The engine fixed string, only its destructor is needed.  src: RTTI
-struct BSFixedString {
-    ~BSFixedString();
-};
+
 
 // The menu being destroyed.  src: RTTI
 struct PlayBinkMenu {

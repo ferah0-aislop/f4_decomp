@@ -11,11 +11,13 @@
 // suppression controller, and finally arms the two update timers from the attacker's gun state and
 // intelligence.
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -229,13 +231,6 @@ public:
     }
 };
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 // The animation event whose payload carries the weapon's fire time.
 extern BSFixedString DAT_1458d53b0;

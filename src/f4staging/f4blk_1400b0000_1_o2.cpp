@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1400b0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -7,6 +8,7 @@
 #include <emmintrin.h>
 #include <new>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1400b1090
 namespace f4m_1400b1090 {
@@ -1198,13 +1200,6 @@ void KeyedEntryArray::FUN_1400b1d00(bool release)
 
 // @f4 0x1400b1d80
 namespace f4m_1400b1d80 {
-// BSFixedString (8 bytes)
-struct BSFixedString {
-    // BSFixedString::~BSFixedString  // src: modding community (Buffout 4 PDB)
-    void FUN_141b41e60();
-
-    uint8_t bytes[8];
-};
 
 // BSTArray<BSFixedString, BSTArrayHeapAllocator>
 struct BSFixedStringArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1218,7 +1213,7 @@ void BSFixedStringArray::Clear(bool freeMemory)
         BSFixedString* items = static_cast<BSFixedString*>(data);
         uint32_t count = size;
         for (uint32_t i = 0; i < count; i++) {
-            items[i].FUN_141b41e60();
+            items[i].~BSFixedString();
         }
         if (freeMemory) {
             Deallocate();

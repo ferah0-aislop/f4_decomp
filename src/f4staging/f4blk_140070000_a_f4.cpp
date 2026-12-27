@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140070000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14007a0e0
 namespace f4m_14007a0e0 {
@@ -142,11 +144,6 @@ namespace AnimationSystemUtils
 // @f4 0x14007afa0
 namespace f4m_14007afa0 {
 class NiNode;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSModelDB { struct DBTraits {}; }
 

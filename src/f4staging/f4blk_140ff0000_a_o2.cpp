@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140ff0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ffa070
 namespace f4m_140ffa070 {
@@ -166,15 +168,6 @@ class Actor;
 class BGSAction;
 class TESForm;
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;    // 00
-};
 
 // src: PC_PDB_2019 (ActionInput)
 class ActionInput
@@ -684,12 +677,6 @@ namespace BSRandom { unsigned int UnsignedInt(unsigned int auiMax) throw(); }
 
 class BSStringPool { public: struct Entry; };
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arOther) throw();
-    BSStringPool::Entry* pData;
-};
 
 namespace AnimationSystemUtils
 {

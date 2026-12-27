@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140161210
 namespace f4m_140161210 {
@@ -356,11 +357,7 @@ struct MemoryContextScope {
 };
 
 // class key unknown (no RTTI)
-class BSFixedString {
-public:
-    // BSFixedString::operator<<(char*)  // src: modding community (Buffout 4 PDB)
-    void FUN_141b41e70(char* value);
-};
+
 
 // src: RTTI (class key)
 class TESModelTri {
@@ -375,6 +372,6 @@ public:
 void TESModelTri::SetModel(char* value)
 {
     MemoryContextScope context(98);
-    bSFixedString.FUN_141b41e70(value);
+    bSFixedString.operator<<(value);
 }
 }   // namespace f4m_140161d00

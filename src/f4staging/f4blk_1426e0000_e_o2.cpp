@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1426ee0e0
 namespace f4m_1426ee0e0 {
@@ -397,9 +398,6 @@ extern "C" void FUN_141b41d40(void*, const void*);
 extern "C" void FUN_142936bcc(void (*)());
 extern "C" void FUN_142b57d10();
 
-struct BSFixedString {
-	char data[8];
-};
 
 // Private layout: BSScript::ObjectTypeInfo is not in the shared headers.
 // src: PDB 1.10.155 - bitfields packed into three 32-bit words.
@@ -1079,14 +1077,6 @@ public:
     T* pObject;
 };
 
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    static const BSFixedString& QEmptyString();
-
-    void* pData;
-};
 
 namespace BSScript
 {

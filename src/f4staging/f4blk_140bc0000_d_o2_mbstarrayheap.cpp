@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140bc0000_d_o2_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bcdb50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -17,11 +19,7 @@ namespace BSStringPool
 }
 
 // src: PDB 1.10.155 (class and its member); a private stand-in until include/ has it
-class BSFixedStringCS
-{
-public:
-    BSStringPool::Entry* pData;
-};
+
 
 // src: PDB 1.10.155 (enumeration DIRECTION_VAL and its enumerators)
 enum DIRECTION_VAL

@@ -2,17 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x14052a300
 namespace f4m_14052a300 {
 extern const char DAT_142ca02e8[], DAT_142c59088[], DAT_142ca0308[];
 
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-private:
-    const char* text;
-};
 
 struct DiagnosticRecord {
     uint32_t id;

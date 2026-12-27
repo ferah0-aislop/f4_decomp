@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140dd0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ddf010
 namespace f4m_140ddf010 {
@@ -1276,13 +1278,6 @@ UnkObject_140ddffb0* FUN_140ddffb0(UnkObject_140ddffb0* obj)
 
 // @f4 0x140ddffe0
 namespace f4m_140ddffe0 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorWantBlockChannel;

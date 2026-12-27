@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141298030
 namespace f4m_141298030 {
@@ -205,11 +206,6 @@ namespace BSResource {
     enum ErrorCode { ERR_NONE };
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-    const char* data;
-};
 
 class BaseFormComponent {
 public:

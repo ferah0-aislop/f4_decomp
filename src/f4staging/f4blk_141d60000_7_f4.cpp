@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141d60000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x141d67440
 namespace f4m_141d67440 {
@@ -30,12 +32,6 @@ public:
     template<class T> void Read(T& value) { m_pkIstr->Read(&value, sizeof(T)); }
 };
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-};
 
 extern MemoryManager DAT_1438cc980;
 extern void FUN_141b0f450(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();  // MemoryManager::UpdateInitState (protected)
@@ -153,11 +149,6 @@ void Parents::LoadBinary(NiStream& arStream) {
 
 // @f4 0x141d677a0
 namespace f4m_141d677a0 {
-class BSFixedString {
-public:
-    BSFixedString(const char*);
-    const char* data;
-};
 extern unsigned int DAT_1438cce00, DAT_1458d4178;
 extern char DAT_1438cc980[];
 extern BSFixedString DAT_146098d88, DAT_1458d4170;
@@ -237,11 +228,6 @@ struct Unknown141d678c0Functor {
 // BSTArrayBase::InitialReserve.  src: f4decomp_symbols.json
 bool FUN_141b10d50(BSTArrayBase* base, Unknown141d678c0Functor& functor, uint32_t count, uint32_t itemSize);
 
-// The engine's pooled string handle.  src: PC_PDB_2019 BSFixedString
-class BSFixedString {
-public:
-    const char* data;
-};
 
 // The name the connect point parents are stored under.
 extern BSFixedString DAT_146542bc0;
@@ -341,10 +327,6 @@ Parents::Parents(uint32_t auiParents, const Parent* apArray) : NiExtraData(DAT_1
 
 // @f4 0x141d67a30
 namespace f4m_141d67a30 {
-class BSFixedString {
-public:
-    const char* QString() const;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount> class BSTSmartPointer {
@@ -423,12 +405,6 @@ ParentPtr Parents::FindMatch(const BSFixedString& name, const char* parentName) 
 
 // @f4 0x141d67b50
 namespace f4m_141d67b50 {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString() throw();
-    const char* QString() const throw();
-};
 class NiExtraData {
 public:
     char pad[0x18];

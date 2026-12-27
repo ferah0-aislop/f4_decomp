@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cee100
 namespace f4m_141cee100 {
@@ -177,11 +178,6 @@ struct TextureHeader {
 };
 }
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager;
@@ -903,11 +899,6 @@ struct TextureHeader {
 };
 }
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSTextureStreamer {
 class Pager;

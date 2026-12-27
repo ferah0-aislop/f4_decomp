@@ -6,14 +6,12 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1413c6270
 namespace f4m_1413c6270 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);
@@ -411,9 +409,6 @@ void FUN_1413c6750(Wrapper* wrapper, void* owner, Allocator* allocator, Query* q
 
 // @f4 0x1413c6820
 namespace f4m_1413c6820 {
-struct BSFixedString {
-    const char* data;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject();

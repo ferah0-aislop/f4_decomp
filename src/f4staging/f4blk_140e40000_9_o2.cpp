@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140e40000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -271,12 +272,7 @@ class TESIdleForm;
 class LipSynchAnim;
 
 // An interned string compared case-sensitively.
-class BSFixedStringCS
-{
-public:
-    unsigned int QLength() const;
-    void* pData;
-};
+
 
 
 class BSSoundHandle

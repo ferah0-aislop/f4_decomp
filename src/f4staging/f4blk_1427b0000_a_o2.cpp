@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1427ba270
 namespace f4m_1427ba270 {
@@ -506,10 +507,6 @@ void FUN_1427bab00(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned 
 
 // @f4 0x1427bab30
 namespace f4m_1427bab30 {
-// Handle string (one 64-bit handle word).
-struct BSFixedString {
-    uint64_t handle;
-};
 
 // Provider with a virtual query in slot 3.
 struct Provider {

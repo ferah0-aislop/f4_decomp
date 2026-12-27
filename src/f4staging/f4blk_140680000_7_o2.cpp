@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140687040
 namespace f4m_140687040 {
@@ -143,11 +144,7 @@ void FUN_142936bcc(__int64);           // atexit
 void FUN_142b57d10();                  // the empty string's dynamic atexit destructor
 
 // An 8-byte string handle holding one const char*. // src: CommonLibF4
-class BSFixedString
-{
-public:
-	const char* _data;
-};
+
 
 // NiObject ends at 0x10, NiExtraData adds its name at 0x10. // src: F4SE
 class NiExtraData

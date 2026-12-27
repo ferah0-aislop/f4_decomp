@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141350000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14135c030
 namespace f4m_14135c030 {
@@ -11,14 +13,6 @@ namespace f4m_14135c030 {
 // GameScript::(anonymous)::GetPositionWithNode: the world position of a named node in a reference's 3D, or the
 // reference's own position when the node name is empty or the node is not found.
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-
-    void* pData;    // 00
-};
 
 // src: modding community (NiPoint3A: 16-byte aligned point)
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -387,14 +381,6 @@ namespace f4m_14135c3b0 {
 
 extern const char DAT_142c4bb83[];   // ""
 
-// src: symbol map (BSFixedString assignment from a C string is bound)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* text);
-
-    const char* data;
-};
 
 // A string with a 1 KB inline buffer for formatted text (name unknown).
 struct DebugString14135c3b0
@@ -497,13 +483,6 @@ namespace f4m_14135c440 {
 extern const char DAT_142c4bb83[]; // ""
 extern const char DAT_142d91920[]; // the "%s (%08X)"-style form format
 
-class BSFixedString
-{
-public:
-	BSFixedString& operator=(const char* apString);
-
-	void* pData;
-};
 
 class FixedLengthMemoryManagementPol
 {
@@ -679,10 +658,7 @@ bool FUN_14135c5c0(unsigned int* apValue, void** appObject)
 // @f4 0x14135c630
 namespace f4m_14135c630 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);

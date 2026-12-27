@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140170000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -243,15 +244,6 @@ public:
     };
 };
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(BSFixedString&& arString);
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 // A BSTArray<BSFixedString, BSTArrayHeapAllocator>.  src: PC_PDB_2019 (BSTArray layout)
 struct Unknown140172f50Array {

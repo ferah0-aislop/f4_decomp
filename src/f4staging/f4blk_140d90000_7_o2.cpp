@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140d97020
 namespace f4m_140d97020 {
@@ -779,13 +780,6 @@ public:
     float z;   // 08
 };
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    const char* pString;   // 00
-};
 
 namespace BGSBodyPartDefs {
     // src: PC_PDB_2019 (BGSBodyPartDefs::LIMB_ENUM)

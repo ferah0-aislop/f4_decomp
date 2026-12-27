@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1412c0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <functional>
+#include "BSFixedString.h"
 
 // @f4 0x1412c8170
 namespace f4m_1412c8170 {
@@ -512,14 +514,6 @@ extern unsigned char DAT_145adc8e0[];
 extern unsigned DAT_1467347b4;
 extern __declspec(thread) int DAT_146a8c9c0;
 
-class BSFixedString
-{
-public:
-    const char* data;
-    BSFixedString() : data(nullptr) {}
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-};
 
 class IVirtualMachine_1412c8e20
 {
@@ -660,15 +654,6 @@ void AnimationEventCallback::Send() const  // src: PC_PDB_2019 0x1412c8e20
 
 // @f4 0x1412c8f90
 namespace f4m_1412c8f90 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-private:
-    void* pData;
-};
 
 // A reference count kept inside the object.
 class BSIntrusiveRefCounted

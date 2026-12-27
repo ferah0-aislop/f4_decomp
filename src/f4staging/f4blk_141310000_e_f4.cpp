@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141310000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <memory>
+#include "BSFixedString.h"
 
 // @f4 0x14131e200
 namespace f4m_14131e200 {
@@ -22,13 +24,6 @@ struct AutoMemContext
 };
 
 namespace BSStringPool { class Entry; }
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 class BSStorage
 {
@@ -155,14 +150,6 @@ void GameScript::ObjectBindPolicy::ReadQuestFragmentExtraInfo(unsigned int auiFo
 namespace f4m_14131e510 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 struct MemoryContextScope
 {
@@ -343,13 +330,6 @@ struct AutoMemContext
 };
 
 namespace BSStringPool { class Entry; }
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 class BSStorage
 {
@@ -532,13 +512,6 @@ struct AutoMemContext
 };
 
 namespace BSStringPool { class Entry; }
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 class BSStorage
 {
@@ -696,14 +669,7 @@ namespace BSStringPool
 }
 
 // src: PC_PDB_2019 0x141b41ca0, 0x141b41e60; src: PDB 1.10.155 (class, the member, the constructor and the destructor)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (struct, the member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
@@ -1035,13 +1001,6 @@ struct AutoMemContext
 };
 
 namespace BSStringPool { class Entry; }
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 class BSStorage
 {

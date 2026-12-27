@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1409c5210
 namespace f4m_1409c5210 {
@@ -48,10 +49,6 @@ struct RefCountedOwner
 
 namespace {
 
-struct BSFixedString
-{
-    void* data;
-};
 
 struct NMFM_InternalInstanceData
 {

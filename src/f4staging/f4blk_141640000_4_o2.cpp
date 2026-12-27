@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141640000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141644080
 namespace f4m_141644080 {
@@ -310,11 +312,6 @@ void BSTArray<BSTTuple_int_PushediStateInfo, BSTSmallArrayHeapAllocator<24> >::R
 
 // @f4 0x141644450
 namespace f4m_141644450 {
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* text;
-};
 
 struct StringPair_141644450 {
     BSFixedString first;
@@ -373,11 +370,7 @@ void PairArray_141644450::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 // @f4 0x141644530
 namespace f4m_141644530 {
 // A fixed string is one pointer, with an out-of-line destructor.  src: PC_PDB_2019
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
+
 
 namespace BShkbAnimationGraph {
 
@@ -546,11 +539,6 @@ extern "C" Element** FUN_1416446e0(SmallArray* self, Element** result, Iterator*
 
 // @f4 0x141644780
 namespace f4m_141644780 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 class BShkbAnimationGraph {
 public:

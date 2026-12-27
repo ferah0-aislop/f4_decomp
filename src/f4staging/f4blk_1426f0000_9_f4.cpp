@@ -1,17 +1,12 @@
 // src/f4staging/f4blk_1426f0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1426f9290
 namespace f4m_1426f9290 {
-class BSFixedString {
-    const char* data;
-public:
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-};
 extern char const* FUN_141b41fe0(BSFixedString const* self);
 extern void FUN_1426f8120(void* at1, void* at2);
 
@@ -67,13 +62,6 @@ void ObjectTypeInfo::QuickSortRecursive< ObjectTypeInfo::NamedStateInfo >(NamedS
 
 // @f4 0x1426f95e0
 namespace f4m_1426f95e0 {
-class BSFixedString {
-    const char* data;
-public:
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-};
 extern char const* FUN_141b41fe0(BSFixedString const* self);
 extern void FUN_1426f8270(void* at1, void* at2);
 

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140a40000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a4a660
 namespace f4m_140a4a660 {
@@ -158,10 +160,6 @@ BSTGlobalEvent::EventSource<ShowHUDMessageEvent>::EventSource(void* manager) {
 
 // @f4 0x140a4ab30
 namespace f4m_140a4ab30 {
-struct BSFixedString {
-    const char* data;
-    ~BSFixedString();
-};
 struct QueueElem_140a4ab30 {
     BSFixedString first;
     BSFixedString second;
@@ -233,14 +231,6 @@ void DestroyPagedQueue_140a4ab30(PagedQueue_140a4ab30* q) {
 
 // @f4 0x140a4ae70
 namespace f4m_140a4ae70 {
-// BSFixedString: a pooled engine string, one pointer wide (the game's own destructor is called).
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	const char* m_data;
-};
 
 // The value a HUD message source holds: two strings and a third field (layout from this destructor).
 class HUDMessageDisplayDataEvent

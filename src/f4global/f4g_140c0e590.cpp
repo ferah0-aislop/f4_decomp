@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -22,16 +23,7 @@ inline void operator delete(void* pMemory) { MemoryManager::Instance().Deallocat
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 // The case-sensitive interned string handle (stand-in: the shared headers only declare it).
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS(const char* apString);
-    BSFixedStringCS(const BSFixedStringCS& arString);
-    ~BSFixedStringCS();
-    const char* QString() const;
 
-    BSStringPool::Entry* pData;
-};
 
 namespace detail
 {

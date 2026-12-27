@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141cc0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -590,12 +591,6 @@ public:
     BSTSmartPointer() throw() : m_pObject(0) {}
 };
 
-class BSFixedString {
-public:
-    char const* m_data;
-    BSFixedString(char const* text) throw();
-    BSFixedString() throw() {}
-};
 
 namespace BSResource {
 ErrorCode GetOrCreateStream(char const* name,

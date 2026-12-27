@@ -9,9 +9,6 @@
 namespace f4m_14140bb10 {
 // src: PC_PDB_2019 0x14140bb10
 
-struct BSFixedString {
-    const char* data;
-};
 
 struct FixedStringBuffer260 {
     char text[0x108];

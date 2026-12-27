@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1407b0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1407bf1b0
 namespace f4m_1407bf1b0 {
@@ -378,11 +380,6 @@ void FUN_1407bf6e0(Entry* apEntry) // src: PDB 1.10.155 (RHandleType::Release)
 namespace f4m_1407bf750 {
 class BGSTerrainChunk;
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 namespace BGSBtrDB {
     struct DBTraits {

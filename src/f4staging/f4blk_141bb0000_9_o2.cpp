@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141bb94c0
 namespace f4m_141bb94c0 {
@@ -360,17 +361,6 @@ public:
     };
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* pcString);
-    ~BSFixedString();
-
-    const char* QString() const;
-    unsigned int QLength() const;
-
-    const char* pString;
-};
 
 class NiBinaryStream
 {

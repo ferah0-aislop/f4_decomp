@@ -1119,12 +1119,7 @@ protected:
 };
 
 // A string kept once in the game's string pool.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-    void* data;
-};
+
 
 class NiNode;
 
@@ -1288,12 +1283,7 @@ extern uint32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, uint32_t* apState);
 
 // The engine's pooled string handle.  src: f4decomp_symbols.json
-class BSFixedString {
-public:
-    const char* QString() const;
 
-    const char* data;
-};
 
 class NiNode;
 class NiRTTI;

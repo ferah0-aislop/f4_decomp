@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1401c0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1401cf3f0
 namespace f4m_1401cf3f0 {
@@ -18,14 +20,6 @@ void FUN_1401cf3f0(Scene* object){if(!object)return;Geometry* geometry=object->A
 namespace f4m_1401cf6d0 {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* s) throw();
-    ~BSFixedString() throw();
-    const char* QString() const;
-    const char* data;
-};
 
 struct NoteKey
 {

@@ -1,16 +1,10 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <string.h>
 #include <ctype.h>
+#include "BSFixedString.h"
 
-// src: PC_PDB_2019 (BSFixedString: the interned string handle; assignment from text bound in the map)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (ScrapHeap: the thread's scratch allocator; Allocate and Deallocate bound in the map)
 class ScrapHeap

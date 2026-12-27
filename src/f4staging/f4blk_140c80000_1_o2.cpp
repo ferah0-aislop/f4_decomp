@@ -12,6 +12,7 @@
 #include "BSSpinLock.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c81140
 namespace f4m_140c81140 {
@@ -410,14 +411,7 @@ public:
 };
 
 // src: PDB 1.10.155
-class BSFixedString {
-public:
-	uint32_t QLength() const;
-	const char* QString() const;
 
-private:
-	const char* m_pData;
-};
 
 namespace {
 

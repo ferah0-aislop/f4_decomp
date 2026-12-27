@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141294040
 namespace f4m_141294040 {
@@ -30,7 +31,7 @@ void* FUN_141294040(void* apArg1, int apArg2)
 // @f4 0x1412940a0
 namespace f4m_1412940a0 {
 // Handles queued resource entries of the material database.
-struct BSFixedString;          // src: PDB 1.10.155
+
 struct Entry;                  // src: PDB 1.10.155
 struct EntryQueue;             // src: PDB 1.10.155
 struct EntryDBBase;            // src: PDB 1.10.155
@@ -45,9 +46,6 @@ extern unsigned char DAT_1438cc980[];   // MemoryManager instance buffer
 extern unsigned int DAT_1438cce00;      // MemoryManager init fence
 extern unsigned __int64 DAT_1458cf070;  // material entry database singleton
 
-struct BSFixedString {
-    const char* data;
-};
 
 struct Entry {
     char pad[0xC];
@@ -307,9 +305,7 @@ extern const unsigned char DAT_142c496c8[];  // BSTArrayBase::IAllocatorFunctor 
 extern const unsigned char DAT_142c6ca70[];  // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24>> vftable  // src: PDB 1.10.155
 
 // An interned string: one pointer to the shared pool entry.  // src: PDB 1.10.155
-struct BSFixedString {
-    const void* pData;
-};
+
 
 // BSFixedString's copy constructor holds a reference to the pool entry.  // src: PDB 1.10.155
 void FUN_141b41e40(BSFixedString* aDestination, const BSFixedString* aSource);

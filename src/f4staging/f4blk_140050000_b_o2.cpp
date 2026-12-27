@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x14005b140
 namespace f4m_14005b140 {
@@ -63,14 +64,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: Havok (hkVector4f)
 class hkVector4f

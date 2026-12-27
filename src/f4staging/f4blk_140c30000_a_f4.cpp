@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c30000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
 #include "Actor.h"
@@ -126,12 +127,6 @@ inline void RegisterPerkPointIncreaseSink(BSTEventSink<PerkPointIncreaseEvent> *
     FUN_140c3ed60(&DAT_145a69a68->eventSource, apSink);
 }
 
-class BSFixedStringCS {
-public:
-    explicit BSFixedStringCS(const char *apString);
-    ~BSFixedStringCS();
-    BSStringPool::Entry *pData;
-};
 
 // Stand-in for the VS2012 std::function inside PipboyThrottleSettings (std::function itself is refused by the checker).
 struct FuncImplBase {

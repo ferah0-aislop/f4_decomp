@@ -1,19 +1,12 @@
 // src/f4staging/f4blk_140db0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140db7dd0
 namespace f4m_140db7dd0 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 extern const float DAT_142c5442c;
 
@@ -122,13 +115,6 @@ namespace f4m_140db7eb0 {
 #define ActorVtbl_140db7eb0 ActorVtbl
 #define BSTSmartPointer_AnimGraph_140db7eb0 BSTSmartPointer_AnimGraph
 
-class BSFixedString_140db7eb0
-{
-public:
-    BSFixedString_140db7eb0();
-    ~BSFixedString_140db7eb0();
-    void* data;
-};
 
 class BGSMovementType_140db7eb0
 {

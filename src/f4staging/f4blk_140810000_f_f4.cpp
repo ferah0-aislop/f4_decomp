@@ -1,17 +1,13 @@
 // src/f4staging/f4blk_140810000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x14081f9e0
 namespace f4m_14081f9e0 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    void* data;
-};
 
 class NiRefObject {
 public:
@@ -68,13 +64,6 @@ bool GraphHolder::FUN_14081f9e0(const BSFixedString& name, const float& value) {
 
 // @f4 0x14081fa80
 namespace f4m_14081fa80 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 class NiPoint3 {
 public:
@@ -153,13 +142,6 @@ namespace f4m_14081fb30 {
 // src: PC_PDB_2019 0x14081fb30
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& rhs);
-    ~BSFixedString();
-    const char* pData;
-};
 
 class NiQuaternion
 {
@@ -229,14 +211,6 @@ template bool IAnimationGraphManagerHolder::SetGraphVariableHelper<NiQuaternion>
 
 // @f4 0x14081fbe0
 namespace f4m_14081fbe0 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& source);
-    ~BSFixedString();
-private:
-    const char* m_data;
-};
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy>
 class BSTSmartPointer

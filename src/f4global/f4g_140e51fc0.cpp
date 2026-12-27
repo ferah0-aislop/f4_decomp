@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "AITimer.h"
 #include "Actor.h"
@@ -21,11 +22,7 @@ struct ObjectstoAcquire;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
 // src: PC_PDB_2019 0x141b42850
-class BSFixedStringCS : public BSFixedString
-{
-public:
-    BSFixedStringCS& operator=(const BSFixedStringCS& arString);
-};
+
 
 // src: PC_PDB_2019 0x14042d1b0, 0x140622bf0
 class TESTopicInfo

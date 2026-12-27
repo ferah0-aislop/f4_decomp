@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140240000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x140241160
 namespace f4m_140241160 {
@@ -13,11 +15,6 @@ extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager*, int*) throw();
 
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString() throw();
-};
 
 extern unsigned DAT_1438cce04;   // the invalid handle value
 extern float DAT_1436dbde0;   // default snap point query radius (48)
@@ -191,11 +188,6 @@ namespace f4m_140241d40 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager*, int*);
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 struct NiQuaternion { float w, x, y, z; };
 struct BSIntrusiveRefCounted { long refCount; };
 

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142790000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -10,13 +11,6 @@
 
 // @f4 0x14279b1b0
 namespace f4m_14279b1b0 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& rhs);
-    ~BSFixedString();
-    static const BSFixedString& QEmptyString();
-    const char* pString;
-};
 void* AllocateDefaultAlignedBytes(size_t auiBytes);
 // Placeholders: the shared header does not declare these members yet.
 extern void FUN_141b10fd0(BSTArrayHeapAllocator* apAllocator);
@@ -334,11 +328,6 @@ bool BSScript::LinkerProcessor::TypeCheckParents(const ObjectTypeInfo& aObjectTy
 
 // @f4 0x14279bdb0
 namespace f4m_14279bdb0 {
-class BSFixedString
-{
-public:
-    const char* m_pData;
-};
 
 extern "C" const BSFixedString DAT_14671eb98;
 

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1424e0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include <utility>
+#include "BSFixedString.h"
 
 // @f4 0x1424ec5a0
 namespace f4m_1424ec5a0 {
@@ -178,13 +180,6 @@ void MovementControllerAI::UpdateSmallDelta(float deltaTime, MovementHandlerOutp
 
 // @f4 0x1424ec720
 namespace f4m_1424ec720 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-private:
-    const char* text;
-};
 
 // The shared bases do not yet declare their constructors or destructors.
 extern "C" void FUN_141b10fd0(BSTArrayHeapAllocator* allocator);

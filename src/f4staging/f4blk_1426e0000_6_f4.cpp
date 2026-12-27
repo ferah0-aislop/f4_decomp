@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1426e0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1426e60a0
 namespace f4m_1426e60a0 {
@@ -10,13 +12,7 @@ namespace f4m_1426e60a0 {
 // Writes one bound-script property value to a save stream according to its raw type.
 
 // src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-    void* pData;
-};
 
 namespace BSStorageDefs {
 // src: PC_PDB_2019 (enum name)

@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -76,14 +77,7 @@ namespace BSStringPool
 }
 
 // src: PDB 1.10.155 (members, the constructor taking a string and the destructor)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* acText);
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;
-};
 
 
 // src: PDB 1.10.155 (the allocator base's members, its constructor, destructor, Deallocate and buffer accessors)

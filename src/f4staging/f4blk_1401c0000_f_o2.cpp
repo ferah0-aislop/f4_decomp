@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <type_traits>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1401cf010
 namespace f4m_1401cf010 {
@@ -47,11 +48,6 @@ class NiNode;
 class BSGeometry;
 class NiRTTI;
 
-class BSFixedString {
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -999,12 +995,6 @@ namespace f4m_1401cff90 {
 class NiNode;
 
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 class NiAVObject {
 public:

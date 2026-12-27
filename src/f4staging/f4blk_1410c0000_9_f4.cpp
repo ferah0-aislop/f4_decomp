@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1410c0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1410c95f0
 namespace f4m_1410c95f0 {
@@ -13,15 +15,6 @@ extern int DAT_1438cce00;       // its initialization state (2 = ready)
 void FUN_141b0f450(void* manager, int* state);
 void* FUN_141b0efd0(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // Stand-in for CombatBehaviorTreeCreateContextNodeBase (src: RTTI); its default constructor is FUN_1410cb900.
 class CombatBehaviorTreeCreateContextNodeBase_FUN_1410cb900

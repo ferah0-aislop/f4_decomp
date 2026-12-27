@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142700000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1427062f0
 namespace f4m_1427062f0 {
@@ -141,14 +143,6 @@ namespace f4m_142706700 {
 // with its value) to a script error log.
 // src: reasoned from the error log calls and the frame/page walks
 
-class BSFixedString
-{
-public:
-	~BSFixedString();
-	const char* FUN_141b41fe0() const;
-
-	void* data;
-};
 
 // Empty string, built by its own constructor.
 class CachedString_FUN_141b41ca0 : public BSFixedString
@@ -330,7 +324,7 @@ void Stack::FUN_142706700(StackFrame* frame, const char* prefix, ErrorLog* log, 
 	char buffer[0x400];
 	CachedString_FUN_141b41ca0 name;
 	FUN_142706c40(frame, &name, full);
-	FormatTextBuffer(buffer, 0x400, DAT_142c57a60, prefix, name.FUN_141b41fe0());
+	FormatTextBuffer(buffer, 0x400, DAT_142c57a60, prefix, name.QString());
 	log->FUN_14270a8f0(BSScript::Internal::CachedErrorMessageImpl<char*>(buffer), 0);
 
 	BSTSmartPointer<IFunction> function(frame->owningFunction);
@@ -402,10 +396,10 @@ void Stack::FUN_142706700(StackFrame* frame, const char* prefix, ErrorLog* log, 
 			FUN_1426f03e0((Variable*)(((capacity >> 31) ? inlinePages : heapPages)[at].page->data + offset), valueText, 0x3d8, true, false);
 			if (function.ptr && function.ptr->GetVarNameForStackIndex(i, &varName))
 			{
-				if (!full && strlen(valueText) > 2 && varName.FUN_141b41fe0()[0] == ':' && varName.FUN_141b41fe0()[1] == ':')
+				if (!full && strlen(valueText) > 2 && varName.QString()[0] == ':' && varName.QString()[1] == ':')
 					continue;
 				char shortName[0x1e];
-				strncpy_s(shortName, varName.FUN_141b41fe0(), 0x1d);
+				strncpy_s(shortName, varName.QString(), 0x1d);
 				shortName[0x1d] = 0;
 				FormatTextBuffer(buffer, 0x400, DAT_14307b508, prefix, shortName, valueText);
 			}

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140bc0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140bc0350
@@ -269,23 +271,10 @@ namespace UIUtils {
 }
 
 // The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    const char* QString() const;
-    void* pData;
-};
+
 
 // The engine's shared string that keeps the case.  src: PC_PDB_2019 (class name)
-class BSFixedStringCS {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedStringCS();
-    ~BSFixedStringCS();
-    unsigned int QLength() const;
-    const char* QString() const;
-    void* pData;
-};
+
 
 // The hash table templates.  src: PC_PDB_2019 (template names from the decorated names)
 template <class Key> struct BSTScatterTableDefaultHashPolicy;

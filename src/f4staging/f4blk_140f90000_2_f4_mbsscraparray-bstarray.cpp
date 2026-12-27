@@ -2,9 +2,11 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140f921f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -17,21 +19,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    const char* QString() const;
-    uint32_t QLength() const;
-    static const BSFixedString& QEmptyString();
-
-    BSStringPool::Entry* pData;
-};
 
 class FixedLengthMemoryManagementPol {};
 

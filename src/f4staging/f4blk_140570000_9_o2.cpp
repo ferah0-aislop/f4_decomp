@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140570000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140579030
 namespace f4m_140579030 {
@@ -906,12 +908,6 @@ int FUN_140579eb0(Closable221* self)
 
 // @f4 0x140579ee0
 namespace f4m_140579ee0 {
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-
-    const char* data;
-};
 
 class BGSBaseAlias {
 public:
@@ -973,13 +969,7 @@ struct BSTArray {
 };
 
 // A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
 
-    const char* data;
-};
 
 class TESQuest;
 
@@ -1041,13 +1031,7 @@ struct BSTArray {
 };
 
 // A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
 
-    const char* data;
-};
 
 class TESQuest;
 

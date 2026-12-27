@@ -1,18 +1,14 @@
 // src/f4staging/f4blk_141290000_7_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141297770
 namespace f4m_141297770 {
 // Interned string handle; its constructor is the game's.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_cstr);
 
-    const void* pData;              // 0x00
-};
 
 // One button of a device: the device, the id, its value and how long it has been held.
 class ButtonEvent

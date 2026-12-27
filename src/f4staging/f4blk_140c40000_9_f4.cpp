@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140c40000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140c492b0
@@ -22,13 +24,6 @@ public:
     ActorValueInfo* pObject; // 0x20 (the default object's form)
 };
 
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS(const char* apString);
-    ~BSFixedStringCS();
-    void* pData;
-};
 
 class PipboyWorkshopData
 {
@@ -80,9 +75,6 @@ void FUN_140c49320(void* unused, NameTarget* target, NameSource* source, ValueGe
 // @f4 0x140c49390
 namespace f4m_140c49390 {
 class BSFixedString;
-class BSFixedStringCS {
-    const char* data;
-};
 class BGSKeyword;
 
 class BGSKeywordForm {

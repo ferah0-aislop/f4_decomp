@@ -1,12 +1,10 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include <stddef.h>
+#include "BSFixedString.h"
 
 // The game's 8-byte string handle. Only the copy constructor is needed; it is
 // declared so the compiler emits a call bound to the real constructor by name.
-class BSFixedString {
-public:
-    const char* str;
-    BSFixedString(const BSFixedString& other);
-};
+
 
 // One 24-byte element: a raw pointer, a string handle and a byte flag.
 struct PushedSpeedContourInfo {

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140600000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140604040
 namespace f4m_140604040 {
@@ -488,13 +490,6 @@ public:
 } // namespace Json
 extern bool ReadJSONFile(const char *, Json::Value &) throw();
 extern int FormatTextBuffer(char *, size_t, const char *, ...) throw();
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString(const char *) throw();
-  BSFixedString(const BSFixedString &) throw();
-  ~BSFixedString() throw();
-};
 class MemoryManager;
 extern char DAT_1438cc980[];
 extern unsigned DAT_1438cce00;
@@ -539,7 +534,7 @@ struct BoneTable {
         sentinel(static_cast<BoneEntry *>(s)), entries(0) {}
   static unsigned Hash(const BSFixedString &key) {
     unsigned hash;
-    FUN_141b10830(hash, reinterpret_cast<size_t>(key.data), 0);
+    FUN_141b10830(hash, reinterpret_cast<size_t>(key.pData), 0);
     return hash;
   }
   __forceinline bool Insert(BoneEntry *table, unsigned hash,
@@ -555,7 +550,7 @@ struct BoneTable {
     }
     BoneEntry *slot = target;
     do {
-      if (slot->key.data == key.data) {
+      if (slot->key.pData == key.pData) {
         slot->value = value;
         return true;
       }

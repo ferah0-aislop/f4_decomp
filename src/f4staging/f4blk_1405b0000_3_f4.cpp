@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1405b0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1405b3000
 namespace f4m_1405b3000 {
@@ -18,17 +20,6 @@ public:
       data = 0;
   }
   const char *c_str() const { return data ? data : ""; }
-};
-class BSFixedString {
-public:
-  void *data;
-  BSFixedString();
-  BSFixedString(const char *apString);
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &aRhs);
-  BSFixedString &operator=(BSFixedString &&aRhs);
-  unsigned int QLength() const;
-  const char *QString() const;
 };
 class TESModel {
 public:

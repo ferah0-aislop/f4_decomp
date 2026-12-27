@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140530000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -580,16 +581,7 @@ int FUN_14053dd00(FixedStringArray<BSFixedString, BSTArrayHeapAllocator>* array,
 // @f4 0x14053dd80
 namespace f4m_14053dd80 {
 // src: PC_PDB_2019 callee symbols
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* QString() const;
-    unsigned int QLength() const;
 
-private:
-    const char* data;  // src: reasoned name for the interned string pointer
-};
 
 // src: PC_PDB_2019 callee symbols
 struct BSTObjectArenaScrapAlloc

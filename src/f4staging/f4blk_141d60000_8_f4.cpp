@@ -1,24 +1,14 @@
 // src/f4staging/f4blk_141d60000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x141d68010
 namespace f4m_141d68010 {
 // BSConnectPoint::GetNewName  src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    BSFixedString(const char* str);
-    BSFixedString& operator=(const BSFixedString& other);
-    BSFixedString& operator=(BSFixedString&& other);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-private:
-    void* m_data;
-};
 
 bool FUN_141d68010(const BSFixedString& base, const char* name, BSFixedString& result)
 {

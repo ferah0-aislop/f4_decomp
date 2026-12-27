@@ -2,16 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <utility>
+#include "BSFixedString.h"
 
 // @f4 0x1414330a0
 namespace f4m_1414330a0 {
 // src: PC_PDB_2019 0x1414330a0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -474,11 +470,6 @@ template bool NativeFunction1<TESObjectREFR, float, TESObjectREFR *>::StubHandle
 namespace f4m_141433170 {
 // src: PC_PDB_2019 0x141433170
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -941,11 +932,6 @@ template bool NativeFunction1<TESObjectREFR, float, ActorValueInfo const *>::Stu
 namespace f4m_141433240 {
 // src: PC_PDB_2019 0x141433240
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -1410,11 +1396,6 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, Actor *>::StubHand
 namespace f4m_141433390 {
 // src: PC_PDB_2019 0x141433390
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -2151,11 +2132,6 @@ bool FUN_1414336d0(Variable_1414336d0& arSelf,
 namespace f4m_141433770 {
 // src: PC_PDB_2019 0x141433770
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -2620,11 +2596,6 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESFaction *>::Stu
 namespace f4m_1414338c0 {
 // src: PC_PDB_2019 0x1414338c0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -3157,11 +3128,6 @@ bool FUN_141433a10(Variable_141433a10& arSelf,
 namespace f4m_141433ab0 {
 // src: PC_PDB_2019 0x141433ab0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -3694,11 +3660,6 @@ bool FUN_141433c00(Variable_141433c00& arSelf,
 namespace f4m_141433ca0 {
 // src: PC_PDB_2019 0x141433ca0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -4163,11 +4124,6 @@ template bool NativeFunction0<GameScript::RefrOrInventoryObj, TESObjectREFR *>::
 namespace f4m_141433df0 {
 // src: PC_PDB_2019 0x141433df0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -4630,11 +4586,6 @@ template bool NativeFunction7<TESObjectREFR, TESObjectREFR *, BSFixedString cons
 namespace f4m_141433ee0 {
 // src: PC_PDB_2019 0x141433ee0
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -5097,11 +5048,6 @@ template bool NativeFunction2<TESObjectREFR, TESObjectREFR *, unsigned int, BGSK
 namespace f4m_141433f90 {
 // src: PC_PDB_2019 0x141433f90
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

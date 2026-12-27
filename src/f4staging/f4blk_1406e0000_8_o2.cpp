@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1406e8020
 namespace f4m_1406e8020 {
@@ -1104,12 +1105,6 @@ extern "C" void FUN_1406e89c0(Obj_1406e5ff0* self)
 
 // @f4 0x1406e8c80
 namespace f4m_1406e8c80 {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* pData;
-};
 
 class BGSSaveGameBuffer
 {

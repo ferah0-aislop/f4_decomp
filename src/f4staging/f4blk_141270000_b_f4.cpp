@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141270000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
 #include <stdlib.h>
 #include <new>
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x14127bac0
 namespace f4m_14127bac0 {
@@ -20,13 +22,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class BSFixedString, kit flag-only Q5)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apData);
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (struct PlayerAmmoCounts: ClipAmmo and ReserveAmmo)
 struct PlayerAmmoCounts

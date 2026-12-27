@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 struct BSStringPoolEntry;  // src: PDB 1.10.155
 struct BGSExplosion;       // src: PDB 1.10.155
@@ -19,11 +20,6 @@ inline void* operator new[](size_t size)
     return FUN_141b0efd0(DAT_1438cc980, size, 0, false);
 }
 
-// BSFixedString is one pointer wide.  // src: PDB 1.10.155
-struct BSFixedString
-{
-    BSStringPoolEntry* pData;
-};
 
 void FUN_141b41ca0(BSFixedString* self);  // BSFixedString::BSFixedString  // src: PDB 1.10.155
 

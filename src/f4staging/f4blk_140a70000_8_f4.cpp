@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140a70000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140a78040
 namespace f4m_140a78040 {
@@ -137,13 +139,7 @@ class HUDPerkVaultBoySwfDisplayEvent;
 template <class Event>
 struct BSTValueEventValue;
 // A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
 
-    void* data;
-};
 
 // The value of HUDPerkVaultBoySwfDisplayEvent: a string, an 8-byte value and three bytes.  src: modding community
 // (Buffout 4 PDB, name); layout src: reasoned (copied as a BSFixedString, a qword and three bytes)

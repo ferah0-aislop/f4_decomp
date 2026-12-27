@@ -8,6 +8,7 @@
 #include <new>
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406a9030
 namespace f4m_1406a9030 {
@@ -55,7 +56,6 @@ namespace f4m_1406a90b0 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IPackageData;
-class BSFixedString { const char* m_data; };
 
 // src: PC_PDB_2019 (IBSTCreator<T>)
 template <class T>

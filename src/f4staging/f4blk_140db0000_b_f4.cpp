@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140db0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stddef.h>
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140dbb0d0
 namespace f4m_140dbb0d0 {
@@ -179,13 +181,6 @@ namespace f4m_140dbb9d0 {
 // FUN_140dbb9d0: Actor, virtual slot 11 of its animation graph holder base (src: RTTI).
 // Fills the list of animation graph data channels the actor feeds to its behaviour graphs.
 
-class BSFixedString {
-public:
-    BSFixedString(const char* text) throw();
-    BSFixedString(const BSFixedString& other) throw();
-    ~BSFixedString() throw();
-    void* data;
-};
 
 extern MemoryManager DAT_1438cc980;
 extern int32_t DAT_1438cce00;

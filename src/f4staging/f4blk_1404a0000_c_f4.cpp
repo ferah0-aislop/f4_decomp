@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1404ac380
 namespace f4m_1404ac380 {
@@ -359,13 +360,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-
-    void* pData;
-};
 
 class QueuedFile;
 class TBO_InstanceData;

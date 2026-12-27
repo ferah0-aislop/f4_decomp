@@ -1,25 +1,16 @@
 // src/f4staging/f4blk_140f40000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdlib.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140f43620
 namespace f4m_140f43620 {
-// src: PC_PDB_2019 (BSFixedString constructors, operator=, destructor)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    void* pData;
-};
 
 extern unsigned int DAT_1458d4178;   // the first-use flags of the empty string below
 extern BSFixedString DAT_1458d4170;  // "empty"; src: PC_PDB_2019 data names

@@ -1,23 +1,17 @@
 // src/f4staging/f4blk_141460000_e_o2_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x14146e7c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace f4m_14146e7c0 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 // a string in a fixed buffer
 template <uint32_t N>

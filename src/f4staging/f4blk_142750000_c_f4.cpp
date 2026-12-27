@@ -1,22 +1,18 @@
 // src/f4staging/f4blk_142750000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14275c900
 namespace f4m_14275c900 {
 // BSTArrayBase::~BSTArrayBase (not declared in BSTArray.h yet; called by placeholder).
 void FUN_141b10fc0(BSTArrayBase* array);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // A BSTArray that allocates from the thread's scrap heap.
 template <class T>

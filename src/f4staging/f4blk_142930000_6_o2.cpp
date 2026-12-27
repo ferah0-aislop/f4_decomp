@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142930000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142936120
 namespace f4m_142936120 {
@@ -230,12 +232,7 @@ void FUN_141b10fc0(BSTArrayBase* apBase);
 void FUN_141b11250(BSTArrayHeapAllocator* apAllocator);
 
 // src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    const char* pData;
-};
 
 // The name as the morph holds it; its destructor only passes on.
 struct MorphName {
@@ -329,12 +326,7 @@ void FUN_141b10fc0(BSTArrayBase* apBase);
 void FUN_141b11250(BSTArrayHeapAllocator* apAllocator);
 
 // src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    const char* pData;
-};
 
 // The name as the morph holds it; its destructor only passes on.
 struct MorphName {

@@ -1,6 +1,8 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -19,14 +21,7 @@ namespace BSStringPool
 
 // src: PC_PDB_2019 0x141b41e60 (the destructor); src: PDB 1.10.155 (its member): the shared header declares only the
 // member
-class BSFixedString
-{
-public:
-    ~BSFixedString();
 
-private:
-    BSStringPool::Entry* pData;
-};
 
 class NiExtraData;
 

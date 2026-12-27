@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1413d0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413d6020
 namespace f4m_1413d6020 {
@@ -802,9 +804,6 @@ bool FUN_1413d6bf0(Holder* holder, void* value)
 
 // @f4 0x1413d6c30
 namespace f4m_1413d6c30 {
-struct BSFixedString {
-    const char* data;
-};
 
 struct Object {
     void* first;
@@ -925,13 +924,7 @@ inline MemoryManager* GetMemoryManager() throw()
 }
 
 // A pooled, shared string.  src: modding community
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    ~BSFixedString() throw();
 
-    void* data;
-};
 
 class ScriptObject;
 void FUN_1426ed160(ScriptObject* object) throw();

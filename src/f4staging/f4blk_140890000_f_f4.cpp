@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140890000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14089f5c0
 namespace f4m_14089f5c0 {
@@ -21,13 +23,6 @@ class BGSLoadFormBuffer;
 class CombatController;
 enum COMBAT_STANCE { COMBAT_STANCE_NONE };
 
-class BSFixedString {
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-  const char *data;
-};
 class BSFixedStringCS : public BSFixedString {};
 
 namespace BSCRC32 {
@@ -161,7 +156,7 @@ template <class T> struct PtrArray : public BSTArrayHeapAllocator, public BSTArr
 
 __forceinline unsigned HashKey(const BSFixedString &key) {
   unsigned crc;
-  BSCRC32::GenerateCRC(crc, (unsigned __int64)key.data, 0);
+  BSCRC32::GenerateCRC(crc, (unsigned __int64)key.pData, 0);
   return crc;
 }
 
@@ -191,7 +186,7 @@ struct TreeTable {
     }
     Entry *p = home;
     do {
-      if (p->key.data == key.data) {
+      if (p->key.pData == key.pData) {
         p->value = value;
         return true;
       }
@@ -223,7 +218,7 @@ struct TreeTable {
   }
   __forceinline void SetAt(const BSFixedString &key, const CombatBehaviorTree *const &value) {
     unsigned crc;
-    BSCRC32::GenerateCRC(crc, (unsigned __int64)key.data, 0);
+    BSCRC32::GenerateCRC(crc, (unsigned __int64)key.pData, 0);
     unsigned h = crc;
     while (!Insert(entries, h, key, value))
       FUN_1408a9980(this);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140b8f220
 namespace f4m_140b8f220 {
@@ -21,13 +22,6 @@ class TESBoundObject : public TESForm {};
 class BGSListForm : public TESForm {
 public:
     int GetItemIndex(const TESForm*) const;
-};
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* entry;
 };
 class Actor;
 class BGSEquipSlot;

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140a40000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x140a4f110
 namespace f4m_140a4f110 {
@@ -103,14 +105,6 @@ bool HUDModes::PowerArmorCanBeVisible(const HUDModeArray& arModesA)
 
 // @f4 0x140a4f260
 namespace f4m_140a4f260 {
-// src: PC_PDB_2019 (BSFixedString::BSFixedString(const char*))
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (HUDModeType: a mode name)
 class HUDModeType
@@ -178,14 +172,6 @@ bool HUDModes::HiddenByDialogueCamera(const BSTArray<HUDModeType>& arModesA) con
 
 // @f4 0x140a4f390
 namespace f4m_140a4f390 {
-// src: PC_PDB_2019 (BSFixedString::BSFixedString(const char*))
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (HUDModeType: a mode name)
 class HUDModeType

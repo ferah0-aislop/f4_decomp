@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141400000_5_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141405770
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -54,13 +56,6 @@ public:
     T* m_pObject;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESForm)
 class TESForm
@@ -478,13 +473,6 @@ public:
     T* m_pObject;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESForm)
 class TESForm

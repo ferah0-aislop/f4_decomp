@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140030000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
 #include <wchar.h>
 #include <new>
 #include <cstdint>
+#include "BSFixedString.h"
 
 // @f4 0x140039000
 namespace f4m_140039000 {
@@ -757,12 +759,7 @@ struct BSTObjectArenaScrapAlloc {
 };
 
 // The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // BSFixedString::~BSFixedString  // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-    void* data;
-};
+
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: PC_PDB_2019 (class name)

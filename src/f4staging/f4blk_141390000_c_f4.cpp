@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <utility>
+#include "BSFixedString.h"
 
 // @f4 0x14139c070
 namespace f4m_14139c070 {
@@ -143,11 +144,6 @@ bool FUN_14139c110(Variable_14139c110& arSelf,
 namespace f4m_14139c1b0 {
 // src: PC_PDB_2019 0x141434450
 
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1426e0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdlib.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1426ec220
 namespace f4m_1426ec220 {
@@ -19,12 +21,6 @@ struct ContextSlot
     uint32_t old;
 };
 
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    void* data;
-};
 
 struct CachedString_FUN_141b41ca0 {
     CachedString_FUN_141b41ca0();
@@ -251,13 +247,7 @@ namespace f4m_1426ec6c0 {
 // src: PC_PDB_2019 0x1426ec6c0
 
 // src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-    void* pData;
-};
 
 namespace BSStorageDefs {
 // src: PC_PDB_2019 (enum name)

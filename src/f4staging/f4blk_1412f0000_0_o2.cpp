@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "Setting.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412f0010
 namespace f4m_1412f0010 {
@@ -750,10 +751,6 @@ struct NamedObject
     const char* m_pName;  // +0x00
 };
 
-struct BSFixedString
-{
-    void* m_pData;  // +0x00
-};
 
 extern "C" void FUN_140550b00(FixedString* apString, const char* apFormat, ...);
 extern "C" BSFixedString* FUN_141b41e70(BSFixedString* apDest, const char* apString);

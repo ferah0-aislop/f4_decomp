@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <new>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x142713040
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -16,12 +18,6 @@ namespace f4m_142713040 {
 
 class BSStorage;
 
-class BSFixedString {
-public:
-  BSFixedString();
-  ~BSFixedString();
-  const char *pData;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140550000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140558030
 namespace f4m_140558030 {
@@ -1208,11 +1210,7 @@ void TESShout::Rumble(VariationID aeVariation)
 // @f4 0x140558d90
 namespace f4m_140558d90 {
 // A reference-counted localized string (the word text storage).
-// src: PC_PDB_2019 (BSFixedStringCS / detail::BSFixedString<char,0>)
-class BSFixedStringCS {
-public:
-    const char* m_pData;   // +0x00
-};
+
 
 // One localized shout word.  src: reasoned layout (the text at +0x30)
 struct TESShoutWord {

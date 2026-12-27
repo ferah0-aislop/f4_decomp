@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403e0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -624,9 +625,6 @@ public:
     unsigned char cFormType;
 };
 
-class BSFixedStringCS {
-    BSStringPool::Entry* pData;
-};
 
 class BGSLocalizedString {
     BSFixedStringCS StringData;

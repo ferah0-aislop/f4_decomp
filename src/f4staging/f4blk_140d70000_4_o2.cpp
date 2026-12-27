@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d70000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -9,6 +10,7 @@
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140d74000
 namespace f4m_140d74000 {
@@ -145,12 +147,7 @@ fail:
 // @f4 0x140d74260
 namespace f4m_140d74260 {
 // src: PC_PDB_2019 0x141b41e60
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // src: PC_PDB_2019 0x141b41e60
-    uint64_t unk00;                      
-};
+
 
 struct Object_140d74260
 {

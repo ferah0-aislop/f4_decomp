@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140310000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1403160d0
 namespace f4m_1403160d0 {
@@ -427,15 +429,6 @@ int FUN_140316db0(Target** slot)
 
 // @f4 0x140316dd0
 namespace f4m_140316dd0 {
-// The engine's fixed string.  src: RTTI (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* aStr);
-    ~BSFixedString();
-
-    void* m_pData;
-};
 
 // The looked-up record.  src: reasoned name
 struct Record

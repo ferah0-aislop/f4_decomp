@@ -1,18 +1,16 @@
 // src/f4staging/f4blk_140160000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x14016ff00
 namespace f4m_14016ff00 {
 // The engine's interned string; its copy constructor lives in the shared
 // symbol map.  src: reasoned name (shared symbol map)
-class BSFixedString {
-public:
-    void* data;  // +0x00
-    BSFixedString(const BSFixedString& aOther);
-};
+
 
 // A reference counted object whose count is its first field.  src: reasoned name
 struct RefCountedObject {

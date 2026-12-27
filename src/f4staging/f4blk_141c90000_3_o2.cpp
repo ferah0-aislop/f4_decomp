@@ -190,10 +190,6 @@ extern "C" void FUN_141c938f0(NiAVObject* obj)
 namespace f4m_141c93980 {
 // src: PC_PDB_2019 0x141c93980
 
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-};
 
 extern "C" const BSFixedString DAT_14609a098;
 extern "C" const void* DAT_145c08f18;
@@ -473,11 +469,7 @@ struct NiRTTI
 };
 
 // Fallout 4 fixed string: a pointer to an interned pool entry.  // src: PDB 1.10.155
-class BSFixedString
-{
-public:
-	void* m_pData;               // 00
-};
+
 
 class NiTexture : public NiRefObject
 {

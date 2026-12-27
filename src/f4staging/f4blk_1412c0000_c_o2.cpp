@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1412c0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "BSFixedString.h"
 
 // @f4 0x1412cc130
 namespace f4m_1412cc130 {
@@ -69,14 +71,6 @@ namespace f4m_1412cc220 {
 extern const char DAT_142c4bb83[];   // ""
 extern const char DAT_142d8e0a0[];   // "%s%s is registered for animation event %s coming from %s (%08X)"
 
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
-    const char* QString() const;
-
-    const char* pData;
-};
 
 namespace BSScript
 {
@@ -336,11 +330,6 @@ uint32_t FUN_1412cc4e0(char* arg0, char* arg1, char* arg2)
 
 // @f4 0x1412cc530
 namespace f4m_1412cc530 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct FormatBuffer
@@ -658,13 +647,6 @@ Object* FUN_1412ccbe0(Object* object, Object* source)
 
 // @f4 0x1412ccc20
 namespace f4m_1412ccc20 {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct FUN_1412ccc20
 {

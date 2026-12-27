@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <stdlib.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141409580
 namespace f4m_141409580 {
@@ -107,14 +108,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BSIntrusiveRefCounted
 {
@@ -429,14 +422,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BSIntrusiveRefCounted
 {

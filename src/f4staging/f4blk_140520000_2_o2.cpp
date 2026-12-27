@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "BSFixedString.h"
 
 // @f4 0x1405220c0
 namespace f4m_1405220c0 {
@@ -1163,7 +1164,6 @@ bool FUN_140522cf0()
 // @f4 0x140522d40
 namespace f4m_140522d40 {
 class BGSSaveLoadManager;
-class BSFixedString;
 class ConsoleLog;
 struct SCRIPT_PARAMETER;
 class Script;
@@ -1174,10 +1174,6 @@ class BGSSaveLoadManager {
 public:
     void GetDisplayPlayerName(unsigned __int64, BSFixedString &) const;
     void ChangeDisplayPlayerID(unsigned __int64);
-};
-class BSFixedString {
-public:
-    char const * QString() const;
 };
 class ConsoleLog {
 public:

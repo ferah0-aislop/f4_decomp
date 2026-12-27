@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141300000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141302030
 namespace f4m_141302030 {
@@ -536,10 +538,6 @@ bool FUN_141302890(HashTable* table, uint64_t* key, void* destination)
 
 // @f4 0x141302950
 namespace f4m_141302950 {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* handle;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -575,7 +573,7 @@ void* FUN_141302950(CachedErrorMessageStandIn* self, void* name) {
         FUN_141b41d40(&DAT_1458d4170, text);
         FUN_142936bcc(FUN_142b57d10);
     }
-    if (self->name.handle == DAT_1458d4170.handle) {
+    if (self->name.pData == DAT_1458d4170.pData) {
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
@@ -591,10 +589,6 @@ void* FUN_141302950(CachedErrorMessageStandIn* self, void* name) {
 
 // @f4 0x141302a20
 namespace f4m_141302a20 {
-// Engine string handle, stored as one pointer-sized field.
-struct BSFixedString {
-    const char* handle;
-};
 
 struct CachedErrorMessageStandIn {
     void* field_00;
@@ -630,7 +624,7 @@ void* FUN_141302a20(CachedErrorMessageStandIn* self, void* name) {
         FUN_141b41d40(&DAT_1458d4170, text);
         FUN_142936bcc(FUN_142b57d10);
     }
-    if (self->name.handle == DAT_1458d4170.handle) {
+    if (self->name.pData == DAT_1458d4170.pData) {
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
@@ -772,12 +766,7 @@ void CachedErrorMessageImpl_58947988::GetErrorMsg(BSFixedString& arMessage) cons
 // @f4 0x141302c40
 namespace f4m_141302c40 {
 // BSScript::Internal::CachedErrorMessageImpl<lambda>::vftable[1]  // src: RTTI
-class BSFixedString {
-public:
-    const char* value;
-    __declspec(nothrow) BSFixedString(const char* s);
-    __declspec(nothrow) BSFixedString& operator=(const char* s);
-};
+
 
 struct VTableHeader {
     const void* first;
@@ -818,7 +807,7 @@ __declspec(nothrow) BSFixedString& FUN_141302c40(CachedErrorMessageImpl* self, B
         ::new (&DAT_1458d4170) BSFixedString(fallback);
         FUN_142936bcc(DAT_142b57d10);
     }
-    if (self->message.value == DAT_1458d4170.value) {
+    if (self->message.pData == DAT_1458d4170.pData) {
         FormatBuffer buf;
         FUN_140550b00(&buf, DAT_142d8e9e0, (uint64_t)self->callback->vtbl->first);
         self->message = buf.result ? buf.result : fallback;

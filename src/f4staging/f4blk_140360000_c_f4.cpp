@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140360000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14036c280
 namespace f4m_14036c280 {
@@ -322,17 +324,6 @@ namespace f4m_14036c5e0 {
 // Pops streamer requests of at least the given priority and loads them until one load fails to complete
 // or the streamer has nothing left; returns whether any request was popped.
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString();
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    const char* data;
-};
 
 namespace BGSCombinedCellGeometryDB
 {
@@ -485,12 +476,6 @@ namespace f4m_14036c6d0 {
 
 // BSFixedString.h is layout only (members not declared yet, Q5 flag-only): private copy with ctor/dtor.
 namespace BSStringPool { class Entry; }
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 // bsmain/iomanager.h
 class IOTask {

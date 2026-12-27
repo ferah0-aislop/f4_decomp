@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141b70000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -13,11 +14,6 @@ extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long dwTls
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long dwTlsIndex, void *lpTlsValue);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class BSFixedString {
-public:
-  BSFixedString();
-  const char *pString;
-};
 
 struct SpinWait {
   unsigned count;

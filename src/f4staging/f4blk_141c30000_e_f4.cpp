@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_141c30000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include <new>
 #include <intrin.h>
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c3e4c0
 namespace f4m_141c3e4c0 {
@@ -63,12 +65,6 @@ NiObject* NiLookAtInterpolator::CreateObject()
 // @f4 0x141c3e560
 namespace f4m_141c3e560 {
 class NiAVObject;
-class BSFixedString {
-    const char* text;
-public:
-    BSFixedString();
-    ~BSFixedString();
-};
 class NiInterpolator {
 public:
 protected:
@@ -148,13 +144,6 @@ NiLookAtInterpolator::NiLookAtInterpolator(NiAVObject* pkLookAt, Axis eAxis, boo
 
 // @f4 0x141c3e6a0
 namespace f4m_141c3e6a0 {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char*);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-};
 extern unsigned int DAT_1458d4178;
 extern BSFixedString DAT_1458d4170;
 extern const char DAT_142c4bb83[];

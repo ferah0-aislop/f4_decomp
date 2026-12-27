@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x140566000
 namespace f4m_140566000 {
@@ -194,7 +195,6 @@ public:
     virtual void InitializeData();
     virtual void ClearData();
 };
-class BSFixedString { public: const char* data; };
 namespace BSResource { struct ID; }
 class TESModel : public BaseFormComponent {
 public:
@@ -260,13 +260,6 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;   // 0x141b42170
-
-    const char* m_data;
-};
 
 class TESFullName : public BaseFormComponent
 {

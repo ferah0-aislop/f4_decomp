@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1426e0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1426e3670
 namespace f4m_1426e3670 {
@@ -899,7 +901,6 @@ public:
  void Deallocate(void*,bool);
 protected:static void UpdateInitState(char*,unsigned*);
 };
-class BSFixedString {public:const char* pData;~BSFixedString();};
 class BSIntrusiveRefCounted {public:unsigned uiRefCount;};
 namespace BSScript {
 // src: PC_PDB_2019 bsscript/bsscriptboundscript.h:31

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142790000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -196,11 +197,7 @@ extern "C" char DAT_143082910[];  // the format
 
 // The engine's interned string; its text assignment lives in the shared map.
 // src: reasoned name (shared symbol map)
-class BSFixedString {
-public:
-    void* data;  // +0x00
-    BSFixedString& operator=(const char* text);
-};
+
 
 // The object being linked.
 // src: reasoned name

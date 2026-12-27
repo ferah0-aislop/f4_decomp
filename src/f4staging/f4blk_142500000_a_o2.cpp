@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x14250a100
 namespace f4m_14250a100 {
@@ -286,10 +287,7 @@ struct BSPathingLocation
 };
 
 // src: PDB 1.10.155
-struct BSFixedString
-{
-    const char* pcString;
-};
+
 
 // src: PDB 1.10.155
 struct BSTSmartPointerIntrusiveRefCount

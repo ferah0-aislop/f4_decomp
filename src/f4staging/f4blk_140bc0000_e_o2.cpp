@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140bce010
 namespace f4m_140bce010 {
@@ -153,10 +154,7 @@ namespace f4m_140bce2b0 {
 extern const char* DAT_143782928[2];
 
 // src: PC_PDB_2019 0x140bce2b0 -- callees bound by the shared symbol map
-class BSFixedString {
-public:
-    const char* QString() const;
-};
+
 bool BSstrempty(const char* name);
 const char* BSstristr(const char* name, const char* candidate);
 

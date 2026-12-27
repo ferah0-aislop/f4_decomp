@@ -3,13 +3,11 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141612d80
 namespace f4m_141612d80 {
 class ScrapHeap;
-class BSFixedString {
-    const char* data;
-};
 
 template <class K, class V>
 struct BSTTuple {

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140720000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x14072b0d0
 namespace f4m_14072b0d0 {
@@ -739,10 +741,6 @@ extern char DAT_1438cc980;
 void FUN_141b0f450(void* pool, int* initFlag) throw();
 void FUN_141b0f2e0(void* pool, void* ptr, int flags) throw();
 
-struct BSFixedString
-{
-    ~BSFixedString() throw();
-};
 
 struct TESParameters
 {

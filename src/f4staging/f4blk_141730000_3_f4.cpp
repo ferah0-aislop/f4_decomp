@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141730000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141733510
 namespace f4m_141733510 {
@@ -10,16 +12,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    explicit BSFixedString(const char* text);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 class hkbBehaviorGraph;
 class hkbCharacter;
@@ -242,13 +234,6 @@ namespace f4m_141733850 {
 // returns the new element's index.
 
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-
-    const char* pData;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -291,13 +276,6 @@ namespace f4m_1417338a0 {
 // copy-constructs the element into it and returns the new element's index.
 
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-
-    const char* pData;
-};
 
 namespace BShkbUtils
 {
@@ -352,13 +330,6 @@ namespace f4m_141733940 {
 // copy-constructs the element into it and returns the new element's index.
 
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-
-    const char* pData;
-};
 
 namespace BShkbUtils
 {
@@ -432,13 +403,6 @@ namespace f4m_1417339c0 {
 // copy-constructs the element into it and returns the new element's index.
 
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-
-    const char* pData;
-};
 
 namespace BShkbUtils
 {
@@ -488,12 +452,6 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedPoseMatchin
 
 // @f4 0x141733ab0
 namespace f4m_141733ab0 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-    const char* pString;
-};
 
 template <class K, class V>
 struct BSTTuple

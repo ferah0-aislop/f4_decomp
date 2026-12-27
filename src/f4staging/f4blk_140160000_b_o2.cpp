@@ -114,11 +114,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aCRC, unsigned __int64 aValue, unsigned int aSeed);
 }
 
-class BSFixedString
-{
-public:
-    const void* pData;
-};
 
 class ActionOutput
 {

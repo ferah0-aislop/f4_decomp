@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140490000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -9,6 +10,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1404902c0
 namespace f4m_1404902c0 {
@@ -480,13 +482,7 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-class BSFixedStringCS {
-public:
-    // src: PC_PDB_2019 0x141b427e0
-    ~BSFixedStringCS();
 
-    const char* data;
-};
 
 // Destructors of the shared array types (not declared in BSTArray.h yet).
 void FUN_141b10fc0(BSTArrayBase* base);

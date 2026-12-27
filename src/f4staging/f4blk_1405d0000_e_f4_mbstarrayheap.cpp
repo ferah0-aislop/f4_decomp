@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405de630
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -342,11 +343,7 @@ public:
 };
 
 // src: PDB 1.10.155 (the member)
-class BSFixedString
-{
-public:
-    BSStringPoolEntry* pData;
-};
+
 
 // src: PDB 1.10.155 (struct QUEST_DATA: the members)
 struct QUEST_DATA

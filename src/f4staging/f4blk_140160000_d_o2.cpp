@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140160000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14016d1f0
 namespace f4m_14016d1f0 {
@@ -502,13 +504,6 @@ extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* a_manager, int* a_state);
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 inline void HeapFree(void* a_ptr)
 {
@@ -593,7 +588,7 @@ bool FUN_14016dba0(NamedRefTable* a_this, NamedRefEntry* a_entries, uint32_t a_h
         if (entry->next) {
             NamedRefEntry* prev = 0;
             do {
-                if (entry->key.data == a_key->data) {
+                if (entry->key.pData == a_key->pData) {
                     (*a_functor)(entry->value);
                     NamedRefEntry* next = entry->next;
                     result = true;

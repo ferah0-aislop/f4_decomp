@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140bc0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <string.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bc94d0
 #pragma push_macro("SF_INLINE")
@@ -231,14 +233,6 @@ enum UI_MESSAGE_TYPE
     MESSAGE_TYPE_6 = 6
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-private:
-    void* m_data;
-};
 
 class BSUIMessageData
 {

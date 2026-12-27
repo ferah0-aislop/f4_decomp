@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1420f0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
+#include "BSFixedString.h"
 
 // @f4 0x1420f0190
 namespace f4m_1420f0190 {
@@ -27,10 +29,6 @@ struct Value
     uint64_t volatile m18;
 };
 
-struct BSFixedStringCS
-{
-    void* m0;
-};
 
 struct BSGFxFunctionHandler : FunctionHandler
 {
@@ -59,12 +57,6 @@ BSGFxFunctionHandler* BSGFxFunctionHandler::FUN_1420f0190()
 
 // @f4 0x1420f01f0
 namespace f4m_1420f01f0 {
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS() throw();
-    void* pData;
-};
 
 class BSGFxFunctionBase;
 
@@ -211,13 +203,6 @@ public:
 
 }} // namespace Scaleform::GFx
 
-class BSFixedStringCS
-{
-public:
-    const char* QString() const;
-private:
-    void* pData;
-};
 
 class BSGFxFunctionBase;
 
@@ -715,10 +700,6 @@ class UsesBSGFXFunctionHandler {
     BSTArray<std::unique_ptr<BSGFxFunctionBase>, BSTArrayHeapAllocator> functions;
 };
 
-class BSFixedStringCS {
-public:
-    const char* QString() const;
-};
 
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
 public:

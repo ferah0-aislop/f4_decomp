@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b80000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140b87140
@@ -244,10 +245,7 @@ namespace BSCRC32 {
 }
 
 // src: modding community (class name)
-class BSFixedString {
-public:
-    const char* data;
-};
+
 
 extern BSFixedString DAT_145a696f8;
 
@@ -284,12 +282,12 @@ public:
     Entry* Find(const BSFixedString& name) const
     {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(name.data), 0);
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(name.pData), 0);
         Entry* found = 0;
         Entry* entry = GetEntry(hash);
         if (entry && entry->next) {
             do {
-                if (entry->key.data == name.data) {
+                if (entry->key.pData == name.pData) {
                     found = entry;
                     break;
                 }

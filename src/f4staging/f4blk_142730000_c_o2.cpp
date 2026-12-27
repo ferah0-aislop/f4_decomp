@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x14273c390
 namespace f4m_14273c390 {
@@ -307,9 +308,7 @@ template <class T, unsigned int Capacity>
 class BSTCommonStaticMessageQueue;
 
 // src: PC_PDB_2019 0x14273cc00
-class BSFixedString {
-    const char* entry;
-};
+
 
 namespace BSScript {
 class ErrorLogger;

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140d40000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140d47070
 namespace f4m_140d47070 {
@@ -804,12 +806,7 @@ void Owner::FUN_140d47f30()
 // @f4 0x140d47f60
 namespace f4m_140d47f60 {
 // src: symbol map (??1BSFixedString@@QEAA@XZ)
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-    const char* data;
-};
+
 
 class BSTArrayHeapAllocator_FUN_141b11250 : public BSTArrayHeapAllocator
 {

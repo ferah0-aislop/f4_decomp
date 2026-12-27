@@ -411,7 +411,6 @@ protected:
     static void UpdateInitState(char*, uint32_t*) throw();
 };
 
-class BSFixedString { const char* data; };
 namespace BSScript { namespace UnlinkedTypes { struct ObjVariable { uint32_t type; uint64_t value; }; } }
 
 struct BSTScatterTableDefaultKVStorage {};

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include "hkPlanarPrelude.h"
+#include "BSFixedString.h"
 
 // @f4 0x140059010
 namespace f4m_140059010 {
@@ -144,14 +145,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: Havok (hkVector4f)
 class hkVector4f
@@ -839,7 +832,6 @@ void FUN_140059890(Obj_140059890** self, Obj_140059890* p)
 
 // @f4 0x1400599c0
 namespace f4m_1400599c0 {
-struct BSFixedString;
 struct ExtraInitActions;
 struct InitActionI;
 struct FanMotor;
@@ -851,10 +843,6 @@ struct ExtraData
     volatile uint8_t flags;
 };
 
-struct BSFixedString
-{
-    void* mData;
-};
 
 struct FanMotor
 {

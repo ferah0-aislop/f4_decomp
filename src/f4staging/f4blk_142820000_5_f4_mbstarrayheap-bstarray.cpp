@@ -2,8 +2,10 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x142825790
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -25,14 +27,7 @@ class BSLight;
 class BSRenderPass;
 
 // src: PDB 1.10.155 (the destructor; the size, 0x8)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
 
-private:
-    uint8_t unknown000[0x8];
-};
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the destructor and Clear with its parameter);
 // both with their bodies as the template defines them

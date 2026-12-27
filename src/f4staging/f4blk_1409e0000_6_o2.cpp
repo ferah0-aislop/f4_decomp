@@ -6,6 +6,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1409e6010
 namespace f4m_1409e6010 {
@@ -80,10 +81,6 @@ namespace f4m_1409e60c0 {
 
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
-class BSFixedString {
-public:
-    uint32_t QLength() const;
-};
 
 class BSInputEnableManager {
 public:

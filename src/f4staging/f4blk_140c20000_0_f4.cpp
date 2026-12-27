@@ -1,21 +1,14 @@
 // src/f4staging/f4blk_140c20000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "BSFixedString.h"
 
 // @f4 0x140c20a20
 namespace f4m_140c20a20 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* QString() const;
-
-private:
-    const char* data;
-};
 
 class NiAVObject;
 class TESObjectREFR {

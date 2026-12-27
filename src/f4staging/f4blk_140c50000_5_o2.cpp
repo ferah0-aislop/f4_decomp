@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c50000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <emmintrin.h>
@@ -9,6 +10,7 @@
 #include "BSTEventSink.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x140c55060
 namespace f4m_140c55060 {
@@ -626,13 +628,6 @@ bool FUN_140c559f0(void* a_stream, BGSArtObject** a_spell)
 
 // @f4 0x140c55a70
 namespace f4m_140c55a70 {
-// BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* data;
-};
 
 class Actor;
 class ActorWardHealthChannel;
@@ -704,10 +699,6 @@ extern "C" char DAT_142d2d850[];
 // Copies a fixed string.  src: symbol (??0BSFixedString@@QEAA@AEBV0@@Z)
 extern "C" void FUN_141b41d70(void* pDestination, const void* pSource);
 
-// The engine's fixed string.  src: RTTI (BSFixedString)
-struct BSFixedString {
-    uint8_t m_pad00[0x08];
-};
 
 // The animation graph channel.  src: RTTI (BSAnimationGraphChannel)
 struct BSAnimationGraphChannel {
@@ -1078,11 +1069,6 @@ namespace f4m_140c55f00 {
 // Byte-identical twin of the verified 0x140de6cc0 (scalar deleting destructor
 // of BSAnimationGraphChannel). Body transcribed from the target disassembly.
 
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-};
 
 class MemoryManager
 {

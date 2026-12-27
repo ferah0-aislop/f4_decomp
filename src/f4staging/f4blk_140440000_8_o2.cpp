@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140440000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140448060
 namespace f4m_140448060 {
@@ -385,12 +387,6 @@ Result& FUN_140448db0(Result* result, bool flag, Source* source)
 
 // @f4 0x140448e90
 namespace f4m_140448e90 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-    void* data;
-};
 
 // Reasoned: constructor (name, value).
 struct FUN_140448e90_Entry

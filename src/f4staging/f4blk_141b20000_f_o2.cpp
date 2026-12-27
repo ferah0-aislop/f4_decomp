@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141b20000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b2f000
 namespace f4m_141b2f000 {
@@ -827,10 +829,6 @@ namespace BSStringPool {
 struct Entry;
 }
 
-class BSFixedStringCS {
-public:
-    BSStringPool::Entry* pData;
-};
 
 struct ButtonNameIDEntry {
     BSFixedStringCS key;
@@ -1090,12 +1088,6 @@ extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager*, uint32_t*) throw();
 
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS() throw();
-    const char* data;
-};
 
 struct InputButton_141b2ffb0
 {

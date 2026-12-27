@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c30300
 namespace f4m_141c30300 {
@@ -433,10 +434,6 @@ void NiOldAnimationConverter::ConvertLookAtController(NiLookAtController* pkCont
 
 // @f4 0x141c306f0
 namespace f4m_141c306f0 {
-class BSFixedString {
-public:
-    void* pData;
-};
 
 
 class NiRTTI {

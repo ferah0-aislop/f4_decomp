@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140f90000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140f960d0
 namespace f4m_140f960d0 {
@@ -71,13 +73,6 @@ void FUN_140f960d0(Owner_FUN_140f960d0* owner, void** visitor)
 
 // @f4 0x140f96260
 namespace f4m_140f96260 {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;  // 00
-};
 
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;

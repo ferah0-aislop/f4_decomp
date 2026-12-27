@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1416e0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1416eb8a0
 namespace f4m_1416eb8a0 {
@@ -257,15 +259,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 aulValue, unsigned int auiSeed);
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-    unsigned int QLength() const;
-
-    const char* pData;
-};
 
 extern const char DAT_142c4bb83[];
 

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1402a0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402a9db0
 namespace f4m_1402a9db0 {
@@ -87,14 +89,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-// src: symbol map (~BSFixedStringCS is bound)
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-
-    const char* data;
-};
 
 // src: PC_PDB_2019 (BGSLocalizedString)
 class BGSLocalizedString

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1406a0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1406a5410
 namespace f4m_1406a5410 {
@@ -34,13 +36,7 @@ inline MemoryManager& MemoryManager::Instance()
 }
 
 // src: PC_PDB_2019
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
 
-    const char* data;
-};
 
 // src: PC_PDB_2019
 class NiRefObject {
@@ -165,12 +161,6 @@ void FUN_141b0f450(MemoryManager* manager, uint32_t* state);
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class NiRefObject {
 public:

@@ -1,20 +1,15 @@
 // src/f4staging/f4blk_141270000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141276800
 namespace f4m_141276800 {
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString();
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-};
 class BGSMessage {
 public:
   char formData[0x78];
@@ -72,7 +67,7 @@ public:
     unsigned Find(const BSFixedString &value) const {
       unsigned found = ~0u;
       for (unsigned i = 0; i < size && found == ~0u; ++i)
-        if (static_cast<Data *>(data)[i].strEvent.data == value.data)
+        if (static_cast<Data *>(data)[i].strEvent.pData == value.pData)
           found = i;
       return found;
     }

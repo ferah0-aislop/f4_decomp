@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140da0000_3_o2_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -17,9 +18,6 @@ enum FIGHT_REACTION {
   FIGHT_REACTION_ENEMY,
   FIGHT_REACTION_ALLY,
   FIGHT_REACTION_FRIEND
-};
-class BSFixedStringCS {
-  BSStringPool::Entry *pData;
 };
 class BGSLocalizedString {
   BSFixedStringCS StringData;

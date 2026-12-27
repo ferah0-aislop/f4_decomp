@@ -3,10 +3,12 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x14019bb20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -28,11 +30,6 @@ public:
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {};
 namespace BSStringPool { class Entry; }
-class BSFixedString {
-public:
-    BSStringPool::Entry* pData;
-    ~BSFixedString();
-};
 template<class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
     explicit BSTArray(unsigned reserve) {

@@ -1,19 +1,16 @@
 // src/f4staging/f4blk_1412d0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x1412d6160
 namespace f4m_1412d6160 {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &);
-  const char *text;
-};
 class MemoryManager;
 extern char DAT_1438cc980[];
 extern unsigned DAT_1438cce00;
@@ -762,12 +759,6 @@ bool GameScript::FragmentSystem::GetSceneEndFragment(unsigned int auiSceneFormID
 
 // @f4 0x1412d6fd0
 namespace f4m_1412d6fd0 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-    const char* data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1416f0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include <new>
 #include <string.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1416f1190
 namespace f4m_1416f1190 {
@@ -790,13 +792,6 @@ void* FUN_1416f1b30(void* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x1416f1b60
 namespace f4m_1416f1b60 {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
 
 struct FUN_1416f1b60
 {
@@ -844,13 +839,7 @@ Object_1416f1bb0* Object_1416f1bb0::FUN_1416f1bb0()
 namespace f4m_1416f1be0 {
 // The engine's interned string; its copy constructor lives in the shared
 // symbol map.  src: reasoned name (shared symbol map)
-class BSFixedString
-{
-public:
-    void* data;  // 0x00
 
-    __declspec(nothrow) BSFixedString(const BSFixedString& aOther);
-};
 
 // The initialised record.  src: reasoned name
 struct Self : BSFixedString

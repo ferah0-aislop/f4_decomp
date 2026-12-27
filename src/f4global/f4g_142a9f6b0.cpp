@@ -1,14 +1,11 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x142a9f6b0
 // PositionPlayerJob::`dynamic initializer for 'JList''
 
-class BSFixedString {
-public:
-    BSFixedString(const char* text) throw();
-    ~BSFixedString() throw();
-};
 
 class BSEventFlag;
 

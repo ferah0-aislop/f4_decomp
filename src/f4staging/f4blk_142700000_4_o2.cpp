@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142700000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x142704000
@@ -177,12 +179,6 @@ Variable const& Stack::GetStackFrameVariable(StackFrame const* apFrame, unsigned
 
 // @f4 0x142704350
 namespace f4m_142704350 {
-struct BSFixedString {
-    void* data;
-
-    BSFixedString* FUN_141b41d40(const char* text);
-    BSFixedString& FUN_141b41ed0(const BSFixedString& other);
-};
 
 struct ListEntry {
     void* unk00;
@@ -215,10 +211,10 @@ void EntryOwner::FUN_142704350(uint32_t index, bool flag, BSFixedString* name)
     DAT_146a8c9c0 = 0x12;
     if (!(DAT_1458d4178 & 1)) {
         DAT_1458d4178 |= 1;
-        DAT_1458d4170.FUN_141b41d40("");
+        DAT_1458d4170.BSFixedString::BSFixedString("");
         FUN_142936bcc(FUN_142b57d10);
     }
-    name->FUN_141b41ed0(DAT_1458d4170);
+    name->operator=(DAT_1458d4170);
     if (index < count) {
         uint32_t i = 0;
         for (ListEntry* entry = head; entry; entry = entry->next, ++i) {

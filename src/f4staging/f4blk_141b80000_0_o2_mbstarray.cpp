@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141b80000_0_o2_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b80c00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -10,14 +12,6 @@ namespace f4m_141b80c00 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-
-    void* pData;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>

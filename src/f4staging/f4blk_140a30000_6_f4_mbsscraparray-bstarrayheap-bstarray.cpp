@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -13,6 +14,7 @@
 #include <new>
 #include <memory>
 #include <utility>
+#include "BSFixedString.h"
 
 // @f4 0x140a36e10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -444,14 +446,7 @@ namespace BSStringPool
 }
 
 // src: PC_PDB_2019 0x141b427e0 (the destructor); src: PDB 1.10.155 (its member)
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
 
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (class, its size)
 class UsesBSGFXFunctionHandler

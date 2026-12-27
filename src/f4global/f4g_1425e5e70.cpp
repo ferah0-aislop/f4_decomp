@@ -1,4 +1,6 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 extern const unsigned char DAT_14303b1d0[];
 extern const unsigned char DAT_14303b1e0[];
@@ -37,11 +39,6 @@ struct CallbackFunc : FuncBase {
     ~CallbackFunc() {}
 };
 
-struct BSFixedString {
-    unsigned char bytes[8];
-    BSFixedString();
-    ~BSFixedString();
-};
 
 struct AsyncProxyStorage {
     unsigned char bytes[0x20];

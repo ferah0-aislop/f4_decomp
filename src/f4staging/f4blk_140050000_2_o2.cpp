@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140050000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140052060
 namespace f4m_140052060 {
@@ -403,12 +405,7 @@ void TemplateItem::FUN_140052570()
 
 // @f4 0x140052610
 namespace f4m_140052610 {
-struct BSFixedStringCS;
 extern void FUN_141b427e0(BSFixedStringCS* string);
-struct BSFixedStringCS {
-    const char* data;
-    ~BSFixedStringCS() { FUN_141b427e0(this); }
-};
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent() {}

@@ -4,14 +4,11 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1427369d0
 namespace f4m_1427369d0 {
 typedef unsigned __int64 Handle;
-class BSFixedString {
-public:
-  void *entry;
-};
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class P = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -214,7 +211,7 @@ bool VirtualMachine::DispatchUnboundMethodCall(
       for (auto &entry : kQueuedUnbinds) {
         if (entry.object.ptr && entry.object.ptr->GetHandle() == aCObjHandle) {
           BSTSmartPointer<ObjectTypeInfo> type = entry.object.ptr->GetType();
-          if (type.ptr->sName.entry == aspScript.ptr->sType.entry) {
+          if (type.ptr->sName.pData == aspScript.ptr->sType.pData) {
             spnewObj.Set(entry.object.ptr);
             ++entry.count;
             break;

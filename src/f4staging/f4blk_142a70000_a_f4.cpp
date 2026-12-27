@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142a70000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <stdint.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142a7a0a0
 namespace f4m_142a7a0a0 {
@@ -34,14 +36,6 @@ namespace f4m_142a7aeb0 {
 // FUN_142a7aeb0: fills a static array of seven names, each a copy of the static name its accessor builds on first use,
 // and registers the array's destructor to run at exit. BSFixedString's constructors are bound by name.
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
-
-    const void* data;
-};
 
 int FUN_142936bcc(void (*function)());   // atexit
 

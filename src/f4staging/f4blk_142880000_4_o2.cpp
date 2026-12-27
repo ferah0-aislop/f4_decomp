@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x142884090
 namespace f4m_142884090 {
@@ -290,10 +291,6 @@ struct NiColorA
     uint32_t a;
 };
 
-struct BSFixedString
-{
-    uint64_t data;
-};
 
 struct BSEffectShaderMaterial
 {

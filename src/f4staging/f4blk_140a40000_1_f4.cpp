@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140a40000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140a41060
 namespace f4m_140a41060 {
@@ -772,14 +774,6 @@ BSTGlobalEvent::EventSource<ShowingFeaturedItemVaultBoyEvent>::EventSource(void*
 
 // @f4 0x140a41740
 namespace f4m_140a41740 {
-// A pooled string.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct NameInfo {
     NameInfo(const NameInfo& other) : name(other.name), alias(other.alias), first(other.first), second(other.second), third(other.third) {}

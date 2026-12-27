@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <atomic>
+#include "BSFixedString.h"
 
 // @f4 0x142796040
 namespace f4m_142796040 {
@@ -93,10 +94,6 @@ uint32_t FUN_1427960c0(Source_1427960c0** holder, void* argument)
 
 // @f4 0x142796100
 namespace f4m_142796100 {
-class BSFixedString {
-public:
-  const char *data;
-};
 
 namespace BSStorageDefs {
 enum ErrorCode { kNone = 0 };

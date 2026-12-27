@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140803230
 namespace f4m_140803230 {
@@ -357,14 +358,6 @@ class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol
 {
 };
 
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;
-};
 
 namespace FilePathUtilities
 {

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142770000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x14277a520
@@ -59,12 +61,7 @@ void FUN_14277a520(OpcodeError* a_captures, void* a_out)
 // @f4 0x14277a5d0
 namespace f4m_14277a5d0 {
 // A Fallout 4 string reference; only its body pointer is read here.
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* rhs);
 
-    const char* data;
-};
 
 // Parent object of a callback context; only its type info is read.
 struct VMCallbackContextOwner {
@@ -690,10 +687,6 @@ extern const char DAT_143080308[];  // "Array size of %d is too large, must be %
 extern int FormatTextBuffer(char* buf, unsigned __int64 size, const char* fmt, ...);
 extern void FUN_14270ac20(void* stack, const char* msg, int severity, char* outBuf, unsigned int bufSize);
 
-class BSFixedString {
-public:
-    BSFixedString& operator=(const char* rhs);
-};
 
 void FUN_14277ae60(void* a1, BSFixedString* a2)
 {

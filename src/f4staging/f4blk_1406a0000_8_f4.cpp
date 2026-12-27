@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1406a0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1406a8150
 namespace f4m_1406a8150 {
@@ -16,16 +18,6 @@ struct Unknown1406a8150Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A pooled, reference-counted string.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const char* string);
-
-    const void* data;
-};
 
 enum CHUNK_ID {
     kChunk_UNAM = 0x4d414e55,

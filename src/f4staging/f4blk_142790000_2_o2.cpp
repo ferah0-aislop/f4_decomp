@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142790000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x142792140
 namespace f4m_142792140 {
@@ -86,12 +88,7 @@ uint32_t FUN_1427921e0(void* a, void* b, Object_1427921e0* object)
 // @f4 0x142792250
 namespace f4m_142792250 {
 // A fixed string member: one pointer, eight bytes.  src: symbol (??1BSFixedString@@QEAA@XZ)
-class BSFixedString
-{
-    void* m_pData;
-public:
-    ~BSFixedString();
-};
+
 
 // The block header in front of the subobject.  src: reasoned name
 class BlockHeader;

@@ -27,12 +27,6 @@ public:
   T *end() { return at(size); }
   void Remove(uint32_t aiIndex, uint32_t aiHowMany);
 };
-class BSFixedString {
-  const char *data;
-
-public:
-  const char *QString() const;
-};
 namespace BSResource {
 class Location {
 public:

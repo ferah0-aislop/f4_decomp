@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140520000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -7,6 +8,7 @@
 #include "NiRefObject.h"
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
+#include "BSFixedString.h"
 
 // @f4 0x14052e0f0
 namespace f4m_14052e0f0 {
@@ -83,13 +85,6 @@ struct SCRIPT_PARAMETER;
 class TESObjectREFR;
 class ScriptLocals;
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString) throw();
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 namespace GameScript
 {

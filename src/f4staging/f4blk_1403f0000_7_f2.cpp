@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <float.h>
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1403f7b20
 namespace f4m_1403f7b20 {
@@ -10,7 +11,6 @@ class BGSScene;
 class BGSSoundOutput;
 class BSAudio;
 class BSAudioManager;
-class BSFixedString;
 class BSISoundDescriptor;
 class BSSoundHandle;
 class DialogueItem;
@@ -99,10 +99,6 @@ struct SoundFormBase {
   char form[32];
 };
 struct SoundForm : SoundFormBase, BSISoundDescriptor {};
-class BSFixedString {
-public:
-  const char *data;
-};
 class BSSoundHandle {
 public:
   unsigned iSoundID;

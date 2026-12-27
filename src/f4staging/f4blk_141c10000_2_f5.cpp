@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141c10000_2_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141c12f40
 namespace f4m_141c12f40 {
@@ -17,11 +19,6 @@ struct NiMemObject {
       FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
     FUN_141b0f2e0(reinterpret_cast<MemoryManager *>(DAT_1438cc980), p, false);
   }
-};
-class BSFixedString {
-public:
-  const char *data;
-  ~BSFixedString();
 };
 extern long DAT_145c08e70;
 class NiRefObject {

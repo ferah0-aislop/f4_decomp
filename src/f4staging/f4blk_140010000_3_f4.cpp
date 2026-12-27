@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140010000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1400132d0
 namespace f4m_1400132d0 {
@@ -222,14 +224,6 @@ void BGSProcedurePlayIdleExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 namespace f4m_140013bf0 {
 class BGSAction;
 class TESObjectREFR;
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-private:
-    const char* data;
-};
 
 class ActionInput
 {
@@ -279,13 +273,6 @@ class TESObjectREFR;
 class BGSAction;
 class TESIdleForm;
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-
-    void* pData;
-};
 
 class ActionInput
 {

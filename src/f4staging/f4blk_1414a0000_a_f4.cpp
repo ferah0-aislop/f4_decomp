@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1414a0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1414aa3b0
@@ -30,12 +32,7 @@ public:
 };
 
 // Fixed string member.  src: reasoned name
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
 
-    void* data;
-};
 
 // One entry of the fixed chunk table: two fixed strings and a link.  src: reasoned name
 struct ChunkEntry {

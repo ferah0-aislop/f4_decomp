@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bc87c0
 namespace f4m_140bc87c0 {
@@ -219,9 +220,6 @@ public:
     bool PauseHolotape(BGSNote* tape);
 };
 
-class BSFixedString {
-    const char* data;
-};
 
 class TerminalImage {
 public:

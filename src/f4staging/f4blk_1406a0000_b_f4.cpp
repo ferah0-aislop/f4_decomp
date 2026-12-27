@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1406a0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1406ab230
 namespace f4m_1406ab230 {
@@ -67,12 +69,7 @@ BGSPackageDataPointerTemplate_1406ab230* FUN_1406ab230(BGSPackageDataPointerTemp
 // @f4 0x1406ab760
 namespace f4m_1406ab760 {
 // The engine's shared string handle; its destructor is bound in the shared symbol map.  src: symbol map
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    void* data;
-};
 
 // Package data interface.  src: RTTI (class and vtable)
 class IPackageData {
@@ -86,7 +83,7 @@ class BGSNamedPackageData : public T {
 public:
     ~BGSNamedPackageData()
     {
-        *(uint64_t*)&name.data &= ~(uint64_t)3;
+        *(uint64_t*)&name.pData &= ~(uint64_t)3;
     }
 
     BSFixedString name;
@@ -102,13 +99,6 @@ void FUN_1406ab760(BGSNamedPackageData<IPackageData>* self)
 
 // @f4 0x1406ab7f0
 namespace f4m_1406ab7f0 {
-// An interned string handle.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* data;
-};
 
 // src: RTTI
 class IAIWorldLocationHandle {
@@ -137,7 +127,7 @@ public:
 
 template <class T>
 BGSNamedPackageData<T>::~BGSNamedPackageData() {
-    reinterpret_cast<uintptr_t&>(name.data) &= ~static_cast<uintptr_t>(3);
+    reinterpret_cast<uintptr_t&>(name.pData) &= ~static_cast<uintptr_t>(3);
 }
 
 template class BGSNamedPackageData<IAITarget>;
@@ -186,12 +176,7 @@ void FUN_1406ab840(BGSNamedPackageData<IPackageData>* a_this)
 // @f4 0x1406ab9c0
 namespace f4m_1406ab9c0 {
 // The engine's shared string handle; its destructor is bound in the shared symbol map.  src: symbol map
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    void* data;
-};
 
 // Package data interface.  src: RTTI (class and vtable)
 class IPackageData {
@@ -205,7 +190,7 @@ class BGSNamedPackageData : public T {
 public:
     ~BGSNamedPackageData()
     {
-        *(uint64_t*)&name.data &= ~(uint64_t)3;
+        *(uint64_t*)&name.pData &= ~(uint64_t)3;
     }
 
     BSFixedString name;
@@ -222,12 +207,7 @@ void FUN_1406ab9c0(BGSNamedPackageData<IPackageData>* self)
 // @f4 0x1406aba00
 namespace f4m_1406aba00 {
 // The engine's shared string handle; its destructor is bound in the shared symbol map.  src: symbol map
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    void* data;
-};
 
 // Package data interface.  src: RTTI (class and vtable)
 class IPackageData {
@@ -241,7 +221,7 @@ class BGSNamedPackageData : public T {
 public:
     ~BGSNamedPackageData()
     {
-        *(uint64_t*)&name.data &= ~(uint64_t)3;
+        *(uint64_t*)&name.pData &= ~(uint64_t)3;
     }
 
     BSFixedString name;
@@ -258,12 +238,7 @@ void FUN_1406aba00(BGSNamedPackageData<IPackageData>* self)
 // @f4 0x1406abac0
 namespace f4m_1406abac0 {
 // The engine's shared string handle; its destructor is bound in the shared symbol map.  src: symbol map
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    void* data;
-};
 
 // Package data interface.  src: RTTI (class and vtable)
 class IPackageData {
@@ -277,7 +252,7 @@ class BGSNamedPackageData : public T {
 public:
     ~BGSNamedPackageData()
     {
-        *(uint64_t*)&name.data &= ~(uint64_t)3;
+        *(uint64_t*)&name.pData &= ~(uint64_t)3;
     }
 
     BSFixedString name;
@@ -294,12 +269,7 @@ void FUN_1406abac0(BGSNamedPackageData<IPackageData>* self)
 // @f4 0x1406abb00
 namespace f4m_1406abb00 {
 // The engine's shared string handle; its destructor is bound in the shared symbol map.  src: symbol map
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    void* data;
-};
 
 // Package data interface.  src: RTTI (class and vtable)
 class IPackageData {
@@ -313,7 +283,7 @@ class BGSNamedPackageData : public T {
 public:
     ~BGSNamedPackageData()
     {
-        *(uint64_t*)&name.data &= ~(uint64_t)3;
+        *(uint64_t*)&name.pData &= ~(uint64_t)3;
     }
 
     BSFixedString name;
@@ -330,12 +300,7 @@ void FUN_1406abb00(BGSNamedPackageData<IPackageData>* self)
 // @f4 0x1406abb40
 namespace f4m_1406abb40 {
 // The engine's shared string handle; its destructor is bound in the shared symbol map.  src: symbol map
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    void* data;
-};
 
 // Package data interface.  src: RTTI (class and vtable)
 class IPackageData {
@@ -349,7 +314,7 @@ class BGSNamedPackageData : public T {
 public:
     ~BGSNamedPackageData()
     {
-        *(uint64_t*)&name.data &= ~(uint64_t)3;
+        *(uint64_t*)&name.pData &= ~(uint64_t)3;
     }
 
     BSFixedString name;

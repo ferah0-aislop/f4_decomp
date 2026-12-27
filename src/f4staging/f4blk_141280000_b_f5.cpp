@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141280000_b_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <new>
 #include "Setting.h"
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x14128b8b0
 namespace f4m_14128b8b0 {
@@ -18,13 +20,7 @@ class DeviceConnectEvent;
 class KinectEvent;
 
 // Interned string handle; its constructor is the game's.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_cstr);
 
-    const void* pData;              // 0x00
-};
 
 // An event that carries the id of a device control and the name of the user event it was bound to.
 class IDEvent
@@ -172,13 +168,6 @@ void Inventory3DManager::HandleEvent(const ThumbstickEvent* apEvent)
 
 // @f4 0x14128bb50
 namespace f4m_14128bb50 {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-
-    const char* data;
-};
 
 extern BSFixedString DAT_145a69000;
 extern unsigned int DAT_145a69008;
@@ -223,7 +212,7 @@ void Inventory3DManager::HandleEvent(const ButtonEvent* apEvent)
             atexit(FUN_142bd12d0);
         }
 
-        if (DAT_145a69000.data == apEvent->QUserEvent().data &&
+        if (DAT_145a69000.pData == apEvent->QUserEvent().pData &&
             apEvent->handling != ButtonEvent::Consumed) {
             if (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs == 0.0f) {
                 bMouseRotation = true;

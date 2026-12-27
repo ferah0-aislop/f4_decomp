@@ -141,7 +141,6 @@ NamedEntry* NameIndex::FUN_1426f8330(NamedEntry* entries, uint32_t count, const 
 
 // @f4 0x1426f83d0
 namespace f4m_1426f83d0 {
-struct BSFixedString { void* p; };
 const char* FUN_141b41fe0(const BSFixedString*);
 struct Entry { BSFixedString name; char pad[0x40]; };
 struct Finder {

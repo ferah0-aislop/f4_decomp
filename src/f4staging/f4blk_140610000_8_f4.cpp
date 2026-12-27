@@ -1,8 +1,11 @@
 // src/f4staging/f4blk_140610000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1406189c0
 namespace f4m_1406189c0 {
@@ -126,13 +129,7 @@ enum DIALOGUE_TYPE {
     DIALOGUE_TYPE_0 = 0
 };
 // A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
+
 
 class BGSDialogueBranch;
 class TESQuest;
@@ -202,19 +199,7 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    void* pData;
-};
 
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-    void* pData;
-};
 
 class BaseFormComponent
 {

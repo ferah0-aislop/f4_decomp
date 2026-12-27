@@ -1,18 +1,15 @@
 // src/f4staging/f4blk_1426f0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1426fa200
 namespace f4m_1426fa200 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* data;
-};
 
 namespace BSScript {
 
@@ -83,13 +80,7 @@ public:
 };
 
 // src: PC_PDB_2019
-class BSFixedString {
-public:
-    // src: PC_PDB_2019
-    BSFixedString();
 
-    uint64_t unk00;
-};
 
 // src: PC_PDB_2019 0x1426fab10
 template <>

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x142975070
 namespace f4m_142975070 {
@@ -516,7 +517,6 @@ bool CompareFixedNi_142975ca0(const BSFixedString_142975ca0& a, const NiString_1
 // @f4 0x142975df0
 namespace f4m_142975df0 {
 struct NiString { const char* m_pcString; };
-struct BSFixedString { const char* QString() const; };
 
 bool FUN_142975df0(const NiString& s1, const BSFixedString& s2)
 {

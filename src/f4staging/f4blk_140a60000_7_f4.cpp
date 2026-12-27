@@ -1,8 +1,11 @@
 // src/f4staging/f4blk_140a60000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140a67da0
 namespace f4m_140a67da0 {
@@ -16,21 +19,7 @@ struct Unknown140a67da0Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString destructor)
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    const char* data;
-};
-
-// The case-sensitive pooled string handle.  src: f4decomp_symbols.json (BSFixedStringCS destructor)
-class BSFixedStringCS {
-public:
-    ~BSFixedStringCS();
-
-    const char* data;
-};
 
 class TESQuest;
 class BGSQuestObjective;
@@ -147,21 +136,7 @@ struct Unknown140a67e80Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString destructor)
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    const char* data;
-};
-
-// The case-sensitive pooled string handle.  src: f4decomp_symbols.json (BSFixedStringCS destructor)
-class BSFixedStringCS {
-public:
-    ~BSFixedStringCS();
-
-    const char* data;
-};
 
 class TESQuest;
 class BGSQuestObjective;

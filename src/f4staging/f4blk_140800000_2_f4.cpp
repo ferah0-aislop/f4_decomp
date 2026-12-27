@@ -1,20 +1,14 @@
 // src/f4staging/f4blk_140800000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140802140
 namespace f4m_140802140 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 struct SubgraphIdentifier {
     uint64_t value;
@@ -172,15 +166,6 @@ public:
     uint64_t uiUnknown28;   // meaning unknown
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* QString() const;
-    uint32_t QLength() const;
-    const char* pData;
-};
 
 class TESNPC : public TESForm {
 public:
@@ -351,13 +336,6 @@ public:
   }
   const char *c_str() const { return data ? data : ""; }
 };
-class BSFixedString {
-public:
-  void *data;
-  BSFixedString(const char *apString);
-  ~BSFixedString();
-  BSFixedString &operator=(BSFixedString &&aRhs);
-};
 extern bool FUN_141b457e0(const char *apFilePath, BSStaticStringT<260> &arsDirName,
                           BSStaticStringT<260> &arsFileName);
 extern int FUN_140046b70(BSStaticStringT<260> *self, const char *apFormat, ...);
@@ -411,15 +389,6 @@ public:
       data = 0;
   }
   const char *c_str() const { return data ? data : ""; }
-};
-class BSFixedString {
-public:
-  void *data;
-  BSFixedString();
-  BSFixedString(const char *apString);
-  ~BSFixedString();
-  const char *QString() const;
-  BSFixedString &operator=(const char *apString);
 };
 namespace FilePathUtilities {
 bool SplitPath(const char *apFilePath, BSStaticStringT<260> &arsDirName, BSStaticStringT<260> &arsFileName);
@@ -497,18 +466,6 @@ class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol
 {
 };
 
-// src: modding community (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    void* pData;
-};
 
 namespace FilePathUtilities
 {
@@ -623,13 +580,6 @@ struct Unknown140802eb0ContextScope {
 extern const void* DAT_142c62ea8[];
 extern const void* DAT_142c496c8[];
 
-// The pooled string handle.  src: f4decomp_symbols.json (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 // The block of a BSTSmallArray: up to 32 bytes kept in place, more on the heap.
 // src: f4decomp_symbols.json (BSTSmallArrayHeapAllocator<32>)

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d90000_2_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "NiPointer.h"
 #include "Actor.h"
@@ -78,10 +79,6 @@ static inline NiPointer<TESObjectREFR> Resolve(const RefHandle& handle) {
     FUN_14000ac90(handle, ref);
     return ref;
 }
-class BSFixedStringCS {
-public:
-    void* pData;
-};
 extern unsigned int FUN_141b42a90(const BSFixedStringCS* self);      // BSFixedStringCS::QLength
 extern const char* FUN_141b41fe0(const BSFixedString* self);         // BSFixedString::QString
 

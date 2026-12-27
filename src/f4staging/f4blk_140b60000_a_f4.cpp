@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140b60000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <functional>
+#include "BSFixedString.h"
 
 // @f4 0x140b6a3e0
 #pragma push_macro("SF_INLINE")
@@ -176,14 +178,7 @@ public:
 
 
 // The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* data;
-};
+
 
 // A file opened from the system.  src: PC_PDB_2019 (class name); layout src: reasoned (the size of the local, which
 // ends at the saved registers)
@@ -906,14 +901,7 @@ public:
 
 
 // The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* data;
-};
+
 
 // The system's file calls.  src: PC_PDB_2019 (class name)
 class BSSystemFile {

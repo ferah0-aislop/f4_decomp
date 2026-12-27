@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_140aa0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <cstdint>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140aa3dc0
 namespace f4m_140aa3dc0 {
@@ -18,15 +21,7 @@ struct SmallArr_140a8c770 {
     inline ~SmallArr_140a8c770() { FUN_140a8c770(this); }
 };
 
-struct BSFixedString {
-    const char* data;
-    inline ~BSFixedString() { FUN_141b41e60(this); }
-};
 
-struct BSFixedStringCS {
-    const char* data;
-    inline ~BSFixedStringCS() { FUN_141b427e0(this); }
-};
 
 struct QuickContainerStateData {
     SmallArr_140a8c770 arr;

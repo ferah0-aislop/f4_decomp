@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140190000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140191160
 namespace f4m_140191160 {
@@ -53,13 +55,6 @@ template <class T> struct GrassArray : BSTArrayHeapAllocator, BSTArrayBase {
       new (static_cast<T *>(data) + index) T(value);
     }
   }
-};
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString() throw();
-  ~BSFixedString() throw();
-  BSFixedString &operator=(const BSFixedString &) throw();
 };
 class BSInstanceTriShape {
 public:

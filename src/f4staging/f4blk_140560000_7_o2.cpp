@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140560000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140567100
 namespace f4m_140567100 {
@@ -659,13 +661,7 @@ namespace f4m_1405678e0 {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 // Private stand-ins until include/ has the types; fields after CommonLibF4 BGSHeadPart.h and BSFixedString.h.
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);   // src: the shared symbol map
 
-    const char* _data;
-};
 
 // src: RTTI (BGSHeadPart)
 class BGSHeadPart
@@ -874,13 +870,8 @@ void BGSIdleMarker::FUN_140567ee0()
 
 // @f4 0x140567ff0
 namespace f4m_140567ff0 {
-class BSFixedString;
 class MemoryManager;
 void FUN_140567ff0(uint8_t *self,uint8_t *a1,uint8_t *a2);
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-};
 class MemoryManager {
     friend void FUN_140567ff0(uint8_t *self,uint8_t *a1,uint8_t *a2);
 public:

@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ae8780
 namespace f4m_140ae8780 {
@@ -22,13 +23,6 @@ namespace BSStringPool
     struct Entry;
 }
 
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-
-    BSStringPool::Entry* pData;
-};
 
 class BSReadWriteLock
 {

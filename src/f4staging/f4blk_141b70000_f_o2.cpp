@@ -76,15 +76,6 @@ int32_t FUN_141b7f030_Dispatcher::FUN_141b7f030(void* target, const FUN_141b7f03
 namespace f4m_141b7f1b0 {
 const char* FUN_141b41fe0(void*);
 
-struct BSFixedString
-{
-    void* data;
-
-    const char* QString() const
-    {
-        return FUN_141b41fe0((void*)this);
-    }
-};
 
 template <class T>
 struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -288,12 +279,6 @@ int32_t FUN_141b7f360(ListOwner* self, void* arg)
 
 // @f4 0x141b7f400
 namespace f4m_141b7f400 {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* data;
-};
 
 namespace BSResource
 {

@@ -1,15 +1,12 @@
 // src/f4staging/f4blk_141c80000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x141c89220
 namespace f4m_141c89220 {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSStaticTriShapeDB { struct DBTraits {}; struct CpuBuffer; }
 

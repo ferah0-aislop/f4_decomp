@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141c10000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -7,6 +8,7 @@
 #include <stdlib.h>
 #include <new>
 #include <stddef.h>
+#include "BSFixedString.h"
 
 // @f4 0x141c17040
 namespace f4m_141c17040 {
@@ -42,24 +44,7 @@ inline void* operator new[](unsigned __int64 aSize)
 
 // src: PDB 1.10.155 (constructors, destructor, assignment, QEmptyString and its static); a private stand-in until
 // include/ has it
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& arOther);
-
-    static const BSFixedString& QEmptyString()
-    {
-        static BSFixedString empty("");
-        return empty;
-    }
-
-private:
-    void* pData;
-};
 
 // src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
 // as CommonLibF4 NiRefObject.h spells it

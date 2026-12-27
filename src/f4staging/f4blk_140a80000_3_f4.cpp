@@ -1,12 +1,13 @@
 // src/f4staging/f4blk_140a80000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140a83bc0
 namespace f4m_140a83bc0 {
-class BSFixedString {void* pData;public: ~BSFixedString();};
 struct ApplyColorUpdateEvent;
 class HUDQuestVaultBoySwfName;
 template<class T> class BSTEventSink {public: virtual ~BSTEventSink() {}};
@@ -68,13 +69,6 @@ public:
 } // namespace GFx
 } // namespace Scaleform
 
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &arOther) throw();
-  ~BSFixedString() throw();
-  const char *QString() const throw();
-  const char *pString;
-};
 
 template <class T> struct BSTOptional {
   BSTOptional(const BSTOptional &o) throw() : engaged(false) {

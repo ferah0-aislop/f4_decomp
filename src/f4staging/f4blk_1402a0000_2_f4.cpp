@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1402a0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x1402a28f0
@@ -92,14 +94,6 @@ template void ConcreteFormFactory<BGSAttractionRule, 151>::FUN_1402a2980();
 namespace f4m_1402a2bf0 {
 struct Object;
 
-class BSFixedString
-{
-public:
-	BSFixedString(const char*);
-	~BSFixedString();
-
-	void* data;
-};
 
 struct Member30_Object
 {

@@ -1,15 +1,12 @@
 // src/f4staging/f4blk_140360000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x14036e6b0
 namespace f4m_14036e6b0 {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BGSCombinedCellGeometryDB { struct DBTraits {}; class Data; }
 
@@ -115,11 +112,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 2>::ReleaseRequest(
 
 // @f4 0x14036e750
 namespace f4m_14036e750 {
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BGSCombinedCellGeometryDB { struct DBTraits {}; class Data; }
 

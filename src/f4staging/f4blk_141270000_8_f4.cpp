@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141270000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1412781b0
 namespace f4m_1412781b0 {
@@ -13,14 +15,7 @@ bool FUN_141b10ff0(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t it
 bool FUN_141b11070(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
 // src: PC_PDB_2019 (class name)
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019
-    ~BSFixedString();
 
-    uint64_t unk00;
-};
 
 class HelpMessageManager
 {

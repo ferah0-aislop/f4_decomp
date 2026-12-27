@@ -58,9 +58,7 @@ struct TESObjectREFR {
 };
 
 // src: PDB 1.10.155
-struct BSFixedString {
-    char* m_pString;
-};
+
 
 // GetSayToTopicInfoExtraData  // src: PDB 1.10.155
 extern "C" ExtraSayToTopicInfo* FUN_14008f5c0(const ExtraDataList* aList);

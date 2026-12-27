@@ -2,9 +2,11 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402f0760
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
@@ -15,12 +17,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 class NiTexture : public NiRefObject {};
 

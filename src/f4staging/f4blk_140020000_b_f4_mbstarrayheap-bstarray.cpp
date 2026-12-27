@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x14002b6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -31,18 +33,6 @@ namespace BSStringPool
 	class Entry;
 }
 
-class BSFixedString
-{
-public:
-	BSFixedString();
-	BSFixedString(const char* apString);
-	~BSFixedString();
-	BSFixedString& operator=(const char* apString);
-	const char* QString() const;
-	uint32_t QLength() const;
-
-	BSStringPool::Entry* pData;   // 00
-};
 
 namespace BSStringUtilities
 {

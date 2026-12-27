@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
+#include "BSFixedString.h"
 
 // @f4 0x140117d00
 namespace f4m_140117d00 {
@@ -37,7 +38,6 @@ extern "C" uint8_t FUN_140117d00(Cls_140117d00* self, uint8_t flag)
 
 // @f4 0x140117d80
 namespace f4m_140117d80 {
-class BSFixedString { public: const char* data; };
 class TESFile;
 class BSScrapArrayAllocator { public: void Deallocate(); void* heap; void* data; uint32_t capacity; };
 

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1400a0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400ab100
 namespace f4m_1400ab100 {
@@ -235,11 +237,7 @@ void FUN_1400ab450(EntryTable* table)
 // @f4 0x1400ab530
 namespace f4m_1400ab530 {
 // src: symbol map (destructor symbol)
-struct BSFixedString
-{
-    ~BSFixedString();
-    const char* data;   // 0x00
-};
+
 
 // One chained hash-map slot.  src: reasoned name
 struct MapEntry_1400ab530

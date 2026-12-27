@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x141325020
 namespace f4m_141325020 {
@@ -299,16 +300,11 @@ bool FUN_1413253c0(const ScriptEntryTable* table, const EntryKey& key, ScriptEnt
 
 // @f4 0x141325460
 namespace f4m_141325460 {
-class BSFixedString;
 void FUN_141b41d40(BSFixedString* str, const char* text);
 BSFixedString* FUN_141b41ed0(BSFixedString* str, const BSFixedString* other);
 
 // Interned engine string handle.  src: modding community
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+
 
 extern uint32_t DAT_1458d4178;  // initialization guard bits
 extern BSFixedString DAT_1458d4170;
@@ -336,7 +332,7 @@ BSFixedString* NamedEntry141325460::GetName(BSFixedString* out)
         FUN_141b41d40(&DAT_1458d4170, DAT_142c4bb83);
         FUN_142936bcc(DAT_142b57d10);
     }
-    if (name.data == DAT_1458d4170.data)
+    if (name.pData == DAT_1458d4170.pData)
         FUN_141320820(owner, &name);
     return FUN_141b41ed0(out, &name);
 }
@@ -345,11 +341,7 @@ BSFixedString* NamedEntry141325460::GetName(BSFixedString* out)
 // @f4 0x1413254e0
 namespace f4m_1413254e0 {
 // A script string: one handle to a reference-counted character buffer. // src: CommonLibF4
-class BSFixedString
-{
-public:
-	const char* _data;
-};
+
 
 extern BSFixedString DAT_1458d4170;        // the shared empty script string
 extern const unsigned char DAT_142c4bb83[];// the "" literal the shared empty string is built from
@@ -383,7 +375,7 @@ void FUN_1413254e0(CachedErrorMessageImpl* apError, BSFixedString* arMessage)
 		FUN_142936bcc(FUN_142b57d10);
 	}
 
-	if (apError->sCachedValue._data == DAT_1458d4170._data)
+	if (apError->sCachedValue.pData == DAT_1458d4170.pData)
 		FUN_141320710(apError->Functor, &apError->sCachedValue);
 
 	return FUN_141b41ed0(arMessage, &apError->sCachedValue);

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142710000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x142715290
 namespace f4m_142715290 {
@@ -11,13 +13,6 @@ namespace f4m_142715290 {
 // ~BSTScatterTableDefaultKVStorage<BSFixedString, BSTSmartPointer<SaveTypeInfo>>: releases the value's type info
 // (freeing it from the scrap heap when the last reference goes) and then the key string.
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 class ScrapHeap
 {
@@ -161,13 +156,6 @@ public:
     BSTArrayBaseOwner base;
 };
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -285,14 +273,6 @@ public:
     }
 };
 
-// src: symbol map (~BSFixedString is bound)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // src: PC_PDB_2019 (BSScrapArray<T>)
 template <class T>
@@ -354,11 +334,6 @@ public:
     }
 };
 
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 struct BSIntrusiveRefCounted {
     long refCount;

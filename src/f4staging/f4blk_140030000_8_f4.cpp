@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140030000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1400382a0
 namespace f4m_1400382a0 {
@@ -11,13 +13,6 @@ namespace f4m_1400382a0 {
 // place. BSFixedString's copy constructor is bound by name; the pair and the array are private stand-ins in own
 // words.
 
-class BSFixedString  // src: symbol map
-{
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 struct StringPair
 {

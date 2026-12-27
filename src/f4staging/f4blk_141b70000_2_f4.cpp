@@ -1,18 +1,13 @@
 // src/f4staging/f4blk_141b70000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x141b72a50
 namespace f4m_141b72a50 {
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-
-    void* data;
-};
 
 struct NameRegistry {
     void FUN_140551010(const BSFixedString& key, const BSFixedString& value);
@@ -43,14 +38,6 @@ void NameRegistrar::FUN_141b72a50(const char* name) {
 // @f4 0x141b72b60
 namespace f4m_141b72b60 {
 namespace BSStringPool { struct Entry; }
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 extern "C" char DAT_1438cc980[];
 extern "C" unsigned DAT_1438cce00;

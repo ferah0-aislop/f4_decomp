@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1407a0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <Windows.h>
+#include "BSFixedString.h"
 
 // @f4 0x1407ab010
 namespace f4m_1407ab010 {
@@ -79,11 +81,7 @@ RHandle_1407ab030::~RHandle_1407ab030() {
 // @f4 0x1407ab090
 namespace f4m_1407ab090 {
 // The engine's immutable string.  src: modding community
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* data;
-};
+
 
 // One cached entry: three released pointers and a name.  src: reasoned name
 struct CacheEntry {
@@ -852,10 +850,6 @@ struct HandlePointer {
     HandlePointer& FUN_1407ab2b0(HandlePointer& other);
 };
 
-struct BSFixedString {
-    const char* data;
-    BSFixedString& FUN_141b41ed0(const BSFixedString& other);
-};
 
 struct PoolEntry {
     void* unk00;
@@ -895,7 +889,7 @@ PoolNode* Pool::FUN_1407ab9b0(PoolNode* node, PoolEntry& out)
     out.unk10.FUN_1407ab2b0(entry.unk10);
     out.unk18.FUN_1407ab2b0(entry.unk18);
     out.unk20.FUN_1407ab2b0(entry.unk20);
-    out.unk28.FUN_141b41ed0(entry.unk28);
+    out.unk28.operator=(entry.unk28);
     node->next = 0;
     return next;
 }

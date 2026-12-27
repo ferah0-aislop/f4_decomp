@@ -11,6 +11,7 @@
 #define NDEBUG // a release build: the argument checks of DirectXMath are off
 #endif
 #include <DirectXMath.h>
+#include "BSFixedString.h"
 
 // Q14: the game moves these point locals with aligned 16-byte moves; the kit NiPoint3A declares no alignment
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -166,12 +167,6 @@ extern CombatThreatMap* DAT_1458d3478;
 float FloatCeil(float afValue); // FloatCeil (src: PC_PDB_2019 0x14013e930)
 namespace BSRandom { float Float(float afMin, float afMax); }
 
-class BSFixedString
-{
-public:
-    void* pData;
-    unsigned int QLength() const;
-};
 
 class BGSObjectInstance
 {

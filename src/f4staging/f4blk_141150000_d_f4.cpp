@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141150000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14115d060
 namespace f4m_14115d060 {
@@ -134,12 +136,6 @@ TreeNodeResult FUN_14115d060(const char* a_name, const ValueExpression* a_expres
 
 // @f4 0x14115d350
 namespace f4m_14115d350 {
-struct BSFixedString
-{
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct NodeData
 {

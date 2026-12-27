@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1426e7250
 namespace f4m_1426e7250 {
@@ -20,11 +21,6 @@ struct Unknown1426e7250ContextScope {
     uint32_t saved;
 };
 
-// The engine's pooled string handle.  src: PC_PDB_2019 BSFixedString
-class BSFixedString {
-public:
-    const char* data;
-};
 
 namespace BSScript {
 

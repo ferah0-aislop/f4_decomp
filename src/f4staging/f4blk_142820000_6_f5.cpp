@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "BSNonReentrantSpinLock.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x142826350
 namespace f4m_142826350 {
@@ -19,14 +20,7 @@ namespace BSStringPool
 }
 
 // src: PDB 1.10.155 (class, member, methods)
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
 
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (class and members)
 class NiColor

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "BSFixedString.h"
 
 // @f4 0x141336910
 namespace f4m_141336910 {
@@ -205,7 +206,6 @@ public:
     Entry* pEntries;
 };
 
-class BSFixedString { public: void* pData; };
 
 namespace BSScript {
 class IVMSaveLoadInterface;

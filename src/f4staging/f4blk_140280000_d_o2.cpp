@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14028d0a0
 namespace f4m_14028d0a0 {
@@ -73,14 +74,6 @@ namespace f4m_14028d300 {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (BSFixedString); its pointer to the pooled string
-class BSFixedString
-{
-public:
-    uint32_t FUN_141b42170() const;
-
-    void* data;
-};
 
 // src: RTTI (TESTexture), textureName after CommonLibF4 FormComponents.h
 class TESTexture
@@ -110,7 +103,7 @@ public:
 
 bool TESRegionDataLandscape::FUN_14028d300() const
 {
-    if (unknown010 && unknown010->textureName.FUN_141b42170())
+    if (unknown010 && unknown010->textureName.QLength())
         return true;
     return false;
 }

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413d9140
 namespace f4m_1413d9140 {
@@ -383,9 +384,7 @@ struct BSScript_ICachedErrorMessage {
 };
 
 // src: PDB 1.10.155
-struct BSFixedString {
-    unsigned __int64 data;
-};
+
 
 // src: PDB 1.10.155
 struct BSTSmartPointer_BSScript_Object {

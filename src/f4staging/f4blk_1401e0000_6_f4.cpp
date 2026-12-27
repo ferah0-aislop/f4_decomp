@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1401e0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <cstdlib>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1401e63e0
 namespace f4m_1401e63e0 {
@@ -130,14 +132,6 @@ void* FUN_1401e6b20(NameTable* a_table, SceneRoot* a_root, const int32_t* a_inde
 
 // @f4 0x1401e6f70
 namespace f4m_1401e6f70 {
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* text);
-
-private:
-    const void* entry;
-};
 
 class BGSEquipSlot;
 

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141b70000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTEventSink.h"
 #include "BSReadWriteLock.h"
 #include <new>
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x141b71170
 namespace f4m_141b71170 {
@@ -161,17 +163,7 @@ namespace BSStringPool {
 
 // Q5: private copy of the layout-only shared BSFixedString (the shared header declares no members yet); methods by
 // their symbol-map names
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arString);
-    BSFixedString(BSFixedString&& arString);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& arString);
 
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 namespace BSResource {
 class Location;
@@ -386,16 +378,6 @@ void Register(const BSTSmartPointer<Cursor, WriterHandlePolicy>& arWriter, const
 // @f4 0x141b718c0
 namespace f4m_141b718c0 {
 namespace BSStringPool { class Entry; }
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString&);
-    BSFixedString(BSFixedString&&);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-    BSStringPool::Entry* pData;
-};
 
 template<class T, class Policy> class BSTSmartPointer
 {
@@ -539,14 +521,6 @@ void BSResource::SDirectory2::Register(const BSTSmartPointer<Cursor, WriterHandl
 
 // @f4 0x141b719d0
 namespace f4m_141b719d0 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 template <class T, class Policy>
 class BSTSmartPointer {

@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <float.h>
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14161b790
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -89,13 +91,6 @@ public:
 };
 
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-
-    const char* pString;
-};
 
 // Havok's character instance (0xD8 bytes); only its constructor is used here.
 class hkbCharacter

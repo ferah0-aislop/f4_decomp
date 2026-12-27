@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140540000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x14054b060
 namespace f4m_14054b060 {
@@ -51,10 +53,6 @@ extern "C" void FUN_14054b060(Cls_14054b060* self)
 namespace f4m_14054b0e0 {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 struct RefCounted
 {
@@ -1088,12 +1086,6 @@ int TESForm::FormSortFunc::operator()(const TESForm* ap1, const TESForm* ap2) co
 namespace f4m_14054bca0 {
 extern const char DAT_142c9e550[];
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 struct ModelDetail
 {

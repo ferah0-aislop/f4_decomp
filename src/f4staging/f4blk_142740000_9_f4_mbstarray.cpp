@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_142740000_9_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142749820
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -33,13 +35,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 class BSStorage {
 public:

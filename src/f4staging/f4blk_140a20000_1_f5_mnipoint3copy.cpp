@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140a20000_1_f5_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPoint2.h"
 #include "MemoryManager.h"
 #include "Scaleform_GFx_Value.h"
 #include <memory>
+#include "BSFixedString.h"
 
 // @f4 0x140a216c0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -16,14 +18,6 @@ namespace f4m_140a216c0 {
 namespace BSStringPool {
 class Entry;
 }
-class BSFixedStringCS {
-  public:
-    BSStringPool::Entry *pData;
-    BSFixedStringCS &operator=(const BSFixedStringCS &);
-    const char *QString() const;
-    unsigned QLength() const;
-    ~BSFixedStringCS();
-};
 class HUDMarkerData {
   public:
     unsigned hMarkerTarget;

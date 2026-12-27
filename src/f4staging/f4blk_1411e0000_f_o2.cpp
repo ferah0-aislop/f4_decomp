@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1411e0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x1411ef000
 namespace f4m_1411ef000 {
@@ -95,13 +97,6 @@ bool FUN_1411ef000(void* unused, RefObject_1411ef000** slot, Param_1411ef000* pa
 
 // @f4 0x1411ef1c0
 namespace f4m_1411ef1c0 {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 void FUN_141b10fc0(BSTArrayBase*) throw();
 void FUN_141b11250(BSTArrayHeapAllocator*) throw();
@@ -168,9 +163,6 @@ namespace f4m_1411ef250 {
 // Engine layouts and member names. src: PDB 1.10.155
 struct BGSSaveGameBuffer;
 struct CombatPathingDebugData;
-struct BSFixedString {
-    const void* entry;
-};
 struct CombatFlags {
     int flags;
 };

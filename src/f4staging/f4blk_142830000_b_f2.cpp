@@ -7,13 +7,12 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14283b090
 namespace f4m_14283b090 {
 // src: PDB 1.10.155
-class BSFixedString {
-    const void* entry;
-};
+
 
 class NiRefObject {
 public:

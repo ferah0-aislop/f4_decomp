@@ -2,15 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1427cb450
 namespace f4m_1427cb450 {
 // src: PC_PDB_2019 0x1427cb450
 
-struct BSFixedString
-{
-    const char* data;
-};
 struct BSEffectShaderData
 {
     uint8_t unk00[0x58];

@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -10,12 +11,6 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 
-class BSFixedStringCS {
-    BSStringPool::Entry *pData;
-public:
-    BSFixedStringCS(const char *);
-    ~BSFixedStringCS();
-};
 class BSInputEnableManager;
 class PlayerControls;
 class VATS;

@@ -1,12 +1,13 @@
 // src/f4staging/f4blk_140030000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x14003a230
 namespace f4m_14003a230 {
-struct BSFixedString { ~BSFixedString(); void* data; };
 struct StringPair_14003a230 { BSFixedString key; BSFixedString value; };
 struct StringPairArray_14003a230 { StringPair_14003a230* data; void DestroyRange(uint32_t index, uint32_t count); };
 void StringPairArray_14003a230::DestroyRange(uint32_t index, uint32_t count) { StringPair_14003a230* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~StringPair_14003a230(); }
@@ -42,11 +43,6 @@ struct ID {
 };
 }
 
-class BSFixedString {
-public:
-  ~BSFixedString();
-  const char *data;
-};
 
 class BSScrapArrayAllocator {
 public:

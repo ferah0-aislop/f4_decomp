@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140a90000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a92350
 namespace f4m_140a92350 {
@@ -329,13 +331,6 @@ private:
     TESObjectREFR* object;
 };
 
-class BSFixedStringCS {
-public:
-    unsigned QLength() const;
-
-private:
-    const void* entry;
-};
 
 class HUDModeType;
 namespace HUDMode {

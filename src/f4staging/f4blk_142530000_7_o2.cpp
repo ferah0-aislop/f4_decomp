@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142530000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x142537000
 namespace f4m_142537000 {
@@ -266,13 +268,7 @@ Object* FUN_142537e30(Object* apThis)
 // @f4 0x142537e80
 namespace f4m_142537e80 {
 // src: symbol map (??0BSFixedString@@QEAA@AEBV0@@Z)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other) throw();
 
-    const char* data;
-};
 
 class RefObject_142537e80
 {

@@ -1,22 +1,17 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 namespace BSStringPool
 {
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 template <class T, class AllocatorT = BSTArrayHeapAllocator>
 class BSTArray : public AllocatorT, public BSTArrayBase

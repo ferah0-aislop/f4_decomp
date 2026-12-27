@@ -1,8 +1,11 @@
 // src/f4staging/f4blk_140a60000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <new>
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x140a645d0
 namespace f4m_140a645d0 {
@@ -70,34 +73,10 @@ typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 void** AssignStringHandle(void** handle, const char* string);
 
 // src: PC_PDB_2019 (class name)
-class BSFixedString
-{
-public:
-    // src: PC_PDB_2019 0x141b41d70
-    BSFixedString(const BSFixedString& rhs);
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
 
-    void* pString;
-};
 
 // src: PC_PDB_2019 (class name)
-class BSFixedStringCS
-{
-public:
-    // src: PC_PDB_2019 0x141b426a0
-    BSFixedStringCS();
-    // src: PC_PDB_2019 0x141b427e0
-    ~BSFixedStringCS();
 
-    BSFixedStringCS& operator=(const char* text)
-    {
-        AssignStringHandle(&pString, text);
-        return *this;
-    }
-
-    void* pString;
-};
 
 // src: PC_PDB_2019 (class key)
 class BaseFormComponent

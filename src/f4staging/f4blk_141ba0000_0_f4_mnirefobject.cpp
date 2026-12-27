@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_141ba0000_0_f4_mnirefobject.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141ba08c0
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
@@ -29,14 +31,7 @@ namespace BSStringPool
 }
 
 // src: PDB 1.10.155 (class, the constructors, the destructor, the member at 0x0)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;
-};
 
 
 class NiTimeController;

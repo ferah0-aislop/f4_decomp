@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141370000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -1331,17 +1332,11 @@ namespace GameScript {
 
 // @f4 0x14137de90
 namespace f4m_14137de90 {
-struct BSFixedString;
 void FUN_141b41ca0(BSFixedString* string) throw();
 void FUN_141b41e60(BSFixedString* string) throw();
 
 // A pooled, shared string.  src: modding community
-struct BSFixedString {
-    BSFixedString() throw() { FUN_141b41ca0(this); }
-    ~BSFixedString() throw() { FUN_141b41e60(this); }
 
-    void* data;
-};
 
 // The base of the script stores: a counted object with its own state.
 class ScriptStoreBase {

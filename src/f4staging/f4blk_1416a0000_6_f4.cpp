@@ -100,10 +100,6 @@ bool AnimationFileManagerSingleton::LoadSavedIdle(const BSFixedString& arAnimati
 
 // @f4 0x1416a6c20
 namespace f4m_1416a6c20 {
-class BSFixedString {
-public:
-  const char *data;
-};
 struct LoadedIdleAnimData {
   BSFixedString AnimationFilename;
   void *IdleHandle;

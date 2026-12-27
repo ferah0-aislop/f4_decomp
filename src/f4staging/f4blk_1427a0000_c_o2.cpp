@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1427a0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427ac010
 namespace f4m_1427ac010 {
@@ -798,13 +800,6 @@ Record_FUN_1427ac7e0::Record_FUN_1427ac7e0()
 namespace f4m_1427ac9f0 {
 struct Object;
 
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	void* data;
-};
 
 struct Member30_Object
 {

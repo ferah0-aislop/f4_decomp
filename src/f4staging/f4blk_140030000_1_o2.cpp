@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140030000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -343,13 +344,6 @@ namespace f4m_1400314b0 {
 
 class BGSKeyword_1400314b0;
 
-class BSFixedString_1400314b0 {
-public:
-    BSFixedString_1400314b0& operator=(const BSFixedString_1400314b0& arOther);
-    ~BSFixedString_1400314b0();
-
-    void* m_pData;
-};
 
 // Inline storage for a small array: N bytes of element storage, or a heap block.
 template <uint32_t N>

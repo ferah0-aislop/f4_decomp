@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <atomic>
+#include "BSFixedString.h"
 
 // @f4 0x1426f30d0
 namespace f4m_1426f30d0 {
@@ -112,13 +113,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* entry;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -253,11 +247,6 @@ uint32_t FUN_1426f3240(Object* apArg1, void* apArg2, unsigned char apArg3)
 namespace f4m_1426f32b0 {
 // src: PC_PDB_2019 0x1426f32b0
 
-class BSFixedString {
-public:
-    void* pData;
-    char const* QString() const;
-};
 
 namespace BSScript {
     class ObjectTypeInfo {
@@ -384,12 +373,6 @@ bool FUN_1426f3320(__int64 a0, __int64 a1, bool a2)
 
 // @f4 0x1426f33d0
 namespace f4m_1426f33d0 {
-struct BSFixedString
-{
-	const void* FUN_141b41fe0() const;  // the interned string key
-
-	const char* data;  // 00
-};
 
 namespace BSScript
 {
@@ -439,7 +422,7 @@ namespace BSScript
 		TypeInfo result;
 		uint32_t state = linkState;
 		if (state == 3 || (!a_allowPartial && state == 2)) {
-			const void* key = a_name.FUN_141b41fe0();
+			const void* key = a_name.QString();
 			void** first = members + firstEntry;
 			uint32_t count = entryCount;
 			NamedTypeEntry* entry = FUN_1426f8460(first, count, key);
@@ -457,13 +440,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    BSStringPool::Entry* entry;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -659,10 +635,7 @@ struct BSIntrusiveRefCounted
 };
 
 // A counted string handle.  src: PDB 1.10.155
-struct BSFixedString
-{
-    const char* pStr;  // 0x00
-};
+
 
 // Refcount policy of a smart pointer that counts through the object.  src: PDB 1.10.155
 struct BSTSmartPointerIntrusiveRefCount
@@ -802,11 +775,6 @@ namespace f4m_1426f38d0 {
 // src: PC_PDB_2019 0x1426f38d0
 struct PropertyInfoX;
 void* FUN_1426f83d0(const void* self, void* base, unsigned int count, const char* name);
-class BSFixedString {
-public:
-    const char* QString() const;
-    void* pData;
-};
 namespace BSScript {
 class IComplexType { public: virtual ~IComplexType(); int pad; };
 class ObjectTypeInfo : public IComplexType {
@@ -883,11 +851,6 @@ Result_FUN_1426f3970* Grid_FUN_1426f3970::FUN_1426f3970(Result_FUN_1426f3970* ou
 namespace f4m_1426f3a40 {
 // src: PC_PDB_2019 0x1426f3a40
 
-class BSFixedString {
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 namespace BSScript {
 
@@ -1110,11 +1073,6 @@ bool ObjectTypeInfo::GetStaticFunction(const BSFixedString& name,FunctionPointer
 namespace f4m_1426f3d70 {
 // src: PC_PDB_2019 0x1426f3d70
 
-class BSFixedString {
-public:
-    const char* QString() const;
-    void* pData;
-};
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;

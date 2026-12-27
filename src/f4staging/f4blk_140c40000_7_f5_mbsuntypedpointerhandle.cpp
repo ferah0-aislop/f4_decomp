@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c40000_7_f5_mbsuntypedpointerhandle.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "ActorValue.h"
 #include "BSFixedString.h"
@@ -46,12 +47,6 @@ bool FUN_14000ac90(const ObjectRefHandle &aHandle, NiPointer<TESObjectREFR> &spS
   return spSmartPointerOut != nullptr;
 }
 
-class BSFixedStringCS {
-public:
-  BSFixedStringCS(const char *text);
-  ~BSFixedStringCS();
-  const char *data;
-};
 
 class BGSKeyword;
 // The keyword interface calls slot one with a keyword and a null context.
@@ -195,7 +190,7 @@ struct FunctionKernel {
   void *entries;
   __forceinline void SetAt(const BSFixedStringCS &key, const GetValueFunction &value) {
     unsigned hash;
-    FUN_141b10830(hash, (unsigned __int64)key.data, 0);
+    FUN_141b10830(hash, (unsigned __int64)key.pData, 0);
     unsigned hashValue = hash;
     NoOpPreviousValueFunctor handler;
     while (!FUN_140c49e80(this, entries, hashValue, key, value, handler))

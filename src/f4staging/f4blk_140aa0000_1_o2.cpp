@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140aa0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140aa1050
 namespace f4m_140aa1050 {
@@ -630,9 +632,6 @@ void FUN_140aa16f0(ValueSourceFieldsF9LC* source)
 
 // @f4 0x140aa1760
 namespace f4m_140aa1760 {
-class BSFixedStringCS {
-    const char* data;
-};
 
 class InventoryItemDisplayData;
 extern InventoryItemDisplayData* FUN_140aece00(InventoryItemDisplayData*);

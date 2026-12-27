@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142790000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14279d610
 namespace f4m_14279d610 {
@@ -22,13 +24,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -198,13 +193,7 @@ BSScript::ForEachResult_14279d610 BSScript::ConvertFunctionClosure_14279d610::FU
 // @f4 0x14279dc20
 namespace f4m_14279dc20 {
 // src: PC_PDB_2019
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-    const char* data;
-};
 
 // src: PC_PDB_2019
 class MemoryManager {
@@ -520,7 +509,7 @@ int BSScript::ConvertPropertyGroup::FUN_14279dc20(UnlinkedTypes::PropertyGroupIn
             PropertyGroupPtr pnewGroupInfo(new PropertyGroupInfo(apCurInfo->name, apCurInfo->documentation,
                                                                    apCurInfo->flags));
             pnewGroupInfo.info->properties.Reserve(apCurInfo->properties.header.size);
-            if (apCurInfo->name.data == DAT_14671eba0.data)
+            if (apCurInfo->name.pData == DAT_14671eba0.pData)
                 ungrouped = pnewGroupInfo;
 
             ConvertProperty convert = {linkedType, pnewGroupInfo, properties, processor,

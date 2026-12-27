@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140f24590
 namespace f4m_140f24590 {
@@ -112,17 +113,7 @@ public:
 };
 
 // src: PDB 1.10.155 (members, the constructors and the assignment)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    BSStringPool::Entry* pData;
-};
 
 // IMovementMessageInterface::TypeString (src: PDB 1.10.155); a .data global with no name in the shared map
 extern const BSFixedString DAT_1465946a0;

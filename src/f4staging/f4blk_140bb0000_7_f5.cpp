@@ -1,24 +1,19 @@
 // src/f4staging/f4blk_140bb0000_7_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140bb77b0
 namespace f4m_140bb77b0 {
-class BSFixedString;
 
 extern unsigned int DAT_145a68838;      // guard of SteadyStr
 extern BSFixedString DAT_145a68830;     // SteadyStr
 extern void FUN_142bcfea0();            // destructor of SteadyStr
 
 // Interned string handle; its constructor is the game's.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_cstr);
 
-    const void* pData;              // 0x00
-};
 
 // The base of every input event.
 class IDEvent

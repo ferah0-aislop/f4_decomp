@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1412f2050
 namespace f4m_1412f2050 {
@@ -588,9 +589,6 @@ void FUN_1412f2590(Wrapper* wrapper, void* owner, Allocator* allocator, Query* q
 
 // @f4 0x1412f2660
 namespace f4m_1412f2660 {
-struct BSFixedString {
-    const char* data;
-};
 
 struct NiRefObject {
     virtual ~NiRefObject();

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140680000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140684010
 namespace f4m_140684010 {
@@ -397,13 +399,6 @@ extern "C" void FUN_140684650()
 
 // @f4 0x140684690
 namespace f4m_140684690 {
-// The engine's fixed string.  src: RTTI (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const char* pString);
-    ~BSFixedString();
-    void* m_pData;   // +0x00
-};
 
 // The global fixed string.  src: data in the executable
 extern "C" BSFixedString DAT_145a00ef0;

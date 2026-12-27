@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140670000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -214,7 +215,7 @@ namespace f4m_1406703a0 {
 // Family reference: matched local task-0993; this target has 32 drains, 512 strings, stride 16 and distinct FaceGen bindings.
 // src: RTTI identifies BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>; BSFixedString destructor is in official symbols.
 // Reference: FNV hkfreelistallocator.cpp reverse destruction. This is a sparse ABI view; large tail offsets are measured from the target, not filler arrays.
-class BSFixedString {void* value;public:~BSFixedString();};
+
 struct StringEntry {BSFixedString name;unsigned __int64 field8;};
 struct Pool;
 struct Drain {void FUN_14066e1d0(Pool**);};

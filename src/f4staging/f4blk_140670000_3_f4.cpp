@@ -1,18 +1,14 @@
 // src/f4staging/f4blk_140670000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140673800
 namespace f4m_140673800 {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer { public: T* p; };
@@ -101,14 +97,6 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits
 
 // @f4 0x1406738b0
 namespace f4m_1406738b0 {
-class BSFixedString
-{
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString& arRHS);
-  ~BSFixedString();
-  void* data;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -237,12 +225,6 @@ void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
 
 // @f4 0x140673ba0
 namespace f4m_140673ba0 {
-class BSFixedString {
-public:
-    void* pData;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class R> class BSTSmartPointer {

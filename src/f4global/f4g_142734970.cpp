@@ -1,8 +1,10 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include <functional>
 #include <memory>
 #include <intrin.h>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 inline void operator delete(void* apPtr)
 {
@@ -11,18 +13,6 @@ inline void operator delete(void* apPtr)
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    BSFixedString(const char* s) throw();
-    BSFixedString(const BSFixedString& other) throw();
-    ~BSFixedString() throw();
-    const char* QString() const throw();
-
-
-    const char* data;
-};
 
 extern unsigned int DAT_1458d4178;
 extern BSFixedString DAT_1458d4170;

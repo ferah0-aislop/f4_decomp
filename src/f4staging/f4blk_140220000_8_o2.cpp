@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140220000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -57,10 +58,6 @@ public:
 };
 template<class T, class U> struct BSTTuple;
 
-class BSFixedStringCS {
-public:
-    BSStringPool::Entry* pData;
-};
 class BGSLocalizedString {
 public:
     BSFixedStringCS StringData;

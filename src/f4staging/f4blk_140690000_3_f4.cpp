@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140690000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1406933c0
 namespace f4m_1406933c0 {
@@ -93,12 +95,6 @@ FR2MatrixVTC<float> FR2MatrixVTC<float>::operator+(const FR2MatrixVTC<float>& m)
 // @f4 0x1406938a0
 namespace f4m_1406938a0 {
 class BSRenderData;
-class BSFixedString {
-public:
-  const char *data;
-  BSFixedString(const char *s);
-  ~BSFixedString();
-};
 class NiRTTI;
 class NiTexture {
 public:

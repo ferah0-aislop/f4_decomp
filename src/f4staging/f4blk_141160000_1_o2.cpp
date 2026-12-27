@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <float.h>
+#include "BSFixedString.h"
 
 // @f4 0x141161230
 namespace f4m_141161230 {
@@ -683,10 +684,6 @@ void* FUN_141161a30(void* result, const char* name, void** value, Owner* owner)
 
 // @f4 0x141161b20
 namespace f4m_141161b20 {
-// BSFixedString // src: PDB 1.10.155
-struct BSFixedString {
-    char* pData;
-};
 
 // CombatBehaviorTreeNode base (8 bytes: vftable pointer) // src: PDB 1.10.155
 // The allocated block is 0x38 bytes: node at offset 0, then a second struct at offset 0x8

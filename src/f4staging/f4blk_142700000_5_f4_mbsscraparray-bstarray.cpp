@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1427053e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -24,15 +26,7 @@ namespace BSStringPool
 
 // src: PDB 1.10.155 (class BSFixedString, member pData, the constructors, the destructor and QString; the
 // size, 0x8; the shared header does not declare its members yet)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
 
-    BSStringPool::Entry* pData;   // 0x00
-};
 
 // src: PDB 1.10.155 (struct BSIntrusiveRefCounted, member uiRefCount, IncRef and DecRef; the size, 0x4)
 struct BSIntrusiveRefCounted

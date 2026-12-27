@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1400c0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <atomic>
+#include "BSFixedString.h"
 
 // @f4 0x1400c0110
 namespace f4m_1400c0110 {
@@ -689,9 +691,7 @@ void FUN_1400c0920(void* self, SourceArg* source, const char* name, void* data, 
 // @f4 0x1400c0a00
 namespace f4m_1400c0a00 {
 // Forward declarations for types from PDB 1.10.155
-struct BSFixedStringCS {  // src: PDB 1.10.155
-    void* pData;
-};
+
 
 struct DynamicMemoryManagementPol {};  // src: PDB 1.10.155
 

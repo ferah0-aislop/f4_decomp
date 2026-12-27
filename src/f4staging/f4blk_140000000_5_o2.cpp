@@ -7,6 +7,7 @@
 #include <new>
 #include <stdlib.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140005140
 namespace f4m_140005140 {
@@ -185,7 +186,6 @@ namespace f4m_140005480 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class IAIWorldLocation;
-class BSFixedString { const char* m_data; };
 
 // src: PC_PDB_2019 (IBSTCreator<T>)
 template <class T>

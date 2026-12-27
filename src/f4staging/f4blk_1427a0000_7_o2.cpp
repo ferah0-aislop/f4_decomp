@@ -4,6 +4,7 @@
 #include <functional>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1427a7020
 namespace f4m_1427a7020 {
@@ -632,12 +633,7 @@ namespace f4m_1427a78f0 {
 // Vector deleting destructor for CachedErrorMessageImpl<lambda>. // src: PDB 1.10.155
 
 // src: PDB 1.10.155
-struct BSFixedString
-{
-    const char* data;
-    unsigned int refCount;
-    unsigned int pad;
-};
+
 
 // src: PDB 1.10.155
 struct CachedErrorMessageImpl

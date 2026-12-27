@@ -1,12 +1,8 @@
 // src: PC_PDB_2019 0x141372aa0
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* m_data;
-};
 
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& outCrc, uint64_t val, uint32_t seed);

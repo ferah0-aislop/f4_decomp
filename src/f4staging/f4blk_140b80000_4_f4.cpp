@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140b80000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140b84050
 namespace f4m_140b84050 {
@@ -134,7 +136,6 @@ Object2* FUN_140b84960(void* apArg1)
 
 // @f4 0x140b84a20
 namespace f4m_140b84a20 {
-struct BSFixedString { ~BSFixedString(); void* data; };
 struct StringPair_140b84a20 { BSFixedString key; BSFixedString value; };
 struct StringPairArray_140b84a20 { StringPair_140b84a20* data; void DestroyRange(uint32_t index, uint32_t count); };
 void StringPairArray_140b84a20::DestroyRange(uint32_t index, uint32_t count) { StringPair_140b84a20* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~StringPair_140b84a20(); }
@@ -192,13 +193,6 @@ public:
 
 enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_TERMINAL = 12 };
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* str);
-    ~BSFixedString();
-    const char* data;
-};
 
 namespace InterfaceStrings
 {

@@ -1,17 +1,13 @@
 // src/f4staging/f4blk_140b80000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140b82230
 namespace f4m_140b82230 {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 struct Pair_140b82230
 {
@@ -167,14 +163,6 @@ void HolotapeMenu::FUN_140b824f0()
 
 // @f4 0x140b825c0
 namespace f4m_140b825c0 {
-class BSFixedString {
-public:
-    explicit BSFixedString(const char* apStr) throw();
-    BSFixedString(const BSFixedString& arRhs);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 
 namespace Scaleform {

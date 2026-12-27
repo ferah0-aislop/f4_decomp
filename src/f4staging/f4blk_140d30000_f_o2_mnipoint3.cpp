@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140d30000_f_o2_mnipoint3.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x140d3f5c0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -21,14 +23,7 @@ class TESObjectREFR;
 class GridCellArray;
 
 // src: PC_PDB_2019
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
 
-private:
-    const char* data;
-};
 
 // src: modding community
 class TESForm {

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141700000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "havok_base.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14170c100
 namespace f4m_14170c100 {
@@ -10,13 +12,7 @@ namespace f4m_14170c100 {
 // returns the entry block to the scrap heap and empties the table.
 
 // src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (symbol name)
-    ~BSFixedString();
 
-    void* data;
-};
 
 // src: PC_PDB_2019 (class name)
 class ScrapHeap {
@@ -271,19 +267,6 @@ hkLocalArray<hkbStateMachine::ProspectiveTransitionInfo>::~hkLocalArray()
 
 // @f4 0x14170cdb0
 namespace f4m_14170cdb0 {
-class BSFixedString {
-public:
-    BSFixedString();
-    explicit BSFixedString(const char* value);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& other);
-    uint32_t QLength() const;
-    const char* QString() const;
-
-private:
-    const char* entry;
-};
 
 extern BSFixedString DAT_145b04758;
 extern "C" int (__cdecl* const __imp__strnicmp)(const char*, const char*, size_t);

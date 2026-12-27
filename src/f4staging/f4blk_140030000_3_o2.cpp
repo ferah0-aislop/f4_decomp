@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140033510
 namespace f4m_140033510 {
@@ -374,9 +375,6 @@ uint32_t FUN_140033c50(HashTable* table, HashEntry* entries, uint32_t hash,
 
 // @f4 0x140033dd0
 namespace f4m_140033dd0 {
-class BSFixedString {
-    const char* data;
-};
 extern BSFixedString* FUN_141b41d70(BSFixedString*, const BSFixedString&);
 
 template<class T, class Allocator>

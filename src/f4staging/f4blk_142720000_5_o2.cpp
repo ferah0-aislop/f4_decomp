@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142720000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <string.h>
@@ -537,11 +538,7 @@ void __fastcall FUN_142725820(KillTableScatterTable *table, KillTableFunctor fun
 // @f4 0x1427258c0
 namespace f4m_1427258c0 {
 // src: symbol map (destructor symbol)
-struct BSFixedString
-{
-    ~BSFixedString();
-    const char* data;   // 0x00
-};
+
 
 // One chained hash-map slot with two string handles.  src: reasoned name
 struct MapEntry_1427258c0

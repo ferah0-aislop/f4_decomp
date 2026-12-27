@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142ab0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142ab3660
 namespace f4m_142ab3660 {
@@ -14,12 +16,7 @@ SettingT<GameSettingCollection> sDragonCrashEffectModel("sDragonCrashEffectModel
 // @f4 0x142ab3df0
 namespace f4m_142ab3df0 {
 // A pooled, case-insensitive string handle.  src: modding community
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-    const char* data;
-};
+
 
 class BShkNonTransformController;
 class BGShkMatFadeController;

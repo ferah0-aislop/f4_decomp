@@ -1,21 +1,15 @@
 // src/f4staging/f4blk_140030000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140035180
 namespace f4m_140035180 {
 // src: PC_PDB_2019 0x140035180
 // SubGraphData::~SubGraphData() (Shared/Animation/BGSAnimationSubGraphDataSingleton.cpp).
 
-// src: symbol map (~BSFixedString is bound)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 // BSTArrayBase destructor (not declared by the shared header yet).
 void FUN_141b10fc0(BSTArrayBase* base);
@@ -109,11 +103,6 @@ class BSTSmallArrayHeapAllocatorCore;
 extern void FUN_141b10fc0(BSTArrayBase* self);
 extern void FUN_141b11be0(BSTSmallArrayHeapAllocatorCore* self);
 
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 class BSTSmallArrayHeapAllocatorCore {
     unsigned uiAllocSize : 31;
     unsigned uiUsingInternalBuffer : 1;

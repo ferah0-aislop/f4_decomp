@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141607860
 namespace f4m_141607860 {
@@ -211,10 +212,7 @@ class BSIntrusiveRefCounted
 };
 
 // src: The event queue stores pairs of interned strings.
-class BSFixedString
-{
-    const char* text;
-};
+
 
 template <class First, class Second>
 struct BSTTuple

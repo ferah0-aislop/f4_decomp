@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 namespace BSContainer
 {
@@ -18,11 +19,6 @@ enum IO_TASK_PRIORITY
 
 namespace BSStringPool { class Entry; }
 
-class BSFixedString
-{
-public:
-    BSStringPool::Entry* pData;
-};
 
 struct SubgraphHandle
 {

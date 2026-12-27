@@ -813,14 +813,8 @@ int FUN_1409e9860(LambdaCtx* ctx, ModNode* node)
 
 // @f4 0x1409e9960
 namespace f4m_1409e9960 {
-class BSFixedString;
 class MemoryManager;
 uint64_t FUN_1409e9960(uint64_t *a1,int64_t *a2);
-class BSFixedString {
-public:
-    char const * QString() const;
-    unsigned int QLength() const;
-};
 class MemoryManager {
     friend uint64_t FUN_1409e9960(uint64_t *a1,int64_t *a2);
 public:
@@ -1049,10 +1043,6 @@ public:
   static BGSKeyword *GetTypedKeywordByIndex(KeywordType aeType, unsigned short aIndex);
 };
 
-class BSFixedString {
-public:
-  const char *pData;
-};
 
 namespace BuildABot {
 class ModTreeNode {

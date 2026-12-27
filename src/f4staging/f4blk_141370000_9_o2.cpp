@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141379020
 namespace f4m_141379020 {
@@ -68,10 +69,7 @@ bool FUN_141379110(P1_187* p1, void** p2)
 // @f4 0x141379180
 namespace f4m_141379180 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);

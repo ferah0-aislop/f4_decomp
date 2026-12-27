@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141350000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141357d20
 namespace f4m_141357d20 {
@@ -54,14 +56,8 @@ public:
 typedef BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount> StreamPtr;
 } // namespace BSResource
 
-struct BSFixedString;
 void FUN_141b41ca0(BSFixedString *);
 
-struct BSFixedString {
-  const char *entry;
-  BSFixedString() { FUN_141b41ca0(this); }
-  ~BSFixedString();
-};
 
 namespace BSScript {
 class ICachedErrorMessage;

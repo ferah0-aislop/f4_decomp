@@ -1,6 +1,7 @@
 // GameScript::`anonymous namespace'::AddItemFunctor::operator() -- port of RemoveItemFunctor 0x1413fd460 (same family). Non-EH build.
 // Weapon-state test: enum-typed bitfield (enum : unsigned int) compared as static_cast<int>(...) >= 3 gives the game's and eax,7 / cmp al,3 / jl.
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -8,6 +9,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -20,14 +22,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSScript
 {

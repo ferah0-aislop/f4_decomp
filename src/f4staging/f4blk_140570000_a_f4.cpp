@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140570000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x14057a030
 namespace f4m_14057a030 {
@@ -16,12 +18,6 @@ void FUN_141b10830(uint32_t* hash, uint64_t key, uint32_t seed);
 void FUN_141b10fc0(BSTArrayBase* base);
 void FUN_141b11250(BSTArrayHeapAllocator* allocator);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    void* data;
-};
 
 // A mapped value deleted through its virtual destructor.
 struct AliasObject {

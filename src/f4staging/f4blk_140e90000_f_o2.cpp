@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e9f180
 namespace f4m_140e9f180 {
@@ -113,9 +114,6 @@ extern "C" void FUN_140e9fd20(void* a, Obj_140e9fd20* obj, uint8_t flag)
 
 // @f4 0x140e9fd60
 namespace f4m_140e9fd60 {
-class BSFixedString {
-    const char* data;
-};
 
 class NiCollisionObject;
 class NiNode;

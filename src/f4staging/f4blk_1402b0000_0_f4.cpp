@@ -5,15 +5,12 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402b0280
 namespace f4m_1402b0280 {
 // src: PC_PDB_2019 0x1402b0280
 
-class BSFixedString {
-public:
-    void* pData;
-};
 
 class NiExtraData;
 class NiNode;

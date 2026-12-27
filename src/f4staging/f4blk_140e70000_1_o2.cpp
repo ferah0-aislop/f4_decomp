@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140e70000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140e71040
 namespace f4m_140e71040 {
@@ -573,15 +575,6 @@ namespace f4m_140e71820 {
 // AIProcess::GetSubGraphIdleManagerRoots: collects (remapped) the idle manager roots of the active sub graphs for the
 // first or third person, newest first; returns whether any was found.
 
-// src: PC_PDB_2019 (BSFixedString, reduced)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arRHS) throw();
-    ~BSFixedString() throw();
-
-    void* pData;
-};
 
 namespace BehaviorNameRemappingSingleton
 {

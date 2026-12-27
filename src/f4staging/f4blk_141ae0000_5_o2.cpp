@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x141ae5100
 namespace f4m_141ae5100 {
@@ -791,7 +792,6 @@ namespace f4m_141ae5e10 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 class BSAudio;
-class BSFixedString { const char* m_data; };
 
 // src: PC_PDB_2019 (IBSTCreator<T>)
 template <class T>

@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1408a4200
 namespace f4m_1408a4200 {
@@ -889,15 +890,7 @@ public:
 };
 
 // A string from the global string pool.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    // BSFixedString::QString  // src: modding community (Buffout 4 PDB)
-    const char* FUN_141b41fe0();
-    // BSFixedString::operator=  // src: modding community (Buffout 4 PDB)
-    BSFixedString& FUN_141b41ed0(BSFixedString& other);
 
-    const char* data;
-};
 
 // A combat behavior tree.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (its name at +8)
 class CombatBehaviorTree {
@@ -937,8 +930,8 @@ public:
 struct SaveTreeNames {
     BSContainer::ForEachResult operator()(BSFixedString& name, CombatBehaviorTree*& tree)
     {
-        buffer->FUN_140d09b30(name.FUN_141b41fe0(), 0);
-        buffer->FUN_140d09b30(tree->name.FUN_141b41fe0(), 0);
+        buffer->FUN_140d09b30(name.QString(), 0);
+        buffer->FUN_140d09b30(tree->name.QString(), 0);
         return BSContainer::kContinue;
     }
 

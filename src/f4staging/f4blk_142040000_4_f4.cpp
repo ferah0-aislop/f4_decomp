@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142040000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdarg.h>
 #include "MemoryManager.h"
@@ -9,6 +10,7 @@
 #include <new>
 #include <stdlib.h>
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 // @f4 0x142044260
 namespace f4m_142044260 {
@@ -18,13 +20,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 enum UI_MESSAGE_TYPE {};
 
@@ -364,9 +359,6 @@ void UI::OnMenuStackChanged()
 
 // @f4 0x1420449c0
 namespace f4m_1420449c0 {
-class BSFixedString {
-    const void* pData;
-};
 
 namespace Scaleform {
 class RefCountVImpl {

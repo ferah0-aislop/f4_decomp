@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "Actor.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413885e0
 namespace f4m_1413885e0 {
@@ -383,10 +384,6 @@ int32_t FUN_141388c10(VirtualMachine* vm, uint32_t stackId, Actor* self, int32_t
 
 // @f4 0x141388db0
 namespace f4m_141388db0 {
-struct BSFixedString
-{
-    void* entry;
-};
 
 struct ICachedErrorMessage
 {

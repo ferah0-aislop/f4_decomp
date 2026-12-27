@@ -4,12 +4,10 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141704fc0
 namespace f4m_141704fc0 {
-class BSFixedString {
-    const char* data;
-};
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:

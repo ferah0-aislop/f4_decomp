@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1406110a0
 namespace f4m_1406110a0 {
@@ -408,11 +409,6 @@ void RESPONSE_DATA_FILE::LoadFrom(const BSStreamer::ScrapStreamer& stream)
 
 // @f4 0x140611d80
 namespace f4m_140611d80 {
-class BSFixedString
-{
-public:
-    const void* entry;
-};
 
 class BSFixedStringCS
 {

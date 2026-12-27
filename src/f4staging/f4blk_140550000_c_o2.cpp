@@ -1,15 +1,14 @@
 // src/f4staging/f4blk_140550000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x14055c1b0
 namespace f4m_14055c1b0 {
 // src: RTTI
-struct BSFixedString {
-    ~BSFixedString();
-    uint64_t unk00;                      
-};
+
 
 void FUN_14015fd60(void* obj);
 void FUN_141b427e0(void* obj);

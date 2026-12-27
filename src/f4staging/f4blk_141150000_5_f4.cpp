@@ -1,16 +1,13 @@
 // src/f4staging/f4blk_141150000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x141155040
 namespace f4m_141155040 {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];
@@ -43,16 +40,6 @@ namespace f4m_1411550f0 {
 // the result are private stand-ins in own words; BSFixedString's constructor and destructor and FormatTextBuffer are
 // bound by name; the format text is a shared global.
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-    void FUN_141b41fc0(const BSFixedString& other);   // assignment
-
-    uint8_t unknown000[0x8];
-};
 
 struct Node
 {
@@ -75,7 +62,7 @@ Result* FUN_1411550f0(Result* result, const char* name, Creator* creator, Contex
     Node* node = FUN_140889c10(creator, 0);
     char text[0x104];
     FormatTextBuffer(text, sizeof(text), DAT_142d0ca68, name);
-    node->name.FUN_141b41fc0(BSFixedString(text));
+    node->name.operator=((BSFixedString&&)(BSFixedString(text)));
     FUN_1410cb9e0(node, context);
     FUN_1410c95a0(result, name, context);
     return result;
@@ -84,12 +71,6 @@ Result* FUN_1411550f0(Result* result, const char* name, Creator* creator, Contex
 
 // @f4 0x141155200
 namespace f4m_141155200 {
-struct BSFixedString
-{
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct NodeData
 {
@@ -150,12 +131,6 @@ void* FUN_141155200(void* result, const char* name, const NodeData* data, Owner*
 
 // @f4 0x141155300
 namespace f4m_141155300 {
-struct BSFixedString
-{
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct NodeData
 {

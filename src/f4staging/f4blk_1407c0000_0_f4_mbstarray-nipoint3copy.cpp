@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -11,6 +12,7 @@
 #include "TESForm.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1407c0ec0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -22,13 +24,6 @@ namespace f4m_1407c0ec0 {
 class NiNode;
 class NiAVObject;
 
-class BSFixedString {
-public:
-    BSFixedString(const char* pcText);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 class NiAVObject : public NiRefObject {
 public:

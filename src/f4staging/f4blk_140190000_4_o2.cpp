@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140190000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140194040
 namespace f4m_140194040 {
@@ -579,14 +581,6 @@ public:
     struct Entry;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);  // src: PC_PDB_2019 0x141b41d70
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 type information
 enum ENUM_LOD_MULT : int;
@@ -648,12 +642,6 @@ namespace BSResource
 
 // @f4 0x140194c80
 namespace f4m_140194c80 {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-    void* data;
-};
 
 namespace BSModelDB
 {

@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <stdlib.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1414097a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -22,14 +23,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BSIntrusiveRefCounted
 {

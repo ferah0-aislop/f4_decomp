@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1426f4010
 namespace f4m_1426f4010 {
@@ -288,9 +289,6 @@ void FUN_1426f42d0(ChainNode* self, void* target, bool includeSelf)
 namespace f4m_1426f43a0 {
 // src: PC_PDB_2019 0x1426f43a0
 
-class BSFixedString {
-    const void* entry;
-};
 
 class BSScrapArrayAllocator {
 public:

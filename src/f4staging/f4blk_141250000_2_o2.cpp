@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <atomic>
+#include "BSFixedString.h"
 
 // @f4 0x141252090
 namespace f4m_141252090 {
@@ -678,14 +679,6 @@ struct NiQuaternion
     float w, x, y, z;
 };
 
-// src: symbol map (BSFixedString)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* m_data;
-};
 
 // src: RTTI (TESCameraState)
 class TESCameraState

@@ -1,24 +1,16 @@
 // src/f4staging/f4blk_1413d0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1413da020
 namespace f4m_1413da020 {
 // Looks up an entry keyed by a form and a name, passing it an object reference; reports a script error when the form is missing.
 
-class BSFixedString;
 void FUN_141b41ca0(BSFixedString* text);
 
-class BSFixedString
-{
-public:
-    BSFixedString() { FUN_141b41ca0(this); }
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct CachedErrorMessageBase_1413da020;
 
@@ -190,18 +182,8 @@ void FUN_1413da020(VirtualMachine_1413da020* vm, uint32_t stackID, Unknown1413da
 namespace f4m_1413da160 {
 // Passes two object references and an argument to a global handler; reports a script error when the second object is missing.
 
-class BSFixedString;
 void FUN_141b41ca0(BSFixedString* text);
 
-class BSFixedString
-{
-public:
-    BSFixedString() { FUN_141b41ca0(this); }
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct CachedErrorMessageBase_1413da160;
 
@@ -356,18 +338,8 @@ void FUN_1413da160(VirtualMachine_1413da160* vm, uint32_t stackID, Unknown1413da
 namespace f4m_1413da440 {
 // Passes an object reference, two forms and several tri-state values to a global handler; reports a script error when the first form is missing.
 
-class BSFixedString;
 void FUN_141b41ca0(BSFixedString* text);
 
-class BSFixedString
-{
-public:
-    BSFixedString() { FUN_141b41ca0(this); }
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct CachedErrorMessageBase_1413da440;
 

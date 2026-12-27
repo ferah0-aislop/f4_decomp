@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142730000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -109,14 +110,6 @@ namespace f4m_14273c490 {
 namespace BSStringPool {
 class Entry;
 }
-class BSFixedString {
-public:
-  BSStringPool::Entry *pData;
-  BSFixedString();
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-  const char *QString() const;
-};
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, uint64_t, unsigned);
 }

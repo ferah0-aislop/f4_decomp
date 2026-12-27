@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140a80000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <type_traits>
+#include "BSFixedString.h"
 
 // @f4 0x140a8a090
 #pragma push_macro("SF_INLINE")
@@ -392,19 +395,7 @@ HUDQuickContainer::HUDQuickContainer(const Scaleform::GFx::Value& arFlashObject,
 
 // @f4 0x140a8a670
 namespace f4m_140a8a670 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-private:
-    const char* data;
-};
 
-class BSFixedStringCS {
-public:
-    ~BSFixedStringCS();
-private:
-    const char* data;
-};
 
 class InventoryItemDisplayData;
 class _SmallArr_140a8c770 {
@@ -539,21 +530,7 @@ void HUDQuickContainer::UpdateDisplayObject() {
 
 // @f4 0x140a8a830
 namespace f4m_140a8a830 {
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-private:
-    const char* data;
-};
-
-class BSFixedStringCS {
-public:
-    ~BSFixedStringCS();
-
-private:
-    const char* data;
-};
 
 class InventoryItemDisplayData;
 

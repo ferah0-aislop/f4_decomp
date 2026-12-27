@@ -1,26 +1,16 @@
 // src/f4staging/f4blk_1410f0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1410f45c0
 namespace f4m_1410f45c0 {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text, assignment from text and the
 // destructor are bound by name; the move construction and move assignment are called by their addresses.
-class BSFixedString
-{
-public:
-	BSFixedString(const char* a_string);
-	BSFixedString& operator=(const char* a_string);
 
-	BSFixedString() {}
-	~BSFixedString();
-	BSFixedString* FUN_141b41e40(BSFixedString* a_other);
-	BSFixedString& FUN_141b41fc0(BSFixedString&& a_other);
-
-	const char* m_data;
-};
 
 extern int DAT_1438cce00;
 extern MemoryManager DAT_1438cc980;
@@ -122,7 +112,7 @@ TreeNodeResult FUN_1410f45c0(const char* a_name, const AttackerTargetFunctionCha
 
 	char buffer[260];
 	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.FUN_141b41fc0(BSFixedString(buffer));
+	node->m_name.operator=(BSFixedString(buffer));
 	FUN_1410cb9e0(node, a_builder);
 	return FUN_1410c95a0(a_name, a_builder);
 }

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141cf0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiObject.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141cf9110
 namespace f4m_141cf9110 {
@@ -20,14 +22,6 @@ struct Unknown141cf9110Functor {
 // BSTArrayBase::InsertUninitialized.  src: f4decomp_symbols.json
 bool FUN_141b10e10(BSTArrayBase* base, Unknown141cf9110Functor& functor, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-// A pooled string.  src: modding community (BSFixedString)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& aString);
-    ~BSFixedString();
-
-    void* pString;
-};
 
 // A bone and the distance from which it is used.  src: PC_PDB_2019 (BSBoneLODTuple layout)
 class BSBoneLODTuple {

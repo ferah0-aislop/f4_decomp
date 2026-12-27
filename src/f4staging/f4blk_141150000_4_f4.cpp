@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141150000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -9,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include "Actor.h"
+#include "BSFixedString.h"
 
 // @f4 0x141154d20
 namespace f4m_141154d20 {
@@ -182,11 +184,6 @@ unsigned int BSTArray<Actor*, BSTSmallArrayHeapAllocator<1024> >::Add<NiPointer<
 
 // @f4 0x141154f90
 namespace f4m_141154f90 {
-struct BSFixedString {
-    const char* data;
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
 
 struct Node {
     char header[8];

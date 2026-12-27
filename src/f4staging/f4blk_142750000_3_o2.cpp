@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142750000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x142753050
 namespace f4m_142753050 {
@@ -326,13 +328,6 @@ extern "C" void FUN_142753340(Cls_142753340* self, void (*fn)(void*, void*), uin
 
 // @f4 0x142753460
 namespace f4m_142753460 {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;  // 00
-};
 
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
@@ -427,10 +422,7 @@ void FUN_142753460(HashTable* table, HashEntryVisitor visitor, bool release)
 // @f4 0x142753550
 namespace f4m_142753550 {
 // Generic shapes for a table of named, reference-counted entries.
-struct BSFixedString {
-    uint64_t handle;
-    ~BSFixedString();
-};
+
 
 struct RefTarget {
     uint32_t refCount;

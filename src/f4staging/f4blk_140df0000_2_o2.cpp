@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140df0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140df2020
 namespace f4m_140df2020 {
@@ -1042,11 +1044,7 @@ void Array::FUN_140df2b20(uint32_t count)
 namespace f4m_140df2bb0 {
 // The engine's interned string type; the constructor owns one reference.
 // src: reasoned name
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-};
+
 
 // The object that stores an interned name at +0x50.  src: reasoned name
 struct NamedObject {

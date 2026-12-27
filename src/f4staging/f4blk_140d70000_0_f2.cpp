@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x140d704e0
 namespace f4m_140d704e0 {
@@ -39,13 +40,6 @@ namespace f4m_140d70870 {
 class NiNode;
 class BSLightingShaderProperty;
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* entry;
-};
 
 class NiAVObject {
 public:

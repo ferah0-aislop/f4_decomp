@@ -1,18 +1,15 @@
 // src/f4staging/f4blk_141ca0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "BSFixedString.h"
 
 // @f4 0x141ca0550
 namespace f4m_141ca0550 {
 namespace BSMaterialDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;
@@ -96,12 +93,6 @@ void BSTArray<MaterialHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructIte
 namespace f4m_141ca0720 {
 // src: PDB 1.10.155
 
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 class BSShaderData;
 namespace BSMaterialDB { struct DBTraits {}; }
@@ -344,14 +335,6 @@ class BSShaderData;
 namespace BSMaterialDB { struct DBTraits; }
 namespace BSStringPool { struct Entry; }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 namespace BSResource {
 template <class Storage, class Args> class Entry;

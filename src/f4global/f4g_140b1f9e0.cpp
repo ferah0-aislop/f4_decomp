@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include <new>
 #include <memory>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140b1f9e0 (function name, parameter and the locals gfxMenuBase and itemLoc)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -288,14 +290,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 0x141b41fe0 (QString); src: PDB 1.10.155 (its member)
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 0x14204c330
 namespace InterfaceStrings
@@ -303,14 +297,6 @@ namespace InterfaceStrings
     const BSFixedString& QSoundMenuCancel();
 }
 
-// src: PC_PDB_2019 0x141b42a90 (class BSFixedStringCS and QLength); src: PDB 1.10.155 (its member)
-class BSFixedStringCS
-{
-public:
-    unsigned int QLength() const;
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (base, size)
 class TESBoundObject : public TESForm

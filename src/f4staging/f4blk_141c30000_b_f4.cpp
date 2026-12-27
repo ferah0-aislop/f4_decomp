@@ -6,16 +6,13 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141c3b1f0
 namespace f4m_141c3b1f0 {
 void* NiMalloc(size_t stSizeInBytes);
 void NiFree(void* pvMem);
 
-class BSFixedString {
-public:
-    void* pData;
-};
 
 template <class T>
 class NiPointer {

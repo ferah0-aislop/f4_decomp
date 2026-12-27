@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 struct BSTSmartPointerIntrusiveRefCount {};
-struct BSFixedString { const char* data; };
 extern BSFixedString DAT_145ade770;
 
 namespace BSScript {

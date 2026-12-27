@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140800000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x14080d000
 namespace f4m_14080d000 {
@@ -332,14 +334,6 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(IDebugText &arText) const 
 
 // @f4 0x14080d310
 namespace f4m_14080d310 {
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-    ~BSFixedString();
-
-    void* data;
-};
 
 struct RefHandle
 {

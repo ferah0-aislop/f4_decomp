@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_140a30000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140a3e060
 namespace f4m_140a3e060 {
@@ -210,19 +213,7 @@ BSEventNotifyControl HUDMessages::ProcessEvent(const ClearHUDMessagesEvent&, BST
 namespace f4m_140a3e0f0 {
 // src: PC_PDB_2019 0x140a3e0f0
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* QString() const;
-    const char* data;
-};
 
-class BSFixedStringCS {
-public:
-    ~BSFixedStringCS();
-    const char* data;
-};
 
 void FUN_140a41b80(void* array);   // BSTArray<unique_ptr<BSGFxFunctionBase>>::~BSTArray
 

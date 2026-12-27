@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141b40000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141b48000
 namespace f4m_141b48000 {
@@ -97,14 +99,7 @@ void FUN_141b480c0(void* param_rcx, void* param_rdx) {
 // @f4 0x141b48100
 namespace f4m_141b48100 {
 // src: symbol map (??0BSFixedString@@QEAA@PEBD@Z, ??1BSFixedString@@QEAA@XZ)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* string) throw();
-    ~BSFixedString() throw();
 
-    const char* data;
-};
 
 struct Registry_141b48100;
 Registry_141b48100* FUN_141b4c170() throw();

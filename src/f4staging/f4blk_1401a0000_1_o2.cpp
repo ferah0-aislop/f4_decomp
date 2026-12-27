@@ -5,6 +5,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x1401a1040
 namespace f4m_1401a1040 {
@@ -619,12 +620,6 @@ uint32_t SubgraphIdentifierArrayScrap::AddUninitialized()
 
 // @f4 0x1401a17c0
 namespace f4m_1401a17c0 {
-class BSFixedString
-{
-public:
-    const char* QString() const;
-    const char* pData;
-};
 
 namespace BSContainer {
 enum ForEachResult { kContinue = 1, kStop = 0 };
@@ -1124,7 +1119,6 @@ void EntryList::FUN_1401a1cc0(uint32_t index, uint32_t count)
 
 // @f4 0x1401a1d50
 namespace f4m_1401a1d50 {
-class BSFixedString { const void* entry; };
 struct BGSBehaviorRootData {
     BSFixedString idleManagerRootToUse;
     BSFixedString behaviorRootFilename;

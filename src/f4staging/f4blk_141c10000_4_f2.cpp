@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c14630
 namespace f4m_141c14630 {
@@ -28,10 +29,6 @@ float FUN_141c14630(uint64_t arg1)
 
 // @f4 0x141c14c80
 namespace f4m_141c14c80 {
-class BSFixedString {
-public:
-    void* pData;
-};
 
 
 class BSAnimNote : public NiObject {

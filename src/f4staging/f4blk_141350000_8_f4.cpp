@@ -1,23 +1,14 @@
 // src/f4staging/f4blk_141350000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141358130
 namespace f4m_141358130 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* QString() const;
-    static const BSFixedString& QEmptyString();
-
-    const char* pString;
-};
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
@@ -208,14 +199,7 @@ namespace BSStringPool
 }
 
 // Interned string handle; its assignment and constructor are the game's.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_cstr);
-    BSFixedString& operator=(const BSFixedString& a_other);
 
-    BSStringPool::Entry* pData;     // 0x00
-};
 
 namespace BSResource
 {

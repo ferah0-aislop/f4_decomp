@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSReadWriteLock.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141c8b030
 namespace f4m_141c8b030 {
@@ -456,10 +457,6 @@ bool FUN_141c8b530(LockedQueue* queue, QueueNode** out)
 
 // @f4 0x141c8b7a0
 namespace f4m_141c8b7a0 {
-struct BSFixedString
-{
-    void* m0;
-};
 
 struct EntryDBTraits
 {

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142700000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1427001f0
 namespace f4m_1427001f0 {
@@ -162,15 +164,6 @@ bool StringScrapTree::InsertEntry(
 namespace f4m_142700560 {
 // Inserts a key into a B-tree; when the root splits, a new root holding the promoted entry is made.
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct BSTObjectArenaScrapAlloc
 {

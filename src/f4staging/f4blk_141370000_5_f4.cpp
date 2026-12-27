@@ -1,25 +1,17 @@
 // src/f4staging/f4blk_141370000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141375ad0
 #pragma push_macro("BS_NOVTABLE")
 namespace f4m_141375ad0 {
 #define BS_NOVTABLE __declspec(novtable)
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    void* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {

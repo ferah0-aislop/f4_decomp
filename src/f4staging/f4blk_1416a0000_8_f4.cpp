@@ -1,18 +1,15 @@
 // src/f4staging/f4blk_1416a0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1416a80e0
 namespace f4m_1416a80e0 {
 // src: PC_PDB_2019 0x1416a80e0
 
-class BSFixedString {
-public:
-    BSFixedString& operator=(const BSFixedString& other);
-    void* pData;
-};
 
 class BSReadWriteLock {
 public:
@@ -156,14 +153,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    bool operator==(const BSFixedString& arRhs) const { return pData == arRhs.pData; }
-
-    void* pData;
-};
 
 // A loaded idle animation (0x28 bytes; field names assumed).
 struct LoadedIdleAnimData
@@ -251,13 +240,6 @@ struct Unknown1416a8a60Functor {
 class Unknown1416a8a60Entry;
 class hkbAnimationBindingWithTriggers;
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& aRHS);
-
-    const char* data;
-};
 
 // A handle to a loaded animation resource; copying it hands the entry over and empties the source.
 // src: PC_PDB_2019 (BSResource::RHandleType<BSResource::Entry<BSAnimationDBData*,...>,BSResource::EntryDB<BShkbHkxDB::DBTraits> >)
@@ -396,15 +378,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString, 8 bytes; its destructor and pointer comparison)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 (LoadedIdleAnimData, 40 bytes: its key at 0x20; names assumed)
 struct LoadedIdleAnimData

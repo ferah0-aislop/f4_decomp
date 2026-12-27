@@ -1,22 +1,16 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 class TESForm;
 class TESObjectREFR;
 class BGSAction;
 class Actor;
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 
 class ActionInput

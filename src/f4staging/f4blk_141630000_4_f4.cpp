@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141630000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x141634190
 namespace f4m_141634190 {
@@ -434,12 +436,7 @@ hkaSkeleton::hkaSkeleton(const hkaSkeleton& skel) : hkReferencedObject(skel)
 // @f4 0x141634e60
 namespace f4m_141634e60 {
 // An interned string.  src: RTTI / modding community
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    const char* data;
-};
 
 // A 72-byte record with four strings.
 struct StringRecord {
@@ -488,12 +485,6 @@ StringRecordArray::~StringRecordArray()
 
 // @f4 0x141634ef0
 namespace f4m_141634ef0 {
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 struct NamePair {
     BSFixedString first;

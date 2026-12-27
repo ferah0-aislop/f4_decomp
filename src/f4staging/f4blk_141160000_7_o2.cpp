@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1411675c0
 namespace f4m_1411675c0 {
@@ -198,15 +199,6 @@ public:
     virtual void SaveGame(SaveBuffer* apSaveGameBuffer) const;
 };
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    // src: symbol map (BSFixedString::QString)
-    const char* FUN_141b41fe0() const;
-
-    const char* m_data;
-};
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>)
 template <class T>
@@ -271,7 +263,7 @@ void CombatMeleeDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     apSaveGameBuffer->SaveVariableSizedValue(count);
     for (uint32_t i = 0; i < count; ++i) {
         const AttackData& data = (*results)[i];
-        apSaveGameBuffer->SaveString(data.sAttack.FUN_141b41fe0(), 0);
+        apSaveGameBuffer->SaveString(data.sAttack.QString(), 0);
         apSaveGameBuffer->SaveDataEndian(&data.Limits, sizeof(data.Limits), sizeof(float), 0);
         apSaveGameBuffer->Write(data.Location);
         apSaveGameBuffer->Write(data.fScore);

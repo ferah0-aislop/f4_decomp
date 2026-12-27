@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140a67050
 namespace f4m_140a67050 {
@@ -112,9 +113,7 @@ bool FUN_140a67130(LockedFlagReader_118_110* reader)
 // @f4 0x140a671b0
 namespace f4m_140a671b0 {
 // The engine's string handle, as stored in a queued notification.  src: PDB 1.10.155
-struct BSFixedString {
-    const char* data;
-};
+
 
 // Tests whether one HUD notification is a quest notification.  src: PDB 1.10.155
 bool FUN_140ae29a0(const BSFixedString* text);

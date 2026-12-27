@@ -1,6 +1,8 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSFixedString.h"
 
 extern const void* const DAT_142db0ea8[];
 
@@ -10,14 +12,6 @@ public:
     void* Allocate(size_t aSize, size_t aAlignment);
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-
-    const char* pData;
-};
 
 struct ExtraDataList;
 

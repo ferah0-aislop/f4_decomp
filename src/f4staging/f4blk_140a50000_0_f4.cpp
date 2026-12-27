@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140a50000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a50ac0
 namespace f4m_140a50ac0 {
@@ -24,13 +26,7 @@ public:
 };
 
 // src: PC_PDB_2019
-class BSFixedString {
-public:
-    // src: PC_PDB_2019
-    BSFixedString(const BSFixedString& other);
 
-    uint64_t unk00;
-};
 
 // src: PC_PDB_2019
 class HUDModeType {

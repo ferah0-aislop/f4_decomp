@@ -8,6 +8,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cfb010
 namespace f4m_141cfb010 {
@@ -860,13 +861,6 @@ public:
     }
 };
 
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const void* m_data;
-};
 
 class NiObjectNET : public NiObject {
 public:

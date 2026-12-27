@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1402e0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402e61a0
 namespace f4m_1402e61a0 {
@@ -93,14 +95,6 @@ template void ConcreteFormFactory<BGSArtObject, 129>::FUN_1402e6330();
 
 // @f4 0x1402e6710
 namespace f4m_1402e6710 {
-class BSFixedString
-{
-public:
-    BSFixedString(BSFixedString&& amOther);
-    ~BSFixedString();
-
-    struct BSStringPoolEntry* pData;
-};
 
 class NiNode;
 
@@ -414,11 +408,6 @@ uint32_t BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTr
 // @f4 0x1402e6910
 namespace f4m_1402e6910 {
 class NiNode;
-class BSFixedString {
-public:
-    const char* data;
-    ~BSFixedString();
-};
 
 namespace BSModelDB { struct DBTraits {}; }
 
@@ -525,11 +514,6 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<24> >::Clear(bool abDeallocat
 // @f4 0x1402e6a40
 namespace f4m_1402e6a40 {
 namespace BSModelDB { struct DBTraits; }
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
 
 namespace BSResource {
     struct EntryBase;

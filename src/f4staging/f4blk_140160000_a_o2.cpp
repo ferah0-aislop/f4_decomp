@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <atomic>
+#include "BSFixedString.h"
 
 // @f4 0x14016a050
 namespace f4m_14016a050 {
@@ -797,12 +798,6 @@ namespace f4m_14016ae90 {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
 extern const char DAT_142c5a670[];
 
-class BSFixedString
-{
-public:
-    const char* QString() const throw();
-    const char* data;
-};
 
 class BGSAnimationSequencer;
 class BGSActionData;

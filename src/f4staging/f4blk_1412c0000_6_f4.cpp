@@ -667,11 +667,6 @@ public:
 	T* pPtr;
 };
 
-class BSFixedString
-{
-public:
-	const char* pString;
-};
 
 namespace BSScript
 {

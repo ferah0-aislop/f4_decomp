@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x140650190
 namespace f4m_140650190 {
@@ -545,12 +546,6 @@ public:
     static void SetBaseColorAlphaRecurse(NiAVObject* apObject, float afAlpha);
 };
 
-class BSFixedString {
-public:
-    unsigned int QLength() const;
-
-    const char* pData;
-};
 
 class TESModel {
 public:

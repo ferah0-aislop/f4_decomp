@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140d40000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140d41170
 namespace f4m_140d41170 {
@@ -520,14 +522,6 @@ BSContainer::ForEachResult FUN_140d41c00_lambda::FUN_140d41c00(BSPointerHandle<A
 
 // @f4 0x140d41f30
 namespace f4m_140d41f30 {
-// src: PC_PDB_2019 0x141b41fe0 (QString)
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* QString() const;
-
-    const char* data;
-};
 
 // The out-of-line constructors and destructors of the array bases (see BSTArray.h).
 void FUN_141b10fd0(BSTArrayHeapAllocator* allocator);

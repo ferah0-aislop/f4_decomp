@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141d80000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "BSFixedString.h"
 
 // @f4 0x141d888d0
 namespace f4m_141d888d0 {
@@ -543,16 +545,7 @@ template void hkArray<hknpBodyCinfo, hkContainerHeapAllocator>::setSize(int n);
 // @f4 0x141d88d10
 namespace f4m_141d88d10 {
 // Private types: not yet in the shared headers.
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char* str);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& other);
 
-private:
-    const char* data;
-};
 
 class hknpCollisionFilter : public hkReferencedObject {
 public:

@@ -1,17 +1,12 @@
 // src/f4staging/f4blk_142770000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142772050
 namespace f4m_142772050 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* m_pData;
-};
 
 class BSBitReader {
 public:
@@ -332,13 +327,6 @@ void BSScript::Internal::CodeTasklet::HandleCompareEQ(BSBitReader& akArgStream)
 // @f4 0x1427724b0
 #pragma push_macro("POST_COMPARE_ERROR_1427724B0")
 namespace f4m_1427724b0 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* m_pData;
-};
 
 class BSBitReader {
 public:
@@ -584,13 +572,6 @@ void BSScript::Internal::CodeTasklet::HandleCompareLT(BSBitReader& akArgStream)
 // @f4 0x1427728f0
 #pragma push_macro("POST_COMPARE_ERROR_1427728F0")
 namespace f4m_1427728f0 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* m_pData;
-};
 
 class BSBitReader {
 public:
@@ -836,13 +817,6 @@ void BSScript::Internal::CodeTasklet::HandleCompareLTE(BSBitReader& akArgStream)
 // @f4 0x142772d30
 #pragma push_macro("POST_COMPARE_ERROR_142772D30")
 namespace f4m_142772d30 {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* m_pData;
-};
 
 class BSBitReader {
 public:

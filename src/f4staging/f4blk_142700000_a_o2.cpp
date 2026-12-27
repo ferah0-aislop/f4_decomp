@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142700000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -136,12 +137,7 @@ public:
 };
 
 // A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
 
-    const char* data;
-};
 
 // The end mark of a hash map's chains.  src: reasoned (.data)
 extern uint32_t DAT_1438bd980;
@@ -800,12 +796,6 @@ namespace f4m_14270ab90 {
 
 extern "C" char DAT_14307b7b0[];
 
-class BSFixedString {
-public:
-    void* m_data;
-    BSFixedString() throw();
-    ~BSFixedString() throw();
-};
 
 namespace BSScript {
     class ICachedErrorMessage;

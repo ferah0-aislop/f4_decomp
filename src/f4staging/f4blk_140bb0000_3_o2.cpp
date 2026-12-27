@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x140bb3040
 namespace f4m_140bb3040 {
@@ -730,9 +731,7 @@ class Mod;
 }
 
 // src: modding community
-class BSFixedString {
-    const char* data;
-};
+
 
 // src: PC_PDB_2019, dynamic array iterator
 template <class T>
@@ -867,9 +866,6 @@ namespace BSContainer {
     enum ForEachResult { Stop, Continue };
 }
 
-class BSFixedString {
-    const char* data;
-};
 
 namespace BGSMod { namespace Attachment { class Mod; } }
 

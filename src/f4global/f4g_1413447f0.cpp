@@ -1,21 +1,15 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 extern BSFixedString DAT_145adcf68; // sNoneC
 

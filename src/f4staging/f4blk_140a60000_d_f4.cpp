@@ -1,21 +1,16 @@
 // src/f4staging/f4blk_140a60000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a6d510
 namespace f4m_140a6d510 {
-// BSFixedString: a pooled engine string, one pointer wide (the game's own destructor is called).
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	const char* m_data;
-};
 
 void FUN_141b427e0(void* a_string);
 
@@ -171,35 +166,9 @@ class BSTValueRequestEvent;
 template <class Event>
 struct BSTValueEventValue;
 // A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return FUN_141b41ed0(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& FUN_141b41ed0(const BSFixedString& other);
-
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { FUN_141b42770(other); }
-    ~BSFixedStringCS() { FUN_141b427e0(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return FUN_141b42850(other); }
 
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& FUN_141b42850(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void FUN_141b42770(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void FUN_141b427e0();
-
-    void* data;
-};
 
 namespace nsHUDTypes {
 // The value of HUDObjectiveDisplayEvent: a string and 8 bytes of plain data.  src: modding community (Buffout 4 PDB,
@@ -307,22 +276,10 @@ void FUN_141b10fc0(void* arrayBase);
 void FUN_141b11250(void* arrayAllocator);
 
 // A reference-counted string the game keeps in a fixed-string cache.
-class BSFixedString
-{
-public:
-    ~BSFixedString();
 
-    void* pData;                    // 0x00
-};
 
 // A fixed string whose text carries its code page in a tag.
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
 
-    void* pData;                    // 0x00
-};
 
 // The experience change a notification may carry.
 struct XPChangeData

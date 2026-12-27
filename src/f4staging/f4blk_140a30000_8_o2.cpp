@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140a30000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a38050
 namespace f4m_140a38050 {
@@ -389,11 +391,6 @@ Object* FUN_140a38680(Object* apThis)
 namespace f4m_140a38940 {
 // src: PC_PDB_2019 0x140a38940
 
-class BSFixedStringCS
-{
-public:
-	void* pData;
-};
 
 namespace nsHUDMarkerData
 {

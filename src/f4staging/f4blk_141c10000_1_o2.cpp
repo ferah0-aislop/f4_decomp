@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141c10000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <cstdint>
 #include <float.h>
+#include "BSFixedString.h"
 
 // @f4 0x141c11060
 namespace f4m_141c11060 {
@@ -550,12 +552,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& hash, uint64_t value, unsigned int seed);
 }
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* data;
-};
 
 class NiControllerSequence;
 struct BSTScatterTableDefaultKVStorage;
@@ -563,7 +559,7 @@ template <class Key> struct BSTScatterTableDefaultHashPolicy;
 template <> struct BSTScatterTableDefaultHashPolicy<BSFixedString> {
     static size_t Hash(const BSFixedString& key) {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.data), 0);
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pData), 0);
         return hash;
     }
 };

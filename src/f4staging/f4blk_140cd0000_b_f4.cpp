@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140cd0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140cdb990
 namespace f4m_140cdb990 {
@@ -55,13 +57,7 @@ extern uint32_t DAT_1437898b0;
 extern uint32_t DAT_1436cdad4;
 
 // A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
+
 // The save game's form ID maps.  src: PC_PDB_2019 (class name); size src: reasoned
 class BGSSaveLoadFormIDMap {
 public:

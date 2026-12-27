@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141c90000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <atomic>
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x141c9e190
 namespace f4m_141c9e190 {
@@ -899,7 +901,7 @@ void FUN_141c9ef00(void* apArg1)
 namespace f4m_141c9ef30 {
 // src: RTTI identifies BSResource::EntryDB<BSMaterialDB::DBTraits>; BSFixedString destructor is in official symbols.
 // Reference: FNV hkfreelistallocator.cpp reverse destruction. This is a sparse ABI view; large tail offsets are measured from the target, not filler arrays.
-class BSFixedString {void* value;public:~BSFixedString();};
+
 struct StringEntry {BSFixedString name;unsigned __int64 field8;};
 struct Pool;
 struct Drain {void FUN_141c9e190(Pool**);};

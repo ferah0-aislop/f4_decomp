@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141610000_6_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1416161c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,15 +28,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;    // 0x00
-};
 
 // src: PC_PDB_2019 (BSTScatterTable: the kernel's counts, sentinel and entry block)
 class BSTScatterTableKernelData
@@ -135,13 +128,7 @@ namespace BSStringPool {
 }
 
 // The engine's interned string handle (the kit header does not declare its destructor yet).  src: PC_PDB_2019 (layout)
-class BSFixedString
-{
-public:
-	~BSFixedString();
 
-	BSStringPool::Entry* pData;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

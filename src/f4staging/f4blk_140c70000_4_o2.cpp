@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c70000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -11,6 +12,7 @@
 #include <new>
 #include <stdlib.h>
 #include <utility>
+#include "BSFixedString.h"
 
 // @f4 0x140c74070
 namespace f4m_140c74070 {
@@ -833,14 +835,7 @@ void* FUN_140c74ae0(Obj* self) { return self->m_value; }
 #pragma push_macro("RESERVED_VIRTUAL")
 namespace f4m_140c74c00 {
 // src: PC_PDB_2019 for symbol names, with reasoned names for the partial layouts.
-class BSFixedString {
-public:
-    explicit BSFixedString(const char* text) throw();
-    ~BSFixedString() throw();
 
-private:
-    const char* text;
-};
 
 class NiObjectNET {};
 class NiAVObject : public NiObjectNET {};

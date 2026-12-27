@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140a60000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiObject.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x140a6d020
 namespace f4m_140a6d020 {
@@ -335,10 +337,7 @@ extern "C" void FUN_140a759e0(void* pSinkArray, void* pSink);
 extern "C" void FUN_140a70470(void* pSelf);
 
 // Ownership-checked string; only its destructor is needed here.  src: reasoned name
-class BSFixedString {
-public:
-    ~BSFixedString();
-};
+
 
 // The value event source: the vtable, the name string and the "name set" flag.
 // src: RTTI (BSTValueEventSource<HUDQuestVaultBoySwfName>)

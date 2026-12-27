@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142750000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <cstring>
+#include "BSFixedString.h"
 
 // @f4 0x14275e6b0
 namespace f4m_14275e6b0 {
@@ -369,13 +371,6 @@ struct MemoryContextScope {
 
 int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...);
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* data;
-};
 
 namespace BSStorageDefs {
 enum ErrorCode {
@@ -609,14 +604,7 @@ BSContainer::ForEachResult ArraySaveFunctor::FUN_14275e940(const BSTSmartPointer
 // @f4 0x14275ee90
 namespace f4m_14275ee90 {
 // src: PC_PDB_2019 0x14275ee90
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString&);
-    const char* QString() const;
-    const char* text;
-};
+
 namespace BSScript {
 class ICachedErrorMessage {
 public:

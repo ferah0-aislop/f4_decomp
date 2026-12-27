@@ -17,6 +17,7 @@
 #include "IKeywordFormBase.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140afb3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -49,7 +50,6 @@ enum UI_MESSAGE_RESULTS {};
 
 void* operator new(size_t auiSize);
 
-class BSFixedString { public: BSStringPool::Entry* pData; };
 
 namespace Scaleform
 {

@@ -1,14 +1,8 @@
 #pragma warning(disable: 4291)
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
-struct BSFixedString {
-    BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-    uint32_t length;
-};
 
 struct BSFixedStringStorage {
     uint64_t unk00;

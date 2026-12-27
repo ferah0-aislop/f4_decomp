@@ -2,15 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140eb71f0
 namespace f4m_140eb71f0 {
 extern float DAT_143758d90;
 
-struct BSFixedString
-{
-    uint8_t data[0x10];
-};
 
 struct UI
 {

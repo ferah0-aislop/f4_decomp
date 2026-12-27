@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142100000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 
@@ -256,13 +257,7 @@ public:
 }  // namespace Scaleform
 
 // The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
+
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
 class SWFToCodeFunctionHandler : public Scaleform::GFx::FunctionHandler {

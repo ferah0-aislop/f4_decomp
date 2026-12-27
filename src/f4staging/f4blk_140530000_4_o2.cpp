@@ -909,13 +909,6 @@ public:
 
 extern ConsoleLog* DAT_1458e0ae0;  // the console log singleton
 
-// src: modding community (BSFixedString: a pointer to a pooled string entry)
-class BSFixedString {
-public:
-    const char* FUN_141b41fe0() const;  // c_str: the entry's text, or null when empty
-
-    void* data;
-};
 
 // src: reasoned name. An entry with an enabled flag at +0x4c and a name at +0x208, listed on the console.
 class NamedToggleEntry {
@@ -932,7 +925,7 @@ public:
 void NamedToggleEntry::FUN_140534c80() const
 {
     bool isEnabled = enabled;
-    const char* text = name.FUN_141b41fe0();
+    const char* text = name.QString();
     DAT_1458e0ae0->FUN_141262e90("   %s %s", text, isEnabled ? ": ENABLED" : "");
 }
 }   // namespace f4m_140534c80

@@ -1,22 +1,15 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 namespace BSStringPool
 {
     class Entry;
 }
 
-// BSFixedString.h declares no members yet; this copy adds the constructor and destructor used here.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // The game's global delete frees through the memory manager.
 inline void operator delete(void* apMemory)

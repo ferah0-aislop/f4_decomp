@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140810000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include <emmintrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1408160a0
 namespace f4m_1408160a0 {
@@ -453,11 +455,6 @@ void* FUN_140816ae0(void* apArg1)
 
 // @f4 0x140816b40
 namespace f4m_140816b40 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString&);
-    void* data;
-};
 
 // Four aligned rows. The last component is forced to 1, then the source row overwrites it.
 // src: reasoned from the movaps copy and the 1.0f store.
@@ -492,16 +489,6 @@ KeyedTransform::KeyedTransform(const KeyedTransform& other)
 
 // @f4 0x140816ba0
 namespace f4m_140816ba0 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
 
 class NiMatrix3
 {

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140bc0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bcb190
 namespace f4m_140bcb190 {
@@ -510,11 +512,6 @@ public:
 };
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-class BSFixedStringCS {
-public:
-  ~BSFixedStringCS();
-  const char *pData;
-};
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   void clear() {

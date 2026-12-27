@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141170000_f_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14117fb80
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,14 +25,6 @@ inline MemoryManager& GetMemoryManager()
 
 int BSsprintf(char* apBuffer, uint64_t auiSize, const char* apFormat, ...);
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    BSFixedString& operator=(BSFixedString&& arString);
-
-    void* pData;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

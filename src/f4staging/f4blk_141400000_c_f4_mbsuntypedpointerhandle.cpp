@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141400000_c_f4_mbsuntypedpointerhandle.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -14,6 +15,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14140ca00
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -29,17 +31,6 @@ inline void operator delete(void* apPtr)
 // src: PC_PDB_2019 0x14140ca00 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& aRhs);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& aRhs);
-
-    void* pData;
-};
 
 // src: PDB 1.10.155 (base, IncRefCount, DecRefCount, QRefCount, IsHandleValid, QHandleEntryIndex, ClearHandleEntryIndex and
 // SetHandleEntryIndex; a private stand-in because the shared header declares no QRefCount)

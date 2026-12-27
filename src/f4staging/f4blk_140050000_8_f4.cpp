@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140050000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400583d0
 namespace f4m_1400583d0 {
@@ -27,14 +29,6 @@ struct hkRefPtr_hknpLinearSurfaceVelocity
     uint64_t unk00;   // 00
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString(BSFixedString const&);
-    ~BSFixedString();
-
-    uint8_t data[0x8];
-};
 
 struct hkVector4f
 {
@@ -111,11 +105,7 @@ struct BSTDerivedCreator {
 void FUN_141b41ca0(void* string);
 
 // A string kept once in the engine's string table.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSFixedString {
-    BSFixedString() { FUN_141b41ca0(this); }
 
-    const char* data;
-};
 
 // An action run when an object is set up.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class InitActionI {

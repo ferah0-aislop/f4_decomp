@@ -1,6 +1,7 @@
 // src: PC_PDB_2019 0x1427749d0
 #include "f4_common.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 extern const void* const DAT_1430811b8[];
 extern const void* const DAT_143081548[];
@@ -11,7 +12,6 @@ extern uint32_t DAT_1438cce00;
 
 class BSBitReader;
 class ScrapHeap;
-struct BSFixedString { void* pData; };
 void FUN_141b41ca0(BSFixedString*);
 void FUN_141b41e60(BSFixedString*);
 ScrapHeap* FUN_141b0e470(char*);

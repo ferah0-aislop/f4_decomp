@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141400000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSFixedString.h"
 
 // @f4 0x141408030
 namespace f4m_141408030 {
@@ -104,14 +106,6 @@ float mem_ObjectReference_GetTransmitterDistance(BSScript::IVirtualMachine* vm, 
 namespace f4m_1414081d0 {
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -461,13 +455,6 @@ bool HasKeywordsImpl(const RefrOrInventoryObj& aRefrToTest, const KeywordArena& 
 
 // @f4 0x1414085f0
 namespace f4m_1414085f0 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 class TESObjectREFR;
 class BGSKeyword;
@@ -681,13 +668,6 @@ bool mem_ObjectReference_HasKeyword(BSScript::IVirtualMachine* apVM, unsigned in
 
 // @f4 0x141408740
 namespace f4m_141408740 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace GameScript
 {
@@ -867,14 +847,6 @@ bool mem_ObjectReference_HasKeywordInFormList(BSScript::IVirtualMachine* apVM, u
 namespace f4m_1414088c0 {
 class NiAVObject;
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 class BSUtilities
 {
@@ -1148,15 +1120,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141b41ca0
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
 
-private:
-    const void* entry;
-};
 
 namespace BSScript
 {

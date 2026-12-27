@@ -1,17 +1,12 @@
 // src/f4staging/f4blk_140b70000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <memory>
+#include "BSFixedString.h"
 
 // @f4 0x140b7f980
 namespace f4m_140b7f980 {
-class BSFixedString {
-public:
-    BSFixedString& operator=(const BSFixedString& other);
-
-private:
-    const char* entry;
-};
 
 enum UI_MESSAGE_TYPE { kShow = 1, kHide = 3, kUserEvent = 6 };
 enum MEM_CONTEXT { kUIContext = 0x42 };

@@ -1,23 +1,19 @@
 // src/f4staging/f4blk_1426f0000_7_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1426f74e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_1426f74e0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    static const BSFixedString& QEmptyString();
-    void* pData;
-};
 
 namespace BSContainer {
     enum ForEachResult { kStop = 0, kContinue = 1 };
@@ -237,11 +233,6 @@ namespace BSStringPool {
 class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -343,12 +334,6 @@ namespace f4m_1426f7e90 {
 // src: PC_PDB_2019 0x1426f7e90
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arSource);
-
-    void* pData;
-};
 
 template <class T>
 class BSTArrayConstIterator {

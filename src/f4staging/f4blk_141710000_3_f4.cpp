@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141710000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -11,11 +12,7 @@
 // @f4 0x141713780
 namespace f4m_141713780 {
 // src: PC_PDB_2019 0x141713780
-// A BSFixedString owns a string-table entry released by the engine's destructor.
-class BSFixedString {
-public:
-    ~BSFixedString();
-};
+
 
 // Havok reference-counted objects keep a 16-bit count and a 16-bit flag word together.
 class hkbAnimationBindingWithTriggers {

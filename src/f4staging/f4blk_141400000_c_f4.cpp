@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141400000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -9,6 +10,7 @@
 #include <stdlib.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14140c540
 namespace f4m_14140c540 {
@@ -31,16 +33,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-    const char* QString() const;
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (NiRefObject)
 class NiRefObject
@@ -422,15 +414,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetContainerReferenceHandle() const;
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -541,12 +524,6 @@ bool IsWorkshopActi(const TESObjectREFR& arRef);
 void RecalculateResources(TESObjectREFR& arRef);
 }
 
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* data;
-};
 
 namespace BSScript {
 
@@ -619,14 +596,6 @@ namespace BSStringPool
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BSIntrusiveRefCounted
 {

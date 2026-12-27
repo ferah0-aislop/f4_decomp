@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x140e3b010
 namespace f4m_140e3b010 {
@@ -1156,10 +1157,7 @@ struct BSPointerHandle
 };
 
 // An interned string; the pointer is the string pool entry.
-struct BSFixedString
-{
-	const void* pData;
-};
+
 
 // The virtual functions of Actor this code reaches.
 struct ActorVtbl

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141420000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1414203e0
 namespace f4m_1414203e0 {
@@ -112,11 +114,6 @@ void* FUN_141b13f70(ScrapHeap* heap, size_t size, uint32_t alignment);
 // std::_Func_impl<lambda, BSTThreadScrapSTLAllocator<void>, void, ExtraDataList&> vtable
 extern const void* DAT_142db0ea8[];
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    const char* data;
-};
 
 // Values captured by the extra-data callback lambda.
 struct ExtraDataCapture {

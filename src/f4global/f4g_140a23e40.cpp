@@ -1,19 +1,9 @@
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
+#include "BSFixedString.h"
 
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS() throw();
-    BSFixedStringCS(const BSFixedStringCS&) throw();
-    BSFixedStringCS(const char*) throw();
-    ~BSFixedStringCS() throw();
-    BSFixedStringCS& operator=(const BSFixedStringCS&) throw();
-    const char* QString() const throw();
-
-    void* data;
-};
 
 inline void* operator new(size_t, void* p) throw() { return p; }
 
@@ -191,7 +181,7 @@ void HUDCrosshair::UpdateReticleState() throw()
         }
     }
 
-    if (CurrentReticleState.data != requestedState.data)
+    if (CurrentReticleState.pData != requestedState.pData)
     {
         CurrentReticleState = requestedState;
         const char* currentState = CurrentReticleState.QString();

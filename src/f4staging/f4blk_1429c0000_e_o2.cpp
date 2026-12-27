@@ -946,14 +946,6 @@ void FUN_1429ce960()
 namespace f4m_1429ce970 {
 class NiTexture;
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* m_data;
-};
 
 
 namespace BSGraphics

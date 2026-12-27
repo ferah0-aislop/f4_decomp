@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1409c0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -9,6 +10,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1409c60c0
 namespace f4m_1409c60c0 {
@@ -666,7 +668,6 @@ class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
 struct BSStringPool { struct Entry; };
-class BSFixedString { public: BSStringPool::Entry* pData; };
 class NiObjectNET : public NiObject {
 public:
     BSFixedString name;   // field names inferred
@@ -756,13 +757,6 @@ public:
 class NiNode : public NiAVObject {
 };
 
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSConnectPoint {
 NiNode* FindOrCreateNode(NiNode* apParent, const BSFixedString& arName, const char* apPrefix, NiNode* apSource,

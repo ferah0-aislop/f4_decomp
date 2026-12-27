@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141290000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x141293010
 namespace f4m_141293010 {
@@ -517,12 +519,7 @@ void FUN_141293740(void* apArg1)
 // @f4 0x141293850
 namespace f4m_141293850 {
 // Fixed string element stored in the array.  src: reasoned name
-class BSFixedString {
-public:
-    ~BSFixedString();
 
-    void* data;
-};
 
 // Heap array of fixed strings.  src: reasoned name
 struct FixedStringArray {

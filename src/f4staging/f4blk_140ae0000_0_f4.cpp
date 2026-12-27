@@ -1,22 +1,15 @@
 // src/f4staging/f4blk_140ae0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <type_traits>
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140ae0100
 namespace f4m_140ae0100 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString();
-    const char* QString() const;
-
-private:
-    const char* data;
-};
 
 namespace Scaleform {
 namespace GFx {
@@ -172,13 +165,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return DAT_1438cc980;
 }
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 template <class T>
 class BSTOptional
@@ -320,13 +306,6 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& a_other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 template <class T>
 class BSTOptional {

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141380000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x1413870f0
 namespace f4m_1413870f0 {
@@ -186,15 +188,6 @@ public:
     uint8_t GetPerkRank(const BGSPerk* perk);
 };
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-private:
-    const char* text;
-};
 
 namespace BSScript {
 
@@ -427,14 +420,6 @@ namespace f4m_141387600 {
 class BGSKeyword;
 class MagicItem;
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    void* pData;
-};
 
 namespace BSScript
 {
@@ -570,15 +555,6 @@ bool FUN_141387600(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Act
 
 // @f4 0x1413876a0
 namespace f4m_1413876a0 {
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (TESFullName)
 class TESFullName
@@ -776,14 +752,6 @@ public:
     bool HasSpell(SpellItem* apSpell);
 };
 
-// src: PC_PDB_2019 BSFixedString
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* pData;
-};
 
 namespace BSScript
 {

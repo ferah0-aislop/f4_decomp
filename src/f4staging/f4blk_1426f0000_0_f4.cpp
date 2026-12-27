@@ -1,19 +1,16 @@
 // src/f4staging/f4blk_1426f0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x1426f0960
 namespace f4m_1426f0960 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void* pData;
-};
 
 void* FUN_1412e9d00(void* apPointer, uint32_t auiFlags);
 void* FUN_1426f2390(void* apPointer, uint32_t auiFlags);
@@ -343,12 +340,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 namespace BSScript {
     class Object {

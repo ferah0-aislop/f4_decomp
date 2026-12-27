@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140b10000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -14,10 +15,6 @@ public:
     static const char* GetFullName(const TESForm* form) throw();
 };
 
-class BSFixedStringCS {
-public:
-    const char* QString() const throw();
-};
 
 namespace Scaleform {
 namespace GFx {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1412a0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
@@ -11,6 +12,7 @@
 #include <stdlib.h>
 #include <type_traits>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412aa5e0
 namespace f4m_1412aa5e0 {
@@ -23,14 +25,7 @@ namespace BSStringPool
 }
 
 // src: PC_PDB_2019 0x141b41d40, 0x141b41e60; src: PDB 1.10.155 (member)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;
-};
 
 extern unsigned int DAT_145adc2d8;  // blockPipboy's guard bit
 extern BSFixedString DAT_145adc2d0;  // blockPipboy (src: PDB 1.10.155)

@@ -1,21 +1,14 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 namespace BSStringPool
 {
     class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* name);
-    ~BSFixedString();
-    const char* QString() const;
-    BSStringPool::Entry* pData;
-};
 
 bool operator!=(const BSFixedString& lhs, const char* rhs);
 

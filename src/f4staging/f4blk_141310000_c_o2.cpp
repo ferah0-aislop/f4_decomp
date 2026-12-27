@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141310000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14131c310
 namespace f4m_14131c310 {
@@ -150,13 +152,6 @@ extern void FUN_141b0f2e0(void* a_manager, void* a_memory, bool a_flag);
 extern void FUN_141b10d00(void* a_base);
 extern void FUN_141b10fc0(void* a_base);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-private:
-    void* m_data;
-};
 
 class NamedEntryList1426ff320 {
 public:
@@ -355,11 +350,6 @@ extern void FUN_1426ff320(void* self) throw();
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable.  src: RTTI
 extern const void* DAT_142c49db8[];
 
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 class BSScrapArrayAllocator {
 public:

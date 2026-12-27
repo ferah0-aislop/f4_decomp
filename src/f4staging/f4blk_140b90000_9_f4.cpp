@@ -1,19 +1,14 @@
 // src/f4staging/f4blk_140b90000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140b99a10
 namespace f4m_140b99a10 {
 struct GFxValue;
 
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 struct LocalString;
 void FUN_141b42770(LocalString* self, const LocalString* other);
@@ -146,13 +141,13 @@ struct ValueMap {
     template <class T>
     bool Lookup(const BSFixedString& key, T*& value) const {
         uint32_t hash;
-        FUN_141b10830(&hash, key.data, 0);
+        FUN_141b10830(&hash, key.pData, 0);
         ValueEntry* result = 0;
         if (entries) {
             ValueEntry* e = &entries[(size_t)hash & (capacity - 1)];
             if (e && e->next) {
                 do {
-                    if (e->key == key.data) {
+                    if (e->key == key.pData) {
                         result = e;
                         break;
                     }

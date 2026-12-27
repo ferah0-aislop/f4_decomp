@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140540000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140549340
 namespace f4m_140549340 {
@@ -175,14 +177,6 @@ template std::basic_stringstream<char, std::char_traits<char>, std::allocator<ch
 
 // @f4 0x140549970
 namespace f4m_140549970 {
-class BSFixedString {
-    const char* text;
-public:
-    BSFixedString();
-    BSFixedString(const char*);
-    BSFixedString& operator=(BSFixedString&&);
-    ~BSFixedString();
-};
 namespace BSScript { class IVirtualMachine { public: void* methods; volatile long references; }; }
 struct VMReference {
     BSScript::IVirtualMachine* ptr;

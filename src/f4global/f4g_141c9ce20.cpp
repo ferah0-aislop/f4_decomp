@@ -2,6 +2,7 @@
 #include <intrin.h>
 #include "BSNonReentrantSpinLock.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // Windows API
 extern char DAT_1437892a8[];   // the cache's empty-slot marker object
@@ -10,11 +11,6 @@ extern char DAT_1437892a8[];   // the cache's empty-slot marker object
 
 namespace BSStringPool { class Entry; }
 
-// BSFixedString.h is layout only (members not declared yet, Q5 flag-only): private copy.
-class BSFixedString {
-public:
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 template <class T>
 class BSTAtomicValue {

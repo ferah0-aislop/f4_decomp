@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include <utility>
+#include "BSFixedString.h"
 
 // @f4 0x141b7d350
 namespace f4m_141b7d350 {
@@ -264,10 +265,6 @@ namespace BSResource {
 
 // @f4 0x141b7d750
 namespace f4m_141b7d750 {
-class BSFixedString {
-public:
-    const char* QString() const;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount>

@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_1405b0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405b2250
 namespace f4m_1405b2250 {
@@ -197,15 +199,7 @@ namespace BSStringPool
 }
 
 // src: PDB 1.10.155 (members, the constructor from a string, the destructor and its parameter); a private
-// stand-in because the shared BSFixedString header declares no members
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
 
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, the assignment and its parameter)
 template <class TObject>

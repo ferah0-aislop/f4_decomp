@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140c30000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x140c38370
@@ -11,15 +13,6 @@ extern uint64_t DAT_145a698f0;
 extern uint64_t DAT_145a698f8;
 extern uint64_t DAT_145a69928;
 
-class BSFixedStringCS {
-public:
-    const char* data;
-
-    BSFixedStringCS(const char* text);
-    BSFixedStringCS(const BSFixedStringCS& other);
-    ~BSFixedStringCS();
-    BSFixedStringCS& operator=(const BSFixedStringCS& other);
-};
 
 struct BSString;
 struct TESQuest;
@@ -126,7 +119,7 @@ struct PipboyStringValue : PipboyValueBase {
     BSFixedStringCS value;
 
     void SetValue(BSFixedStringCS newValue) {
-        if (value.data != newValue.data) {
+        if (value.pData != newValue.pData) {
             value = newValue;
             NotifyChanged();
         }
@@ -208,10 +201,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed);
 }
 
-class BSFixedString {
-public:
-    const char* data;
-};
 
 class BSFixedStringCS {
 public:
@@ -302,14 +291,14 @@ public:
 
     Entry* Find(const Key& key) const {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.data), 0);
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pData), 0);
         Entry* entry = entries ? &entries[hash & (capacity - 1)] : 0;
         if (!entry || !entry->next) {
             return 0;
         }
         Entry* found = 0;
         do {
-            if (entry->key.data == key.data) {
+            if (entry->key.pData == key.pData) {
                 found = entry;
                 break;
             }

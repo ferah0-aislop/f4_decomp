@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140df0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x140dfc260
 namespace f4m_140dfc260 {
@@ -976,14 +978,6 @@ public:
   unsigned int uiIndex;
 };
 
-class BSFixedString {
-  const char *data;
-public:
-  BSFixedString(const char *) throw();
-  ~BSFixedString() throw();
-  unsigned int QLength() const throw();
-  const char *QString() const throw();
-};
 
 class NiObject {
 public:
@@ -1124,14 +1118,6 @@ public:
   unsigned int uiIndex;
 };
 
-class BSFixedString {
-  const char *data;
-public:
-  BSFixedString(const char *) throw();
-  ~BSFixedString() throw();
-  unsigned int QLength() const throw();
-  const char *QString() const throw();
-};
 
 class NiObject {
 public:

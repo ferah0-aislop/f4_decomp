@@ -2,6 +2,7 @@
 // and value)
 // src: PDB 1.10.155 (class, member, method and template names, layouts and template arguments of the stand-in types;
 // the parameter names auiCharValue, auiDestOffset, apSrcStart, auiElemCount and auiLen)
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include <wchar.h>
 #include <string.h>
@@ -332,14 +333,7 @@ bool BSStreamParser<T>::GetToken(BSStringT<T, -1, DynamicMemoryManagementPol>& a
 }
 
 // src: PDB 1.10.155 (class, member, constructor and destructor)
-class BSFixedStringWCS
-{
-public:
-    BSFixedStringWCS(const wchar_t* apString);
-    ~BSFixedStringWCS();
 
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (class, AddTranslation)
 class BSTranslator

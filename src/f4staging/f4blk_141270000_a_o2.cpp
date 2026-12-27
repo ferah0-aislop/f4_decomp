@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <type_traits>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x14127a000
 namespace f4m_14127a000 {
@@ -791,11 +792,7 @@ class TESImageSpaceModifier;
 
 
 // src: PC_PDB_2019 0x141b41d40
-class BSFixedString {
-public:
-private:
-    const void* data;
-};
+
 
 // src: PC_PDB_2019 0x140ae59b0
 enum UI_DEPTH_PRIORITY {

@@ -1,22 +1,14 @@
 // src/f4staging/f4blk_140d30000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x140d37830
 namespace f4m_140d37830 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char *apString);
-    ~BSFixedString();
-    BSFixedString &operator=(BSFixedString &&aRhs);
-
-    void *pData;
-};
 
 extern void DAT_140d4ce70();
 extern void DAT_140c8d100();
@@ -146,13 +138,6 @@ static inline void* HeapAllocate(size_t size, uint32_t alignment, bool aligned)
     return DAT_1438cc980.Allocate(size, alignment, aligned);
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    void* data;
-};
 
 struct Flags64 { void Set(uint64_t m) { bits |= m; } uint64_t bits; };
 struct SceneObj

@@ -6,6 +6,7 @@
 #include <new>
 #include <type_traits>
 #include "TESForm.h"
+#include "BSFixedString.h"
 
 // @f4 0x14053f000
 namespace f4m_14053f000 {
@@ -1084,14 +1085,6 @@ enum ForEachResult
 };
 }
 
-// src: PC_PDB_2019 (BSFixedString: the pooled string entry)
-class BSFixedString
-{
-public:
-    const char* QString() const;   // 0x141b41fe0
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (NiBinaryStream)
 class NiBinaryStream
@@ -1330,13 +1323,7 @@ public:
 };
 
 // A string from the global string pool.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSFixedString {
-public:
-    // BSFixedString::QString  // src: modding community (Buffout 4 PDB)
-    const char* FUN_141b41fe0();
 
-    const char* data;
-};
 
 // The console's log.  src: modding community (Buffout 4 PDB, name)
 class ConsoleLog {
@@ -1373,7 +1360,7 @@ struct PrintNames {
     BSContainer::ForEachResult operator()(uint64_t& key, BSFixedString& name)
     {
         uint64_t id = key;
-        DAT_1458e0ae0->FUN_141262e90("%08X%08X - '%s'", uint32_t(id >> 32), uint32_t(id), name.FUN_141b41fe0());
+        DAT_1458e0ae0->FUN_141262e90("%08X%08X - '%s'", uint32_t(id >> 32), uint32_t(id), name.QString());
         return BSContainer::kContinue;
     }
 };

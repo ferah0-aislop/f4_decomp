@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x14128c410
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -145,10 +146,6 @@ public:
   NiCamera *camera;
 };
 
-class BSFixedString {
-public:
-  const char *data;
-};
 
 struct LoadedInventoryModel {
   void *spItemBase;

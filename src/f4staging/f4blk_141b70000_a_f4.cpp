@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141b70000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
 #include <cstring>
@@ -7,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x141b7a0c0
 namespace f4m_141b7a0c0 {
@@ -397,14 +399,6 @@ BSEventNotifyControl Index::ProcessEvent(const RegisteredEvent& arEvent, BSTEven
 // @f4 0x141b7a7b0
 namespace f4m_141b7a7b0 {
 class BSStringPool {public:class Entry;};
-class BSFixedString
-{
-public:
- BSFixedString();
- ~BSFixedString();
- BSFixedString& operator=(const char*);
- BSStringPool::Entry* pData;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Policy=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer
 {

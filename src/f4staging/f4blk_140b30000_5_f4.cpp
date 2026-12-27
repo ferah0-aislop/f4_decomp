@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140b30000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "Setting.h"
 #include <memory>
+#include "BSFixedString.h"
 
 // @f4 0x140b350c0
 namespace f4m_140b350c0 {
@@ -613,11 +615,7 @@ namespace Scaleform
 }
 
 // src: PC_PDB_2019
-class BSFixedStringCS
-{
-public:
-    void* pData;   // 00 BSStringPool::Entry*
-};
+
 
 class UsesBSGFXFunctionHandler;
 

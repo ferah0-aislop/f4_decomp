@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <memory>
+#include "BSFixedString.h"
 
 // @f4 0x142730b50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -36,13 +37,6 @@ public:
     }
 };
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    const char* pString;
-};
 
 class BSIntrusiveRefCounted
 {

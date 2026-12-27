@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x14019e090
 namespace f4m_14019e090 {
@@ -643,7 +644,6 @@ void FUN_14019ec60(Owner* owner, uint32_t index, uint32_t count, void* a4, void*
 // @f4 0x14019ecf0
 namespace f4m_14019ecf0 {
 class ScrapHeap;
-class BSFixedString { const void* entry; };
 struct SubgraphIdentifier { size_t identifier; };
 struct BGSBehaviorRootData;
 extern void FUN_140431bf0(BGSBehaviorRootData*, const BSFixedString&, const BSFixedString&,

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141640000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x141642590
 namespace f4m_141642590 {
@@ -121,14 +123,6 @@ BSTArray<BShkbAnimationGraph::PushedSpeedContourInfo, BSTSmallArrayHeapAllocator
 
 // @f4 0x141642640
 namespace f4m_141642640 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-private:
-    const char* entry;
-};
 
 struct SubgraphIdentifier {
     uint64_t ulIdentifier;

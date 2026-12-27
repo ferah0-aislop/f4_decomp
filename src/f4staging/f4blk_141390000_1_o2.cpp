@@ -7,6 +7,7 @@
 #include "MagicTarget.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141391000
 namespace f4m_141391000 {
@@ -1561,10 +1562,7 @@ bool FUN_141391b30(void* item)
 // @f4 0x141391b60
 namespace f4m_141391b60 {
 // A pooled string handle.
-struct BSFixedString
-{
-    const char* data;                // 0x00
-};
+
 
 // Returns the handle's text.
 const char* FUN_141b41fe0(const BSFixedString* string);

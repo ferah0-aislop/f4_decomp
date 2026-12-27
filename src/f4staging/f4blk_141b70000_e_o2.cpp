@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x141b7e0d0
 namespace f4m_141b7e0d0 {
@@ -551,13 +552,6 @@ int FUN_141b7e900(void* a, void* b, void* c)
 namespace f4m_141b7e930 {
 // src: PC_PDB_2019 0x141b7e930
 
-class BSFixedString
-{
-public:
-    const char* QString() const;
-
-    void* pData;    // 0x00
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -958,13 +952,7 @@ namespace f4m_141b7ef40 {
 // (BSResource/BSResource.cpp): tries the path under every global search path, then as given.
 
 // src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    const char* QString() const;
 
-    void* pData;   // 00 BSStringPool::Entry*
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 

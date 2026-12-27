@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141310000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -732,13 +733,6 @@ void GameScript::CustomEventHandler::DumpInformationToLogImpl(bool aIncludePersi
 
 // @f4 0x141313b80
 namespace f4m_141313b80 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string) throw();
-
-    const char* data;
-};
 
 extern const char DAT_142c4bb83[];
 

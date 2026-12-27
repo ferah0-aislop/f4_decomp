@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140b00000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <memory>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b06080
 namespace f4m_140b06080 {
@@ -75,24 +78,10 @@ public:
 }  // namespace Scaleform
 
 // The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    const char* QString() const;
-    const char* data;
-};
+
 
 // The engine's shared string that keeps case.  src: PC_PDB_2019 (class name)
-class BSFixedStringCS {
-public:
-    // src: PC_PDB_2019 (bound names)
-    BSFixedStringCS(const BSFixedStringCS& other);
-    ~BSFixedStringCS();
-    const char* QString() const;
-    const char* data;
-};
+
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {

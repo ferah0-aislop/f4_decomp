@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <string.h>
+#include "BSFixedString.h"
 
 // @f4 0x1417171b0
 namespace f4m_1417171b0 {
@@ -70,13 +71,7 @@ namespace f4m_141717270 {
 // extra behavior file registered for the subgraph, then queues the load itself.
 
 // A reference-counted engine string.  src: modding community
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41fe0
-    const char* QString() const;
 
-    void* data;  // 00
-};
 
 // The engine's dynamic array.  src: modding community
 template <class T, class Allocator>

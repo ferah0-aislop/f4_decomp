@@ -1,22 +1,16 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "BSTArray.h"
 #include "BSReadWriteLock.h"
+#include "BSFixedString.h"
 
 namespace BSStringPool
 {
 class Entry;
 }
 
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 class BGSAction;
 class TESIdleForm;

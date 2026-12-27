@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1400d0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSFixedString.h"
 
 // @f4 0x1400d3020
 namespace f4m_1400d3020 {
@@ -59,10 +61,6 @@ void DestroyScrapArrayStorage_1400d3060(ScrapArrayStorage* array)
 
 // @f4 0x1400d3290
 namespace f4m_1400d3290 {
-struct BSFixedString {
-    const char* data;
-    ~BSFixedString();
-};
 struct QueueElem_1400d3290 {
     BSFixedString name;
     uint64_t payload[2];

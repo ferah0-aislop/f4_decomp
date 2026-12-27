@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <string.h>
 #include <stdlib.h>
+#include "BSFixedString.h"
 
 // @f4 0x1412bd280
 namespace f4m_1412bd280 {
@@ -124,13 +125,6 @@ void SetPlayTime(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* apEntr
 
 // @f4 0x1412bd5a0
 namespace f4m_1412bd5a0 {
-class BSFixedString
-{
-public:
-    unsigned int QLength() const;
-    const char* QString() const;
-    const char* data;
-};
 
 namespace Scaleform
 {

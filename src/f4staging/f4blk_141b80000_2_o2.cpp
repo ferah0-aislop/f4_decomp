@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141b80000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BSFixedString.h"
 
 // @f4 0x141b82030
 namespace f4m_141b82030 {
@@ -578,13 +580,7 @@ namespace f4m_141b82a50 {
 // normalised and makes sure it ends in a separator.
 
 // src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* apString);
 
-    void* pData;   // 00 BSStringPool::Entry*
-};
 
 namespace BSResource
 {

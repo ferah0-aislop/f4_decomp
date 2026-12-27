@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140a20000_4_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSFixedString.h"
@@ -21,9 +22,7 @@ struct BGSEquipIndex
 };
 
 // src: PC_PDB_2019 0x140a24010
-class BSFixedStringCS : public BSFixedString
-{
-};
+
 
 class BSGFxObject
 {

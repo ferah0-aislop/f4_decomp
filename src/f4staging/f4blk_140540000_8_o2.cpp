@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140540000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSFixedString.h"
 
 // @f4 0x140548000
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
@@ -462,11 +464,6 @@ HashTable* FUN_1405485b0(HashTable* table, uint32_t count)
 
 // @f4 0x140548690
 namespace f4m_140548690 {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &source);
-  const char *data;
-};
 // src: reasoned — constructs a copied fixed-string name and associated pointer.
 struct NamedPointerRecord {
   BSFixedString name;

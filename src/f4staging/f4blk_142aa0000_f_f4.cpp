@@ -1,15 +1,12 @@
 // src/f4staging/f4blk_142aa0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSFixedString.h"
 
 // @f4 0x142aaf3f0
 namespace f4m_142aaf3f0 {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
@@ -50,7 +47,7 @@ void FUN_140282630(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 
@@ -84,11 +81,6 @@ int InitMovementHandlerAgentStairsHelperCreator_142aaf3f0() {
 
 // @f4 0x142aaf700
 namespace f4m_142aaf700 {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
@@ -129,7 +121,7 @@ void FUN_140282630(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 
@@ -163,11 +155,6 @@ int InitMovementPlannerAgentDirectControlCreator_142aaf700() {
 
 // @f4 0x142aaf970
 namespace f4m_142aaf970 {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
@@ -208,7 +195,7 @@ void FUN_140282630(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 
@@ -242,11 +229,6 @@ int InitMovementPlannerAgentWarpCreator_142aaf970() {
 
 // @f4 0x142aafee0
 namespace f4m_142aafee0 {
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString(const char* str);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
@@ -287,7 +269,7 @@ void FUN_140282630(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 

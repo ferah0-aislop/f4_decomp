@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142890000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -941,11 +942,6 @@ ListNode* NodeList::FUN_14289beb0(const NodeValue& value)
 
 // @f4 0x14289bf10
 namespace f4m_14289bf10 {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    void* data;
-};
 
 extern int DAT_1438cce00;
 extern MemoryManager DAT_1438cc980;

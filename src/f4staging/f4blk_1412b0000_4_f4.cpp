@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1412b0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <ctype.h>
+#include "BSFixedString.h"
 
 // @f4 0x1412b41e0
 namespace f4m_1412b41e0 {
@@ -75,14 +77,6 @@ public:
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast);
 };
 
-// src: PC_PDB_2019 (BSFixedStringCS, a case-sensitive pooled string)
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (SubtitleInfo, 32 bytes: the text at 0x8; the time left at 0x18, name assumed)
 struct SubtitleInfo
@@ -195,14 +189,6 @@ struct Unknown1412b4650Functor {
 
 class TESTopicInfo;
 
-// A case-sensitive pooled string.  src: f4decomp_symbols.json (BSFixedStringCS)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(const BSFixedStringCS& arString);
-    ~BSFixedStringCS();
-
-    const char* pData;
-};
 
 // A handle to a reference.  src: PC_PDB_2019 BSPointerHandle<TESObjectREFR> (layout)
 struct Unknown1412b4650Handle {
@@ -319,35 +305,9 @@ struct BSTValueRequestEvent;
 template <class Event>
 struct BSTValueEventValue;
 // A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return FUN_141b41ed0(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& FUN_141b41ed0(const BSFixedString& other);
-
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { FUN_141b42770(other); }
-    ~BSFixedStringCS() { FUN_141b427e0(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return FUN_141b42850(other); }
 
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& FUN_141b42850(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void FUN_141b42770(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void FUN_141b427e0();
-
-    void* data;
-};
 
 // The value of HUDSubtitleDisplayEvent: two strings.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (a
 // BSFixedStringCS, then a BSFixedStringCS)
@@ -496,35 +456,9 @@ struct BSTValueRequestEvent;
 template <class Event>
 struct BSTValueEventValue;
 // A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return FUN_141b41ed0(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& FUN_141b41ed0(const BSFixedString& other);
-
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
-class BSFixedStringCS {
-public:
-    BSFixedStringCS(BSFixedStringCS& other) { FUN_141b42770(other); }
-    ~BSFixedStringCS() { FUN_141b427e0(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return FUN_141b42850(other); }
 
-    // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& FUN_141b42850(BSFixedStringCS& other);
-
-    // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void FUN_141b42770(BSFixedStringCS& other);
-    // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
-    void FUN_141b427e0();
-
-    void* data;
-};
 
 // The value of HUDSubtitleDisplayEvent: two strings.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (a
 // BSFixedStringCS, then a BSFixedStringCS)
@@ -601,13 +535,6 @@ bool BSTValueEventSource<HUDSubtitleDisplayEvent>::SetValueIfDifferent(ValueType
 
 // @f4 0x1412b4ce0
 namespace f4m_1412b4ce0 {
-class BSFixedString {
-public:
-    const char* QString() const;
-
-private:
-    const char* data;
-};
 
 namespace Scaleform {
 namespace GFx {

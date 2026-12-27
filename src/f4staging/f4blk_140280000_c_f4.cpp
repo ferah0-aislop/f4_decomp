@@ -1,17 +1,14 @@
 // src/f4staging/f4blk_140280000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 
 // @f4 0x14028cd30
 namespace f4m_14028cd30 {
-class BSFixedString;
 class MemoryManager;
 uint8_t * FUN_14028cd30(uint8_t *self,uint8_t *a1);
-class BSFixedString {
-public:
-    char const * QString() const;
-};
 class MemoryManager {
     friend uint8_t * FUN_14028cd30(uint8_t *self,uint8_t *a1);
 public:
@@ -93,13 +90,7 @@ public:
 };
 
 // A string kept once in the global string table.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const char* apString);
-    void* pData;
-};
+
 // The base of the parts a form is built from.  src: PC_PDB_2019 (class name)
 class BaseFormComponent {
 public:

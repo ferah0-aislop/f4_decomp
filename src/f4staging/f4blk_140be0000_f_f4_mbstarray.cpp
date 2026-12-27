@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -9,6 +10,7 @@
 #include <memory>
 #include <new>
 #include "NiPointer.h"
+#include "BSFixedString.h"
 
 // @f4 0x140bef1e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -18,13 +20,6 @@ namespace f4m_140bef1e0 {
 extern "C" long _InterlockedDecrement(long volatile *value);
 extern "C" int atexit(void (*)(void));
 
-class BSFixedString {
-public:
-    BSFixedString(const char *apString);
-    ~BSFixedString();
-    BSFixedString &operator=(const BSFixedString &aRhs);
-    void *pData;
-};
 
 class SWFToCodeFunctionHandler {
     unsigned refs;
