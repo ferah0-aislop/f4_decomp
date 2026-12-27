@@ -3,7 +3,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "NiPointer.h"
 
 // @f4 0x1427d4020
 namespace f4m_1427d4020 {

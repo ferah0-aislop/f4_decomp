@@ -5,7 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "havok_base.h"
-#include "NiPointer.h"
 
 // @f4 0x141d850a0
 namespace f4m_141d850a0 {

@@ -701,7 +701,7 @@ public:
     bool CanUseWeapon(const BGSObjectInstanceT<TESObjectWEAP>& weapon, bool checkAmmo) const;
 };
 
-
+// src: PC_PDB_2019 smart pointer and handle types
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle
 {

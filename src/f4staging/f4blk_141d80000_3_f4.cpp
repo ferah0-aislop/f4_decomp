@@ -5,7 +5,6 @@
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
-#include "NiPointer.h"
 
 // @f4 0x141d83830
 namespace f4m_141d83830 {

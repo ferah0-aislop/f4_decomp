@@ -5,7 +5,6 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <string.h>
-#include "NiPointer.h"
 
 // @f4 0x141ce5000
 namespace f4m_141ce5000 {
