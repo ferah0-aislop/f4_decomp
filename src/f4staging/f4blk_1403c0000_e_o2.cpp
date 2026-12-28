@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
+#include "TESObjectCELL.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1403ce0d0
 namespace f4m_1403ce0d0 {
@@ -170,7 +172,6 @@ void FUN_1403ce6b0(RefTable* table) {
 
 // @f4 0x1403ce760
 namespace f4m_1403ce760 {
-class TESObjectREFR;
 
 
 namespace BSCRC32
@@ -409,18 +410,6 @@ public:
 
 
 
-class TESObjectCELL
-{
-public:
-    void AddReference(TESObjectREFR* apRef, bool abSkipList);
-};
-// src: reasoned names (only the parent cell at +0xb8 is used here)
-class TESObjectREFR
-{
-public:
-    char cRefData[0xb8];
-    TESObjectCELL* pParentCell;
-};
 
 // The lambda passed to ForEach: add every reference back to its parent cell.
 struct AddToParentCellFunctor

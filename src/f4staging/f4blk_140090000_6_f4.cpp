@@ -1,10 +1,15 @@
 // src/f4staging/f4blk_140090000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BASEEXTRALIST_GETBYTYPE
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1400961b0
 namespace f4m_1400961b0 {
@@ -294,14 +299,6 @@ namespace f4m_140096650 {
 enum OBJECT_ACTION {};
 enum EXTRA_DATA_TYPE { kAction = 13 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t unk10;
-    uint8_t type;
-};
 
 class ExtraAction : public BSExtraData {
 public:
@@ -329,14 +326,6 @@ inline MemoryManager& MemoryManager::GetSingleton() {
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoWriteLock {
 public:
@@ -346,19 +335,7 @@ public:
     BSReadWriteLock* lock;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* UnlinkExtra(uint8_t type);
 
-    BSExtraData* head;
-    void* flags;
-    void* tail;
-};
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;
-};
 
 // src: PC_PDB_2019 (layout from pack)
 class ExtraDataList : public BSIntrusiveRefCounted {
@@ -378,7 +355,7 @@ void ExtraDataList::ClearAction(OBJECT_ACTION aeType) {
         int flags = action->cFlags & ~aeType;
         if (flags == 1 && !action->pActionRef) {
             BSAutoWriteLock guard(&ExtraRWLock);
-            BSExtraData* extra = ExtraData.UnlinkExtra(action->type);
+            BSExtraData* extra = ExtraData.UnlinkExtra(action->cEtype);
             if (extra)
                 delete extra;
         } else
@@ -600,16 +577,6 @@ public:
     TESObjectREFR* pActionRef;    // 20
 };
 
-// src: PC_PDB_2019 (BaseExtraList, reduced)
-class BaseExtraList
-{
-public:
-    BSExtraData* UnlinkExtra(unsigned char aeType) throw();
-
-    BSExtraData* pHead;           // 00
-    BSExtraData** ppTail;         // 08
-    uint8_t* pPresenceFlags;      // 10
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList

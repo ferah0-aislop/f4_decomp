@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include <stdint.h>
 #include "BGSInventoryItem.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140afc050
 namespace f4m_140afc050 {
@@ -525,9 +526,8 @@ namespace f4m_140afce90 {
 // addr: 0x140afce90
 // src: PC_PDB_2019 0x140afce90
 // src: reasoned from disassembly
-class TESForm;
+
 struct ExtraDataListBase_140afce90 { char pad[8]; };
-class ExtraDataList : public ExtraDataListBase_140afce90 { public: TESForm* GetOwner() const; };
 struct Stack_140afce90 { char pad[0x10]; Stack_140afce90* next; ExtraDataList* extra; };
 struct PlayerBase_140afce90 { char pad[8]; };
 class PlayerCharacter : public PlayerBase_140afce90 { public: bool IsFriendAnOwner(TESForm* f, int v) const; };

@@ -3,18 +3,11 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
+#include "ExtraDataList.h"
 
 class BSExtraData;
-class ExtraDataList;
 class MemoryManager;
 class TESActorBase;
-class ExtraDataList {
-public:
-    ::BSExtraData * AddExtra(::BSExtraData *);
-    ::BSExtraData * GetExtraData(unsigned char) const;
-    bool RemoveExtra(unsigned char);
-    void SetLeveledCreature(::TESActorBase * apOriginalBase, ::TESActorBase ** appTemplateA);
-};
 class MemoryManager {
     friend class ::ExtraDataList;
 public:

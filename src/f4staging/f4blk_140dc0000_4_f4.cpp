@@ -12,6 +12,8 @@
 #include "havok_base.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
 
 // @f4 0x140dc40a0
 namespace f4m_140dc40a0 {
@@ -78,7 +80,6 @@ public:
     void ForEachAnimationGraph(F& arFunctor);
 };
 
-class BSFixedString;
 
 class IAnimationGraphManagerHolder
 {
@@ -109,14 +110,6 @@ public:
     }
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator
@@ -179,14 +172,6 @@ public:
 };
 
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-    BSExtraData* pHead;          // name is a guess
-    BSExtraData** ppTail;        // name is a guess
-    unsigned char* pPresenceBits;   // name is a guess
-};
 
 class BSReadWriteLock
 {

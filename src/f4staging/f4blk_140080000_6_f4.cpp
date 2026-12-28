@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1400863c0
 namespace f4m_1400863c0 {
@@ -493,36 +494,6 @@ public:
     virtual ~ExtraShouldWear();
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BaseExtraList {
-public:
-    BSExtraData* AddExtra(BSExtraData* apExtra);
-    BSExtraData* UnlinkExtra(uint8_t aeType);
-
-    bool HasType(uint8_t aeType) const
-    {
-        if (!pPresenceBits)
-            return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
-    }
-
-    BSExtraData* GetByType(uint8_t aeType) const
-    {
-        BSExtraData* pFound = nullptr;
-        if (HasType(aeType)) {
-            for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
-                    pFound = pExtra;
-                }
-            }
-        }
-        return pFound;
-    }
-
-    BSExtraData* pHead;        // 00
-    BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
-};
 
 // src: PC_PDB_2019 (class and member names)
 class ExtraDataList {
@@ -737,36 +708,6 @@ public:
     virtual ~ExtraCannotWear();
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BaseExtraList {
-public:
-    BSExtraData* AddExtra(BSExtraData* apExtra);
-    BSExtraData* UnlinkExtra(uint8_t aeType);
-
-    bool HasType(uint8_t aeType) const
-    {
-        if (!pPresenceBits)
-            return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
-    }
-
-    BSExtraData* GetByType(uint8_t aeType) const
-    {
-        BSExtraData* pFound = nullptr;
-        if (HasType(aeType)) {
-            for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
-                    pFound = pExtra;
-                }
-            }
-        }
-        return pFound;
-    }
-
-    BSExtraData* pHead;        // 00
-    BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
-};
 
 // src: PC_PDB_2019 (class and member names)
 class ExtraDataList {

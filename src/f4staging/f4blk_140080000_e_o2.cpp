@@ -5,6 +5,8 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 // @f4 0x14008e0d0
 namespace f4m_14008e0d0 {
@@ -315,13 +317,6 @@ void* FUN_14008e480(void* self, void* a, void* b)
 
 // @f4 0x14008e780
 namespace f4m_14008e780 {
-struct BSExtraData {
-    void* vtable;
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-    uint8_t pad13[5];
-};
 
 struct Element { uint32_t formID; uint32_t linkType; };
 
@@ -334,22 +329,18 @@ struct Arr : BSTArrayHeapAllocator, BSTArrayBase {
 
 struct ExtraPowerLinks : BSExtraData { Arr connections; };
 
-class ExtraDataList {
-public:
-    BSExtraData* GetByType(uint8_t aType);
-    bool IsPowerLink(uint32_t aFormID) const;
-};
 
+}
 // src: PC_PDB_2019 0x14008e780
 bool ExtraDataList::IsPowerLink(uint32_t aFormID) const {
-    ExtraPowerLinks* links = static_cast<ExtraPowerLinks*>(const_cast<ExtraDataList*>(this)->GetByType(0xD0));
+    using namespace f4m_14008e780;
+    ExtraPowerLinks* links = static_cast<ExtraPowerLinks*>(const_cast<ExtraDataList*>(this)->GetExtraData(0xD0));
     if (!links) return false;
     Element* first = links->connections.begin();
     Element* last = links->connections.end();
     for (; first != last; ++first) if (first->formID == aFormID) return true;
     return false;
 }
-}   // namespace f4m_14008e780
 
 // @f4 0x14008e7f0
 namespace f4m_14008e7f0 {

@@ -9,6 +9,7 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1409cbfb0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -103,20 +104,17 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 }
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
 
-struct ExtraDataList {
-  long refCount;
-};
 struct BSTSmartPointerIntrusiveRefCount {};
 extern void FUN_140080790(ExtraDataList *) throw();
 template <class T, class Policy> struct BSTSmartPointer {
   T *ptr;
   BSTSmartPointer(const BSTSmartPointer &rhs) : ptr(rhs.ptr) {
     if (ptr)
-      _InterlockedIncrement(&const_cast<ExtraDataList *>(ptr)->refCount);
+      _InterlockedIncrement(reinterpret_cast<long*>(&const_cast<ExtraDataList *>(ptr)->uiRefCount));
   }
   __forceinline ~BSTSmartPointer() {
     ExtraDataList *extra = const_cast<ExtraDataList *>(ptr);
-    if (extra && !_InterlockedDecrement(&extra->refCount)) {
+    if (extra && !_InterlockedDecrement(reinterpret_cast<long*>(&extra->uiRefCount))) {
       FUN_140080790(extra);
       MemoryManager::Instance().Deallocate(extra, false);
     }

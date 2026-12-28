@@ -610,29 +610,8 @@ struct REFR_LIGHT
     float fWantDimmer;                // 10
 };
 
-class BSExtraData;
 
-// src: PC_PDB_2019 (BaseExtraList, reduced)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
 
-    BSExtraData* pHead;               // 00
-    BSExtraData** ppTail;             // 08
-    unsigned char* pFlags;            // 10
-};
-
-// src: PC_PDB_2019 (BSReadWriteLock, reduced)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;      // 00
-    unsigned int uiLockCount;         // 04
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock

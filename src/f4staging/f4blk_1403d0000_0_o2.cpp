@@ -10,6 +10,7 @@
 #include <string.h>
 #include <type_traits>
 #include <stdint.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1403d0000
 namespace f4m_1403d0000 {
@@ -800,13 +801,7 @@ enum ForEachResult
 };
 }
 
-class NiNode;
 
-class TESObjectCELL
-{
-public:
-    NiNode* CombinedObjectNode() const;
-};
 
 struct BSTObjectArenaScrapAlloc
 {

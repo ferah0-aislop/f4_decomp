@@ -5,12 +5,11 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140d68b30
 namespace f4m_140d68b30 {
 class HandleManager;
-class BGSKeyword;
-class TBO_InstanceData;
 class BSFixedString;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -49,12 +48,6 @@ public:
     uint8_t formType;           // 1a
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;     // src: PC_PDB_2019 0x14008a430
-};
 
 // src: PC_PDB_2019 (BGSKeywordForm)
 // src: RTTI (HasKeyword in virtual slot 1)

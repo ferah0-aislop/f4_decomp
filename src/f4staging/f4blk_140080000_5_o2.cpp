@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "ExtraDataList.h"
 
 // @f4 0x140085bb0
 namespace f4m_140085bb0 {
@@ -26,13 +27,7 @@ struct ContextSave {
     uint32_t old;
 };
 
-struct BSExtraData;
 
-class ExtraDataList {
-public:
-    BSExtraData* GetByType(uint8_t type);
-    void FUN_140042fa0(BSExtraData* data) throw();
-};
 
 void FUN_1400b72a0(BSExtraData* data, void* source);
 BSExtraData* FUN_1400b71a0(void* memory, void* source);
@@ -40,7 +35,7 @@ BSExtraData* FUN_1400b71a0(void* memory, void* source);
 BSExtraData* FUN_140085bb0(ExtraDataList* list, void* source)
 {
     ContextSave context(0x5e);
-    BSExtraData* data = list->GetByType(0x10);
+    BSExtraData* data = list->GetExtraData(0x10);
     if (data) {
         FUN_1400b72a0(data, source);
     } else {
@@ -49,7 +44,7 @@ BSExtraData* FUN_140085bb0(ExtraDataList* list, void* source)
             data = FUN_1400b71a0(block, source);
         else
             data = 0;
-        list->FUN_140042fa0(data);
+        list->AddExtra(data);
     }
     context.Restore();
     return data;

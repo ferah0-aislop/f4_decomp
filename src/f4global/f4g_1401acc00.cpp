@@ -11,16 +11,11 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BGSSaveLoadScrapBuffer.h"
 #include "BGSLoadGameBuffer.h"
+#include "ExtraDataList.h"
 
 class TESForm;
 class TESBoundObject;
 
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& arCompare) const;
-    char GetQuickkeyIndex() const;
-    void SetFavorite(char acQuickkeyIndex);
-};
 
 class BGSLoadFormBuffer;
 class TESObjectREFR;

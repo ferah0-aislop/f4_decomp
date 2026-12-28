@@ -7,19 +7,15 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "ActorValue.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409ecf00
 namespace f4m_1409ecf00 {
-class BSExtraData;
-class BaseExtraList;
 class TBO_InstanceData;
-class ActorValueInfo;
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
 
 class BSAutoReadLock {
 public:
@@ -32,11 +28,6 @@ public:
 };
 
 class BSAutoReadLock;
-class BaseExtraList {
-public:
-  BSExtraData *GetExtraData(unsigned char acType) const;
-  char data[0x18];
-};
 
 class ExtraDataList {
 public:
@@ -56,11 +47,6 @@ public:
 };
 
 
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
-  virtual float GetActorValue(const ActorValueInfo &arActorValue) const;
-};
 
 class BSTEventSinkPad {
 public:
@@ -76,11 +62,6 @@ public:
 
 class Actor : public TESObjectREFR {};
 
-class ActorValue {
-public:
-  char pad[0xd8];
-  ActorValueInfo *pCarryWeight;
-};
 template <class T> class BSTSingletonImplicit {
 public:
   static T &QInstance();
@@ -194,7 +175,7 @@ void BuildABot::QueuePreviewMod(const BGSMod::Attachment::Mod *apNewMod, const B
     Actor *pactor = sprobot->cFormType == 0x41 ? static_cast<Actor *>(sprobot.m_pObject) : 0;
     DAT_145a5f908 = pactor->extraList->GetInstanceData();
     ActorValue &ractorValues = BSTSingletonImplicit<ActorValue>::QInstance();
-    DAT_145a5f8cc = pactor->GetActorValue(*ractorValues.pCarryWeight);
+    DAT_145a5f8cc = pactor->GetActorValue(*ractorValues.pHEALTH);
     DAT_145a5f8c8 = FUN_140d871f0(pactor);
   }
   if (apNewMod && !DAT_145a5f8a4) {

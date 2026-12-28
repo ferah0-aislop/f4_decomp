@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140cbf070
 namespace f4m_140cbf070 {
@@ -434,12 +435,7 @@ void FUN_140cbf8e0(char* arg0, uint32_t arg1)
 
 // @f4 0x140cbf920
 namespace f4m_140cbf920 {
-class bhkWorld;
 
-class TESObjectCELL {
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 // Context holding the current cell at offset 0x58.
 struct CellContext {

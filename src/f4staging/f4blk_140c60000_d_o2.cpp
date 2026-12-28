@@ -938,19 +938,6 @@ public:
     virtual TESObjectREFR* GetTargetStatsObject();
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(void* source);
-    virtual void LoadComponent(void* file);
-    virtual void SaveComponent(void* file);
-    virtual void InitItem();
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-};
 
 
 class BaseFormComponent

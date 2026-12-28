@@ -5,6 +5,10 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140226040
 namespace f4m_140226040 {
@@ -866,9 +870,6 @@ public:
 };
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-};
 
 struct HandleEntry {
     uint32_t m_flags;
@@ -902,14 +903,6 @@ public:
     }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t m_threadID;
-    uint32_t m_lockCount;
-};
 
 class BSAutoReadLock {
 public:
@@ -925,13 +918,6 @@ public:
     }
 };
 
-class BSExtraData {
-public:
-    virtual void VFunc0();
-
-    BSExtraData* m_next;
-    uint8_t m_type;
-};
 
 struct LinkedRefChild {
     BGSKeyword* m_keyword;
@@ -971,14 +957,6 @@ public:
     }
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t aType) const;
-
-    BSExtraData* m_head;
-    BSExtraData** m_tail;
-    void* m_presence;
-};
 
 namespace Workshop {
 

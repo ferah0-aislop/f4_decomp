@@ -4,6 +4,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <atomic>
+#include "ExtraDataList.h"
+#include "BGSLocation.h"
+#include "TESObjectCELL.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1403b30f0
 namespace f4m_1403b30f0 {
@@ -429,19 +433,7 @@ BGSEncounterZone* TESObjectCELL::GetEncounterZone()
 
 // @f4 0x1403b3420
 namespace f4m_1403b3420 {
-class BGSEncounterZone;
-class BGSLocation
-{
-public:
-    BGSEncounterZone* GetEncounterZone(bool abWorldspaceFallback) const;
-};
 
-class ExtraDataList
-{
-public:
-    BGSEncounterZone* GetEncounterZone() const;
-    BGSLocation* GetLocation() const;
-};
 
 class TESWorldSpace
 {
@@ -592,8 +584,6 @@ bool TESObjectCELL::IsCombinedObjectRef(const TESObjectREFR1403b34c0& arRef) con
 
 // @f4 0x1403b3590
 namespace f4m_1403b3590 {
-class TESObjectREFR;
-class TESObjectCELL;
 
 class TESForm {
 public:
@@ -652,35 +642,26 @@ public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
-class TESObjectREFR : public TESForm {
-public:
-    unsigned long long unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60;
-    unsigned long long unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0;
-    TESObjectCELL* parentCell;
-};
 
-class TESObjectCELL {
-public:
-    static TESObjectREFR* IsCombinedObjectRef(unsigned int auiRefID);
-    bool IsCombinedObjectRef(const TESObjectREFR& arRef) const;
-};
 
+}
 // src: PC_PDB_2019 0x1403b3590
 TESObjectREFR* TESObjectCELL::IsCombinedObjectRef(unsigned int auiRefID)
 {
+    using namespace f4m_1403b3590;
+    using f4m_1403b3590::TESForm;
     TESObjectREFR* pRef = nullptr;
     TESForm* pForm = TESForm::GetFormByNumericID(auiRefID);
     if (pForm) {
         pRef = pForm->AsReference();
         if (pRef) {
-            TESObjectCELL* pCell = pRef->parentCell;
+            TESObjectCELL* pCell = pRef->pParentCell;
             if (!pCell || !pCell->IsCombinedObjectRef(*pRef))
                 pRef = nullptr;
         }
     }
     return pRef;
 }
-}   // namespace f4m_1403b3590
 
 // @f4 0x1403b3820
 namespace f4m_1403b3820 {

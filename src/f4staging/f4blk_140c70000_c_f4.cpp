@@ -11,6 +11,10 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "TESObjectCELL.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140c7c020
 namespace f4m_140c7c020 {
@@ -479,115 +483,15 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 };
-class HandleManager;
 
 
 
 
-class NiNode;
-
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual void Unused010();
-    virtual void Unused018();
-    virtual void Unused020();
-    virtual void Unused028();
-    virtual void Unused030();
-    virtual void Unused038();
-    virtual void Unused040();
-    virtual void Unused048();
-    virtual void Unused050();
-    virtual void Unused058();
-    virtual void Unused060();
-    virtual void Unused068();
-    virtual void Unused070();
-    virtual void Unused078();
-    virtual void Unused080();
-    virtual void Unused088();
-    virtual void Unused090();
-    virtual void Unused098();
-    virtual void Unused0A0();
-    virtual void Unused0A8();
-    virtual void Unused0B0();
-    virtual void Unused0B8();
-    virtual void Unused0C0();
-    virtual void Unused0C8();
-    virtual void Unused0D0();
-    virtual void Unused0D8();
-    virtual void Unused0E0();
-    virtual void Unused0E8();
-    virtual void Unused0F0();
-    virtual void Unused0F8();
-    virtual void Unused100();
-    virtual void Unused108();
-    virtual void Unused110();
-    virtual void Unused118();
-    virtual void Unused120();
-    virtual void Unused128();
-    virtual void Unused130();
-    virtual void Unused138();
-    virtual void Unused140();
-    virtual void Unused148();
-    virtual void Unused150();
-    virtual void Unused158();
-    virtual void Unused160();
-    virtual void Unused168();
-    virtual void Unused170();
-    virtual void Unused178();
-    virtual void Unused180();
-    virtual void Unused188();
-    virtual void Unused190();
-    virtual void Unused198();
-    virtual void Unused1A0();
-    virtual void Unused1A8();
-    virtual void Unused1B0();
-    virtual void Unused1B8();
-    virtual void Unused1C0();
-    virtual void Unused1C8();
-
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    NiNode* m_pkParent;     // +0x28
-};
-
-class NiNode : public NiAVObject
-{
-public:
-    virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);   // +0x1D0
-};
-
-class TESObjectCELL
-{
-public:
-    NiNode* Get3D() const;
-    NiNode* DynamicNode() const;
-};
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
-    uint64_t uiUnknown48;   // meaning unknown
-    uint64_t uiUnknown50;   // meaning unknown
-    uint64_t uiUnknown58;   // meaning unknown
-    uint64_t uiUnknown60;   // meaning unknown
-    uint64_t uiUnknown68;   // meaning unknown
-    uint64_t uiUnknown70;   // meaning unknown
-    uint64_t uiUnknown78;   // meaning unknown
-    uint64_t uiUnknown80;   // meaning unknown
-    uint64_t uiUnknown88;   // meaning unknown
-    uint64_t uiUnknown90;   // meaning unknown
-    uint64_t uiUnknown98;   // meaning unknown
-    uint64_t uiUnknownA0;   // meaning unknown
-    uint64_t uiUnknownA8;   // meaning unknown
-    uint64_t uiUnknownB0;   // meaning unknown
-    TESObjectCELL* pParentCell;   // +0xB8
-};
+
+
+
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry

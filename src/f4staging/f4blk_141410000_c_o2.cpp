@@ -152,15 +152,7 @@ void EntryOwner::FUN_14141c600(EntryVisitor& visitor)
 
 // @f4 0x14141c650
 namespace f4m_14141c650 {
-class Actor;
-class TESBoundObject;
 
-// src: callee symbols
-class ExtraDataList {
-public:
-    Actor* GetOwnerAsRef() const;
-    void GetUniqueID(uint16_t& uniqueID, uint32_t& ownerFormID) const;
-};
 
 // src: reasoned inventory stack layout
 struct InventoryStack {

@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140418060
 namespace f4m_140418060 {
@@ -133,15 +136,6 @@ ActorValueStorage* FUN_1404180e0(const TESObjectREFR& arReference)
 
 // @f4 0x140418290
 namespace f4m_140418290 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 struct BSAutoReadLock
 {
@@ -197,14 +191,6 @@ struct LinkedRefArray
     }
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cType;
-};
 
 class ExtraLinkedRef : public BSExtraData
 {
@@ -212,16 +198,6 @@ public:
     LinkedRefArray kLinkedRefs;
 };
 
-class BaseExtraList
-{
-public:
-    bool HasExtra(uint8_t acType) const;
-    BSExtraData* GetExtraData(uint8_t acType) const;
-
-    void* pHead;
-    void* pPresenceBitfield;
-    uint64_t unk10;
-};
 
 class ExtraDataList
 {

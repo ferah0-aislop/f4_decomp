@@ -12,6 +12,10 @@
 #include "Setting.h"
 #include <new>
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
+#include "TESBoundObject.h"
+#include "TESForm.h"
 
 // @f4 0x1400517b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -20,11 +24,7 @@ namespace f4m_1400517b0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BGSKeyword;
-class TESBoundObject;
-class TESForm;
 struct INSTANCE_FILTER;
-class TBO_InstanceData;
 
 namespace BGSMod
 {
@@ -43,18 +43,6 @@ struct BSTTuple
     TSecond Second;
 };
 
-// src: PDB 1.10.155 (the two members, the four lock methods used and the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (the read lock policy of the scoped lock: its two static calls)
 template <class T>
@@ -161,30 +149,8 @@ struct INSTANCE_FILTER
 };
 
 
-// src: PDB 1.10.155 (the extra list at 0x8, the lock and CreateInstanceData)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* CreateInstanceData(TESBoundObject* object, bool useDefault);
 
-    uint8_t unknown000[0x8];
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-};
 
-// src: PDB 1.10.155 (the size, 0x20)
-class TESForm
-{
-public:
-    uint8_t unknown000[0x20];
-};
-
-// src: PDB 1.10.155 (the base and the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (the base, the constructor, the values pointer and the item index)
 class BGSObjectInstanceExtra : public BSExtraData

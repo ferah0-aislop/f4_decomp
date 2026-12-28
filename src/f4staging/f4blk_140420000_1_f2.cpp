@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_140420000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ExtraDataList.h"
+#include "BSIntrusiveRefCounted.h"
+#include "TESBoundObject.h"
+#include "TESForm.h"
 
 
 // @f4 0x140421760
@@ -9,14 +13,6 @@ namespace BSContainer {
     enum ForEachResult { Stop, Continue, SkipChildren };
 }
 
-class TESForm {};
-class TESBoundObject : public TESForm {};
-class TBO_InstanceData;
-class ExtraDataList {
-public:
-    bool HasQuestObjectAlias() const;
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class TESWeightForm {
 public:
@@ -30,10 +26,6 @@ public:
     T* ptr;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class BGSInventoryItem {
 public:

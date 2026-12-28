@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <windows.h>
 #include "BSTArray_inst.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14012f470
 namespace f4m_14012f470 {
@@ -104,16 +105,7 @@ struct InteriorCellOffsetDataStruct
 };
 
 
-class TESForm
-{
-public:
-    unsigned char unk000[0x14];
-    uint32_t formID;      // 0x14
-};
 
-class TESObjectCELL : public TESForm
-{
-};
 
 class TESFile
 {
@@ -135,7 +127,7 @@ void TESFile::SetTempOffsetForCell(TESObjectCELL* apCell, unsigned int auiOffset
 
     for (uint32_t i = 0; !bFound && i < uiCount; i++)
     {
-        if (((InteriorCellOffsetDataStruct*)pInteriorCellOffsetData->data)[i].formID == apCell->formID)
+        if (((InteriorCellOffsetDataStruct*)pInteriorCellOffsetData->data)[i].formID == apCell->iFormID)
         {
             bFound = true;
             ((InteriorCellOffsetDataStruct*)pInteriorCellOffsetData->data)[i].uiOffset = auiOffset;
@@ -144,7 +136,7 @@ void TESFile::SetTempOffsetForCell(TESObjectCELL* apCell, unsigned int auiOffset
 
     if (!bFound)
     {
-        uint32_t uiFormID = apCell->formID;
+        uint32_t uiFormID = apCell->iFormID;
         uint32_t uiCap = pInteriorCellOffsetData->capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(pInteriorCellOffsetData);
         BSTArray<InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>* pArray = pInteriorCellOffsetData;

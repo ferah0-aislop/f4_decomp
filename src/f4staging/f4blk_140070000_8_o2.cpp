@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESBoundObject.h"
+#include "TESFullName.h"
 
 // @f4 0x140078040
 namespace f4m_140078040 {
@@ -964,11 +965,6 @@ public:
 };
 
 
-struct TESFullName
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 struct BGSKeywordForm
 {

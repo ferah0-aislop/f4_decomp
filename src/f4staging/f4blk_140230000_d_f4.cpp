@@ -9,12 +9,17 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "ActorValueOwner.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14023d2f0
 namespace f4m_14023d2f0 {
 class TESObjectREFR;
 class TESObjectCELL;
-class TESBoundObject;
 class ExtraDataList;
 class BGSInventoryList;
 class HandleManager;
@@ -55,23 +60,8 @@ public:
     virtual ~BSTEventSink();
 };
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 // src: modding community (event source layout)
 
@@ -149,17 +139,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock; 8 bytes)
-// src: modding-community layout (the writing thread, then the lock count)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();   // src: PC_PDB_2019 0x141b10930
-    void UnlockRead();    // src: PC_PDB_2019 0x141b10bf0
-
-    uint32_t uiWriterThread;    // 00
-    uint32_t uiLock;            // 04
-};
 
 // src: reasoned name (holds a read lock on a BSReadWriteLock for its scope)
 class BSAutoReadLock
@@ -175,28 +154,7 @@ public:
     BSReadWriteLock* pLock;     // 00
 };
 
-// src: PC_PDB_2019 (BSExtraData)
-// src: modding-community layout (the next entry of the list, then the type)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
 
-    BSExtraData* pNext;         // 08
-    uint64_t type;              // 10
-};
-
-// src: PC_PDB_2019 (BaseExtraList)
-// src: modding-community layout (head of the list, tail link, presence flags)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;    // src: PC_PDB_2019 0x140080680
-
-    BSExtraData* pHead;         // 00
-    BSExtraData** ppTail;       // 08
-    uint8_t* pFlags;            // 10
-};
 
 // src: reasoned name (one power link of a reference: the form id of the linked reference, then the link index)
 struct PowerLinkEntry

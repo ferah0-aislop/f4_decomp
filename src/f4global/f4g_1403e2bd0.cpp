@@ -14,6 +14,7 @@
 // BSPointerHandle is a private stand-in (flag-only shared header): the PDB copy constructor makes the handle non-trivial, so it passes by reference to a copy
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 class TESObjectREFR;
 class BSMultiBoundNode;
@@ -238,21 +239,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 
 struct LOADED_CELL_DATA;
 
-// src: PDB 1.10.155 (bases; the size, 0xf0)
-class TESObjectCELL
-{
-public:
-    unsigned char unknown000[0xd0];
-    LOADED_CELL_DATA* pLoadedData;
-    unsigned char unknown0d8[0x18];
-
-    // src: PC_PDB_2019 0x1403c2c10
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, NiPointer<BSMultiBoundNode>, BSTDefaultScatterTable>* GetMultiboundRefMap();
-    // src: PC_PDB_2019 0x1403e26b0
-    BSMultiBoundNode* AddMultiBoundRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool abAttach);
-
-    BSMultiBoundNode* GetMultiBoundNode(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-};
 
 // src: PDB 1.10.155 (class BSMultiBoundNode: base; the size, 0x150)
 class BSMultiBoundNode : public NiRefObject

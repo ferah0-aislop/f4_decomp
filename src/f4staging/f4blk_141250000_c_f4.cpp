@@ -15,16 +15,17 @@
 #include "BaseExtraList.h"
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14125c670
 namespace f4m_14125c670 {
 class AIProcess;
-class NiColorA;
 class PlayerCharacter;
 class TESKey;
 struct DoorTeleportData;
 struct REFR_LOCK;
-struct BSExtraData;
 
 extern const char DAT_142c59088[];
 extern const char DAT_142ce28b4[];
@@ -66,13 +67,6 @@ public:
               float duration, int flags, const NiColorA* color);
 };
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 struct ReadExtraDataLock {
     BSReadWriteLock* lock;
@@ -87,22 +81,10 @@ struct ReadExtraDataLock {
     }
 };
 
-struct ExtraDataList {
-    short GetCount() const;
-
-    unsigned int refCount;
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-};
 template<class T> struct BSTSmartPointer {
     T* pPtr;
     T* get() const { return pPtr; }
     T* operator->() const { return pPtr; }
-};
-struct BSExtraData {
-    virtual ~BSExtraData();
-    BSExtraData* next;
-    unsigned short flags;
 };
 struct ExtraTimeLeft : BSExtraData {
     float fTime;

@@ -6,6 +6,9 @@
 #include <new>
 #include "TESObjectCELL.h"
 #include "BGSLoadGameBuffer.h"
+#include "TESWorldSpace.h"
+#include "BGSSaveGameBuffer.h"
+#include "BSScrapArray.h"
 
 // @f4 0x1404968a0
 namespace f4m_1404968a0 {
@@ -120,13 +123,6 @@ TESObjectCELL* TESWorldSpace::GetSkyCell()
 
 // @f4 0x140496a30
 namespace f4m_140496a30 {
-class BSScrapArrayAllocator {
-public:
-  void Deallocate();
-  void *pHeap;
-  void *data;
-  uint32_t capacity;
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct ScrapArrayFunctor {
@@ -140,19 +136,6 @@ extern void FUN_141b10d00(BSTArrayBase *self);
 extern void FUN_141b10fc0(BSTArrayBase *self);
 extern bool FUN_141b10d50(BSTArrayBase *self, const BSTArrayBase::IAllocatorFunctor &arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize);
 
-class TESForm {
-public:
-  char pad00[0x14];
-  uint32_t formID;
-};
-class TESObjectCELL : public TESForm {};
-class TESWorldSpace : public TESForm {
-public:
-  char pad18[0x8a - 0x18];
-  unsigned short sParentUseFlags;
-  TESObjectCELL *GetSkyCell();
-  static void SaveAllSkyCellIDs(class BGSSaveGameBuffer *apSaveGameBuffer);
-};
 
 struct FormArray {
   BSTArrayHeapAllocator allocator;
@@ -180,12 +163,6 @@ public:
 };
 extern TESDataHandler *DAT_1458cf080;
 
-class BGSSaveGameBuffer {
-public:
-  void SaveVariableSizedValue(unsigned int aiVariableValue);
-  void SaveFormID(const TESForm *apForm, unsigned int aiUnusuedMetaDataArg);
-  void SaveFormID(unsigned int aiFormID, unsigned int aiUnusuedMetaDataArg);
-};
 
 struct SkyCellSaveData {
   TESWorldSpace *pWorldSpace;
@@ -198,7 +175,7 @@ struct SkyCellSaveArray {
   BSTArrayBase base;
   SkyCellSaveData *Data() const { return static_cast<SkyCellSaveData *>(allocator.data); }
   explicit SkyCellSaveArray(unsigned int auiCount) {
-    allocator.pHeap = 0;
+    allocator.heap = 0;
     allocator.data = 0;
     allocator.capacity = 0;
     FUN_141b10d00(&base);
@@ -231,8 +208,10 @@ struct SkyCellSaveArray {
   }
 };
 
+}
 // src: PC_PDB_2019 0x140496a30
 void TESWorldSpace::SaveAllSkyCellIDs(BGSSaveGameBuffer *apSaveGameBuffer) {
+    using namespace f4m_140496a30;
   SkyCellSaveArray savedataA(DAT_1458cf080->GetSizeOfFormList(0x4a));
   FormArray &worlds = DAT_1458cf080->formArrays[0x4a];
   for (TESForm **pIter = worlds.begin(), **pEnd = worlds.end(); pIter != pEnd; ++pIter) {
@@ -242,7 +221,7 @@ void TESWorldSpace::SaveAllSkyCellIDs(BGSSaveGameBuffer *apSaveGameBuffer) {
       if (pSkyCell && !(pWorldSpace->sParentUseFlags & 0x40)) {
         SkyCellSaveData data;
         data.pWorldSpace = pWorldSpace;
-        data.uiSkyCellID = pSkyCell->formID;
+        data.uiSkyCellID = pSkyCell->iFormID;
         savedataA.Push(data);
       }
     }
@@ -255,7 +234,6 @@ void TESWorldSpace::SaveAllSkyCellIDs(BGSSaveGameBuffer *apSaveGameBuffer) {
     apSaveGameBuffer->SaveFormID(pData[i].uiSkyCellID, 0);
   }
 }
-}   // namespace f4m_140496a30
 
 // @f4 0x140496c20
 namespace f4m_140496c20 {

@@ -6,6 +6,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14020a3a0
 namespace f4m_14020a3a0 {
@@ -13,12 +15,6 @@ namespace f4m_14020a3a0 {
 // workbench handle, makes sure the workbench carries its workshop extra data, then notifies the workshop systems.
 
 
-// The read/write lock guarding an extra data list.
-struct BSReadWriteLock
-{
-    uint32_t writerThread; // 00
-    uint32_t lockCount;    // 04
-};
 
 void FUN_141b10930(BSReadWriteLock* lock); // lock for read
 void FUN_141b10bf0(BSReadWriteLock* lock); // unlock read
@@ -53,18 +49,11 @@ private:
     BSReadWriteLock* m_lock;
 };
 
-class BSExtraData;
 
 
 bool FUN_140080710(BaseExtraList* list, uint8_t type);
 BSExtraData* FUN_140080410(BaseExtraList* list, BSExtraData* extra);
 
-struct ExtraDataList
-{
-    void* vtable;           // 00
-    BaseExtraList extra;    // 08
-    BSReadWriteLock lock;   // 20
-};
 
 enum
 {
@@ -263,8 +252,8 @@ void FUN_14020a3a0(TESObjectREFR* workbench) throw()
     bool hasWorkshopExtra;
     {
         ExtraDataList* list = workshop->extraList;
-        BSAutoReadLock locker(&list->lock);
-        hasWorkshopExtra = FUN_140080710(&list->extra, kExtraType_Workshop);
+        BSAutoReadLock locker(&list->ExtraRWLock);
+        hasWorkshopExtra = FUN_140080710(&list->ExtraData, kExtraType_Workshop);
     }
     if (!hasWorkshopExtra) {
         if (DAT_1438cce00 != 2)
@@ -272,8 +261,8 @@ void FUN_14020a3a0(TESObjectREFR* workbench) throw()
         void* memory = FUN_141b0efd0(&DAT_1438cc980, 0x58, 0, false);
         BSExtraData* extra = memory ? FUN_1400a9190(memory) : 0;
         ExtraDataList* list = workshop->extraList;
-        BSAutoWriteLock locker(&list->lock);
-        FUN_140080410(&list->extra, extra);
+        BSAutoWriteLock locker(&list->ExtraRWLock);
+        FUN_140080410(&list->ExtraData, extra);
     }
 
     bool flag = true;

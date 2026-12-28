@@ -13,6 +13,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
 
 // @f4 0x140bf3d80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -752,14 +754,6 @@ struct PowerConnection
     unsigned int uiType;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;    // 0x08
-    uint64_t uiType;       // 0x10
-};
 
 class ExtraPowerLinks : public BSExtraData
 {
@@ -769,13 +763,6 @@ public:
     BSTArray<PowerConnection, BSTArrayHeapAllocator> LinksA;    // 0x18
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-
-    uint64_t uiState[3];
-};
 
 extern ObjectRefHandle DAT_1438cce04;    // the null handle
 

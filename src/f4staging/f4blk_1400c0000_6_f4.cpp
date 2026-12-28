@@ -9,6 +9,9 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "NiAVObject.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1400c60c0
 namespace f4m_1400c60c0 {
@@ -462,25 +465,7 @@ extern const BSFixedString DAT_1458d0708;  // the node name breakable objects ne
 void* AllocateDefaultAlignedBytes(size_t stSize);
 
 
-// src: PC_PDB_2019 (class name).  Reasoned layout.
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
 
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t ucType;
-};
-
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSAutoReadLock {
@@ -497,15 +482,6 @@ private:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    uint8_t* pPresence;
-};
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout.
 class ExtraDataList {

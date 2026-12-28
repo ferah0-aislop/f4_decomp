@@ -10,6 +10,8 @@
 #include "TESFullName.h"
 #include "BSPointerHandle.h"
 #include "BGSKeywordForm.h"
+#include "ExtraDataList.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140228490
 namespace f4m_140228490 {
@@ -121,14 +123,7 @@ template<> ForEachResult BGSLocation::ForEachSpecialRef(WorkshopVisitor& aVisito
 
 // @f4 0x140228590
 namespace f4m_140228590 {
-class TESBoundObject;
-class TBO_InstanceData;
-class BGSKeyword;
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class BaseFormComponent {
 public:
@@ -146,10 +141,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>

@@ -12,6 +12,8 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "TESBoundObject.h"
+#include "MagicItem.h"
 
 // @f4 0x141042230
 namespace f4m_141042230 {
@@ -917,8 +919,6 @@ public:
     virtual float GetPermanentActorValue(const ActorValueInfo& arInfo) const;
 };
 
-class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 
 class TESObjectREFR : public TESForm,
@@ -1199,13 +1199,7 @@ public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
-class MagicItem : public TESBoundObject
-{
-};
 
 namespace MagicSystem
 {
@@ -1253,7 +1247,6 @@ public:
     CombatInventoryItemSlot slot;  // +28
 };
 
-class EffectItem;
 
 class CombatInventoryItemMagic : public CombatInventoryItem
 {

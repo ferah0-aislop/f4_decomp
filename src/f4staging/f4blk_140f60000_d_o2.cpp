@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x140f6d010
 namespace f4m_140f6d010 {
@@ -462,13 +463,7 @@ bool ExecuteHandler(DeathEmoteHandler* handler, Actor& actor, const BSFixedStrin
 
 // @f4 0x140f6d910
 namespace f4m_140f6d910 {
-class bhkWorld;
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 struct Reference_140f6d910
 {

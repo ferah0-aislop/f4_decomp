@@ -10,6 +10,7 @@
 #include "Workshop_ExtraData.h"
 #include "Workshop_WorkshopMenuNode.h"
 #include "TESBoundObject.h"
+#include "ExtraDataList.h"
 
 class HandleManager;
 class NiAVObject;
@@ -20,23 +21,7 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(LockType& lock) { lock.UnlockRead(); }
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t type) const;
 
-private:
-    uint8_t listState[0x18];
-};
-
-class ExtraDataList {
-public:
-    void SetBendableSplineInfo(const float* sagMultiplier, const float* minSlack,
-                               const NiPoint3* offset, const bool* invert);
-
-    uint8_t referenceCountState[8];
-    BaseExtraList list;
-    BSReadWriteLock lock;
-};
 
 enum ITEM_REMOVE_REASON : int { kRemoveItem = 0 };
 
@@ -181,9 +166,9 @@ extern void FUN_142834180();  // Clears the shader override color.
 
 inline const Workshop::ExtraData* GetWorkshopExtraData(const TESObjectREFR& ref) {
     ExtraDataList& extra = *ref.spExtraList.pPtr;
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(extra.lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(extra.ExtraRWLock);
     const uint8_t kWorkshopExtraData = 0xbf;
-    return static_cast<Workshop::ExtraData*>(extra.list.GetExtraData(kWorkshopExtraData));
+    return static_cast<Workshop::ExtraData*>(extra.ExtraData.GetExtraData(kWorkshopExtraData));
 }
 
 template <class T>

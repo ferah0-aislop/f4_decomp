@@ -9,6 +9,7 @@
 #include <float.h>
 #include "NiRefObject.h"
 #include "NiAVObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x14128d350
 namespace f4m_14128d350 {
@@ -117,15 +118,7 @@ public:
     virtual void UnClone3D(TESObjectREFR* apRequester);
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -138,7 +131,7 @@ public:
     BSTSmartPointer(const BSTSmartPointer& aRhs) : pObject(aRhs.pObject)
     {
         if (pObject)
-            _InterlockedIncrement(&pObject->uiRefCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&pObject->uiRefCount));
     }
     ~BSTSmartPointer();
 
@@ -325,7 +318,6 @@ public:
 
 
 
-class NiNode;
 
 template <class T>
 class NiPointer

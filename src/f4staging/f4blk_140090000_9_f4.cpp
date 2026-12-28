@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 // @f4 0x140099210
 namespace f4m_140099210 {
@@ -19,14 +21,6 @@ static inline void* HeapAllocate(uint64_t size)
     return ((MemoryManager*)DAT_1438cc980)->Allocate(size, 0, false);
 }
 
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
 
 struct GrassInfo {
     uint8_t unk00[0x20];
@@ -42,16 +36,10 @@ public:
     GrassInfo info;         // +0x18
 };
 
-class ExtraDataList
-{
-public:
-    BSExtraData* GetByType(uint8_t type);
-    void FUN_140042fa0(BSExtraData* data) throw();
-};
 
 GrassInfo* FUN_140099210(ExtraDataList* list, bool create)
 {
-    ExtraCellGrassData* data = (ExtraCellGrassData*)list->GetByType(0xa7);
+    ExtraCellGrassData* data = (ExtraCellGrassData*)list->GetExtraData(0xa7);
     if (!data) {
         if (create) {
             void* block = HeapAllocate(0x38);
@@ -59,7 +47,7 @@ GrassInfo* FUN_140099210(ExtraDataList* list, bool create)
                 data = new (block) ExtraCellGrassData();
             else
                 data = 0;
-            list->FUN_140042fa0(data);
+            list->AddExtra(data);
         }
         if (!data)
             return 0;
@@ -72,15 +60,8 @@ GrassInfo* FUN_140099210(ExtraDataList* list, bool create)
 namespace f4m_140099350 {
 typedef uint64_t vfunc_t(...);
 
-class BSExtraData;
-class ExtraDataList;
 class MemoryManager;
 void FUN_140099350(uint8_t *self,uint8_t *a1);
-class ExtraDataList {
-public:
-    BSExtraData * AddExtra(BSExtraData *);
-    BSExtraData * GetExtraData(unsigned char) const;
-};
 class MemoryManager {
     friend void FUN_140099350(uint8_t *self,uint8_t *a1);
 public:

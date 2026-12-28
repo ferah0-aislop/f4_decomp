@@ -2,6 +2,7 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
+#include "TESObject.h"
 
 struct BSMaterialObject
 {
@@ -124,26 +125,6 @@ class BSFadeNode : public NiNode
     char pad140[0x80];
 };
 
-class TESObject : public TESForm
-{
-  public:
-    virtual bool IsBoundAnimObject();
-    virtual TESWaterForm* GetWaterType() const;
-    virtual bool IsAutoCalc() const;
-    virtual void SetAutoCalc(bool);
-    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool);
-    virtual void UnClone3D(TESObjectREFR* apRequester);
-    virtual bool IsMarker();
-    virtual bool IsOcclusionMarker();
-    virtual bool ReplaceModel();
-    virtual unsigned int IncRef();
-    virtual unsigned int DecRef();
-    virtual NiAVObject* LoadGraphics(TESObjectREFR* apRef);
-    char const* GetModelFileName(TESObjectREFR* apRef);
-    void GetScaledDirectionalMaterialFilename(TESObjectREFR* apRef, char* apScaledDirMaterialFilename,
-                                              bool abSinglePass);
-    void GetDirectionalMaterialFilename(TESObjectREFR* apRef, char* apDirMaterialFilename, bool abSinglePass);
-};
 class TESBoundObject : public TESObject
 {
 };

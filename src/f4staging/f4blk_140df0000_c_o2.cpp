@@ -8,6 +8,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BGSEquipIndex.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140dfc260
 namespace f4m_140dfc260 {
@@ -780,12 +781,6 @@ void FUN_140dfcab0(Object_140dfcab0* self, uint8_t enable)
 
 // @f4 0x140dfcb30
 namespace f4m_140dfcb30 {
-class TESCombatStyle;
-class ExtraDataList
-{
-public:
-    TESCombatStyle* GetCombatStyle() const;
-};
 
 class Actor;
 namespace PowerArmor

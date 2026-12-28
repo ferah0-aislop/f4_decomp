@@ -991,10 +991,7 @@ int Owner_14041fb30::FUN_14041fb30(Query_14041fb30* query)
 // @f4 0x14041fbd0
 namespace f4m_14041fbd0 {
 namespace BSContainer { enum ForEachResult { kContinue = 0, kStop = 1 }; }
-class BSReadWriteLock { public: unsigned int a; unsigned int b; void LockForRead() throw(); void UnlockRead() throw(); };
 class BSExtraData { public: char unk00[0x18]; unsigned int iID; };
-class BaseExtraList { public: char unk00[0x18]; bool HasExtra(unsigned char aeType) const throw(); };
-class ExtraDataList { public: char unk00[8]; BaseExtraList extraData; BSReadWriteLock extraRWLock; };
 struct BGSOutfit { char unk00[0x14]; unsigned int iFormID; };
 struct FindOutfitFunctor { const BGSOutfit* rOutfit; void* pTargetObj; unsigned char bFound; };
 struct Stack { char unk00[0x10]; Stack* spNext; ExtraDataList* spExtra; };
@@ -1015,9 +1012,9 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<FindOutfitFunctor>
     while (pStack)
     {
         ExtraDataList* pExtra = pStack->spExtra;
-        BSReadWriteLock* pLock = &pExtra->extraRWLock;
+        BSReadWriteLock* pLock = &pExtra->ExtraRWLock;
         pLock->LockForRead();
-        bool bHas = pExtra->extraData.HasExtra(0x8e);
+        bool bHas = pExtra->ExtraData.HasExtra(0x8e);
         if (pLock)
             pLock->UnlockRead();
         int bFound;

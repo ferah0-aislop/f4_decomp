@@ -1,21 +1,14 @@
 #include "f4_common.h"
+#include "ExtraDataList.h"
 
 class BGSSoundCategory;
 class BGSSoundOutput;
 class BSExtraData;
 class DialogueItem;
-class ExtraDataList;
 class MemoryManager;
 class DialogueItem {
 public:
     bool FirstResponse();
-};
-class ExtraDataList {
-public:
-    ::BSExtraData * AddExtra(::BSExtraData *);
-    ::BSExtraData * GetExtraData(unsigned char) const;
-    bool RemoveExtra(unsigned char);
-    void SetExtraSayToTopicDialogueItem(::DialogueItem * apItem, ::BGSSoundOutput const * apSoundOutput, ::BGSSoundCategory const * apCategory);
 };
 class MemoryManager {
     friend class ::ExtraDataList;

@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140fc4410
 namespace f4m_140fc4410 {
@@ -227,8 +228,6 @@ unsigned int MissileProjectile::AddImpact(const ImpactCreation& arCData)
 
 // @f4 0x140fc4930
 namespace f4m_140fc4930 {
-class NiAVObject;
-class bhkWorld;
 class hknpBSWorld;
 class bhkNPCollisionObject;
 
@@ -250,11 +249,6 @@ public:
     uint32_t m_uiFilter;
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 namespace bhkUtilFunctions
 {

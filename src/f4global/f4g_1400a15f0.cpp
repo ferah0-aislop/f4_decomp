@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BaseExtraList.h"
 #include "BGSLoadGameBuffer.h"
+#include "ExtraDataList.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
@@ -52,16 +53,6 @@ class BGSLoadFormData {
     unsigned char FormInfo, cVersion;
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
-class ExtraDataList : public BSIntrusiveRefCounted {
-  public:
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-    void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
-
-    BSExtraData *GetExtraData(unsigned char acType) const;
-    bool HasExtra(unsigned char acType) const;
-    bool RemoveExtra(unsigned char acType);
-};
 class NiAVObject;
 // Set3D occupies slot 136 in the reference table, beyond the declared base slots.
 struct ReferenceMethods {

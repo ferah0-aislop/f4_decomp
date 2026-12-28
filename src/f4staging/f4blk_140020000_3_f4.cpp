@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140023f30
 #pragma push_macro("ENGINE_LOCKS_H")
@@ -139,17 +141,8 @@ bool ExtraDataList::HasExtra(uint8_t acType) const
 
 // @f4 0x140023f90
 namespace f4m_140023f90 {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 
-struct ExtraDataList {
-    uint64_t refCount;
-    BaseExtraList baseExtraList;
-    BSReadWriteLock extraRWLock;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
@@ -211,7 +204,7 @@ public:
 
 bool TESObjectREFR::HasExtraDataA9() {
     ExtraDataList* list = this->extraList;
-    BSAutoReadLock lock(&list->extraRWLock);
-    return FUN_140080710(&list->baseExtraList, 0xA9);
+    BSAutoReadLock lock(&list->ExtraRWLock);
+    return FUN_140080710(&list->ExtraData, 0xA9);
 }
 }   // namespace f4m_140023f90

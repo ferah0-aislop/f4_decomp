@@ -1,6 +1,6 @@
 #include "f4_common.h"
+#include "TESObject.h"
 
-class TESObject;
 class TESObjectREFR;
 namespace BSModelDB {
 class HandleListHead;
@@ -11,10 +11,6 @@ public:
     void Clear();
 };
 }
-class TESObject {
-public:
-    virtual void UnClone3D(::TESObjectREFR * apRequester);
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 

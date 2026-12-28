@@ -10,10 +10,10 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
 class Actor;
 class BSPathingAvoidNodeArray;
-class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
 
@@ -154,12 +154,6 @@ class TESDataHandler;
 class PackageLocation;
 class ActorMover;
 
-class TESObjectCELL : public TESForm {
-  public:
-    char pad20[0x20];
-    unsigned short sCellFlags;
-    bool IsInterior() const { return (sCellFlags & 1) != 0; }
-};
 
 // ActorState slot 36 returns the state tested against sitting and sleeping.
 struct ActorStateMethods {

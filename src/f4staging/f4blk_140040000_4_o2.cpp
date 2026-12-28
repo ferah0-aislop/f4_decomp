@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include <memory>
 #include "BSExtraData.h"
+#include "BSReadWriteLock.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140044040
 namespace f4m_140044040 {
@@ -657,18 +659,6 @@ bool ExtraInitActions::Remove(InitActionI* action) {
 
 // @f4 0x140044cb0
 namespace f4m_140044cb0 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;            // 00
-    volatile uint32_t uiLockCount;      // 04
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -690,15 +680,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (BSExtraData)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;     // 08
-    uint32_t uiType;        // 10
-};
 
 // src: PC_PDB_2019 (EXTRA_DATA_TYPE)
 enum EXTRA_DATA_TYPE
@@ -706,26 +687,7 @@ enum EXTRA_DATA_TYPE
     kInitActions = 0x16
 };
 
-// src: PC_PDB_2019 (BaseExtraList)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-    void RemoveExtra(BSExtraData* apExtra, bool abDelete);
 
-    BSExtraData* pHead;     // 00
-    BSExtraData** ppTail;   // 08
-    unsigned char* pFlags;  // 10
-};
-
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void* __vftable;                // 00
-    BaseExtraList kExtraData;       // 08
-    BSReadWriteLock kExtraRWLock;   // 20
-};
 
 // src: PC_PDB_2019 (TESObjectREFR, reduced to the extra list)
 class TESObjectREFR
@@ -769,8 +731,8 @@ void ExtraInitActions::RemoveAction(TESObjectREFR& arReference, InitActionI* apA
     ExtraInitActions* pExtra;
     {
         ExtraDataList* pList = arReference.spExtraList;
-        BSAutoReadLock kLock(&pList->kExtraRWLock);
-        pExtra = static_cast<ExtraInitActions*>(pList->kExtraData.GetExtraData(kInitActions));
+        BSAutoReadLock kLock(&pList->ExtraRWLock);
+        pExtra = static_cast<ExtraInitActions*>(pList->ExtraData.GetExtraData(kInitActions));
     }
     if (pExtra)
     {
@@ -790,8 +752,8 @@ void ExtraInitActions::RemoveAction(TESObjectREFR& arReference, InitActionI* apA
         if (!pExtra->upHead)
         {
             ExtraDataList* pList = arReference.spExtraList;
-            BSAutoWriteLock kLock(&pList->kExtraRWLock);
-            pList->kExtraData.RemoveExtra(pExtra, true);
+            BSAutoWriteLock kLock(&pList->ExtraRWLock);
+            pList->ExtraData.RemoveExtra(pExtra, true);
         }
     }
 }

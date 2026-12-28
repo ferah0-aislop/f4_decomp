@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "BSTArray_inst.h"
 #include "BGSObjectInstance.h"
+#include "ExtraDataList.h"
 
 // src: PC_PDB_2019 0x140d828f0
 
@@ -25,7 +26,6 @@ class BGSKeyword;
 class BGSLocation;
 class BGSDefaultObjectManager;
 class AIProcess;
-class ExtraDataList;
 class TBO_InstanceData;
 class Crime;
 class ProcessLists;
@@ -174,10 +174,6 @@ public:
     BGSKeyword* pKeyword660; // +0x660
 };
 
-class ExtraDataList {
-public:
-    void AddToPlayerCrimeList(Crime* apCrime, float afHour);
-};
 
 class AIProcess {
 public:

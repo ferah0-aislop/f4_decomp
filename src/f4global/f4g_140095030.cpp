@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -62,16 +64,6 @@ private:
     uint8_t unknown010[0x18];
 };
 
-// src: PDB 1.10.155 (members, the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PDB 1.10.155 (members, the constructor from a height field; the size, 0x28)
 class ExtraHavok : public BSExtraData
@@ -83,14 +75,6 @@ public:
     NiPointer<CellHfCollision> spCellHfCollision;
 };
 
-// src: PDB 1.10.155 (methods)
-class ExtraDataList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-    BSExtraData* AddExtra(BSExtraData* apExtra);
-    void SetCellHfCollision(CellHfCollision* apHeightField);
-};
 
 // Sets the cell's height field collision (in the game's extra data memory context): the havok data's collision is
 // replaced when the list has the data; with none, a height field makes the data and adds it. The memory context's other

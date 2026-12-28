@@ -6,17 +6,12 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include "BGSInventoryItem.h"
+#include "ExtraDataList.h"
 
 class TESBoundObject;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
 class BSExtraData;
-class ExtraDataList {
-public:
-    ObjectRefHandle GetOriginalReference() const;
-    void SetOwnership(TESForm *apOwner, bool abNoCrime);
-    bool CompareList(const ExtraDataList &arCompare, bool (*apQualifyingFn)(const BSExtraData *)) const;
-};
 extern bool DAT_140afd7b0(const BSExtraData *);
 
 class TESContainer;

@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
+#include "ExtraDataList.h"
 
 extern unsigned char DAT_1436eae70[];
 
@@ -22,11 +23,6 @@ struct ScatterTableBase;
 void FUN_140486090(ScatterTableBase* apTable);
 void FUN_140486b80(ScatterTableBase* apTable);
 
-class ExtraDataList
-{
-  public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> GetEnableStateParent() const;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 

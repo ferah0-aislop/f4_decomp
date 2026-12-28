@@ -1,15 +1,9 @@
 #include "f4_common.h"
+#include "ExtraDataList.h"
 
 class BSExtraData;
-class ExtraDataList;
 class ExtraDismemberedLimbs;
 class MemoryManager;
-class ExtraDataList {
-public:
-    ::BSExtraData * AddExtra(::BSExtraData *);
-    ::BSExtraData * GetExtraData(unsigned char) const;
-    ::ExtraDismemberedLimbs * AddDismembermentExtra();
-};
 class MemoryManager {
     friend class ::ExtraDataList;
 public:

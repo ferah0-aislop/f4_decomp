@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
+#include "ExtraDataList.h"
 
 // src: PC_PDB_2019 0x140e282a0 (function name, parameters and locals)
 // The package layout below is inferred from its use during the update; the visitor layout is the PDB's.
@@ -234,11 +235,6 @@ public:
     TESQuest* pOwningQuest;
 };
 
-class ExtraDataList
-{
-public:
-    void AddBadPositionExtra();
-};
 
 // src: PC_PDB_2019 0x140716e10
 class IAIWorldLocation

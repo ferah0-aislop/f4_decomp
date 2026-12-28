@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1413fe7e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -181,15 +182,6 @@ public:
     T* pObject;
 };
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    bool IsInterior() const { return (sCellFlags & 1) != 0; }
-
-    char pad000[0x40];
-    unsigned short sCellFlags;
-};
 
 class TESWorldSpace;
 

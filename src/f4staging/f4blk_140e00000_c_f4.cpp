@@ -8,6 +8,8 @@
 #include "TESForm.h"
 #include "BaseExtraList.h"
 #include "BGSEquipIndex.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140e0c3d0
 namespace f4m_140e0c3d0 {
@@ -126,35 +128,14 @@ BSContainer::ForEachResult BGSInventoryItem::FUN_140e0c3d0<FindBestStack>(const 
 
 // @f4 0x140e0c490
 namespace f4m_140e0c490 {
-class TESBoundObject;
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short uiUnknown10; // meaning unknown
-    unsigned char cType;
-};
 
 class ExtraHealth : public BSExtraData {
 public:
     float fHealth; // name inferred; type 0x25 and offset from ExtraHealth::ExtraHealth (0x1400b87e0)
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-    // Field names inferred from the list operations.
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
-};
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -162,10 +143,6 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:

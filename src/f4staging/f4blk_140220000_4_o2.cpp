@@ -12,6 +12,7 @@
 #include <functional>
 #include "BSTArray_inst.h"
 #include "BGSKeyword.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140224060
 namespace f4m_140224060 {
@@ -278,13 +279,7 @@ uint32_t EntryArray::FUN_140224790(FindFunctor* functor) {
 
 // @f4 0x140224820
 namespace f4m_140224820 {
-class BGSKeyword;
-class TBO_InstanceData;
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class KeywordFormInterface {
 public:

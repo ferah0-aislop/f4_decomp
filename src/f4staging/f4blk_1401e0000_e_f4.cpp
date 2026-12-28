@@ -15,6 +15,8 @@
 #include "TESObjectCELL.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
 
 // @f4 0x1401ee170
 namespace f4m_1401ee170 {
@@ -707,8 +709,6 @@ void Workshop::GetLoadedCounts(unsigned int& arDrawCount, unsigned int& arTriang
 namespace f4m_1401ee5a0 {
 class BGSKeyword;
 class ActorValueInfo;
-class TESBoundObject;
-class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class TESObjectREFR;
@@ -788,23 +788,7 @@ struct BSAutoReadLock {
     }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
 
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cType;
-};
-
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t acType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** pTail;
-    uint8_t aPresence[8];
-};
 
 class ExtraDataList {
 public:

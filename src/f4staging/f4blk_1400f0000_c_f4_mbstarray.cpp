@@ -4,6 +4,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "TESObjectCELL.h"
+#include "TESForm.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1400fc380
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -25,22 +28,8 @@ public:
 
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
 
-class TESForm {
-public:
-    char unknown00[0x14];
-    uint32_t formID;
-};
 
-class TESObjectCELL : public TESForm {
-public:
-    char unknown18[0x2c];
-    uint8_t cellState;
-};
 
-class TESWorldSpace {
-public:
-    TESObjectCELL* GetSkyCell();
-};
 
 struct GridCell {
     TESObjectCELL* cell;
@@ -151,7 +140,7 @@ void TES::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
         for (uint32_t y = 0; y < igridSize; ++y) {
             GridCellArray* grid = pGridCellA;
             TESObjectCELL* cell = grid->Get(x, y)->cell;
-            apSaveGameBuffer->SaveFormID((cell && DAT_1458cf080->IsFormIDCreated(cell->formID)) ? cell->formID : 0, 0);
+            apSaveGameBuffer->SaveFormID((cell && DAT_1458cf080->IsFormIDCreated(cell->iFormID)) ? cell->iFormID : 0, 0);
         }
     }
     GatherQueuedRefFunctor functor;
@@ -163,14 +152,14 @@ void TES::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
         for (uint32_t x = 0; x < grid->dimension && result == BSContainer::Continue; ++x) {
             for (uint32_t y = 0; y < grid->dimension && result == BSContainer::Continue; ++y) {
                 TESObjectCELL* cell = grid->Get(x, y)->cell;
-                if (cell && cell->cellState == 8) {
+                if (cell && cell->cCellState == 8) {
                     result = FUN_140104160(cell, functor);
                 }
             }
         }
         if (result == BSContainer::Continue && pWorldSpace) {
             TESObjectCELL* skyCell = pWorldSpace->GetSkyCell();
-            if (skyCell && skyCell->cellState == 8) {
+            if (skyCell && skyCell->cCellState == 8) {
                 FUN_140104160(skyCell, functor);
             }
         }

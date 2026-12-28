@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiAVObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x141252c90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -21,9 +22,6 @@ namespace f4m_141252c90 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class HandleManager;
-class BGSKeyword;
-class TBO_InstanceData;
-class NiNode;
 
 struct NiPoint4 {
     float x;   // 0x0
@@ -44,10 +42,6 @@ struct NiTransform {
 };
 
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // vtable stand-ins: only the slots this function calls are named
 class TESForm {

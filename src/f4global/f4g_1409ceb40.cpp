@@ -4,6 +4,7 @@
 #include "BSReadWriteLock.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
 
 class ActorValueInfo;
 class AIProcess;
@@ -112,19 +113,6 @@ enum PROCESS_TYPE
 };
 
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    bool GetPowerArmorHandle(ObjectRefHandle& arPowerArmorFurnitureHandle) const;
-    void SetPowerArmorState(char acState);
-    void SetPowerArmorCollisionGroup(unsigned int auiGroup);
-    void AddBadPositionExtra();
-
-    void* pVtable;
-    BaseExtraList kExtraData;
-    BSReadWriteLock kExtraRWLock;
-};
 
 void FUN_141b109b0(BSReadWriteLock* apLock);
 void FUN_141b10c00(BSReadWriteLock* apLock);
@@ -402,13 +390,13 @@ void SwitchFromPowerArmorActorLoaded(Actor& arWearer, PROCESS_TYPE aProcessTypeO
 
         {
             ExtraDataList* pExtraList = arWearer.spExtraList.pPtr;
-            BSAutoWriteLock kLock(&pExtraList->kExtraRWLock);
-            pExtraList->kExtraData.RemoveExtra(0xcd);
+            BSAutoWriteLock kLock(&pExtraList->ExtraRWLock);
+            pExtraList->ExtraData.RemoveExtra(0xcd);
         }
         {
             ExtraDataList* pExtraList = arWearer.spExtraList.pPtr;
-            BSAutoWriteLock kLock(&pExtraList->kExtraRWLock);
-            pExtraList->kExtraData.RemoveExtra(0xce);
+            BSAutoWriteLock kLock(&pExtraList->ExtraRWLock);
+            pExtraList->ExtraData.RemoveExtra(0xce);
         }
 
         FUN_1409d48b0(arWearer, true);

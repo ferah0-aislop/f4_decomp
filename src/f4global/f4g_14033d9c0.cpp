@@ -3,18 +3,12 @@
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 class BGSSoundDescriptorForm;
 class BGSTerrainManager;
 class TESWorldSpace;
 
-class TESObjectCELL {
-public:
-    unsigned char pad_0000[0x40];
-    unsigned short sCellFlags;   // 0x40
-
-    bool IsInterior() const { return (sCellFlags & 1) != 0; }
-};
 
 class BGSTerrainManager {
 public:

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <math.h>
+#include "TESBoundObject.h"
 
 // @f4 0x140374f70
 namespace f4m_140374f70 {
@@ -28,18 +29,7 @@ enum FORM_TYPE
     FORM_TYPE_STAT = 0x24
 };
 
-class TESForm
-{
-public:
-    char padding_0[0x1a];
-    unsigned char eFormType;
-};
 
-class TESBoundObject : public TESForm
-{
-public:
-    float GetBoundSize() const;
-};
 
 class BGSPrimitive
 {
@@ -80,7 +70,7 @@ public:
 bool BGSLargeRefData::IsLargeRef(TESObjectREFR* apRef)
 {
     bool bLargeRef = false;
-    if (apRef && apRef->data.pObjectReference && apRef->data.pObjectReference->eFormType == FORM_TYPE_STAT)
+    if (apRef && apRef->data.pObjectReference && apRef->data.pObjectReference->cFormType == FORM_TYPE_STAT)
     {
         float fSize;
         BGSPrimitive* pPrimitive = apRef->spExtraList->GetPrimitive();

@@ -18,6 +18,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESObject.h"
+#include "MagicItem.h"
 
 class AIProcess;
 class Actor;
@@ -31,7 +32,6 @@ class BGSVoiceType;
 class BSFixedString;
 struct BSSoundHandle;
 class CombatController;
-class MagicItem;
 class MovementControllerNPC;
 class MovementMessageUpdateRequestImmediate;
 class NiAVObject;
@@ -131,36 +131,10 @@ public:
 
 
 // src: PC_PDB_2019 0x140e13a30
-class TESBoundObject : public TESObject
-{
-public:
-    virtual ~TESBoundObject();
-    virtual TBO_InstanceData* CreateInstanceData(const TBO_InstanceData* apBaseData) const;
-    virtual const TBO_InstanceData* GetBaseInstanceData() const;
-    virtual bool GetAttachedMarkersVisible(NiAVObject* apRoot) const;
-    virtual void SetAttachedMarkersVisible(NiAVObject* apRoot, bool abVisible);
-    virtual bool QSupportsCountPerInstance() const;
-    virtual void SetObjectVoiceType(BGSVoiceType* apVoiceType);
-    virtual BGSVoiceType* GetObjectVoiceType() const;
-    virtual BGSSoundDescriptorForm* GetSoundForTag(const BSFixedString& arTag) const;
-    virtual void Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d);
-    virtual bool ReplaceModel(const char* pfilename);
-    virtual bool GetActivateText(TESObjectREFR* apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol>& arstrResultString);
-    virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor* apActor, bool abOwned, TESObjectREFR* apTargetRef, float afMoralityMult) const;
-    virtual void HandleRemoveItemFromContainer(TESObjectREFR* apContainer);
-    virtual void OnRemove3D(NiAVObject* apRoot);
-    virtual void OnCheckModels();
-    virtual void OnCopyReference();
-    virtual void OnFinishScale();
-};
+
 
 // src: PC_PDB_2019 0x140e13a30
-class MagicItem : public TESBoundObject
-{
-public:
-    virtual ~MagicItem();
-    virtual MagicSystem::SpellType GetSpellType() const = 0;
-};
+
 
 // src: PC_PDB_2019 0x140c62d90
 class MagicCaster

@@ -1472,17 +1472,11 @@ struct ArrayElementDeleter {
 class TESForm;
 
 // A base object that can be placed in the world.  src: RTTI
-class TESBoundObject;
+
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetInstanceData  // src: modding community (Buffout 4 PDB)
-    TBO_InstanceData* FUN_14008a430();
-};
+
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -1526,7 +1520,7 @@ struct EquippedStack367b5fb1 {
     BSContainer::ForEachResult operator()(BGSInventoryItem::Stack& stack)
     {
         TBO_InstanceData* wanted = search.instance;
-        if (stack.extra->FUN_14008a430() == wanted && (stack.flags & (1 << search.slotBit)) != 0) {
+        if (stack.extra->GetInstanceData() == wanted && (stack.flags & (1 << search.slotBit)) != 0) {
             search.notFlag8 = !stack.IsFlag8();
             result = BSContainer::kStop;
         }

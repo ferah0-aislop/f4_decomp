@@ -8,6 +8,9 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -67,16 +70,6 @@ enum EXTRA_DATA_TYPE
     EXTRA_FOLLOWER = 0x1d
 };
 
-// src: PDB 1.10.155 (members and methods this function uses; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
 template <class T>
@@ -150,16 +143,6 @@ public:
 // hPlayer (src: PDB 1.10.155), the player's handle; a global the shared map does not name
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > DAT_145aa4390;
 
-// src: PDB 1.10.155 (members, the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PDB 1.10.155 (the default constructor, called out of line as the game does; the element type of the followers
 // array, its members; the size, 0x30)
@@ -178,19 +161,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the reference count of the BSIntrusiveRefCounted base, members, methods and their parameters; the
-// size, 0x28)
-class ExtraDataList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-    BSExtraData* AddExtra(BSExtraData* apExtra);
-    void AddFollower(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, float afIntendedFollowDistance);
-
-    unsigned int uiRefCount;
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-};
 
 // Makes the actor a follower of the reference (in the game's extra data memory context, with the list locked for
 // writing), unless it is the player: the follower data is made and added first if the list has none; an actor already

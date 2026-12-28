@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include <new>
+#include "ExtraDataList.h"
 
 // @f4 0x1409ea020
 namespace f4m_1409ea020 {
@@ -39,17 +40,7 @@ namespace BSCRC32
 }
 
 
-class TESRace;
-class TESBoundObject;
-class TBO_InstanceData;
 
-// src: PC_PDB_2019 (ExtraDataList, reduced)
-class ExtraDataList
-{
-public:
-    bool RemoveExtra(unsigned char type);
-    TBO_InstanceData* CreateInstanceData(TESBoundObject* pObject, bool bForce);
-};
 
 enum RESET_3D_FLAGS
 {

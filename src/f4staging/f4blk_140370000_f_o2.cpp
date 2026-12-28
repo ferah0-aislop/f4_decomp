@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BGSLocation.h"
 #include "TESWorldSpace.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14037f080
 namespace f4m_14037f080 {
@@ -126,10 +127,8 @@ void BGSLocation::SetLocationCleared(bool val) {
 
 // @f4 0x14037f1b0
 namespace f4m_14037f1b0 {
-class BGSLocation;
 struct TESDataHandlerPostBuildFileListEvent;
 class TESObjectList;
-class TESRegionList;
 
 template <class Event>
 class BSTEventSink;
@@ -190,13 +189,6 @@ public:
     BGSLocation* location;
 };
 
-// src: PC_PDB_2019 (callee names).
-class TESObjectCELL : public TESForm
-{
-public:
-    BGSLocation* GetLocation();
-    void SetDetachTime(unsigned int time, bool resetAll);
-};
 
 // src: modding community (form arrays and interior cell array).
 class TESDataHandler
@@ -213,16 +205,13 @@ public:
 // src: PC_PDB_2019 (singleton pointer).
 extern TESDataHandler* DAT_1458cf080;
 
-// src: PC_PDB_2019 (class name and primary base).
-class BGSLocation : public TESForm
-{
-public:
-    void Reset();
-};
 
+}
 // src: PC_PDB_2019 0x14037f1b0
 void BGSLocation::Reset()
 {
+    using namespace f4m_14037f1b0;
+    using f4m_14037f1b0::BGSEncounterZone;
     // src: modding community (ECZN form type).
     const unsigned int encounterZoneFormType = 0x6a;
     const unsigned int resetDetachTime = UINT32_MAX;
@@ -241,7 +230,6 @@ void BGSLocation::Reset()
             cell->SetDetachTime(resetDetachTime, false);
     }
 }
-}   // namespace f4m_14037f1b0
 
 // @f4 0x14037f2a0
 namespace f4m_14037f2a0 {

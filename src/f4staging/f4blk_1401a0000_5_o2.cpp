@@ -720,8 +720,6 @@ bool InventoryStackState::HaveEquivalentStackData(
 
 // @f4 0x1401a5980
 namespace f4m_1401a5980 {
-class BGSKeyword;
-class TBO_InstanceData;
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
@@ -732,11 +730,6 @@ public:
     virtual ~BaseFormComponent();
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {};
-class ExtraDataList {
-public:
-    bool HasKeyWordOnAlias(const BGSKeyword*) const;
-    TBO_InstanceData* GetInstanceData() const;
-};
 class BGSInventoryItem {
 public:
     class Stack {

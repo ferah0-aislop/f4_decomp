@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "TESObjectREFR.h"
+#include "TESObjectCELL.h"
 
 namespace BSScript
 {
@@ -25,23 +26,6 @@ public:
     TESObjectCELL* GetTeleportCell();
 };
 
-class TESObjectCELL
-{
-public:
-    bool HasLoadedCombinedObjects() const;
-    void QueueCombinedObjectArt();
-    bool IsInterior() const { return (cellFlags & 1) != 0; }
-
-    void* vtbl;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t cellFlags; // 0x40, bit 0 = interior
-};
 
 class GridCellArray;
 

@@ -13,6 +13,9 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "BSExtraData.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1400a2630
 namespace f4m_1400a2630 {
@@ -42,9 +45,6 @@ class BSPointerHandle : public H {};
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
 
 template <class Event>
@@ -65,63 +65,18 @@ public:
     unsigned char cNotifying;
 };
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
-class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
-class TESBoundObject;
-struct OBJ_REFR
-{
-    NiPoint3A rotation;  // inferred
-    NiPoint3A position;  // inferred
-    TESBoundObject* baseObject;  // inferred
-};
 
-class ExtraDataList;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
     T* pPtr;
-};
-class LOADED_REF_DATA;
-class BGSInventoryList;
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner,
-                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-{
-public:
-    TESObjectCELL* pParentCell;                  // +B8
-    OBJ_REFR data;
-    LOADED_REF_DATA* pLoadedData;
-    BGSInventoryList* pInventoryList;
-    BSTSmartPointer<ExtraDataList> spExtraList;
 };
 class HandleManager;
 struct HandleEntry
@@ -166,13 +121,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR> RoomHandle;
 typedef BSSimpleList<RoomHandle> RoomList;
 
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 class RoomRefData
 {
@@ -189,11 +137,6 @@ public:
     RoomRefData* roomData;  // inferred
 };
 
-class ExtraDataList
-{
-public:
-    BSExtraData* GetByType(unsigned char aType);
-};
 
 struct BSTObjectArenaScrapAlloc;
 template <class K, class V, class Entry, class Alloc, int Size, int Flags>
@@ -220,7 +163,7 @@ namespace
 RoomHandle GetMasterRoomRecurse(ExtraDataList& arEList, BSTScrapSet<RoomHandle>& arRoomsTouchedMap)
 {
     RoomHandle result;
-    ExtraRoomRefData* extra = static_cast<ExtraRoomRefData*>(arEList.GetByType(0x77));
+    ExtraRoomRefData* extra = static_cast<ExtraRoomRefData*>(arEList.GetExtraData(0x77));
     if (extra)
     {
         RoomList* node = &extra->roomData->rooms;
@@ -231,7 +174,7 @@ RoomHandle GetMasterRoomRecurse(ExtraDataList& arEList, BSTScrapSet<RoomHandle>&
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(htest, spref);
             if (spref)
             {
-                ExtraRoomRefData* linked = static_cast<ExtraRoomRefData*>(spref->spExtraList.pPtr->GetByType(0x77));
+                ExtraRoomRefData* linked = static_cast<ExtraRoomRefData*>(spref->spExtraList.pPtr->GetExtraData(0x77));
                 if (!linked || linked->roomData->master ||
                     (!linked->roomData->rooms.m_pkNext && !linked->roomData->rooms.m_item.uiHandle))
                     result = htest;
@@ -299,9 +242,6 @@ public:
     }
 };
 
-struct BSExtraData {
-    uint8_t pad00[0x18];
-};
 
 class ExtraRoomRefData : public BSExtraData {
 public:
@@ -314,15 +254,11 @@ public:
     }
 };
 
-class ExtraDataList {
-public:
-    BSExtraData* GetByType(uint8_t type);
-};
 
 extern "C" BSExtraData* FUN_140042fa0(ExtraDataList* list, BSExtraData* extra);
 
 RoomRefData* FUN_1400a28f0(ExtraDataList* list) {
-    ExtraRoomRefData* extra = static_cast<ExtraRoomRefData*>(list->GetByType(0x77));
+    ExtraRoomRefData* extra = static_cast<ExtraRoomRefData*>(list->GetExtraData(0x77));
     if (!extra) {
         extra = new ExtraRoomRefData(new RoomRefData());
         FUN_140042fa0(list, extra);
@@ -338,20 +274,10 @@ RoomRefData* FUN_1400a28f0(ExtraDataList* list) {
 
 // @f4 0x1400a2db0
 namespace f4m_1400a2db0 {
-class BGSKeyword;
-class BSExtraData;
-class ExtraDataList;
 class ExtraLinkedRef;
 struct SmartPtr_14000ac90;
-class TESForm;
-class TESObjectREFR;
 bool ResolveHandle_14000ac90(unsigned int const *, SmartPtr_14000ac90 &);
 uint64_t FUN_1400a2db0(uint64_t *a1,uint64_t *a2);
-class ExtraDataList {
-public:
-    BSExtraData * GetExtraData(unsigned char) const;
-    bool RemovePromotedRefOwner(TESForm *);
-};
 class ExtraLinkedRef {
 public:
     void SetLinkedRef(BGSKeyword *, TESObjectREFR *, bool);

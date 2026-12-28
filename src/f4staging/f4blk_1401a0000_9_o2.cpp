@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1401a9060
 namespace f4m_1401a9060 {
@@ -448,20 +449,14 @@ struct ArrayElementDeleter {
 
 
 // A form.  src: RTTI
-class TESForm;
+
 
 // A base object that can be placed in the world.  src: RTTI
-class TESBoundObject;
+
 
 // The instance data of a base object (its mods).  src: RTTI
 class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetOwner  // src: modding community (Buffout 4 PDB)
-    TESForm* FUN_14008afa0();
-};
 
 // An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
 struct BGSInventoryItem {
@@ -488,7 +483,7 @@ struct BGSInventoryItem {
 struct GetItemOwnershipFunctor {
     BSContainer::ForEachResult operator()(ExtraDataList* extra)
     {
-        owner = extra->FUN_14008afa0();
+        owner = extra->GetOwner();
         return owner == 0 ? BSContainer::kContinue : BSContainer::kStop;
     }
 
@@ -665,20 +660,14 @@ struct ArrayElementDeleter {
 
 
 // A form.  src: RTTI
-class TESForm;
+
 
 // A base object that can be placed in the world.  src: RTTI
-class TESBoundObject;
+
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetInstanceData  // src: modding community (Buffout 4 PDB)
-    TBO_InstanceData* FUN_14008a430();
-};
+
 
 // src: RTTI
 class TESValueForm {
@@ -713,7 +702,7 @@ struct GetValueFunctor {
     BSContainer::ForEachResult operator()(BGSInventoryItem::Stack& stack)
     {
         int32_t count = stack.count;
-        value += TESValueForm::FUN_140169b10(object, stack.extra->FUN_14008a430()) * count;
+        value += TESValueForm::FUN_140169b10(object, stack.extra->GetInstanceData()) * count;
         return BSContainer::kContinue;
     }
 

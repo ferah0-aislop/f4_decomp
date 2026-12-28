@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include <math.h>
 #include <float.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1424e08e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -57,8 +58,6 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     }
 };
 
-class bhkWorld;
-class TESObjectCELL { public: bhkWorld* GetbhkWorld() const; };
 
 class TES { public: TESObjectCELL* GetCurrentCell(); };
 extern TES* DAT_145aa4288;
@@ -109,7 +108,7 @@ bool AreEdgesConnectable(const BSFastNavmeshEdgeHandle& arEdgeA, const BSFastNav
                     if ((-dirA).Dot(dirB) >= 0.70710677f && DAT_145aa4288) {
                         TESObjectCELL* cell = DAT_145aa4288->GetCurrentCell();
                         if (cell) {
-                            bhkWorld* world = cell->GetbhkWorld();
+                            bhkWorld* world = cell->GetHavokWorld();
                             if (FUN_1424de730(world, vertPosA0, vertPosA1, vertPosB0, vertPosB1))
                                 result = true;
                         }

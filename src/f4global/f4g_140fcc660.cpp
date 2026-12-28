@@ -31,6 +31,7 @@
 #include "BGSEquipIndex.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "ExtraDataList.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -597,14 +598,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (ExtraDataList: the extra list and its lock)
-class ExtraDataList
-{
-public:
-    uint64_t unknown000;
-    BaseExtraList kExtraList;       // 0x8
-    BSReadWriteLock kExtraRWLock;   // 0x20
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock: a read lock held for a scope)
 class BSAutoReadLock
@@ -1368,8 +1361,8 @@ bool Projectile::ProcessImpacts()
                             ExtraObjectBreakable* pBreakable;
                             {
                                 ExtraDataList* pExtraList = spcollidee->spExtraList.pPtr;
-                                BSAutoReadLock kLock(&pExtraList->kExtraRWLock);
-                                pBreakable = static_cast<ExtraObjectBreakable*>(pExtraList->kExtraList.GetExtraData(0xc6));
+                                BSAutoReadLock kLock(&pExtraList->ExtraRWLock);
+                                pBreakable = static_cast<ExtraObjectBreakable*>(pExtraList->ExtraData.GetExtraData(0xc6));
                             }
                             const hknpBody* pBody = nullptr;
                             if (impact.spColObj)

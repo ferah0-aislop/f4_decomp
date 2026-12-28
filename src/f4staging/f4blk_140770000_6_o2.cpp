@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESObjectCELL.h"
+#include "TESForm.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140776160
 namespace f4m_140776160 {
@@ -340,22 +343,8 @@ void* Object_1407764d0::FUN_1407764d0() const
 
 // @f4 0x140776520
 namespace f4m_140776520 {
-class TESForm
-{
-public:
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
 
-class TESObjectCELL : public TESForm
-{
-};
 
-class TESWorldSpace : public TESForm
-{
-public:
-    TESObjectCELL* GetCellFromKey(unsigned int auiKey) const;
-};
 
 class Pathing
 {

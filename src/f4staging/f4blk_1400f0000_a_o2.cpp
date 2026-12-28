@@ -139,7 +139,6 @@ bool TES_GetLandColorAtPosition(void* arg1, float* arg2, void* arg3)
 namespace f4m_1400fa240 {
 struct BSGeometry;
 struct TESObjectLAND;
-struct TESObjectCELL { uint8_t pad[0x44]; uint8_t kind; };
 extern "C" float DAT_142c48d60;
 extern "C" TESObjectCELL* FUN_1400f89c0(void* self, int x, int y);
 extern "C" TESObjectLAND* FUN_1403b1530(TESObjectCELL* self);
@@ -162,7 +161,7 @@ BSGeometry* FUN_1400fa240(TES* self, const NiPoint3& coord)
     int cy = iy >> 12;
     TESObjectCELL* cell = FUN_1400f89c0(self, cx, cy);
     if (!cell) goto done;
-    uint32_t k = cell->kind;
+    uint32_t k = cell->cCellState;
     if (k < 3 || k > 8) goto done;
     TESObjectLAND* land = FUN_1403b1530(cell);
     return FUN_1403a46b0(land, coord);

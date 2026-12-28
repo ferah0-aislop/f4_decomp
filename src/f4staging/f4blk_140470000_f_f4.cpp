@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESFaction.h"
+#include "ExtraDataList.h"
 
 // @f4 0x14047f260
 namespace f4m_14047f260 {
@@ -30,17 +31,9 @@ public:
 
 
 
-class DoorTeleportData;
 class HandleManager;
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    __declspec(noalias) void SetRank(int aiRank) throw();
-    DoorTeleportData* GetTeleport() const throw();
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface)
 template <class T, class Manager>

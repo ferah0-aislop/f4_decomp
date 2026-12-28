@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include "ENUM_FORM_ID.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
+#include "TESForm.h"
 
 // @f4 0x140e20840
 namespace f4m_140e20840 {
@@ -16,17 +18,7 @@ enum ForEachResult
 };
 }
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cTESForm[0x1a];
-    unsigned char cFormType;   // 0x1a
-};
 
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (TBO_InstanceData : BSIntrusiveRefCounted, virtual destructor)
 class TBO_InstanceData

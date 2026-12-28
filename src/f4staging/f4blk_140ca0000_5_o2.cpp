@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "BGSKeyword.h"
 #include "BGSObjectInstance.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140ca5050
 namespace f4m_140ca5050 {
@@ -638,14 +639,7 @@ bool Reference_140ca5760::FUN_140ca5760()
 
 // @f4 0x140ca57c0
 namespace f4m_140ca57c0 {
-class BGSKeyword;
-class TBO_InstanceData;
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class IKeywordFormBase
 {
@@ -776,15 +770,7 @@ namespace f4m_140ca5a10 {
 // ActorUtils::IsIncorrectHealObject: whether a heal item is the wrong kind for the actor (a stimpak on a robot,
 // a robot repair kit on anyone else).
 
-class BGSKeyword;
-class TBO_InstanceData;
-class TESBoundObject;
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class IKeywordFormBase
 {

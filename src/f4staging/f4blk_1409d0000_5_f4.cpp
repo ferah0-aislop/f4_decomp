@@ -3,10 +3,10 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1409d5000
 namespace f4m_1409d5000 {
-class BSExtraData;
 class TBO_InstanceData;
 class BGSMod;
 
@@ -32,14 +32,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;
-    void* pHead;
-    void* pTail;
-    void* pFlags;
-};
 
 enum { EXTRA_OBJECT_INSTANCE = 0x35 };
 

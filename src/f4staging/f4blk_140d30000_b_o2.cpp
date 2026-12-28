@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x140d3b4e0
 namespace f4m_140d3b4e0 {
@@ -188,17 +189,12 @@ void NotificationForwarder::FUN_140d3bef0(double value) {
 
 // @f4 0x140d3bf50
 namespace f4m_140d3bf50 {
-class BGSLocation;
 class BSSystemUtility;
 class IMessageBoxCallback;
 class Main;
 class MessageMenuManager;
-class NiPoint3;
 class TES;
 class TESDataHandler;
-class TESObjectCELL;
-class TESObjectREFR;
-class TESWorldSpace;
 enum WARNING_TYPES {};
 namespace BSResource { void Update(); }
 class BSSystemUtility {
@@ -222,11 +218,6 @@ public:
 class TESDataHandler {
 public:
     TESObjectCELL * GetCellFromWorldCoord(float, float, TESWorldSpace *, bool);
-};
-class TESObjectCELL {
-public:
-    bool IsPointInCellExterior(NiPoint3 const &);
-    void AddReference(TESObjectREFR *, bool);
 };
 
 extern uint8_t * DAT_1458cf080;

@@ -7,10 +7,10 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x14037abb0
 namespace f4m_14037abb0 {
-class TBO_InstanceData;
 class TESObjectREFR;
 class HandleManager;
 
@@ -259,11 +259,6 @@ public:
 };
 
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class FindObjectIterator;
 

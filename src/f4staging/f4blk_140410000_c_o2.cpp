@@ -877,8 +877,6 @@ namespace BSContainer
     };
 }
 
-class TESBoundObject;
-class TBO_InstanceData;
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -907,12 +905,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor) const;
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PC_PDB_2019 (TESForm: form type at 0x1a)
 class TESFormLayout

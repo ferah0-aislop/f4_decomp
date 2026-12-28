@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140480020
 namespace f4m_140480020 {
@@ -845,20 +846,11 @@ uint64_t FUN_140480c40(uint64_t arg1)
 
 // @f4 0x140480d10
 namespace f4m_140480d10 {
-class BGSLocationRefType;
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class BGSForcedLocRefType : public BaseFormComponent {
 public:
     BGSLocationRefType* forcedType;
 };
 extern "C" BaseFormComponent* FUN_140154b60(TESForm*, uint32_t);
-class ExtraDataList {
-public:
-    bool HasLocationRefType(const BGSLocationRefType*) const;
-};
 class TESObjectREFR : public TESForm {
 public:
     TESBoundObject* BaseObject() const {

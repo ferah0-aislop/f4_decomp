@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BaseExtraList.h"
 #include "TESObjectCELL.h"
+#include "ExtraDataList.h"
 
 // src: PC_PDB_2019 0x140411410
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -27,16 +28,6 @@ void FUN_1400c2710(ExtraRefrPath*, const NiPoint3&, const NiPoint3&, const NiPoi
                    const NiPoint3&, float, float);
 
 
-// src: PC_PDB_2019 0x140042fa0
-class ExtraDataList
-{
-public:
-    uint32_t refCount;
-    BaseExtraList extraData;
-    BSReadWriteLock lock;
-
-    BSExtraData* AddExtra(BSExtraData* extra);
-};
 
 // src: reasoned name for the scope of a read lock.
 class ExtraListReadLock
@@ -166,9 +157,9 @@ void mem_ObjectReference_TranslateTo(BSScript::IVirtualMachine* apVM, unsigned i
         ExtraRefrPath* path;
         {
             ExtraDataList* extraList = apSelf->spExtraList.pPtr;
-            ExtraListReadLock lock(&extraList->lock);
+            ExtraListReadLock lock(&extraList->ExtraRWLock);
             const unsigned char refrPathType = 0xa1; // src: reasoned from the extra data lookup.
-            path = reinterpret_cast<ExtraRefrPath*>(extraList->extraData.GetExtraData(refrPathType));
+            path = reinterpret_cast<ExtraRefrPath*>(extraList->ExtraData.GetExtraData(refrPathType));
             lock.Unlock();
         }
         if (!path)

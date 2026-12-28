@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 // @f4 0x1400983b0
 namespace f4m_1400983b0 {
@@ -372,7 +374,6 @@ void ExtraDataList::ForEachAliasInExtraInstanceArray(TESObjectREFRDef::IAliasFun
 namespace f4m_1400989a0 {
 
 
-class ExtraDataList;
 
 class TESForm
 {
@@ -439,26 +440,23 @@ struct ExtraAliasInstanceArray : BSExtraData
 	bool HasQuestObject() const;
 };
 
-class ExtraDataList
-{
-public:
-	BSExtraData* GetByType(unsigned char type);
-	bool HasQuestObjectAlias() const;
-};
 
+}
 // src: PC_PDB_2019 0x1400989a0
 bool ExtraDataList::HasQuestObjectAlias() const
 {
-	ExtraReferenceHandle* pExtra = (ExtraReferenceHandle*)const_cast<ExtraDataList*>(this)->GetByType(0x1c);
+    using namespace f4m_1400989a0;
+    using f4m_1400989a0::BSPointerHandle;
+    using f4m_1400989a0::TESObjectREFR;
+	ExtraReferenceHandle* pExtra = (ExtraReferenceHandle*)const_cast<ExtraDataList*>(this)->GetExtraData(0x1c);
 	BSPointerHandle<TESObjectREFR> handle = pExtra ? BSPointerHandle<TESObjectREFR>(pExtra->hRef) : BSPointerHandle<TESObjectREFR>(DAT_1438cce04);
 	NiPointer<TESObjectREFR> spref;
 	BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spref);
 	ExtraAliasInstanceArray* pAliases;
-	if (spref && spref->GetFlag5()) pAliases = (ExtraAliasInstanceArray*)spref->pExtraList->GetByType(0x88);
-	else pAliases = (ExtraAliasInstanceArray*)const_cast<ExtraDataList*>(this)->GetByType(0x88);
+	if (spref && spref->GetFlag5()) pAliases = (ExtraAliasInstanceArray*)spref->pExtraList->GetExtraData(0x88);
+	else pAliases = (ExtraAliasInstanceArray*)const_cast<ExtraDataList*>(this)->GetExtraData(0x88);
 	return pAliases && pAliases->HasQuestObject();
 }
-}   // namespace f4m_1400989a0
 
 // @f4 0x140098a70
 namespace f4m_140098a70 {
@@ -599,7 +597,6 @@ public:
     unsigned char cFormType;
 };
 
-class ExtraDataList;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -618,14 +615,6 @@ inline NiPointer<TESObjectREFR> GetReference(const BSPointerHandle<TESObjectREFR
     return spReference;
 }
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned int uiType;
-};
 
 // The reference an inventory item's extra data came from (type 0x1c).
 struct ExtraReferenceHandle : public BSExtraData
@@ -647,16 +636,15 @@ struct ExtraAliasInstanceArray : public BSExtraData
     unsigned int uiCount;
 };
 
-class ExtraDataList
-{
-public:
-    bool HasAlias() const;
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-};
 
+}
 // src: PC_PDB_2019 0x140098a70
 bool ExtraDataList::HasAlias() const
 {
+    using namespace f4m_140098a70;
+    using f4m_140098a70::BSPointerHandle;
+    using f4m_140098a70::TESObjectREFR;
+    using f4m_140098a70::NiPointer;
     ExtraReferenceHandle* pRefHandle = static_cast<ExtraReferenceHandle*>(GetExtraData(0x1c));
     const BSPointerHandle<TESObjectREFR> hRef = pRefHandle ? BSPointerHandle<TESObjectREFR>(pRefHandle->hContainerRef)
                                                            : BSPointerHandle<TESObjectREFR>(DAT_1438cce04);
@@ -668,4 +656,3 @@ bool ExtraDataList::HasAlias() const
         pAliases = static_cast<ExtraAliasInstanceArray*>(GetExtraData(0x88));
     return pAliases && pAliases->uiCount != 0;
 }
-}   // namespace f4m_140098a70

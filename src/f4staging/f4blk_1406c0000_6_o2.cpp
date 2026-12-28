@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1406c6cf0
 #pragma push_macro("BSHandleRefObject_1406c6cf0")
@@ -127,8 +128,6 @@ extern "C" int FUN_1406c6e90(void* self, void* ptr, int count)
 
 // @f4 0x1406c6ed0
 namespace f4m_1406c6ed0 {
-class BGSKeyword;
-class TBO_InstanceData;
 class TESObjectREFR;
 
 enum ENUM_FORM_ID : int
@@ -180,11 +179,6 @@ public:
     static bool ContainerCanHoldType(ENUM_FORM_ID aeType);
 };
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 struct OBJ_REFR
 {

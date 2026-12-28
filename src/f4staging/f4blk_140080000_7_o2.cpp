@@ -4,11 +4,11 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSPointerHandle.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140087160
 namespace f4m_140087160 {
 struct MemoryManager;
-struct ExtraDataList;
 
 struct ExtraCharge
 {
@@ -55,13 +55,12 @@ struct AllocationContextScope
 };
 
 // src: PC_PDB_2019 0x140087160
-struct ExtraDataList
-{
-    void SetCurrentCharge(float afCharge);
-};
 
+
+}
 void ExtraDataList::SetCurrentCharge(float afCharge)
 {
+    using namespace f4m_140087160;
     AllocationContextScope kScope;
     kScope.Enter(0x5e);
     ExtraCharge* pExtra = FUN_1400436a0(this, 0x28);
@@ -76,7 +75,6 @@ void ExtraDataList::SetCurrentCharge(float afCharge)
     }
     kScope.Leave();
 }
-}   // namespace f4m_140087160
 
 // @f4 0x140087510
 namespace f4m_140087510 {

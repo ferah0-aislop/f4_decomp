@@ -206,8 +206,6 @@ uint32_t FUN_1401a61d0(const InventoryItem* item)
 
 // @f4 0x1401a61f0
 namespace f4m_1401a61f0 {
-class TESBoundObject;
-class TBO_InstanceData;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class Policy>
@@ -219,10 +217,6 @@ private:
     T* pointer;
 };
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class BGSInventoryItem {
 public:
@@ -293,20 +287,13 @@ int FUN_1401a6230(NodeList* a_list, void* a_target)
 
 // @f4 0x1401a62a0
 namespace f4m_1401a62a0 {
-class TESForm;
-class TBO_InstanceData;
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class TESWeightForm {
 public:
     static float GetFormWeight(const TESForm* apForm, const TBO_InstanceData* apInstanceData);
 };
 
-class TESBoundObject;
 
 // src: PC_PDB_2019 (class and member names, layout)
 class BGSInventoryItem {
@@ -457,14 +444,7 @@ bool BGSInventoryItem::IsQuestObject(unsigned int stackIndex) const
 
 // @f4 0x1401a63e0
 namespace f4m_1401a63e0 {
-class TBO_InstanceData;
 
-class ExtraDataList
-{
-public:
-    bool HasQuestObjectAlias() const;
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 struct BGSInventoryItemStack
 {

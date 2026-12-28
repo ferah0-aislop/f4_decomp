@@ -299,13 +299,7 @@ void CellGrid::FUN_1401d35d0(float delta, TaskQueue* queue)
 namespace f4m_1401d3690 {
 // src: PC_PDB_2019 0x1401d3690
 
-struct RunAnimationsParams;
 
-class TESObjectCELL
-{
-public:
-	void RunAnimations(const RunAnimationsParams& arParams) const;
-};
 
 struct GridCell
 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stdint.h>
+#include "TESObject.h"
 
 // @f4 0x140323010
 namespace f4m_140323010 {
@@ -1395,15 +1396,9 @@ int FUN_140323910(void* self, void* arg, char* buffer)
 
 // @f4 0x140323970
 namespace f4m_140323970 {
-class TESObjectREFR;
 
-class TESObject
-{
-public:
-    const char* GetModelFileName(TESObjectREFR* apRef);
-    void GetLODFlatFileName(TESObjectREFR* apRef, char* pnewFileName);
-};
 
+}
 // src: PC_PDB_2019 0x140323970
 void TESObject::GetLODFlatFileName(TESObjectREFR* apRef, char* pnewFileName)
 {
@@ -1413,7 +1408,6 @@ void TESObject::GetLODFlatFileName(TESObjectREFR* apRef, char* pnewFileName)
     size_t len = strlen(pnewFileName);
     strcpy_s(pnewFileName + len - 4, 0x104 - strlen(pnewFileName), "_lod_flat.NIF");
 }
-}   // namespace f4m_140323970
 
 // @f4 0x140323a00
 namespace f4m_140323a00 {

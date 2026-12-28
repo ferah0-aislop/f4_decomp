@@ -12,6 +12,8 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
 
 // @f4 0x14141e210
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -316,26 +318,7 @@ struct BSAutoLockReadLockPolicy
     static void Unlock(T& aLock) { aLock.UnlockRead(); }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
 
-private:
-    uint8_t unknown008[0x10];
-};
-
-// src: PDB 1.10.155 (members, GetExtraData and its parameter); a private stand-in until include/ has it
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char acType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // src: PDB 1.10.155 (member)
 struct BSIntrusiveRefCounted

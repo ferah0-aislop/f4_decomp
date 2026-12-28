@@ -5,6 +5,7 @@
 #include "BSPointerHandle.h"
 #include "Workshop_ContextData.h"
 #include "TESObjectCELL.h"
+#include "ExtraDataList.h"
 
 enum COL_LAYER
 {
@@ -26,11 +27,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-class ExtraDataList
-{
-public:
-    BGSPrimitive* GetPrimitive() const;
-};
 
 class hknpWorld;
 class hknpBSWorld;

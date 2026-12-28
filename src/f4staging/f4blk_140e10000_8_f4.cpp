@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140e187c0
 namespace f4m_140e187c0 {
@@ -394,18 +395,9 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-class TESBoundObject;
 
-class ExtraDataList;
-class TBO_InstanceData;
 class TESForm;
 
-// src: PC_PDB_2019 (ExtraDataList::GetInstanceData)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>

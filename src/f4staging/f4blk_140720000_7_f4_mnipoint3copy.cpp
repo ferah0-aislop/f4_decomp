@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BGSKeyword.h"
 #include "TESWorldSpace.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140727910
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -62,15 +63,7 @@ extern BSHandleEntry DAT_1438cd030[];
 
 
 // src: PC_PDB_2019 (TESObjectCELL: TESForm at 0, TESFullName at 20, two spin locks at 30, sCellFlags at 40)
-class TESObjectCELL : public TESForm
-{
-public:
-    // src: reasoned name (cell flag 1: an interior cell)
-    bool IsInterior() const { return (sCellFlags & 1) != 0; }
 
-    uint8_t pad20[0x40 - 0x20];
-    uint16_t sCellFlags;   // 40
-};
 
 // src: PC_PDB_2019 (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, pParentCell at b8)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

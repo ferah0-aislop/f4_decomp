@@ -20,6 +20,8 @@
 #include "BSPointerHandle.h"
 #include "BGSKeyword.h"
 #include "BGSInventoryItem.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -76,16 +78,6 @@ namespace BSContainer {
     };
 }
 
-// BSReadWriteLock.h layout (Q5 debt: flag-only)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
-};
 
 class BSAutoReadLock   // src: reasoned (scoped read lock)
 {
@@ -129,11 +121,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class ExtraDataList
-{
-public:
-    ObjectRefHandle GetContainerReferenceHandle() const;
-};
 
 template<class T, class Manager> class BSPointerHandleManagerInterface
 {

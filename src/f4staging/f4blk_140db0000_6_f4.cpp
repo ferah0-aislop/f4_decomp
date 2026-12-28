@@ -6,6 +6,8 @@
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
 
 // @f4 0x140db6830
 namespace f4m_140db6830 {
@@ -139,11 +141,6 @@ public:
   char raceData[0x2e8 - 0x68];
   TESModel pBehaviorGraph[2];
 };
-class BSExtraData {
-public:
-  virtual ~BSExtraData();
-  char extraState[0x10];
-};
 class ExtraRaceData : public BSExtraData {
 public:
   BSTSmartPointer<QueuedFile, BSTSmartPointerGamebryoRefCount> spParent;
@@ -167,12 +164,6 @@ struct BSAutoWriteLock {
     if (lock)
       lock->UnlockWrite();
   }
-};
-class BaseExtraList {
-public:
-  void *entries[3];
-  bool RemoveExtra(unsigned char acType) throw();
-  BSExtraData *AddExtra(BSExtraData *);
 };
 class ExtraDataList {
 public:

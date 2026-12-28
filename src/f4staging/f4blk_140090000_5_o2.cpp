@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 // @f4 0x1400952f0
 namespace f4m_1400952f0 {
@@ -532,7 +534,6 @@ namespace f4m_140095be0 {
 extern __declspec(thread) int32_t DAT_146a8c9c0; // current allocation context of this thread
 
 class TESForm;
-class TESObjectREFR;
 
 class BGSLoadGameSubBuffer
 {
@@ -540,14 +541,6 @@ public:
     void* pBuffer;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint8_t ucType;
-};
 
 // Extra data holding a saved animation graph state.
 class ExtraAnimGraphPreload : public BSExtraData
@@ -556,7 +549,6 @@ public:
     BGSLoadGameSubBuffer kBuffer;
 };
 
-class ExtraDataList;
 
 BSExtraData* FUN_1400436a0(ExtraDataList* pList, uint8_t ucType);
 bool FUN_140043ea0(ExtraDataList* pList, uint8_t ucType);
@@ -579,17 +571,12 @@ struct AllocationContextScope
     }
 };
 
-class ExtraDataList
-{
-public:
-    bool RestoreSavedAnimation(TESObjectREFR* apRef);
 
-    uint32_t uiRefCount;
-};
-
+}
 // src: PC_PDB_2019 0x140095be0
 bool ExtraDataList::RestoreSavedAnimation(TESObjectREFR* apRef)
 {
+    using namespace f4m_140095be0;
     AllocationContextScope scope;
     scope.Enter(0x5e);
     ExtraAnimGraphPreload* pPreload = static_cast<ExtraAnimGraphPreload*>(FUN_1400436a0(this, 0x41));
@@ -602,7 +589,6 @@ bool ExtraDataList::RestoreSavedAnimation(TESObjectREFR* apRef)
     scope.Leave();
     return bFound;
 }
-}   // namespace f4m_140095be0
 
 // @f4 0x140095c80
 namespace f4m_140095c80 {

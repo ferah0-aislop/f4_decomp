@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 // @f4 0x1400960c0
 namespace f4m_1400960c0 {
@@ -82,8 +84,6 @@ extern __declspec(thread) uint32_t DAT_146a8c9c0;
 extern int DAT_1438cce00;
 extern char DAT_1438cc980[];
 
-class TESForm;
-struct BSExtraData;
 class ExtraStartingWorldOrCell;
 
 extern bool FUN_140043ea0(void* list, uint8_t type) throw();
@@ -99,25 +99,18 @@ struct ScopedMemoryContext {
     uint32_t saved;
 };
 
-struct BSExtraData {
-    uint8_t pad08[0x18];
-};
 
 class ExtraStartingWorldOrCell : public BSExtraData {
 public:
     TESForm* worldOrCell;
 };
 
-class ExtraDataList {
-public:
-    void SetStartingWorldOrCell(TESForm* apWorldOrCell);
-private:
-    uint8_t pad08[0x20];
-};
 
+}
 // src: PC_PDB_2019 0x140096250
 void ExtraDataList::SetStartingWorldOrCell(TESForm* apWorldOrCell)
 {
+    using namespace f4m_140096250;
     ScopedMemoryContext context(0x5e);
 
     if (!apWorldOrCell) {
@@ -138,7 +131,6 @@ void ExtraDataList::SetStartingWorldOrCell(TESForm* apWorldOrCell)
     }
     extra->worldOrCell = apWorldOrCell;
 }
-}   // namespace f4m_140096250
 
 // @f4 0x140096330
 namespace f4m_140096330 {

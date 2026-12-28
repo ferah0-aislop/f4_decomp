@@ -2,6 +2,7 @@
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, virtual slots)
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "ExtraDataList.h"
 
 
 // Private stand-ins until include/ has the types.
@@ -105,14 +106,6 @@ public:
     OcclusionPlaneLinkedRefData* pData;
 };
 
-// src: PDB 1.10.155 (methods)
-class ExtraDataList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-    BSExtraData* AddExtra(BSExtraData* apExtra);
-    void SetLinkedPlaneRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, int aiEdge);
-};
 
 // Makes sure the reference has occlusion plane data (in the game's extra data memory context): when the list has none
 // and the linked reference is set, the data is made with its linked reference handles cleared and added; the edge is

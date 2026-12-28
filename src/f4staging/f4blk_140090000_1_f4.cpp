@@ -9,6 +9,10 @@
 #include "BSSimpleList.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
+#include "MemoryManager.h"
 
 // @f4 0x140091220
 namespace f4m_140091220 {
@@ -384,62 +388,11 @@ private:
 extern char DAT_1438cc980[];          // MemoryManager singleton storage
 extern unsigned int DAT_1438cce00;    // MemoryManager init fence (2 = initialised)
 
-// src: PC_PDB_2019 (class and member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (DAT_1438cce00 != 2) {
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
-    }
 
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-    class ScrapHeap* GetThreadScrapHeap();
-
-    // Temporary scrap-heap allocation released when it goes out of scope.
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t size, size_t alignment);
-        ~AutoScrapBuffer();
-
-        void* pData;
-    };
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-// src: PC_PDB_2019 (class name)
-class BSExtraData {
-public:
-    BSExtraData() : pNext(nullptr) {}
-    virtual ~BSExtraData();
-
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
-    static void operator delete(void* pvMem);
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t ucType;
-};
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
 BSExtraData* FUN_1400436a0(class ExtraDataList* apList, uint8_t aeType);
 
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // Read-locking policy for BSAutoLock.  src: PC_PDB_2019 (BSAutoReadLockPolicy)
 template <class T>
@@ -486,15 +439,6 @@ public:
     RoomRefData* pData;
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BaseExtraList {
-public:
-    BSExtraData* UnlinkExtra(uint8_t aeType);
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    uint8_t* pPresenceBits;
-};
 
 // src: PC_PDB_2019 (class and member names)
 class ExtraDataList {
@@ -518,7 +462,7 @@ void ExtraDataList::RemoveRoomLinkedRoomRef(ObjectRefHandle ahRef)
             FUN_1400b4530(&kRooms, ahRef, nullptr, nullptr);
             if (!kRooms.m_pkNext && !kRooms.m_item.uiHandle) {
                 BSAutoLock<BSReadWriteLock, BSAutoWriteLockPolicy> kLock(ExtraRWLock);
-                BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->ucType);
+                BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->cEtype);
                 if (pRemoved) {
                     delete pRemoved;
                 }

@@ -9,6 +9,8 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 // @f4 0x140431070
 namespace f4m_140431070 {
@@ -565,11 +567,6 @@ private:
 class NiNode : public NiAVObject {};
 class BSFadeNode : public NiNode {};
 
-struct BSExtraData {
-    virtual ~BSExtraData();
-    BSExtraData* next;
-    uint8_t type;
-};
 
 class BSAnimationGraphManager;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -587,10 +584,6 @@ public:
     bool removeFromAnimatedRefs;
 };
 
-class ExtraDataList {
-public:
-    BSExtraData* GetByType(unsigned char type);
-};
 
 class LoadedRefData {
 public:
@@ -648,7 +641,7 @@ void TESObjectREFR::UpdateAnimation(float deltaTime) {
 
     const bool animated = loadedData ? loadedData->IsInAnimatedRefs() : false;
     if (animated && !loadedData->IsQueuedForRemoval()) {
-        ExtraAnimGraphManager* extra = static_cast<ExtraAnimGraphManager*>(extraList->GetByType(ExtraAnimGraphManager::kType));
+        ExtraAnimGraphManager* extra = static_cast<ExtraAnimGraphManager*>(extraList->GetExtraData(ExtraAnimGraphManager::kType));
         if (extra) {
             if (extra->removeFromAnimatedRefs) {
                 TESObjectCELL::QueueAnimatedRefOperation(this, false);

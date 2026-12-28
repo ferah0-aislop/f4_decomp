@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "TESFullName.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403b39a0
 namespace f4m_1403b39a0 {
@@ -68,7 +69,6 @@ public:
     unsigned char uiClientData;
 };
 
-class TESObjectCELL;
 
 class Pathing
 {
@@ -87,33 +87,15 @@ bool FUN_140db0410(Actor* apActor, BSPathingLocation& arGoal);
 
 class EXTERIOR_DATA;
 class INTERIOR_DATA;
-class TESObjectLAND;
-class NavMeshArray;
 
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    bool GetActorInLockList(Actor& arActor) const;
-    bool IsLastLockListActorLeaving(Actor& arActor);
 
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    bool bAutoWaterLoaded;
-    bool bCellDetached;
-    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
-    void* pCellData;
-    TESObjectLAND* pCellLand;
-    float fWaterHeight;
-    NavMeshArray* pNavMeshes;
-    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA;
-};
-
+}
 // src: PC_PDB_2019 0x1403b39a0
 bool TESObjectCELL::IsLastLockListActorLeaving(Actor& arActor)
 {
+    using namespace f4m_1403b39a0;
+    using f4m_1403b39a0::BSTSmartPointer;
+    using f4m_1403b39a0::BSTSmartPointerIntrusiveRefCount;
     bool bResult = GetActorInLockList(arActor);
     if (bResult) {
         BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spthisPathingCell;
@@ -136,4 +118,3 @@ bool TESObjectCELL::IsLastLockListActorLeaving(Actor& arActor)
     }
     return bResult;
 }
-}   // namespace f4m_1403b39a0

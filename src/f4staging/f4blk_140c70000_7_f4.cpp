@@ -13,6 +13,9 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140c77730
 namespace f4m_140c77730 {
@@ -358,7 +361,6 @@ struct BSTEventSource {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 };
 
-class TESBoundObject;
 
 // The placement of a reference.  src: PC_PDB_2019 OBJ_REFR
 struct OBJ_REFR {
@@ -565,32 +567,8 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-// One piece of extra data.  src: PC_PDB_2019 BSExtraData
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
 
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
-
-// A list of extra data.  src: PC_PDB_2019 BaseExtraList
-class BaseExtraList {
-public:
-    // src: f4decomp_symbols.json (BaseExtraList::GetExtraData)
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // Extra data attached to a reference.  src: PC_PDB_2019 ExtraDataList
 class ExtraDataList : public BSIntrusiveRefCounted {

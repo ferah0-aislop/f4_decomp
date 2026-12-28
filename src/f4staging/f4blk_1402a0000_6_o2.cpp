@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "TESFile.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x1402a6030
 namespace f4m_1402a6030 {
@@ -20,12 +21,6 @@ enum CHUNK_ID
 };
 
 
-struct BGSLocalizedString
-{
-    void LoadChunk(TESFile& apFile);
-
-    void* data;
-};
 
 struct TESCondition
 {

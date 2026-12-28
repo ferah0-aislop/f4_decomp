@@ -11,6 +11,7 @@
 #include <math.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "ExtraDataList.h"
 
 class Actor;
 class AIProcess;
@@ -182,10 +183,6 @@ struct ExtraFollowerSwimBreadcrumb {
     bool bSwimming;
 };
 
-class ExtraDataList {
-public:
-    ObjectRefHandle GetContainerReferenceHandle() const;
-};
 
 static inline bool IsDeleted(const TESObjectREFR* ref) { return (ref->iFormFlags >> 5) & 1; }
 static inline bool IsDisabled(const TESObjectREFR* ref) { return (ref->iFormFlags >> 11) & 1; }

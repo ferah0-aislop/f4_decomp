@@ -5,6 +5,11 @@
 // "open": nobody knows.
 #pragma once
 #include "f4_common.h"
+// Opt-in, as sources that define a `BSExtraData` of their own read this header: write
+// #define BASEEXTRALIST_GETBYTYPE before the first #include.
+#if defined(BASEEXTRALIST_GETBYTYPE)
+#include "BSExtraData.h"
+#endif
 
 class BSExtraData;
 
@@ -15,6 +20,29 @@ public:
     BSExtraData * pHead;   // 0x0: 10 functions, 172 copies, 20 cite the PDB
     BSExtraData ** ppTail;   // 0x8: 4 functions, 167 copies, 20 cite the PDB
     unsigned char * pFlags;   // 0x10: 1 functions, 162 copies, 20 cite the PDB; cited as `pPresence`
+
+    // By copies: 10 of 16 have it so.
+    bool HasType(unsigned char aeType) const
+    {
+        if (!pFlags)
+            return false;
+        return ((pFlags[aeType >> 3] >> (aeType % 8)) & 1) != 0;
+    }
+#if defined(BASEEXTRALIST_GETBYTYPE)
+    // By copies: 10 of 12 have it so.
+    BSExtraData * GetByType(unsigned char aeType) const
+    {
+        BSExtraData * pFound = 0;
+        if (HasType(aeType)) {
+            for (BSExtraData * pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
+                if (pExtra->cEtype == aeType) {
+                    pFound = pExtra;
+                }
+            }
+        }
+        return pFound;
+    }
+#endif
 
     // Named by the units: address, units that write it so, and those that don't.
     BSExtraData * AddExtra(BSExtraData *);   // 0x140080410: 28

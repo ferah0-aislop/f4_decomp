@@ -209,7 +209,6 @@ void GridCellArray::AttachToWorld(NiNode *apRoot, unsigned aiX, unsigned aiY) {
 
 // @f4 0x1401d38e0
 namespace f4m_1401d38e0 {
-class NiNode;
 class TES {
 public:
     char gridState[0x20];
@@ -219,16 +218,6 @@ public:
 extern TES* DAT_145aa4288;
 extern unsigned char DAT_1436d9b90, DAT_1436d9ba8;
 extern BSSpinLock DAT_1458d5560;
-class TESObjectCELL : public TESForm {
-public:
-    void Detach(bool, bool);
-    void AttachToWorld(NiNode*);
-    void AttachModels(bool);
-    void RegisterCombinedObjectVisibility();
-    void DetachHavokForActors();
-    void DetachHavokForReferences();
-    void DetachCombinedObjectArt();
-};
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     struct IteratorBase { ~IteratorBase() {} };

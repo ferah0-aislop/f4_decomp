@@ -14,6 +14,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1406d67b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -173,12 +174,6 @@ public:
     float fFleeDistance;
 };
 
-class TESObjectCELL : public TESForm {
-public:
-    char cellData[0x40 - 0x20];
-    unsigned short cellFlags;
-    bool IsInterior() const throw() { return (cellFlags & 1) != 0; }
-};
 class TESWorldSpace;
 class DoorTeleportData;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

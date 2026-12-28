@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
+#include "TESForm.h"
 
 // @f4 0x140d29ce0
 namespace f4m_140d29ce0 {
@@ -134,15 +136,7 @@ namespace f4m_140d29dc0 {
 
 class IGCQueue;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
-class TESBoundObject : public TESForm
-{
-};
 
 class TESDataHandler
 {

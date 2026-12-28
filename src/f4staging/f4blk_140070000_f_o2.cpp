@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <string.h>
 #include "NiRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x14007f020
 namespace f4m_14007f020 {
@@ -1486,7 +1487,6 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-struct BSExtraData;
 
 struct ExtraFlags_14007fdc0
 {
@@ -1497,19 +1497,12 @@ struct ExtraFlags_14007fdc0
     uint8_t e;
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;         // 0x00
-    BSExtraData** ppTail;       // 0x08
-    uint8_t* pFlags;            // 0x10
 
-    void SetHasExtra(unsigned char acType);
-};
-
+}
 // src: PC_PDB_2019 0x14007fdc0
 void BaseExtraList::SetHasExtra(unsigned char acType)
 {
+    using namespace f4m_14007fdc0;
     ScopedMemoryContext_14007fdc0 scope(0x5e);
     uint32_t index = acType >> 3;
     if (index < 0x1b)
@@ -1530,7 +1523,6 @@ void BaseExtraList::SetHasExtra(unsigned char acType)
         pFlags[index] |= (uint8_t)(1 << (acType & 7));
     }
 }
-}   // namespace f4m_14007fdc0
 
 // @f4 0x14007fed0
 namespace f4m_14007fed0 {

@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESBoundObject.h"
+#include "TESForm.h"
 
 // @f4 0x140b8f220
 namespace f4m_140b8f220 {
@@ -115,8 +117,7 @@ void PipboyInventoryMenu::UseItem(unsigned int handleID, unsigned int stackIndex
 // @f4 0x140b8f370
 namespace f4m_140b8f370 {
 // src: PC_PDB_2019 0x140b8f370
-class TESForm { public: char formData[0x1a]; unsigned char formType; };
-class TESBoundObject : public TESForm {};
+
 class BGSInventoryItem { public: TESBoundObject* object; };
 class TBO_InstanceData { public: virtual ~TBO_InstanceData(); long refCount; };
 class BGSObjectInstance {
@@ -176,7 +177,7 @@ void PipboyInventoryMenu::DropItem(unsigned handleID,StackIDs& stackIDs,unsigned
     if (object) {
         if (stackIDs.size && DAT_1458d4980->IsItemQuestObject(handleID,static_cast<unsigned*>(stackIDs.data)[0])) {
             SendHUDMessage::ShowHUDMessage(DAT_14372e750,0,true,true);
-        } else if (object->formType == 0x2f) {
+        } else if (object->cFormType == 0x2f) {
             SendHUDMessage::ShowHUDMessage(DAT_143731900,0,true,true);
         } else {
             const BGSInventoryItem* item = DAT_1458d4980->RequestInventoryItem(handleID);

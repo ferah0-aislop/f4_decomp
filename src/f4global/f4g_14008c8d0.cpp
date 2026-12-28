@@ -4,6 +4,7 @@
 
 #include <new>
 #include <type_traits>
+#include "ExtraDataList.h"
 
 class TESObjectREFR;
 
@@ -97,13 +98,6 @@ public:
     AttachmentState attachment;
 };
 
-// src: PC_PDB_2019 0x140042fa0, 0x1400436a0
-class ExtraDataList {
-public:
-    void AddAttachRefChild(ObjectRefHandle ahChild);
-    BSExtraData* GetExtraData(uint8_t type) const;
-    BSExtraData* AddExtra(BSExtraData* extra);
-};
 
 // src: PC_PDB_2019 0x1400078e0
 enum MEM_CONTEXT {

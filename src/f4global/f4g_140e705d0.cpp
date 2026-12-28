@@ -16,6 +16,7 @@
 #include "TESDescription.h"
 #include "BGSInventoryItem.h"
 #include "BGSInventoryList.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x140e705d0
 
@@ -155,26 +156,7 @@ public:
 }
 
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-public:
-    BGSSoundTagSet* soundTagSet;
-};
 
-class TESBoundObject : public TESForm
-{
-public:
-    struct Bounds
-    {
-        short minX, minY, minZ;
-        short maxX, maxY, maxZ;
-    };
-
-    Bounds bounds;
-    BGSMod::Template::Items objectTemplate;
-    BGSPreviewTransform previewTransform;
-    BGSSoundTagComponent soundTagComponent;
-};
 
 // src: PC_PDB_2019 0x140e705d0 and the component types in RTTI
 

@@ -8,6 +8,9 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "TESFile.h"
+#include "TESObjectCELL.h"
+#include "TESForm.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1401791d0
 namespace f4m_1401791d0 {
@@ -257,16 +260,7 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESWorldSpace* apWorldSpace, i
 
 // @f4 0x1401793e0
 namespace f4m_1401793e0 {
-class TESForm {
-public:
-    static TESForm* GetFormByNumericID(uint32_t formID);
 
-    uint8_t pad00[0x1a];
-    uint8_t formType;   // 0x3f cell, 0x4a worldspace
-};
-
-class TESObjectCELL : public TESForm {};
-class TESWorldSpace : public TESForm {};
 
 struct UnloadedRefData {
     uint32_t iRefID;
@@ -290,9 +284,9 @@ void BGSConstructFormsInAllFilesMap::AddReference(const UnloadedRefData* apUnloa
 {
     TESForm* pParent = TESForm::GetFormByNumericID(apUnloadedRefData->iParentSpaceID);
     if (pParent) {
-        if (pParent->formType == 0x3f) {
+        if (pParent->cFormType == 0x3f) {
             AddReference(static_cast<TESObjectCELL*>(pParent), apUnloadedRefData->iRefID, aiFlags);
-        } else if (pParent->formType == 0x4a) {
+        } else if (pParent->cFormType == 0x4a) {
             uint32_t uiCellKey = apUnloadedRefData->uiCellKey;
             AddReference(static_cast<TESWorldSpace*>(pParent), static_cast<int16_t>(uiCellKey >> 16), static_cast<int16_t>(uiCellKey),
                          apUnloadedRefData->iRefID, aiFlags);

@@ -1,16 +1,10 @@
 #include "f4_common.h"
+#include "ExtraDataList.h"
 
 class BSExtraData;
-class ExtraDataList;
 class ExtraLock;
 class MemoryManager;
 struct REFR_LOCK;
-class ExtraDataList {
-public:
-    ::BSExtraData * AddExtra(::BSExtraData *);
-    ::BSExtraData * GetExtraData(unsigned char) const;
-    ::ExtraLock * SetLockPtr(::REFR_LOCK * apLock);
-};
 class MemoryManager {
     friend class ::ExtraDataList;
 public:

@@ -8,6 +8,7 @@
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
 #include "BGSInventoryItem.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403fa2b0
 namespace f4m_1403fa2b0 {
@@ -458,17 +459,9 @@ public:
 };
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-class TESBoundObject;
 class TESDataHandler;
 class TESObjectREFR;
 class PlayerCharacter;
-struct TESWorldSpace;
-struct TESObjectCELL {
-    char form[64];
-    unsigned short sCellFlags;
-    char cellData[134];
-    TESWorldSpace* pWorldSpace;
-};
 struct RefCount {
     virtual void destroy();
     virtual void DeleteThis();

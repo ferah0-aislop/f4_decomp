@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 class HandleManager;
 
@@ -140,15 +142,6 @@ public:
     InstanceData WeaponData;   // 0x198
 };
 
-// src: PC_PDB_2019 (BSExtraData: vftable, next, type)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;        // 0x08
-    unsigned char cType;       // 0x10
-};
 
 // src: PC_PDB_2019 (ExtraDroppedItemList: the handles of the items dropped from the reference)
 class ExtraDroppedItemList : public BSExtraData
@@ -173,13 +166,6 @@ inline bool IsValidNode(const BSSimpleList<T>* apNode)
 // deletion below spells out its destructor: RemoveAll, then the memory manager).
 void FUN_1400b4c40(BSSimpleList<ObjectRefHandle>* apList, void (*apfnDelete)(BSSimpleList<ObjectRefHandle>*, void*), void* apData);
 
-class ExtraDataList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-    TBO_InstanceData* GetInstanceData() const;
-    void GetDroppedWeapon(NiPointer<TESObjectREFR>& aspDroppedWeapOut, const TESBoundObject* apBaseObject);
-};
 
 // True when the weapon (its instance data first, else the base form) is flagged not playable.
 inline bool IsNotPlayable(const TESObjectREFR& arRef, const TESObjectWEAP& arWeapon)

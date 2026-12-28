@@ -12,6 +12,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSPointerHandle.h"
+#include "BaseExtraList.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1409ccfd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -259,7 +261,6 @@ static inline NiPointer<TESObjectREFR> GetRefFromHandle(const ObjectRefHandle& a
     return NiPointer<TESObjectREFR>(p, 0);
 }
 
-class BSExtraData;
 
 class ExtraAnimGraphPreload {
 public:
@@ -269,15 +270,6 @@ public:
     bool bFlag156;
 };
 
-class BaseExtraList {
-public:
-    bool RemoveExtra(uint8_t aeType);
-    BSExtraData* GetExtraData(uint8_t aeType) const;
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 class TBO_InstanceData {
 public:
@@ -296,7 +288,6 @@ class TESBoundObject;
 class TESForm;
 class TESObjectREFR;
 class TESRace;
-class IKeywordFormBase;
 
 class ExtraDataList {
 public:
@@ -467,10 +458,6 @@ public:
     virtual void SetActorValue(const ActorValueInfo& arInfo, float afValue);
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESForm {
 public:

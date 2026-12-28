@@ -1,8 +1,12 @@
 // src/f4staging/f4blk_140080000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
+#include "NiTransform.h"
 
 // @f4 0x14008c080
 namespace f4m_14008c080 {
@@ -305,54 +309,9 @@ void* FUN_14008c660(void* a)
 
 // @f4 0x14008c690
 namespace f4m_14008c690 {
-// A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
-// register and the other three through SSE registers, which is how this forwarding compiles.
-class __declspec(align(16)) NiPoint4
-{
-public:
-    NiPoint4& operator=(const NiPoint4& src)
-    {
-        Set(src.x, src.y, src.z, src.w);
-        return *this;
-    }
 
-    void Set(float fX, float fY, float fZ, float fW)
-    {
-        x = fX;
-        y = fY;
-        z = fZ;
-        w = fW;
-    }
 
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // Extra data type 0xAD: the initial transform of an attach node. Its class name is not known; it holds one transform.
 class ExtraAttachNodeTransform : public BSExtraData
@@ -361,16 +320,12 @@ public:
     NiTransform kTransform;
 };
 
-class ExtraDataList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char acType) const;
-    bool GetAttachNodeInitialTransform(NiTransform& arOutTrans) const;
-};
 
+}
 // src: PC_PDB_2019 0x14008c690
 bool ExtraDataList::GetAttachNodeInitialTransform(NiTransform& arOutTrans) const
 {
+    using namespace f4m_14008c690;
     ExtraAttachNodeTransform* pExtra = static_cast<ExtraAttachNodeTransform*>(GetExtraData(0xad));
     if (pExtra)
     {
@@ -381,7 +336,6 @@ bool ExtraDataList::GetAttachNodeInitialTransform(NiTransform& arOutTrans) const
     }
     return false;
 }
-}   // namespace f4m_14008c690
 
 // @f4 0x14008ca60
 namespace f4m_14008ca60 {

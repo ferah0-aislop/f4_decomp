@@ -9,6 +9,8 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140eb1280
 namespace f4m_140eb1280 {
@@ -338,16 +340,10 @@ void PlayerCharacter::OnPlayerAction(DEFAULT_OBJECT aeAction, TESActionData* apA
 
 // @f4 0x140eb1840
 namespace f4m_140eb1840 {
-class BSReadWriteLock {
-public:
-    void FUN_141b109b0();
-    void UnlockWrite();
-    uint64_t data;
-};
 
 struct AutoWriteLock {
     explicit AutoWriteLock(BSReadWriteLock* l) : lock(l) {
-        lock->FUN_141b109b0();
+        lock->LockForWrite();
     }
     void Release() {
         if (lock) {
@@ -357,16 +353,7 @@ struct AutoWriteLock {
     BSReadWriteLock* lock;
 };
 
-class ExtraDataList {
-public:
-    void* unk000;
-    void* unk008;
-    void* unk010;
-    void* unk018;
-    BSReadWriteLock lock;
-};
 
-class BSExtraData;
 BSExtraData* GetFollowerExtraData(const ExtraDataList* list);
 
 struct TESObjectREFR {
@@ -421,7 +408,7 @@ struct FollowerCounter {
 // Counts the player's followers matching this counter.
 uint32_t FollowerCounter::FUN_140eb1840() {
     uint32_t count = 0;
-    AutoWriteLock locker(&DAT_145aa4388->extraList->lock);
+    AutoWriteLock locker(&DAT_145aa4388->extraList->ExtraRWLock);
     ExtraDataList* list = DAT_145aa4388->extraList;
     BSExtraData* extra = GetFollowerExtraData(list);
     if (extra) {

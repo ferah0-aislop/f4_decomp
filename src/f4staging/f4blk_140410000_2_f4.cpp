@@ -10,6 +10,10 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
+#include "ActorValueOwner.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140412130
 namespace f4m_140412130 {
@@ -76,30 +80,13 @@ public:
     unsigned char cNotifying;
 };
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
-class TESBoundObject;
 struct OBJ_REFR
 {
     NiPoint3A Angle;                    // +00 guess
@@ -138,11 +125,6 @@ struct LOADED_REF_DATA {
 };
 
 class BGSInventoryList;
-class TBO_InstanceData;
-class ExtraDataList {
-public:
-    TBO_InstanceData* CreateInstanceData(TESBoundObject*, bool);
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefManager = BSTSmartPointerIntrusiveRefCount>

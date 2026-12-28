@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140a9f000
 namespace f4m_140a9f000 {
@@ -437,9 +438,8 @@ namespace f4m_140a9f3c0 {
 // addr: 0x140a9f3c0
 // src: PC_PDB_2019 0x140a9f3c0
 // src: reasoned from disassembly
-class TBO_InstanceData;
+
 struct ExtraDataListBase_140a9f3c0 { char pad[8]; };
-class ExtraDataList : public ExtraDataListBase_140a9f3c0 { public: TBO_InstanceData* GetInstanceData() const; };
 struct Sub_140a9f3c0 { virtual void v0(); virtual bool Check(void* a, TBO_InstanceData* b); };
 struct Obj_140a9f3c0 { char pad[0x50]; Sub_140a9f3c0 sub; char pad2[0xA8]; ExtraDataList* extra; };
 struct Cache_140a9f3c0 { bool value; bool valid; Obj_140a9f3c0** a; void** b; };

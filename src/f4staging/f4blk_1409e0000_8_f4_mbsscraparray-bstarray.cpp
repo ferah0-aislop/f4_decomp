@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409e8e80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -16,20 +18,9 @@ namespace f4m_1409e8e80 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class NiAVObject;
 class BSExtraData;
-class TESActorBase;
 
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile int iWriterThread;
-    volatile int iLock;
-};
 
 class BSAutoReadLock
 {
@@ -45,15 +36,6 @@ public:
 };
 
 
-class ExtraDataList
-{
-public:
-    TESActorBase* GetLevCreaOriginalBase() const;
-
-    void* pVTable;
-    BaseExtraList kExtraData;
-    BSReadWriteLock kExtraRWLock;
-};
 
 class TESForm
 {
@@ -251,8 +233,8 @@ void BuildModTree()
     BGSObjectInstanceExtra* pinstanceExtra;
     {
         ExtraDataList* plist = sprobot->spExtraList;
-        BSAutoReadLock locker(&plist->kExtraRWLock);
-        pinstanceExtra = (BGSObjectInstanceExtra*)plist->kExtraData.GetExtraData(0x35);
+        BSAutoReadLock locker(&plist->ExtraRWLock);
+        pinstanceExtra = (BGSObjectInstanceExtra*)plist->ExtraData.GetExtraData(0x35);
     }
 
     if (!DAT_145a5f8a8 && pinstanceExtra)

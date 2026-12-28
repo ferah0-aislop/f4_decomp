@@ -10,6 +10,9 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140d904b0
 namespace f4m_140d904b0 {
@@ -18,16 +21,6 @@ class AIProcess;
 class TESPackage;
 class HandleManager;
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>: the read-lock policy of the scoped guard).
 template <class T>
@@ -128,16 +121,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (class BSExtraData, 0x18 bytes)
-class BSExtraData
-{
-public:
-	virtual ~BSExtraData();
-
-	BSExtraData* pNext;
-	uint16_t usFlags;
-	uint8_t ucType;
-};
 
 // src: PC_PDB_2019 (class ExtraFollower: the actors following this reference)
 class ExtraFollower : public BSExtraData
@@ -152,21 +135,8 @@ public:
 	BSTArray<FollowerInfo> FollowerArray;
 };
 
-// src: PC_PDB_2019 (class BSIntrusiveRefCounted, 4 bytes: the reference count)
-class BSIntrusiveRefCounted
-{
-public:
-	volatile uint32_t uiRefCount;
-};
 
 
-// src: PC_PDB_2019 (class ExtraDataList, 0x28 bytes: ExtraData at 8, ExtraRWLock at 0x20)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-	BaseExtraList ExtraData;
-	mutable BSReadWriteLock ExtraRWLock;
-};
 
 BSExtraData* GetFollowerExtraData(const ExtraDataList* apList);
 

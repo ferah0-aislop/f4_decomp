@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "TESObjectCELL.h"
+#include "OBJ_REFR.h"
 
 // @f4 0x14040ec60
 namespace f4m_14040ec60 {
@@ -261,34 +263,13 @@ namespace f4m_14040eff0 {
 
 // Private stand-ins until include/ has the types; layouts after CommonLibF4 (TESObjectREFRs.h, TESForms.h,
 // PlayerCharacter.h); virtual slots CommonLibF4 does not name here are named by their offsets.
-class BGSLocation;     // src: RTTI
-class ExtraDataList;   // src: RTTI
-class TESWorldSpace;   // src: RTTI
+
 
 // src: CommonLibF4 NiPoint3.h (a NiPoint3 aligned to 16 bytes)
-struct __declspec(align(16)) NiPoint3A : NiPoint3
-{
-};
 
-class TESBoundObject;   // src: RTTI
 
-// src: CommonLibF4 TESObjectREFRs.h
-struct OBJ_REFR
-{
-    NiPoint3A angle;                   // 00
-    NiPoint3A location;                // 10
-    TESBoundObject* objectReference;   // 20
-};
 
-// src: RTTI (TESObjectCELL); fields after CommonLibF4 TESForms.h
-class TESObjectCELL
-{
-public:
-    uint8_t unknown000[0x40];
-    uint16_t cellFlags;          // 40 (bit 0: interior)
-    uint8_t unknown042[0x86];
-    TESWorldSpace* worldSpace;   // C8
-};
+
 
 // src: RTTI (PlayerCharacter); currentLocation after CommonLibF4 PlayerCharacter.h
 class PlayerCharacter
@@ -521,8 +502,8 @@ BGSLocation* TESObjectREFR::FUN_14040eff0() const
         return FUN_1403af4d0(parentCell);
     }
     TESObjectCELL* cell = GetSaveParentCell();
-    if (cell && !(cell->cellFlags & 1) && cell->worldSpace) {
-        return FUN_140496360(cell->worldSpace, data.location);
+    if (cell && !(cell->sCellFlags & 1) && cell->pWorldSpace) {
+        return FUN_140496360(cell->pWorldSpace, data.Location);
     }
     return FUN_140090360(extraList);
 }

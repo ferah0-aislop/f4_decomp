@@ -13,6 +13,7 @@
 #include "ActorValueStorage.h"
 #include "BSNonReentrantSpinLock.h"
 #include "BSPointerHandle.h"
+#include "TESObjectCELL.h"
 class Actor;
 // Q14: The actor handle needs a nontrivial copy for the two by-address formation arguments.
 template <> class BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
@@ -48,7 +49,6 @@ class BGSPackageDataList;
 class BSNavmeshInfo;
 class BSPathingAvoidNodeArray;
 class BSPathingCell;
-class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
 
@@ -469,15 +469,6 @@ public:
     void SetProcedureHeadTrackTarget(Actor* apActor, TESObjectREFR* apTarget);
 };
 
-class TESObjectCELL : public TESForm
-{
-public:
-    bool IsInterior() const { return (sCellFlags & 1) != 0; }
-    void* fullNameVtable;
-    void* strFullName;
-    BSSpinLock GrassCreateLock, GrassTaskLock;
-    unsigned short sCellFlags;
-};
 
 extern TESWorldSpace* FUN_14040f290(const TESObjectREFR*); // GetWorldSpace
 

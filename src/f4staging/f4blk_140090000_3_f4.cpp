@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140090000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BASEEXTRALIST_GETBYTYPE
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -7,6 +8,7 @@
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
 #include "BSPointerHandle.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140093100
 namespace f4m_140093100 {
@@ -195,13 +197,6 @@ public:
   static void *operator new(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
   }
-};
-class BaseExtraList {
-public:
-  BSExtraData *pHead;
-  BSExtraData **ppTail;
-  unsigned char *pFlags;
-  BSExtraData *UnlinkExtra(unsigned char);
 };
 typedef BSSimpleList<TESObjectREFR *> WaterRefList;
 extern void FUN_1400b4400(WaterRefList *, TESObjectREFR *const &,

@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "BGSLocation.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1405e3650
 namespace f4m_1405e3650 {
@@ -383,7 +384,6 @@ uint32_t PrintCollectionFunctor::FUN_1405e3cd0(const ObjectRefHandle& handle)
 // @f4 0x1405e3f70
 namespace f4m_1405e3f70 {
 class HandleManager;
-class ExtraDataList;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>
@@ -410,13 +410,6 @@ class BGSLocationRefType : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (ExtraDataList; only the functions used here)
-class ExtraDataList
-{
-public:
-    BGSLocation* GetLocation() const;          // src: PC_PDB_2019 0x140090360
-    BGSLocation* GetEditorLocation() const;    // src: PC_PDB_2019 0x140090470
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

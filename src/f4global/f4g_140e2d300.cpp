@@ -16,6 +16,7 @@
 #include "TESFullName.h"
 #include "BGSInventoryItem.h"
 #include "BGSInventoryList.h"
+#include "TESObjectCELL.h"
 
 // src: modding community, package object categories
 enum PACKAGE_OBJECT_TYPE
@@ -110,18 +111,6 @@ public:
 // src: RTTI, TESObjectCELL has a TESFullName base
 
 
-// src: RTTI and modding community
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    enum { kInterior = 1 };
-
-    bool IsInterior() const { return (cellFlags & kInterior) != 0; }
-
-    BSSpinLock cellRefLock;
-    BSSpinLock grassLock;
-    unsigned short cellFlags;
-};
 
 // src: PC_PDB_2019 0x140717f60
 class TESPackage : public TESForm

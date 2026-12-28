@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "ExtraDataList.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -89,14 +90,6 @@ class BSPathingAvoidNodeArray;
 class TESActorBase : public TESForm {};
 class TESNPC : public TESActorBase {};
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-    TESActorBase* GetLevCreaOriginalBase() const;
-    void SetOwnership(TESForm* apOwner, bool abForce);
-    void GetUniqueID(unsigned short& ausUniqueID, unsigned int& auiContainerID) const;
-};
 
 class TESValueForm
 {

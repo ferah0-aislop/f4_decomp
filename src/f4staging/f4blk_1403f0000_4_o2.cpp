@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1403f4050
 namespace f4m_1403f4050 {
@@ -1205,9 +1206,6 @@ void FUN_1403f4e00(TESObjectREFR* reference, bool disabled)
 
 // @f4 0x1403f4ee0
 namespace f4m_1403f4ee0 {
-class BGSLocation;
-class DoorTeleportData;
-struct TESObjectCELL;
 struct TESForm {
   virtual ~TESForm();
   virtual void VFunc1();
@@ -1307,9 +1305,6 @@ struct BGSDefaultObjectManager {
   char reserved[0xd8];
   TESForm* defaultA;
   TESForm* defaultB;
-};
-struct ExtraDataList {
-  BGSLocation* GetLocation() const;
 };
 struct TESObjectREFR : TESForm {
   bool MustRefPersist(bool abCheckUserList);

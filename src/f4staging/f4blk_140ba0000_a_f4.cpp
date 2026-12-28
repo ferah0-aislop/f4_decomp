@@ -10,6 +10,9 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BaseExtraList.h"
+#include "BSReadWriteLock.h"
+#include "BSScrapArray.h"
 
 // @f4 0x140baa5b0
 namespace f4m_140baa5b0 {
@@ -186,15 +189,6 @@ void FUN_141b11250(BSTArrayHeapAllocator* apAllocator);
 
 
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    long uiLock;
-};
 
 class BSAutoReadLock
 {
@@ -209,15 +203,7 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData;
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    unsigned char pad00[0x18];
-};
 
 class ExtraDataList
 {
@@ -234,7 +220,6 @@ public:
 };
 
 
-class TESBoundObject;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -378,15 +363,6 @@ struct FormValuePair : public BSTArrayIteratorBase
     unsigned int uiValue;
 };
 
-class BSScrapArrayAllocator
-{
-public:
-    void Deallocate();
-
-    void* pScrapHeap;
-    void* data;
-    unsigned int capacity;
-};
 
 template <class T>
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
@@ -394,7 +370,7 @@ class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 public:
     ScrapArray()
     {
-        pScrapHeap = 0;
+        heap = 0;
         data = 0;
         capacity = 0;
         FUN_141b10d00(this);

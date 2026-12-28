@@ -10,15 +10,15 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409ebba0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_1409ebba0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class NiAVObject;
 class BSExtraData;
-class TESObjectCELL;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
 
@@ -38,14 +38,6 @@ struct BSTTuple {
     B second;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    int32_t iWriterThread;
-    int32_t iLock;
-};
 
 class BSAutoReadLock {
 public:
@@ -60,12 +52,6 @@ public:
 };
 
 
-class ExtraDataList {
-public:
-    void* pVTable;
-    BaseExtraList kExtraData;
-    BSReadWriteLock kExtraRWLock;
-};
 
 namespace BGSMod {
     namespace Attachment {
@@ -296,8 +282,8 @@ namespace BuildABot {
         BGSObjectInstanceExtra* pInstanceExtra;
         {
             ExtraDataList* pList = arRobot.spExtraList;
-            BSAutoReadLock locker(&pList->kExtraRWLock);
-            pInstanceExtra = reinterpret_cast<BGSObjectInstanceExtra*>(pList->kExtraData.GetExtraData(0x35));
+            BSAutoReadLock locker(&pList->ExtraRWLock);
+            pInstanceExtra = reinterpret_cast<BGSObjectInstanceExtra*>(pList->ExtraData.GetExtraData(0x35));
         }
         bool bChanged = false;
         for (ModAndIdx* it = arModAndIdxA.begin().pItem; it != arModAndIdxA.end().pItem; ++it) {

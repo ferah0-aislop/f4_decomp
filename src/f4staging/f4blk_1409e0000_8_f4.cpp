@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1409e89c0
 namespace f4m_1409e89c0 {
@@ -102,7 +103,6 @@ void BuildABot::VATSHighlightUtils::SetHightlightedAvObject(NiAVObject* apObject
 namespace f4m_1409e8be0 {
 class NiAVObject;
 class TESObjectREFR;
-class BSExtraData;
 class BGSObjectInstanceExtra;
 namespace BGSMod {
 namespace Attachment {
@@ -180,13 +180,6 @@ public:
       pLock->UnlockRead();
   }
   BSReadWriteLock *pLock;
-};
-class BaseExtraList {
-public:
-  BSExtraData *GetExtraData(unsigned char acType) const throw();
-  void *pHead;
-  void *pTail;
-  void *pFlags;
 };
 class ExtraDataList {
 public:

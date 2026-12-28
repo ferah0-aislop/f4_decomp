@@ -11,8 +11,6 @@ namespace f4m_140d79120 {
 class AIProcess;
 class Actor;
 class ActorPackage;
-class BGSKeyword;
-class ExtraDataList;
 enum RESET_3D_FLAGS {};
 class TESObjectREFR;
 namespace PowerArmor { void SwitchToPowerArmor(Actor &, TESObjectREFR *, bool); }
@@ -26,10 +24,6 @@ class Actor {
 public:
     void AddDeathItems();
     virtual void ResetInventory(bool abLeveledOnly);
-};
-class ExtraDataList {
-public:
-    TESObjectREFR * GetLinkedRef(BGSKeyword *, bool) const;
 };
 class TESObjectREFR {
 public:

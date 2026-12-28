@@ -7,6 +7,7 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
 #include "TESFaction.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140eb5440
 namespace f4m_140eb5440 {
@@ -811,7 +812,6 @@ public:
   }
 };
 
-class TESObjectCELL;
 class TESFaction;
 class Actor;
 class TESWorldSpace;
@@ -1154,16 +1154,6 @@ public:
   void SetPCAnEnemy(bool abVal, bool abClearCrime) throw();
 };
 
-class TESObjectCELL {
-public:
-  char pad00[0x40];
-  unsigned short usCellFlags;
-  char pad42[2];
-  char cCellState;
-  bool IsInterior() const { return (usCellFlags & 1) != 0; }
-  void SetDetachTime(unsigned aiTime, bool abForce) throw();
-  void HandleExpiredReferences() throw();
-};
 extern unsigned FUN_1403b32c0(TESObjectCELL *self) throw();  // TESObjectCELL::GetDetachTime
 
 class ProcessLists {

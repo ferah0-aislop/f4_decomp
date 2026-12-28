@@ -8,6 +8,7 @@
 #include "BSSimpleList.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x140100140
 namespace f4m_140100140 {
@@ -600,16 +601,6 @@ void TES::AddToExteriorBuffer(TESObjectCELL* apCell)
 
 // @f4 0x1401008b0
 namespace f4m_1401008b0 {
-class TESWorldSpace;
-class TESObjectCELL {
-public:
-    char pad00[0x40];
-    unsigned short sCellFlags;
-    char pad42[2];
-    unsigned char cCellState;
-    char pad45[0x83];
-    TESWorldSpace* pWorldSpace;
-};
 struct CellArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;

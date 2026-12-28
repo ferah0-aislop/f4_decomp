@@ -1883,13 +1883,7 @@ void RobotModMenu::RenameCurrent(const char* apNewName)
 namespace f4m_140baccc0 {
 // src: PC_PDB_2019 0x140baccc0
 
-class TBO_InstanceData;
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 
 class TESObjectREFR
@@ -1937,7 +1931,6 @@ public:
     uint32_t m_iBits;
 };
 
-class HandleManager;
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle

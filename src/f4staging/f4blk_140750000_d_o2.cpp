@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140750000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -11,6 +12,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiTArray.h"
+#include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14075d160
 namespace f4m_14075d160 {
@@ -485,43 +488,9 @@ struct Unknown14075d420Functor {
     Unknown14075d420Allocator* allocator;
 };
 
-// src: PC_PDB_2019 (class NiPoint3)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
 
-    float x;
-    float y;
-    float z;
-};
 
-class TESWorldSpace;
 
-// A cell; only the fields used here.  src: PC_PDB_2019 (TESObjectCELL layout: cCellState at 0x44)
-class TESObjectCELL {
-public:
-    TESWorldSpace* GetWorldSpace() const;
-
-    void* vtable;
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint64_t unk18;
-    void* unk20;
-    void* unk28;
-    uint64_t GrassCreateLock;
-    uint64_t GrassTaskLock;
-    uint16_t sCellFlags;
-    uint16_t sCellGameFlags;
-    uint8_t cCellState;
-};
-
-// src: f4decomp_symbols.json
-class TESWorldSpace {
-public:
-    TESObjectCELL* GetCellFromKey(uint32_t aiKey) const;
-};
 
 // src: f4decomp_symbols.json
 class TES {

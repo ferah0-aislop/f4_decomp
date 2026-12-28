@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "TESObject.h"
+#include "BaseFormComponent.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14013c3d0
 namespace f4m_14013c3d0 {
@@ -247,13 +250,7 @@ enum ENUM_LOD_MULT {
     LOD_MULT_NONE
 };
 
-class TESObject {
-public:
-    virtual ~TESObject();
-};
 
-class TESBoundObject : public TESObject {
-};
 
 class TES {
 public:
@@ -374,10 +371,6 @@ struct DestructibleObjectData {
     DestructionStageData** ppStages;
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:

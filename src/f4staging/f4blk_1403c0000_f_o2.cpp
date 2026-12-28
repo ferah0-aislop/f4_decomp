@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403cf4e0
 namespace f4m_1403cf4e0 {
@@ -491,21 +492,8 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-class TESObjectREFR;
 
-// A cell.  src: RTTI
-class TESObjectCELL {
-public:
-    // TESObjectCELL::AddReference  // src: modding community (Buffout 4 PDB)
-    void FUN_1403df920(TESObjectREFR* ref, bool loading);
-};
 
-// A reference.  src: RTTI; layout src: modding community (CommonLibF4 TESObjectREFR, parent cell at +0xb8)
-class TESObjectREFR {
-public:
-    uint8_t pad000[0xb8];
-    TESObjectCELL* parentCell;
-};
 
 // A hash table: a set of references.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -531,8 +519,8 @@ public:
 struct AddToCells2f03e60b {
     BSContainer::ForEachResult operator()(TESObjectREFR* const& ref)
     {
-        if (ref && ref->parentCell) {
-            ref->parentCell->FUN_1403df920(ref, false);
+        if (ref && ref->pParentCell) {
+            ref->pParentCell->AddReference(ref, false);
         }
         return BSContainer::kContinue;
     }

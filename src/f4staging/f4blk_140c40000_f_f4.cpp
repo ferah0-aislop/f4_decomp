@@ -121,7 +121,6 @@ class TESForm {
 public:
   virtual ~TESForm();
 };
-class TESBoundObject : public TESForm {};
 class BGSLoadGameBuffer {
 public:
   template <class T> void Read(T &field) {

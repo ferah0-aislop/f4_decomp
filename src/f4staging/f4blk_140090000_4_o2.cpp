@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x140094050
 namespace f4m_140094050 {
@@ -125,18 +126,11 @@ extern char DAT_1438cc980[];
 extern void FUN_141b0f450(void* pool, int* initFlag) throw();
 extern void* FUN_141b0efd0(void* pool, size_t size, uint32_t alignment, bool aligned) throw();
 
-class ExtraDataList;
-class BSExtraData;
-class ExtraFollowerSwimBreadcrumbs;
 
 extern BSExtraData* FUN_1400436a0(ExtraDataList* list, uint8_t type) throw();
 extern ExtraFollowerSwimBreadcrumbs* FUN_1400beae0(void* storage) throw();
 extern BSExtraData* FUN_140042fa0(ExtraDataList* list, BSExtraData* extra) throw();
 
-class ExtraDataList {
-public:
-    ExtraFollowerSwimBreadcrumbs* GetOrCreateExtraFollowerSwimBreadcrumbs();
-};
 
 struct ScopedMemoryContext {
     ScopedMemoryContext(uint32_t context) : saved(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
@@ -144,9 +138,11 @@ struct ScopedMemoryContext {
     uint32_t saved;
 };
 
+}
 // src: PC_PDB_2019 0x1400943f0
 ExtraFollowerSwimBreadcrumbs* ExtraDataList::GetOrCreateExtraFollowerSwimBreadcrumbs()
 {
+    using namespace f4m_1400943f0;
     ScopedMemoryContext context(0x5e);
 
     BSExtraData* result = FUN_1400436a0(this, 0x87);
@@ -167,7 +163,6 @@ ExtraFollowerSwimBreadcrumbs* ExtraDataList::GetOrCreateExtraFollowerSwimBreadcr
 
     return (ExtraFollowerSwimBreadcrumbs*)result;
 }
-}   // namespace f4m_1400943f0
 
 // @f4 0x1400944c0
 namespace f4m_1400944c0 {

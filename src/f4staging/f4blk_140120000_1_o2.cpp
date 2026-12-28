@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140121000
 namespace f4m_140121000 {
@@ -616,31 +617,18 @@ BSContainer::ForEachResult TES::ForEachLoadedCell<ObstacleRemover>(const Obstacl
 // @f4 0x140121380
 namespace f4m_140121380 {
 struct GridDistantArray;
-struct NiNode;
 struct NiDirectionalLight;
 struct NiFogProperty;
-class TESObjectCELL;
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 class Lambda48af346b { public: BSContainer::ForEachResult FUN_14011ec40(TESObjectCELL* apCell) const; };
 typedef Lambda48af346b LoadedRefFunc;
 using BSContainer::ForEachResult;
-class TESObjectCELL;
 class GridCellArray {
 public:
     ForEachResult FUN_1401208c0(LoadedRefFunc const& arFunc);
 };
 
 
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    void FUN_1403b1af0(NiNode* apRoot);
-    void FUN_1403b99d0(bool abArg);
-};
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 class PositionPlayerEvent;
@@ -669,8 +657,8 @@ extern TES* DAT_145aa4288;
 
 static __forceinline ForEachResult VisitCell(TESObjectCELL* apCell)
 {
-    apCell->FUN_1403b1af0(DAT_145aa4288->pObjRoot);
-    apCell->FUN_1403b99d0(true);
+    apCell->AttachToWorld(DAT_145aa4288->pObjRoot);
+    apCell->AttachModels(true);
     return BSContainer::kContinue;
 }
 

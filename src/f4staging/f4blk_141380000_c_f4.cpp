@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "ExtraDataList.h"
 
 
 // @f4 0x14138c440
@@ -299,14 +300,7 @@ class NiAVObject {};
 class NiNode : public NiAVObject {};
 
 
-class TBO_InstanceData;
-class BGSKeyword;
 
-// src: PC_PDB_2019 (class and member name)
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PC_PDB_2019 (class name; reasoned vtable slot)
 class IKeywordFormBase {

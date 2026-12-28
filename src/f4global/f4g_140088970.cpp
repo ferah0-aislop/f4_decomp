@@ -1,16 +1,10 @@
 #include "f4_common.h"
+#include "ExtraDataList.h"
 
 class BSExtraData;
-class ExtraDataList;
 class ExtraRunOncePacks;
 class MemoryManager;
 class TESPackage;
-class ExtraDataList {
-public:
-    ::BSExtraData * AddExtra(::BSExtraData *);
-    ::BSExtraData * GetExtraData(unsigned char) const;
-    void SetRunOnceExtraPackage(::TESPackage * apPack, char acDay);
-};
 class ExtraRunOncePacks {
 public:
     void AddRunOncePack(::TESPackage *, char);

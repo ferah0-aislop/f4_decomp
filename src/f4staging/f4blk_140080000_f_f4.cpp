@@ -5,6 +5,9 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14008f260
 namespace f4m_14008f260 {
@@ -83,19 +86,6 @@ struct REF_ACTIVATE_DATA {
 // BSSimpleList<REF_ACTIVATE_DATA*>::~BSSimpleList (bound in the shared symbol map; BSSimpleList.h does not declare it)
 void FUN_1400aa700(BSSimpleList<REF_ACTIVATE_DATA*>* apNode);
 
-// src: PC_PDB_2019 (class name)
-class BSExtraData {
-public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
-    virtual ~BSExtraData();
-
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
-    static void operator delete(void* pvMem);
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t ucType;
-};
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
 BSExtraData* FUN_1400436a0(class ExtraDataList* apList, uint8_t aeType);
@@ -108,15 +98,6 @@ public:
     BSSimpleList<REF_ACTIVATE_DATA*> kChildren;  // 18
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSAutoWriteLock {
@@ -133,15 +114,6 @@ private:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BaseExtraList {
-public:
-    BSExtraData* UnlinkExtra(uint8_t aeType);
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    uint8_t* pPresence;
-};
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout.
 class ExtraDataList {
@@ -190,7 +162,7 @@ void ExtraDataList::RemoveActivateRefChild(TESObjectREFR* apRef)
     }
     if (!pList->m_pkNext && !pList->m_item) {
         BSAutoWriteLock kLocker(&kLock);
-        BSExtraData* pRemoved = kExtraList.UnlinkExtra(pExtra->ucType);
+        BSExtraData* pRemoved = kExtraList.UnlinkExtra(pExtra->cEtype);
         if (pRemoved) {
             delete pRemoved;
         }

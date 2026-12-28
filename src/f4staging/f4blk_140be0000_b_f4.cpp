@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BGSInventoryItem.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140beb170
 namespace f4m_140beb170 {
@@ -223,12 +224,7 @@ bool WorkbenchMenuBase::GenerateBestRecipe(RecipeComponentArray* apRequiredItemA
 namespace f4m_140beb310 {
 // src: PC_PDB_2019 0x140beb310
 
-class TBO_InstanceData;
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;  // src: PC_PDB_2019 0x14008a430
-};
 
 class WorkbenchCondition {
 public:

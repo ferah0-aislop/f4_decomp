@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESBoundObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140e7b990
 namespace f4m_140e7b990 {
@@ -57,19 +58,10 @@ static __forceinline bool ResolveActor(const ActorHandle& arHandle, NiPointer<Ac
     return ActorHandleManager::GetSmartPointer(arHandle, arOut);
 }
 
-class TBO_InstanceData;
-class TESFaction;
 struct REFR_LOCK;
 class TESActorBase : public TESForm {};
 class TESNPC : public TESActorBase {};
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-
-    long iRefCount;
-};
 
 template <class T>
 struct ExtraDataSmartPtr
@@ -77,7 +69,7 @@ struct ExtraDataSmartPtr
     ExtraDataSmartPtr(const ExtraDataSmartPtr& arOther) : pPtr(arOther.pPtr)
     {
         if (arOther.pPtr)
-            _InterlockedIncrement(&arOther.pPtr->iRefCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&arOther.pPtr->uiRefCount));
     }
     operator T*() const { return pPtr; }
     T* operator->() const { return pPtr; }

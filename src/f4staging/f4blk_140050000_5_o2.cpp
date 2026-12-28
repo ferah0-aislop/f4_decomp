@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include "TESFile.h"
+#include "BGSSoundTagComponent.h"
 
 // @f4 0x140055000
 namespace f4m_140055000 {
@@ -248,7 +249,6 @@ namespace BSCRC32
 }
 
 class BGSSoundTagSet;
-class BGSSoundTagComponent;
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<const BGSSoundTagComponent*, BGSSoundTagSet*, BSTScatterTableDefaultKVStorage>)
 struct SoundTagSetEntry
@@ -294,23 +294,13 @@ struct SoundTagSetTable
 extern SoundTagSetTable DAT_1436ce460;  // the component -> tag set map
 extern BSSpinLock DAT_1458cf0c8;        // its lock
 
-// src: PC_PDB_2019
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
-// src: PC_PDB_2019
-class BGSSoundTagComponent : public BaseFormComponent
-{
-public:
-    void Load(TESFile* apFile);
-};
 
+}
 // src: PC_PDB_2019 0x1400552f0
 void BGSSoundTagComponent::Load(TESFile* apFile)
 {
+    using namespace f4m_1400552f0;
     if (apFile) {
         uint32_t uitempint = 0;
         apFile->GetChunkData(&uitempint, sizeof(uitempint));
@@ -322,7 +312,6 @@ void BGSSoundTagComponent::Load(TESFile* apFile)
         }
     }
 }
-}   // namespace f4m_1400552f0
 
 // @f4 0x140055420
 namespace f4m_140055420 {

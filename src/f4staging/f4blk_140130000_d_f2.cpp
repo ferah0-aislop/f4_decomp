@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x14013d090
 namespace f4m_14013d090 {
@@ -121,9 +122,7 @@ extern uint32_t DAT_1438cce04;
 
 class TESForm;
 class TESObjectREFR;
-class TESObjectCELL;
 class QueuedReference;
-class TESModel;
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -140,12 +139,6 @@ template <class T>
 inline const unsigned int* HandleBits(const BSPointerHandle<T>& arHandle) { return &arHandle.iHandle; }
 __declspec(nothrow) bool ResolveHandle_14000ac90(const unsigned int* apHandle, SmartPtr_14000ac90& arSmartPointer);
 
-class ExtraDataList
-{
-public:
-    float GetObjectHealth();
-    TESModel* GetModelSwap() const;
-};
 
 bool RemoveObjectHealthExtraData(ExtraDataList* apList);
 bool RemoveModelSwapExtraData(ExtraDataList* apList);

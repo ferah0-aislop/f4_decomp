@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x14008a080
 namespace f4m_14008a080 {
@@ -285,11 +286,6 @@ struct BSExtraData
     uint8_t pad19[7];
 };
 
-class ExtraDataList
-{
-public:
-    void SetFavorite(char acQuickkeyIndex);
-};
 
 extern __declspec(thread) int32_t DAT_146a8c9c0;
 extern MemoryManager DAT_1438cc980;
@@ -337,9 +333,12 @@ struct AllocationContextScope
     }
 };
 
+}
 // src: PC_PDB_2019 0x14008a5e0
 void ExtraDataList::SetFavorite(char acQuickkeyIndex)
 {
+    using namespace f4m_14008a5e0;
+    using f4m_14008a5e0::BSExtraData;
     AllocationContextScope scope;
     scope.Enter(0x5e);
 
@@ -360,7 +359,6 @@ void ExtraDataList::SetFavorite(char acQuickkeyIndex)
 
     scope.Leave();
 }
-}   // namespace f4m_14008a5e0
 
 // @f4 0x14008a6d0
 namespace f4m_14008a6d0 {

@@ -6,6 +6,8 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "ExtraDataList.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140a98890
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -21,13 +23,7 @@ namespace BSContainer
     };
 }
 
-class TESObject
-{
-};
 
-class TESBoundObject : public TESObject
-{
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount

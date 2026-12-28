@@ -9,6 +9,7 @@
 #include "TESFile.h"
 #include "TESFaction.h"
 #include "BGSSaveGameBuffer.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140385060
 namespace f4m_140385060 {
@@ -511,12 +512,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class BGSLocation;
-class TESObjectCELL {
-public:
-    BGSLocation* GetLocation();
-    void SetDetachTime(unsigned int detachTime, bool update);
-};
 
 struct ResetDetachTime {
     BGSLocation* location;

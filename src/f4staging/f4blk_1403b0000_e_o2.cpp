@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include "TESFile.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403be460
 namespace f4m_1403be460 {
@@ -44,18 +45,15 @@ void Flags::FUN_1403be470(bool on)
 // @f4 0x1403be490
 namespace f4m_1403be490 {
 class TESFile;
-class TESObjectCELL;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
-class TESObjectCELL {
-public:
-    void GetVisibilityFilename(char * apOutBuffer, unsigned int auiBufferSize) const;
-};
 
 inline bool bit_7(uint32_t f) { return (f >> 7) & 1; }
 
+}
 // src: PC_PDB_2019 0x1403be490
 void TESObjectCELL::GetVisibilityFilename(char * apOutBuffer, unsigned int auiBufferSize) const
 {
+    using namespace f4m_1403be490;
     uint8_t *self = (uint8_t *)this;
     uint8_t *v1;
     uint32_t v2;
@@ -74,7 +72,6 @@ void TESObjectCELL::GetVisibilityFilename(char * apOutBuffer, unsigned int auiBu
     }
     return;
 }
-}   // namespace f4m_1403be490
 
 // @f4 0x1403be530
 namespace f4m_1403be530 {

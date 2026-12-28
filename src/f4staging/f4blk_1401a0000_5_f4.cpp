@@ -7,13 +7,12 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
 
 // @f4 0x1401a5bb0
 namespace f4m_1401a5bb0 {
 class HandleManager;
-class BGSLoadFormBuffer;
-class TBO_InstanceData;
-class TESBoundObject;
 struct BSTSmartPointerIntrusiveRefCount;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
@@ -68,16 +67,6 @@ public:
     BSReadWriteLock* pLock;     // 00
 };
 
-// src: PC_PDB_2019 (BSExtraData)
-// src: modding-community layout (the next entry of the list, then the type)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;         // 08
-    uint64_t type;              // 10
-};
 
 // src: PC_PDB_2019 (ExtraInstanceData; extra data type 0xba)
 // src: modding-community layout (the base object, then the instance data)
@@ -88,17 +77,6 @@ public:
     TBO_InstanceData* spInstanceData;   // 20
 };
 
-// src: PC_PDB_2019 (BaseExtraList)
-// src: modding-community layout (head of the list, tail link, presence flags)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;    // src: PC_PDB_2019 0x140080680
-
-    BSExtraData* pHead;         // 00
-    BSExtraData** ppTail;       // 08
-    uint8_t* pFlags;            // 10
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 // src: modding-community layout (reference count at 00, the list at 08, its lock at 20)

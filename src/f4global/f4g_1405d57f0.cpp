@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "TESFullName.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -267,12 +268,6 @@ public:
     uint8_t unknown01B[0x5];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x8); a private stand-in until include/ has it
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PDB 1.10.155 (base and the member; the size, 0x28)
 class BGSStoryManagerTreeForm : public TESForm
@@ -285,12 +280,6 @@ public:
     uint8_t unknown024[0x4];
 };
 
-// src: PDB 1.10.155 (base and the member; the size, 0x10)
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class TESCondition: the member)
 class TESCondition

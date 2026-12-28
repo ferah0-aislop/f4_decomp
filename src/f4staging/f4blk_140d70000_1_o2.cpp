@@ -4,6 +4,7 @@
 #include <type_traits>
 #include <stddef.h>
 #include <stdint.h>
+#include "ExtraDataList.h"
 
 // @f4 0x140d71160
 namespace f4m_140d71160 {
@@ -149,18 +150,11 @@ typedef uint64_t vfunc_t(...);
 class AIProcess;
 class Actor;
 class ActorPackage;
-class ActorPackageData;
 class BGSDialogueBranch;
-class BGSKeyword;
 class BGSStoryTeller;
 class BGSTopicSubtypeUnion;
 enum DIALOGUE_SUBTYPE {};
 enum DIALOGUE_TYPE {};
-class ExtraDataList;
-class TESObjectREFR;
-class TESPackage;
-class TESTopic;
-class TESTopicInfo;
 class AIProcess {
 public:
     ActorPackage * GetActorPackageThatIsRunning();
@@ -177,10 +171,6 @@ public:
 class BGSTopicSubtypeUnion {
 public:
     TESTopicInfo * GetTopicInfo(TESObjectREFR *, TESObjectREFR *, bool &) const;
-};
-class ExtraDataList {
-public:
-    ActorPackageData * GetActorPackageData();
 };
 
 extern uint8_t * DAT_1458d0778;

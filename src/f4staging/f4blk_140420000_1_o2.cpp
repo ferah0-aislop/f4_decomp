@@ -558,17 +558,11 @@ struct ArrayElementDeleter {
 class TESForm;
 
 // A base object that can be placed in the world.  src: RTTI
-class TESBoundObject;
+
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetInstanceData  // src: modding community (Buffout 4 PDB)
-    TBO_InstanceData* FUN_14008a430();
-};
+
 
 // An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
 struct BGSInventoryItem {
@@ -597,7 +591,7 @@ struct CountInventoryFunctor {
 
     BSContainer::ForEachResult operator()(BGSInventoryItem::Stack& stack)
     {
-        if (!playableOnly || FUN_14042ba40(object, stack.extra->FUN_14008a430())) {
+        if (!playableOnly || FUN_14042ba40(object, stack.extra->GetInstanceData())) {
             if (!equippedOnly || (stack.flags & 7) != 0) {
                 uint32_t n = stack.count;
                 count += n < 1 ? 1 : n;

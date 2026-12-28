@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "BSPointerHandle.h"
 #include "ActorValueInfo.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1413be6b0
 namespace f4m_1413be6b0 {
@@ -215,15 +216,6 @@ public:
     float w;
 };
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    bool IsInterior() const { return (cCellFlags & 1) != 0; }
-
-    char pad00[0x40];
-    unsigned short cCellFlags;
-};
 
 // src: PC_PDB_2019 (TESForm)
 class TESForm

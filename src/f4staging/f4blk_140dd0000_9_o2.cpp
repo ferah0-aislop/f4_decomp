@@ -7,6 +7,8 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "ExtraDataList.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140dd9570
 #pragma push_macro("BGSListForm_140dd9570")
@@ -753,20 +755,14 @@ struct ArrayElementDeleter {
 
 
 // A form.  src: RTTI
-class TESForm;
+
 
 // A base object that can be placed in the world.  src: RTTI
-class TESBoundObject;
+
 
 // The instance data of a base object (its mods).  src: RTTI
-class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetInstanceData  // src: modding community (Buffout 4 PDB)
-    TBO_InstanceData* FUN_14008a430();
-};
+
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -774,11 +770,6 @@ struct InventoryStackState {
     bool HaveEquivalentStackData(const InventoryStackState* other) const;
 };
 
-// An object with its instance data.  src: modding community (CommonLibF4, name); layout src: reasoned
-struct BGSObjectInstance {
-    TESForm* object;
-    TBO_InstanceData* instanceData;
-};
 
 // An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
 struct BGSInventoryItem {
@@ -805,8 +796,8 @@ struct BGSInventoryItem {
 struct FindInstanceC0ccfbcf {
     BSContainer::ForEachResult operator()(BGSInventoryItem::Stack& stack)
     {
-        TBO_InstanceData* wanted = instance.instanceData;
-        if (wanted == stack.extra->FUN_14008a430()) {
+        TBO_InstanceData* wanted = instance.spInstanceData;
+        if (wanted == stack.extra->GetInstanceData()) {
             found = &stack;
             return BSContainer::kStop;
         }

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140dca5c0
 namespace f4m_140dca5c0 {
@@ -21,7 +22,7 @@ class NiAVObject;
 class NiNode;
 class NiCloningProcess;
 // src: RTTI
-class bhkWorld;
+
 
 // Virtual function table of the scene-graph objects, as far as this visitor uses it.
 struct SceneVtbl_140dca5c0 {
@@ -61,12 +62,6 @@ public:
     static NiControllerManager* GetNiControllerManager(const NiObjectNET* object);  // src: PC_PDB_2019 0x141c0f840
 };
 
-// src: RTTI
-class TESObjectCELL {
-public:
-    // src: symbol map 0x1403b49a0
-    bhkWorld* GetHavokWorld() throw();
-};
 
 // src: PC_PDB_2019 0x140d9cc00
 class Actor {

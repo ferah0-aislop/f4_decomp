@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "ExtraDataList.h"
 
 // @f4 0x14141e070
 namespace f4m_14141e070 {
@@ -231,14 +232,6 @@ class TESBoundObject;
 // The instance data of a base object (its mods).  src: RTTI
 class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetUniqueID  // src: modding community (Buffout 4 PDB)
-    void FUN_140097c20(uint16_t& uniqueID, uint32_t& baseID);
-    // ExtraDataList::GetOwner  // src: modding community (Buffout 4 PDB)
-    TESForm* FUN_14008afa0();
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -281,12 +274,12 @@ struct UniqueIDOwner0ec14f25 {
     {
         uint16_t id = 0;
         uint32_t baseID = 0;
-        stack.extra->FUN_140097c20(id, baseID);
+        stack.extra->GetUniqueID(id, baseID);
         BSContainer::ForEachResult result = BSContainer::kContinue;
         if (id == uniqueID) {
             TESForm*** slot = found;
             result = BSContainer::kStop;
-            TESForm* owner = stack.extra->FUN_14008afa0();
+            TESForm* owner = stack.extra->GetOwner();
             if (owner && owner->cFormType == kNPC_) {
                 **slot = owner;
             }

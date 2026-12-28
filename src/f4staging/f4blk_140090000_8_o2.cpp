@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 // @f4 0x140098000
 namespace f4m_140098000 {
@@ -630,16 +632,7 @@ uint64_t FUN_140098be0(uint64_t arg1)
 
 // @f4 0x140098c20
 namespace f4m_140098c20 {
-class BGSRefAlias;
-class TESQuest;
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* next;
-    unsigned short flags;
-    unsigned char type;
-};
 
 struct BGSRefAliasInstanceData {
     TESQuest* quest;
@@ -674,15 +667,12 @@ struct ExtraAliasInstanceArray : public BSExtraData {
 
 enum { kExtraAliasInstanceArray = 0x88 };
 
-class ExtraDataList {
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-    bool IsInAlias(const BGSRefAlias* apAlias) const;
-};
 
+}
 // src: PC_PDB_2019 0x140098c20
 bool ExtraDataList::IsInAlias(const BGSRefAlias* apAlias) const
 {
+    using namespace f4m_140098c20;
     const ExtraAliasInstanceArray* extra =
         static_cast<const ExtraAliasInstanceArray*>(GetExtraData(kExtraAliasInstanceArray));
     bool found = false;
@@ -690,7 +680,6 @@ bool ExtraDataList::IsInAlias(const BGSRefAlias* apAlias) const
         found = extra->aliases.Find(apAlias) != static_cast<unsigned int>(-1);
     return found;
 }
-}   // namespace f4m_140098c20
 
 // @f4 0x140098c90
 namespace f4m_140098c90 {

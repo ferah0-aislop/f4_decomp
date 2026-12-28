@@ -159,16 +159,8 @@ uint64_t FUN_140750a30(uint64_t arg1)
 
 // @f4 0x140750a60
 namespace f4m_140750a60 {
-struct TESWorldSpace;
 struct NavMeshInfoArray;
 
-// src: PDB 1.10.155
-struct TESObjectCELL {
-    char pad00[0x40];
-    unsigned short sCellFlags;
-    char pad42[0xC8 - 0x42];
-    TESWorldSpace* pWorldSpace;
-};
 
 extern "C" {
 void FUN_1403b1080(TESObjectCELL* apCell, int* apX, int* apY);  // TESObjectCELL::GetDataXandY

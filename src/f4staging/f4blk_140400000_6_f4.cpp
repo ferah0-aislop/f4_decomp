@@ -3,11 +3,10 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140406b50
 namespace f4m_140406b50 {
-class TESObjectCELL;
-class bhkWorld;
 class NiAVObject;
 class BSFixedString;
 
@@ -39,11 +38,6 @@ public:
     CollisionData* GetCollisionData() const;
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 struct NiUpdateData
 {

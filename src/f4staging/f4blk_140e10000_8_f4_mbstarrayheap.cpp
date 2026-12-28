@@ -4,6 +4,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
+#include "TESBoundObject.h"
+#include "TESForm.h"
 
 // @f4 0x140e18950
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -96,24 +100,10 @@ public:
 };
 
 // src: PDB 1.10.155 (the virtual destructor, the base); private stand-ins until include/ has them
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
-class TESBoundObject : public TESForm
-{
-};
 
-class TBO_InstanceData;
 
-// src: PDB 1.10.155 (GetInstanceData); a private stand-in until include/ has it
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
+
 
 // src: PDB 1.10.155 (members, the nested stack with its extra data, IsEquipped with its parameter); a private stand-in
 // until include/ has it
@@ -133,15 +123,6 @@ public:
     BSTSmartPointer<Stack> spStackData;  // 08
 };
 
-// src: PDB 1.10.155 (LockForRead, UnlockRead; the size); a private stand-in until include/ has it
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint8_t unknown000[0x8];
-};
 
 // src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock; the parameter name is ours
 template <class T>

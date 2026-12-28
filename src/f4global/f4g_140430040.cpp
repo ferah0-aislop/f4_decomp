@@ -4,6 +4,8 @@
 #include <float.h>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSReadWriteLock.h"
+#include "ExtraDataList.h"
 
 // src: PC_PDB_2019 0x140430040
 
@@ -148,14 +150,6 @@ public:
     static NiControllerManager* GetNiControllerManager(const NiObjectNET* apObject);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile long iLock;
-};
 
 class BSAutoReadLock {
 public:
@@ -178,22 +172,7 @@ public:
     bool bFlag;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;
 
-    char pad00[0x18];
-};
-
-class ExtraDataList {
-public:
-    void SetLastFinishedSequence(const char* apSequence);
-
-    long iRefCount;
-    uint32_t uiPad04;
-    BaseExtraList kExtraData;
-    BSReadWriteLock kLock;
-};
 
 class TESForm {
 public:
@@ -543,8 +522,8 @@ bool TESObjectREFR::LoadAnimation(BGSLoadFormBuffer* apLoadGameBuffer)
             ExtraDataList* pList = spExtraList;
             BSExtraData* pdataA;
             {
-                BSAutoReadLock lock(&pList->kLock);
-                pdataA = pList->kExtraData.GetExtraData(0x10);
+                BSAutoReadLock lock(&pList->ExtraRWLock);
+                pdataA = pList->ExtraData.GetExtraData(0x10);
             }
             if (pdataA) {
                 pdataA->fValue = 1.0f;

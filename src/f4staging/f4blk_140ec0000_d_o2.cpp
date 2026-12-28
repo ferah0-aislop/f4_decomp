@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140ecd010
 namespace f4m_140ecd010 {
@@ -677,14 +678,13 @@ unsigned int FUN_140ecd990(
 // @f4 0x140ecdba0
 namespace f4m_140ecdba0 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class BGSKeyword;class TBO_InstanceData;class EffectSetting;class Actor;
+class EffectSetting;
 class IKeywordFormBase {public:virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const=0;};
 class MagicItem {public:const IKeywordFormBase& Keywords()const{return *reinterpret_cast<const IKeywordFormBase*>(reinterpret_cast<const char*>(this)+128);}};
 class ActiveEffect {public:
  MagicItem* Spell()const{return *reinterpret_cast<MagicItem*const*>(reinterpret_cast<const char*>(this)+72);}
  EffectSetting* QEffectSetting()const;
 };
-class ExtraDataList {public:TBO_InstanceData* GetInstanceData()const;};
 class TESObjectREFR {public:ExtraDataList* ExtraData()const{return *reinterpret_cast<ExtraDataList*const*>(reinterpret_cast<const char*>(this)+256);}};
 class MagicTarget {public:void Dispel(const EffectSetting*,Actor*);};
 class PlayerCharacter {public:MagicTarget& Target(){return *reinterpret_cast<MagicTarget*>(reinterpret_cast<char*>(this)+272);}};

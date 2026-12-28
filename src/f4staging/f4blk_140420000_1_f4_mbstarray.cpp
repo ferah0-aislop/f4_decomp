@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140421390
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -174,15 +176,7 @@ private:
     T* pPtr;
 };
 
-class TBO_InstanceData;
-class TESBoundObject;
 
-// src: PDB 1.10.155 (GetInstanceData); a private stand-in until include/ has it
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PDB 1.10.155 (members, the nested stack with its virtual destructor, members, QExtra and QNext, ForEachStack
 // and its parameter); a private stand-in until include/ has it
@@ -261,18 +255,7 @@ enum ForEachResult
 };
 }
 
-class TBO_InstanceData;
-class BGSKeyword;
-class ExtraDataList;
 
-// src: PDB 1.10.155 (GetInstanceData, HasQuestObjectAlias, CompareListForUI); a private stand-in until include/ has it
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-    bool HasQuestObjectAlias() const;
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 // src: PDB 1.10.155 (member, GetPtr and the dereference); a private stand-in until include/ has it
 template <class T>
@@ -342,41 +325,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PDB 1.10.155 (GetPlayable in slot 29); the other slots by their offset, a private stand-in until include/ has it
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-    virtual void unknownVirtual008();
-    virtual void unknownVirtual010();
-    virtual void unknownVirtual018();
-    virtual void unknownVirtual020();
-    virtual void unknownVirtual028();
-    virtual void unknownVirtual030();
-    virtual void unknownVirtual038();
-    virtual void unknownVirtual040();
-    virtual void unknownVirtual048();
-    virtual void unknownVirtual050();
-    virtual void unknownVirtual058();
-    virtual void unknownVirtual060();
-    virtual void unknownVirtual068();
-    virtual void unknownVirtual070();
-    virtual void unknownVirtual078();
-    virtual void unknownVirtual080();
-    virtual void unknownVirtual088();
-    virtual void unknownVirtual090();
-    virtual void unknownVirtual098();
-    virtual void unknownVirtual0a0();
-    virtual void unknownVirtual0a8();
-    virtual void unknownVirtual0b0();
-    virtual void unknownVirtual0b8();
-    virtual void unknownVirtual0c0();
-    virtual void unknownVirtual0c8();
-    virtual void unknownVirtual0d0();
-    virtual void unknownVirtual0d8();
-    virtual void unknownVirtual0e0();
-    virtual bool GetPlayable(const TBO_InstanceData* apInstanceData) const;
-};
 
 // src: PDB 1.10.155 (a keyword form's keyword-access subobject at offset 8, its slot 1 test); a private stand-in
 // for the parts this function touches, its layout beyond that is unproven

@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BGSPreviewTransform.h"
+#include "ExtraDataList.h"
 
 // @f4 0x14128db30
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -17,7 +18,6 @@ namespace f4m_14128db30 {
 
 class TESModel;
 class BGSMaterialSwap;
-struct BSExtraData;
 class TESObjectREFR;
 class QueuedFile;
 
@@ -152,11 +152,6 @@ public:
     BGSModelMaterialSwap* pWorldModel;
 };
 
-class ExtraDataList
-{
-public:
-    BSExtraData* GetByType(unsigned char aeType);
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -526,7 +521,7 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
                 ItemHash += 0xad2aca77eab29d13ULL;
             if (pTempRef)
             {
-                BSExtraData* pExtra = pTempRef->pExtraList->GetByType(0x35);
+                BSExtraData* pExtra = pTempRef->pExtraList->GetExtraData(0x35);
                 if (pExtra)
                 {
                     captures.pThis = this;

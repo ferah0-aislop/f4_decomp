@@ -3,35 +3,24 @@
 #include "f4_common.h"
 #include <new>
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140086040
 namespace f4m_140086040 {
 typedef uint64_t vfunc_t(...);
 
-class BSExtraData;
-class BSFixedString;
-class BSReadWriteLock;
 class ExtraCulledBone;
-class ExtraDataList;
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 class ExtraCulledBone {
 public:
     void RemoveCulledBonesForParent(BSFixedString const &);
 };
-class ExtraDataList {
-public:
-    bool HasExtra(unsigned char) const;
-    BSExtraData * GetExtraData(unsigned char) const;
-    void RemoveCulledBonesForParent(BSFixedString const & arParentBoneC);
-};
 
+}
 // src: PC_PDB_2019 0x140086040
 void ExtraDataList::RemoveCulledBonesForParent(BSFixedString const & arParentBoneC)
 {
+    using namespace f4m_140086040;
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&arParentBoneC;
     struct { uint8_t *v; } w_this_00;
@@ -52,7 +41,6 @@ void ExtraDataList::RemoveCulledBonesForParent(BSFixedString const & arParentBon
     }
     return;
 }
-}   // namespace f4m_140086040
 
 // @f4 0x1400861c0
 namespace f4m_1400861c0 {
@@ -216,7 +204,6 @@ void FUN_1400869a0(void* unused, uint8_t a)
 // @f4 0x1400869d0
 namespace f4m_1400869d0 {
 struct MemoryManager;
-class TESGlobal;
 
 // Extra-data record of type 0x22 holding a TESGlobal pointer.
 struct ExtraGlobal
@@ -228,11 +215,6 @@ struct ExtraGlobal
     TESGlobal* global;
 };
 
-class ExtraDataList
-{
-public:
-    void SetGlobal(TESGlobal* apGlobal);
-};
 
 extern __declspec(thread) int32_t DAT_146a8c9c0;
 extern MemoryManager DAT_1438cc980;
@@ -268,9 +250,11 @@ struct AllocationContextScope
     void Leave() { DAT_146a8c9c0 = previous; }
 };
 
+}
 // src: PC_PDB_2019 0x1400869d0
 void ExtraDataList::SetGlobal(TESGlobal* apGlobal)
 {
+    using namespace f4m_1400869d0;
     AllocationContextScope scope;
     scope.Enter(0x5e);
     if (apGlobal)
@@ -292,7 +276,6 @@ void ExtraDataList::SetGlobal(TESGlobal* apGlobal)
     }
     scope.Leave();
 }
-}   // namespace f4m_1400869d0
 
 // @f4 0x140086ab0
 namespace f4m_140086ab0 {

@@ -6,16 +6,14 @@
 #include <cstdint>
 #include "TESBoundObject.h"
 #include "MagicItem.h"
+#include "ExtraDataList.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140e17040
 namespace f4m_140e17040 {
 // Stand-in declarations for engine types referenced by this lambda.
-class TBO_InstanceData;
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
+
 
 class TESEnchantableForm;
 
@@ -1699,15 +1697,7 @@ namespace f4m_140e17bf0 {
 // src: PC_PDB_2019 0x140e17bf0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class TBO_InstanceData;
-class TESBoundObject;
-class TESForm;
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class BGSInventoryItem
 {
@@ -1918,14 +1908,7 @@ BSContainer::ForEachResult FUN_140e17cf0(const EnchantmentArray* array, const Ca
 
 // @f4 0x140e17db0
 namespace f4m_140e17db0 {
-class TESBoundObject;
-class TBO_InstanceData;
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -2136,8 +2119,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor) const;
 };
 
-class TESBoundObject;
-class ExtraDataList;
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout of a stack.
 class BGSInventoryItem {
@@ -2163,20 +2144,8 @@ public:
     Stack* pStackData;
 };
 
-class TBO_InstanceData;
-class TESForm;
 
-// src: PC_PDB_2019 (class and member names)
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
-// src: PC_PDB_2019 (class and field names)
-struct BGSObjectInstance {
-    TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
 // src: PC_PDB_2019 (class and field names)
 struct BGSInventoryEquipSlotIndex {
@@ -2188,7 +2157,7 @@ class FindEquippedExtraFunctor {
 public:
     BSContainer::ForEachResult VisitStack(const BGSInventoryItem::Stack& arStack)
     {
-        const TBO_InstanceData* pWanted = Object.pInstanceData;
+        const TBO_InstanceData* pWanted = Object.spInstanceData;
         if (arStack.pExtra->GetInstanceData() == pWanted && arStack.IsEquippedInSlot(SlotIndex.uiIndex)) {
             pExtra = arStack.pExtra;
         }

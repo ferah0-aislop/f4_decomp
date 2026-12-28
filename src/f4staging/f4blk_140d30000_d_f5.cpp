@@ -8,10 +8,10 @@
 #include "Actor.h"
 #include "NiAVObject.h"
 #include "TESWorldSpace.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140d3d590
 namespace f4m_140d3d590 {
-class NiNode;
 class NiCamera;
 class BSTriShape;
 class BSShaderAccumulator;
@@ -215,15 +215,6 @@ const BSFixedString& QMainMenu();
 const BSFixedString& QMapMenu();
 }
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    NiNode* Get3D() const;
-
-    unsigned char pad_000[0x40];
-    unsigned short sCellFlags;   // 0x40
-};
 
 
 // src: PC_PDB_2019 (TES)

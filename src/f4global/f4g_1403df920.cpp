@@ -8,6 +8,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSTArray_inst.h"
 #include "TESWorldSpace.h"
+#include "ExtraDataList.h"
 template<class T0, class T1> class BSPointerHandle : public T1 {
 public:
     BSPointerHandle() {}
@@ -46,11 +47,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiVal, unsigned int auiSeed);
 }
 
-struct ExtraDataList {
-    BSExtraData* GetByType(unsigned char acType);
-    bool HasExtra(unsigned char acType) const;
-    void SetPersistentCell(TESObjectCELL* apCell);
-};
 
 struct BSTSetKeyValuePolicy {};
 
@@ -606,7 +602,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
     }
 
     if (DAT_1436e9c00 && !FUN_1403f4da0(apRef)) {
-        BSExtraDataMap* pMap = reinterpret_cast<BSExtraDataMap*>(pExtraList->GetByType(0xc5));
+        BSExtraDataMap* pMap = reinterpret_cast<BSExtraDataMap*>(pExtraList->GetExtraData(0xc5));
         if (pMap) {
             unsigned int uiFormID = apRef->uiFormID;
             unsigned int uiHash;

@@ -7,34 +7,23 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "ExtraDataList.h"
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
+#include "NiPoint2.h"
 
 // @f4 0x141252fd0
 namespace f4m_141252fd0 {
-class NiMatrix3 {
-public:
-  float entry[3][4];
-};
-class NiAVObject {
-public:
-  char sceneObject[0x70];
-  NiMatrix3 worldRotation;
-};
 class NiQuaternion {
 public:
   float w, x, y, z;
   void FromRotation(const NiMatrix3 &);
   void FromEulerAnglesXYZ(float, float, float);
 };
-class BGSKeyword;
-class TBO_InstanceData;
 class IKeywordFormBase {
 public:
   virtual ~IKeywordFormBase();
   virtual bool HasKeyword(BGSKeyword *, const TBO_InstanceData *) const;
-};
-class ExtraDataList {
-public:
-  TBO_InstanceData *GetInstanceData() const;
 };
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
@@ -91,7 +80,6 @@ extern Actor *DAT_1459d6fd0;
 extern void BSWrap(float &, float, float);
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer;
-class NiNode;
 class TESCameraState {
 public:
   virtual ~TESCameraState();
@@ -115,9 +103,6 @@ public:
   char cameraState[0x10];
   PlayerCamera *camera;
   unsigned eID;
-};
-struct NiPoint2 {
-  float x, y;
 };
 class ThirdPersonState : public TESCameraState {
 public:
@@ -156,7 +141,7 @@ void ThirdPersonState::UpdateRotation() {
       NiAVObject *root = (*reinterpret_cast<ActorMethods **>(sptarget.ptr))
                              ->Get3D(sptarget.ptr, false);
       if (root)
-        Rotation.FromRotation(root->worldRotation);
+        Rotation.FromRotation(root->m_kWorld.m_Rotate);
       sptarget.ptr->SetLooking(0.0f);
     } else {
       float pitch = 0.0f;

@@ -15,6 +15,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <new>
+#include "TESObjectCELL.h"
 
 // @f4 0x14076f4b0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -33,29 +34,7 @@ public:
 };
 class PathingCell : public BSPathingCell {};
 class BSPathing;
-class TESWorldSpace;
 class NavMeshArray;
-class TESObjectCELL : public TESForm {
-public:
-    void *fullNameTable;
-    const char *fullName;
-    BSSpinLock GrassCreateLock, GrassTaskLock;
-    unsigned short sCellFlags, sCellGameFlags;
-    unsigned char cCellState;
-    bool bAutoWaterLoaded, bCellDetached;
-    void *spExtraList;
-    void *pCellData;
-    class TESObjectLAND *pCellLand;
-    float fWaterHeight;
-    NavMeshArray *pNavMeshes;
-    BSTArray<class TESObjectREFR *, BSTArrayHeapAllocator> ReferencesA;
-    void *spAutoWater;
-    unsigned char WaterSet[48];
-    BSSpinLock kSpinLock;
-    TESWorldSpace *pWorldSpace;
-
-    bool IsInterior() const { return (sCellFlags & 1) != 0; }
-};
 
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:

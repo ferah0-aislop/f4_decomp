@@ -20,6 +20,8 @@
 #include "AITimeStamp.h"
 #include "BSTArray_inst.h"
 #include "HandleManager.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1406f46d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -40,8 +42,6 @@ namespace f4m_1406f46d0 {
 class Actor;
 class AIProcess;
 class TESObjectCELL;
-class TESWorldSpace;
-class TESRace;
 class BSPathingAvoidNodeArray;
 class PackageTarget;
 class IProcedureTreeExecState;
@@ -296,15 +296,6 @@ public:
     BSActorPathingMessageArray kMessages;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // Q14: the engine's scoped write lock (locks at construction, unlocks a held lock at scope exit)
 class BSAutoWriteLock
@@ -316,15 +307,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class ExtraDataList
-{
-public:
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint64_t unknown018;
-    BSReadWriteLock kLock;
-};
 
 class TESFormStandIn
 {
@@ -1576,7 +1558,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                     eState = BGSSandbox::STATE_APPROACH;
                     if (sptargetFurn)
                     {
-                        BSAutoWriteLock kLock(&sptargetFurn->pExtraList->kLock);
+                        BSAutoWriteLock kLock(&sptargetFurn->pExtraList->ExtraRWLock);
                         TESRace* pRace = pActor->GetVisualsRace();
                         if (pRace)
                             InteractionUtils::GetAllAvailableEntryPoints(*pActor, *pRace, pActor->GetAnimationSex(), false, true, *sptargetFurn, markersA);

@@ -9,6 +9,8 @@
 #include "BSFixedString.h"
 #include "FORM.h"
 #include "TESFile.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1403071f0
 namespace f4m_1403071f0 {
@@ -295,12 +297,6 @@ class TESBoundAnimObject : public TESForm {
     char boundObjectData[0x60];
 };
 
-class TESFullName {
-public:
-    static void LoadFullNameChunk(TESFullName*, TESFile*);
-    void* componentVtable;
-    void* fullName;
-};
 
 class TESModel {
 public:
@@ -330,11 +326,6 @@ public:
     char furnitureData[0xd8];
 };
 
-class BGSLocalizedString {
-public:
-    void LoadChunk(TESFile&);
-    void* text;
-};
 
 class TESCondition {
 public:

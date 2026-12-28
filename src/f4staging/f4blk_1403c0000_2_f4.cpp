@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "TESWorldSpace.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403c23e0
 namespace f4m_1403c23e0 {
@@ -442,16 +443,10 @@ BSPortalGraph* TESObjectCELL::CreatePortalGraph()
 
 // @f4 0x1403c2b40
 namespace f4m_1403c2b40 {
-class BSPortalGraph;
 class ShadowSceneNode;
-class TESObjectCELL;
 class ShadowSceneNode {
 public:
     void SetPortalGraph(BSPortalGraph *);
-};
-class TESObjectCELL {
-public:
-    void ClearPortalGraph();
 };
 
 extern uint8_t * DAT_146721b70;
@@ -472,9 +467,11 @@ inline uint32_t decref_13(int64_t * v1, int64_t * v4)
     return count;
 }
 
+}
 // src: PC_PDB_2019 0x1403c2b40
 void TESObjectCELL::ClearPortalGraph()
 {
+    using namespace f4m_1403c2b40;
     uint8_t *self = (uint8_t *)this;
     int64_t *v1;
     int64_t v3;
@@ -497,4 +494,3 @@ void TESObjectCELL::ClearPortalGraph()
     }
     return;
 }
-}   // namespace f4m_1403c2b40

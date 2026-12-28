@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14140b360
 namespace f4m_14140b360 {
@@ -88,7 +89,6 @@ public:
 };
 
 class TESBoundObject;
-class TESObjectCELL;
 
 
 
@@ -384,14 +384,6 @@ extern unsigned int DAT_1438cce00;
 // MemoryManager::UpdateInitState.
 void FUN_141b0f450(char* apBuffer, unsigned int* apInitFence);
 
-class TESObjectCELL
-{
-public:
-    bool IsInterior() const { return (sCellFlags & 1) != 0; }
-
-    char pad000[0x40];
-    unsigned short sCellFlags;
-};
 
 class TESWorldSpace;
 class TESBoundObject;

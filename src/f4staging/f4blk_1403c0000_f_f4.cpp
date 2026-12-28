@@ -10,6 +10,8 @@
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
 #include "NiTArray.h"
+#include "BaseExtraList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403cf060
 namespace f4m_1403cf060 {
@@ -356,14 +358,6 @@ namespace f4m_1403cf570 {
 // src: PC_PDB_2019 0x1403cf570
 // TESObjectCELL::ForEachCombinedRef<lambda> (lambda template -> FUN_ name, functor struct).
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -371,17 +365,7 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-class BSExtraData;
-class TESObjectREFR;
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    void* pFlags;
-};
 
 class ExtraDataList {
 public:
@@ -517,14 +501,6 @@ namespace f4m_1403cf660 {
 // src: PC_PDB_2019 0x1403cf660
 // TESObjectCELL::ForEachCombinedRef<lambda> (lambda template -> FUN_ name, functor struct).
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -532,17 +508,7 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-class BSExtraData;
-class TESObjectREFR;
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    void* pFlags;
-};
 
 class ExtraDataList {
 public:

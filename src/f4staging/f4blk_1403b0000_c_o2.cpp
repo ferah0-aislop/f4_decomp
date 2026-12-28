@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <stddef.h>
 #include "TESFile.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403bc430
 namespace f4m_1403bc430 {
@@ -88,14 +89,12 @@ extern SettingValue_1403bc4e0* DAT_1459d6ce0;
 extern uint32_t DAT_1436e9b70;
 extern uint32_t DAT_1436e9b58;
 
-struct TESObjectCELL
-{
-    static bool CheckShouldReset(uint32_t auiCurrentTime, uint32_t auiLastSeenTime, bool abCleared);
-};
 
+}
 // src: PC_PDB_2019 0x1403bc4e0
 bool TESObjectCELL::CheckShouldReset(uint32_t auiCurrentTime, uint32_t auiLastSeenTime, bool abCleared)
 {
+    using namespace f4m_1403bc4e0;
     if (auiLastSeenTime - 1 <= 0xfffffffd) {
     uint32_t threshold;
     if (abCleared) {
@@ -113,7 +112,6 @@ bool TESObjectCELL::CheckShouldReset(uint32_t auiCurrentTime, uint32_t auiLastSe
     }
     return true;
 }
-}   // namespace f4m_1403bc4e0
 
 // @f4 0x1403bc550
 namespace f4m_1403bc550 {

@@ -11,6 +11,9 @@
 #include "NiPointer.h"
 #include "BaseExtraList.h"
 #include "NiTArray.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403f5060
 namespace f4m_1403f5060 {
@@ -265,25 +268,10 @@ void FUN_1403f5060(TESObjectREFR* apThis)
 
 // @f4 0x1403f51d0
 namespace f4m_1403f51d0 {
-struct BSReadWriteLock {
-    unsigned int writerThread;
-    volatile unsigned int lock;
-};
-struct BSExtraData {
-    void* vtable;
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 struct PromotedOwners : BSTArrayHeapAllocator, BSTArrayBase {
 };
 struct ExtraPromotedRef : BSExtraData {
     PromotedOwners owners;
-};
-struct ExtraDataList {
-    unsigned int refCount;
-    BaseExtraList extraData;
-    BSReadWriteLock extraRWLock;
 };
 struct TESObjectREFR {
     char pad0[0x100];
@@ -305,8 +293,8 @@ bool FUN_1403f51d0(TESObjectREFR* self) // src: PDB 1.10.155 TESObjectREFR::IsPr
     ExtraDataList* extraList = self->spExtraList;
     ExtraPromotedRef* promoted;
     {
-        ReadGuard guard(&extraList->extraRWLock);
-        promoted = FUN_140080680(&extraList->extraData, 0x8C);
+        ReadGuard guard(&extraList->ExtraRWLock);
+        promoted = FUN_140080680(&extraList->ExtraData, 0x8C);
     }
     return promoted != nullptr && promoted->owners.size != 0;
 }

@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1407c2140
 namespace f4m_1407c2140 {
@@ -950,9 +951,7 @@ public:
 class NiAVObject;
 class NiDirectionalLight;
 class ShadowSceneNode;
-class TESObjectCELL;
 class TESWorldSpace;
-class ExtraDataList;
 class TES;
 class BSDistantObjectInstanceRenderer;
 
@@ -976,11 +975,6 @@ class TESWorldSpace {
 public:
     char pad[0x1c0];
     NiPoint3 lodOffset;       // 0x1c0
-};
-class TESObjectCELL {
-public:
-    char pad[0x48];
-    ExtraDataList *extraList; // 0x48
 };
 class TES {
 public:
@@ -1030,7 +1024,7 @@ void BGSTerrainManager::SetClipVolume(BGSPrimitive *apVolume, const NiPoint3 &aC
         NiPoint3 offset;
         TES *tes = DAT_145aa4288;
         if (tes->interiorCell) {
-            FUN_14009b830(tes->interiorCell->extraList, offset);
+            FUN_14009b830(tes->interiorCell->spExtraList, offset);
         } else {
             TESWorldSpace *world = FUN_1400f7a80(tes);
             NiPoint3 w = world->lodOffset;

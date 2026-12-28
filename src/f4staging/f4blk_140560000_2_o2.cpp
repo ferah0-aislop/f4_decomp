@@ -759,14 +759,6 @@ struct TESFileMap
 };
 
 
-// src: PC_PDB_2019 (BGSLocalizedString)
-class BGSLocalizedString
-{
-public:
-    void LoadChunk(TESFile& arFile);
-
-    void* pData;
-};
 
 // src: PC_PDB_2019 (BGSEntryPointFunctionData; the ID is the one CreateFunctionDataOfType takes, name reasoned)
 class BGSEntryPointFunctionData

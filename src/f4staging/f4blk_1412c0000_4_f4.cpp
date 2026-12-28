@@ -5,6 +5,8 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "ExtraDataList.h"
+#include "BSScrapArray.h"
 
 // @f4 0x1412c4ab0
 namespace f4m_1412c4ab0 {
@@ -20,17 +22,7 @@ struct Unknown1412c4ab0HeapFunctor {
     BSTArrayHeapAllocator* allocator;
 };
 
-class ScrapHeap;
-class BGSKeyword;
-class TBO_InstanceData;
 
-// The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown1412c4ab0ScrapFunctor {
@@ -63,10 +55,10 @@ public:
         Unknown1412c4ab0ScrapFunctor functor;
         functor.vtable = DAT_142c49db8;
         functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiAllocSize, sizeof(Unknown1412c4ab0String));
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), this->capacity, sizeof(Unknown1412c4ab0String));
         functor.vtable = DAT_142c496c8;
         if (index != 0xffffffff) {
-            Unknown1412c4ab0String* slot = static_cast<Unknown1412c4ab0String*>(pBuffer) + index;
+            Unknown1412c4ab0String* slot = static_cast<Unknown1412c4ab0String*>(this->data) + index;
             if (slot) {
                 new (slot) Unknown1412c4ab0String(apString);
             }
@@ -98,11 +90,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData);
 };
 
-// src: f4decomp_symbols.json (ExtraDataList::GetInstanceData)
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PC_PDB_2019 TESObjectREFR, Actor (the members this function reads)
 class Unknown1412c4ab0Form {

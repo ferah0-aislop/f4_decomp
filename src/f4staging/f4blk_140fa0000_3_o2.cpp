@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
 #include "LOADED_REF_DATA.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140fa3310
 namespace f4m_140fa3310 {
@@ -35,13 +36,7 @@ struct NiTransform
     NiTransform() : m_fScale(1.0f) {}
 };
 
-class bhkWorld;
-struct NiNode;
 
-struct TESObjectCELL
-{
-    bhkWorld* GetHavokWorld();
-};
 
 struct NiAVObject
 {

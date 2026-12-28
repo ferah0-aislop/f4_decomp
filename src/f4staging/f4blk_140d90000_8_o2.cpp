@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x140d981e0
 namespace f4m_140d981e0 {
@@ -139,12 +140,7 @@ float FUN_140d984c0(const void* self)
 
 // @f4 0x140d98c60
 namespace f4m_140d98c60 {
-class bhkWorld;
 
-class TESObjectCELL {
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 struct Physics {
     uint8_t pad00[0x300];

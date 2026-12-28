@@ -9,6 +9,8 @@
 #include "BSScrapArray.h"
 #include "TESFullName.h"
 #include "ExtraDataList.h"
+#include "TESBoundObject.h"
+#include "TESForm.h"
 
 // @f4 0x14030d040
 namespace f4m_14030d040 {
@@ -526,22 +528,9 @@ namespace f4m_14030d250 {
 
 // Private stand-ins until include/ has the types; the bases and their offsets after CommonLibF4
 // TESBoundObjects.h and FormComponents.h.
-class BGSSaveFormBuffer;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void FUN_140152a00(BGSSaveFormBuffer* buffer);   // TESForm::SaveGame (src: CommonLibF4 TESForms.h, slot 11)
 
-    unsigned char unknown008[0x18];
-};
 
-class TESBoundObject : public TESForm
-{
-public:
-    unsigned char unknown020[0x48];
-};
 
 
 class BGSModelMaterialSwap
@@ -592,7 +581,7 @@ public:
 
 void TESAmmo::FUN_14030d250(BGSSaveFormBuffer* buffer)
 {
-    TESForm::FUN_140152a00(buffer);
+    TESForm::SaveGame(buffer);
     TESValueForm::FUN_140169cc0(buffer);
 }
 }   // namespace f4m_14030d250

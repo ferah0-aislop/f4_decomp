@@ -10,6 +10,13 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
+#include "ActorValueOwner.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "IKeywordFormBase.h"
+#include "OBJ_REFR.h"
 
 // @f4 0x14073e2b0
 namespace f4m_14073e2b0 {
@@ -69,24 +76,10 @@ private:
     T* m_pObject;
 };
 
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
-
-class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
+
 
 class ExtraNavMeshPortal : public BSExtraData
 {
@@ -94,11 +87,6 @@ public:
     unsigned navMeshID; // inferred from comparison with iFormID
 };
 
-class ExtraDataList
-{
-public:
-    void RemoveExtra(BSExtraData*, bool);
-};
 
 template <class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 template <class Event> class BSTEventSource
@@ -107,18 +95,9 @@ template <class Event> class BSTEventSource
     BSTArray<BSTEventSink<Event>*> pSinksA, pPendingRegistersA, pPendingUnregistersA;
     char cNotifying;
 };
-class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
-struct OBJ_REFR
-{
-    NiPoint3A rotation, position; // inferred transform fields
-    class TESBoundObject* baseObject;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer { public: T* pPtr; };

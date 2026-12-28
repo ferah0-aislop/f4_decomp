@@ -2,14 +2,14 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
+#include "TESForm.h"
 
 // @f4 0x140dde860
 namespace f4m_140dde860 {
 // src: PC_PDB_2019 0x140dde860 (function name, parameter and locals)
 // src: PDB 1.10.155 (class and members of the stand-in types)
 
-class TESForm;
-class TESBoundObject;
 class Actor;
 class BGSEquipSlot;
 class TBO_InstanceData;
@@ -64,19 +64,7 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (the size, 0x20)
-class TESForm
-{
-public:
-    unsigned char unknown000[0x20];
-};
 
-// src: PDB 1.10.155 (the base, the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    unsigned char unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (base, the size, GetInstanceData)
 class ExtraDataList : public BSIntrusiveRefCounted

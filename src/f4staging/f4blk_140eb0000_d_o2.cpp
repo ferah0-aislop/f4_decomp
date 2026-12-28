@@ -3,14 +3,11 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BGSLocation.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140ebd140
 namespace f4m_140ebd140 {
 
-class TESObjectCELL {
-public:
-    BGSLocation* GetLocation();
-};
 
 class TESWorldSpace {
 public:

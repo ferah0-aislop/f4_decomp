@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
+#include "TESForm.h"
 
 // @f4 0x1401a96e0
 namespace f4m_1401a96e0 {
@@ -12,13 +14,7 @@ namespace BSContainer {
     };
 }
 
-class TESForm {
-public:
-    uint64_t unk00;
-};
 
-class TESBoundObject : public TESForm {
-};
 
 class BGSEquipSlot;
 

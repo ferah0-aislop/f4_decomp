@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "ExtraDataList.h"
 
 // Unnamed virtual slots: only the slot number matters for the calls below.
 #define VPAD(n) virtual void VirtualPad##n();
@@ -232,10 +233,6 @@ inline ObjectRefHandle GetNullObjectRefHandle()
     return DAT_1438cce04;
 }
 
-class ExtraDataList {
-public:
-    float GetObjectHealth();
-};
 struct BGSProjectileData {
     unsigned int iFlags;
     float fGravity;

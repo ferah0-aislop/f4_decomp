@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "BGSObjectInstance.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14037b050
 namespace f4m_14037b050 {
@@ -271,16 +272,7 @@ public:
 struct FindObjectIterator;
 struct FindObjectStackVisitor;
 
-// A form.  src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;  // src: modding community (TESForm, +0x1a)
-};
 
-// A base object that can be placed in the world.  src: RTTI
-class TESBoundObject : public TESForm {
-};
 
 // An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
 struct BGSInventoryItem {
@@ -305,7 +297,7 @@ struct FindObjectStackVisitor {
 struct FindObjectIterator {
     bool Matches(TESBoundObject* itemObject) const
     {
-        return object ? itemObject == object : itemObject->formType == formType;
+        return object ? itemObject == object : itemObject->cFormType == formType;
     }
 
     BSContainer::ForEachResult operator()(BGSInventoryItem& item)

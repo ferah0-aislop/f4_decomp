@@ -10,6 +10,7 @@
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "BSExtraData.h"
 
 // @f4 0x140080160
 namespace f4m_140080160 {
@@ -78,31 +79,17 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-struct BSExtraData
-{
-    virtual ~BSExtraData() throw();
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t ucType;
-};
 
-class BaseExtraList
-{
-public:
-    void RemoveAllDefault(bool abDelete);
 
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
-
+}
 // src: PC_PDB_2019 0x140080230
 void BaseExtraList::RemoveAllDefault(bool abDelete)
 {
+    using namespace f4m_140080230;
     ScopedMemoryContext scope(0x5e);
     BSExtraData** ppPrev = &pHead;
     while (BSExtraData* pExtra = *ppPrev) {
-        unsigned char ucType = pExtra->ucType;
+        unsigned char ucType = pExtra->cEtype;
         switch (ucType) {
         case 0x10: case 0x2d: case 0x37: case 0x4e: case 0x51: case 0x53: case 0x61:
         case 0x6d: case 0x74: case 0x75: case 0x77: case 0x79: case 0x80: case 0x91:
@@ -124,7 +111,6 @@ void BaseExtraList::RemoveAllDefault(bool abDelete)
         }
     }
 }
-}   // namespace f4m_140080230
 
 // @f4 0x1400808d0
 namespace f4m_1400808d0 {

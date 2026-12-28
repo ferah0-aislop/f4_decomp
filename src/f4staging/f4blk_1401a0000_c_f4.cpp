@@ -5,10 +5,11 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "TESBoundObject.h"
+#include "TESForm.h"
 
 // @f4 0x1401ac3e0
 namespace f4m_1401ac3e0 {
-class TESObjectREFR;
 
 class BSReadWriteLock
 {
@@ -50,16 +51,7 @@ public:
 
 extern "C" BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
-class TESForm
-{
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
-class TESBoundObject : public TESForm
-{
-};
 
 bool HasIndexedStackActivity(const void* apItem, unsigned int auiIndex);
 
@@ -132,7 +124,7 @@ float BGSInventoryList::ModTorchTimer(float afDelta)
     for (BSTArray<BGSInventoryItem>::iterator it = DataA.begin(), itEnd = DataA.end(); it != itEnd; ++it)
     {
         BGSInventoryItem& rItem = *it;
-        if (rItem.pObject && rItem.pObject->formType == 0x22 && HasIndexedStackActivity(&rItem, 0))
+        if (rItem.pObject && rItem.pObject->cFormType == 0x22 && HasIndexedStackActivity(&rItem, 0))
         {
             BGSInventoryItem::HasExtraDataFunctor compare(0x27);
             ModTimeLeftFunctor write(afDelta);

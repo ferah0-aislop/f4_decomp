@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "BSSpinLock.h"
+#include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
+#include "TESForm.h"
 
 // @f4 0x140dd40f0
 namespace f4m_140dd40f0 {
@@ -647,25 +650,8 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A form.  src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;  // src: modding community (TESForm, +0x1a)
-};
 
-// A base object that can be placed in the world.  src: RTTI
-class TESBoundObject : public TESForm {
-};
 
-// An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
-struct BGSInventoryItem {
-    // BGSInventoryItem::SumStackCounts  // src: modding community (Buffout 4 PDB)
-    int32_t FUN_1401a61d0();
-
-    TESBoundObject* object;
-    void* stacks;
-};
 
 // The kind of object a package uses.  src: modding community (Buffout 4 PDB, name)
 enum PACKAGE_OBJECT_TYPE {
@@ -693,12 +679,12 @@ public:
 struct HasObjectsFunctor {
     BSContainer::ForEachResult operator()(BGSInventoryItem& item)
     {
-        if ((object && object == item.object) || (!object && type && TESPackage::FUN_14071e0c0(item.object, type))) {
-            count += item.FUN_1401a61d0();
+        if ((object && object == item.pObject) || (!object && type && TESPackage::FUN_14071e0c0(item.pObject, type))) {
+            count += item.SumStackCounts();
             if (process) {
-                process->FUN_140e2a510(item.object);
+                process->FUN_140e2a510(item.pObject);
             }
-            foundType = TESPackage::FUN_14071e420(item.object);
+            foundType = TESPackage::FUN_14071e420(item.pObject);
         }
         return count < wanted ? BSContainer::kContinue : BSContainer::kStop;
     }

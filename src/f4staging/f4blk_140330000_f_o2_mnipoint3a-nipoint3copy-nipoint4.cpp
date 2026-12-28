@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14033fa30
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -16,11 +17,6 @@ namespace f4m_14033fa30 {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class TESObject;
-class TESObjectCELL {
-public:
-    TESObjectREFR* GetFirstRefr(TESObject* apObject, bool abSkipDeleted);
-};
 class DoorTeleportData {
 public:
     TESObjectCELL* pTransitionCell;

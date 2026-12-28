@@ -8,6 +8,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
 
 // @f4 0x1413fdf10
 namespace f4m_1413fdf10 {
@@ -125,14 +127,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned char ucType;
-};
 
 // The extra data (type 0xb3) that lists the form IDs of further parents: a small array of 8-byte entries.
 struct ParentFormIDEntry
@@ -166,16 +160,6 @@ public:
     BSTSmallArray<ParentFormIDEntry, 1> FormIDArray;  // +0x18
 };
 
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const;
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // src: PC_PDB_2019 ExtraDataList
 class ExtraDataList

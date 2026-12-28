@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include "TESForm.h"
 #include "TESObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1404e7180
 #pragma push_macro("MemoryManager_1404e7180")
@@ -769,14 +770,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-class TESObjectCELL : public TESForm
-{
-public:
-    bool IsInterior() const { return (cellFlags & 1) != 0; }
-
-    char field_20[0x20];
-    uint16_t cellFlags;
-};
 
 class TESQuest : public TESForm
 {

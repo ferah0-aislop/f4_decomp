@@ -1,22 +1,12 @@
 #include "f4_common.h"
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 typedef uint64_t vfunc_t(...);
 
 class BSExtraData;
-class BSReadWriteLock;
-class ExtraDataList;
 class ExtraPromotedRef;
 class TESForm;
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
-class ExtraDataList {
-public:
-    ::BSExtraData * GetExtraData(unsigned char) const;
-    bool RemovePromotedRefOwner(::TESForm * apOwner);
-};
 class ExtraPromotedRef {
 public:
     void RemoveOwner(::TESForm *);

@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "ActorValueInfo.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140400050
 namespace f4m_140400050 {
@@ -237,38 +240,9 @@ uint64_t FUN_1404007a0(uint64_t arg1, uint64_t arg2, float arg3)
 
 // @f4 0x1404009d0
 namespace f4m_1404009d0 {
-class BSExtraData
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-class ExtraDataList
-{
-public:
-    uint64_t unk00;
-    BaseExtraList baseExtraList;
-    BSReadWriteLock lock;
-};
 
 struct LockHolder
 {
@@ -336,9 +310,9 @@ void TESObjectREFR::RestoreActorValue(const ActorValueInfo& arInfo, float afAmou
 {
     ExtraDataList* pExtraList = unkA8;
     LockHolder holder;
-    holder.pLock = &pExtraList->lock;
+    holder.pLock = &pExtraList->ExtraRWLock;
     holder.pLock->LockForRead();
-    BSExtraData* pExtra = pExtraList->baseExtraList.GetExtraData(0xC2);
+    BSExtraData* pExtra = pExtraList->ExtraData.GetExtraData(0xC2);
     if (holder.pLock)
         holder.pLock->UnlockRead();
     if (!pExtra)

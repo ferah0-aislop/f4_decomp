@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "TESFile.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x140069000
 namespace f4m_140069000 {
@@ -986,12 +987,6 @@ class TESDescription {
 
 public:
   static void LoadDescriptionData(TESDescription *, TESFile *);
-};
-class BGSLocalizedString {
-  void *text;
-
-public:
-  void LoadChunk(TESFile &);
 };
 extern bool ReadWidenedUnsignedValue(void *, unsigned __int64 *);
 class AlchemyItem : public MagicItem,

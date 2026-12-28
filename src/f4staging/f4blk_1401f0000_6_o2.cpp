@@ -7,15 +7,11 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401f6170
 namespace f4m_1401f6170 {
-// Lock guarding an extra-data list; its count is volatile in the engine.  src: PDB 1.10.155
-struct BSReadWriteLock
-{
-    unsigned int writerThread;
-    volatile unsigned int lock;
-};
 
 // Base of every extra-data record.  src: PDB 1.10.155
 struct BSExtraData
@@ -28,12 +24,7 @@ struct BSExtraData
 
 
 // Reference-counted list of extras attached to a reference.  src: PDB 1.10.155
-struct ExtraDataList
-{
-    unsigned int refCount;
-    BaseExtraList extraData;
-    BSReadWriteLock extraRWLock;
-};
+
 
 struct TESObjectREFR
 {
@@ -101,14 +92,14 @@ namespace Workshop
 void CalculatePowerRating(const TESObjectREFR& arWorkshop)
 {
     ExtraDataList* pExtra = arWorkshop.spExtraList;
-    BSReadWriteLock* pLock = &pExtra->extraRWLock;
+    BSReadWriteLock* pLock = &pExtra->ExtraRWLock;
     bool allReceiversPowered = true;
     float gridExcessOrOverload = 0.0f;
     ExtraData* pExtraData;
     ExtraData* pworkbenchExtra;
     {
         ReadGuard guard(pLock);
-        pExtraData = FUN_140080680(&pExtra->extraData, 0xBF);
+        pExtraData = FUN_140080680(&pExtra->ExtraData, 0xBF);
     }
     pworkbenchExtra = pExtraData;
     if (pExtraData != nullptr)

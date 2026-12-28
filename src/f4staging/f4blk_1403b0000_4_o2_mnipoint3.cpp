@@ -10,20 +10,17 @@
 #include <float.h>
 #include "BSPointerHandle.h"
 #include "TESWorldSpace.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1403b4d90
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace f4m_1403b4d90 {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 class TESObjectCELL;
-class ExtraDataList;
-class bhkWorld;
 struct LOADED_CELL_DATA;
 struct NavMeshArray;
 class TESObjectLAND;
-class BGSLightingTemplate;
 
 template <unsigned int T_BITS, unsigned int T_AGE_BITS>
 class BSUntypedPointerHandle {
@@ -32,10 +29,6 @@ public:
 };
 
 
-class ExtraDataList {
-public:
-    bhkWorld* GetbhkWorld() const;
-};
 
 
 class ExteriorCellSingleton {

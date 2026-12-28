@@ -4,19 +4,13 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <string.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1403c10f0
 namespace f4m_1403c10f0 {
 struct Point2 {
   float x, y;
   Point2(float a, float b) : x(a), y(b) {}
-};
-struct TESWorldSpace;
-struct TESObjectCELL {
-  char formAndCellState[0x40];
-  unsigned short cellFlags;
-  char cellData[0x86];
-  TESWorldSpace *worldSpace;
 };
 extern unsigned DAT_1459d6de4;
 extern NiPoint3 DAT_1459d6dd8;
@@ -49,11 +43,11 @@ void FUN_1403c10f0(const NiPoint3 &position, TESObjectCELL *cell) {
   DAT_1459d6dd8 = point;
   if (!cell)
     return;
-  if (!(cell->cellFlags & 1)) {
+  if (!(cell->sCellFlags & 1)) {
     TESObjectCELL *cells[4];
     memset(cells, 0, sizeof(cells));
     cells[0] = cell;
-    TESWorldSpace *world = cell->worldSpace;
+    TESWorldSpace *world = cell->pWorldSpace;
     if (world) {
       const int column = cellCoordinate(point.x);
       const int row = cellCoordinate(point.y);

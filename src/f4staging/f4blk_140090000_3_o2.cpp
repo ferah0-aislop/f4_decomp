@@ -7,6 +7,8 @@
 #include "TESObjectREFR.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 // @f4 0x140093250
 namespace f4m_140093250 {
@@ -26,12 +28,6 @@ struct MemoryContextGuard
     }
 };
 
-struct BSExtraData
-{
-    void* vftable;
-    BSExtraData* pNext;
-    uint8_t cType;
-};
 
 struct ReflectedByArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -47,15 +43,12 @@ BSExtraData* FUN_1400436a0(void* list, uint8_t type);
 void FUN_141b111f0(void* alloc);
 }
 
-class ExtraDataList
-{
-public:
-    void RemoveAllReflectedByRefs();
-};
 
+}
 // src: PC_PDB_2019 0x140093250
 void ExtraDataList::RemoveAllReflectedByRefs()
 {
+    using namespace f4m_140093250;
     MemoryContextGuard guard;
     guard.Enter(0x5e);
 
@@ -72,7 +65,6 @@ void ExtraDataList::RemoveAllReflectedByRefs()
 
     guard.Leave();
 }
-}   // namespace f4m_140093250
 
 // @f4 0x1400932e0
 namespace f4m_1400932e0 {

@@ -4,6 +4,8 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "NiAVObject.h"
+#include "TESObjectCELL.h"
+#include "OBJ_REFR.h"
 
 // @f4 0x1403f8480
 namespace f4m_1403f8480 {
@@ -231,12 +233,7 @@ void TESObjectREFR::SetScale(float afNewscale)
 
 // @f4 0x1403f87c0
 namespace f4m_1403f87c0 {
-struct BGSLocation;
-struct ExtraDataList;
 struct PlayerCharacter;
-struct TESBoundObject;
-struct TESObjectCELL;
-struct TESWorldSpace;
 
 // Current extra-data type being authored on this thread (.tls + 0x9C0).
 extern "C" __declspec(thread) int DAT_146a8c9c0;
@@ -249,18 +246,7 @@ extern float DAT_145c08da0;
 extern float DAT_145c08da4;
 extern float DAT_145c08da8;
 
-// src: PDB 1.10.155
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
-// src: PDB 1.10.155
-struct __declspec(align(16)) OBJ_REFR
-{
-    NiPoint3A Angle;                   // 0x00
-    NiPoint3A Location;                // 0x10
-    TESBoundObject* pObjectReference;  // 0x20
-};
 
 // src: PDB 1.10.155
 struct PlayerCharacter
@@ -269,14 +255,6 @@ struct PlayerCharacter
     BGSLocation* currentLocation;  // 0xCC8
 };
 
-// src: PDB 1.10.155
-struct TESObjectCELL
-{
-    unsigned char pad_0000[0x40];
-    unsigned short sCellFlags;         // 0x40
-    unsigned char pad_0042[0x86];
-    TESWorldSpace* pWorldSpace;        // 0xC8
-};
 
 // src: PDB 1.10.155: TESObjectREFR, with the vtable slots this file needs.
 class __declspec(novtable) TESObjectREFR

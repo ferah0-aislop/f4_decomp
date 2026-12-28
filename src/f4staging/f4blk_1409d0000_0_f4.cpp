@@ -13,6 +13,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
 
 // @f4 0x1409d0050
 namespace f4m_1409d0050 {
@@ -127,25 +129,7 @@ public:
     BSReadWriteLock* pLock;  // guess
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
 
-    BSExtraData* pNext;      // +08
-    unsigned short usFlags;  // +10
-    unsigned char cEtype;    // +12
-};
-
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-
-    BSExtraData* pHead;      // +00 guess
-    uint64_t uiUnknown08;    // meaning unknown
-    uint64_t uiUnknown10;    // meaning unknown
-};
 
 class BSIntrusiveRefCounted
 {
@@ -297,7 +281,6 @@ class MiddleHighProcessData;
 class HighProcessData;
 class CachedValues;
 class ObjectstoAcquire;
-class TESBoundObject;
 class BGSListForm;
 
 class AIProcess

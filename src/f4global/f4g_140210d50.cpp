@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "ActorValue.h"
+#include "TESObjectCELL.h"
 
 extern const __m128 DAT_142c49380;
 extern const __m128 DAT_142c48f50;
@@ -16,12 +17,6 @@ class TESBoundObject;
 class TESFurniture;
 class bhkNPCollisionObject;
 
-class TESObjectCELL {
-public:
-  bool IsInterior() const { return (sCellFlags & 1) != 0; }
-  char pad00[0x40];
-  unsigned short sCellFlags;
-};
 
 class hkRefCountedProperties;
 

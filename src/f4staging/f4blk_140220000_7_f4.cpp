@@ -9,6 +9,11 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
+#include "TESForm.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1402276a0
 namespace f4m_1402276a0 {
@@ -138,17 +143,6 @@ class TESObjectREFR;
 // src: reasoned name (the handle that stands for no reference, kept by the game as a data object of its own)
 extern BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
-// src: PC_PDB_2019 (BSReadWriteLock; 8 bytes)
-// src: modding-community layout (the writing thread, then the lock count)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();   // src: PC_PDB_2019 0x141b10930
-    void UnlockRead();    // src: PC_PDB_2019 0x141b10bf0
-
-    uint32_t uiWriterThread;    // 00
-    uint32_t uiLock;            // 04
-};
 
 // src: reasoned name (holds a read lock on a BSReadWriteLock for its scope)
 class BSAutoReadLock
@@ -164,28 +158,7 @@ public:
     BSReadWriteLock* pLock;     // 00
 };
 
-// src: PC_PDB_2019 (BSExtraData)
-// src: modding-community layout (the next entry of the list, then the type)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
 
-    BSExtraData* pNext;         // 08
-    uint64_t type;              // 10
-};
-
-// src: PC_PDB_2019 (BaseExtraList)
-// src: modding-community layout (head of the list, tail link, presence flags)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;    // src: PC_PDB_2019 0x140080680
-
-    BSExtraData* pHead;         // 00
-    BSExtraData** ppTail;       // 08
-    uint8_t* pFlags;            // 10
-};
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
 template <class T>
@@ -264,26 +237,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members; AddChange in virtual slot 0d)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
-    virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09(); virtual void Unk0A();
-    virtual void Unk0B(); virtual void Unk0C();
-    virtual void AddChange(uint32_t auiChangeFlags);   // 0d
-
-    // src: PC_PDB_2019 0x140152c90
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    void* sourceFiles;          // 08
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 // src: PC_PDB_2019 (the extra data list at 100)
@@ -561,13 +514,6 @@ struct BSAutoLockReadLockPolicy {
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> ReadGuard;
 
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short uiUnknown10; // meaning unknown
-    unsigned char cType;
-};
 
 class ExtraPowerLinks : public BSExtraData {
 public:
@@ -580,18 +526,7 @@ public:
     BSTArray<Element, BSTArrayHeapAllocator> PowerLinksA;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
-};
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 // Capture names inferred from their use: fills the first two free slots.
 struct lambda_f072903c9f43c7a96682e3ea14407c08 {

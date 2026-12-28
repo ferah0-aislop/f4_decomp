@@ -7,6 +7,7 @@
 #include <new>
 #include <stdint.h>
 #include "BGSKeyword.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1402f4030
 namespace f4m_1402f4030 {
@@ -684,13 +685,8 @@ void Array_1402f4880::FUN_1402f4880(Ctx_1402f4880* ctx)
 
 // @f4 0x1402f4910
 namespace f4m_1402f4910 {
-class TBO_InstanceData;
 
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class KeywordVisitor {
 public:

@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "LOADED_REF_DATA.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x141401420
 #pragma push_macro("VSLOT")
@@ -134,13 +135,7 @@ public:
     Handle kHandle;
 };
 
-class bhkWorld;
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();   // TESObjectCELL::GetbhkWorld
-};
 
 class BSAnimationGraphManager;
 

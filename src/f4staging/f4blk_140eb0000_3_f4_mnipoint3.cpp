@@ -7,17 +7,13 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140eb3980
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace f4m_140eb3980 {
 #define NIPOINT3_SPECIAL_MEMBERS
 extern const unsigned DAT_1438cce04;
-class bhkWorld;
-class TESObjectCELL {
-public:
-  bhkWorld *GetHavokWorld();
-};
 class Actor;
 class TESBoundObject : public TESForm {
 public:
@@ -150,7 +146,6 @@ public:
   NiCamera *spCamera;
 };
 extern BSSceneGraph *DAT_145aa4358;
-class NiAVObject;
 struct ViewCasterData {
   RefHandle hActivatePickRef, hMagnetismRef, hTelekinesisPickRef,
       hDialoguePickRef;

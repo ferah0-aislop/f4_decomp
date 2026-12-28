@@ -13,6 +13,7 @@
 #include "MagicTarget.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140dc2180
 namespace f4m_140dc2180 {
@@ -187,12 +188,7 @@ extern "C" {
     extern float DAT_14371b090;
 }
 
-class TBO_InstanceData;
 
-struct ExtraDataList
-{
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 struct HeadTrackerVtbl
 {

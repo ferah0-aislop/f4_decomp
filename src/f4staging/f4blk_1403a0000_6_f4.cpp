@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "TESWorldSpace.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403a61f0
 namespace f4m_1403a61f0 {
@@ -24,7 +25,6 @@ class INISettingCollection;
 class NiNode;
 class QueuedFile;
 class TESLandTexture;
-class TESObjectCELL;
 struct FORM;
 struct FORM_GROUP;
 template <class T0> class SettingT;
@@ -92,21 +92,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (bases, the constructor, method GetDataXandY with its parameters, the members used at
-// their offsets, the size, 0xf0, gaps named by their offset)
-class TESObjectCELL : public TESForm
-{
-public:
-    TESObjectCELL();
-
-    void GetDataXandY(int& arX, int& arY) const;
-
-    unsigned char unknown020[0x20];
-    unsigned short sCellFlags;    // 40
-    unsigned char unknown042[0x86];
-    TESWorldSpace* pWorldSpace;    // c8
-    unsigned char unknown0d0[0x20];
-};
 
 // src: PDB 1.10.155 (bases, the constructor, the overrides declared, members at their offsets, static members,
 // the nested struct, the size, 0x48)

@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <new>
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 // @f4 0x140088060
 namespace f4m_140088060 {
@@ -47,22 +49,12 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-class BSExtraData;
 class ExtraLeveledItem;
-class ExtraDataList;
 
 BSExtraData* FUN_1400436a0(ExtraDataList* list, uint8_t type) throw();
 void FUN_140042fa0(ExtraDataList* list, BSExtraData* extra) throw();
 ExtraLeveledItem* FUN_1400b8e60(ExtraLeveledItem* extra, uint32_t levItemFormID) throw();
 
-class BSExtraData
-{
-public:
-    void*        vtable;    // 00
-    BSExtraData* next;      // 08
-    uint16_t     flags;     // 10
-    uint8_t      type;      // 12
-};
 
 // src: RTTI (ExtraLeveledItem, extra data type 0x2E).
 class ExtraLeveledItem : public BSExtraData
@@ -78,15 +70,12 @@ public:
     uint32_t levItemFormID;  // 18
 };
 
-class ExtraDataList
-{
-public:
-    void SetLeveledItem(uint32_t levItemFormID);
-};
 
+}
 // Reasoned name: updates or adds the ExtraLeveledItem entry of the list.
 void ExtraDataList::SetLeveledItem(uint32_t levItemFormID)
 {
+    using namespace f4m_140088300;
     MemoryContextScope scope(0x5e);
     ExtraLeveledItem* extra = (ExtraLeveledItem*)FUN_1400436a0(this, 0x2e);
     if (!extra)
@@ -97,7 +86,6 @@ void ExtraDataList::SetLeveledItem(uint32_t levItemFormID)
     else
         extra->levItemFormID = levItemFormID;
 }
-}   // namespace f4m_140088300
 
 // @f4 0x1400883d0
 namespace f4m_1400883d0 {

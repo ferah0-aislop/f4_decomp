@@ -22,9 +22,6 @@ namespace BSContainer
     };
 }
 
-class TESObject
-{
-};
 
 
 

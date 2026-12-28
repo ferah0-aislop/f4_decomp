@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
 
 // @f4 0x140082240
 namespace f4m_140082240 {
@@ -71,25 +73,7 @@ struct BSAutoLockWriteLockPolicy
     static void Unlock(T& aLock) { aLock.UnlockWrite(); }
 };
 
-// src: PDB 1.10.155 (members, the destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
 
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
-
-// src: PDB 1.10.155 (members; the size, 0x18)
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // src: PDB 1.10.155 (the reference count of the BSIntrusiveRefCounted base, members, methods; the size, 0x28). The lock
 // is locked through a const list as well, so it is mutable.

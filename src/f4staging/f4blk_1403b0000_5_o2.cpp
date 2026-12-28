@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "TESWorldSpace.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403b5070
 namespace f4m_1403b5070 {
@@ -17,21 +18,12 @@ inline bool AreClose(float a, float b, float eps)
     return !(b - a >= eps);
 }
 
-class TESObjectCELL
-{
-public:
-    char pad0[0x40];
-    unsigned short sCellFlags;
-    char pad1[0x60 - 0x42];
-    float fWaterHeight;
-    char pad2[0xc8 - 0x64];
-    TESWorldSpace* pWorldSpace;
-    void SetWaterHeight(float afWaterHeight);
-};
 
+}
 // src: PC_PDB_2019 0x1403b5070
 void TESObjectCELL::SetWaterHeight(float afWaterHeight)
 {
+    using namespace f4m_1403b5070;
     if (!(sCellFlags & 1) && pWorldSpace)
     {
         if (AreClose(pWorldSpace->GetDefaultWaterHeight(), afWaterHeight, 0.001f))
@@ -42,7 +34,6 @@ void TESObjectCELL::SetWaterHeight(float afWaterHeight)
     }
     fWaterHeight = afWaterHeight;
 }
-}   // namespace f4m_1403b5070
 
 // @f4 0x1403b50f0
 namespace f4m_1403b50f0 {
@@ -934,21 +925,13 @@ extern "C" void FUN_1403b5630(FUN_1403b5630_Obj* self, uint8_t dl)
 
 // @f4 0x1403b5660
 namespace f4m_1403b5660 {
-// src: RTTI
-class TESObjectCELL {
-public:
-    bool GetOffLimits();
 
-    uint8_t pad00[0x10];
-    uint32_t flags;
-};
-
+}
 // Bit 17 of the flags at +0x10.  src: modding community (Buffout 4 PDB)
 bool TESObjectCELL::GetOffLimits()
 {
-    return ((flags >> 17) & 1) ? true : false;
+    return ((iFormFlags >> 17) & 1) ? true : false;
 }
-}   // namespace f4m_1403b5660
 
 // @f4 0x1403b5670
 namespace f4m_1403b5670 {

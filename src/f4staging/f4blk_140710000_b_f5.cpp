@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14071bb70
 namespace f4m_14071bb70 {
@@ -240,18 +241,7 @@ public:
 
 // src: RTTI (TESObjectCELL: TESForm at 0, TESFullName at 20)
 // src: modding-community layout (the name string at 28 and the cell flags at 40)
-class TESObjectCELL : public TESForm
-{
-public:
-    // src: reasoned name (bit 0 of the cell flags marks an interior cell)
-    bool IsInterior() const { return (cellFlags & 1) != 0; }
 
-    void* fullNameComponent;    // 20  TESFullName (its virtual table pointer)
-    void* fullName;             // 28  TESFullName (its string)
-    uint64_t unk30;             // 30
-    uint64_t unk38;             // 38
-    uint16_t cellFlags;         // 40
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (virtual slots 4A to C5 are its own)

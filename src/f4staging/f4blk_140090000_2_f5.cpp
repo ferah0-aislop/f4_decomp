@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140092690
 namespace f4m_140092690 {
@@ -16,14 +18,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoWriteLock
 {
@@ -77,32 +71,25 @@ public:
 };
 
 
-class ExtraDataList
-{
-public:
-    BSExtraData* GetByType(unsigned char acType) throw();
-    void SetLightEndDistanceCap(float afEndDistanceCap);
-
-    void* vfptr;
-    BaseExtraList kExtraData;
-    BSReadWriteLock kExtraRWLock;
-};
 
 extern BSExtraData* FUN_140080530(BaseExtraList* self, uint8_t acType) throw();  // BaseExtraList::UnlinkExtra
 extern BSExtraData* FUN_140042fa0(ExtraDataList* self, BSExtraData* apExtra) throw();  // ExtraDataList::AddExtra
 
+}
 // src: PC_PDB_2019 0x140092690
 void ExtraDataList::SetLightEndDistanceCap(float afEndDistanceCap)
 {
+    using namespace f4m_140092690;
+    using f4m_140092690::BSExtraData;
     ScopedMemoryContext scope(0x5e);
-    ExtraLightData* pExtra = (ExtraLightData*)GetByType(0x91);
+    ExtraLightData* pExtra = (ExtraLightData*)GetExtraData(0x91);
     if (pExtra)
     {
         pExtra->fEndDistanceCap = afEndDistanceCap;
         if (pExtra->IsDefault())
         {
-            BSAutoWriteLock lock(&kExtraRWLock);
-            BSExtraData* pOld = FUN_140080530(&kExtraData, pExtra->ucType);
+            BSAutoWriteLock lock(&ExtraRWLock);
+            BSExtraData* pOld = FUN_140080530(&ExtraData, pExtra->ucType);
             if (pOld)
                 pOld->DeleteThis();
         }
@@ -114,7 +101,6 @@ void ExtraDataList::SetLightEndDistanceCap(float afEndDistanceCap)
         FUN_140042fa0(this, pExtra);
     }
 }
-}   // namespace f4m_140092690
 
 // @f4 0x140092d20
 namespace f4m_140092d20 {
@@ -133,14 +119,6 @@ static __forceinline void* MemoryManagerAllocate(size_t size) throw()
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoWriteLock
 {
@@ -194,32 +172,25 @@ public:
 };
 
 
-class ExtraDataList
-{
-public:
-    BSExtraData* GetByType(unsigned char acType) throw();
-    void SetLightVolumetricIntensity(float afVolumetricIntensity);
-
-    void* vfptr;
-    BaseExtraList kExtraData;
-    BSReadWriteLock kExtraRWLock;
-};
 
 extern BSExtraData* FUN_140080530(BaseExtraList* self, uint8_t acType) throw();  // BaseExtraList::UnlinkExtra
 extern BSExtraData* FUN_140042fa0(ExtraDataList* self, BSExtraData* apExtra) throw();  // ExtraDataList::AddExtra
 
+}
 // src: PC_PDB_2019 0x140092d20
 void ExtraDataList::SetLightVolumetricIntensity(float afVolumetricIntensity)
 {
+    using namespace f4m_140092d20;
+    using f4m_140092d20::BSExtraData;
     ScopedMemoryContext scope(0x5e);
-    ExtraLightData* pExtra = (ExtraLightData*)GetByType(0x91);
+    ExtraLightData* pExtra = (ExtraLightData*)GetExtraData(0x91);
     if (pExtra)
     {
         pExtra->fVolumetricIntensity = afVolumetricIntensity;
         if (pExtra->IsDefault())
         {
-            BSAutoWriteLock lock(&kExtraRWLock);
-            BSExtraData* pOld = FUN_140080530(&kExtraData, pExtra->ucType);
+            BSAutoWriteLock lock(&ExtraRWLock);
+            BSExtraData* pOld = FUN_140080530(&ExtraData, pExtra->ucType);
             if (pOld)
                 pOld->DeleteThis();
         }
@@ -231,4 +202,3 @@ void ExtraDataList::SetLightVolumetricIntensity(float afVolumetricIntensity)
         FUN_140042fa0(this, pExtra);
     }
 }
-}   // namespace f4m_140092d20

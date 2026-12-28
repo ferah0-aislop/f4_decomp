@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "TESWorldSpace.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14033c9b0
 namespace f4m_14033c9b0 {
@@ -187,12 +188,6 @@ namespace f4m_14033cd30 {
 class TESObjectREFR;
 extern const unsigned DAT_1438cce04;
 class TESObjectDOOR;
-class TESObjectCELL : public TESForm {
-public:
-  char cellData[0x20];
-  unsigned short sCellFlags;
-  bool IsInterior() const { return (sCellFlags & 1) != 0; }
-};
 class DoorTeleportData {
 public:
   TESObjectCELL *pTransitionCell;

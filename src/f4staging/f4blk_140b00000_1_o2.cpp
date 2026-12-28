@@ -5,6 +5,7 @@
 #include <string.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140b010a0
 namespace f4m_140b010a0 {
@@ -374,9 +375,8 @@ namespace f4m_140b01480 {
 // addr: 0x140b01480
 // src: PC_PDB_2019 0x140b01480
 // src: reasoned from disassembly
-class TESForm;
+
 struct ExtraDataListBase_140b01480 { char pad[8]; };
-class ExtraDataList : public ExtraDataListBase_140b01480 { public: TESForm* GetOwner() const; };
 struct Stack_140b01480 { char pad[0x10]; Stack_140b01480* next; ExtraDataList* extra; };
 struct InvBase_140b01480 { void* pObject; Stack_140b01480* stack; };
 class BGSInventoryItem : public InvBase_140b01480 { public: int GetInventoryValue(unsigned int a, bool b) const; };

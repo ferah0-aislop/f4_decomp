@@ -4,6 +4,8 @@
 #include "NiPoint3.h"
 #include "BaseExtraList.h"
 #include "TESWorldSpace.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403bd370
 namespace f4m_1403bd370 {
@@ -123,11 +125,7 @@ namespace f4m_1403bd6a0 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 class BGSEncounterZone;
 class BGSLargeRefData;
-class BGSLocation;
-class BSReadWriteLock;
-class ExtraDataList;
 class IOManager;
-class TESFile;
 class TESForm;
 class TESObjectCELL;
 extern class TESFile *FUN_140153690(TESForm const *self, int aiIndex);
@@ -171,15 +169,6 @@ public:
 };
 extern IOManager *DAT_145fff088;
 extern bool DAT_1436e9c18;
-class BSReadWriteLock {
-  unsigned state[2];
-};
-class ExtraDataList {
-public:
-  void *base;
-  BaseExtraList list;
-  BSReadWriteLock lock;
-};
 class BGSEncounterZone {
 public:
   char formAndOwner[0x28];
@@ -249,8 +238,8 @@ bool TESObjectCELL::LoadAllTempData() {
     FUN_1403b3600(this);
     {
       ExtraDataList *extra = spExtraList;
-      WriteGuard guard(&extra->lock);
-      FUN_1400804c0(&extra->list, 0xc5);
+      WriteGuard guard(&extra->ExtraRWLock);
+      FUN_1400804c0(&extra->ExtraData, 0xc5);
     }
     usVisCalcDate = usPreCombineDate = 0;
   }

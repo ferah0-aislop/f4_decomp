@@ -211,17 +211,7 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    char unk00[0x14];
-    uint32_t formID;   // 14
-};
 
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (ContainerObject)
 struct ContainerObject
@@ -264,7 +254,7 @@ class FindFormIDFunctor
 public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
-        if (arItem.pObject->formID == uiFormID)
+        if (arItem.pObject->iFormID == uiFormID)
             bFound = true;
         else if (!bSkipExtraLists)
             arItem.ForEachExtraList(*this);

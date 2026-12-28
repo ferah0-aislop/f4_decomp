@@ -17,6 +17,8 @@
 #include "BGSKeyword.h"
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 // @f4 0x1402f1160
 namespace f4m_1402f1160 {
@@ -1088,40 +1090,13 @@ void FUN_1402f1af0(Obj* obj, Arg* arg) {
 
 // @f4 0x1402f1b70
 namespace f4m_1402f1b70 {
-class BSExtraData;
 class BGSKeyword;
-class ExtraDataList;
-class TBO_InstanceData;
 class TESObjectMISC;
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int m_uiRefCount;
-};
-
-class BSReadWriteLock {
-public:
-    unsigned int uiWriteThread;
-    volatile unsigned int uiLock;
-};
 
 
-class ExtraDataList : public BSIntrusiveRefCounted {
-public:
-    BSExtraData* GetExtraData(unsigned char acType) const;
-    TBO_InstanceData* GetInstanceData() const;
 
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-};
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cType;
-};
 
 class BGSObjectInstanceExtra : public BSExtraData {
 public:
@@ -1129,11 +1104,6 @@ public:
     unsigned short usItemIndex;
 };
 
-class BGSKeywordForm : public BaseFormComponent {
-public:
-    static BGSKeywordForm* GetFormAsKeywordForm(TESForm* apForm);
-    const BGSKeywordForm* GetInstanceKeywordData(const TBO_InstanceData* apInstanceData) const;
-};
 
 class BGSKeyword : public TESForm {
 public:

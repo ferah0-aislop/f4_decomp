@@ -4,12 +4,10 @@
 #include "TESForm.h"
 #include <math.h>
 #include "TESBoundObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1401a8830
 namespace f4m_1401a8830 {
-class Actor;
-class ExtraDataList;
-class TBO_InstanceData;
 
 class MagicItem {
 public:
@@ -37,11 +35,6 @@ public:
 };
 class EnchantmentItem : public MagicItem {};
 
-class ExtraDataList {
-public:
-    float GetHealthPerc() const;
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class TESEnchantableForm {
 public:

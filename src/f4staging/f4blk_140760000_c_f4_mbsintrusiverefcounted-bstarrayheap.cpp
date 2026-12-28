@@ -17,6 +17,7 @@
 #include <new>
 #include "TESFullName.h"
 #include "TESWorldSpace.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14076cc70
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -272,28 +273,6 @@ class NavMeshArray;
 class TESObjectREFR;
 class BGSWaterAutoWater;
 
-class TESObjectCELL : public TESForm, public TESFullName {
-public:
-    void GetDataXandY(int& arX, int& arY) const;
-
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    bool bAutoWaterLoaded;
-    bool bCellDetached;
-    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
-    void* pCellData;
-    TESObjectLAND* pCellLand;
-    float fWaterHeight;
-    NavMeshArray* pNavMeshes;
-    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA;
-    BSTSmartPointer<BGSWaterAutoWater, BSTSmartPointerIntrusiveRefCount> spAutoWater;
-    BSTHashMap<uint64_t, BSTSmartPointer<BGSWaterAutoWater, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> WaterSet;
-    BSSpinLock kSpinLock;
-    TESWorldSpace* pWorldSpace;
-};
 
 struct CellAttachDetachEvent {
     enum EVENT_TYPE {

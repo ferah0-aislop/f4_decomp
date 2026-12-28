@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "ExtraDataList.h"
 
 // @f4 0x1404ce4e0
 namespace f4m_1404ce4e0 {
@@ -391,11 +392,6 @@ namespace f4m_1404ce980 {
 class TESForm;
 class Actor;
 
-// stand-in: ExtraDataList (the extra data of a reference)
-class ExtraDataList {
-public:
-    bool FUN_14008b0d0();                  // whether the reference has an owner
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -429,7 +425,7 @@ bool Cmd_HasActorRefOwner_Eval(ConditionCheckParams& params, void* param1, void*
     Actor* actor = (Actor*)param1;
     if (!actor)
         actor = DAT_145aa4388;
-    if (ref && actor && ref->m_extraList->FUN_14008b0d0())
+    if (ref && actor && ref->m_extraList->HasOwnerRef())
         result = 1.0f;
     if (DAT_146a8c830) {
         if (result != 0.0f) {

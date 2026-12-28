@@ -8,6 +8,8 @@
 #include <cstdint>
 #include "BaseExtraList.h"
 #include "BGSKeyword.h"
+#include "ExtraDataList.h"
+#include "BSExtraData.h"
 
 // @f4 0x14009b1a0
 namespace f4m_14009b1a0 {
@@ -316,16 +318,7 @@ void ExtraDataList::FUN_14009b4f0() throw()
 
 // @f4 0x14009b560
 namespace f4m_14009b560 {
-class BGSKeyword;
 
-// One entry of an extra data list (only its size matters here).
-struct BSExtraData
-{
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;   // 0x08
-    char cData10[0x18 - 0x10];
-};
 
 // A heap array of keywords.
 template <class T>
@@ -365,26 +358,20 @@ enum
     EXTRA_IGNORED_ATTRACTION_KEYWORDS = 0xc8,
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    BSExtraData* GetByType(unsigned char aucType);
-    bool QAttractionKeywordIgnored(const BGSKeyword* apKeyword) const;
-};
 
+}
 // Whether the given keyword is on the list of attraction keywords to ignore.
 // src: PC_PDB_2019 0x14009b560
 bool ExtraDataList::QAttractionKeywordIgnored(const BGSKeyword* apKeyword) const
 {
+    using namespace f4m_14009b560;
     const ExtraIgnoredAttractionKeywords* pExtra
-        = static_cast<const ExtraIgnoredAttractionKeywords*>(const_cast<ExtraDataList*>(this)->GetByType(EXTRA_IGNORED_ATTRACTION_KEYWORDS));
+        = static_cast<const ExtraIgnoredAttractionKeywords*>(const_cast<ExtraDataList*>(this)->GetExtraData(EXTRA_IGNORED_ATTRACTION_KEYWORDS));
     bool bIgnored = false;
     if (pExtra)
         bIgnored = pExtra->kKeywords.Find(apKeyword) != static_cast<unsigned int>(-1);
     return bIgnored;
 }
-}   // namespace f4m_14009b560
 
 // @f4 0x14009b5d0
 namespace f4m_14009b5d0 {
@@ -629,12 +616,6 @@ struct BSExtraData
     BSExtraData(uint8_t t) throw() : next(0), flags(0), type(t) {}
 };
 
-class ExtraDataList
-{
-public:
-    BSExtraData* GetByType(uint8_t type) throw();
-    void OverrideEssential(bool aEssential);
-};
 
 // src: RTTI
 class ExtraEssentialProtected : public BSExtraData
@@ -646,10 +627,12 @@ public:
 };
 void FUN_140042fa0(ExtraDataList* list, BSExtraData* extra) throw();
 
+}
 // src: PC_PDB_2019 0x14009b980
 void ExtraDataList::OverrideEssential(bool aEssential)
 {
-    ExtraEssentialProtected* extra = (ExtraEssentialProtected*)GetByType(0x17);
+    using namespace f4m_14009b980;
+    ExtraEssentialProtected* extra = (ExtraEssentialProtected*)GetExtraData(0x17);
     if (!extra)
     {
         if (DAT_1438cce00 != 2)
@@ -660,7 +643,6 @@ void ExtraDataList::OverrideEssential(bool aEssential)
     }
     extra->state = aEssential ? 1 : 2;
 }
-}   // namespace f4m_14009b980
 
 // @f4 0x14009ba30
 namespace f4m_14009ba30 {

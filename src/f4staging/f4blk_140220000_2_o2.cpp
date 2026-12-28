@@ -7,6 +7,7 @@
 #include "BaseFormComponent.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140222060
 namespace f4m_140222060 {
@@ -1042,15 +1043,7 @@ enum ForEachResult
 };
 }
 
-class BGSKeyword;
-class TBO_InstanceData;
 
-// src: PC_PDB_2019 (ExtraDataList::GetInstanceData 0x14008a430)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // IKeywordFormBase.h layout, plus its HasKeyword (slot 1; the shared header leaves the slot unnamed)
 class IKeywordFormBase
@@ -1067,12 +1060,6 @@ public:
     static BGSKeywordForm* GetFormAsKeywordForm(TESForm* apForm);   // 0x1401414d0
 };
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted)
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;   // 0x00
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer<T>: the pointer)
 template <class T>

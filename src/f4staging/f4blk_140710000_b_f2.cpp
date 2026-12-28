@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x14071b6f0
 namespace f4m_14071b6f0 {
@@ -28,15 +29,6 @@ extern TESForm* DAT_1459d6f18;
 
 class TESWorldSpace;
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL : public TESForm
-{
-public:
-    bool IsInterior() const { return (cCellFlags & 1) != 0; }
-
-    uint8_t pad20[0x40 - 0x20];
-    uint16_t cCellFlags;        // 40
-};
 
 class TESObjectREFR : public TESForm
 {

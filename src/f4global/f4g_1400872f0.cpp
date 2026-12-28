@@ -2,6 +2,7 @@
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, virtual slots)
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "ExtraDataList.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -76,15 +77,6 @@ public:
     float fRefScale;
 };
 
-// src: PDB 1.10.155 (methods)
-class ExtraDataList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-    BSExtraData* AddExtra(BSExtraData* apExtra);
-    bool RemoveExtra(unsigned char aeType);
-    void SetCachedScale(float af3DScale, float afRefScale);
-};
 
 // Caches the reference's 3D and reference scales (in the game's extra data memory context): when both are set they are
 // written into the cached scale data, made and added first if the list has none; otherwise the cached scale data is

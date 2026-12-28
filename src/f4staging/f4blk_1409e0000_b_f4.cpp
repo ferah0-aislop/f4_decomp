@@ -5,13 +5,12 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1409eb680
 namespace f4m_1409eb680 {
 class BGSInventoryList;
 class BGSObjectInstanceExtra;
-class BSExtraData;
-class TESBoundObject;
 class TESFile;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
@@ -28,17 +27,6 @@ private:
     uint32_t lockCount;
 };
 
-// src: PC_PDB_2019, with layout inferred from the extra-data lookup.
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t type) const;
-
-private:
-    BSExtraData* head;
-    BSExtraData** tail;
-    uint8_t* presenceBits;
-};
 
 // src: reasoned from the scoped read lock in the extra-data lookup.
 template <class T>

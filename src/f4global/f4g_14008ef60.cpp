@@ -1,14 +1,8 @@
 #include "f4_common.h"
+#include "ExtraDataList.h"
 
 class BSExtraData;
-class ExtraDataList;
 class MemoryManager;
-class ExtraDataList {
-public:
-    ::BSExtraData * AddExtra(::BSExtraData *);
-    ::BSExtraData * GetExtraData(unsigned char) const;
-    void SetActivateParentOnly(bool abVal);
-};
 class MemoryManager {
     friend class ::ExtraDataList;
 public:

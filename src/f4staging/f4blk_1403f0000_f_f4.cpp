@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "ENUM_FORM_ID.h"
+#include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
+#include "TESForm.h"
 
 // @f4 0x1403ffea0
 namespace f4m_1403ffea0 {
@@ -85,31 +88,13 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-class TESForm;
 template <class T, class Allocator>
 unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem);
 
-class BGSKeyword;
 class TESContainer;
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cTESForm[0x1a];
-    unsigned char cFormType;
-};
 
-class TESBoundObject : public TESForm
-{
-};
 
-// src: PC_PDB_2019 (BGSKeywordForm::GetFormAsKeywordForm)
-class BGSKeywordForm
-{
-public:
-    static BGSKeywordForm* GetFormAsKeywordForm(TESForm* apForm);
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
 class BGSInventoryItem

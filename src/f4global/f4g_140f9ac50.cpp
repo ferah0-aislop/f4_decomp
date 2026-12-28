@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 class TESObjectREFR;
 class Actor;
@@ -74,11 +75,6 @@ inline NiPointer<T> BSPointerHandle<T, Handle>::get() const
     return smartPointer;
 }
 
-class ExtraDataList
-{
-public:
-    void GetDirectAtTarget(ObjectRefHandle& target) const;
-};
 
 struct ActorMovementData
 {

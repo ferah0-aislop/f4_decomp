@@ -7,6 +7,8 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "TESBoundObject.h"
+#include "TESForm.h"
 
 // @f4 0x140c85af0
 namespace f4m_140c85af0 {
@@ -248,63 +250,7 @@ public:
     float x, y, z;
 };
 
-class TESForm
-{
-public:
-    virtual void FormSlot0();
-    virtual void FormSlot1();
-    virtual void FormSlot2();
-    virtual void FormSlot3();
-    virtual void FormSlot4();
-    virtual void FormSlot5();
-    virtual void FormSlot6();
-    virtual void FormSlot7();
-    virtual void FormSlot8();
-    virtual void FormSlot9();
-    virtual void FormSlot10();
-    virtual void FormSlot11();
-    virtual void FormSlot12();
-    virtual void FormSlot13();
-    virtual void FormSlot14();
-    virtual void FormSlot15();
-    virtual void FormSlot16();
-    virtual void FormSlot17();
-    virtual void FormSlot18();
-    virtual void FormSlot19();
-    virtual void FormSlot20();
-    virtual void FormSlot21();
-    virtual void FormSlot22();
-    virtual void FormSlot23();
-    virtual void FormSlot24();
-    virtual void FormSlot25();
-    virtual void FormSlot26();
-    virtual void FormSlot27();
-    virtual void FormSlot28();
-    virtual void FormSlot29();
-    virtual void FormSlot30();
-    virtual void FormSlot31();
-    virtual void FormSlot32();
-    virtual void FormSlot33();
-    virtual void FormSlot34();
-    virtual void FormSlot35();
-    virtual void FormSlot36();
-    virtual void FormSlot37();
-    virtual void FormSlot38();
-    virtual void FormSlot39();
-    virtual void FormSlot40();
-    virtual void FormSlot41();
-    virtual void FormSlot42();
-    virtual void FormSlot43();
-    virtual void FormSlot44();
-    virtual void FormSlot45();
-    virtual bool IsBoundObject() const;      // slot 46
-};
 
-class TESBoundObject : public TESForm
-{
-public:
-    float GetBoundXYSize() const;
-};
 
 class EffectSetting
 {

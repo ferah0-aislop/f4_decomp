@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdlib.h>
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140afd800
 namespace f4m_140afd800 {
@@ -9,8 +11,6 @@ class TESForm {
 public:
   uint8_t pad[8];
 };
-class TESObject : public TESForm {};
-class TESBoundObject : public TESObject {};
 class TESNPC : public TESForm {};
 
 template <int A, int B> class BSUntypedPointerHandle {

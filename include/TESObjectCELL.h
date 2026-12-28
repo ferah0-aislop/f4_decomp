@@ -48,7 +48,9 @@ class bhkPickData;
 class bhkWorld;
 struct BSTObjectArenaScrapAlloc;
 struct CellGrassData;
+struct EXTERIOR_DATA;
 struct FORM;
+struct INTERIOR_DATA;
 struct ImageSpaceBaseData;
 struct ImageSpaceLUTData;
 struct LOADED_CELL_DATA;
@@ -80,7 +82,12 @@ public:
     bool bCellDetached;   // 0x46: 3 functions, 53 copies, 2 cite the PDB
     unsigned char unk_47[0x1];   // 0x47; open
     ExtraDataList * spExtraList;   // 0x48: 40 functions, 87 copies, 4 cite the PDB
-    void * pCellData;   // 0x50: 5 functions, 57 copies, 2 cite the PDB; decided to be a union of `EXTERIOR_DATA *` and `INTERIOR_DATA *`, by the flag of the cell; to be written in the next pass
+    union
+    {
+        void * pCellData;   // 0x50: 5 functions, 57 copies, 2 cite the PDB
+        EXTERIOR_DATA * pCellDataExterior;   // 0x50: decided, of a cell outside
+        INTERIOR_DATA * pCellDataInterior;   // 0x50: decided, of a cell inside: `IsInterior`
+    };
     TESObjectLAND * pCellLand;   // 0x58: 6 functions, 44 copies, 2 cite the PDB
     float fWaterHeight;   // 0x60: 4 functions, 46 copies, 2 cite the PDB
     unsigned char unk_64[0x4];   // 0x64; open
@@ -96,6 +103,9 @@ public:
     unsigned int RootVisibilityCellID;   // 0xe8: 1 functions, 13 copies, 1 cite the PDB; by copies, confirmed
     unsigned short usVisCalcDate;   // 0xec: 5 functions, 16 copies, 1 cite the PDB
     unsigned short usPreCombineDate;   // 0xee: 6 functions, 17 copies, 1 cite the PDB
+
+    // By copies: 93 of 98 have it so.
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
 
     // Named by the units: address, units that write it so, and those that don't.
     void ActivateAllSubmergedReferencesIslands();   // 0x1403c2da0: 1

@@ -15,6 +15,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "NiAVObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1414022e0
 namespace f4m_1414022e0 {
@@ -985,15 +986,8 @@ struct BSTThreadScrapSTLAllocator
 void FUN_141b41ca0(void* string) throw();   // BSFixedString default constructor
 
 
-class BGSKeyword;
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (ExtraDataList, only the keyword override)
-class ExtraDataList
-{
-public:
-    void AddKeywordOverride(const BGSKeyword& akKeyword, bool abAdd);
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem stack functors)
 class BGSInventoryItem

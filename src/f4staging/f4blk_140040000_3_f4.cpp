@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1400436a0
 namespace f4m_1400436a0 {
@@ -73,17 +75,6 @@ namespace f4m_140043ea0 {
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // __imp_Sleep 0x142c175b8
 
-// 8 bytes: the writing thread's id, then the reader count with the write flag 0x80000000. All four are calls.
-class BSReadWriteLock {
-public:
-    void LockForRead();     // 0x141b10930
-    void LockForWrite();    // 0x141b109b0
-    void UnlockRead();      // 0x141b10bf0
-    void UnlockWrite();     // 0x141b10c00
-
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 // 4 bytes, one word: 0 free, 1 taken. Both halves are inline in the game; Lock below is byte for byte the
 // out-of-line copy at 0x140004c90.
@@ -153,22 +144,14 @@ inline void UnlockWord(uint32_t& word) {
 // ExtraDataList (2019 PC symbols): BSIntrusiveRefCounted at +0, BaseExtraList at +8, BSReadWriteLock at +0x20.
 
 
-class ExtraDataList {
-public:
-    bool HasExtra(uint8_t acType) const;
-    bool RemoveExtra(uint8_t acType);
-
-    uint32_t refCount;
-    BaseExtraList ExtraData;
-    mutable BSReadWriteLock ExtraRWLock;
-};
 
 
+}
 // src: PC_PDB_2019 0x140043ea0
 bool ExtraDataList::RemoveExtra(uint8_t acType)
 {
+    using namespace f4m_140043ea0;
     BSAutoWriteLock lock(ExtraRWLock);
     return ExtraData.RemoveExtra(acType);
 }
-}   // namespace f4m_140043ea0
 #pragma pop_macro("ENGINE_LOCKS_H")

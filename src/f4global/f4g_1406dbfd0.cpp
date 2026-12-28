@@ -15,6 +15,7 @@
 #include <math.h>
 #include <DirectXMath.h>
 #include <xmmintrin.h>
+#include "ExtraDataList.h"
 
 class Actor;
 class AIProcess;
@@ -702,11 +703,6 @@ public:
     unsigned short bWarnToLeave : 1;
 };
 
-class ExtraDataList
-{
-public:
-    ObjectRefHandle GetContainerReferenceHandle() const;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

@@ -9,6 +9,8 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
 
 // @f4 0x1401f3b70
 namespace f4m_1401f3b70 {
@@ -318,25 +320,7 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
 
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
-
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char type) const;
-
-private:
-    BSExtraData* head;
-    BSExtraData** tail;
-    unsigned char* presence;
-};
 
 namespace PowerUtils { class PowerGrid; }
 

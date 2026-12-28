@@ -29,7 +29,7 @@ class TESBoundObject : public TESObject
 public:
     // overrides slots 0 43 45 46 64 68 69 70 78 82
     virtual TBO_InstanceData * CreateInstanceData(TBO_InstanceData const *) const;   // slot 86: 3 functions, 0 copies
-    virtual void unk_slot_57();   // slot 87: perhaps `GetBaseInstanceData`, 0 functions, 12 copies; open
+    virtual TBO_InstanceData * GetBaseInstanceData();   // slot 87: by copies, 12
     virtual void unk_slot_58();   // slot 88: no name; open
     virtual void unk_slot_59();   // slot 89: no name; open
     virtual void unk_slot_5a();   // slot 90: no name; open

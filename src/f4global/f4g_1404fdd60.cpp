@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "Actor.h"
 #include "NiTransform.h"
+#include "ExtraDataList.h"
 
 class TESWorldSpace;
 
@@ -74,11 +75,6 @@ extern void FUN_141ba3be0(NiAVObject *, NiUpdateData &);
 class bhkNPCollisionObject {
 public:
   static void ResetSim(NiAVObject *, bool);
-};
-class ExtraDataList {
-public:
-  ObjectRefHandle GetContainerReferenceHandle() const;
-  bool HasExtra(unsigned char acType) const;
 };
 // The handle factory writes through the first argument and takes the reference second.
 extern ObjectRefHandle *FUN_14000a8a0(ObjectRefHandle *handle, TESObjectREFR *ref);

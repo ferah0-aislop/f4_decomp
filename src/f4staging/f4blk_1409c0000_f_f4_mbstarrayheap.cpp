@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include "TESBoundObject.h"
+#include "BaseExtraList.h"
+#include "BSExtraData.h"
 
 // @f4 0x1409cf3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -132,18 +134,6 @@ class TESObjectREFR;
 class ExtraDataList;
 struct QueueData;
 
-// src: PDB 1.10.155 (class, the virtual slots and the members; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    virtual bool CompareImpl(const BSExtraData&) const;
-    virtual bool CompareForUI(const BSExtraData*) const;
-
-    BSExtraData* pNext;        // 8
-    unsigned short usFlags;    // 10
-    unsigned char cEtype;      // 12
-};
 
 
 // src: PDB 1.10.155 (members, GetScratchItem and SetBaseObject; the nested class Stack: its virtual slot, the base, the
@@ -260,17 +250,6 @@ public:
     uint8_t unknown100[0x10];
 };
 
-// src: PDB 1.10.155 (class, the members; the size, 0x18)
-class BaseExtraList
-{
-public:
-    // src: PC_PDB_2019 0x140080680
-    BSExtraData* GetExtraData(unsigned char acType) const;
-
-    BSExtraData* pHead;      // 0
-    BSExtraData** ppTail;    // 8
-    unsigned char* pFlags;   // 10
-};
 
 // src: PDB 1.10.155 (class, the base, the members and the method; the size, 0x28); the body of the method as the game's
 // own copy 0x1400436a0 has it

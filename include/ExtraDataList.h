@@ -109,7 +109,6 @@ struct CollisionData;
 struct ExtraLight;
 struct ExtraLightDataStruct;
 struct LinkedRefChildCollector;
-struct ObjectRefHandle;
 struct PatrolRefData;
 struct PortalLinkedRefData;
 struct RADIO_DATA;
@@ -371,7 +370,7 @@ public:
     void RemovePlayerCrimeListExtra(Actor *);   // 0x140094a60: 2
     void RemovePowerLink(TESObjectREFR &);   // 0x14008e630: 1
     bool RemovePromotedRefOwner(TESForm *);   // 0x140098db0: 3
-    void RemoveRoomLinkedRoomRef(ObjectRefHandle);   // 0x140091840: 1
+    void RemoveRoomLinkedRoomRef(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>);   // 0x140091840: 1
     void RemoveRunOnceDayPackage(TESPackage *);   // 0x14008ba70: 1
     void RemoveSavedAnimation();   // 0x140095c80: 2
     void RemoveSavedHavokData();   // 0x140095e90: 4
@@ -427,7 +426,7 @@ public:
     void SetGhost(bool);   // 0x140086c90: 1
     void SetGlobal(TESGlobal *);   // 0x1400869d0: 3
     void SetGodRays(BGSGodRays *);   // 0x140095760: 1
-    void SetHeadTrackTargetExtra(ObjectRefHandle);   // 0x14008a960: 1
+    void SetHeadTrackTargetExtra(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>);   // 0x14008a960: 1
     void SetHeadTrackingWeight(float);   // 0x1400979b0: 2
     void SetHealthPerc(float);   // 0x140086ec0: 3
     void SetIgnoredBySandbox(bool);   // 0x1400978b0: 2

@@ -6,6 +6,8 @@
 #include <string.h>
 #include <float.h>
 #include "BGSInventoryItem.h"
+#include "TESBoundObject.h"
+#include "TESForm.h"
 
 // @f4 0x140af0000
 namespace f4m_140af0000 {
@@ -364,14 +366,7 @@ namespace f4m_140af0410 {
 // InventoryUserUIUtils::ItemChangeComparator::ItemChangeComparator(): snapshots the armor rating, armor form and
 // inventory value of every equipped biped slot of the player.
 
-class TESForm {
-public:
-    uint8_t unknown00[0x1a];
-    uint8_t formType;  // 1a
-};
 
-class TESBoundObject : public TESForm {
-};
 
 class TESObjectREFR;
 
@@ -531,7 +526,7 @@ ItemChangeComparator::ItemChangeComparator() {
     ArmorRatingsA.Resize(BIPED_OBJECT_COUNT);
     for (uint32_t slot = 0; slot < BIPED_OBJECT_COUNT; ++slot) {
         BIPOBJECT* object = &(*DAT_145aa4388->vtable->GetBiped(DAT_145aa4388, false))->object[slot];
-        if (object && object->parent && object->parent->formType == kARMO) {
+        if (object && object->parent && object->parent->cFormType == kARMO) {
             TESBoundObject* equippedItem = DAT_145aa4388->GetEquippedObject(static_cast<BIPED_OBJECT>(slot), kNONE).object;
             InventoryInterface::Handle hequippedItem;
             FUN_1401a33e0(&hequippedItem, DAT_145aa4390, equippedItem);

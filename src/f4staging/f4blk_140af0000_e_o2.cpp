@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <cstdint>
+#include "ExtraDataList.h"
 
 // @f4 0x140afe310
 namespace f4m_140afe310 {
@@ -229,11 +230,6 @@ int FUN_140afe490(CompareObject_140afe490* cmp, Subject_140afe490* subject)
 
 // @f4 0x140afe570
 namespace f4m_140afe570 {
-class BSExtraData;
-class ExtraDataList {
-public:
-    bool CompareList(const ExtraDataList& other, bool (*filter)(const BSExtraData*)) const;
-};
 
 extern bool DAT_140afd7b0(const BSExtraData*);
 

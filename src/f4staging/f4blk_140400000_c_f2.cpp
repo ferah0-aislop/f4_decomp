@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "LOADED_REF_DATA.h"
+#include "ExtraDataList.h"
+#include "ActorValue.h"
+#include "ActorValueOwner.h"
 
 // @f4 0x14040c060
 namespace f4m_14040c060 {
@@ -87,26 +90,10 @@ void TESObjectREFR::SetLocationOnReference(const NiPoint3& arPoint)
 namespace f4m_14040cf00 {
 class Actor;
 class TESObjectREFR;
-class TESNPC;
-class TBO_InstanceData;
-class BGSKeyword;
 class BGSDialogueBranch;
-class ActorValueInfo;
 
 enum COMMAND_REFUSAL_TYPE { AllowCommand, RefuseCommand };
-class ActorValue {
-public:
-    char precedingValues[0x80];
-    ActorValueInfo* pCARRY_WEIGHT;
-    char attributes[0xd0];
-    ActorValueInfo* pMORALITY;
-};
 template<class T> class BSTSingletonImplicit { public: static T& QInstance(); };
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo&) const;
-};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
@@ -121,11 +108,6 @@ public:
     bool ProcessGreet(Actor*, DIALOGUE_TYPE, DIALOGUE_SUBTYPE, TESObjectREFR*, BGSDialogueBranch*, bool, bool, bool, bool);
     void SetPCapLineFired(bool);
     COMMAND_TYPE QCommandType();
-};
-class ExtraDataList {
-public:
-    bool HasQuestObjectAlias() const;
-    TBO_InstanceData* GetInstanceData() const;
 };
 class TESBoundObject {
 public:

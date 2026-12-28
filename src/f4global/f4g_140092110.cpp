@@ -2,6 +2,7 @@
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, virtual slots)
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "ExtraDataList.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -73,15 +74,6 @@ public:
     float fRadius;
 };
 
-// src: PDB 1.10.155 (methods)
-class ExtraDataList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-    BSExtraData* AddExtra(BSExtraData* apExtra);
-    bool RemoveExtra(unsigned char aeType);
-    void SetRadius(float afRadius);
-};
 
 // Sets the reference's radius (in the game's extra data memory context): a radius of 0 needs no extra data and removes
 // it; any other radius is written into the radius data, made and added first if the list has none. The memory
