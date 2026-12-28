@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ce0020
 namespace f4m_140ce0020 {
@@ -155,8 +156,6 @@ public:
     bool IsFormIDCreated(unsigned int auiFormID);
 };
 
-class BSHandleRefObject : public NiRefObject {
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -478,21 +477,6 @@ class Actor;
 class BGSSaveLoadGame;
 
 
-// The engine's reference-counted base object: the count follows the vtable pointer.
-class BSHandleRefObject
-{
-public:
-    virtual void Unused00();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    uint32_t uiRefCount;        // 0x08
-};
 
 class Actor : public TESForm, public BSHandleRefObject
 {

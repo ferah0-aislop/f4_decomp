@@ -19,16 +19,6 @@
 
 // @f4 0x14089e060
 namespace f4m_14089e060 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
@@ -37,16 +27,16 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };
@@ -77,7 +67,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -153,16 +143,6 @@ void CombatController::FirstUpdate() {
 
 // @f4 0x14089e290
 namespace f4m_14089e290 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
@@ -171,16 +151,16 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };
@@ -211,7 +191,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -273,16 +253,6 @@ bool CombatController::ShouldStopCombat() {
 
 // @f4 0x14089e440
 namespace f4m_14089e440 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {
 public:
@@ -302,16 +272,16 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };
@@ -343,7 +313,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -354,7 +324,7 @@ public:
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 extern const ActorHandle DAT_1438cce04;
 inline ActorHandle GetTargetHandle(Actor *actor) {
-  if (actor && !(actor->refCount & 0x3ff))
+  if (actor && !(actor->m_uiRefCount & 0x3ff))
     return DAT_1438cce04;
   return ActorManager::CreateHandle(actor);
 }
@@ -438,15 +408,6 @@ public:
 
 extern BGSEquipIndex DAT_1436e000c;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor
 {
@@ -651,20 +612,6 @@ public:
     unsigned short usFlags;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class Actor
 {
@@ -873,17 +820,6 @@ namespace f4m_14089ec60 {
 class HandleManager;
 class TESObjectWEAP;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 class AIProcess;
 
@@ -1068,18 +1004,6 @@ void CombatController::UpdatePackageData(TESPackage* apCurrentPackage)
 
 // @f4 0x14089ed70
 namespace f4m_14089ed70 {
-// src: modding community, reference count shares its word with the handle index.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        const long previous = _InterlockedExchangeAdd(
-            reinterpret_cast<long*>(&m_uiRefCount), -1);
-        if (((previous - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor;
 class HandleManager;

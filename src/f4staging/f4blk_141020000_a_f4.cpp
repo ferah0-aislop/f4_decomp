@@ -1,35 +1,20 @@
 // src/f4staging/f4blk_141020000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14102a210
 namespace f4m_14102a210 {
 class HandleManager;
 class ScrapHeap;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name guessed: frees the object when the count reaches zero
 
-    unsigned int uiRefCount;  // +08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
-    }
-};
 
 // The other bases and members of TESObjectREFR are not used here.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -123,7 +108,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (aspObject->uiRefCount >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;

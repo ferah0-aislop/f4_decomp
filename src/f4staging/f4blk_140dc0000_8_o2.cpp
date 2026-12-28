@@ -5,19 +5,10 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dc81e0
 namespace f4m_140dc81e0 {
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long uiRefCount;
-    void IncRef() { _InterlockedIncrement(&uiRefCount); }
-    void DecRef() {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm {
 public:
     BSHandleRefObject handleRef;
@@ -49,17 +40,17 @@ uint32_t FUN_140dc81e0(TargetSelection* selection, void*, void* handle) {
                 NiPointer<TESObjectREFR>* destination = selection->bestTarget;
                 TESObjectREFR* previous = destination->m_pObject;
                 if (previous != target) {
-                    target->handleRef.IncRef();
+                    target->handleRef.IncRefCount();
                     target = reference.m_pObject;
                     destination->m_pObject = target;
                     if (previous) {
-                        previous->handleRef.DecRef();
+                        previous->handleRef.DecRefCount();
                         target = reference.m_pObject;
                     }
                 }
             }
         }
-        target->handleRef.DecRef();
+        target->handleRef.DecRefCount();
     }
     return 1;
 }

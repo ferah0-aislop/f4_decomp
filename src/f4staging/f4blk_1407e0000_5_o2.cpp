@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1407e5040
 namespace f4m_1407e5040 {
@@ -1670,24 +1671,6 @@ bool WadingWaterMap::FUN_1407e5bb0(ActorHandle key)
 
 // @f4 0x1407e5cd0
 namespace f4m_1407e5cd0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A BSTArray of counted pointers.
@@ -1711,24 +1694,6 @@ void PointerArray_1407e5cd0::FUN_1407e5cd0(uint32_t a_index, uint32_t a_count)
 
 // @f4 0x1407e5d70
 namespace f4m_1407e5d70 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A BSTArray of counted pointers.
@@ -1752,24 +1717,6 @@ void PointerArray_1407e5d70::FUN_1407e5d70(uint32_t a_index, uint32_t a_count)
 
 // @f4 0x1407e5e10
 namespace f4m_1407e5e10 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A BSTArray of counted pointers.
@@ -1793,24 +1740,6 @@ void PointerArray_1407e5e10::FUN_1407e5e10(uint32_t a_index, uint32_t a_count)
 
 // @f4 0x1407e5eb0
 namespace f4m_1407e5eb0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A BSTArray of counted pointers.

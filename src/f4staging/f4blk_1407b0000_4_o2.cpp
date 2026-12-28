@@ -9,6 +9,7 @@
 #include <new>
 #include <Windows.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1407b4020
 namespace f4m_1407b4020 {
@@ -1144,22 +1145,6 @@ void BGSDistantTreeBlock_InstanceDataArray::Clear(bool freeMemory)
 
 // @f4 0x1407b4e30
 namespace f4m_1407b4e30 {
-// The engine's reference-counted base: a vtable, then the count (layout inferred from how this function uses it).
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-		if (uiNewRefCount == 0) {
-			DeleteThis();
-		}
-	}
-
-	uint32_t m_uiRefCount;
-};
 
 // A smart pointer that drops its reference when it goes away (layout inferred from how this function uses it).
 

@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1413fe100
 namespace f4m_1413fe100 {
@@ -38,7 +39,6 @@ public:
     uint32_t m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 template <class T>
 class NiPointer {
@@ -572,15 +572,6 @@ namespace BSScript
     };
 }
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141cf0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -588,20 +589,6 @@ static __forceinline void MemoryManagerFree(void* apMem, bool abAligned) throw()
 }
 
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() throw()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
-};
 
 
 class BSTSmartPointerIntrusiveRefCount;

@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <string.h>
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x140d35c10
 namespace f4m_140d35c10 {
@@ -303,20 +304,6 @@ public:
     }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t DecRefCount() {
-        uint32_t uiCount = _InterlockedDecrement(&uiRefCount);
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-    long uiRefCount;
-};
 
 template <class T>
 class NiPointer {

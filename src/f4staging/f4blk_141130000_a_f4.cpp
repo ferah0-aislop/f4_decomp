@@ -9,21 +9,12 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14113a6e0
 namespace f4m_14113a6e0 {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs. No virtual function of TESForm is called here.
 struct TESFileContainer
@@ -361,17 +352,6 @@ namespace f4m_14113a900 {
 class HandleManager;
 class TESObjectWEAP;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 
 class BGSWorldLocation

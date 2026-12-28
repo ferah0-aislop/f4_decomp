@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_1424f0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x1424f2030
 namespace f4m_1424f2030 {
@@ -672,14 +674,6 @@ void FUN_1424f2770(StringArray* object, uint32_t index, uint32_t count)
 
 // @f4 0x1424f27c0
 namespace f4m_1424f27c0 {
-// Base of reference-counted engine objects (NiRefObject).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 0x08
-};
 
 // Smart pointer holding one reference (NiPointer).
 struct RefObjectPointer
@@ -689,7 +683,7 @@ struct RefObjectPointer
     ~RefObjectPointer()
     {
         NiRefObject* current = object;
-        if (current && _InterlockedDecrement(&current->refCount) == 0)
+        if (current && _InterlockedDecrement(reinterpret_cast<long*>(&current->m_uiRefCount)) == 0)
             delete current;
     }
 };

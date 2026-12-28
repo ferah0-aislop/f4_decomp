@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406a9030
 namespace f4m_1406a9030 {
@@ -1009,17 +1010,6 @@ public:
 	__declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& out);
 };
 
-class BSHandleRefObject {
-public:
-	virtual ~BSHandleRefObject();
-	virtual void DeleteThis();
-	long refCount;
-	void DecRef()
-	{
-		if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-			DeleteThis();
-	}
-};
 
 class TESForm {
 public:
@@ -1130,7 +1120,7 @@ void BGSPackageDataRefOLD::GetDescription(BSStringDyn& arBuf, TESForm*) const
 			unsigned int refID = ref->iFormID;
 			FormatBSString((BSString*)&arBuf, "%s (%08X)", ref->GetName(), refID);
 		}
-		ref->DecRef();
+		ref->DecRefCount();
 	} else {
 		arBuf.Set("(none)", 0);
 	}

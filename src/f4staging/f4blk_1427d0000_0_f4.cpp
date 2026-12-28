@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1427d0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -7,6 +8,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1427d04c0
 namespace f4m_1427d04c0 {
@@ -152,23 +154,6 @@ struct NiRTTI
     const NiRTTI *m_pkBaseRTTI;
 };
 
-// src: PC_PDB_2019 NiRefObject
-class NiRefObject
-{
-  public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-    }
-    void DecRefCount()
-    {
-        if (!_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)))
-            DeleteThis();
-    }
-    unsigned int m_uiRefCount;
-};
 
 // src: PC_PDB_2019 NiPointer<NiNode>
 

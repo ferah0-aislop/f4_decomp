@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "BSHandleRefObject.h"
 
 class Actor;
 class BGSSoundDescriptorForm;
@@ -206,7 +207,6 @@ public:
     bool bNotifying;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 class IAnimationGraphManagerHolder {
 public:

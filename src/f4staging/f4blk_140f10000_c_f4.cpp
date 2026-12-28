@@ -176,19 +176,7 @@ bool RefrInteraction::IsInteractionTarget(const TESObjectREFR* apTargetRefr) con
 // @f4 0x140f1c960
 namespace f4m_140f1c960 {
 // src: PC_PDB_2019 0x140f1c960
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
+
 
 class Actor;
 class TESObjectREFR

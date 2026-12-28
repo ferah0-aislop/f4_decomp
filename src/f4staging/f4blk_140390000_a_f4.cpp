@@ -6,6 +6,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14039a090
 namespace f4m_14039a090 {
@@ -267,21 +268,6 @@ public:
 };
 typedef MemoryManager::AutoScrapBuffer ScrapBuffer;
 
-class NiRefObject
-{
-public:
-    virtual void V0();
-    virtual void DeleteThis();
-    volatile long refCount;      // +0x08
-
-    uint32_t DecRefCount()
-    {
-        uint32_t count = _InterlockedDecrement(&refCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-};
 
 struct TexturePtr
 {
@@ -290,7 +276,7 @@ struct TexturePtr
         NiRefObject* old = ptr;
         if (old != object) {
             if (object)
-                _InterlockedIncrement(&object->refCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
             ptr = object;
             if (old)
                 old->DecRefCount();
@@ -306,7 +292,7 @@ struct MaterialPtr
         NiRefObject* old = ptr;
         if (old != object) {
             if (object)
-                _InterlockedIncrement(&object->refCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
             ptr = object;
             if (old)
                 old->DecRefCount();

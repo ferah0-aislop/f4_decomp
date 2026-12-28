@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140887fb0
 namespace f4m_140887fb0 {
@@ -20,22 +21,6 @@ namespace f4m_140887fb0 {
 // controller agrees about the range and the explosion radius.  A behaviour that does not get its
 // throw started fails and the thread ascends.
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

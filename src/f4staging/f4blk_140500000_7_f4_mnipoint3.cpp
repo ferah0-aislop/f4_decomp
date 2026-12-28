@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140507740
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -99,16 +100,6 @@ public:
     T* pObject;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESForm
 {

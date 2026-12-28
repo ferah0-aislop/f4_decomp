@@ -1,31 +1,15 @@
 // src/f4staging/f4blk_141c10000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c19030
 namespace f4m_141c19030 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_141c19030 releases both, the second first.
@@ -228,13 +212,6 @@ RefCell42a* FUN_141c191d0(RefCell42a* self, RefCounted42a* next)
 
 // @f4 0x141c19210
 namespace f4m_141c19210 {
-// A reference-counted engine object: its virtual table comes first and its
-// reference count sits at +0x08.  src: RTTI (NiRefObject)
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;  // +0x08
-};
 
 // A pointer that holds one reference to its object.  src: RTTI (NiPointer)
 struct NiPointer {
@@ -249,9 +226,9 @@ NiPointer* NiPointer_Assign(NiPointer* self, const NiPointer* rhs)
     NiRefObject* old = self->object;
     if (old != object) {
         if (object != NULL)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
         self->object = object;
-        if (old != NULL && _InterlockedDecrement(&old->refCount) == 0)
+        if (old != NULL && _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->m_uiRefCount)) == 0)
             old->DeleteThis();
     }
     return self;

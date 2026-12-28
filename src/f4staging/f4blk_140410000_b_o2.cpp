@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14041b010
 namespace f4m_14041b010 {
@@ -944,8 +945,6 @@ public:
     T* pObject;
 };
 
-class BSHandleRefObject : public NiRefObject {
-};
 
 template <class Event>
 class BSTEventSink {

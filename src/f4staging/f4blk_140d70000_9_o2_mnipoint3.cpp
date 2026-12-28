@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d79810
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -78,13 +79,6 @@ class TESObjectCELL : public TESForm {
   public:
     char cellData[0x24];
     unsigned char cCellState;
-};
-class BSHandleRefObject : public NiRefObject {
-  public:
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
-            DeleteThis();
-    }
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
   public:

@@ -2,26 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411f9580
 namespace f4m_1411f9580 {
 extern uint32_t DAT_1438cce04;
 extern float DAT_14371ea70;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    volatile long uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESFormBase {
 public:
@@ -106,7 +93,7 @@ public:
             arSmartPointer = pRefObject ? reinterpret_cast<T*>(reinterpret_cast<char*>(pRefObject) - 0x20) : 0;
             const uint32_t iEntryBits = rEntry.iBits;
             if ((iEntryBits & 0x4000000) && (iEntryBits & 0x3E00000) == uiAge
-                && (static_cast<uint32_t>(arSmartPointer.pObject->uiRefCount) >> 11) == uiIndex) {
+                && (static_cast<uint32_t>(arSmartPointer.pObject->m_uiRefCount) >> 11) == uiIndex) {
                 return true;
             }
         }

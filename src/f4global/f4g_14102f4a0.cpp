@@ -1,8 +1,11 @@
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <float.h>
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 class BSTSmartPointerIntrusiveRefCount;
 class CombatCluster;
@@ -21,11 +24,6 @@ public:
   bool LoadFormID(unsigned &aiFormID);
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  unsigned refCount;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 
@@ -53,7 +51,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle
 
 template <class T>
 __forceinline BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > MakeHandle(T *p) {
-  if (p && !(p->refCount & 0x3ff))
+  if (p && !(p->m_uiRefCount & 0x3ff))
     return BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >(DAT_1438cce04);
   return BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(p);
 }
@@ -157,12 +155,6 @@ extern bool FUN_141b11070(BSTArrayHeapAllocator *self, unsigned aiMinNewSizeInIt
 extern void FUN_1408ab020(CombatFlags *self, BGSLoadGameBuffer *apLoadGameBuffer);
 extern void FUN_1410017d0(CombatBlackboard *self, BGSLoadGameBuffer *apLoadGameBuffer);
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-};
 class CombatObject : public NiRefObject {};
 class CombatCluster : public CombatObject {};
 
@@ -173,10 +165,10 @@ public:
     T *old = object;
     if (old != p) {
       if (p)
-        _InterlockedIncrement(&p->refCount);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount));
       object = p;
       if (old) {
-        unsigned count = _InterlockedDecrement(&old->refCount);
+        unsigned count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->m_uiRefCount));
         if (count == 0)
           old->DeleteThis();
       }

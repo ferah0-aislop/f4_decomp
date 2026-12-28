@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141196970
 namespace f4m_141196970 {
@@ -19,21 +20,6 @@ public:
   BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
-class BSHandleRefObject : public NiRefObject {
-public:
-  virtual void DeleteThis() throw();
-
-  void IncRefCount() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-  }
-  void DecRefCount() {
-    if (!((_InterlockedExchangeAdd(reinterpret_cast<long *>(&m_uiRefCount),
-                                   -1) -
-           1) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
 };

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140880000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -9,21 +10,12 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14088f6e0
 namespace f4m_14088f6e0 {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 
 struct BGSEquipIndex
@@ -484,30 +476,7 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 
 
@@ -833,17 +802,6 @@ bool CombatBehaviorContextGun::CheckAim() const
 namespace f4m_14088feb0 {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 
 class TESObjectREFR : public TESForm

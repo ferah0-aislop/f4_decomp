@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1411d0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -9,6 +10,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411d72b0
 namespace f4m_1411d72b0 {
@@ -23,25 +26,7 @@ class BGSLocation;
 class AIProcess;
 class CombatController;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess
 
-    unsigned int uiRefCount;  // +08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
-    }
-};
 
 
 
@@ -502,7 +487,7 @@ public:
             arspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
-                || (arspObject->uiRefCount >> 11) != uiIndex)
+                || (arspObject->m_uiRefCount >> 11) != uiIndex)
                 arspObject = 0;
         }
         else

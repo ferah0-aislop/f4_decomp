@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_1424e0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
 
 // @f4 0x1424e55a0
 namespace f4m_1424e55a0 {
@@ -31,17 +33,6 @@ public:
     }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
 
 class BSNavmeshObstacleData : public NiRefObject {};
 
@@ -94,12 +85,6 @@ namespace f4m_1424e5690 {
 extern void FUN_141b10fc0(BSTArrayBase*);
 extern void FUN_141b11250(BSTArrayHeapAllocator*);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 class BSNavmeshObstacleData : public NiRefObject {};
 template<class T> class NiPointer {
     T* ptr;
@@ -107,7 +92,7 @@ public:
     ~NiPointer() {
         T* old = ptr;
         if (old) {
-            unsigned newRefCount = _InterlockedDecrement(&old->refCount);
+            unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount));
             if (newRefCount == 0)
                 old->DeleteThis();
         }

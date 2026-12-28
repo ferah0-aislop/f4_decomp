@@ -5,25 +5,11 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406f8ad0
 namespace f4m_1406f8ad0 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -301,7 +287,7 @@ public:
         ObjectRefPointer ref = LookupRef(handle);
         buffer->SaveFormID(ref.m_pointer, 0);
         if (ref.m_pointer)
-            ref.m_pointer->DecRefHandle();
+            ref.m_pointer->DecRefCount();
     }
 
     BGSSandbox::STATE eState;                                       // 08

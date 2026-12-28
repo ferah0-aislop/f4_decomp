@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140887340
 namespace f4m_140887340 {
@@ -494,14 +495,6 @@ namespace f4m_140887850 {
 class Actor;
 class TESObjectREFR;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 
 
 template <int I, int J> class BSUntypedPointerHandle {

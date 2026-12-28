@@ -7,26 +7,11 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c8b0d0
 namespace f4m_140c8b0d0 {
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 
 // Event sink interface.  src: RTTI
@@ -282,7 +267,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -304,7 +289,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {

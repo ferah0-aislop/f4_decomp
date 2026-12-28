@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406cf170
 namespace f4m_1406cf170 {
@@ -29,17 +30,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  volatile long refCount;
-  void DecRefCount() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR {
 public:
   struct Methods {

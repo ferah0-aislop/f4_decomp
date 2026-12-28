@@ -65,18 +65,6 @@ public:
   char pad08[0x30 - 0x08];
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long m_uiRefCount;
-  long DecRefCount() {
-    long lCount = _InterlockedDecrement(&m_uiRefCount);
-    if (!lCount)
-      DeleteThis();
-    return lCount;
-  }
-};
 template <class T> class NiPointer {
 public:
   T *m_pObject;

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
@@ -10,6 +11,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14009d540
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -149,25 +152,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR> ReferenceHandle;
 extern "C" const unsigned DAT_1438cce04;                      // the null handle
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned m_uiRefCount;
-};
-// The low ten bits of the count word are the references.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 // A pointer held by a small local object.
 template <class T> struct Held
 {

@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411b9eb0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -159,23 +160,6 @@ public:
 };
 
 
-// The reference counted object a pointer handle resolves to: the low ten bits of the count are the
-// handle references, the rest belong to the manager.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 class Actor;
 class TESBoundObject;

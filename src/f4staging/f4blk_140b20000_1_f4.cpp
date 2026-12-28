@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b20000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -9,6 +10,8 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140b211b0
 namespace f4m_140b211b0 {
@@ -173,24 +176,6 @@ void ExamineMenu::VerifyComponents(const Scaleform::GFx::FunctionHandler::Params
 
 // @f4 0x140b213c0
 namespace f4m_140b213c0 {
-// A reference-counted object; the low 10 bits of the count are references from handles.  src: PC_PDB_2019 (class
-// name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at

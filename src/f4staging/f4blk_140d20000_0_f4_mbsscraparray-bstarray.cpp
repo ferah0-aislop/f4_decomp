@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d20b90
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -17,21 +18,6 @@ namespace f4m_140d20b90 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    uint32_t QHandleIndex() const { return static_cast<uint32_t>(refCount) >> 11; }
-
-    long refCount;
-};
 
 template <class T>
 class NiPointer;
@@ -386,7 +372,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleEntry& entry = DAT_1438cd030[index];
         smartPointer = static_cast<T*>(entry.object);
         uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleEntryIndex() != index)
             smartPointer = 0;
     } else {
         smartPointer = 0;

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140750000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -471,23 +472,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiValue, unsigned int auiSeed);
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&uiRefCount);
-        if (lRefCount == 0)
-            DeleteSelf();
-        return lRefCount;
-    }
-
-    long uiRefCount;
-};
 
 class BSNavmeshObstacleData : public NiRefObject
 {

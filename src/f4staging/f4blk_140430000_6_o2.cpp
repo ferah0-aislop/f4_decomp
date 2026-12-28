@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include <stdint.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140436010
 namespace f4m_140436010 {
@@ -694,21 +695,6 @@ void FUN_140436860(Object* object)
 namespace f4m_140436890 {
 // Builds a two-reference event on the stack and dispatches it through its event source.
 
-// src: RTTI (class key); handle reference count lives in the low 10 bits
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void IncRef() { _InterlockedIncrement(&refCount); }
-    void DecRef()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;
-};
 
 // src: RTTI (class key)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -722,13 +708,13 @@ public:
     {
         T* p = object;
         if (p)
-            p->IncRef();
+            p->IncRefCount();
         object = p;
     }
     ~NiPointer_140436890() throw()
     {
         if (object)
-            object->DecRef();
+            object->DecRefCount();
     }
 
     T* object;

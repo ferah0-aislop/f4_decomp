@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e60000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -9,6 +10,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140e6b370
 namespace f4m_140e6b370 {
@@ -147,13 +149,6 @@ namespace f4m_140e6b4d0 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 
 struct Object
 {
@@ -166,7 +161,7 @@ Object* FUN_140e6b4d0(Object* apThis, unsigned int auiFlags)
 {
 	if (NiRefObject* p8 = apThis->p8)
 	{
-		if (_InterlockedDecrement(&p8->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p8->m_uiRefCount)) == 0)
 			p8->DeleteThis();
 	}
 	if (auiFlags & 1)
@@ -887,23 +882,6 @@ void QueuedDialogueTypePtrArray::Clear(bool freeMemory)
 
 // @f4 0x140e6bf00
 namespace f4m_140e6bf00 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 

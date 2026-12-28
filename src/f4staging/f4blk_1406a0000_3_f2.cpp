@@ -12,6 +12,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406a31d0
 namespace f4m_1406a31d0 {
@@ -121,12 +122,6 @@ public:
 };
 
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
 
 template <class T>
 class BSTEventSink {

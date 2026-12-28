@@ -794,22 +794,6 @@ void FUN_141024a20(void* param_rcx, void* param_rdx) {
 
 // @f4 0x141024a60
 namespace f4m_141024a60 {
-// The base of intrusively reference-counted scene objects.  src: modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 // A counted reference to a scene object.  src: modding community
 

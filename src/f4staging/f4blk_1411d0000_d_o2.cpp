@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411dd000
 namespace f4m_1411dd000 {
@@ -1057,16 +1058,6 @@ extern "C" void FUN_1411ddc20(void* a, float b, void* c, Out_1411ddc20* out)
 
 // @f4 0x1411dddd0
 namespace f4m_1411dddd0 {
-// src: modding community
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: modding community
 class TESObjectREFR : public TESForm, public BSHandleRefObject

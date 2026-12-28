@@ -6,6 +6,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403e26b0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -37,18 +38,6 @@ public:
     for (int i = 0; i < 3; i++)
       entry[i] = m.entry[i];
     return *this;
-  }
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-  __forceinline void DecRefCount() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
   }
 };
 template <class T> class NiPointer {
@@ -110,7 +99,7 @@ public:
   char inventoryData[0x100 - 0xe8];
   ExtraDataList *extraList;
   static __forceinline Handle MakeHandle(TESObjectREFR *ref) throw() {
-    if (ref && !(ref->refCount & 0x3ff))
+    if (ref && !(ref->m_uiRefCount & 0x3ff))
       return Handle(DAT_1438cce04);
     return FUN_14000a8a0(ref);
   }
@@ -222,7 +211,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
               index) {
         aHandle.bits = 0;
         spSmartPointerOut.Set(0);

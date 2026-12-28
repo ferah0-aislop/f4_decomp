@@ -1,27 +1,19 @@
 // src/f4staging/f4blk_141090000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x141091040
 namespace f4m_141091040 {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
 
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiAVObject : public NiRefObject {
@@ -455,24 +447,6 @@ void FUN_141091890(void* storage, uint32_t first, uint32_t count)
 
 // @f4 0x1410918f0
 namespace f4m_1410918f0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A BSTArray of counted pointers.
@@ -538,23 +512,6 @@ bool FUN_141b10ff0(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t it
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool FUN_141b11070(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 

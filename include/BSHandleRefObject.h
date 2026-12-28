@@ -17,4 +17,8 @@ public:
     // names): the low 10 bits of the count are handle references.
     void IncRefCount() { _InterlockedIncrement(reinterpret_cast<volatile long*>(&m_uiRefCount)); }
     void DecRefCount() { if ((_InterlockedDecrement(reinterpret_cast<volatile long*>(&m_uiRefCount)) & 0x3ff) == 0) DeleteThis(); }
+
+    // 28 Dec 2026: the PDB's names; the bodies are those of the sources that use them
+    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
+    unsigned int QRefCount() const { return m_uiRefCount & 0x3ff; }
 };

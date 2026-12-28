@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d94180
 namespace f4m_140d94180 {
@@ -30,15 +31,6 @@ public:
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void DecRefCount() {
-    if (((unsigned)_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  long uiRefCount;
-};
 
 
 template <int I, int J> class BSUntypedPointerHandle {
@@ -74,7 +66,7 @@ public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> HandleType;
   static HandleType CreateHandle(T *apPtr);
   static HandleType GetHandle(T *p) {
-    if (p && (p->uiRefCount & 0x3ff) == 0)
+    if (p && (p->m_uiRefCount & 0x3ff) == 0)
       return HandleType();
     return CreateHandle(p);
   }
@@ -580,16 +572,6 @@ public:
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() {
-    if (((unsigned)_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  volatile long uiRefCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -668,7 +650,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;

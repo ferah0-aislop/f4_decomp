@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140835460
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -153,18 +154,6 @@ public:
     }
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    unsigned int uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleIndex() const { return uiRefCount >> 11; }
-};
 struct NiBound {
     NiPoint3 center;
     float fRadius;
@@ -453,7 +442,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            spSmartPointerOut->QHandleIndex() != iIndex) {
+            spSmartPointerOut->QHandleEntryIndex() != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = 0;
         }

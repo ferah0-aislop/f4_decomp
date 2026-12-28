@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140432170
 namespace f4m_140432170 {
@@ -119,9 +120,7 @@ public:
 };
 
 // src: PC_PDB_2019, reference base classes
-class BSHandleRefObject : public NiRefObject
-{
-};
+
 
 template <class Event>
 class BSTEventSink

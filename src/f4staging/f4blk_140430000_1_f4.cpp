@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140431240
 namespace f4m_140431240 {
@@ -63,7 +64,6 @@ public:
     static void QueueAnimatedRefOperation(TESObjectREFR* ref, bool queue);
 };
 
-class BSHandleRefObject : public NiRefObject {};
 template <class T> class BSTEventSink {
 protected:
     virtual ~BSTEventSink();
@@ -199,7 +199,6 @@ protected:
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { TESFileArray* array; };
-class BSHandleRefObject : public NiRefObject {};
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 class TESObjectREFR : public TESForm, public BSHandleRefObject,

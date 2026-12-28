@@ -11,6 +11,7 @@
 #include <float.h>
 #include "TESForm.h"
 #include <type_traits>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409b9000
 namespace f4m_1409b9000 {
@@ -765,23 +766,6 @@ class CombatPath;
 class Actor;
 class TESFile;
 
-// src: modding community
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRef()
-    {
-        const long referenceAndHandle = _InterlockedExchangeAdd(&refCount, -1) - 1;
-        if ((referenceAndHandle & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 // src: modding community
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -805,7 +789,7 @@ public:
     ~NiPointer()
     {
         if (ptr)
-            ptr->DecRef();
+            ptr->DecRefCount();
     }
 
     operator T*() const { return ptr; }

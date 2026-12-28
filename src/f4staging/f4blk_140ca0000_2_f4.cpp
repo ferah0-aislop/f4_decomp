@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ca0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ca2d00
 namespace f4m_140ca2d00 {
@@ -18,23 +20,7 @@ public:
 
 class TESFileArray;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class HandleManager;
@@ -144,15 +130,6 @@ void MenuTopicManager::SetCanSkip(bool canSkip)
 
 // @f4 0x140ca2e30
 namespace f4m_140ca2e30 {
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRef() { IncRefCount(); }
-    void DecRef() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(count & 0x3ff))
-            DeleteThis();
-    }
-};
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
@@ -172,25 +149,25 @@ public:
   explicit NiPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &h);
   ~NiPointer() {
     if (ptr)
-      ptr->DecRef();
+      ptr->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
     T *pOld = ptr;
     if (pOld != apObject) {
       if (apObject)
-        apObject->IncRef();
+        apObject->IncRefCount();
       ptr = apObject;
       if (pOld)
-        pOld->DecRef();
+        pOld->DecRefCount();
     }
     return *this;
   }
   NiPointer& operator=(const NiPointer& other) {
     if (other.ptr != ptr) {
       T* old = ptr;
-      if (other.ptr) other.ptr->IncRef();
+      if (other.ptr) other.ptr->IncRefCount();
       ptr = other.ptr;
-      if (old) old->DecRef();
+      if (old) old->DecRefCount();
     }
     return *this;
   }

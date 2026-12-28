@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409e7fc0
 namespace f4m_1409e7fc0 {
@@ -33,16 +34,6 @@ const BSFixedString& QRotateLeft();
 const BSFixedString& QRotateRight();
 }
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    unsigned int DecRefCount()
-    {
-        unsigned int uiCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(uiCount & 0x3FF))
-            DeleteThis();
-        return uiCount;
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

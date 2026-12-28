@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d50000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <windows.h>
@@ -9,6 +10,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "TESForm.h"
+#include "NiRefObject.h"
 
 // @f4 0x140d5a190
 namespace f4m_140d5a190 {
@@ -75,15 +77,6 @@ void FUN_140d5a190(Object_140d5a190* source, void* payload)
 
 // @f4 0x140d5a350
 namespace f4m_140d5a350 {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 
@@ -155,15 +148,6 @@ void TaskQueueInterface::QueueHavokCollisionLayerChange(NiAVObject* __restrict a
 
 // @f4 0x140d5a430
 namespace f4m_140d5a430 {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 class bhkNPCollisionObject : public NiRefObject {};
@@ -309,15 +293,6 @@ void TaskQueueInterface::QueueHavokCollisionLayerGroupChange(NiAVObject* ap3D, C
 
 // @f4 0x140d5a600
 namespace f4m_140d5a600 {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 
@@ -389,15 +364,6 @@ void TaskQueueInterface::QueueHavokScaleDynamicMass(NiAVObject* __restrict ap3D,
 
 // @f4 0x140d5a6e0
 namespace f4m_140d5a6e0 {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 
@@ -733,15 +699,6 @@ void TaskQueueInterface::QueueHavokConstrainObjectsAndAdd(int32_t a, TESObjectRE
 
 // @f4 0x140d5ac10
 namespace f4m_140d5ac10 {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 
@@ -811,15 +768,6 @@ void TaskQueueInterface::QueueKillHavok(NiAVObject* ap3D) {
 
 // @f4 0x140d5adb0
 namespace f4m_140d5adb0 {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 

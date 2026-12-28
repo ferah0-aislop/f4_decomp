@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140d2e140
 namespace f4m_140d2e140 {
@@ -687,24 +688,6 @@ extern "C" void FUN_140d2e980(Cls_140d2e980* self, bool flag)
 
 // @f4 0x140d2ea10
 namespace f4m_140d2ea10 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // One page of the queue: 256 pointers, then the link to the next page.
@@ -745,24 +728,6 @@ void PointerQueueEA10::FUN_140d2ea10(bool a_arg)
 
 // @f4 0x140d2ea70
 namespace f4m_140d2ea70 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // One page of the queue: 256 pointers, then the link to the next page.
@@ -803,24 +768,6 @@ void PointerQueueEA70::FUN_140d2ea70(bool a_arg)
 
 // @f4 0x140d2ead0
 namespace f4m_140d2ead0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // One page of the queue: 256 pointers, then the link to the next page.

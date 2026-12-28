@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1427d0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <intrin.h>
@@ -9,6 +10,7 @@
 #include <new>
 #include <string.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1427d7000
 namespace f4m_1427d7000 {
@@ -189,14 +191,6 @@ void BSShaderManager::FinishInstancing()
 
 // @f4 0x1427d7350
 namespace f4m_1427d7350 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-    void IncRefCount(){_InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));}
-    void DecRefCount(){unsigned int remaining=_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));if(remaining==0)DeleteThis();}
-};
 class NiTexture:public NiRefObject {};
 class NiColor {public:float r,g,b;};
 class BSShaderManager {

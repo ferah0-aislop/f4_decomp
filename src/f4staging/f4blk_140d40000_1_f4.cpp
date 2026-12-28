@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d41170
 namespace f4m_140d41170 {
@@ -316,17 +317,6 @@ template <class T, class U = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public U {
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long uiRefCount;
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESNPC {
 public:

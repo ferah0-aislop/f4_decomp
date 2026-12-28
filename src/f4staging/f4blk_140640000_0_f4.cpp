@@ -10,22 +10,12 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406409a0
 namespace f4m_1406409a0 {
 // src: PC_PDB_2019 0x1406409a0
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
+
 
 class TESObjectREFR
 {
@@ -136,21 +126,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; reference count at 08, released through DeleteThis)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR : TESForm, BSHandleRefObject)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -400,22 +375,6 @@ void ActiveTriggers::ContactEvent(const hknpEventHandlerInput& arInput, const hk
 
 // @f4 0x140640f80
 namespace f4m_140640f80 {
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 class TESObjectCELL;
 class TESBoundObject;
@@ -562,7 +521,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -584,7 +543,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {

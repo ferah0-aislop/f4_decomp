@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140db71e0
 namespace f4m_140db71e0 {
@@ -800,14 +801,6 @@ extern const float DAT_145ac66e0;          // DEG_1 (one degree in radians)
 extern BSFixedString DAT_1458d5288;        // graph variable: maximum looking angle down
 extern BSFixedString DAT_1458d5280;        // graph variable: maximum looking angle up
 
-// src: PC_PDB_2019 (BSHandleRefObject: NiRefObject with the handle count in the reference count)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    volatile long m_uiRefCount;  // 08
-};
 
 // src: RTTI (BSTEventSink<Event>)
 template <class Event>

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141070000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "NiRefObject.h"
 
 // @f4 0x141076020
 namespace f4m_141076020 {
@@ -23,15 +25,6 @@ inline void GameHeapFree(void* memory)
     FUN_141b0f2e0(&DAT_1438cc980, memory, false);
 }
 
-// Reference-counted engine object (NiRefObject layout): slot 1 deletes the object.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 0x08
-};
 
 // Base of the combat AI objects.
 class CombatObject
@@ -52,7 +45,7 @@ public:
     virtual ~CombatMagicCaster()
     {
         NiRefObject* object = item;
-        if (object && _InterlockedDecrement(&object->refCount) == 0)
+        if (object && _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount)) == 0)
             object->DeleteThis();
         FUN_14108a530(this);
     }

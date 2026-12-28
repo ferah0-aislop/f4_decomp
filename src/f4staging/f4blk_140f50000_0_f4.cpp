@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f50410
 namespace f4m_140f50410 {
@@ -184,20 +185,6 @@ namespace f4m_140f507b0 {
 // Alarm package crime record: decides whether a crime has expired and can be dropped.
 // src: PC_PDB_2019 0x140f507b0
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
 
 class Crime;
 class TESForm;
@@ -300,7 +287,7 @@ public:
             BSHandleEntry& rEntry = DAT_1438cd030[uiIndex];
             arPointer = rEntry.pObject ? reinterpret_cast<T*>(reinterpret_cast<char*>(rEntry.pObject) - 0x20) : 0;
             if ((rEntry.uiHandleBits & 0x4000000) == 0 || (rEntry.uiHandleBits & 0x3e00000) != (uiBits & 0x3e00000)
-                || (static_cast<uint32_t>(arPointer.m_pObject->handleRefObject.uiRefCount) >> 11) != uiIndex)
+                || (static_cast<uint32_t>(arPointer.m_pObject->handleRefObject.m_uiRefCount) >> 11) != uiIndex)
                 arPointer = 0;
         } else {
             arPointer = 0;
@@ -437,17 +424,6 @@ bool Crime::FUN_140f507b0()
 
 // @f4 0x140f50a70
 namespace f4m_140f50a70 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long iRefCount;
-  void DecRefCount() {
-    long count = _InterlockedDecrement(&iRefCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 class TESBoundObject : public TESForm {};

@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e48700
 namespace f4m_140e48700 {
@@ -19,17 +20,6 @@ class BGSAction;
 class TESBoundObject;
 class Actor;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    volatile long refCount;
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:

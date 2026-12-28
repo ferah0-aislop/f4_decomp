@@ -970,11 +970,6 @@ class HandleManager;
 class TESObjectREFR;
 struct MiddleLowProcessData;
 
-class BSHandleRefObject {
-public:
-    void* vtable;
-    uint32_t refCount;
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
@@ -1003,7 +998,7 @@ class TESObjectREFR {
 public:
     ObjectRefHandle GetHandle()
     {
-        if (this && !(handleRefObject.refCount & 0x3ff))
+        if (this && !(handleRefObject.m_uiRefCount & 0x3ff))
             return DAT_1438cce04;
         return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(this);
     }

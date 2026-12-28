@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d8bdc0
 namespace f4m_140d8bdc0 {
@@ -41,13 +42,6 @@ private:
 
 class TESActorBase : public TESBoundAnimObject, public TESActorBaseData {};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-private:
-    uint32_t refCount;
-};
 
 template <class Event>
 class BSTEventSink {

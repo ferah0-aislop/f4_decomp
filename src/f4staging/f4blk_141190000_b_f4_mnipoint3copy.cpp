@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14119b640
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -36,29 +37,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    // src: reasoned name (adds one reference)
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    // src: reasoned name (the handle index the object was registered under, kept above the count)
-    uint32_t QHandleIndex() const { return (uint32_t)m_uiRefCount >> 11; }
-
-    long m_uiRefCount;                  // 08
-};
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; 0x110 bytes)
@@ -101,7 +79,7 @@ public:
             BSPointerHandleManagerEntry& entry = DAT_1438cd030[uiIndex];
             arSmartPointer = static_cast<T*>(entry.m_pObject);
             if (!(entry.m_handle & 0x4000000) || (entry.m_handle & 0x3e00000) != uiAge ||
-                arSmartPointer->QHandleIndex() != uiIndex) {
+                arSmartPointer->QHandleEntryIndex() != uiIndex) {
                 arHandle.m_handle.m_handle = 0;
                 arSmartPointer = 0;
             }

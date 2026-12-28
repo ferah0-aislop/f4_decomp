@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141c50000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c5b000
 namespace f4m_141c5b000 {
@@ -666,23 +668,6 @@ uint32_t FUN_141c5b8b0(Object* object, void* source)
 
 // @f4 0x141c5b900
 namespace f4m_141c5b900 {
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSTriShape : public NiRefObject {
@@ -743,23 +728,6 @@ unsigned int NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShap
 
 // @f4 0x141c5b9e0
 namespace f4m_141c5b9e0 {
-// The base of Gamebryo's reference-counted objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiGeometry : public NiRefObject {

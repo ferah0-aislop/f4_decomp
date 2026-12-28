@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e151d0
 namespace f4m_140e151d0 {
@@ -993,13 +994,6 @@ public:
     void Unload(bool);
     void Preload();
 };
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRef() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff))
-            DeleteThis();
-    }
-};
 template<class T, class Handle> class BSPointerHandle { public: unsigned int handle; };
 template<int Bits, int Age> class BSUntypedPointerHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefrHandle;
@@ -1013,7 +1007,7 @@ template<class T> class NiPointer {
 public:
     T* ptr;
     explicit NiPointer(const RefrHandle& handle) : ptr(0) { FUN_14000ac90(handle, *this); }
-    ~NiPointer() { if (ptr) ptr->DecRef(); }
+    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
 };
 namespace TESObjectREFR_Events {
     void SendEquip(const NiPointer<TESObjectREFR>&, unsigned int, unsigned short, unsigned int, bool) throw();

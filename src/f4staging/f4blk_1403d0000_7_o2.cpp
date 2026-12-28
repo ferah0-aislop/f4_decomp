@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1403d0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -8,6 +9,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1403d7020
 namespace f4m_1403d7020 {
@@ -260,18 +262,12 @@ extern void FUN_141b0f2e0(void* manager, void* object, bool aligned);
 
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 #endif
 
 NiRefObject** FUN_1403d7250(NiRefObject** object, unsigned int flags)
 {
     NiRefObject* referenced = *object;
-    if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
+    if (referenced && _InterlockedDecrement(reinterpret_cast<long*>(&referenced->m_uiRefCount)) == 0) {
         referenced->DeleteThis();
     }
     if (flags & 1) {
@@ -395,18 +391,12 @@ extern void FUN_141b0f2e0(void* manager, void* object, bool aligned);
 
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 #endif
 
 NiRefObject** FUN_1403d73f0(NiRefObject** object, unsigned int flags)
 {
     NiRefObject* referenced = *object;
-    if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
+    if (referenced && _InterlockedDecrement(reinterpret_cast<long*>(&referenced->m_uiRefCount)) == 0) {
         referenced->DeleteThis();
     }
     if (flags & 1) {
@@ -430,18 +420,12 @@ extern void FUN_141b0f2e0(void* manager, void* object, bool aligned);
 
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 #endif
 
 NiRefObject** FUN_1403d7460(NiRefObject** object, unsigned int flags)
 {
     NiRefObject* referenced = *object;
-    if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
+    if (referenced && _InterlockedDecrement(reinterpret_cast<long*>(&referenced->m_uiRefCount)) == 0) {
         referenced->DeleteThis();
     }
     if (flags & 1) {
@@ -1020,16 +1004,6 @@ uint32_t ScrapU32Array::FUN_1403d7b20(uint32_t* value) {
 
 // @f4 0x1403d7b80
 namespace f4m_1403d7b80 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiNode : public NiRefObject {

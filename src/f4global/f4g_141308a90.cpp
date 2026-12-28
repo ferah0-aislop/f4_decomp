@@ -4,6 +4,7 @@
 #include <functional>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 class ScrapHeap
 {
@@ -135,21 +136,7 @@ struct MemoryContextScope
 };
 
 // the handle of a TESObjectREFR: BSHandleRefObject at +0x20
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long iRefCount;
-};
 
 
 class TESObjectREFR : public TESForm

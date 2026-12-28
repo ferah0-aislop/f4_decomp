@@ -2,6 +2,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "BSHandleRefObject.h"
 
 class NiAVObject;
 class ExtraDataList;
@@ -10,15 +11,6 @@ class UI;
 class BSInputEnableManager;
 struct ObjectRefHandle {
   unsigned int value;
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() {
-    unsigned int count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
 };
 class BSFixedStringCS {
 public:
@@ -193,5 +185,5 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
       }
     }
   }
-  door->Release();
+  door->DecRefCount();
 }

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x142bc5000
 namespace f4m_142bc5000 {
@@ -1681,24 +1682,6 @@ void FUN_142bc5fe0()
 
 // @f4 0x142bc5ff0
 namespace f4m_142bc5ff0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A static array of 30 reference-counted pointers; FUN_142bc5ff0 is its atexit destructor.

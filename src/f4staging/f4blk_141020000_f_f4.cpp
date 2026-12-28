@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141020000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -7,6 +8,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14102fc80
 namespace f4m_14102fc80 {
@@ -28,25 +31,7 @@ enum DETECTION_PRIORITY
 };
 class ScrapHeap;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name guessed: frees the object when the count reaches zero
 
-    unsigned int uiRefCount;  // +08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
-    }
-};
 
 
 template <class Event>
@@ -234,7 +219,7 @@ public:
     // No handle for an object that is not handle-counted (same body as the game's copy at 0x1400234e0).
     static BSPointerHandle<T> GetHandle(T* apObject)
     {
-        if (apObject && !(apObject->uiRefCount & 0x3ff))
+        if (apObject && !(apObject->m_uiRefCount & 0x3ff))
             return DAT_1438cce04;
         return CreateHandle(apObject);
     }
@@ -252,7 +237,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (aspObject->uiRefCount >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -290,9 +275,9 @@ class CombatCluster : public NiRefObject
 public:
     unsigned int DecRefCount()
     {
-        unsigned int uiCount = _InterlockedDecrement((long*)&uiRefCount);
+        unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount);
         if (!uiCount)
-            DeleteSelf();
+            DeleteThis();
         return uiCount;
     }
 };

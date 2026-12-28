@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1428c0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1428ca000
 namespace f4m_1428ca000 {
@@ -81,22 +83,6 @@ namespace f4m_1428ca600 {
 // Detaches and deletes the full-frustum culling process, drops the full-frustum camera, deletes the culling process of
 // every shadow map, then the BSShadowLight part is destroyed.
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 // src: modding community (NiPointer<T>)
 template <class T>

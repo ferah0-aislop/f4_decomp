@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14035c010
 namespace f4m_14035c010 {
@@ -250,24 +251,6 @@ Record14035c130* FUN_14035c130(Record14035c130* dest, const Record14035c130* src
 
 // @f4 0x14035c240
 namespace f4m_14035c240 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object whose count sits at +0x30; it deletes itself through its first virtual (the deleting

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14285e8f0
 namespace f4m_14285e8f0 {
@@ -145,24 +146,6 @@ void* FUN_14285eb20(void* array)
 
 // @f4 0x14285eb60
 namespace f4m_14285eb60 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // An entry handed to the owner: a reference-counted pointer at +0x10.
@@ -204,7 +187,7 @@ CurrentEntryHolder* CurrentEntryHolder::FUN_14285eb60(const NiPointer<NiRefObjec
 	NiRefObject* object = a_object->m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		entry->m_object10.m_pObject = object;
 		if (old) {
@@ -269,24 +252,6 @@ void BSPortalPtrArray::FUN_14285ec30()
 
 // @f4 0x14285ec90
 namespace f4m_14285ec90 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // An entry handed to the owner: a reference-counted pointer at +0x10.
 struct ListEntry

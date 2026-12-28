@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141070000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiRefObject.h"
 
 // @f4 0x141074070
 namespace f4m_141074070 {
@@ -462,11 +464,6 @@ void FUN_141b0f450( void* heap, uint32_t* state );                       // src:
 void FUN_141b0f2e0( void* heap, void* block, uint32_t zeroFlag );        // src: reasoned
 void FUN_14108a530( void* item );                                        // src: reasoned
 
-struct NiRefObject // src: RTTI
-{
-    virtual ~NiRefObject() {} // src: RTTI
-    volatile long refCount;   // src: reasoned
-};
 
 struct CombatInventoryItemMagicPotionSummon // src: RTTI
 {
@@ -479,7 +476,7 @@ struct CombatInventoryItemMagicPotionSummon // src: RTTI
 void* CombatInventoryItemMagicPotionSummon::ScalarDeletingDestructor( uint32_t flags ) // src: RTTI
 {
     NiRefObject* ptr = caster;
-    if ( ptr != nullptr && _InterlockedDecrement( &ptr->refCount ) == 0 )
+    if ( ptr != nullptr && _InterlockedDecrement( reinterpret_cast<volatile long*>(&ptr->m_uiRefCount) ) == 0 )
     {
         delete ptr;
     }
@@ -700,11 +697,6 @@ extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state);
 void FUN_141b0f2e0(MemoryManager* manager, void* memory, uint32_t options);
 
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    long referenceCount;
-};
 
 struct ReferenceOwner
 {
@@ -718,7 +710,7 @@ void FUN_14108a530(NiRefObject* base);
 ReferenceOwner* FUN_141074770(ReferenceOwner* owner, uint32_t deleteFlags)
 {
     NiRefObject* resource = owner->resource;
-    if (resource && !_InterlockedDecrement(&resource->referenceCount))
+    if (resource && !_InterlockedDecrement(reinterpret_cast<long*>(&resource->m_uiRefCount)))
         delete resource;
 
     FUN_14108a530(&owner->base);
@@ -1113,14 +1105,6 @@ inline void GameHeapFree(void* memory)
     FUN_141b0f2e0(&DAT_1438cc980, memory, false);
 }
 
-// Base of reference-counted engine objects (NiRefObject).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 0x08
-};
 
 // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>.
 struct ScrollRestoreInventoryItem
@@ -1137,7 +1121,7 @@ void FUN_14108a530(ScrollRestoreInventoryItem* functor);
 ScrollRestoreInventoryItem* ScrollRestoreInventoryItem::FUN_141074b70(uint32_t flags)
 {
     NiRefObject* object = target;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
         delete object;
     FUN_14108a530(this);
     if (flags & 1)

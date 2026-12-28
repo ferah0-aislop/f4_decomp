@@ -11,6 +11,7 @@
 #include <new>
 #include <type_traits>
 #include <atomic>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410e0000
 namespace f4m_1410e0000 {
@@ -18,17 +19,6 @@ class Actor;
 class TESObjectREFR;
 
 extern unsigned DAT_1438cce04;
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void Delete() throw() { DeleteThis(); }
-  void DecRefCount() throw() {
-    if (((unsigned)_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-      Delete();
-  }
-  long uiRefCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -89,7 +79,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
     HandleEntry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
@@ -322,17 +312,7 @@ class CombatPath;
 class BSPathingRequest;
 
 // src: RTTI for BSHandleRefObject and its Actor base subobject
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        const unsigned int count =
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((count & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
+
 
 // src: RTTI for Actor and TESObjectREFR, position inferred from path restart
 class TESObjectREFR : public TESForm, public BSHandleRefObject

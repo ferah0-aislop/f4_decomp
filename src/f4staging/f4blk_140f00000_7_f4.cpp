@@ -9,6 +9,7 @@
 #include "BSSimpleList.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f07000
 namespace f4m_140f07000 {
@@ -175,21 +176,6 @@ static inline void HeapFree(void* apMemory)
     pheap->Deallocate(apMemory, false);
 }
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd((long*)&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    uint32_t uiRefCount;
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -282,7 +268,7 @@ public:
             HandleTableEntry& rentry = DAT_1438cd030[uiindex];
             aspObject = static_cast<T*>(rentry.pObject);
             if (!(rentry.uiState & 0x4000000) || (rentry.uiState & 0x3e00000) != uiage
-                || (aspObject->uiRefCount >> 11) != uiindex)
+                || (aspObject->m_uiRefCount >> 11) != uiindex)
                 aspObject = 0;
         }
         return aspObject != 0;
@@ -291,7 +277,7 @@ public:
 
 inline BSPointerHandle<Actor> GetActorHandle(Actor* apActor)
 {
-    if (!(apActor->uiRefCount & 0x3ff))
+    if (!(apActor->m_uiRefCount & 0x3ff))
         return DAT_1438cce04;
     return BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apActor);
 }

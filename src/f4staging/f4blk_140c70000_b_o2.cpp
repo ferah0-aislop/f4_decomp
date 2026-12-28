@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c70000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <type_traits>
+#include "NiRefObject.h"
 
 // @f4 0x140c7b030
 namespace f4m_140c7b030 {
@@ -141,13 +143,6 @@ namespace f4m_140c7b190 {
 struct Actor;
 struct AIProcess;
 
-// The reference-count base carried by handle objects.  // src: PDB 1.10.155
-struct NiRefObject
-{
-    virtual void Destroy() {}
-    virtual void DeleteThis() {}
-    long m_uiRefCount;
-};
 
 // The parts of an actor's vtable used here: the death check sits at +0x600.
 struct ActorVtbl
@@ -262,7 +257,7 @@ void ReanimateEffect::Finish()
                 if (pPrevAttacker != nullptr)
                 {
                     NiRefObject* pRef = &pPrevAttacker->handleRefObject;
-                    if ((_InterlockedDecrement(&pRef->m_uiRefCount) & 0x3ff) == 0)
+                    if ((_InterlockedDecrement(reinterpret_cast<long*>(&pRef->m_uiRefCount)) & 0x3ff) == 0)
                         pRef->DeleteThis();
                     pObject = commandedActor.m_pObject;
                 }
@@ -277,7 +272,7 @@ void ReanimateEffect::Finish()
     if (pObject != nullptr)
     {
         NiRefObject* pRef = &pObject->handleRefObject;
-        if ((_InterlockedDecrement(&pRef->m_uiRefCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&pRef->m_uiRefCount)) & 0x3ff) == 0)
             pRef->DeleteThis();
     }
 }

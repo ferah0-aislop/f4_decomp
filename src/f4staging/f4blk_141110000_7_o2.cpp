@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141117010
 namespace f4m_141117010 {
@@ -230,26 +231,6 @@ void CombatBehaviorContextFlankingMovement::SaveGame(void* apSaveGameBuffer)
 
 // @f4 0x1411177f0
 namespace f4m_1411177f0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct LoadSource;

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1401f4010
 namespace f4m_1401f4010 {
@@ -868,11 +869,6 @@ public:
 };
 
 class TESBoundObject : public TESForm {};
-class BSHandleRefObject {
-protected:
-    virtual ~BSHandleRefObject();
-    long refCount;
-};
 
 template <class T> class BSTEventSink {
 public:

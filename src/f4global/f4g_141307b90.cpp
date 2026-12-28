@@ -5,15 +5,9 @@
 #include <functional>
 #include <memory>
 #include <new>
+#include "BSHandleRefObject.h"
 extern void FUN_141b41ca0(BSFixedString *) throw();
 extern void FUN_141b41e60(BSFixedString *) throw();
-class BSHandleRefObject : public NiRefObject {
-public:
-  void ReleaseHandleRef() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 struct TESPackageEvent {
   TESObjectREFR *actor;
@@ -190,7 +184,7 @@ struct HandlePolicy {
 struct SingleActorArgument {
   TESObjectREFR *actor;
   void *vm;
-  ~SingleActorArgument() { if (actor) actor->ReleaseHandleRef(); }
+  ~SingleActorArgument() { if (actor) actor->DecRefCount(); }
 };
 extern SingleActorArgument *FUN_1412c5950(SingleActorArgument *, TESObjectREFR *const &, void *);
 extern EventFunction FUN_14130d100(SingleActorArgument &&);

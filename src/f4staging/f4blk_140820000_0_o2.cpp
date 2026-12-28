@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140820000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
+#include "NiRefObject.h"
 
 // @f4 0x1408200a0
 namespace f4m_1408200a0 {
@@ -1030,13 +1032,6 @@ void FUN_140820dc0(CountedPointerStack0* stack, bool flag)
 
 // @f4 0x140820e20
 namespace f4m_140820e20 {
-// src: modding community (NiRefObject: virtual destructor, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    volatile long refCount;  // 08
-};
 
 // src: modding community (NiPointer: drops its reference when it goes away)
 class NiPointer {
@@ -1044,7 +1039,7 @@ public:
     ~NiPointer()
     {
         NiRefObject* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        if (held && _InterlockedDecrement(reinterpret_cast<volatile long*>(&held->m_uiRefCount)) == 0) {
             delete held;
         }
     }

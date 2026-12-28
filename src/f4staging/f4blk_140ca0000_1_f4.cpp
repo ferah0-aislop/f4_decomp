@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ca15d0
 namespace f4m_140ca15d0 {
@@ -181,17 +182,6 @@ public:
   bool TestFlag(unsigned bit) const { return ((m_Data >> bit) & 1) != 0; }
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  volatile long m_uiRefCount;
-};
 
 template <int A, int B> class BSUntypedPointerHandle {
 public:

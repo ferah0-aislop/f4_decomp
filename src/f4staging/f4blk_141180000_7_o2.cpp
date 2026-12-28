@@ -944,22 +944,6 @@ void FUN_141187db0(void* apArg1, void* apArg2)
 
 // @f4 0x141187df0
 namespace f4m_141187df0 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    // Drops one reference; the last one deletes the object.  src: modding community (Buffout 4 PDB)
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 

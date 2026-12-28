@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14037a500
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -36,17 +37,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    long uiRefCount;
-};
 
 
 template <class T, class M>

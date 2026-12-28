@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409cc610
 namespace f4m_1409cc610 {
@@ -65,16 +66,6 @@ void Actor::FUN_1409cc610(EffectSource* a_source)
 // @f4 0x1409cc7d0
 namespace f4m_1409cc7d0 {
 class HandleManager;
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  long refCount;
-  void Release() throw() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 
 template <class T> class NiPointer {
 public:
@@ -82,16 +73,16 @@ public:
   NiPointer() throw() : ptr(0) {}
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) throw() {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
   operator T *() const throw() { return ptr; }
@@ -122,7 +113,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != index) {
         spSmartPointerOut.Set(0);
       }
     } else

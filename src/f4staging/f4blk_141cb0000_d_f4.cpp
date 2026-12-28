@@ -1,22 +1,13 @@
 // src/f4staging/f4blk_141cb0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x141cbd340
 namespace f4m_141cbd340 {
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void DecRefCount() throw() {
-    unsigned int uiNewCount = _InterlockedDecrement(&refCount);
-    if (uiNewCount == 0)
-      DeleteThis();
-  }
-};
 class NiObject : public NiRefObject {
 public:
   virtual void Unk02();
@@ -77,11 +68,11 @@ public:
   T *ptr;
   NiPointer(T *p) throw() : ptr(p) {
     if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
+      _InterlockedIncrement(reinterpret_cast<volatile long*>(&ptr->m_uiRefCount));
   }
   NiPointer(const NiPointer &rhs) throw() : ptr(rhs.ptr) {
     if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
+      _InterlockedIncrement(reinterpret_cast<long*>(&ptr->m_uiRefCount));
   }
   ~NiPointer() throw() {
     if (ptr)

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f10000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f1c030
 namespace f4m_140f1c030 {
@@ -18,23 +20,6 @@ bool FUN_141b10ff0(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t it
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool FUN_141b11070(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -446,22 +431,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits count them)
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;              // 08
-};
 
 // src: PC_PDB_2019
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -596,11 +565,11 @@ void RefrInteraction::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
     HandlePointer<Actor> spactor = LookupHandle(hActor);
     apSaveGameBuffer->SaveFormID(spactor.m_pointer, 0);
     if (spactor.m_pointer)
-        spactor.m_pointer->DecRefHandle();
+        spactor.m_pointer->DecRefCount();
     HandlePointer<TESObjectREFR> sptarget = LookupHandle(hTargetRefr);
     apSaveGameBuffer->SaveFormID(sptarget.m_pointer, 0);
     if (sptarget.m_pointer)
-        sptarget.m_pointer->DecRefHandle();
+        sptarget.m_pointer->DecRefCount();
     apSaveGameBuffer->Write(bSynced);
     SaveGameImpl(apSaveGameBuffer);
 }
@@ -790,14 +759,6 @@ int FUN_140f1cb20()
 // @f4 0x140f1cb30
 namespace f4m_140f1cb30 {
 class Actor;
-class BSHandleRefObject : public NiRefObject {
-  public:
-    virtual void DeleteThis() throw();
-    void Release() throw() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
-            DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 template <class T> class NiPointer {
   public:
@@ -806,7 +767,7 @@ template <class T> class NiPointer {
     template <class H> explicit NiPointer(const H &handle) throw();
     ~NiPointer() throw() {
         if (ptr)
-            ptr->Release();
+            ptr->DecRefCount();
     }
     void Set(T *value) throw() {
         T *old = ptr;
@@ -815,7 +776,7 @@ template <class T> class NiPointer {
                 value->IncRefCount();
             ptr = value;
             if (old)
-                old->Release();
+                old->DecRefCount();
         }
     }
 };
@@ -1040,15 +1001,6 @@ bool RefrInteraction::BeginInteraction(Actor *apActor, BSTSmartPointer<RefrInter
 // @f4 0x140f1ce20
 namespace f4m_140f1ce20 {
 class Actor;
-class BSHandleRefObject : public NiRefObject {
-public:
-  virtual void DeleteThis() throw();
-  void Release() throw() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 template <class T> class NiPointer {
 public:
@@ -1057,7 +1009,7 @@ public:
   template <class H> explicit NiPointer(const H &handle) throw();
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) throw() {
     T *old = ptr;
@@ -1066,7 +1018,7 @@ public:
         value->IncRefCount();
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };

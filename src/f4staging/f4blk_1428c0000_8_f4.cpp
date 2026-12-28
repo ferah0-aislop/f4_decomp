@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1428c0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1428c8150
 namespace f4m_1428c8150 {
@@ -118,26 +120,6 @@ public:
 };
 }
 
-// src: RTTI and reference-counted geometry lifetime.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class BSGeometry : public NiRefObject {};
 class BSTriShape : public BSGeometry {};

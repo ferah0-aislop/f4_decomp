@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140400000_f_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <math.h>
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14040f560
 namespace f4m_14040f560 {
@@ -172,21 +175,6 @@ struct NiUpdateData {
         : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void DeleteThisNoThrow() throw() { DeleteThis(); }
-    void DecRefCount() throw()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThisNoThrow();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -268,19 +256,6 @@ public:
     bool FUN_14010d770(bool abValue) throw();
 };
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long uiRefCount;
-};
 
 struct LOADED_REF_DATA {
     char pad00[0x20];

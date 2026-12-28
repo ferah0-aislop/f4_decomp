@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409b0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -8,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <emmintrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1409bf5f0
 namespace f4m_1409bf5f0 {
@@ -143,13 +145,7 @@ extern unsigned char DAT_145c08da0[];
 extern float DAT_145c08da8;
 
 // Private stand-ins until the shared headers declare these types.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    uint32_t refCount;
-};
+
 
 struct Point3
 {
@@ -182,7 +178,7 @@ void ZeroEyeTrackingEntry(unsigned int auiIndex)
     if (previous)
     {
         owned0[auiIndex] = nullptr;
-        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount));
+        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
         if (newRefCount == 0)
             previous->DeleteThis();
     }
@@ -191,7 +187,7 @@ void ZeroEyeTrackingEntry(unsigned int auiIndex)
     if (previous)
     {
         owned1[auiIndex] = nullptr;
-        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount));
+        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
         if (newRefCount == 0)
             previous->DeleteThis();
     }
@@ -200,7 +196,7 @@ void ZeroEyeTrackingEntry(unsigned int auiIndex)
     if (previous)
     {
         owned2[auiIndex] = nullptr;
-        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount));
+        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
         if (newRefCount == 0)
             previous->DeleteThis();
     }
@@ -211,7 +207,7 @@ void ZeroEyeTrackingEntry(unsigned int auiIndex)
     if (previous)
     {
         owned3[auiIndex] = nullptr;
-        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount));
+        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
         if (newRefCount == 0)
             previous->DeleteThis();
     }
@@ -220,7 +216,7 @@ void ZeroEyeTrackingEntry(unsigned int auiIndex)
     if (previous)
     {
         owned4[auiIndex] = nullptr;
-        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount));
+        uint32_t newRefCount = (uint32_t)_InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
         if (newRefCount == 0)
             previous->DeleteThis();
     }

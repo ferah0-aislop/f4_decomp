@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14000f4c0
 namespace f4m_14000f4c0 {
@@ -55,18 +56,6 @@ public:
     NiPoint3A operator-(const NiPoint3A& arPoint) const { return NiPoint3A(_mm_sub_ps(*this, arPoint)); }
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        // The low ten bits count the references; the bits from 11 up hold the object's handle entry index.
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 
 // A handle: an entry index in the low bits, the entry's age above it.

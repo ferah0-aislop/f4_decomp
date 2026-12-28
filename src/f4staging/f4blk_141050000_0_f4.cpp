@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410500a0
 namespace f4m_1410500a0 {
@@ -15,13 +16,6 @@ namespace MagicSystem {
 enum CastingSource { kLeftHand, kRightHand, kOther, kInstant };
 }
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
@@ -29,7 +23,7 @@ public:
   NiPointer() throw() : m_pObject(0) {}
   ~NiPointer() throw() {
     if (m_pObject)
-      m_pObject->Release();
+      m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
     if (m_pObject != apObject) {
@@ -38,7 +32,7 @@ public:
         apObject->IncRefCount();
       m_pObject = apObject;
       if (pOld)
-        pOld->Release();
+        pOld->DecRefCount();
     }
     return *this;
   }

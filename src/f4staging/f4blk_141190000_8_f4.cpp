@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141190000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x141198420
 namespace f4m_141198420 {
@@ -17,28 +19,6 @@ class BGSLoadGameBuffer
 {
 };
 
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 

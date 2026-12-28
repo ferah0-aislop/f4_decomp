@@ -29,19 +29,6 @@ typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 // The null handle (bss).
 extern const ObjectRefHandle DAT_1438cce04;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 
 class HandleManager;

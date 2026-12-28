@@ -7,6 +7,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141194000
 namespace f4m_141194000 {
@@ -869,21 +870,6 @@ void FUN_141194740(void* owner, PopStack16* stack)
 
 // @f4 0x141194780
 namespace f4m_141194780 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 
@@ -942,21 +928,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdjustRange>::Exit(CombatBeh
 
 // @f4 0x1411947c0
 namespace f4m_1411947c0 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 
@@ -1057,21 +1028,6 @@ void FUN_141194800(void* owner, EntryByteStackTop* stack)
 
 // @f4 0x141194840
 namespace f4m_141194840 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1409f0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include <new>
+#include "NiRefObject.h"
 
 // @f4 0x1409f30f0
 namespace f4m_1409f30f0 {
@@ -318,13 +320,6 @@ namespace f4m_1409f3840 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 
 struct Object
 {
@@ -338,7 +333,7 @@ Object* FUN_1409f3840(Object* apThis, unsigned int auiFlags)
 	apThis->u8 = 0;
 	if (NiRefObject* p0 = apThis->p0)
 	{
-		if (_InterlockedDecrement(&p0->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p0->m_uiRefCount)) == 0)
 			p0->DeleteThis();
 	}
 	if (auiFlags & 1)
@@ -353,14 +348,6 @@ Object* FUN_1409f3840(Object* apThis, unsigned int auiFlags)
 
 // @f4 0x1409f38b0
 namespace f4m_1409f38b0 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -378,7 +365,7 @@ extern int DAT_1438cce00;            // its construction state, 2 once construct
 NiPointer* FUN_1409f38b0(NiPointer* holder, uint32_t flags)
 {
     NiRefObject* object = holder->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0) {
         object->DeleteThis();
     }
     if (flags & 1) {

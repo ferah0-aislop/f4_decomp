@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1402a0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "NiRefObject.h"
 
 // @f4 0x1402a0010
 namespace f4m_1402a0010 {
@@ -701,18 +703,12 @@ extern void FUN_141b0f2e0(void* manager, void* object, bool aligned);
 
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 #endif
 
 NiRefObject** FUN_1402a0870(NiRefObject** object, unsigned int flags)
 {
     NiRefObject* referenced = *object;
-    if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
+    if (referenced && _InterlockedDecrement(reinterpret_cast<long*>(&referenced->m_uiRefCount)) == 0) {
         referenced->DeleteThis();
     }
     if (flags & 1) {

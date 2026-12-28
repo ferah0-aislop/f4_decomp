@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include <stdint.h>
+#include "NiRefObject.h"
 
 // @f4 0x141196240
 namespace f4m_141196240 {
@@ -60,24 +61,6 @@ uint64_t FUN_141196280(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141196310
 namespace f4m_141196310 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two floats read from a source by FUN_140e8f110 (which then adjusts the first when it is out of range).
@@ -132,7 +115,7 @@ void LoadedObject_141196310::FUN_141196310(void* a_source)
 	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_pointer.m_pObject = object;
 		if (old) {
@@ -160,24 +143,6 @@ void FUN_141196d10(void* apArg1, void* apArg2)
 
 // @f4 0x141196d50
 namespace f4m_141196d50 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct Member08
@@ -203,7 +168,7 @@ void PointerAndMember_141196d50::FUN_141196d50(void* a_source)
 	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_pointer.m_pObject = object;
 		if (old) {

@@ -1,25 +1,19 @@
 // src/f4staging/f4blk_140630000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <atomic>
 #include <stdint.h>
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406311d0
 namespace f4m_1406311d0 {
 class NiAVObject;
 class ActorValueInfo;
 
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-    void DecRefCount() throw() {
-        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0) DeleteThis();
-    }
-};
 struct NiAVObjectBase : NiRefObject { NiAVObjectBase* m_pkParent; };
 
 struct ActorCause {
@@ -27,16 +21,6 @@ struct ActorCause {
     void DecRefCount() throw();
 };
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() throw() {
-        uint32_t newRefCount = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;
-        if ((newRefCount & 0x3ff) == 0) DeleteThis();
-    }
-};
 
 struct TESForm {
     virtual ~TESForm();
@@ -1031,14 +1015,6 @@ namespace f4m_140631cb0 {
 // Destroys a run of 0x18-byte array elements in place: releases each element's handle at +10, then its counted
 // reference at +0.
 
-class NiRefObject  // src: RTTI
-{
-public:
-	virtual void Unk00();
-	virtual void DeleteThis();
-
-	long refCount;  // 08
-};
 
 void FUN_140699cc0(void* a_handle);  // releases a handle
 
@@ -1049,7 +1025,7 @@ struct PairedElement
 		if (handle)
 			FUN_140699cc0(handle);
 		NiRefObject* held = object;
-		if (held && _InterlockedDecrement(&held->refCount) == 0)
+		if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->m_uiRefCount)) == 0)
 			held->DeleteThis();
 	}
 

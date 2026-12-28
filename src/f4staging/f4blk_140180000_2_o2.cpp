@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140180000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -634,23 +635,6 @@ bool FindDecal(BGSDecalManagerD* self, NiPointerD& arTempEffect, unsigned int ui
 namespace f4m_140182a40 {
 class NiRTTI;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-
-    long IncRefCount() { return _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&uiRefCount);
-        if (lRefCount == 0)
-            DeleteSelf();
-        return lRefCount;
-    }
-
-    long uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {

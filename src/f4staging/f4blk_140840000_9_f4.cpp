@@ -1,7 +1,10 @@
 // src/f4staging/f4blk_140840000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140849de0
 namespace f4m_140849de0 {
@@ -26,31 +29,7 @@ public:
 typedef BSPointerHandle<Actor> ActorHandle;
 extern const ActorHandle DAT_1438cce04;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount() {
-        if (_InterlockedDecrement(&uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() {
-        _InterlockedIncrement(&uiRefCount);
-    }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 struct BSHandleEntry {
     uint32_t handle;
@@ -112,7 +91,7 @@ public:
             out = ptr;
             uint32_t entryBits = entry.handle;
             if ((entryBits & 0x4000000) == 0 || (entryBits & 0x3e00000) != gen ||
-                (static_cast<uint32_t>(out.m_pObject->uiRefCount) >> 11) != index) {
+                (static_cast<uint32_t>(out.m_pObject->m_uiRefCount) >> 11) != index) {
                 out = 0;
             }
         } else {

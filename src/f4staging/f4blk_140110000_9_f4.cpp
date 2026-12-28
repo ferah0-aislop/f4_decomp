@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140119e10
 namespace f4m_140119e10 {
@@ -63,19 +64,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    long uiRefCount;
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle

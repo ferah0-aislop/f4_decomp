@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_140400000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <cstdint>
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14040ecd0
 namespace f4m_14040ecd0 {
@@ -21,23 +24,7 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    unsigned int QRefCount() const { return m_uiRefCount & 0x3FF; }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 template <class T>
 class NiPointer {
@@ -51,7 +38,7 @@ public:
     NiPointer& operator=(T* pObject) {
         if (m_pObject != pObject) {
             if (pObject) {
-                _InterlockedIncrement(&pObject->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&pObject->m_uiRefCount));
             }
             T* pOld = m_pObject;
             m_pObject = pObject;

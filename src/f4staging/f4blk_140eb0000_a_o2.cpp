@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140eb0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -9,6 +10,8 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140eba170
 namespace f4m_140eba170 {
@@ -17,23 +20,7 @@ class BGSEquipSlot;
 
 class TESBoundObject : public TESForm {};
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
@@ -500,12 +487,6 @@ void PlayerCharacter::UpdateLoadedAmmoRefCount() {
 
 // @f4 0x140ebaca0
 namespace f4m_140ebaca0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
 class NiLight : public NiRefObject {
 };
@@ -545,7 +526,7 @@ void PlayerCharacter::RemovePlayerLight(const NiPointer<NiLight>& aspLight, bool
 {
     NiLight* light = aspLight.m_pObject;
     if (light)
-        _InterlockedIncrement(&light->m_uiRefCount);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&light->m_uiRefCount));
     BSTArray<BSTTuple<NiPointer<NiLight>, bool>, BSTArrayHeapAllocator>* arr = &PlayerLights;
     uint32_t idx = 0xffffffff;
     for (uint32_t i = 0; i < arr->size && idx == 0xffffffff; ++i) {
@@ -555,7 +536,7 @@ void PlayerCharacter::RemovePlayerLight(const NiPointer<NiLight>& aspLight, bool
     }
     if (idx != 0xffffffff)
         arr->FUN_140ef28c0(idx, 1);
-    if (light && _InterlockedDecrement(&light->m_uiRefCount) == 0)
+    if (light && _InterlockedDecrement(reinterpret_cast<volatile long*>(&light->m_uiRefCount)) == 0)
         light->DeleteThis();
 }
 }   // namespace f4m_140ebaca0

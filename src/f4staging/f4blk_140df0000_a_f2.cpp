@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dfa1f0
 namespace f4m_140dfa1f0 {
@@ -273,9 +274,6 @@ public:
     void RemoveBaseActorValue(const ActorValueInfo& arInfo);
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 template <class Event>
 class BSTEventSink

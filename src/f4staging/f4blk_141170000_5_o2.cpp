@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141175070
 namespace f4m_141175070 {
@@ -1261,24 +1262,6 @@ void FUN_141175e80(void* apArg1)
 
 // @f4 0x141175f00
 namespace f4m_141175f00 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -1376,24 +1359,6 @@ CombatPathT<CombatSharedPathT<CombatCoveredPath>,
 
 // @f4 0x141175fa0
 namespace f4m_141175fa0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free

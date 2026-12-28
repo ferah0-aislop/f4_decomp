@@ -586,13 +586,6 @@ namespace f4m_141406620 {
 
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
-class BSHandleRefObject
-{
-public:
-	virtual ~BSHandleRefObject();
-
-	volatile long m_uiRefCount;
-};
 
 template <class Event> class BSTEventSink
 {

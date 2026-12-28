@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <math.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400de9f0
 namespace f4m_1400de9f0 {
@@ -193,15 +194,6 @@ public:
   BSMultiBound();
   static void *operator new(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
   }
 };
 struct OBJ_REFR {

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1404f01a0
 namespace f4m_1404f01a0 {
@@ -30,8 +31,6 @@ template <class Key, class Value, class Table> class BSTHashMap;
 template<class T, class Alloc = BSTArrayHeapAllocator>
 class BSTArray : public Alloc, public BSTArrayBase {};
 
-class BSHandleRefObject : public NiRefObject {
-};
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle { public: uint32_t iBits; };
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};

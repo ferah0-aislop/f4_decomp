@@ -3,18 +3,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410fd040
 namespace f4m_1410fd040 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct Actor {
   char form[0x20];
@@ -90,7 +82,7 @@ template <unsigned RequestSize> struct ProximityVisitor {
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
     return Continue;
   }
 };
@@ -134,15 +126,6 @@ void FUN_1410fd040(HandleList &list, const ProximityVisitor<0x78> &visit,
 
 // @f4 0x1410fd250
 namespace f4m_1410fd250 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct Actor {
   char form[0x20];
@@ -218,7 +201,7 @@ template <unsigned RequestSize> struct ProximityVisitor {
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
     return Continue;
   }
 };

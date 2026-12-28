@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400e6250
 namespace f4m_1400e6250 {
@@ -18,19 +19,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (((uint32_t)_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    uint32_t GetHandleIndex() const { return (uint32_t)m_uiRefCount >> 11; }
-    long m_uiRefCount;
-};
 
 class NiAVObject;
 class TESNPC;

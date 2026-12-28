@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x141640030
 namespace f4m_141640030 {
@@ -492,20 +493,6 @@ namespace f4m_141640740 {
 // pointer lets go of its reference. NiRefObject and NiPointer are private stand-ins with CommonLibF4's names
 // (NiRefObject.h, NiSmartPointer.h); the array and its entries are in own words.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 
 struct ObjectEntry

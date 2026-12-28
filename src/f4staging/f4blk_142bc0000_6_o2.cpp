@@ -5,27 +5,10 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x142bc6040
 namespace f4m_142bc6040 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A static array of 30 reference-counted pointers; FUN_142bc6040 is its atexit destructor.
@@ -43,24 +26,6 @@ void FUN_142bc6040()
 
 // @f4 0x142bc6090
 namespace f4m_142bc6090 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A static array of 30 reference-counted pointers; FUN_142bc6090 is its atexit destructor.
@@ -78,24 +43,6 @@ void FUN_142bc6090()
 
 // @f4 0x142bc60e0
 namespace f4m_142bc60e0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A static array of 30 reference-counted pointers; FUN_142bc60e0 is its atexit destructor.
@@ -113,24 +60,6 @@ void FUN_142bc60e0()
 
 // @f4 0x142bc6130
 namespace f4m_142bc6130 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A static array of 30 reference-counted pointers; FUN_142bc6130 is its atexit destructor.

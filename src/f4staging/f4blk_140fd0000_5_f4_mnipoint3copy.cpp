@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fd0000_5_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -10,6 +11,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fd55f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -84,14 +86,6 @@ struct NiTransform
 
 struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;
-};
 
 class NiTimeController;
 
@@ -321,16 +315,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class Event>
 class BSTEventSink

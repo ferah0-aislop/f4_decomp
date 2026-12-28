@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fe70a0
 namespace f4m_140fe70a0 {
@@ -263,8 +264,6 @@ public:
     FormType formType;
 };
 
-// src: RTTI reference interfaces.
-class BSHandleRefObject : public NiRefObject {};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }

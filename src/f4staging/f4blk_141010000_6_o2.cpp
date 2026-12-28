@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141010000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
 #include <new>
 #include <float.h>
 #include <stdint.h>
+#include "NiRefObject.h"
 
 // @f4 0x141016050
 namespace f4m_141016050 {
@@ -441,15 +443,6 @@ class CombatBlackboardKey : public CombatBlackboardMemberBase
 {
 };
 
-// src: PC_PDB_2019
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;     // 08
-};
 
 // src: PC_PDB_2019
 class CombatCoverLocation : public NiRefObject
@@ -464,7 +457,7 @@ public:
     NiPointer(T* apObject = 0) : m_pObject(apObject)
     {
         if (m_pObject)
-            _InterlockedIncrement(&m_pObject->m_uiRefCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&m_pObject->m_uiRefCount));
     }
     NiPointer(const NiPointer& arRHS) : m_pObject(arRHS.m_pObject) { m_pObject = AddRef(m_pObject); }
 
@@ -472,7 +465,7 @@ public:
     static T* AddRef(T* apObject)
     {
         if (apObject)
-            _InterlockedIncrement(&apObject->m_uiRefCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&apObject->m_uiRefCount));
         return apObject;
     }
 
@@ -1665,15 +1658,6 @@ class CombatBlackboardKey : public CombatBlackboardMemberBase
 {
 };
 
-// src: PC_PDB_2019
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;     // 08
-};
 
 // src: PC_PDB_2019
 class CombatCoverLocation : public NiRefObject
@@ -1691,9 +1675,9 @@ public:
         if (m_pObject != pObject) {
             T* pOld = m_pObject;
             if (pObject)
-                _InterlockedIncrement(&pObject->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&pObject->m_uiRefCount));
             m_pObject = pObject;
-            if (pOld && _InterlockedDecrement(&pOld->m_uiRefCount) == 0)
+            if (pOld && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pOld->m_uiRefCount)) == 0)
                 pOld->DeleteThis();
         }
         return *this;

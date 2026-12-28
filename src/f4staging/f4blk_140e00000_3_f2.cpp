@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e03700
 namespace f4m_140e03700 {
@@ -22,20 +23,10 @@ struct MagicItem;
 struct ProcessLists;
 
 // The reference count block of a reference (TESObjectREFR + 0x20).  src: PDB 1.10.155 (BSHandleRefObject)
-struct BSHandleRefObject;
+
 struct BSHandleRefObjectVtbl {
     void (*Destroy)(BSHandleRefObject* self);
     void (*DeleteThis)(BSHandleRefObject* self);
-};
-struct BSHandleRefObject {
-    const BSHandleRefObjectVtbl* vtable;
-    long refCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            vtable->DeleteThis(this);
-    }
 };
 
 // The reference's virtual function table, as far as this function uses it.  src: PDB 1.10.155
@@ -339,7 +330,7 @@ void FUN_140e03700(Actor* actor, BGSEquipIndex equipIndex, bool inCombatAttack)
         WeaponFiredEvent firedEvent;
         ReferencePointer firingActor;
         firingActor.m_pObject = actor;
-        _InterlockedIncrement(&actor->handleRefObject.refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&actor->handleRefObject.m_uiRefCount));
         FUN_14034e010(&firedEvent, &weapon, &firingActor, &projectiles);
         firingActor.Release();
         FUN_14034a9b0(&firedEvent);

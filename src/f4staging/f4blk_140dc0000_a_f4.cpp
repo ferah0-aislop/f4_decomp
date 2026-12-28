@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dca5c0
 namespace f4m_140dca5c0 {
@@ -302,16 +303,6 @@ struct NiMatrix3 {
     _mm_store_ps(rows[2], m.r[2]);
   }
 };
-struct BSHandleRefObject {
-  virtual void destroy();
-  virtual void deleteThis();
-  volatile long count;
-  void release() {
-    long refs = _InterlockedDecrement(&count);
-    if (!(refs & 0x3ff))
-      deleteThis();
-  }
-};
 struct Actor;
 struct RefMethods {
   void *beforeHeading[199];
@@ -330,17 +321,17 @@ struct RefPointer {
   RefPointer() : ptr(0) {}
   ~RefPointer() {
     if (ptr)
-      ptr->ref.release();
+      ptr->ref.DecRefCount();
   }
   void set(TESObjectREFR *other) {
     if (ptr == other)
       return;
     TESObjectREFR *old = ptr;
     if (other)
-      _InterlockedIncrement(&other->ref.count);
+      _InterlockedIncrement(reinterpret_cast<volatile long*>(&other->ref.m_uiRefCount));
     ptr = other;
     if (old)
-      old->ref.release();
+      old->ref.DecRefCount();
   }
 };
 struct PlayerCamera {

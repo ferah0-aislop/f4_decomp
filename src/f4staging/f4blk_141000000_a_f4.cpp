@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141000000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -7,6 +8,7 @@
 #include <float.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14100aa20
 namespace f4m_14100aa20 {
@@ -218,24 +220,6 @@ CombatCoverSearch::CombatCoverSearch(const CombatCoverSearchData& arSearchData)
 
 // @f4 0x14100ae70
 namespace f4m_14100ae70 {
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-    uint32_t unk0C;
-};
 
 
 // src: PC_PDB_2019 (class name)

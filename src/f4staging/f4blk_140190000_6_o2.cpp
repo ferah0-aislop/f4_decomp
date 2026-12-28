@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140190000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140196000
 namespace f4m_140196000 {
@@ -449,27 +451,6 @@ void* Unsigned___int64GrassTypeEntryAllocator::FUN_140196530(uint32_t count)
 
 // @f4 0x140196590
 namespace f4m_140196590 {
-// The engine's reference-counted base: a private stand-in.
-// src: PDB 1.10.155 (class name, member names)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-        {
-            DeleteThis();
-        }
-        return newRefCount;
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 
 

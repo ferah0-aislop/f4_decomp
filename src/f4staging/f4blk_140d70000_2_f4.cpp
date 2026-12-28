@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d72ae0
 namespace f4m_140d72ae0 {
@@ -216,20 +217,6 @@ public:
     static T& QInstance();
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long refCount;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {

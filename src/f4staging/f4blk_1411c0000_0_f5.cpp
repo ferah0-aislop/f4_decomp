@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1411c0000_0_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSHandleRefObject.h"
@@ -21,32 +22,6 @@ namespace f4m_1411c0b20 {
 // time (the shorter failed-attack setting once an attack from cover has failed) and ask the cover
 // context to start the attack; a context that refuses fails the behaviour thread.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if (uiCount == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 
 // src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)

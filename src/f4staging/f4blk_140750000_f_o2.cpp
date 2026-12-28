@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140750000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
@@ -10,6 +11,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x14075f010
 namespace f4m_14075f010 {
@@ -801,15 +803,6 @@ struct ArrayElementDeleter {
 
 
 
-// An object that counts its references.  src: RTTI (NiRefObject); layout src: reasoned (the count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // The obstacles of the references on one navmesh.  src: RTTI
 class BSNavmeshReferenceObstacleArray : public NiRefObject {

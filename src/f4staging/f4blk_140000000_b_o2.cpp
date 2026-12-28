@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140000000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -12,6 +13,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14000b000
 namespace f4m_14000b000 {
@@ -1146,17 +1148,10 @@ bool Target::FUN_14000bae0(Result& out)
 
 // @f4 0x14000bbb0
 namespace f4m_14000bbb0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-protected:
-    volatile uint32_t refCount;
-};
 
 class BSHandleRefObject : public NiRefObject {
 public:
-    uint32_t HandleIndex() const { return refCount >> 11; }
+    uint32_t HandleIndex() const { return m_uiRefCount >> 11; }
 };
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -1564,7 +1559,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

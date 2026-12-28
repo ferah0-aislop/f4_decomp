@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -771,23 +772,6 @@ Builder::Builder(Node* node, EntryList* entries)
 
 // @f4 0x1427d2db0
 namespace f4m_1427d2db0 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 
@@ -921,13 +905,6 @@ namespace f4m_1427d2f80 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 
 struct Object
 {
@@ -940,7 +917,7 @@ Object* FUN_1427d2f80(Object* apThis, unsigned int auiFlags)
 {
 	if (NiRefObject* p10 = apThis->p10)
 	{
-		if (_InterlockedDecrement(&p10->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p10->m_uiRefCount)) == 0)
 			p10->DeleteThis();
 	}
 	if (auiFlags & 1)

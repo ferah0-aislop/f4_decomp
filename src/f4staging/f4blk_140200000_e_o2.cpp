@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14020e120
 namespace f4m_14020e120 {
@@ -659,17 +660,6 @@ void FUN_14020eb00()
 
 // @f4 0x14020ecf0
 namespace f4m_14020ecf0 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() {
-    unsigned remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class NiTransform {
 public:
   __declspec(align(16)) float m_Rotate[3][4];
@@ -735,10 +725,10 @@ template <class T> class NiPointer {
 public:
   T *ptr;
   NiPointer() : ptr(0) {}
-  NiPointer(T& object) : ptr(&object) { _InterlockedIncrement(&object.refCount); }
+  NiPointer(T& object) : ptr(&object) { _InterlockedIncrement(reinterpret_cast<long*>(&object.m_uiRefCount)); }
   void ReleaseHeld() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   T *operator->() const { return ptr; }
   T &operator*() const { return *ptr; }
@@ -747,10 +737,10 @@ public:
     T *pold = ptr;
     if (pold != apObject) {
       if (apObject)
-        _InterlockedIncrement(&apObject->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&apObject->m_uiRefCount));
       ptr = apObject;
       if (pold)
-        pold->Release();
+        pold->DecRefCount();
     }
     return *this;
   }
@@ -774,7 +764,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     HandleEntry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != iIndex) {
+        (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != iIndex) {
       aHandle.value = 0;
       spSmartPointerOut = 0;
     }
@@ -901,7 +891,7 @@ void CommitMovingStackedItems(const ContextData& arContext, TESObjectREFR& arWor
       spline->Enable(true);
       if (!SplineUtils::UpdateSpline(&arContext, *spline))
         FUN_140207b10(arContext, spitem, true, false, true);
-      spline->Release();
+      spline->DecRefCount();
     }
   }
   DAT_1458e07c8.Clear();

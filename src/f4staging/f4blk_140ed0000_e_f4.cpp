@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ede140
 namespace f4m_140ede140 {
@@ -23,20 +24,6 @@ inline long AtomicDecrement(volatile long* v)
     return count;
 }
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((AtomicDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;     // 0x08
-};
 
 // TESObjectREFR : TESForm, BSHandleRefObject (+0x20), ...
 class Projectile : public TESForm, public BSHandleRefObject

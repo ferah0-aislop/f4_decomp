@@ -1153,14 +1153,6 @@ extern float DAT_145c08da0;
 extern float DAT_145c08da4;
 extern float DAT_145c08da8;
 
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	long DecRefCount() { long c = _InterlockedDecrement(&m_uiRefCount); if (c == 0) DeleteThis(); return c; }
-	volatile long m_uiRefCount;  // 08
-};
 
 class NiAVObject
 {

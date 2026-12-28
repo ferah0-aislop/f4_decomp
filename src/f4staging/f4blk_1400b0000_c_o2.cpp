@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1400b0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <new>
 #include <stdint.h>
@@ -7,6 +8,7 @@
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
+#include "NiRefObject.h"
 
 // @f4 0x1400bc140
 namespace f4m_1400bc140 {
@@ -845,13 +847,6 @@ ExtraMultiBound::ExtraMultiBound() : BSExtraData(0x5e), m18(0) {}
 
 // @f4 0x1400bc880
 namespace f4m_1400bc880 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	void** pVtable;
@@ -866,7 +861,7 @@ void FUN_1400bc880(Object* apThis)
 	apThis->pVtable = DAT_142c53650;
 	if (NiRefObject* p18 = apThis->p18)
 	{
-		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p18->m_uiRefCount)) == 0)
 			p18->DeleteThis();
 	}
 	apThis->pVtable = DAT_142c4bdf0;
@@ -893,13 +888,6 @@ ExtraRoom::ExtraRoom() : BSExtraData(0x75), m18(0) {}
 
 // @f4 0x1400bc920
 namespace f4m_1400bc920 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	void** pVtable;
@@ -914,7 +902,7 @@ void FUN_1400bc920(Object* apThis)
 	apThis->pVtable = DAT_142c53690;
 	if (NiRefObject* p18 = apThis->p18)
 	{
-		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p18->m_uiRefCount)) == 0)
 			p18->DeleteThis();
 	}
 	apThis->pVtable = DAT_142c4bdf0;

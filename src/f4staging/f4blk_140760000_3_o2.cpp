@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140760000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x140763050
 namespace f4m_140763050 {
@@ -331,16 +333,6 @@ unsigned int FUN_1407632a0(Object* apThis, Arg1* apArg1)
 
 // @f4 0x140763310
 namespace f4m_140763310 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSNavmeshObstacleData : public NiRefObject {
@@ -370,16 +362,6 @@ uint32_t BSNavmeshObstacleDataNiPtrArrayScrap::Add(const NiPointer<BSNavmeshObst
 
 // @f4 0x140763380
 namespace f4m_140763380 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSNavmeshObstacleData : public NiRefObject {

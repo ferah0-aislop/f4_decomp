@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x1401ed020
 namespace f4m_1401ed020 {
@@ -58,20 +59,6 @@ void FUN_1401ed030(void*, void* block)
 
 // @f4 0x1401ed100
 namespace f4m_1401ed100 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-
-    long DecRefCount()
-    {
-        long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0)
-            DeleteThis();
-        return remaining;
-    }
-};
 
 
 class BSFixedString;

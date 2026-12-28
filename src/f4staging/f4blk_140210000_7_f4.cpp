@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140217720
 namespace f4m_140217720 {
@@ -228,20 +229,6 @@ public:
     virtual void vfunc046(bhkWorld* world);
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if ((newRefCount & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned refCount;
-};
 
 class BSPointerHandle {
 public:

@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14089a000
 namespace f4m_14089a000 {
@@ -21,17 +22,6 @@ public:
 class BSFixedString;
 
 class HandleManager;
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  long refCount;
-  void Release() throw() {
-    unsigned remaining = _InterlockedDecrement(&refCount);
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 
 template <class T> class NiPointer {
 public:
@@ -42,16 +32,16 @@ public:
 
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) throw() {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };
@@ -99,7 +89,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -257,17 +247,6 @@ namespace f4m_14089a190 {
 class HandleManager;
 class TESObjectWEAP;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 class BGSEquipIndex;
 

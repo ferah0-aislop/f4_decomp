@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 class ScrapHeap
 {
@@ -198,20 +199,7 @@ struct MemoryContextScope
 };
 
 // the handle of a TESObjectREFR: BSHandleRefObject at +0x20
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long iRefCount;
-};
 
 class TESObjectREFR
 {

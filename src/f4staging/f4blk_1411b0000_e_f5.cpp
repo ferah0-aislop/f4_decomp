@@ -1,12 +1,15 @@
 // src/f4staging/f4blk_1411b0000_e_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411be920
 namespace f4m_1411be920 {
@@ -20,17 +23,6 @@ public:
   CombatRange() : fMinRange(0.0f), fMaxRange(0.0f) {}
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-  void IncRefCount() { _InterlockedIncrement(&refCount); }
-  void DecRefCount() {
-    if (!_InterlockedDecrement(&refCount))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *ptr;
@@ -45,7 +37,7 @@ public:
   }
   ~NiPointer() {
     if (ptr) {
-      if (!_InterlockedDecrement(&ptr->refCount))
+      if (!_InterlockedDecrement(reinterpret_cast<volatile long*>(&ptr->m_uiRefCount)))
         ptr->DeleteThis();
     }
   }
@@ -62,16 +54,6 @@ public:
   }
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer;
@@ -83,16 +65,16 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };
@@ -124,7 +106,7 @@ public:
       out.Set(static_cast<T *>(entry.object));
       if (!out.ptr || !(entry.state & 0x4000000) ||
           (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -490,37 +472,7 @@ namespace f4m_1411bee00 {
 // ready the path is restarted as well, and on the check timer the rush is stopped when the
 // attacker has come inside its optimal range of the target's last suspected location.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    unsigned int m_uiRefCount;
-};
-
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 
 // src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)

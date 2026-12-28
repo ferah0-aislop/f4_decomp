@@ -22,16 +22,6 @@ class TESIdleForm;
 class BGSSoundOutput;
 
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-    void DecRef() {
-        unsigned count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff)) DeleteThis();
-    }
-};
 class TESForm {
 public:
     struct Methods {
@@ -76,16 +66,16 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->DecRef();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->DecRef();
+        old->DecRefCount();
     }
   }
 };
@@ -116,7 +106,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -789,22 +779,6 @@ int FUN_140590990(GroupRequest* request, uint32_t handle)
 // @f4 0x140590f40
 namespace f4m_140590f40 {
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 
 class Actor;

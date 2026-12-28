@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cd0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -8,6 +9,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141cd5100
 namespace f4m_141cd5100 {
@@ -300,16 +302,6 @@ void Handler_141cd54e0::Dispatch(void* a2, void* a3) {
 
 // @f4 0x141cd5620
 namespace f4m_141cd5620 {
-// Reference-counted base of the engine's shared objects.  src: Gamebryo naming
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    volatile long refCount;
-};
 
 // Counted pointer.  src: Gamebryo naming
 template <class T>
@@ -360,13 +352,6 @@ BSSegmentDataStorage::BSSegmentDataStorage(NiRefObject* data) : NiExtraData(DAT_
 
 // @f4 0x141cd5670
 namespace f4m_141cd5670 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	void** pVtable;
@@ -381,7 +366,7 @@ void FUN_141cd5670(Object* apThis)
 	apThis->pVtable = DAT_142e31708;
 	if (NiRefObject* p18 = apThis->p18)
 	{
-		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p18->m_uiRefCount)) == 0)
 			p18->DeleteThis();
 	}
 	FUN_141b96670(apThis);
@@ -393,13 +378,6 @@ namespace f4m_141cd56b0 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 
 struct Object
 {
@@ -415,7 +393,7 @@ Object* FUN_141cd56b0(Object* apThis, unsigned int auiFlags)
 	apThis->pVtable = DAT_142e31708;
 	if (NiRefObject* p18 = apThis->p18)
 	{
-		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p18->m_uiRefCount)) == 0)
 			p18->DeleteThis();
 	}
 	FUN_141b96670(apThis);
@@ -870,14 +848,6 @@ extern BSReadWriteLock DAT_14609a038;
 void FUN_141b109b0(BSReadWriteLock* lock);
 void FUN_141b10c00(BSReadWriteLock* lock);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;
-};
 
 
 class NiAVObject : public NiRefObject
@@ -913,11 +883,11 @@ void BSParticleSystemManager::DetachChild(NiAVObject* pkChild, NiPointer<NiAVObj
     {
         NiAVObject* retained = newObject;
         if (newObject)
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&newObject->m_uiRefCount));
         aspAVObject.m_pObject = retained;
         if (oldObject)
         {
-            long count0 = _InterlockedDecrement(&oldObject->refCount);
+            long count0 = _InterlockedDecrement(reinterpret_cast<volatile long*>(&oldObject->m_uiRefCount));
             if (count0 == 0)
                 oldObject->DeleteThis();
         }
@@ -926,7 +896,7 @@ void BSParticleSystemManager::DetachChild(NiAVObject* pkChild, NiPointer<NiAVObj
     NiAVObject* local = spChild.m_pObject;
     if (local)
     {
-        if (_InterlockedDecrement(&local->refCount) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&local->m_uiRefCount)) == 0)
             local->DeleteThis();
     }
 
@@ -971,20 +941,6 @@ uint64_t FUN_141cd5cf0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141cd5d30
 namespace f4m_141cd5d30 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {
 };

@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x1400b7040
 namespace f4m_1400b7040 {
@@ -825,23 +826,7 @@ ExtraLight1400b7c20* ExtraLight1400b7c20::FUN_1400b7c20(const LightData1400b7c20
 // @f4 0x1400b7c80
 namespace f4m_1400b7c80 {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // src: RTTI (??_7ExtraLight@@6B@ at DAT_142c53170 and ??_7BSExtraData@@6B@ at DAT_142c4bdf0, the vtables of

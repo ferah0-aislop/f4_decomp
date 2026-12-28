@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1407e0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1407e0160
 namespace f4m_1407e0160 {
@@ -193,17 +195,6 @@ bool FUN_1407e01e0(Object* object)
 
 // @f4 0x1407e0260
 namespace f4m_1407e0260 {
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long m_uiRefCount;
-  void DecRefCount() {
-    uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-};
 
 
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -497,21 +488,6 @@ extern void *FUN_141b0efd0(MemoryManager *self, unsigned __int64 aSize,
                            unsigned auiAlignment,
                            bool abAlignmentRequired) throw();
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() throw() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-  }
-  void DecRefCount() throw() {
-    unsigned newRefCount =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-  unsigned m_uiRefCount;
-};
 
 
 class NiCloningProcess;

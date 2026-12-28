@@ -7,19 +7,10 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410a5040
 namespace f4m_1410a5040 {
-// Reference-counted object behind a pointer handle: the low 10 bits of the count are the references.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class ActorValueInfo;
 

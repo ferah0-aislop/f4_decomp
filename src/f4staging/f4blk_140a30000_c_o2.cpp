@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140a3c150
 namespace f4m_140a3c150 {
@@ -236,21 +237,6 @@ uint32_t FUN_140a3ca00(SlotSixObject* object)
 // @f4 0x140a3cd00
 namespace f4m_140a3cd00 {
 
-// The counted part of an object that handles can refer to; the low ten bits of the count are the holders.
-class BSHandleRefObject {
-public:
-    virtual void Unk00() throw();
-    virtual void DeleteThis() throw();
-
-    void DecRef() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 // src: RTTI
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -279,7 +265,7 @@ struct ResolvedReference {
     ~ResolvedReference() throw()
     {
         if (reference) {
-            reference->DecRef();
+            reference->DecRefCount();
         }
     }
 

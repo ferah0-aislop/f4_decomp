@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140fe0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fe6220
 namespace f4m_140fe6220 {
@@ -292,25 +295,7 @@ bool VATS::CalculateProbableKillShot(Actor* apTarget)
 
 // @f4 0x140fe6aa0
 namespace f4m_140fe6aa0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;
-};
-
-// Reference count in the low ten bits, handle state above them.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Projectile : public TESForm, public BSHandleRefObject
 {

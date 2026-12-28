@@ -3,29 +3,13 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1412ec5b0
 namespace f4m_1412ec5b0 {
 class HandleManager;
 class TESObjectREFR;
 
-// src: RTTI (BSHandleRefObject: the reference count of a form; the low 10 bits hold the references)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    uint32_t QHandleEntryIndex() const { return (uint32_t)uiRefCount >> 11; }
-
-    long uiRefCount;  // 08
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes; AsReference in virtual slots 0x32 and 0x33)
 class TESForm

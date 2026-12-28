@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e73370
 namespace f4m_140e73370 {
@@ -1082,7 +1083,6 @@ struct Event;
 struct BGSActorCellEvent;
 
 
-class BSHandleRefObject : public BSIntrusiveRefCounted {};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();

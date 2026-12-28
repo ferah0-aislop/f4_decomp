@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141bb0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "NiObject.h"
 #include <intrin.h>
@@ -144,14 +145,6 @@ ParticleGeometry* ParticleGeometry::FUN_141bb7200()
 namespace f4m_141bb72b0 {
 // Smart pointer assignment from a raw pointer: takes a reference to the new object and releases the old one.
 
-class NiRefObject  // src: RTTI
-{
-public:
-	virtual void Unk00();
-	virtual void DeleteThis();
-
-	long refCount;  // 08
-};
 
 struct NiRefPointer
 {
@@ -165,9 +158,9 @@ NiRefPointer& NiRefPointer::FUN_141bb72b0(NiRefObject* a_object)
 	NiRefObject* old = object;
 	if (old != a_object) {
 		if (a_object)
-			_InterlockedIncrement(&a_object->refCount);
+			_InterlockedIncrement(reinterpret_cast<long*>(&a_object->m_uiRefCount));
 		object = a_object;
-		if (old && _InterlockedDecrement(&old->refCount) == 0)
+		if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0)
 			old->DeleteThis();
 	}
 	return *this;

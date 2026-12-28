@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1407e0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1407e4030
 namespace f4m_1407e4030 {
@@ -203,14 +205,6 @@ namespace f4m_1407e43f0 {
 // Destroys a holder of one counted reference (releasing it) and, when bit 0 of the flags is set, frees the holder to
 // the game heap; returns the holder.
 
-class NiRefObject  // src: RTTI
-{
-public:
-	virtual void Unk00();
-	virtual void DeleteThis();
-
-	long refCount;  // 08
-};
 
 struct MemoryManager
 {
@@ -231,7 +225,7 @@ struct RefHolder
 RefHolder* RefHolder::FUN_1407e43f0(uint32_t a_flags)
 {
 	NiRefObject* held = object;
-	if (held && _InterlockedDecrement(&held->refCount) == 0)
+	if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->m_uiRefCount)) == 0)
 		held->DeleteThis();
 	if (a_flags & 1) {
 		if (DAT_1438cce00 != 2)
@@ -601,16 +595,6 @@ void* FUN_1407e4880(void* apArg1, unsigned char apArg2)
 namespace f4m_1407e4930 {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
 
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiAVObject : public NiRefObject {
@@ -639,16 +623,6 @@ uint32_t NiAVObjectNiPtrArray::FUN_1407e4930(const NiPointer<NiAVObject>& item)
 
 // @f4 0x1407e49a0
 namespace f4m_1407e49a0 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class TESWaterDisplacement : public NiRefObject {
@@ -677,16 +651,6 @@ uint32_t TESWaterDisplacementNiPtrArray::Add(const NiPointer<TESWaterDisplacemen
 
 // @f4 0x1407e4a10
 namespace f4m_1407e4a10 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class TESWaterNormals : public NiRefObject {
@@ -715,16 +679,6 @@ uint32_t TESWaterNormalsNiPtrArray::Add(const NiPointer<TESWaterNormals>& item)
 
 // @f4 0x1407e4a80
 namespace f4m_1407e4a80 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class TESWaterReflections : public NiRefObject {

@@ -7,6 +7,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f172f0
 namespace f4m_140f172f0 {
@@ -22,15 +23,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   }
   float lengthSquared() const { return x * x + y * y + z * z; }
 };
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  volatile long references;
-  void release() throw() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 struct TESObjectREFR : TESForm, BSHandleRefObject {
   char referenceState[0x90];
   NiPoint3A angle, position;
@@ -40,11 +32,11 @@ struct ActorPtr {
   Actor *ptr;
   ActorPtr(Actor *actor) : ptr(actor) {
     if (ptr)
-      _InterlockedIncrement(&ptr->references);
+      _InterlockedIncrement(reinterpret_cast<volatile long*>(&ptr->m_uiRefCount));
   }
   ~ActorPtr() throw() {
     if (ptr)
-      ptr->release();
+      ptr->DecRefCount();
   }
 
 private:
@@ -124,7 +116,7 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float a
           slot->ptr = current;
         }
       }
-      current->release();
+      current->DecRefCount();
     }
   }
   Actor* player = DAT_145aa4388;
@@ -156,15 +148,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     }
     float lengthSquared() const { return x * x + y * y + z * z; }
 };
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    volatile long references;
-    void release() throw() {
-        if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 struct TESObjectREFR : TESForm, BSHandleRefObject {
     char referenceState[0x90];
     NiPoint3A angle, position;
@@ -174,19 +157,19 @@ template <class T> class NiPointer {
 public:
   T *ptr;
   NiPointer() : ptr(0) {}
-  explicit NiPointer(T *object) : ptr(object) { if (ptr) _InterlockedIncrement(&ptr->references); }
+  explicit NiPointer(T *object) : ptr(object) { if (ptr) _InterlockedIncrement(reinterpret_cast<volatile long*>(&ptr->m_uiRefCount)); }
   ~NiPointer() {
     if (ptr)
-      ptr->release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->references);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->release();
+        old->DecRefCount();
     }
   }
 };
@@ -218,7 +201,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->references) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }

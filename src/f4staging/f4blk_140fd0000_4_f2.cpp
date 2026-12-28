@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fd4e00
 namespace f4m_140fd4e00 {
@@ -22,18 +23,6 @@ struct RefHandle
     unsigned int iBits;
 };
 
-struct BSHandleRefObject  // src: PDB 1.10.155
-{
-    virtual void slot0();
-    virtual void DeleteThis();  // src: PDB 1.10.155
-    unsigned int m_uiRefCount;  // src: PDB 1.10.155
-
-    void DecRefHandle()  // src: F4SE
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 struct TESObjectREFR : TESForm, BSHandleRefObject  // src: PDB 1.10.155
@@ -166,7 +155,7 @@ void Projectile::FUN_140fd4e00(TESObjectREFR *apTargetRef, const NiPoint3 *arHit
                 }
 
                 if (m_pObject != nullptr)
-                    m_pObject->DecRefHandle();
+                    m_pObject->DecRefCount();
         }
     }
 

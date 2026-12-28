@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409c60c0
 namespace f4m_1409c60c0 {
@@ -33,19 +34,6 @@ public:
     Handle m_handle;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 struct BSHandleEntry
 {
@@ -290,16 +278,6 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::QueuedSync()
 namespace f4m_1409c61e0 {
 extern __declspec(thread) bool DAT_146a8d539;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long uiRefCount;
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 class CFilter {
@@ -321,7 +299,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char refData[0xd0];
     ExtraDataList* extraList;
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<volatile long*>(&this->m_uiRefCount)); }
 };
 
 class Actor : public TESObjectREFR {
@@ -363,7 +341,7 @@ public:
             HandleEntry& entry = DAT_1438cd030[index];
             spSmartPointerOut.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
-                (static_cast<unsigned>(spSmartPointerOut.get()->uiRefCount) >> 11) != index) {
+                (static_cast<unsigned>(spSmartPointerOut.get()->m_uiRefCount) >> 11) != index) {
                 aHandle.uiHandle = 0;
                 spSmartPointerOut.Set(0);
             }

@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fcab40
 namespace f4m_140fcab40 {
@@ -61,7 +62,6 @@ public:
   char modelAndComponents[0xc0 - 0x20];
   BGSProjectileData Data;
 };
-class BSHandleRefObject : public NiRefObject {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   virtual void Predestroy();

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140858a00
 namespace f4m_140858a00 {
@@ -13,19 +14,6 @@ inline long AtomicDecrement(volatile long* v)
     return count;
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    void DecRefCount()
-    {
-        if (AtomicDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;     // 0x08
-};
 
 
 class CombatBehaviorAnimate

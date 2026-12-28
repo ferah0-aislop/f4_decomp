@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e2bb90
 namespace f4m_140e2bb90 {
@@ -177,23 +178,6 @@ public:
     Handle kHandle;
 };
 
-// NiRefObject's reference count with the handle bits above it: the object is deleted when the low ten bits reach zero.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class TESForm
 {

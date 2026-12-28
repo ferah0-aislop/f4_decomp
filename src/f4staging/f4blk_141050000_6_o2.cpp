@@ -969,14 +969,6 @@ unsigned int FUN_141056f00(const CombatMagicCasterDisarm*)
 // @f4 0x141056f10
 namespace f4m_141056f10 {
 class HandleManager;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() throw() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *ptr;
@@ -984,7 +976,7 @@ public:
 
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) throw() {
     if (ptr != value) {
@@ -993,7 +985,7 @@ public:
         value->IncRefCount();
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };

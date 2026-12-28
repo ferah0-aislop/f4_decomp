@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14102e560
 namespace f4m_14102e560 {
@@ -59,21 +60,6 @@ void FUN_14102ef00(void* a_object, void* a_target, void* a_extra, int a_code)
 // @f4 0x14102ef20
 namespace f4m_14102ef20 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -314,7 +300,7 @@ inline void SaveRef(BGSSaveGameBuffer* buffer, const ObjectRefHandle& handle)
     RefPointer ref = LookupRef(handle);
     buffer->SaveFormID(ref.m_pointer, 0);
     if (ref.m_pointer)
-        ref.m_pointer->DecRefHandle();
+        ref.m_pointer->DecRefCount();
 }
 
 // src: PC_PDB_2019 (CombatSearchDoor)
@@ -383,7 +369,7 @@ public:
         ActorPointer actor = LookupActor(handle);
         buffer->SaveFormID(actor.m_pointer, 0);
         if (actor.m_pointer)
-            actor.m_pointer->DecRefHandle();
+            actor.m_pointer->DecRefCount();
     }
 
     uint32_t uiGroupID;                                         // 00

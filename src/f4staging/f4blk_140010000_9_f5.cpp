@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140019a80
 namespace f4m_140019a80 {
@@ -15,7 +16,6 @@ namespace f4m_140019a80 {
 // is why handles passed by value travel through a pointer here.
 
 class Actor;
-class BSHandleRefObject;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -30,21 +30,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    uint32_t QHandleIndex() const { return static_cast<uint32_t>(refCount) >> 11; }
-
-    long refCount;
-};
 
 class TESFormBase {
 public:
@@ -117,7 +102,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleEntry& entry = DAT_1438cd030[index];
         smartPointer = static_cast<T*>(entry.object);
         uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index) {
+        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleEntryIndex() != index) {
             handle.handle = 0;
             smartPointer = 0;
         }

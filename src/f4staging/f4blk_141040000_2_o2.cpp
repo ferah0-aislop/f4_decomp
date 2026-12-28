@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141042080
 namespace f4m_141042080 {
@@ -25,17 +26,6 @@ public:
 
 class HandleManager;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    long refCount;
-    void Release() throw() {
-        unsigned remaining = _InterlockedDecrement(&refCount);
-        if (!(remaining & 0x3ff))
-            DeleteThis();
-    }
-};
 
 
 class TBO_InstanceData {
@@ -175,7 +165,7 @@ bool CombatInventory::AddArmor(const BGSObjectInstanceT<TESObjectARMO> &arArmor)
         }
     }
     if (pheld)
-        pheld->Release();
+        pheld->DecRefCount();
     return bresult;
 }
 }   // namespace f4m_141042080

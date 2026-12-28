@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <string.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1408b0210
 namespace f4m_1408b0210 {
@@ -226,15 +227,6 @@ bool BSNavmeshRaycast::FUN_1408b0210(FindMatchingEdgeFunctorUseHandles& matchEdg
 
 // @f4 0x1408b0690
 namespace f4m_1408b0690 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct Actor {
   char form[0x20];
@@ -310,7 +302,7 @@ struct ProximityVisitor {
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
     return Continue;
   }
 };
@@ -354,15 +346,6 @@ void FUN_1408b0690(HandleList &list, const ProximityVisitor &visit,
 
 // @f4 0x1408b08a0
 namespace f4m_1408b08a0 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct Actor {
   char form[0x20];
@@ -438,7 +421,7 @@ template <unsigned RequestSize> struct ProximityVisitor {
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
     return Continue;
   }
 };

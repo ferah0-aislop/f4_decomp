@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140db0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -163,31 +164,7 @@ class Actor;
 class SpellItem;
 class TESBoundObject;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_refCount;
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_refCount);
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3FF) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 
 // Opaque sub-object at offset 0x48 of a reference.

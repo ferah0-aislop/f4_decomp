@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x141014000
 namespace f4m_141014000 {
@@ -528,15 +529,6 @@ void AllocateSufficient(BSTTupleBhkCollisionQueryResultHandleFloatArray& array, 
 
 // @f4 0x141014730
 namespace f4m_141014730 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct Actor {
   char form[0x20];
@@ -612,7 +604,7 @@ struct ProximityVisitor {
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
     return Continue;
   }
 };
@@ -656,15 +648,6 @@ void FUN_141014730(HandleList &list, const ProximityVisitor &visit,
 
 // @f4 0x141014940
 namespace f4m_141014940 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct Actor {
   char form[0x20];
@@ -740,7 +723,7 @@ template <unsigned RequestSize> struct ProximityVisitor {
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
     return Continue;
   }
 };

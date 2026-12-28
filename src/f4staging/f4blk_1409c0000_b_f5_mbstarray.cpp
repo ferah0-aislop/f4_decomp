@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409cbfb0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -31,20 +32,13 @@ struct ActorValueOwner {
   virtual void RestoreActorValue(const ActorValueInfo &, float);
   virtual void SetActorValue(const ActorValueInfo &, float);
 };
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 template <class T> class NiPointer {
 public:
   NiPointer() throw() : m_pObject(0) {}
   ~NiPointer() throw() {
     if (m_pObject)
-      m_pObject->Release();
+      m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
     if (m_pObject != apObject) {
@@ -53,7 +47,7 @@ public:
         apObject->IncRefCount();
       m_pObject = apObject;
       if (pOld)
-        pOld->Release();
+        pOld->DecRefCount();
     }
     return *this;
   }

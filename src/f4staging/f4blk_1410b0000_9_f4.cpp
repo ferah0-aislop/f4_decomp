@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410b9200
 namespace f4m_1410b9200 {
@@ -56,17 +57,6 @@ public:
     NiPoint3A operator-(const NiPoint3A& pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
 };
 
-// src: PDB 1.10.155 (DecRefCount): the low ten bits of the count word are the references, which the game's own copy
-// of DecRefCount (0x14000aa20) tests
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 
 // src: PDB 1.10.155 (member, GetPtr, operator->)

@@ -3,12 +3,15 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410b0570
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -132,22 +135,6 @@ private:
     unsigned char formType;
 };
 
-// src: modding community
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 // src: PC_PDB_2019 0x1410b0570
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -301,16 +288,6 @@ public:
                            float& pitch, NiPoint3* aimPoint, float headingLimit, float pitchLimit);
 };
 
-// src: modding community
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-private:
-    unsigned int refCount;
-};
 
 // src: modding community
 struct AttackData

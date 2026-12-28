@@ -28,6 +28,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -84,20 +85,6 @@ enum ACTOR_STANCE
     STANCE_COVER_HIGH = 5
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low ten bits
-// of the count are the references, the bits from eleven up the object's handle entry; a private stand-in because the
-// shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 
 // src: PDB 1.10.155 (members, IncRef and DecRef)

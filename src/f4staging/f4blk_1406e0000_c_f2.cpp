@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406ecdc0
 namespace f4m_1406ecdc0 {
@@ -15,14 +16,6 @@ class AIProcess;
 class TESObjectREFR;
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:

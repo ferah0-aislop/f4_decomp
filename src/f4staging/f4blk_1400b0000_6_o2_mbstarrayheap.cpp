@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1400b6710
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -17,23 +19,7 @@ namespace f4m_1400b6710 {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
 // The heap allocator's two accessors, which BSTArray.h declares, with the bodies of the game's own copies
-// (0x140011fe0, 0x1400248d0); the game's code inlines them.// src: PDB 1.10.155 (members, virtual slots 0 and 1, DecRefCount); the decremented count in a named local
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-protected:
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (a reference-counted object; its own members are not used here)
 class NiAVObject : public NiRefObject

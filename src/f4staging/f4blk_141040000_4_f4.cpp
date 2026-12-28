@@ -66,13 +66,6 @@ public:
     char formAndComponents[0x180];
     struct RaceData { char movementSettings[0x58]; unsigned uiFlags2; } Data;
 };
-class BSHandleRefObject : public NiRefObject {
-public:
-    void Release() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(count & 0x3ff)) DeleteThis();
-    }
-};
 class Actor : public TESForm, public BSHandleRefObject {
 public:
     char referenceData[0xd0];
@@ -99,11 +92,11 @@ public:
         if (old != value) {
             if (value) value->IncRefCount();
             ptr = value;
-            if (old) old->Release();
+            if (old) old->DecRefCount();
         }
     }
     NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->Release(); }
+    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
 };
 struct HandleEntry { unsigned bits; BSHandleRefObject* object; };
 extern HandleEntry DAT_1438cd030[];

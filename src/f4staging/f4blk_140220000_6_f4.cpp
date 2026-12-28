@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140226040
 namespace f4m_140226040 {
@@ -832,23 +833,6 @@ public:
     Handle m_handle;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {

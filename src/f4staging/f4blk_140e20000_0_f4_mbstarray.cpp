@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e20000_0_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
@@ -9,27 +10,13 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
 
 // @f4 0x140e20060
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_140e20060 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&uiRefCount);
-        if (lCount == 0)
-            DeleteSelf();
-        return lCount;
-    }
-    long uiRefCount;
-};
 
 
 struct BSIntrusiveRefCounted

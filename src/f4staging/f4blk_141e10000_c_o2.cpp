@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141e10000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141e1c190
 namespace f4m_141e1c190 {
@@ -419,13 +421,6 @@ namespace f4m_141e1c6c0 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 
 struct Object
 {
@@ -438,7 +433,7 @@ Object* FUN_141e1c6c0(Object* apThis, unsigned int auiFlags)
 {
 	if (NiRefObject* p70 = apThis->p70)
 	{
-		if (_InterlockedDecrement(&p70->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p70->m_uiRefCount)) == 0)
 			p70->DeleteThis();
 	}
 	if (auiFlags & 1)
@@ -510,23 +505,6 @@ uint32_t AppendAlignedEntryOfSize80(uint8_t* fields) {
 
 // @f4 0x141e1c830
 namespace f4m_141e1c830 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 
@@ -667,25 +645,6 @@ void ItemArray141e1c910::FUN_141e1c910(uint32_t destIndex, uint32_t srcIndex, ui
 
 // @f4 0x141e1c940
 namespace f4m_141e1c940 {
-// The base of intrusively reference-counted scene objects.  src: modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (IsZero(count)) {
-            DeleteThis();
-        }
-    }
-
-    // Whether a reference count has run out.
-    static bool IsZero(const long& count) { return count == 0; }
-
-    volatile long refCount;
-};
 
 // A counted reference to a scene object.  src: modding community
 

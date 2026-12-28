@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ff01f0
 namespace f4m_140ff01f0 {
@@ -340,22 +341,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits count them)
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;              // 08
-};
 
 // src: PC_PDB_2019
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -530,7 +515,7 @@ void CombatAimController::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     HandlePointer<TESObjectREFR> sptarget = LookupHandle(hTarget);
     apSaveGameBuffer->SaveFormID(sptarget.m_pointer, 0);
     if (sptarget.m_pointer)
-        sptarget.m_pointer->DecRefHandle();
+        sptarget.m_pointer->DecRefCount();
     apSaveGameBuffer->SaveDataEndian(&ePriority, 4, 4, 0);
     apSaveGameBuffer->SaveDataEndian(&eCurrentPriority, 4, 4, 0);
     apSaveGameBuffer->Write(uiOwnerID);

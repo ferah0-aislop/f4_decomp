@@ -5,26 +5,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140aeb7f0
 namespace f4m_140aeb7f0 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 
@@ -88,22 +72,6 @@ template BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator>::~B
 
 // @f4 0x140aebf50
 namespace f4m_140aebf50 {
-// The engine's reference-counted base: a vtable, then the count (layout inferred from how this function uses it).
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-		if (uiNewRefCount == 0) {
-			DeleteThis();
-		}
-	}
-
-	uint32_t m_uiRefCount;
-};
 
 // A smart pointer that drops its reference when it goes away (layout inferred from how this function uses it).
 

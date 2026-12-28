@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411da220
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -91,14 +92,6 @@ public:
   }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRef() {
-    long count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 struct OBJ_REFR {
@@ -124,7 +117,7 @@ public:
         obj->IncRefCount();
       pObject = obj;
       if (old)
-        old->DecRef();
+        old->DecRefCount();
     }
     return *this;
   }
@@ -138,7 +131,7 @@ public:
   }
   ~NiPointer() {
     if (pObject)
-      pObject->DecRef();
+      pObject->DecRefCount();
   }
 };
 struct HandleEntry {

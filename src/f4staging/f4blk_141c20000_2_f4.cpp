@@ -1,32 +1,16 @@
 // src/f4staging/f4blk_141c20000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c22280
 namespace f4m_141c22280 {
 // src: PC_PDB_2019 0x141c22280 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
-// as CommonLibF4 NiRefObject.h spells it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 
 // src: PDB 1.10.155 (base, GetSequenceData and its parameters)

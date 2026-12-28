@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140bf28f0
 namespace f4m_140bf28f0 {
@@ -65,18 +66,6 @@ public:
 }
 using Scaleform::GFx::Value;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    unsigned int uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleIndex() const { return uiRefCount >> 11; }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     bool IsSpline() const;
@@ -137,7 +126,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            spSmartPointerOut->QHandleIndex() != iIndex) {
+            spSmartPointerOut->QHandleEntryIndex() != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = 0;
         }

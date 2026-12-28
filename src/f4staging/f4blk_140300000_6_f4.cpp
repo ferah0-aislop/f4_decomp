@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403060d0
 namespace f4m_1403060d0 {
@@ -37,17 +38,6 @@ struct ReferenceOps {
     bool (*SetDialogueWithPlayer)(TESObjectREFR*, bool, bool, TESTopicInfo*);
     void (*dialogueOperations[14])();
     void (*StopCurrentDialogue)(TESObjectREFR*, bool);
-};
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff))
-            DeleteThis();
-    }
 };
 class TESObjectREFR {
 public:

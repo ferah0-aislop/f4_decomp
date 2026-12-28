@@ -66,10 +66,6 @@ extern __declspec(thread) unsigned DAT_146a8caec;
 extern __declspec(thread) float DAT_146a8caf0, DAT_146a8caf4, DAT_146a8caf8,
     DAT_146a8cafc;
 
-struct NiRefObject {
-  void *vtable;
-  unsigned referenceCount;
-};
 
 struct NiTimeController : NiRefObject {
   enum Cycle { Loop, Reverse, Clamp };

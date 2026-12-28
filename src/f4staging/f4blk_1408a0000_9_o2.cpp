@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1408a0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1408a9010
 namespace f4m_1408a9010 {
@@ -1026,22 +1028,6 @@ void FUN_1408a9bb0(void* storage, uint32_t first, uint32_t count)
 
 // @f4 0x1408a9c10
 namespace f4m_1408a9c10 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class CombatArea : public NiRefObject {
@@ -1081,22 +1067,6 @@ void NiPointerCombatAreaArray::Remove(uint32_t index, uint32_t count)
 
 // @f4 0x1408a9cf0
 namespace f4m_1408a9cf0 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class CombatObject : public NiRefObject {

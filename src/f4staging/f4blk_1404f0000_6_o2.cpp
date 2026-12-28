@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1404f6250
 namespace f4m_1404f6250 {
@@ -222,20 +223,6 @@ struct ActorHandle {
     uint32_t m_handle;                  // 00
 };
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -293,7 +280,7 @@ bool Cmd_DisableAllActors_Execute(const SCRIPT_PARAMETER* paramInfo, const char*
                     FUN_1404e4420(actor, false);
                     locals->m_flags |= 1;
                 }
-                actor->m_handleRefObject.DecRefHandle();
+                actor->m_handleRefObject.DecRefCount();
             }
         }
     }

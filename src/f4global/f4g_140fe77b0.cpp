@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 
 class TESObjectWEAP;
@@ -41,12 +42,6 @@ public:
     uint32_t uiIndex;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    uint32_t uiRefCount;  // +08
-};
 
 template <class Event>
 class BSTEventSink

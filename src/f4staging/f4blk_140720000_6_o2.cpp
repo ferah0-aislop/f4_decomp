@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140726010
 namespace f4m_140726010 {
@@ -1607,22 +1608,6 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& pointer);
 };
 
-// src: symbol map (BSHandleRefObject)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits count them)
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 class BaseFormComponent
 {
@@ -1734,7 +1719,7 @@ bool PackageLocation::GetIsValidLocation(TESForm* apForm) const
                 result = apForm == spref.m_pObject;
                 TESObjectREFR* ref = spref.m_pObject;
                 if (ref)
-                    ref->handleRefObject.DecRefHandle();
+                    ref->handleRefObject.DecRefCount();
             }
             break;
         case 4: {

@@ -7,6 +7,7 @@
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x141d660b0
 namespace f4m_141d660b0 {
@@ -478,10 +479,7 @@ namespace f4m_141d66a40 {
 // of referenced NiExtraData children and copy-assigns each supplied element
 // with the engine's refcounting store.
 // NiExtraData-like referenced object: refcount at +8 (src: FUN_141b41d70).
-struct NiRefObject {
-    void* vftable;
-    uint32_t refCount;
-};
+
 
 extern "C" {
 extern char DAT_146542ba8;                 // src: data reference at +0x18

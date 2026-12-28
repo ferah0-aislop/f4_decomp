@@ -10,6 +10,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403b95f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -22,17 +23,6 @@ class TESObjectCELL;
 class Actor;
 class BSFadeNode;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        unsigned int uiCount = static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if ((uiCount & 0x3FF) == 0)
-            DeleteThis();
-        return uiCount;
-    }
-};
 
 template <class T>
 class NiPointer

@@ -1,18 +1,12 @@
 // src/f4staging/f4blk_140890000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x14089b500
 namespace f4m_14089b500 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;
-};
 
 // A registered member handler: knows the offset of its member inside the owner.
 class MemberHandler
@@ -50,7 +44,7 @@ public:
         T* current = m_pObject;
         if (current)
         {
-            long count = _InterlockedDecrement(&current->refCount);
+            long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&current->m_uiRefCount));
             if (count == 0)
                 current->DeleteThis();
         }

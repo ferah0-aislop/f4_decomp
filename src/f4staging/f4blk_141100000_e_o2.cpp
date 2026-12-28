@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14110e1b0
 namespace f4m_14110e1b0 {
@@ -293,24 +294,6 @@ uint64_t FUN_14110e640(uint64_t arg1)
 
 // @f4 0x14110e6a0
 namespace f4m_14110e6a0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -378,24 +361,6 @@ void CombatPathFindAttackLocation0e6a0::FUN_14110e6a0()
 
 // @f4 0x14110e700
 namespace f4m_14110e700 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -469,24 +434,6 @@ void CombatPathFindAttackLocation0e700::FUN_14110e700()
 
 // @f4 0x14110e760
 namespace f4m_14110e760 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -715,24 +662,6 @@ void FUN_14110e890(void* object) {
 
 // @f4 0x14110e910
 namespace f4m_14110e910 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_14110e910 releases both, the second first.
@@ -753,24 +682,6 @@ void PointerPair::FUN_14110e910()
 
 // @f4 0x14110e980
 namespace f4m_14110e980 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_14110e980 releases both, the second first.
@@ -791,26 +702,6 @@ void RefPointerPair::FUN_14110e980()
 
 // @f4 0x14110e9e0
 namespace f4m_14110e9e0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A handle-counted object: the low ten bits of the count at +8 are the references.

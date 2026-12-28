@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiRefObject.h"
 
 // @f4 0x1400f4420
 namespace f4m_1400f4420 {
@@ -245,18 +246,6 @@ struct SharedPtr_FUN_1400f4cc0 {
     }
 };
 
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    uint32_t DecRefCount()
-    {
-        uint32_t count = _InterlockedDecrement((long*)&refCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-    uint32_t refCount;
-};
 
 struct NiPtr_FUN_1400f4cc0 {
     NiRefObject* ptr;

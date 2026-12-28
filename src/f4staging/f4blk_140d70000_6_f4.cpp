@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d76000
 namespace f4m_140d76000 {
@@ -184,17 +185,6 @@ struct LOADED_REF_DATA {
     bool QActive() const { return cFlags & 1; }
 };
 
-class BSHandleRefObject {
-  public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 struct ObjectRefHandle {
     unsigned int iBits;

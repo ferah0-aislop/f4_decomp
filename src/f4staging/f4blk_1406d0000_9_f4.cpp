@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406d91a0
 namespace f4m_1406d91a0 {
@@ -71,14 +72,6 @@ public:
     T* pPtr;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 // Q14: the invalid handle value has no name in the symbol map

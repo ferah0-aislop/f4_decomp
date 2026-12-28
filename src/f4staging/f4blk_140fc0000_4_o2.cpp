@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fc4320
 namespace f4m_140fc4320 {
@@ -534,20 +535,6 @@ public:
 
 class bhkNPCollisionObject;
 
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR
 {

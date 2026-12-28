@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403bb660
 namespace f4m_1403bb660 {
@@ -59,22 +60,6 @@ public:
     uint32_t uiPad1C;
 };
 
-// The reference-counted part of a reference.  src: PC_PDB_2019 BSHandleRefObject (base NiRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // BSTSmartPointer<ExtraDataList>.  src: PC_PDB_2019
 class Unknown1403bb660ExtraListPtr {
@@ -407,16 +392,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 
 template <class T>
 class NiPointer {
@@ -425,16 +400,16 @@ public:
   NiPointer() : ptr(0) {}
   NiPointer(T *p) : ptr(p) {
     if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
+      _InterlockedIncrement(reinterpret_cast<long*>(&ptr->m_uiRefCount));
   }
   NiPointer(const NiPointer &p) : ptr(p.ptr) {
     if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
+      _InterlockedIncrement(reinterpret_cast<long*>(&ptr->m_uiRefCount));
   }
   explicit NiPointer(const ObjectRefHandle &aHandle);
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   T *operator->() const { return ptr; }
   operator T *() const { return ptr; }

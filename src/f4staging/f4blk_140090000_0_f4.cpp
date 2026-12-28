@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140090000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSSpinLock.h"
@@ -9,6 +10,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400900d0
 namespace f4m_1400900d0 {
@@ -311,21 +313,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class TESObjectREFR {
@@ -614,23 +601,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 
-// src: PC_PDB_2019 (class and member names)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)
 
@@ -727,23 +697,6 @@ enum EXTRA_DATA_TYPE {
     kExtraData_OcclusionShape = 0x6d
 };
 
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSOcclusionShape : public NiRefObject {};
@@ -917,23 +870,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 
-// src: PC_PDB_2019 (class and member names)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)
 
@@ -1095,21 +1031,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class TESObjectREFR {

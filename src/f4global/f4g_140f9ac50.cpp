@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 class TESObjectREFR;
 class Actor;
@@ -38,19 +39,6 @@ public:
     float scale;
 };
 
-// Reference count block embedded in every reference; the low ten bits count.
-struct BSHandleRefObject
-{
-    void** vtable;
-    int refCount;
-
-    void DecRef()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if ((newRefCount & 0x3ff) == 0)
-            reinterpret_cast<void (*)(BSHandleRefObject*)>(vtable[1])(this);
-    }
-};
 
 template <int Bits, int AgeBits>
 class BSUntypedPointerHandle
@@ -338,7 +326,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
                     }
                 }
                 if (held)
-                    held->handleRef.DecRef();
+                    held->handleRef.DecRefCount();
             }
         }
     }
@@ -351,7 +339,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
         if (sptarget.m_pObject) {
             arLocation.m_quad = _mm_and_ps(_mm_load_ps(&sptarget.m_pObject->location.x), DAT_142c49380);
             arHasTarget = true;
-            sptarget.m_pObject->handleRef.DecRef();
+            sptarget.m_pObject->handleRef.DecRefCount();
         }
     }
     NiTransform characterNiTransform;

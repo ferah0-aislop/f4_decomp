@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1424b0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiRefObject.h"
 
 // @f4 0x1424b6290
 namespace f4m_1424b6290 {
@@ -28,16 +30,6 @@ struct Unknown1424b6290Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A reference-counted object.  src: PC_PDB_2019 NiRefObject
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-
-    uint32_t m_uiRefCount;
-};
 
 // What an obstacle changed in a navmesh, to undo it.  src: PC_PDB_2019 BSNavmeshObstacleUndoData
 class BSNavmeshObstacleUndoData : public NiRefObject {

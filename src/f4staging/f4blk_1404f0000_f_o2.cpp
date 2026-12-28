@@ -338,20 +338,6 @@ struct ActorHandle {
     uint32_t m_handle;                  // 00
 };
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // stand-in: TESObjectREFR (polymorphic, RTTI name used by dynamic_cast)
 class TESObjectREFR {
@@ -407,7 +393,7 @@ bool Cmd_GetCombatTarget_Execute(const SCRIPT_PARAMETER* paramInfo, const char* 
         if (target) {
             formID = target->m_formID;
             FUN_1404e4400(formID, result);
-            target->m_handleRefObject.DecRefHandle();
+            target->m_handleRefObject.DecRefCount();
         }
     }
     if (DAT_146a8c830)
@@ -483,20 +469,6 @@ struct ObjectRefHandle {
     uint32_t m_handle;                  // 00
 };
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -541,7 +513,7 @@ bool Cmd_GetParentRef_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
         if (parent) {
             formID = parent->m_formID;
             FUN_1404e4400(formID, result);
-            parent->m_handleRefObject.DecRefHandle();
+            parent->m_handleRefObject.DecRefCount();
         }
     }
     if (DAT_146a8c830)

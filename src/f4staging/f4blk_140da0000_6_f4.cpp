@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140da6180
 namespace f4m_140da6180 {
@@ -520,21 +521,6 @@ void Actor::Stagger(STAGGER_MAGNITUDE aeMagnitude, BGSAction* apAction, const Hi
 
 // @f4 0x140da6f10
 namespace f4m_140da6f10 {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&lRefCount);
-        if ((lCount & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long lRefCount;
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

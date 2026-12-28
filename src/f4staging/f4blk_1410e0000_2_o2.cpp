@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1410e0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1410e2810
 namespace f4m_1410e2810 {
@@ -50,25 +52,6 @@ public:
     uint8_t unknown000[0x8];
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-        {
-            DeleteThis();
-        }
-        return newRefCount;
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 
 class CombatBehaviorDodgeThreat;

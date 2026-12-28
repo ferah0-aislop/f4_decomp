@@ -223,21 +223,6 @@ public:
     unsigned char cFormType;                      // 1a
 };
 
-// src: PC_PDB_2019 (NiRefObject / BSHandleRefObject, reduced)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long uiRefCount;                     // 08
-};
 
 // src: PC_PDB_2019 (ActorValueInfo, opaque here)
 class ActorValueInfo;

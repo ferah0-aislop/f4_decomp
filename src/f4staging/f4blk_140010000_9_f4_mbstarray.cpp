@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140019f20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -38,22 +39,6 @@ public:
     }
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    uint32_t QHandleIndex() const { return static_cast<uint32_t>(refCount) >> 11; }
-
-    long refCount;
-};
 
 class TESFormBase {
 public:
@@ -127,7 +112,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleEntry& entry = DAT_1438cd030[index];
         smartPointer = static_cast<T*>(entry.object);
         uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index) {
+        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleEntryIndex() != index) {
             handle.handle = 0;
             smartPointer = 0;
         }

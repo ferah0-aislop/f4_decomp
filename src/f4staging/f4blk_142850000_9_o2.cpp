@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x142859010
 namespace f4m_142859010 {
@@ -517,11 +518,6 @@ struct NiTransform {
 
 };
 
-struct NiRefObject {
-	const void* vfptr;
-	unsigned int m_uiRefCount;
-	unsigned int unk0c;
-};
 
 struct NiObjectNET : NiRefObject {
 	const void* m_kName;

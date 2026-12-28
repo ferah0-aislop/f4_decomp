@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140308050
 namespace f4m_140308050 {
@@ -142,19 +143,6 @@ public:
     ObjectRefHandle() {}
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-
-    void DecRef()
-    {
-        if ((_InterlockedDecrement((long*)&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR
 {
@@ -294,7 +282,7 @@ bool BGSTerminal::Activate(TESObjectREFR* target, Actor_FUN_140308150* activator
             if (ref)
             {
                 FUN_14124b180(DAT_1458ceb28, ref);
-                ref->handleRef.DecRef();
+                ref->handleRef.DecRefCount();
             }
         }
         activator->Notify();

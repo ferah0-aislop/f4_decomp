@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141180000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -12,6 +13,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14118c030
 namespace f4m_14118c030 {
@@ -565,60 +568,7 @@ namespace f4m_14118c740 {
 // attacker is checked against the path destination: out of the stop range or off the path angle
 // stops the path, a target that has moved far enough has the path rebuilt.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0
-    __forceinline void DecRefCount()
-    {
-        if (static_cast<unsigned int>(
-                _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount))) == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
-
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline void DecRefCount()
-    {
-        if ((static_cast<unsigned int>(
-                 _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount))) &
-             0x3ff) == 0)
-            DeleteThis();
-    }
-
-    // Release this object and take the actor another holder still has: the holder is read again
-    // because the object may have been deleted while it was held.
-    template <class T, class S>
-    __forceinline void DecRefCountThen(T*& arpOut, S& arSource)
-    {
-        if ((static_cast<unsigned int>(
-                 _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount))) &
-             0x3ff) == 0)
-        {
-            DeleteThis();
-            arpOut = arSource.spActor.m_pObject;
-        }
-        else
-        {
-            arpOut = arSource.spActor.m_pObject;
-        }
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>

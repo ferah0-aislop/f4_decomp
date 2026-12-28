@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400e0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
@@ -219,20 +220,6 @@ public:
   }
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-
-    void Delete() throw() { DeleteThis(); }
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            Delete();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {public:
   void Release() { DecRefCount(); }
@@ -258,7 +245,7 @@ public:
             HandleEntry& entry = DAT_1438cd030[index];
             spSmartPointerOut.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
-                (static_cast<unsigned>(spSmartPointerOut.get()->refCount) >> 11) != index) {
+                (static_cast<unsigned>(spSmartPointerOut.get()->m_uiRefCount) >> 11) != index) {
                 aHandle.handle = 0;
                 spSmartPointerOut.Set(0);
             }
@@ -762,24 +749,7 @@ struct ContextScope_1400e5a70 {
     }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() {
-        _InterlockedIncrement(&uiRefCount);
-    }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESForm {
 public:
@@ -1222,26 +1192,7 @@ class BSPointerHandle : public Handle
 class HandleManager;
 class ExtraDataList;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;   // +0x08
-};
-
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer

@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141400070
 #pragma push_macro("VSLOT")
@@ -159,15 +160,6 @@ namespace BSScript
     };
 }
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -534,15 +526,6 @@ namespace BSScript
     };
 }
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
@@ -875,15 +858,6 @@ namespace BSScript
     };
 }
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>

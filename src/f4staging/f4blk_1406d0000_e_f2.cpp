@@ -6,6 +6,7 @@
 #include <float.h>
 #include <xmmintrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406de620
 namespace f4m_1406de620 {
@@ -18,16 +19,6 @@ public:
     char formAndComponents[0x40];
     unsigned short cellFlags;
     bool HasFlag(unsigned bit) const { return ((cellFlags >> bit) & 1) != 0; }
-};
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    long refCount;
-    void Release() {
-        unsigned count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff)) DeleteThis();
-    }
 };
 template<unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
@@ -92,16 +83,16 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };
@@ -122,7 +113,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }

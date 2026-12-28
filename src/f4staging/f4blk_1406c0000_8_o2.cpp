@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406c8010
 namespace f4m_1406c8010 {
@@ -550,21 +551,6 @@ extern "C" void FUN_1406c84b0(void* self, void* arg)
 // @f4 0x1406c8510
 namespace f4m_1406c8510 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (Actor)
 class Actor : public TESForm, public BSHandleRefObject
@@ -763,7 +749,7 @@ public:
         ActorPointer actor = LookupActor(handle);
         buffer->SaveFormID(actor.m_pointer, 0);
         if (actor.m_pointer)
-            actor.m_pointer->DecRefHandle();
+            actor.m_pointer->DecRefCount();
     }
 
     float fTimer;                           // 08
@@ -856,15 +842,6 @@ void BGSProcedureDialogueExecState::FUN_1406c86b0()
 // @f4 0x1406c86c0
 namespace f4m_1406c86c0 {
 extern const unsigned DAT_1438cce04;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class AIProcess {
 public:

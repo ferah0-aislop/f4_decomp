@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -13,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x1401ec030
 namespace f4m_1401ec030 {
@@ -238,22 +240,6 @@ class ScrapHeap;
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void FUN_141b10fc0(BSTArrayBase* array);
 
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSGeometrySegmentData : public NiRefObject {
@@ -293,22 +279,6 @@ namespace f4m_1401ec250 {
 // BSTArrayBase destructor (not declared by the shared header yet).
 void FUN_141b10fc0(BSTArrayBase* base);
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -664,18 +634,12 @@ extern void FUN_141b0f2e0(void* manager, void* object, bool aligned);
 
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 #endif
 
 NiRefObject** FUN_1401ec8f0(NiRefObject** object, unsigned int flags)
 {
     NiRefObject* referenced = *object;
-    if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
+    if (referenced && _InterlockedDecrement(reinterpret_cast<long*>(&referenced->m_uiRefCount)) == 0) {
         referenced->DeleteThis();
     }
     if (flags & 1) {
@@ -825,16 +789,6 @@ namespace f4m_1401ecb60 {
 // BSTArray<NiPointer<NiAVObject>, BSTSmallArrayHeapAllocator<32> >::Add: appends one reference to the array and
 // returns its index, or 0xFFFFFFFF when the array could not grow.
 
-// A reference-counted engine object: the count follows the vtable pointer.
-class NiRefObject
-{
-public:
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-
-    uint32_t m_uiRefCount;   // 0x08
-};
 
 class NiAVObject : public NiRefObject
 {

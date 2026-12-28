@@ -8,25 +8,10 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14020e1f0
 namespace f4m_14020e1f0 {
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 class TESObjectCELL;
 class TESBoundObject;
@@ -170,7 +155,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -192,7 +177,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -232,17 +217,6 @@ void Workshop::DestroySharedWorkshopContainer()
 // @f4 0x14020e390
 namespace f4m_14020e390 {
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  uint32_t uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
@@ -300,7 +274,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
@@ -410,13 +384,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void ReleaseHandleRef() {
-        long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(remaining & 0x3ff)) DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char referenceState[0xd0 - 0x30];
@@ -431,12 +398,12 @@ public:
             T* old = ptr;
             if (other) other->IncRefCount();
             ptr = other;
-            if (old) old->ReleaseHandleRef();
+            if (old) old->DecRefCount();
         }
         return *this;
     }
     NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->ReleaseHandleRef(); }
+    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
 };
 class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
@@ -540,17 +507,6 @@ void QueueDropUnsupportedItem(TESObjectREFR& arChild) {
 
 // @f4 0x14020eb30
 namespace f4m_14020eb30 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() {
-    unsigned remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
@@ -572,7 +528,7 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   T *operator->() const { return ptr; }
   T &operator*() const { return *ptr; }
@@ -581,10 +537,10 @@ public:
     T *pold = ptr;
     if (pold != apObject) {
       if (apObject)
-        _InterlockedIncrement(&apObject->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&apObject->m_uiRefCount));
       ptr = apObject;
       if (pold)
-        pold->Release();
+        pold->DecRefCount();
     }
     return *this;
   }
@@ -608,7 +564,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     HandleEntry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != iIndex) {
+        (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != iIndex) {
       aHandle.value = 0;
       spSmartPointerOut = 0;
     }

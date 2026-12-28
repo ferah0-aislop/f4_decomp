@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ae0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <functional>
 #include "BSTArray.h"
@@ -675,24 +676,6 @@ void ScrapArr_140aeb8c0::FUN_140aeb8c0() {
 
 // @f4 0x140aeb970
 namespace f4m_140aeb970 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // Two reference-counted pointers at +0x18 and +0x20; FUN_140aeb970 releases them last to first.
 struct PointersAt18_140aeb970
@@ -715,14 +698,6 @@ void PointersAt18_140aeb970::FUN_140aeb970()
 
 // @f4 0x140aeb9c0
 namespace f4m_140aeb9c0 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -736,10 +711,10 @@ NiPointer* FUN_140aeb9c0(NiPointer* self, NiRefObject* other)
     NiRefObject* old = self->object;
     if (old != other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&other->m_uiRefCount));
         }
         self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
             old->DeleteThis();
         }
     }
@@ -1035,16 +1010,6 @@ uint32_t AlignedArray_140aebd30::FUN_140aebd30(const Element_140aebd30* element)
 namespace f4m_140aebdb0 {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
 
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiAVObject : public NiRefObject {

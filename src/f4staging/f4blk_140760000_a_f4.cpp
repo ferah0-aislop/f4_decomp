@@ -10,6 +10,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14076ab60
 namespace f4m_14076ab60 {
@@ -101,20 +102,6 @@ bool Pathing::BuildTeleportDoorPath(const BSPathingLocation& start, const BSPath
 
 // @f4 0x14076aea0
 namespace f4m_14076aea0 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-
-    void Delete() throw() { DeleteThis(); }
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            Delete();
-    }
-};
 
 class NiAVObject;
 
@@ -157,7 +144,7 @@ public:
             HandleEntry& entry = DAT_1438cd030[index];
             spSmartPointerOut.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
-                (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) != index) {
+                (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index) {
                 spSmartPointerOut.Set(0);
             }
         }

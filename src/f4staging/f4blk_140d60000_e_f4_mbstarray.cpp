@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d6e9a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -103,10 +104,6 @@ public:
     bool bNotifying;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    virtual ~BSHandleRefObject();
-};
 
 class IAnimationGraphManagerHolder {
 public:

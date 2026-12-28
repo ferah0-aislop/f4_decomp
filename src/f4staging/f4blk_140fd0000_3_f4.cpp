@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fd3be0
 namespace f4m_140fd3be0 {
@@ -32,13 +33,6 @@ public:
 template<class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 extern const ObjectHandle DAT_1438cce04;
-class BSHandleRefObject : public NiRefObject {
-public:
-    void Release() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff))
-            DeleteThis();
-    }
-};
 struct Explosion;
 struct ReferenceMethods {
     void* beforeExplosion[0xb4];
@@ -82,7 +76,7 @@ public:
         obj->IncRefCount();
       ptr = obj;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
     return *this;
   }
@@ -98,7 +92,7 @@ public:
   }
   void Release() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
 };
 struct HandleEntry {

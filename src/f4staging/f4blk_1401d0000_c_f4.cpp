@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1401d0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1401dc830
 namespace f4m_1401dc830 {
@@ -23,17 +25,6 @@ public:
   }
 };
 
-class NiRefObject : public NiMemObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&refCount);
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-};
 
 template <class T> class NiPointer {
 public:
@@ -43,7 +34,7 @@ public:
     if (ptr != rhs) {
       T *old = ptr;
       if (rhs)
-        _InterlockedIncrement(&rhs->refCount);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&rhs->m_uiRefCount));
       ptr = rhs;
       if (old)
         old->DecRefCount();
@@ -158,13 +149,6 @@ LocalMapCamera::LocalMapCamera()
 
 // @f4 0x1401dcab0
 namespace f4m_1401dcab0 {
-// Gamebryo's reference-counted base: a vtable and a count.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 
 // A counted pointer to a Gamebryo object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -174,7 +158,7 @@ public:
     {
         T* held = object;
         if (held) {
-            long count = _InterlockedDecrement(&held->refCount);
+            long count = _InterlockedDecrement(reinterpret_cast<long*>(&held->m_uiRefCount));
             if (count == 0) {
                 held->DeleteThis();
             }
@@ -393,26 +377,6 @@ LocalMapRenderer::LocalMapRenderer(bool companion):Culler(0)
 
 // @f4 0x1401dcf80
 namespace f4m_1401dcf80 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        CheckDelete(lCount);
-    }
-
-    void CheckDelete(const long& lCount)
-    {
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 
 class BSShaderAccumulator : public NiRefObject

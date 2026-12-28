@@ -8,6 +8,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14103a050
 namespace f4m_14103a050 {
@@ -982,23 +983,6 @@ void ScrapArr_14103ac00::FUN_14103ac00(bool freeMem) {
 
 // @f4 0x14103ac80
 namespace f4m_14103ac80 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 

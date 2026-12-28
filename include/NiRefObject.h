@@ -18,6 +18,10 @@
 // solved units that define NIREFOBJECT_SPECIAL_MEMBERS write their derived constructors out by hand.
 // (Kit 2026-12-13.1 named it NIREFOBJECT_CTOR_SPECIAL_MEMBERS; the verifier only recognizes switch names with no
 // underscore before _SPECIAL_MEMBERS, so 2026-12-13.2 renamed it.)
+// 28 Dec 2026, by what the private copies in the sources do:
+//   #define NIREFOBJECT_COUNTED_IN before the first #include for the inlined constructor alone, with the destructor out of line.
+//   #define NIREFOBJECT_PUBLIC_DELETETHIS before it where code outside of the class calls DeleteThis (the PDB has it protected).
+//   NIREFOBJECT_COUNTED_IN gives that too, as the copies with that constructor have it.
 #pragma once
 #if defined(NIREFOBJECTCTOR_SPECIAL_MEMBERS) && !defined(NIREFOBJECT_SPECIAL_MEMBERS)
 #define NIREFOBJECT_SPECIAL_MEMBERS
@@ -40,8 +44,15 @@ public:
     static unsigned int ms_uiObjects;   // 0x145c08e70 (the PDB's NiRefObject::ms_uiObjects, bound in the shared map)
 #else
     virtual ~NiRefObject();   // slot 0 (+0x0)
+#if defined(NIREFOBJECT_COUNTED_IN)
+    // opt-in (see the note above): the game's inlined constructor, without the destructor's body
+    NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(reinterpret_cast<volatile long*>(&ms_uiObjects)); }
+    static unsigned int ms_uiObjects;   // 0x145c08e70
 #endif
+#endif
+#if !defined(NIREFOBJECT_PUBLIC_DELETETHIS) && !defined(NIREFOBJECT_COUNTED_IN)
 protected:
+#endif
     virtual void DeleteThis();   // slot 1 (+0x8)
 public:
     // 2 Dec 2026 (RedWatchWanderer): the PDB's public reference counting; DecRefCount's kept copy is 0x1400118f0

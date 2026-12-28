@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1404d2a30
 namespace f4m_1404d2a30 {
@@ -17,21 +18,6 @@ public:
 
 extern ConsoleLog* DAT_1458e0ae0;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&lRefCount);
-        if ((lCount & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long lRefCount;
-};
 
 
 class TESFurniture;
@@ -174,21 +160,6 @@ public:
 
 extern ConsoleLog* DAT_1458e0ae0;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&lRefCount);
-        if ((lCount & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long lRefCount;
-};
 
 
 class TESFurniture;

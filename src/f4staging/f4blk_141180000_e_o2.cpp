@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14118e3f0
 namespace f4m_14118e3f0 {
@@ -19,26 +20,6 @@ void FUN_14118e3f0(void* apArg1, void* apArg2)
 
 // @f4 0x14118e430
 namespace f4m_14118e430 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct Member08
@@ -64,7 +45,7 @@ void PointerAndMember_14118e430::FUN_14118e430(void* a_source)
 	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_pointer.m_pObject = object;
 		if (old) {

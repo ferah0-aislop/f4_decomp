@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141111000
 namespace f4m_141111000 {
@@ -212,26 +213,6 @@ void FUN_141111140(SoundRequest* request, SoundManager* manager, const uint32_t&
 
 // @f4 0x1411111a0
 namespace f4m_1411111a0 {
-// Reference-counted object: the count at +8, deletion through the second virtual.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 

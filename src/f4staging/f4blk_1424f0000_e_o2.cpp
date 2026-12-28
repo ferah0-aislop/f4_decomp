@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1424f0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
 #include <cstdint>
+#include "NiRefObject.h"
 
 // @f4 0x1424fe030
 namespace f4m_1424fe030 {
@@ -285,11 +287,6 @@ void ClearPagedQueue_1424fe390(PagedQueue_1424fe390* q, bool freeAll) {
 
 // @f4 0x1424fe4e0
 namespace f4m_1424fe4e0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    volatile long refCount;
-};
 
 struct StackEntry {
     uint8_t unk00[0x10];
@@ -311,7 +308,7 @@ struct EntryStack {
 void EntryStack::FUN_1424fe4e0(bool flag) {
     NiRefObject* object = top->object;
     if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount)) == 0) {
             delete object;
         }
     }

@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140e90000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e9d2c0
 namespace f4m_140e9d2c0 {
@@ -32,14 +35,7 @@ struct OBJ_REFR {
     void* pObjectReference;
 };
 
-struct NiRefObject {
-    virtual void ReleaseRef() {}
-    virtual void DeleteThis() {}
-    volatile long m_uiRefCount;
-};
 
-struct BSHandleRefObject : NiRefObject {
-};
 
 struct TESObjectREFR {
     char m_pad00[0x20];
@@ -139,7 +135,7 @@ void PlayerCharacter::QueueFastTravel(BSPointerHandle<TESObjectREFR>* ahMarkerRe
             FUN_140e9c100(DAT_145aa4388, &loc);
         }
         BSHandleRefObject* refObject = &refr->handleRefObject;
-        if ((_InterlockedExchangeAdd(&refObject->m_uiRefCount, -1) - 1) & 0x3FF)
+        if ((_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&refObject->m_uiRefCount), -1) - 1) & 0x3FF)
             return;
         refObject->DeleteThis();
     }

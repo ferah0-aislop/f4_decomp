@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14100a060
 namespace f4m_14100a060 {
@@ -47,21 +48,6 @@ bool CombatCoverSearchData_14100a060::CheckSecondaryThreatDistance(const NiPoint
 // @f4 0x14100a310
 namespace f4m_14100a310 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -216,7 +202,7 @@ public:
         ActorPointer actor = LookupActor(handle);
         buffer->SaveFormID(actor.m_pointer, 0);
         if (actor.m_pointer)
-            actor.m_pointer->DecRefHandle();
+            actor.m_pointer->DecRefCount();
     }
 
     ActorHandle hActor;                             // 00

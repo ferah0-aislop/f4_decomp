@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140561020
 namespace f4m_140561020 {
@@ -589,14 +590,6 @@ extern uint32_t DAT_1437135a0;
 class ActorValueInfo;
 
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t uiRefCount;
-    uint32_t uiUnknown0C;   // meaning unknown
-};
 
 class BSTEventSinkA
 {

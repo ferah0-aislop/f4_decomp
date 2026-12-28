@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1401c0000_4_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1401c4b90
 namespace f4m_1401c4b90 {
@@ -22,26 +24,6 @@ struct NiRTTI {
 
 extern const NiRTTI DAT_145c09018;
 
-// src: RTTI and the reference counting and virtual dispatch used by scene objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long IncRefCount() {
-        return _InterlockedIncrement(&refCount);
-    }
-
-    long DecRefCount() {
-        const long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0)
-            DeleteThis();
-        return remaining;
-    }
-
-private:
-    long refCount;
-};
 
 class NiLight;
 

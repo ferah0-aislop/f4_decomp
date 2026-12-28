@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14071c730
 namespace f4m_14071c730 {
@@ -92,19 +93,6 @@ void* AllocateDefaultAlignedBytes(size_t size);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 extern "C" const char DAT_142cfbfe0[];
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    uint32_t refCount;        // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement((long*)&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -120,7 +108,7 @@ class RefPointer
 {
 public:
     RefPointer() : ptr(0) {}
-    void Release() { static_cast<BSHandleRefObject*>(ptr)->DecRefHandle(); }
+    void Release() { static_cast<BSHandleRefObject*>(ptr)->DecRefCount(); }
     TESObjectREFR* ptr;
 };
 

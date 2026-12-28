@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -17,22 +18,6 @@
 
 // @f4 0x1410413c0
 namespace f4m_1410413c0 {
-// A reference-counted object.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
 
 
 // Walks a BSTArray's elements; null at both ends when the array is empty.

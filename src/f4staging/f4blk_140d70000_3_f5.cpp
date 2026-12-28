@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d73770
 namespace f4m_140d73770 {
@@ -82,14 +83,6 @@ public:
 };
 extern BGSDefaultObjectManager &FUN_14006b2a0() throw();
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class ActorValueInfo : public TESForm {};
 extern TESForm *DAT_145a01610;
 inline ActorValueInfo *GetJumpHeightModifier() {
@@ -114,7 +107,7 @@ public:
   NiPointer() : ptr(0) {}
   void Release() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
 };
 class hknpCharacterContext {

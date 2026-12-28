@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140d90000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
 
 // @f4 0x140d97020
 namespace f4m_140d97020 {
@@ -137,18 +139,10 @@ private:
     uint8_t packageType;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-protected:
-    volatile uint32_t refCount;
-};
 
 class BSHandleRefObject : public NiRefObject {
 public:
-    uint32_t HandleIndex() const { return refCount >> 11; }
+    uint32_t HandleIndex() const { return m_uiRefCount >> 11; }
 };
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {

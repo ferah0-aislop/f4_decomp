@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fd3680
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -113,14 +114,6 @@ namespace BSRandom {
     uint32_t UnsignedInt(uint32_t auiMax);
 }
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer {

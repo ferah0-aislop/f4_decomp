@@ -314,26 +314,6 @@ namespace f4m_14083b210 {
 // Private stand-ins until include/ has these types (Q5).
 
 
-// The engine's reference-counted base for references.
-class BSHandleRefObject
-{
-public:
-    virtual void Unused00();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;      // 0x08
-};
 
 // A counted pointer to a reference.
 

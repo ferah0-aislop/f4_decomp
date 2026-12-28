@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14059bd40
 namespace f4m_14059bd40 {
@@ -56,16 +57,6 @@ public:
   unsigned char formType;
   char tail[5];
 };
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void release() {
-    if (!(_InterlockedDecrement(&refCount) & 1023))
-      DeleteThis();
-  }
-};
 struct RefMethods {
   void *formMethods[192];
   bool (*IsDead)(const TESObjectREFR *, bool);
@@ -101,15 +92,15 @@ public:
     T *old = ptr;
     if (value != old) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->release();
+        old->DecRefCount();
     }
   }
   ~NiPointer() {
     if (ptr)
-      ptr->release();
+      ptr->DecRefCount();
   }
 };
 struct HandleEntry {
@@ -128,7 +119,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index)
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);
@@ -250,23 +241,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its further members are not used here)

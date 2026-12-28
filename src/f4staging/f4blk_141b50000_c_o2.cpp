@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141b50000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x141b5c980
 namespace f4m_141b5c980 {
@@ -81,14 +83,6 @@ bool FUN_141b5ca80()
 
 // @f4 0x141b5ca90
 namespace f4m_141b5ca90 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject() throw() {}
-    virtual void DeleteThis() throw() {}
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() throw() { long cnt = _InterlockedDecrement(&m_uiRefCount); if (cnt == 0) DeleteThis(); }
-    volatile long m_uiRefCount;
-};
 
 class ArchiveFileBase {
 public:

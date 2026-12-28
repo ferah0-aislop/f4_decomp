@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1401c3240
 #pragma push_macro("VSLOT")
@@ -98,15 +99,6 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 extern unsigned int DAT_1438cce04;   // invalid handle

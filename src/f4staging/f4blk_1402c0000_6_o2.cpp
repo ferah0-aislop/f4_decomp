@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1402c6050
 #pragma push_macro("BGSDialogueBranch_1402c6050")
@@ -42,16 +43,6 @@ struct BGSDialogueBranch_1402c6050;
 struct BGSStoryTeller_1402c6050;
 
 #define FUN_1402c6050 ReleaseHandleRef
-struct BSHandleRefObject_1402c6050
-{
-    void** vtable;
-    volatile long refCount;
-    void FUN_1402c6050()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-            ((void(__stdcall*)(BSHandleRefObject_1402c6050*))vtable[1])(this);
-    }
-};
 #undef FUN_1402c6050
 
 struct TESObjectREFR_1402c6050
@@ -156,7 +147,7 @@ TESTopic_1402c6050* FUN_1402c6050(const BGSSceneActionPlayerDialogue_1402c6050* 
         }
     }
     if (smart.ptr)
-        smart.ptr->handleRef.ReleaseHandleRef();
+        smart.ptr->handleRef.DecRefCount();
     return result;
 }
 }   // namespace f4m_1402c6050
@@ -336,17 +327,6 @@ public:
 };
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *pObject;
@@ -393,7 +373,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >> 11) != iIndex) {
+        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
       spSmartPointerOut = 0;
     }
   } else {

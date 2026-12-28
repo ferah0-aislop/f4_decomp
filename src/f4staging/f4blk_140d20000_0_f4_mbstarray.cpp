@@ -11,21 +11,13 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d20330
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_140d20330 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 template <class T>

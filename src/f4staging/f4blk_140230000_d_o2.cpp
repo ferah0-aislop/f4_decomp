@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140230000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
@@ -7,31 +8,13 @@
 #include <intrin.h>
 #include <functional>
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14023d050
 namespace f4m_14023d050 {
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    long refCount;
-};
-
-// src: RTTI and the reference count mask
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRef() { _InterlockedIncrement(&refCount); }
-
-    void DecRef() {
-        const long count = _InterlockedExchangeAdd(&refCount, -1) - 1;
-        if ((count & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 template <class Event>
 class BSTEventSink {
@@ -249,7 +232,7 @@ void Workshop::RequestStoreCallback::operator()(char acButtonPressed)
 {
     TESObjectREFR* storeRef = hStoreRef.get();
     if (storeRef) {
-        storeRef->IncRef();
+        storeRef->IncRefCount();
     }
     ObjectRefSmartPointer spstoreRef(storeRef);
     if (acButtonPressed == 0 && storeRef) {
@@ -262,7 +245,7 @@ void Workshop::RequestStoreCallback::operator()(char acButtonPressed)
                 if (extra) {
                     CheckPowerConnection(reinterpret_cast<ExtraData&>(*extra), item);
                 }
-                workshop->DecRef();
+                workshop->DecRefCount();
             }
         }
 
@@ -284,7 +267,7 @@ void Workshop::RequestStoreCallback::operator()(char acButtonPressed)
             ToggleEditMode(workshopContext);
         }
         if (currentRef) {
-            currentRef->DecRef();
+            currentRef->DecRefCount();
         }
     }
 
@@ -295,7 +278,7 @@ void Workshop::RequestStoreCallback::operator()(char acButtonPressed)
     tempEvent.reference = DAT_1458df96c;
     QSource<PickRefUpdateEvent>().Notify(tempEvent);
     if (storeRef) {
-        storeRef->DecRef();
+        storeRef->DecRefCount();
     }
 }
 }   // namespace f4m_14023d050

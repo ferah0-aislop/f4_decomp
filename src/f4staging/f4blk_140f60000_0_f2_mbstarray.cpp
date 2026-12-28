@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f60810
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -31,13 +32,6 @@ public:
 class AIProcess {
 public:
     void SetShouldCalculateLight() throw();
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
-            DeleteThis();
-    }
 };
 class Actor : public TESForm, public BSHandleRefObject {
 public:

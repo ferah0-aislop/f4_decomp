@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403b6160
 namespace f4m_1403b6160 {
@@ -34,24 +35,6 @@ struct NiAVObject
     float fPreviousMaxA;             // 0x1b4  // src: PDB 1.10.155
 };
 
-// BSHandleRefObject  // src: PDB 1.10.155
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject() {}
-    virtual void DeleteThis() {}
-    unsigned int m_uiRefCount;       // 0x08
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // TESObjectREFR (partial)  // src: PDB 1.10.155
 struct TESObjectREFR
@@ -353,17 +336,6 @@ FUN_1400911f0(ExtraDataList *self) throw();
 extern bool FUN_1403f4da0(TESObjectREFR const *self) throw();
 extern void FUN_14009b700(ExtraDataList *self) throw();
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() throw() {
-    unsigned remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESForm {
 public:
   virtual ~TESForm();
@@ -395,16 +367,16 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };
@@ -425,7 +397,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }

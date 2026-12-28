@@ -4,6 +4,7 @@
 #include "BSExtraData.h"
 #include <intrin.h>
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400a2110
 namespace f4m_1400a2110 {
@@ -280,21 +281,6 @@ bool ShouldCompareForUI(const BSExtraData* extra)
 
 // @f4 0x1400a2500
 namespace f4m_1400a2500 {
-// Handle-counted base embedded in references at +0x20; the low 10 bits of the count are the reference count.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class TESObjectREFR
 {

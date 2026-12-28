@@ -1,5 +1,6 @@
 #include <intrin.h>
 #include <string.h>
+#include "NiRefObject.h"
 
 class MemoryManager {
 public:
@@ -22,12 +23,6 @@ public:
 };
 inline void* operator new[](unsigned __int64 stSize) { return GetMemoryManager().Allocate(stSize, 0, false); }
 
-class NiRefObject : public NiMemObject {
-public:
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-};
 
 class BSBlendTreadTransfInterpolator : public NiRefObject {
 public:

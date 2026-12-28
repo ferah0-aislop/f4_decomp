@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e05300
 namespace f4m_140e05300 {
@@ -89,16 +90,6 @@ extern TESActorBase *FUN_140d702a0(Actor const *self);
 extern void FUN_14014a0d0(TESActorBaseData *self, int aeflag);
 extern void FUN_14089d990(CombatController *self, Actor *apAttacker,
                           EffectItem *apEffectItem);
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  volatile long m_uiRefCount;
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESForm {
 public:
   virtual void Form0(); virtual void Form1(); virtual void Form2(); virtual void Form3();

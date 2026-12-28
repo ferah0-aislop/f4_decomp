@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1409b0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -11,6 +12,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409b97a0
 namespace f4m_1409b97a0 {
@@ -19,13 +21,6 @@ class CombatPath;
 class CombatEventSource;
 
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount() { if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) DeleteThis(); }
-    volatile long refCount;
-};
 
 class CombatController;
 
@@ -152,35 +147,7 @@ class BSPointerHandle : public Handle
 };
 class HandleManager;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;   // +0x08
-};
-
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 
 class TESFile;
@@ -581,35 +548,7 @@ class BSPointerHandle : public Handle
 };
 class HandleManager;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;   // +0x08
-};
-
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 
 class TESFile;
@@ -910,15 +849,6 @@ void CombatTunnelPathController::Start(CombatPath*)
 // @f4 0x1409b9ac0
 namespace f4m_1409b9ac0 {
 extern const unsigned DAT_1438cce04;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 

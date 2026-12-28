@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140d60000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "NiRefObject.h"
 
 // @f4 0x140d65020
 namespace f4m_140d65020 {
@@ -25,13 +27,6 @@ namespace f4m_140d65040 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 
 struct Object
 {
@@ -45,7 +40,7 @@ Object* FUN_140d65040(Object* apThis, unsigned int auiFlags)
 	apThis->u8 = 0;
 	if (NiRefObject* p0 = apThis->p0)
 	{
-		if (_InterlockedDecrement(&p0->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p0->m_uiRefCount)) == 0)
 			p0->DeleteThis();
 	}
 	if (auiFlags & 1)

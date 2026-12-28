@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1428b0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -230,24 +231,6 @@ struct XMFLOAT4X4
     float m[4][4];
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    long DecRefCount()
-    {
-        long l = _InterlockedDecrement(&m_uiRefCount);
-        if (l == 0)
-            DeleteThis();
-        return l;
-    }
-};
 
 template <class T>
 class NiPointer

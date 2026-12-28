@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14021b010
 namespace f4m_14021b010 {
@@ -49,20 +50,6 @@ bool FUN_14021b010() {
 
 // @f4 0x14021b2a0
 namespace f4m_14021b2a0 {
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 struct TESObjectREFR
 {
@@ -82,7 +69,7 @@ struct SmartPtr_14000ac90
     ~SmartPtr_14000ac90()
     {
         if (ptr) {
-            ptr->handleRefObject.DecRefHandle();
+            ptr->handleRefObject.DecRefCount();
         }
     }
 };

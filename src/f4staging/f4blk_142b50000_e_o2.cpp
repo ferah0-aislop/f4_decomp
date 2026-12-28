@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x142b5e2c0
 namespace f4m_142b5e2c0 {
@@ -318,20 +319,6 @@ void FUN_142b5e8e0()
 
 // @f4 0x142b5e910
 namespace f4m_142b5e910 {
-// src: RTTI (BSHandleRefObject); the low 10 bits of the reference count are the strong references
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;
-};
 
 // one slot of a table of 0x200000 handle entries (16 bytes each)
 struct HandleTableEntry {

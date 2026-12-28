@@ -6,21 +6,12 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ff4d90
 namespace f4m_140ff4d90 {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR

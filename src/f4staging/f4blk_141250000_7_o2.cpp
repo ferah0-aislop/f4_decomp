@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141250000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -7,6 +8,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <type_traits>
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1412571b0
 namespace f4m_1412571b0 {
@@ -407,14 +410,6 @@ struct BookPageArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-// src: RTTI and modding community.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-};
 
 struct NiPointer {
     NiRefObject* object;
@@ -423,7 +418,7 @@ struct NiPointer {
         NiRefObject* previous = object;
         if (previous) {
             object = nullptr;
-            if (AtomicDecrement(&previous->refCount) == 0) {
+            if (AtomicDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount)) == 0) {
                 previous->DeleteThis();
             }
         }
@@ -431,20 +426,12 @@ struct NiPointer {
 
     void Release() {
         NiRefObject* previous = object;
-        if (previous && AtomicDecrement(&previous->refCount) == 0) {
+        if (previous && AtomicDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount)) == 0) {
             previous->DeleteThis();
         }
     }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 

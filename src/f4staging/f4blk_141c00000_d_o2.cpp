@@ -163,21 +163,6 @@ void FUN_141c0d640(void* a1, NiControllerSequence* pkSequence, void* a3)
 // @f4 0x141c0d9a0
 namespace f4m_141c0d9a0 {
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 
 template <class T>

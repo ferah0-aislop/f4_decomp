@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403c7be0
 namespace f4m_1403c7be0 {
@@ -93,18 +94,6 @@ class NiNode : public NiAVObject
 };
 
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long uiRefCount;
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR
 {
@@ -273,19 +262,6 @@ struct LOADED_REF_DATA {
     unsigned short ucFlags;          // 0x20
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    uint32_t QHandleEntryIndex() const { return (uint32_t)uiRefCount >> 11; }
-};
 
 class TESForm {
 public:

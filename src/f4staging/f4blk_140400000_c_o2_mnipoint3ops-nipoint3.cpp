@@ -2,12 +2,15 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <DirectXMath.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14040c5f0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -49,17 +52,7 @@ public:
     bool bNotifying;                                    // +50 guess
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
 
-    unsigned int m_uiRefCount;  // +08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class IAnimationGraphManagerHolder
 {

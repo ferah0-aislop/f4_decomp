@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1424a0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <windows.h>
 #include "BSTArray.h"
+#include "NiRefObject.h"
 
 // @f4 0x1424ac150
 namespace f4m_1424ac150 {
@@ -506,12 +508,6 @@ struct ScopedMemoryContext {
     ~ScopedMemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 
 class DoorObject {
 public:
@@ -524,7 +520,7 @@ struct ObstaclePtr {
     ~ObstaclePtr() {
         NiRefObject *object = ptr;
         if (object) {
-            unsigned count = _InterlockedDecrement(&object->refCount);
+            unsigned count = _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount));
             if (count == 0)
                 object->DeleteThis();
         }

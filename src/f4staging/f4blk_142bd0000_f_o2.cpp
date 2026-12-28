@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x142bdf010
 namespace f4m_142bdf010 {
@@ -252,21 +253,6 @@ void FUN_142bdf250()
 
 // @f4 0x142bdf260
 namespace f4m_142bdf260 {
-// Object whose low 10 bits of the count at 0x08 are its references (BSHandleRefObject).
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long refCountAndFlags;  // 0x08
-
-    void DecRef()
-    {
-        if ((_InterlockedDecrement(&refCountAndFlags) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // One slot of the handle table: the object and its handle bits.
 struct HandleEntry
@@ -277,7 +263,7 @@ struct HandleEntry
     ~HandleEntry()
     {
         if (object)
-            object->DecRef();
+            object->DecRefCount();
     }
 };
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
@@ -309,17 +310,6 @@ class NiNode;
 class TESNPC;
 class TESObjectREFR;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        long count0 = _InterlockedDecrement(&m_uiRefCount);
-        if (count0 == 0)
-            DeleteThis();
-    }
-};
 
 class BSFaceGenNiNode : public NiRefObject {
 public:

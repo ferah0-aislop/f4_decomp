@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e6ad20
 namespace f4m_140e6ad20 {
@@ -32,21 +33,6 @@ struct GlobalState
 };
 extern GlobalState* DAT_145aa4388;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 
 template <int IndexBits, int AgeBits>

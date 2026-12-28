@@ -334,12 +334,6 @@ class bhkRigidBody; class bhkLimitedHingeConstraint; class bhkNPCollisionObject;
 class NiStream; class NiObjectGroup; class NiControllerManager; class NiTimeController; class NiExtraDataContainer;
 class PerformOpFunc; class NiAlphaProperty; class NiCullingProcess; class NiCollisionObject; class NiCamera;
 class NiUpdateData;
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-};
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_kName;

@@ -368,21 +368,6 @@ void FUN_140f9d880(const PhysicsSystemTable* table, const FindPhysicsBodyShim& a
 
 // @f4 0x140f9d940
 namespace f4m_140f9d940 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class bhkPhysicsSystem : public NiObject {};
 

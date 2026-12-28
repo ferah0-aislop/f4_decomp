@@ -11,19 +11,6 @@
 
 // @f4 0x141cd7060
 namespace f4m_141cd7060 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        uint32_t newRefCount = _InterlockedDecrement((long*)&uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};

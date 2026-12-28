@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -70,23 +71,6 @@ bool Manager_141ba13a0::FUN_141ba13a0(void* value, Guard_141ba13a0* guard)
 
 // @f4 0x141ba1420
 namespace f4m_141ba1420 {
-// src: PC_PDB_2019 (NiRefObject, reduced)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        long count0 = _InterlockedDecrement(&m_uiRefCount);
-        if (count0 == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 
 class BSFixedString;
@@ -406,18 +390,13 @@ extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
 
 
-struct NiRefObject {
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 struct BoneRef_FUN_141ba1790
 {
     ~BoneRef_FUN_141ba1790() throw()
     {
         NiRefObject* n = node;
-        if (n && AtomicDecrement(&n->refCount) == 0)
+        if (n && AtomicDecrement(reinterpret_cast<volatile long*>(&n->m_uiRefCount)) == 0)
             n->DeleteThis();
     }
     NiRefObject* node;
@@ -719,19 +698,13 @@ namespace f4m_141ba1e40 {
 // Shared headers
 
 // Forward declarations
-class NiRefObject;
+
 class NiObjectNET;
 class NiAVObject;
 class NiNode;
 class FlattenedBone;
 
 
-// NiRefObject: the base of the Ni hierarchy
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-};
 
 // NiObject: empty extension of NiRefObject
 // NiObjectNET: adds name and controllers

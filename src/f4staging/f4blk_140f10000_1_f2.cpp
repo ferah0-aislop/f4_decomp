@@ -5,16 +5,10 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f11310
 namespace f4m_140f11310 {
-class BSHandleRefObject
-{
-public:
-    void* vtbl;
-    volatile long uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-};
 
 class TESObjectREFR
 {
@@ -100,22 +94,6 @@ namespace f4m_140f11650 {
 class Actor;
 struct AIProcess;
 
-// Reference counted sub-object every reference keeps alive.  src: CommonLibF4
-class BSHandleRefObject
-{
-public:
-    virtual void Unk_00();      // 0x00
-    virtual void DeleteThis();  // 0x08
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;  // 0x08
-};
 
 // Movement and animation state of an actor.  src: CommonLibF4
 struct ActorState

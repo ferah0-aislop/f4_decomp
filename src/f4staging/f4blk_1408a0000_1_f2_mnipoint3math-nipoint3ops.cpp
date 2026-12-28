@@ -3,10 +3,13 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1408a1450
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -38,31 +41,7 @@ public:
 typedef BSPointerHandle<Actor> ActorHandle;
 extern const ActorHandle DAT_1438cce04;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount() {
-        if (_InterlockedDecrement(&uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() {
-        _InterlockedIncrement(&uiRefCount);
-    }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 struct BSHandleEntry {
     uint32_t handle;

@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140a386e0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -106,8 +107,6 @@ public:
     float GetNorthRotation();
 };
 
-class BSHandleRefObject : public NiRefObject {
-};
 
 template <class T>
 class BSTEventSink {

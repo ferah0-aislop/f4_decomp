@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406d9550
 namespace f4m_1406d9550 {
@@ -116,21 +117,6 @@ extern "C" void FUN_1406d95e0(Cls_1406d95e0* self, void** arg)
 // @f4 0x1406d9660
 namespace f4m_1406d9660 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -334,7 +320,7 @@ void BGSProcedureFlightGrabExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuff
     ObjectRefPointer target = LookupRef(hTarget);
     apSaveGameBuffer->SaveFormID(target.m_pointer, 0);
     if (target.m_pointer)
-        target.m_pointer->DecRefHandle();
+        target.m_pointer->DecRefCount();
     PathingStreamSaveGame stream;
     stream.FUN_140f3fe10(apSaveGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest(spPathRequest);

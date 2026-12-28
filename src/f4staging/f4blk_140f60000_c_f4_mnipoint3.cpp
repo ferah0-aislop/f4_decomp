@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <float.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f6c690
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -108,13 +109,6 @@ public:
 template<class T, class H> class BSPointerHandle : public H {};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(remaining & 0x3ff)) DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     RefHandle GetHandle();

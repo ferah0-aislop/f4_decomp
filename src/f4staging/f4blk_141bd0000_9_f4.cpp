@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141bd0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NiRefObject.h"
 
 // @f4 0x141bd91b0
 namespace f4m_141bd91b0 {
@@ -90,14 +92,6 @@ inline MemoryManager& GeometryMemoryManager()
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-private:
-    unsigned int m_uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {

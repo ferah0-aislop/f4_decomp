@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1411f0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411fa100
 namespace f4m_1411fa100 {
@@ -16,20 +18,6 @@ namespace f4m_1411fa100 {
 class TESObjectREFR;
 class Actor;
 
-// src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
-// references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, operator= and its parameter, the conversion and
 // operator->)
@@ -341,20 +329,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCountAndHandle, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
@@ -366,22 +340,6 @@ public:
     CombatController* pCombatController;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 
 template <class T, class Manager>
@@ -530,20 +488,6 @@ namespace f4m_1411fa9c0 {
 class TESObjectREFR;
 class Actor;
 
-// src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
-// references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, operator= and its parameter, the conversion and
 // operator->)

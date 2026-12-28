@@ -809,17 +809,6 @@ extern float DAT_143795f20;
 struct BSPathingSolution;
 struct TESObjectREFR;
 
-struct BSHandleRefObject {
-    virtual void VFunc00();
-    virtual void DeleteThis();
-    volatile long refCount;
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 struct TESObjectREFR {
     uint8_t baseData[0x20];

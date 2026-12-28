@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <float.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e5e190
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -51,15 +52,6 @@ public:
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void ReleaseHandleRef() {
-    unsigned count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 struct OBJ_REFR {
   NiPoint3A Angle, Location;
@@ -149,13 +141,13 @@ public:
         value->IncRefCount();
       ptr = value;
       if (old)
-        old->ReleaseHandleRef();
+        old->DecRefCount();
     }
   }
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->ReleaseHandleRef();
+      ptr->DecRefCount();
   }
 };
 extern Actor *DAT_145aa4388;

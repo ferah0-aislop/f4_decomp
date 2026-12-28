@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411991b0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -14,17 +15,6 @@ namespace f4m_1411991b0 {
 
 class Actor;
 
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void Delete() throw() { DeleteThis(); }
-  void DecRefCount() throw() {
-    if (((unsigned)_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-      Delete();
-  }
-  long uiRefCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -91,7 +81,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;

@@ -9,6 +9,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f3d7e0
 namespace f4m_140f3d7e0 {
@@ -124,11 +125,6 @@ class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };
 
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    long uiRefCount;
-};
 
 template <class Event>
 class BSTEventSink {

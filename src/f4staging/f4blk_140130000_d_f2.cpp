@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14013d090
 namespace f4m_14013d090 {
@@ -132,20 +133,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
 
 
 struct SmartPtr_14000ac90;
@@ -424,7 +411,7 @@ public:
 
 inline BSPointerHandle<TESObjectREFR> GetHandleFor(TESObjectREFR* apRef)
 {
-    if ((apRef->uiRefCount & 0x3ff) == 0)
+    if ((apRef->m_uiRefCount & 0x3ff) == 0)
     {
         BSPointerHandle<TESObjectREFR> h;
         h.iHandle = DAT_1438cce04;

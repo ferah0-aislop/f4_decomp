@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140bacd80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -228,14 +229,6 @@ public:
     virtual float GetActorValue(const ActorValueInfo*);
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        const long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((remaining & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class ExtraDataList {
 public:

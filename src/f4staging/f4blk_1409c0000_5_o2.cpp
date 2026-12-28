@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409c5210
 namespace f4m_1409c5210 {
@@ -821,19 +822,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;     // 0x08
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor
 {

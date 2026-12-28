@@ -6,28 +6,13 @@
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141151750
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 namespace f4m_141151750 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// src: RTTI BSHandleRefObject
-// The low ten bits hold the reference count.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 // src: PC_PDB_2019 NiPointer<T>
 template <class T>

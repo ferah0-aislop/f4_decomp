@@ -12,20 +12,6 @@
 
 // @f4 0x141156460
 namespace f4m_141156460 {
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-        return count;
-    }
-
-    volatile long refCount;
-};
 
 
 class CombatBehaviorFlyingAttack {

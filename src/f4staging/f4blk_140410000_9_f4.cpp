@@ -1,22 +1,17 @@
 // src/f4staging/f4blk_140410000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x140419f00
 namespace f4m_140419f00 {
-// A reference-counted object.  src: modding community (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    volatile long refCount;
-};
 
 struct LookupResult {
     ~LookupResult() {
         NiRefObject* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        if (held && _InterlockedDecrement(reinterpret_cast<volatile long*>(&held->m_uiRefCount)) == 0) {
             delete held;
         }
     }

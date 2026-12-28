@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSHandleRefObject.h"
 
 // src: PC_PDB_2019 0x140042ee0 (operator new[])
 inline void* __cdecl operator new[](unsigned __int64 aSize)
@@ -60,16 +61,6 @@ public:
 
 extern __declspec(thread) bool DAT_146a8c830;  // Script::m_bSystemOutput
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <int iIndexBits, int iAgeBits>
 class BSUntypedPointerHandle

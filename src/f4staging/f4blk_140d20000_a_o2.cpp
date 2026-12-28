@@ -6,6 +6,7 @@
 #include <cstdint>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140d2a230
 namespace f4m_140d2a230 {
@@ -103,24 +104,6 @@ void FUN_140d2a620(HandleEntry* entries)
 
 // @f4 0x140d2a680
 namespace f4m_140d2a680 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 
@@ -144,24 +127,6 @@ void PointerArray64::FUN_140d2a680()
 
 // @f4 0x140d2a6d0
 namespace f4m_140d2a6d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Sixteen reference-counted pointers; FUN_140d2a6d0 releases them last to first.
@@ -184,24 +149,6 @@ void PointerArray16::FUN_140d2a6d0()
 
 // @f4 0x140d2a720
 namespace f4m_140d2a720 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two thousand and forty-eight reference-counted pointers; FUN_140d2a720 releases them last to first.
@@ -224,24 +171,6 @@ void PointerArray2048::FUN_140d2a720()
 
 // @f4 0x140d2a770
 namespace f4m_140d2a770 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Sixty-four reference-counted pointers; FUN_140d2a770 releases them last to first.
@@ -362,24 +291,6 @@ void FUN_140d2a860(void** arr)
 
 // @f4 0x140d2a8e0
 namespace f4m_140d2a8e0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Sixty-four reference-counted pointers; FUN_140d2a8e0 releases them last to first.
@@ -402,24 +313,6 @@ void PointerArray64C::FUN_140d2a8e0()
 
 // @f4 0x140d2a930
 namespace f4m_140d2a930 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two thousand and forty-eight reference-counted pointers; FUN_140d2a930 releases them last to first.
@@ -442,24 +335,6 @@ void PointerArray2048B::FUN_140d2a930()
 
 // @f4 0x140d2a980
 namespace f4m_140d2a980 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Sixteen reference-counted pointers; FUN_140d2a980 releases them last to first.
@@ -482,24 +357,6 @@ void PointerArray16B::FUN_140d2a980()
 
 // @f4 0x140d2a9d0
 namespace f4m_140d2a9d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Sixty-four reference-counted pointers; FUN_140d2a9d0 releases them last to first.

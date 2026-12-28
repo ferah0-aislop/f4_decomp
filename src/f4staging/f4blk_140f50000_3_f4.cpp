@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f53660
 namespace f4m_140f53660 {
@@ -22,16 +23,6 @@ extern bool FUN_14040b440(TESObjectREFR *self, class TESBoundObject * apObj);
 
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        long remaining = _InterlockedDecrement(&refCount);
-        if (!(remaining & 0x3ff))
-            DeleteThis();
-    }
-};
 class TESObjectREFR {
 public:
     char formHeader[16];

@@ -13,6 +13,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140107b20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -38,13 +39,6 @@ public:
 static inline float SqrXYLength(const NiPoint3& point) {
     return point.y * point.y + point.x * point.x;
 }
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;

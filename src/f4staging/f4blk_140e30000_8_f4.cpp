@@ -5,32 +5,13 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e38380
 namespace f4m_140e38380 {
 class Actor;
 
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long iRefCount;
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&iRefCount);
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3FF) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -113,7 +94,7 @@ public:
             uint32_t uiEntryFlags = rEntry.uiFlags;
             if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
             {
-                if ((static_cast<uint32_t>(arSmartPointer.pObject->iRefCount) >> 11) == uiIndex)
+                if ((static_cast<uint32_t>(arSmartPointer.pObject->m_uiRefCount) >> 11) == uiIndex)
                 {
                     return arSmartPointer != 0;
                 }
@@ -273,23 +254,6 @@ public:
     Handle handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // Drops one reference; the low 10 bits of the count are the reference count.
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;   // 08
-};
 
 // src: PC_PDB_2019 (IKeywordFormBase)
 class IKeywordFormBase

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c60000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -137,18 +138,6 @@ public:
     return FUN_141b0efd0(getMemoryManager(), size, 0, false);
   }
 };
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() {
-    unsigned count = _InterlockedDecrement(&m_uiRefCount);
-    if (!count)
-      DeleteThis();
-  }
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-};
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -276,7 +265,6 @@ NiMeshPSysData::NiMeshPSysData(unsigned short usMaxNumParticles,
 // @f4 0x141c66a60
 namespace f4m_141c66a60 {
 void NiFree(void*);
-class NiRefObject {public:virtual ~NiRefObject();virtual void DeleteThis();long m_uiRefCount;void DecRefCount(){unsigned int newRefCount=_InterlockedDecrement(&m_uiRefCount);if(newRefCount==0)DeleteThis();}};
 class NiAVObject:public NiRefObject {};
 class NiNode:public NiAVObject {};
 template<class T> class NiTObjectArray {public:virtual ~NiTObjectArray();};
@@ -597,13 +585,6 @@ void NiMeshPSysData::RemoveParticle(unsigned short usParticle)
 namespace f4m_141c66d80 {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 
@@ -624,7 +605,7 @@ public:
     ~NiPointer() throw()
     {
         T* pObject = m_pObject;
-        if (pObject && AtomicDecrement(&pObject->m_uiRefCount) == 0) pObject->DeleteThis();
+        if (pObject && AtomicDecrement(reinterpret_cast<volatile long*>(&pObject->m_uiRefCount)) == 0) pObject->DeleteThis();
     }
     T* m_pObject;
 };

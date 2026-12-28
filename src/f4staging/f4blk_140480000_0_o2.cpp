@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSSimpleList.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140480020
 namespace f4m_140480020 {
@@ -559,23 +560,6 @@ void FUN_140480910(Object* apThis)
 
 // @f4 0x140480930
 namespace f4m_140480930 {
-// src: RTTI (BSHandleRefObject: NiRefObject whose low 10 count bits are the reference count)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned int QRefCount() const { return const_cast<const long&>(refCount) & 0x3ff; }
-
-    volatile long refCount;  // 08
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: 21 index bits, 5 age bits)
 template <int INDEX_BITS, int AGE_SHIFT>

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c10000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -47,24 +48,6 @@ inline void* operator new[](unsigned __int64 aSize)
 // include/ has it
 
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
-// as CommonLibF4 NiRefObject.h spells it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (member, constructors, destructor, both assignments, Acquire, Release and their parameters); an
 // assignment takes the new object through Acquire, stores it, then lets the old one go through Release, as the
@@ -536,17 +519,6 @@ public:
     if (DAT_1438cce00 != 2)
       FUN_141b0f450(reinterpret_cast<char *>(&DAT_1438cc980), &DAT_1438cce00);
     FUN_141b0f2e0(&DAT_1438cc980, p, false);
-  }
-};
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&refCount);
-    if (newRefCount == 0)
-      DeleteThis();
   }
 };
 class BSFixedString {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <atomic>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14124d000
 #pragma push_macro("g_vectorfConstants")
@@ -102,17 +103,6 @@ public:
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> Handle;
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void release() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
 };
@@ -131,15 +121,15 @@ public:
     T *old = ptr;
     if (value != old) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->release();
+        old->DecRefCount();
     }
   }
   ~NiPointer() throw() {
     if (ptr)
-      ptr->release();
+      ptr->DecRefCount();
   }
 };
 
@@ -159,7 +149,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index)
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);
@@ -361,21 +351,6 @@ bool PlayerCamera::CanActivateObjects() const
 
 // @f4 0x14124d3b0
 namespace f4m_14124d3b0 {
-// The handle-reference base of a reference: a vtable (DeleteThis at slot 1) and the handle/reference count.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class Actor
 {
@@ -414,7 +389,7 @@ public:
     {
         if (m_pObject != object) {
             if (object)
-                _InterlockedIncrement(&object->handleRef.refCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&object->handleRef.m_uiRefCount));
             T* previous = m_pObject;
             m_pObject = object;
             if (previous)
@@ -457,7 +432,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     const HandleEntry& entry = DAT_1438cd030[index];
     pointer = entry.object ? T::FromHandleRef(entry.object) : 0;
     if ((entry.bits & 0x4000000) != 0 && (entry.bits & 0x3e00000) == (value & 0x3e00000) &&
-        (static_cast<uint32_t>(pointer.m_pObject->handleRef.refCount) >> 11) == index) {
+        (static_cast<uint32_t>(pointer.m_pObject->handleRef.m_uiRefCount) >> 11) == index) {
         return true;
     }
     pointer = 0;

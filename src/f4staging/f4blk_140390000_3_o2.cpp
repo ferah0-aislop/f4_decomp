@@ -8,6 +8,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140393110
 namespace f4m_140393110 {
@@ -655,19 +656,6 @@ namespace f4m_140393910 {
 // src: reasoned name unknown; kept as the placeholder.
 
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 class DoorTeleportData {
 public:

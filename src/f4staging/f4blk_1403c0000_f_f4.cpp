@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403cf060
 namespace f4m_1403cf060 {
@@ -51,17 +52,6 @@ class TESWorldSpace;
 struct LOADED_CELL_DATA;
 struct LOADED_REF_DATA;
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 // src: PDB 1.10.155 (members, the destructor, GetSize, GetAt and its parameter)

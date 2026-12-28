@@ -121,15 +121,6 @@ namespace BSScript
     };
 }
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>

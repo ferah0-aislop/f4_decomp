@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411675c0
 namespace f4m_1411675c0 {
@@ -66,21 +67,6 @@ void FUN_1411675c0(Object* apArg1, void* apArg2)
 // @f4 0x141167cb0
 namespace f4m_141167cb0 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -234,7 +220,7 @@ public:
         ActorPointer actor = LookupActor(handle);
         buffer->SaveFormID(actor.m_pointer, 0);
         if (actor.m_pointer)
-            actor.m_pointer->DecRefHandle();
+            actor.m_pointer->DecRefCount();
     }
 
     NiPoint3 AttackerLocation;          // 10

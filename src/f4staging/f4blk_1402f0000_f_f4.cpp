@@ -327,21 +327,6 @@ extern hknpCompressedMeshShape* FUN_141d8c7a0(void* arCombinedBodies, hkVector4f
 // ---------------------------------------------------------------------------------------------------------------
 // Scene graph
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    inline void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    inline void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 class NiObjectNET : public NiObject {
 public:

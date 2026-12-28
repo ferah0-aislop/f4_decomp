@@ -684,20 +684,6 @@ public:
 };
 
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() throw()
-    {
-        unsigned int uiCount = _InterlockedDecrement(&m_uiRefCount);
-        if (uiCount == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

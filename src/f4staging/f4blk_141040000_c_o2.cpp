@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141040000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14104c030
 namespace f4m_14104c030 {
@@ -622,22 +624,6 @@ void FUN_14104c750(Table_FUN_14104c750* table)
 
 // @f4 0x14104c890
 namespace f4m_14104c890 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class CombatInventoryItem : public NiRefObject {
@@ -738,20 +724,6 @@ void FUN_14104c970(Arr_141352db0* arr, uint32_t index, uint32_t count) {
 namespace f4m_14104ca60 {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 
 class CombatInventoryItem : public NiRefObject {};
@@ -979,24 +951,6 @@ Iterator SmartPtrArray::FUN_14104cca0(Iterator pos)
 
 // @f4 0x14104cd60
 namespace f4m_14104cd60 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A BSTArray of counted pointers.

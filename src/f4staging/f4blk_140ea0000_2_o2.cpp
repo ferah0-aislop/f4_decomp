@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ea2000
 namespace f4m_140ea2000 {
@@ -22,13 +23,6 @@ namespace f4m_140ea2040 {
 class Actor;
 class TESBoundObject;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() throw() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((count & 0x3ff) == 0) DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char referenceState[0xe0 - 0x30];

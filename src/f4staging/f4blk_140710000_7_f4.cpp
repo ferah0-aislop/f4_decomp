@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140717de0
 namespace f4m_140717de0 {
@@ -22,22 +23,6 @@ public:
     Handle m_handle;
 };
 
-// src: symbol map (BSHandleRefObject)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits count them)
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 class TESFile;
 
@@ -55,7 +40,7 @@ public:
     ~NiPointer()
     {
         if (m_pObject)
-            m_pObject->DecRefHandle();
+            m_pObject->DecRefCount();
     }
     operator T*() const { return m_pObject; }
 

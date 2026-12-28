@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <utility>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c74070
 namespace f4m_140c74070 {
@@ -849,20 +850,6 @@ class BGSArtObjectCloneTask;
 // src: RTTI class names. Unused virtual slots are reserved in these partial declarations.
 #define RESERVED_VIRTUAL(slot) virtual void ReservedVirtual##slot();
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class TESForm {
     RESERVED_VIRTUAL(000) RESERVED_VIRTUAL(001) RESERVED_VIRTUAL(002) RESERVED_VIRTUAL(003) RESERVED_VIRTUAL(004)

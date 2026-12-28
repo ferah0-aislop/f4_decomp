@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <type_traits>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140db01c0
 namespace f4m_140db01c0 {
@@ -467,11 +468,6 @@ class TESBoundObject;
 class ExtraDataList {
 public:
     TBO_InstanceData* GetInstanceData() const;
-};
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    unsigned int uiRefCount;
 };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };

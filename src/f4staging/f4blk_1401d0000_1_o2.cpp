@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1401d1000
 namespace f4m_1401d1000 {
@@ -472,24 +473,6 @@ void FUN_1401d1500(const ObservedLayout1* typed1)
 
 // @f4 0x1401d1560
 namespace f4m_1401d1560 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_1401d1560 releases both, the second first.

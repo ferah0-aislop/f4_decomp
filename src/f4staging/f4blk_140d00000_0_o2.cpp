@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d00110
 namespace f4m_140d00110 {
@@ -52,12 +53,6 @@ public:
 
 extern void FUN_140154060(TESForm* self, bool abValue) throw();
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    void IncRefCount() { _InterlockedIncrement(&uiRefCountAndHandle); }
-    long uiRefCountAndHandle;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {

@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140b02070
 namespace f4m_140b02070 {
@@ -410,16 +411,6 @@ void FUN_140b02d80(char* arg0, uint8_t arg1)
 
 // @f4 0x140b02dd0
 namespace f4m_140b02dd0 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  long refCount;
-  void Release() throw() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 
 template <class T> class NiPointer {
 public:
@@ -427,7 +418,7 @@ public:
   NiPointer() throw() : ptr(0) {}
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
 };
 

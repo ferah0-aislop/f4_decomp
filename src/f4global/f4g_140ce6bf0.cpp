@@ -1,6 +1,8 @@
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 extern char DAT_1438cc980[];          // cbuffer
 extern unsigned int DAT_1438cce00;    // uiinitFence
@@ -26,23 +28,6 @@ inline void operator delete(void* p)
     MemoryManager::GetSingleton().Deallocate(p, false);
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long IncRefCount() { return _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;   // +0x08
-};
 
 template <class T>
 class NiPointer

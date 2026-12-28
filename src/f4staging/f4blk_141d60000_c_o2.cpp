@@ -12,6 +12,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141d6c0b0
 namespace f4m_141d6c0b0 {
@@ -146,24 +147,6 @@ bool SmartPtrArray::FUN_141d6c1e0(uint32_t newSize) {
 
 // @f4 0x141d6c3c0
 namespace f4m_141d6c3c0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // The source of the copy: a reference-counted pointer and a 32-bit value.
 struct PointerWithValueSource6c3c0
@@ -189,7 +172,7 @@ void PointerWithValue6c3c0::FUN_141d6c3c0(const PointerWithValueSource6c3c0& a_s
 	NiRefObject* old = m_object.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_object.m_pObject = object;
 		if (old) {
@@ -202,24 +185,6 @@ void PointerWithValue6c3c0::FUN_141d6c3c0(const PointerWithValueSource6c3c0& a_s
 
 // @f4 0x141d6c420
 namespace f4m_141d6c420 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // The source of the copy: a reference-counted pointer and a 32-bit value.
 struct PointerWithValueSource6c420
@@ -245,7 +210,7 @@ void PointerWithValue6c420::FUN_141d6c420(const PointerWithValueSource6c420& a_s
 	NiRefObject* old = m_object.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_object.m_pObject = object;
 		if (old) {

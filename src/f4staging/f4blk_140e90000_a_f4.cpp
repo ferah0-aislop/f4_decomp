@@ -2,25 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e9a510
 namespace f4m_140e9a510 {
 class HandleManager;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&iRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long iRefCount;
-};
 
 class TESObjectREFR
 {

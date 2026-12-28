@@ -9,6 +9,7 @@
 #include <Windows.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140109010
 namespace f4m_140109010 {
@@ -594,20 +595,6 @@ public:
     uint8_t unknown008[0x18];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class Reference : public FormPart, public BSHandleRefObject
 {

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140eaff80
 namespace f4m_140eaff80 {
@@ -90,13 +91,6 @@ struct SpringArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
   }
 };
-struct BSHandleRefObject : NiRefObject {
-  void Release() {
-    long n = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(n & 0x3ff))
-      DeleteThis();
-  }
-};
 struct TESObjectREFR {
   struct Interface {
     void *formMethods[51];
@@ -110,7 +104,7 @@ struct RefPtr {
   RefPtr() : ptr(0) {}
   ~RefPtr() {
     if (ptr)
-      ptr->refObject.Release();
+      ptr->refObject.DecRefCount();
   }
 };
 struct PlayerCharacter {

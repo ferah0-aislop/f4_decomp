@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1410e9000
 namespace f4m_1410e9000 {
@@ -124,24 +125,6 @@ void FUN_1410e90a0(const ObservedLayout1* typed1)
 
 // @f4 0x1410e9100
 namespace f4m_1410e9100 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -183,24 +166,6 @@ void RefPointerPaire9100::FUN_1410e9100()
 
 // @f4 0x1410e9150
 namespace f4m_1410e9150 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free

@@ -6,26 +6,11 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14104f360
 namespace f4m_14104f360 {
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -150,7 +135,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -432,20 +417,6 @@ class BSPointerHandle : public HandleType
 
 extern const BSPointerHandle<Actor> DAT_1438cce04;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <typename T>
 class NiPointer
@@ -466,7 +437,7 @@ public:
         if (m_pObject != apObject)
         {
             if (apObject)
-                _InterlockedIncrement(&apObject->handleRef.m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&apObject->handleRef.m_uiRefCount));
             T* pPrevious = m_pObject;
             m_pObject = apObject;
             if (pPrevious)
@@ -886,16 +857,6 @@ bool CombatInventoryItemOneHandedBlock::CheckShouldEquip(CombatController* apCom
 namespace f4m_14104fb20 {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
@@ -1194,20 +1155,6 @@ class BSPointerHandle : public HandleType
 
 extern const BSPointerHandle<Actor> DAT_1438cce04;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 template <typename T, typename Manager>

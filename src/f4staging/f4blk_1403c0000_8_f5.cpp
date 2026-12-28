@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <math.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403c8e70
 namespace f4m_1403c8e70 {
@@ -70,20 +71,6 @@ public:
     char pad2[5];
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&refCount)); }
-    void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-        if ((newRefCount & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned refCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

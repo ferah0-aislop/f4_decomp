@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d77c50
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -52,15 +53,6 @@ public:
   char cellState[0x20];
   unsigned char cCellFlags;
   bool IsSkyCell() const { return (iFormFlags >> 13) & 1; }
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void ReleaseHandleRef() {
-    unsigned count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -158,7 +150,7 @@ public:
   }
   ~NiPointer() {
     if (ptr)
-      ptr->ReleaseHandleRef();
+      ptr->DecRefCount();
   }
 };
 

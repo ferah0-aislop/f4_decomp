@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14117c040
 namespace f4m_14117c040 {
@@ -325,21 +326,6 @@ void FUN_14117c2d0(void* owner, PopStack8* stack)
 
 // @f4 0x14117c310
 namespace f4m_14117c310 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 
@@ -398,21 +384,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationLargeActor>
 
 // @f4 0x14117c350
 namespace f4m_14117c350 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 

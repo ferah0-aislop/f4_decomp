@@ -477,15 +477,6 @@ public:
 };
 
 
-// An object that handles can point at; the low ten bits of its count are references.  src: RTTI (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t QRefCount() const { return refCount & 0x3ff; }
-
-    uint32_t refCount;
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

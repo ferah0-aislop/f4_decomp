@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -15,6 +16,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x141d23130
 namespace f4m_141d23130 {
@@ -189,24 +191,6 @@ namespace BSRandom
     uint32_t UnsignedInt(uint32_t low, uint32_t high);
 }
 
-// src: PC_PDB_2019
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-        {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 
 class NiTexture;

@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ca70c0
 namespace f4m_140ca70c0 {
@@ -273,12 +274,6 @@ private:
     void* Reserve();
 };
 
-// src: PDB 1.10.155 (class; the size, 0x10)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-};
 
 // src: PDB 1.10.155 (class template; the size, 0x8)
 template <class TEvent>

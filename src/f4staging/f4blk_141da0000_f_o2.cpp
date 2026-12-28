@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141da0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
@@ -322,14 +323,6 @@ public:
     void SetFlag(uint32_t flag, bool on);
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;      // +0x08
-};
 
 class NiProperty : public NiRefObject
 {
@@ -542,7 +535,7 @@ BSGeometry* FUN_141daf630(BSGeometry* src)
     FUN_141bc3820(shape, positions, normals, tangents, bitangents, 0, false);
     if (shape && src->parent)
     {
-        _InterlockedIncrement(&src->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&src->m_uiRefCount));
         NiNode* parent = src->parent;
         ((void (*)(NiNode*, BSGeometry*))VCall(parent, 0x1e8))(parent, src);
         ((void (*)(NiNode*, BSGeometry*, bool))VCall(parent, 0x1d0))(parent, shape, true);
@@ -553,9 +546,9 @@ BSGeometry* FUN_141daf630(BSGeometry* src)
         if (old != prop)
         {
             if (prop)
-                _InterlockedIncrement(&prop->refCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&prop->m_uiRefCount));
             shape->property = prop;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0)
                 old->DeleteThis();
         }
         NiProperty* own = shape->property;
@@ -566,7 +559,7 @@ BSGeometry* FUN_141daf630(BSGeometry* src)
         FUN_140196590(shape, src->shader);
         shape->shader->SetFlag(1, false);
         shape->SetSkinData(src->GetSkinData());
-        if (_InterlockedDecrement(&src->refCount) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&src->m_uiRefCount)) == 0)
             src->DeleteThis();
     }
     FUN_141d0dec0(&DAT_1461e0900, lock);

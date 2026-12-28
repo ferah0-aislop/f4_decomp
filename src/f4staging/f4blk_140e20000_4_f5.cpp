@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e246e0
 namespace f4m_140e246e0 {
@@ -327,10 +328,6 @@ public:
     uint8_t unknown000[0x58];
 };
 
-// src: PDB 1.10.155 (class, base; the size, 0x10)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class TESObjectCELL;
 

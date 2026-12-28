@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d60000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -379,24 +380,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed) throw();
 }
 
-// src: RTTI and modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    long refCount;
-};
 
 // src: RTTI and modding community
 class NiAVObject : public NiRefObject {

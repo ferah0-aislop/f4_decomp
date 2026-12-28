@@ -3,6 +3,7 @@
 #include <string.h>
 #include <float.h>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // src: PC_PDB_2019 0x140430040
 
@@ -399,12 +400,6 @@ public:
     BipedAnim* pBiped;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t uiRefCount;
-};
 
 class BSTEventSink_FUN_A {
 public:

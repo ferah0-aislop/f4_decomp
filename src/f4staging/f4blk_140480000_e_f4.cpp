@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x14048e3f0
 namespace f4m_14048e3f0 {
@@ -332,21 +334,6 @@ namespace BSGraphics
 struct Texture;
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class NiTexture : public NiRefObject
 {

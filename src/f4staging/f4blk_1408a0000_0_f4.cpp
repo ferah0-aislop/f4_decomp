@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1408a0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -654,24 +655,7 @@ extern uint32_t DAT_1438cce04;
 
 class ActorStance;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor
 {
@@ -747,7 +731,7 @@ public:
         if (arSmartPointer.pObject != pObj)
         {
             if (pObj)
-                _InterlockedIncrement(&pObj->handleRefObject.m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&pObj->handleRefObject.m_uiRefCount));
             if (arSmartPointer.pObject)
                 arSmartPointer.pObject->handleRefObject.DecRefCount();
             arSmartPointer.pObject = pObj;
@@ -847,17 +831,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return DAT_1438cc980;
 }
 
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    // src: modding community
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-
-    uint32_t refCount;  // src: modding community
-};
 
 
 // src: PC_PDB_2019 (class name)

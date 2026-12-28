@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140197070
 namespace f4m_140197070 {
@@ -658,24 +659,6 @@ void Table_140197ea0::FUN_140197ea0(void* const& a_key, void* a_value)
 
 // @f4 0x140197f00
 namespace f4m_140197f00 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A BSTArray of counted pointers.

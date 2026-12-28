@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403c5080
 namespace f4m_1403c5080 {
@@ -237,27 +238,6 @@ public:
     virtual NiNode* IsNode();
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 struct ObjectRefLoadedData
 {

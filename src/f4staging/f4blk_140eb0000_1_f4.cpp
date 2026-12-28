@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140eb18d0
 namespace f4m_140eb18d0 {
@@ -219,18 +220,6 @@ public:
     }
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DeleteThisNoThrow() throw() { DeleteThis(); }
-    void Release() {
-        unsigned remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
-        if (!(remaining & 0x3ff))
-            DeleteThisNoThrow();
-    }
-};
 
 template <class T> class NiPointer {
 public:
@@ -241,15 +230,15 @@ public:
         T* old = ptr;
         if (old != value) {
             if (value)
-                _InterlockedIncrement(&value->refCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
             ptr = value;
             if (old)
-                old->Release();
+                old->DecRefCount();
         }
     }
     ~NiPointer() {
         if (ptr)
-            ptr->Release();
+            ptr->DecRefCount();
     }
 };
 
@@ -342,7 +331,7 @@ public:
             HandleEntry& entry = DAT_1438cd030[index];
             spSmartPointerOut.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
-                (static_cast<unsigned>(spSmartPointerOut.get()->refCount) >> 11) != index) {
+                (static_cast<unsigned>(spSmartPointerOut.get()->m_uiRefCount) >> 11) != index) {
                 aHandle.value = 0;
                 spSmartPointerOut.Set(0);
             }

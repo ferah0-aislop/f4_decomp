@@ -316,16 +316,6 @@ public:
     volatile long m_uiRefCount;   // 08
 };
 
-// src: PC_PDB_2019 (BSHandleRefObject: the low 10 bits of the count are references)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 // src: PC_PDB_2019 (Actor, reduced: TESObjectREFR's BSHandleRefObject base at +0x20, data.location at +0xd0)

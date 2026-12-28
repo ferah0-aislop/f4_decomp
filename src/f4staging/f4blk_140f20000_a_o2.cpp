@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f20000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -7,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiRefObject.h"
 
 // @f4 0x140f2a010
 namespace f4m_140f2a010 {
@@ -371,14 +373,6 @@ void FUN_140f2a380(MovementControllerNPCPlannerView* view, float value)
 
 // @f4 0x140f2a400
 namespace f4m_140f2a400 {
-// Base of reference-counted engine objects (NiRefObject).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 0x08
-};
 
 // Smart pointer holding one reference (NiPointer).
 template <class T>
@@ -388,7 +382,7 @@ struct NiPointer
     ~NiPointer()
     {
         T* current = object;
-        if (current && _InterlockedDecrement(&current->refCount) == 0)
+        if (current && _InterlockedDecrement(reinterpret_cast<long*>(&current->m_uiRefCount)) == 0)
             delete current;
     }
 

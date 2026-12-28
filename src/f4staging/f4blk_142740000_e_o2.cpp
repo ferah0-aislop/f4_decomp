@@ -351,24 +351,6 @@ void FUN_14274e6a0(Array_14274e6a0* array, uint64_t* value)
 
 // @f4 0x14274e7d0
 namespace f4m_14274e7d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 class Element_14274e7d0;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140260000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14026f410
 namespace f4m_14026f410 {
@@ -100,23 +102,6 @@ void FUN_14026f4c0(NiAVObject* apArg1)
 
 // @f4 0x14026f4f0
 namespace f4m_14026f4f0 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 
@@ -393,18 +378,12 @@ extern void FUN_141b0f2e0(void* manager, void* object, bool aligned);
 
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 #endif
 
 uint8_t* FUN_14026f930(uint8_t* object, unsigned int flags)
 {
     NiRefObject* referenced = *reinterpret_cast<NiRefObject**>(object + 0x30);
-    if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
+    if (referenced && _InterlockedDecrement(reinterpret_cast<long*>(&referenced->m_uiRefCount)) == 0) {
         referenced->DeleteThis();
     }
     if (flags & 1) {

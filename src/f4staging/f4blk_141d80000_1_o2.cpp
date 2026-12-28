@@ -366,16 +366,6 @@ bhkNPCollisionObjectUnlinked::LinkExtraData::~LinkExtraData()
 
 // @f4 0x141d81930
 namespace f4m_141d81930 {
-// src: RTTI (NiRefObject: intrusively reference-counted Gamebryo base)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;  // 08
-};
 
 
 class NiAVObject;

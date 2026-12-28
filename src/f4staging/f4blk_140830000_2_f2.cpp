@@ -3,20 +3,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1408329a0
 namespace f4m_1408329a0 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  volatile long refCount;
-  void IncRef() throw() { _InterlockedIncrement(&refCount); }
-  void DecRef() throw() {
-    if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -37,16 +27,16 @@ public:
   explicit NiPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &h) throw();
   ~NiPointer() throw() {
     if (ptr)
-      ptr->DecRef();
+      ptr->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
     T *pOld = ptr;
     if (pOld != apObject) {
       if (apObject)
-        apObject->IncRef();
+        apObject->IncRefCount();
       ptr = apObject;
       if (pOld)
-        pOld->DecRef();
+        pOld->DecRefCount();
     }
     return *this;
   }
@@ -80,7 +70,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.ptr);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned int)spSmartPointerOut.ptr->refCount >> 11) != iIndex)
+        ((unsigned int)spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
@@ -242,17 +232,6 @@ void ActivateChoiceListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIn
 
 // @f4 0x140832b40
 namespace f4m_140832b40 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  volatile long refCount;
-  void IncRef() throw() { _InterlockedIncrement(&refCount); }
-  void DecRef() throw() {
-    if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -272,28 +251,28 @@ public:
   NiPointer() throw() : ptr(0) {}
   NiPointer(T *p) throw() : ptr(p) {
     if (ptr)
-      ptr->IncRef();
+      ptr->IncRefCount();
   }
   explicit NiPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &h) throw();
   NiPointer(const NiPointer &other) throw() : ptr(other.ptr) {
     T *object = other.ptr;
     if (object)
-      object->IncRef();
+      object->IncRefCount();
     ptr = object;
   }
   void Set(T *value) throw() {
     T *old = ptr;
     if (value != old) {
       if (value)
-        value->IncRef();
+        value->IncRefCount();
       ptr = value;
       if (old)
-        old->DecRef();
+        old->DecRefCount();
     }
   }
   ~NiPointer() throw() {
     if (ptr)
-      ptr->DecRef();
+      ptr->DecRefCount();
   }
   operator T *() const throw() { return ptr; }
   T *operator->() const throw() { return ptr; }
@@ -345,7 +324,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index)
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);

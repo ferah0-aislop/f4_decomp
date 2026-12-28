@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140410000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <algorithm>
 #include <intrin.h>
 #include <math.h>
+#include "NiRefObject.h"
 
 // @f4 0x140410b80
 namespace f4m_140410b80 {
@@ -119,12 +121,6 @@ public:
   unsigned short capacity, freeIndex, numObjs;
   NiAVObject *GetAt(unsigned i) const { return children[i]; }
 };
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long refCount;
-};
 class BSMultiBoundShape : public NiRefObject {
 public:
   char shapeState[0x10];
@@ -160,9 +156,9 @@ struct BSMultiBound : NiRefObject {
     if (shape != value) {
       BSMultiBoundShape *old = shape;
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       shape = value;
-      if (old && _InterlockedDecrement(&old->refCount) == 0)
+      if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0)
         old->DeleteThis();
     }
   }

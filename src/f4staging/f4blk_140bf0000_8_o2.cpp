@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140bf0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
@@ -170,14 +171,6 @@ void FUN_140bf84d0(Obj_140bf84d0* pThis, Array_140bf84d0* pArray) {
 
 // @f4 0x140bf85b0
 namespace f4m_140bf85b0 {
-// Gamebryo reference counted object: vtable, then the count.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-
-    uint32_t m_uiRefCount;
-};
 
 // Reference counted object whose upper count bits hold the handle data.
 class BSHandleRefObject : public NiRefObject {

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14288a3d0
 namespace f4m_14288a3d0 {
@@ -349,24 +350,6 @@ BSWaterShaderMaterial* BSWaterShaderMaterial::FUN_14288ab40(uint32_t destruction
 
 // @f4 0x14288ae20
 namespace f4m_14288ae20 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // src: RTTI (??_7BSCubeMapCamera@@6B@ at DAT_143099bd8, the vtable this teardown installs).

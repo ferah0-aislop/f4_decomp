@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142820000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x142825230
 namespace f4m_142825230 {
@@ -754,24 +756,7 @@ namespace f4m_142825c70 {
 
 
 // Private stand-ins until include/ has the types.
-// Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    // src: CommonLibF4 NiRefObject.h
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t refCount;
-};
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
 

@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1408ab9a0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -27,20 +28,6 @@ namespace f4m_1408ab9a0 {
 
 class HandleManager;
 
-// src: PDB 1.10.155 (the destructor slot, IncRefCount and DecRefCount)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 
 class TESBoundObject;

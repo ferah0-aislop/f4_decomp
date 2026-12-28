@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f17050
 namespace f4m_140f17050 {
@@ -23,15 +24,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   }
   float lengthSquared() const { return x * x + y * y + z * z; }
 };
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  volatile long references;
-  void release() throw() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 struct TESObjectREFR : TESForm, BSHandleRefObject {
   char referenceState[0x90];
   NiPoint3A angle, position;
@@ -41,11 +33,11 @@ struct ActorPtr {
   Actor *ptr;
   ActorPtr(Actor *actor) : ptr(actor) {
     if (ptr)
-      _InterlockedIncrement(&ptr->references);
+      _InterlockedIncrement(reinterpret_cast<volatile long*>(&ptr->m_uiRefCount));
   }
   ~ActorPtr() throw() {
     if (ptr)
-      ptr->release();
+      ptr->DecRefCount();
   }
 
 private:
@@ -120,7 +112,7 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& arCenter, float a
           slot->ptr = current;
         }
       }
-      current->release();
+      current->DecRefCount();
     }
   }
   Actor* player = DAT_145aa4388;

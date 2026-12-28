@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1405227a0
 #pragma push_macro("VF1")
@@ -44,21 +45,6 @@ class TESObject : public TESForm {};
 
 class TESFaction : public TESForm {};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  __forceinline void Release() throw() { DeleteThis(); }
-  void DecRefCount() throw() {
-    unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-    if ((count & 0x3ff) == 0)
-      Release();
-  }
-  void IncRefCount() throw() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&refCount));
-  }
-  unsigned refCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -120,7 +106,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) !=
               index) {
         spSmartPointerOut.Set(0);
       }

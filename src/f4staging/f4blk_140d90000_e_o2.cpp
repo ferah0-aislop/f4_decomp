@@ -4,6 +4,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d9e3b0
 namespace f4m_140d9e3b0 {
@@ -725,16 +726,6 @@ void FUN_140d9ee50()
 
 // @f4 0x140d9ee60
 namespace f4m_140d9ee60 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() {
-    if (((unsigned)_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  volatile long uiRefCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -798,7 +789,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;

@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <type_traits>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1413fb050
 namespace f4m_1413fb050 {
@@ -582,7 +583,6 @@ class BSTEventSource {
     bool notifying;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 class IAnimationGraphManagerHolder {
 public:

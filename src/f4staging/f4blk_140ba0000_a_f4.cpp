@@ -1,24 +1,17 @@
 // src/f4staging/f4blk_140ba0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <string.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140baa5b0
 namespace f4m_140baa5b0 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    long uiRefCount;
-    void DecRefCount() throw() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 class TESObjectREFR;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle;
 template <class T, class Handle> class BSPointerHandle;
@@ -39,7 +32,7 @@ public:
         T* old = m_pObject;
         if (old != value) {
             if (value)
-                _InterlockedIncrement(&value->uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
             m_pObject = value;
             if (old)
                 old->DecRefCount();
@@ -72,7 +65,7 @@ public:
             HandleEntry& entry = DAT_1438cd030[index];
             out.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-                (static_cast<unsigned>(out.m_pObject->uiRefCount) >> 11) != index) {
+                (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
                 out.Set(0);
             }
         } else
@@ -194,25 +187,7 @@ void FUN_141b10d00(BSTArrayBase* apBase);
 void FUN_141b10fc0(BSTArrayBase* apBase);
 void FUN_141b11250(BSTArrayHeapAllocator* apAllocator);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 class BSReadWriteLock

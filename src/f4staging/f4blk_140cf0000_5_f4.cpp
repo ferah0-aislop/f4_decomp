@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140cf5880
 namespace f4m_140cf5880 {
@@ -56,9 +57,6 @@ public:
     bool bNotifying;                                    // +50 guess
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class IAnimationGraphManagerHolder
 {

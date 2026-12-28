@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d90010
 namespace f4m_140d90010 {
@@ -828,14 +829,6 @@ bool Actor::ShouldAttackWithoutCrime(Actor* apActor)
 // @f4 0x140d90cc0
 namespace f4m_140d90cc0 {
 class HandleManager;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() throw() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *ptr;
@@ -845,7 +838,7 @@ public:
 
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) throw() {
     if (ptr != value) {
@@ -854,7 +847,7 @@ public:
         value->IncRefCount();
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };

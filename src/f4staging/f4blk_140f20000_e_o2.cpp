@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -11,6 +12,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x140f2e070
 namespace f4m_140f2e070 {
@@ -1093,13 +1095,6 @@ void OptWarpToMessageArray::DestructItems(uint32_t start, uint32_t count)
 
 // @f4 0x140f2eed0
 namespace f4m_140f2eed0 {
-// src: modding community (NiRefObject: virtual destructor, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    volatile long refCount;  // 08
-};
 
 // src: modding community (NiPointer: drops its reference when it goes away)
 class NiPointer {
@@ -1107,7 +1102,7 @@ public:
     ~NiPointer()
     {
         NiRefObject* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        if (held && _InterlockedDecrement(reinterpret_cast<volatile long*>(&held->m_uiRefCount)) == 0) {
             delete held;
         }
     }

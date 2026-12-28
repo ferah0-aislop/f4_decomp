@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140cc57a0
 namespace f4m_140cc57a0 {
@@ -80,21 +81,6 @@ void UpdateInteriorReception(TESObjectCELL* cell) {
 
 // @f4 0x140cc5860
 namespace f4m_140cc5860 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    uint32_t QHandleIndex() const { return static_cast<uint32_t>(refCount) >> 11; }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 struct RADIO_DATA {
     RADIO_DATA() : fFrequency(0), fUnk04(0), fRange(0), unk0C(false) {}
@@ -178,7 +164,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleEntry& entry = DAT_1438cd030[index];
         smartPointer = static_cast<T*>(entry.object);
         uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleEntryIndex() != index)
             smartPointer = 0;
     } else {
         smartPointer = 0;
@@ -531,21 +517,6 @@ BSContainer::ForEachResult RangeVisitor::FUN_140cc5860(ObjectRefHandle& ahTransR
 
 // @f4 0x140cc5ba0
 namespace f4m_140cc5ba0 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    uint32_t QHandleIndex() const { return static_cast<uint32_t>(refCount) >> 11; }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 struct RADIO_DATA {
     RADIO_DATA() : fFrequency(0), fUnk04(0), unk08(0), unk0C(false) {}
@@ -628,7 +599,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleEntry& entry = DAT_1438cd030[index];
         smartPointer = static_cast<T*>(entry.object);
         uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleEntryIndex() != index)
             smartPointer = 0;
     } else {
         smartPointer = 0;

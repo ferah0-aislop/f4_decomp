@@ -879,24 +879,6 @@ void FUN_14103dd60(void* apArg1, void* apArg2)
 
 // @f4 0x14103dda0
 namespace f4m_14103dda0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct Member08
@@ -922,7 +904,7 @@ void PointerAndMember_14103dda0::FUN_14103dda0(void* a_source)
 	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_pointer.m_pObject = object;
 		if (old) {

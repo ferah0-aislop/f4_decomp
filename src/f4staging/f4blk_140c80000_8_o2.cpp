@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c880d0
 namespace f4m_140c880d0 {
@@ -619,22 +620,6 @@ public:
     Actor* GetTargetAsActor();
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() {
-        _InterlockedIncrement(&uiRefCount);
-    }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long uiRefCount;
-};
 
 class TESForm {
 public:

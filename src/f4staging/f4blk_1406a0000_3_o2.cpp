@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1406a0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_COUNTED_IN
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
@@ -7,6 +8,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
 
 // @f4 0x1406a3000
 namespace f4m_1406a3000 {
@@ -795,14 +797,6 @@ struct AttackData {
 class BGSEquipSlot;
 class TESRace;
 
-// src: PC_PDB_2019 (layout)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (layout)
 class BGSAttackData : public NiRefObject {
@@ -819,7 +813,7 @@ public:
 template <class T>
 class NiPointer {
 public:
-    NiPointer(T* apObject) : m_pObject(apObject) { if (m_pObject) _InterlockedIncrement(&m_pObject->m_uiRefCount); }
+    NiPointer(T* apObject) : m_pObject(apObject) { if (m_pObject) _InterlockedIncrement(reinterpret_cast<volatile long*>(&m_pObject->m_uiRefCount)); }
 
     T* m_pObject;
 };
@@ -893,7 +887,7 @@ void BGSAttackDataMap::Load(TESForm* apOwner, TESFile* apFile)
         pData->strEventName.FUN_141b41ed0(*tmp.FUN_141b41d40(pstring));
         tmp.FUN_141b41e60();
         AttackDataMap.Insert(pData->strEventName, spattackData);
-        if (_InterlockedDecrement(&pData->m_uiRefCount) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->m_uiRefCount)) == 0)
             pData->DeleteThis();
         break;
     }

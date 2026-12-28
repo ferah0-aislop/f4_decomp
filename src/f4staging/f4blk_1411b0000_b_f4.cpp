@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1411b0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -12,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411bb010
 namespace f4m_1411bb010 {
@@ -299,16 +301,6 @@ float CombatBehaviorContextCover::CalcCoverFlankChance() const
 namespace f4m_1411bb1b0 {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs.
 class TESFile;
@@ -640,25 +632,7 @@ float CombatBehaviorContextCover::CalcCoverPairedRushChance() const
 namespace f4m_1411bb320 {
 class HandleManager;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    unsigned int m_uiRefCount;  // +08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs.
 class TESFile;
@@ -1032,22 +1006,7 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 
 
@@ -1315,26 +1274,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    uint32_t QHandleIndex() const { return (uint32_t)m_uiRefCount >> 11; }
-
-    long m_uiRefCount;                  // 08
-};
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; 0x110 bytes)
@@ -1490,7 +1429,7 @@ public:
             BSPointerHandleManagerEntry& entry = DAT_1438cd030[uiIndex];
             arSmartPointer = static_cast<T*>(static_cast<TESObjectREFR*>(entry.m_pObject));
             if (!(entry.m_handle & 0x4000000) || (entry.m_handle & 0x3e00000) != uiAge ||
-                arSmartPointer->QHandleIndex() != uiIndex) {
+                arSmartPointer->QHandleEntryIndex() != uiIndex) {
                 arSmartPointer = 0;
             }
         } else {
@@ -1806,30 +1745,7 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 
 

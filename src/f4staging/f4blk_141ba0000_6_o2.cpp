@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <float.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141ba6000
 namespace f4m_141ba6000 {
@@ -123,24 +124,6 @@ void ClearPagedQueue_141ba6040(PagedQueue_141ba6040* q, bool freeAll) {
 
 // @f4 0x141ba6190
 namespace f4m_141ba6190 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // One page of the queue: 256 pointers, then the link to the next page.

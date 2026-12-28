@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -156,17 +157,6 @@ inline long AtomicDecrement(volatile long* v)
     return count;
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if (AtomicDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {
 };

@@ -7,6 +7,7 @@
 #include <atomic>
 #include <stdint.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1402472c0
 namespace f4m_1402472c0 {
@@ -552,23 +553,6 @@ namespace LocationLinked
 template <class T>
 class BSTEventSource;
 
-// The reference-count block a handle-referenced object carries at +0x20.
-struct BSHandleRefObject
-{
-    void** vtable;
-    std::atomic<long> refCount;
-
-    // Drops one reference; every 0x400th release deletes the object.
-    void DecRefCount()
-    {
-        long count = refCount.fetch_sub(1) - 1;
-        if ((count & 0x3ff) == 0)
-        {
-            void** vt = vtable;
-            ((void (*)(BSHandleRefObject*))vt[1])(this);
-        }
-    }
-};
 
 
 struct TESObjectREFR : TESForm

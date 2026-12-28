@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1411c0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1411cb190
 namespace f4m_1411cb190 {
@@ -407,24 +409,6 @@ void Object1411cb790::FUN_1411cb790()
 
 // @f4 0x1411cb7d0
 namespace f4m_1411cb7d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -465,24 +449,6 @@ void PointerPaircb7d0::FUN_1411cb7d0()
 
 // @f4 0x1411cb820
 namespace f4m_1411cb820 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -545,24 +511,6 @@ void CombatPathFlankCovercb820::FUN_1411cb820()
 
 // @f4 0x1411cb890
 namespace f4m_1411cb890 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -624,24 +572,6 @@ void CombatPathFlankCoverSharedcb890::FUN_1411cb890()
 
 // @f4 0x1411cb900
 namespace f4m_1411cb900 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -709,24 +639,6 @@ void CombatPathFlankCoverCoveredcb900::FUN_1411cb900()
 
 // @f4 0x1411cb970
 namespace f4m_1411cb970 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -787,13 +699,6 @@ void CombatPathFlankCoverPlaincb970::FUN_1411cb970()
 
 // @f4 0x1411cb9e0
 namespace f4m_1411cb9e0 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	char pad00[0x170];
@@ -805,7 +710,7 @@ void FUN_1411cb9e0(Object* apThis)
 {
 	if (NiRefObject* p170 = apThis->p170)
 	{
-		if (_InterlockedDecrement(&p170->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p170->m_uiRefCount)) == 0)
 			p170->DeleteThis();
 	}
 	FUN_1411ed740(apThis);
@@ -874,24 +779,6 @@ void BGSProcedureBase_ParameterArray_ParameterArray::FUN_1411cba70()
 
 // @f4 0x1411cbba0
 namespace f4m_1411cbba0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_1411cbba0 releases both, the second first.
@@ -968,24 +855,6 @@ void FUN_1411cbbf0(Holder_1411cbbf0* self)
 
 // @f4 0x1411cbcb0
 namespace f4m_1411cbcb0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_1411cbcb0 releases both, the second first.
@@ -1006,13 +875,6 @@ void PointerPaircbcb0::FUN_1411cbcb0()
 
 // @f4 0x1411cbd00
 namespace f4m_1411cbd00 {
-// src: PDB 1.10.155
-struct NiRefObject
-{
-  virtual void dtr_NiRefObject(); // vtable slot 0
-  virtual void DeleteThis();     // vtable slot 1
-  volatile long m_uiRefCount;    // offset 8
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorFindCover
@@ -1035,7 +897,7 @@ void CombatBehaviorFindCover::FUN_1411cbd00()
   object = spSuppressiveFireBehavior;
   if (object != nullptr)
   {
-    remaining = _InterlockedDecrement(&object->m_uiRefCount);
+    remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
     if (remaining == 0)
       object->DeleteThis();
   }
@@ -1043,7 +905,7 @@ void CombatBehaviorFindCover::FUN_1411cbd00()
   object = spCoverLocation;
   if (object != nullptr)
   {
-    remaining = _InterlockedDecrement(&object->m_uiRefCount);
+    remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
     if (remaining == 0)
       object->DeleteThis();
   }
@@ -1051,7 +913,7 @@ void CombatBehaviorFindCover::FUN_1411cbd00()
   object = spCoverSearchResult;
   if (object != nullptr)
   {
-    remaining = _InterlockedDecrement(&object->m_uiRefCount);
+    remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
     if (remaining == 0)
       object->DeleteThis();
   }
@@ -1059,7 +921,7 @@ void CombatBehaviorFindCover::FUN_1411cbd00()
   object = spCoverSearch;
   if (object != nullptr)
   {
-    remaining = _InterlockedDecrement(&object->m_uiRefCount);
+    remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
     if (remaining == 0)
       object->DeleteThis();
   }
@@ -1067,7 +929,7 @@ void CombatBehaviorFindCover::FUN_1411cbd00()
   object = spPath;
   if (object != nullptr)
   {
-    remaining = _InterlockedDecrement(&object->m_uiRefCount);
+    remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
     if (remaining == 0)
       object->DeleteThis();
   }
@@ -1076,24 +938,6 @@ void CombatBehaviorFindCover::FUN_1411cbd00()
 
 // @f4 0x1411cbda0
 namespace f4m_1411cbda0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A heap whose first dword is the base that handles are counted from.
@@ -1270,24 +1114,6 @@ void FUN_1411cbe70(Owner* object)
 
 // @f4 0x1411cbec0
 namespace f4m_1411cbec0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A word, a reference-counted pointer and a dword; FUN_1411cbec0 copies another one into it (the copy assignment).
@@ -1307,7 +1133,7 @@ PointerRecordcbec0& PointerRecordcbec0::FUN_1411cbec0(const PointerRecordcbec0& 
 	NiRefObject* object = a_other.m_object.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_object.m_pObject = object;
 		if (old) {

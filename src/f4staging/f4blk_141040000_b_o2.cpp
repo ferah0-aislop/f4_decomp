@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14104b090
 namespace f4m_14104b090 {
@@ -146,22 +147,6 @@ void NiCamera::FUN_14104b190(bool enable)
 
 // @f4 0x14104b1c0
 namespace f4m_14104b1c0 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class CombatInventoryItem : public NiRefObject {
@@ -578,20 +563,6 @@ namespace f4m_14104b6f0 {
 // pointer lets go of its reference. NiRefObject and NiPointer are private stand-ins with CommonLibF4's names
 // (NiRefObject.h, NiSmartPointer.h); the array and its entries are in own words.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 
 struct ObjectEntry

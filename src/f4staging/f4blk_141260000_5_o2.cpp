@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x141265a80
 namespace f4m_141265a80 {
@@ -162,20 +163,6 @@ void FUN_141265b00(Object* apArg1)
 
 // @f4 0x141265c00
 namespace f4m_141265c00 {
-class BSHandleRefObject
-{
-public:
-	virtual void Unk00();
-	virtual void DeleteThis();  // 08
-
-	void DecRefCount()
-	{
-		if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0)
-			DeleteThis();
-	}
-
-	long refCount;  // 08 (low 10 bits)
-};
 
 class TESObjectREFR
 {

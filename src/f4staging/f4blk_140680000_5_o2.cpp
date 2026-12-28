@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140680000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140685000
 namespace f4m_140685000 {
@@ -256,22 +258,6 @@ bool FUN_1406851a0(void* unused, Record** recordSlot) {
 
 // @f4 0x1406852d0
 namespace f4m_1406852d0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
 // register and the other three through SSE registers, which is how this forwarding compiles.
@@ -521,17 +507,6 @@ class NiAVObject;
 
 class NiMatrix3 { public: float m[9]; };
 
-class NiRefObject {
-
-public:
-
-    virtual ~NiRefObject();
-
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-
-};
 
 template <class T> class NiPointer {
 
@@ -545,7 +520,7 @@ public:
 
         if (p) {
 
-            uint32_t newRefCount = _InterlockedDecrement(&p->m_uiRefCount);
+            uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount));
 
             if (newRefCount == 0)
 

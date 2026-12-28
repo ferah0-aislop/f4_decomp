@@ -11,6 +11,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403ba0d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -66,20 +67,6 @@ public:
     explicit BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer

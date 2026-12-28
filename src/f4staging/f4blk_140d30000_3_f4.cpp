@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d30000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -18,14 +19,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// The base of Gamebryo's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-};
 
 // src: RTTI
 class NiAVObject : public NiRefObject {
@@ -39,7 +32,7 @@ public:
     ~NiPointer()
     {
         if (object) {
-            long count = _InterlockedDecrement(&object->refCount);
+            long count = _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount));
             if (count == 0) {
                 object->DeleteThis();
             }
@@ -157,14 +150,6 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-// The base of Gamebryo's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-};
 
 // src: RTTI
 class BSCloneReserver : public NiRefObject {
@@ -178,7 +163,7 @@ public:
     ~NiPointer()
     {
         if (object) {
-            long count = _InterlockedDecrement(&object->refCount);
+            long count = _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount));
             if (count == 0) {
                 object->DeleteThis();
             }

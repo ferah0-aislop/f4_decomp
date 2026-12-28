@@ -15,6 +15,7 @@
 #include "BSTEventSource.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140416000
 namespace f4m_140416000 {
@@ -1148,7 +1149,7 @@ public:
 };
 
 // src: PC_PDB_2019 vtable bases of TESObjectREFR
-class BSHandleRefObject : public NiRefObject {};
+
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 struct BSActiveGraphIfInactiveEvent;

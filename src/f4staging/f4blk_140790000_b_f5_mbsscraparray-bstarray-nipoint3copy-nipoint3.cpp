@@ -12,6 +12,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <math.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14079b500
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -32,14 +33,6 @@ public:
 };
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff))
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
 public:

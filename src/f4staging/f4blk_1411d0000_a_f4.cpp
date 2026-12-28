@@ -32,26 +32,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    uint32_t QHandleIndex() const { return (uint32_t)m_uiRefCount >> 11; }
-
-    long m_uiRefCount;          // 08
-};
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
@@ -104,7 +84,7 @@ public:
             BSPointerHandleManagerEntry& entry = DAT_1438cd030[uiIndex];
             arSmartPointer = static_cast<T*>(entry.m_pObject);
             if (!(entry.m_handle & 0x4000000) || (entry.m_handle & 0x3e00000) != uiAge ||
-                arSmartPointer->QHandleIndex() != uiIndex) {
+                arSmartPointer->QHandleEntryIndex() != uiIndex) {
                 arHandle.m_handle.m_handle = 0;
                 arSmartPointer = 0;
             }
@@ -509,20 +489,6 @@ namespace f4m_1411dad90 {
 class TESObjectREFR;
 class Actor;
 
-// src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
-// references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, operator= and its parameter, the conversion and
 // operator->)

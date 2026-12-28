@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140670000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiObject.h"
@@ -984,14 +985,6 @@ bool BSFaceGenModel::GetSkinInstance(NiPointer<BSSkin::Instance>& arspResult) co
 
 // @f4 0x14067ebd0
 namespace f4m_14067ebd0 {
-// src: RTTI and the intrusive reference-count operations.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-};
 
 // src: RTTI.
 class BSFaceGenMorphData : public NiRefObject {};
@@ -1004,7 +997,7 @@ public:
 
     ~NiPointer() {
         T* previous = m_pObject;
-        if (previous && _InterlockedExchangeAdd(&previous->refCount, -1) - 1 == 0)
+        if (previous && _InterlockedExchangeAdd(reinterpret_cast<long*>(&previous->m_uiRefCount), -1) - 1 == 0)
             previous->DeleteThis();
     }
 
@@ -1021,9 +1014,9 @@ public:
         T* previous = m_pObject;
         if (previous != object) {
             if (object)
-                _InterlockedIncrement(&object->refCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
             m_pObject = object;
-            if (previous && _InterlockedDecrement(&previous->refCount) == 0)
+            if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount)) == 0)
                 previous->DeleteThis();
         }
         return *this;

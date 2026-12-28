@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1428c0130
 namespace f4m_1428c0130 {
@@ -125,24 +126,6 @@ BSDFLightShader *FUN_1428c0130(BSDFLightShader *shader) {
 
 // @f4 0x1428c0430
 namespace f4m_1428c0430 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // src: RTTI (??_7BSDFLightShader@@6B@ at DAT_14309c8a8 and ??_7BSDFLightShader@@6BBSReloadShaderI@@@ at DAT_14309c918,

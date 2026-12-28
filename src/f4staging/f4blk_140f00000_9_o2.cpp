@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140f00000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140f093c0
 namespace f4m_140f093c0 {
@@ -68,15 +70,6 @@ namespace f4m_140f095a0 {
 
 class Actor;
 
-// The reference-counting base of every object a handle points at: the table pointer at 0x00, the count at
-// 0x08, and the count's low 10 bits keeping the handle references.  src: PDB 1.10.155
-class NiRefObject {
-public:
-    virtual ~NiRefObject();      // 0x00
-    virtual void DeleteThis();   // 0x08
-
-    volatile long uiRefCount;    // 0x08
-};
 
 // src: PDB 1.10.155 (BSHandleRefObject, Constants)
 class BSHandleRefObject : public NiRefObject {
@@ -197,7 +190,7 @@ void ProcessLists::StopCombatandAlarmonPlayerTeammates()
             }
 
             BSHandleRefObject* const pRefObject = &pActor->HandleRefObject;
-            if ((_InterlockedDecrement(&pRefObject->uiRefCount) & BSHandleRefObject::REFCOUNT_MASK) == 0) {
+            if ((_InterlockedDecrement(reinterpret_cast<volatile long*>(&pRefObject->m_uiRefCount)) & BSHandleRefObject::REFCOUNT_MASK) == 0) {
                 pRefObject->DeleteThis();
             }
         }

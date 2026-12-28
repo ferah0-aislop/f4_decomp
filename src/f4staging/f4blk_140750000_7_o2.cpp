@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140750000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1407571c0
 namespace f4m_1407571c0 {
@@ -81,16 +83,6 @@ struct MemoryContextScope {
   ~MemoryContextScope() throw() { DAT_146a8c9c0 = previous; }
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void DecRefCount() throw() {
-    if (!_InterlockedDecrement(&refCount))
-      DeleteThis();
-  }
-};
 template <class T> struct NiPointer {
   T *ptr;
   NiPointer() throw() : ptr(0) {}
@@ -103,7 +95,7 @@ template <class T> struct NiPointer {
       T *old = ptr;
       ptr = next;
       if (next)
-        _InterlockedIncrement(&next->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&next->m_uiRefCount));
       if (old)
         old->DecRefCount();
     }
@@ -264,16 +256,6 @@ struct MemoryContextScope {
   ~MemoryContextScope() throw() { DAT_146a8c9c0 = previous; }
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void DecRefCount() throw() {
-    if (!_InterlockedDecrement(&refCount))
-      DeleteThis();
-  }
-};
 
 struct BSNavmeshObstacleData;
 struct ObstacleCollisionData {

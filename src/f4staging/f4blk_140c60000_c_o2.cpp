@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c6c020
 namespace f4m_140c6c020 {
@@ -686,17 +687,6 @@ public:
   BSPointerHandle(const H &aHandle) : H(aHandle) {}
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *pObject;
@@ -749,7 +739,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >>
+        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }

@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410d0650
 namespace f4m_1410d0650 {
@@ -37,24 +39,6 @@ void FUN_1410d0650(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x1410d0690
 namespace f4m_1410d0690 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct Member08
@@ -81,7 +65,7 @@ void PointerAndMember_1410d0690::FUN_1410d0690(void* a_source)
 	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_pointer.m_pObject = object;
 		if (old) {
@@ -147,19 +131,6 @@ struct ActorVirtuals {
     void (*ExitFurniture)(Actor* actor);
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class Actor {
 public:
@@ -481,21 +452,6 @@ void FUN_1410d0a40(Object* apThis)
 // @f4 0x1410d0a70
 namespace f4m_1410d0a70 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

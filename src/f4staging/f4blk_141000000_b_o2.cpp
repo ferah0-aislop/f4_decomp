@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141000000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -12,6 +13,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14100b060
 namespace f4m_14100b060 {
@@ -524,26 +526,6 @@ CombatCoverSearchResult::CombatCoverSearchResult(CombatCoverSearch* s) : search(
 namespace f4m_14100b600 {
 typedef volatile long InterlockedLong;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    InterlockedLong m_uiRefCount;
-};
 
 
 class CombatCoverLocation : public NiRefObject
@@ -614,23 +596,6 @@ class BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
@@ -807,21 +772,6 @@ extern "C" void FUN_14100be50(void* self)
 // @f4 0x14100be90
 namespace f4m_14100be90 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -998,7 +948,7 @@ public:
         ActorPointer actor = LookupActor(handle);
         buffer->SaveFormID(actor.m_pointer, 0);
         if (actor.m_pointer)
-            actor.m_pointer->DecRefHandle();
+            actor.m_pointer->DecRefCount();
     }
 
     CombatCoverEdge CoverEdge;                  // 10

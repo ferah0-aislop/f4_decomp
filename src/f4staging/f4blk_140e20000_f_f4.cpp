@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140e20000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x140e2fa20
 namespace f4m_140e2fa20 {
@@ -13,21 +15,13 @@ private:
     uint8_t formData[0x18];
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-protected:
-    long refCount;
-};
 
 class BSHandleRefObject : public NiRefObject {
 public:
-    uint32_t GetRefCount() const { return refCount & 0x3ff; }
+    uint32_t GetRefCount() const { return m_uiRefCount & 0x3ff; }
     void DecRefCount()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
             DeleteThis();
     }
 };

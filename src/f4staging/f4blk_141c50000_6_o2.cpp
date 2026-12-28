@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c56050
 namespace f4m_141c56050 {
@@ -1095,24 +1096,6 @@ void FUN_141c56710(void* apArg1, void* apArg2)
 
 // @f4 0x141c56740
 namespace f4m_141c56740 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct LoadSource;
@@ -1149,7 +1132,7 @@ void LoadedObject_141c56740::FUN_141c56740(LoadSource* a_source)
 	NiRefObject* old = m_object.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_object.m_pObject = object;
 		if (old) {
@@ -1300,24 +1283,6 @@ bool FUN_141c56830(const NiFloatController* controller, const NiFloatController*
 
 // @f4 0x141c56880
 namespace f4m_141c56880 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // src: RTTI (??_7NiFloatController@@6B@ at DAT_142e23738, the vtable this teardown installs).

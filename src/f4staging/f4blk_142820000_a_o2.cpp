@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14282a020
 namespace f4m_14282a020 {
@@ -31,18 +32,6 @@ LandscapeMaterial* FUN_14282a020(const LandscapeMaterial*)
 
 // @f4 0x14282a080
 namespace f4m_14282a080 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        unsigned int uiNewRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-    long m_uiRefCount;
-};
 
 class NiTexture : public NiRefObject {
 };
@@ -345,16 +334,6 @@ uint32_t FUN_14282a430()
 
 // @f4 0x14282a4b0
 namespace f4m_14282a4b0 {
-// Gamebryo NiRefObject: vtable then the reference count.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-
-    uint32_t m_uiRefCount;      // 0x08
-};
 
 class NiTexture : public NiRefObject
 {
@@ -417,24 +396,6 @@ BSLightingShaderMaterialLODLandscape::BSLightingShaderMaterialLODLandscape()
 
 // @f4 0x14282a560
 namespace f4m_14282a560 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 
@@ -495,7 +456,7 @@ public:
 	{
 		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
-				_InterlockedIncrement(&a_rhs->m_refCount);
+				_InterlockedIncrement(reinterpret_cast<volatile long*>(&a_rhs->m_uiRefCount));
 			}
 			T* old = this->m_pObject;
 			this->m_pObject = a_rhs;
@@ -572,26 +533,6 @@ BSLightingShaderMaterialLODLandscape* BSLightingShaderMaterialLODLandscape::FUN_
 
 // @f4 0x14282a6c0
 namespace f4m_14282a6c0 {
-// Reference-counted base of the engine's shared objects.  src: Gamebryo naming
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (IsZero(count)) {
-            DeleteThis();
-        }
-    }
-
-    // Whether a reference count has run out.
-    static bool IsZero(const long& count) { return count == 0; }
-
-    long refCount;
-};
 
 class NiTexture : public NiRefObject {};
 
@@ -666,24 +607,6 @@ void BSLightingShaderMaterialLODLandscape::FUN_14282a6c0(const BSShaderMaterial*
 
 // @f4 0x14282a7b0
 namespace f4m_14282a7b0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 
@@ -744,7 +667,7 @@ public:
 	{
 		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
-				_InterlockedIncrement(&a_rhs->m_refCount);
+				_InterlockedIncrement(reinterpret_cast<volatile long*>(&a_rhs->m_uiRefCount));
 			}
 			T* old = this->m_pObject;
 			this->m_pObject = a_rhs;
@@ -1103,24 +1026,6 @@ uint64_t * FUN_14282ab20(uint64_t *argument1)
 
 // @f4 0x14282abf0
 namespace f4m_14282abf0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 
@@ -1181,7 +1086,7 @@ public:
 	{
 		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
-				_InterlockedIncrement(&a_rhs->m_refCount);
+				_InterlockedIncrement(reinterpret_cast<volatile long*>(&a_rhs->m_uiRefCount));
 			}
 			T* old = this->m_pObject;
 			this->m_pObject = a_rhs;
@@ -1460,24 +1365,6 @@ uint32_t BSLightingShaderMaterialMultiLayerParallax::ComputeCRC32(uint32_t uniqu
 
 // @f4 0x14282af20
 namespace f4m_14282af20 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 
@@ -1538,7 +1425,7 @@ public:
 	{
 		if (this->m_pObject != a_rhs) {
 			if (a_rhs) {
-				_InterlockedIncrement(&a_rhs->m_refCount);
+				_InterlockedIncrement(reinterpret_cast<volatile long*>(&a_rhs->m_uiRefCount));
 			}
 			T* old = this->m_pObject;
 			this->m_pObject = a_rhs;

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141150000_0_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -8,6 +9,8 @@
 #include <new>
 #include <float.h>
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141150d00
 namespace f4m_141150d00 {
@@ -27,18 +30,6 @@ public:
   T flags;
   template <class F> CombatFlagsT(const F &f) : flags(f.iFlags) {}
 };
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-  void IncRefCount() { _InterlockedIncrement(&refCount); }
-  void DecRefCount() {
-    const unsigned left = _InterlockedDecrement(&refCount);
-    if (!left)
-      DeleteThis();
-  }
-};
 template <class T> class IntrusivePtr {
 public:
   T *ptr;
@@ -53,7 +44,7 @@ public:
   }
   ~IntrusivePtr() {
     if (ptr) {
-      if (!_InterlockedDecrement(&ptr->refCount))
+      if (!_InterlockedDecrement(reinterpret_cast<volatile long*>(&ptr->m_uiRefCount)))
         ptr->DeleteThis();
     }
   }
@@ -70,16 +61,6 @@ public:
   }
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -98,16 +79,16 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };
@@ -138,7 +119,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         out.Set(0);
       }
     } else

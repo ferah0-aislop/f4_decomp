@@ -1,5 +1,6 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 class Actor;
 class BGSKeyword;
@@ -27,14 +28,6 @@ public:
     TESForm *pObject;
     unsigned uiAliasID;
   };
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void ReleaseHandleRef() throw() {
-    long count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -86,7 +79,7 @@ struct SmartPtr_14000ac90 {
   SmartPtr_14000ac90() : p(0) {}
   ~SmartPtr_14000ac90() throw() {
     if (p)
-      p->ReleaseHandleRef();
+      p->DecRefCount();
   }
   void Set(TESObjectREFR *value) {
     TESObjectREFR *old = p;
@@ -95,7 +88,7 @@ struct SmartPtr_14000ac90 {
         value->IncRefCount();
       p = value;
       if (old)
-        old->ReleaseHandleRef();
+        old->DecRefCount();
     }
   }
 };

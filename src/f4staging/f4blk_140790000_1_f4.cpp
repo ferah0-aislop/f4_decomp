@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140790000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -107,21 +108,6 @@ unsigned long long PathingCoverLocation::GetDynamicCoverObstacleTimeStamp()
 
 // @f4 0x1407916c0
 namespace f4m_1407916c0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long l = _InterlockedDecrement(&m_uiRefCount);
-        if (l == 0)
-            DeleteThis();
-        return l;
-    }
-};
 
 
 class BSNavmeshObstacleData : public NiRefObject {

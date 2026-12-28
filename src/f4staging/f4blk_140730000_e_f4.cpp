@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140730000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -7,6 +8,8 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14073e2b0
 namespace f4m_14073e2b0 {
@@ -30,24 +33,7 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H { public: NiPointer<T> get() const; };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    long uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -178,7 +164,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->uiRefCount) >> 11) != uiIndex)
+                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
                 aspObject = 0;
         }
         else

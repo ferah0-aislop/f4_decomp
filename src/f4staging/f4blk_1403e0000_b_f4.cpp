@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403eb950
 namespace f4m_1403eb950 {
@@ -26,17 +27,6 @@ public:
   void OnDoorRemove(TESObjectREFR*);
 };
 class PlayerCharacter { public: void RemoveAllActionsForObject(TESObjectREFR*); };
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  volatile long refCount;
-  void release() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -126,16 +116,16 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->release();
+        old->DecRefCount();
     }
   }
 
@@ -162,7 +152,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
               index) {
         aHandle.value = 0;
         spSmartPointerOut.Set(0);

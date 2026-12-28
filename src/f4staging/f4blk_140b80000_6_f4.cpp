@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140b86000
 namespace f4m_140b86000 {
@@ -195,23 +196,6 @@ namespace Scaleform
 using Scaleform::GFx::Value;
 using Scaleform::GFx::Movie;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QRefCount() const { return m_uiRefCount & 0x3ff; }
-    unsigned int QHandleIndex() const { return m_uiRefCount >> 11; }
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-
-    unsigned int m_uiRefCount;
-};
 
 
 class TESWorldSpace : public TESForm
@@ -353,7 +337,7 @@ inline bool FUN_14000ac90(const TESObjectREFRHandle& arHandle, TESObjectREFRPtr&
         BSHandleRefObject* pObject = entry.object;
         arSmartPointer = pObject ? reinterpret_cast<TESObjectREFR*>(reinterpret_cast<char*>(pObject) - 0x20) : 0;
         unsigned int entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || arSmartPointer->handleRefObject.QHandleIndex() != index)
+        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || arSmartPointer->handleRefObject.QHandleEntryIndex() != index)
             arSmartPointer = 0;
     }
     else

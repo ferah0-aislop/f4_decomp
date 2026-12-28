@@ -1,8 +1,11 @@
 // src/f4staging/f4blk_141190000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <intrin.h>
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141198580
 namespace f4m_141198580 {
@@ -62,43 +65,11 @@ extern const float DAT_145ada014;
 
 
 
-class NiRefObject {
-
-public:
-
-    virtual ~NiRefObject();
-
-    virtual void DeleteThis();
-
-
-
-    long uiRefCount;
-
-};
 
 
 
 // The low 10 bits of the count are references.
 
-class BSHandleRefObject : public NiRefObject {
-
-public:
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-
-    void DecRefCount()
-
-    {
-
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0) {
-
-            DeleteThis();
-
-        }
-
-    }
-
-};
 
 
 
@@ -724,7 +695,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
 
-            || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->uiRefCount) >> 11) != iIndex) {
+            || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != iIndex) {
 
             spSmartPointerOut = nullptr;
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410291b0
 namespace f4m_1410291b0 {
@@ -326,17 +327,6 @@ void FUN_141029f20(unsigned __int64 auiArg0, unsigned __int64 auiArg1, float afA
 namespace f4m_141029f70 {
 extern float DAT_142c48d68;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRef() {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class NiPoint3 { public: float x, y, z, pad; };
 class TESForm;
@@ -409,11 +399,11 @@ Actor* CombatGroup::FindClosestTargetToLocation(const BGSWorldLocation& arWorldL
             if (pTarget != apIgnoreTarget) {
                 goto nonequal;
             }
-            pTarget->ref.DecRef();
+            pTarget->ref.DecRefCount();
             continue;
         nonequal:
             if (abOnlyTargeted && pCur->usTargetedCount == 0) {
-                pTarget->ref.DecRef();
+                pTarget->ref.DecRefCount();
                 continue;
             }
             BGSWorldLocation targetWorldLoc = pTarget->GetWorldLocation();
@@ -422,7 +412,7 @@ Actor* CombatGroup::FindClosestTargetToLocation(const BGSWorldLocation& arWorldL
                 fClosest = fDist;
                 pClosest = pTarget;
             }
-            pTarget->ref.DecRef();
+            pTarget->ref.DecRefCount();
         }
     }
     return pClosest;

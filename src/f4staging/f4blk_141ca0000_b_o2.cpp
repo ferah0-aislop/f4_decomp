@@ -11,6 +11,7 @@
 #include <DirectXMath.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x141cab070
 namespace f4m_141cab070 {
@@ -475,24 +476,6 @@ void BSLightPtrArray::Clear(bool freeMemory)
 
 // @f4 0x141cab610
 namespace f4m_141cab610 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // An entry handed to the owner: a reference-counted pointer at +0x10.
@@ -676,22 +659,6 @@ void FUN_141cab720(NodeList_141cab720* list)
 
 // @f4 0x141cab780
 namespace f4m_141cab780 {
-// Ref-counted object; the release path is the engine's
-// DecRefCount(): atomic decrement, DeleteThis() at zero.
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-
-    void DecRefCount()
-    {
-        long refCount = _InterlockedDecrement(&m_uiRefCount);
-        if (refCount == 0)
-            DeleteThis();
-    }
-};
 
 struct NiTListItem
 {

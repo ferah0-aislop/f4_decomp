@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fa8070
 namespace f4m_140fa8070 {
@@ -257,13 +258,6 @@ class bhkWorld {
 public:
     bool PickObject(bhkPickData &arPickData) throw();
 };
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRef() {
-        long count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-        if (!(count & 0x3ff)) DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     static TESObjectREFR *FindReferenceFor3D(NiAVObject *apAVObjectIn) throw();
@@ -271,7 +265,7 @@ public:
 template <class T> struct NiPointer {
     T *m_pObject;
     NiPointer(T *object = 0) : m_pObject(object) { if (object) object->IncRefCount(); }
-    ~NiPointer() throw() { if (m_pObject) m_pObject->DecRef(); }
+    ~NiPointer() throw() { if (m_pObject) m_pObject->DecRefCount(); }
 };
 template <unsigned IndexBits, unsigned AgeBits> struct BSUntypedPointerHandle {
     unsigned iBits;

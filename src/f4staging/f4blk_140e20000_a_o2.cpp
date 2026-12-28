@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e2a1b0
 namespace f4m_140e2a1b0 {
@@ -1139,16 +1140,6 @@ void FUN_140e2aa30(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x140e2aaa0
 namespace f4m_140e2aaa0 {
-class BSHandleRefObject : public NiRefObject {
-public:
-  virtual void DeleteThis() throw();
-  void Release() throw() {
-    unsigned count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 1023))
-      DeleteThis();
-  }
-};
 class BGSLocation;
 class NiPoint3;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -1168,7 +1159,7 @@ public:
   NiPointer() throw() : ptr(0) {}
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   operator T *() const { return ptr; }
   T *operator->() const { return ptr; }
@@ -1179,7 +1170,7 @@ public:
         value->IncRefCount();
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };

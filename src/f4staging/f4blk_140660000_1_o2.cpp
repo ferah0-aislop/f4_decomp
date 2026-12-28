@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140661300
 namespace f4m_140661300 {
@@ -163,12 +164,6 @@ public:
 };
 
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    unsigned int uiRefCount;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;

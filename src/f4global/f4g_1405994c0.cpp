@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 class Actor;
 class AIProcess;
 class TESTopic;
@@ -35,15 +36,6 @@ public:
   void ClearScriptHeadTrackTarget(Actor *) throw();
   DialogueItem *GetGreetingInfo() throw();
   void SetSpeakingTopic(TESTopic *) throw();
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 1023))
-      DeleteThis();
-  }
 };
 struct RefMethods {
   void *formMethods[81];

@@ -7,6 +7,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -108,15 +109,6 @@ namespace BSScript
 }
 
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

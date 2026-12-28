@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d7e080
 namespace f4m_140d7e080 {
@@ -167,11 +168,6 @@ public:
 class TESBoundObject : public TESForm {
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    unsigned int uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -339,7 +335,7 @@ public:
     static HandleType CreateHandle(T* apPtr);
     static HandleType GetHandle(T* apPtr)
     {
-        if (apPtr && (apPtr->uiRefCount & 0x3ff) == 0)
+        if (apPtr && (apPtr->m_uiRefCount & 0x3ff) == 0)
             return HandleType();
         return CreateHandle(apPtr);
     }

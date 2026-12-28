@@ -5,24 +5,16 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140206c80
 namespace f4m_140206c80 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    long refCount;
-    void Release() throw() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 template <class T> class NiPointer {
 public:
     T *ptr;
     NiPointer() throw() : ptr(0) {}
-    ~NiPointer() throw() { if (ptr) ptr->Release(); }
+    ~NiPointer() throw() { if (ptr) ptr->DecRefCount(); }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:

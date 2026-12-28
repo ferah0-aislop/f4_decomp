@@ -5,20 +5,12 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14102dac0
 namespace f4m_14102dac0 {
 class TESObjectREFR;
 class Actor;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 template <int Bits, int AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned handle;

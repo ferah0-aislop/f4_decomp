@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1404951e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -333,22 +334,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    unsigned int DecRefCount()
-    {
-        unsigned int count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff))
-            DeleteThis();
-        return count;
-    }
-
-    long refCount;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140290000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x140299090
 namespace f4m_140299090 {
@@ -117,11 +119,6 @@ struct NiMatrix3 {
     NiPoint4 m_pEntry[3];
 };
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-};
 
 struct NiAVObject : NiRefObject {
     char pad[0x60];
@@ -151,7 +148,7 @@ struct NiNodePtr {
     ~NiNodePtr() throw() {
         if (p) {
             NiRefObject* o = (NiRefObject*)p;
-            unsigned int newRefCount = _InterlockedDecrement(&o->m_uiRefCount);
+            unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<volatile long*>(&o->m_uiRefCount));
             if (newRefCount == 0) o->DeleteThis();
         }
     }

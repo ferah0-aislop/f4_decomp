@@ -5,22 +5,12 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 class Actor;
 class TESPackage;
 class BGSPackageDataList;
 class IAIWorldLocation;
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    uint32_t uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -89,7 +79,7 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(const BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
             spSmartPointerOut = 0;
     } else {
         spSmartPointerOut = 0;
@@ -107,7 +97,7 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(BSPointerHandle<T, B
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = 0;
         }

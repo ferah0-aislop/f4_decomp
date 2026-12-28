@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140860000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140863000
 namespace f4m_140863000 {
@@ -56,19 +59,6 @@ struct BSAutoLock {
     BSSpinLock* lock;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    __forceinline void DecRefHandle() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 struct TESObjectREFR {
     uint8_t unk00[0x1a];
@@ -90,10 +80,10 @@ struct LockedRefs {
 // Drops both references and releases the held locks.
 void LockedRefs::FUN_1408631e0() {
     if (second) {
-        second->handleRef.DecRefHandle();
+        second->handleRef.DecRefCount();
     }
     if (first) {
-        first->handleRef.DecRefHandle();
+        first->handleRef.DecRefCount();
     }
     if (outer && inner) {
         UnlockSpinLock(inner);
@@ -135,24 +125,6 @@ CombatAutoSwapSpinlocks::~CombatAutoSwapSpinlocks()
 
 // @f4 0x140863380
 namespace f4m_140863380 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_140863380 releases them last to first.
@@ -173,24 +145,6 @@ void PointerPair::FUN_140863380()
 
 // @f4 0x1408633d0
 namespace f4m_1408633d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Four reference-counted pointers; FUN_1408633d0 releases them last to first.
@@ -215,24 +169,6 @@ void PointerQuad::FUN_1408633d0()
 
 // @f4 0x140863440
 namespace f4m_140863440 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_140863440 releases them last to first.
@@ -253,24 +189,6 @@ void SecondPointerPair::FUN_140863440()
 
 // @f4 0x1408634b0
 namespace f4m_1408634b0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A heap whose first dword is the base that handles are counted from.
@@ -394,24 +312,6 @@ void* ReleasingEventSource::FUN_1408634b0()
 
 // @f4 0x140863590
 namespace f4m_140863590 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A heap whose first dword is the base that handles are counted from.
@@ -532,24 +432,6 @@ void* ReleasingEventSourceAt08::FUN_140863590()
 
 // @f4 0x140863640
 namespace f4m_140863640 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A heap whose first dword is the base that handles are counted from.
@@ -676,24 +558,6 @@ void* FiveReleasingEventSource::FUN_140863640()
 
 // @f4 0x140863720
 namespace f4m_140863720 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A heap whose first dword is the base that handles are counted from.
@@ -814,24 +678,6 @@ void* ReleasingEventSourceAt08B::FUN_140863720()
 
 // @f4 0x140863820
 namespace f4m_140863820 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A heap whose first dword is the base that handles are counted from.
@@ -1037,24 +883,6 @@ void FUN_140863a10(void* self)
 
 // @f4 0x140863a70
 namespace f4m_140863a70 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // Two reference-counted pointers at +0x28 and +0x30; FUN_140863a70 releases them last to first.
 struct PointersAt28
@@ -1079,24 +907,6 @@ void PointersAt28::FUN_140863a70()
 
 // @f4 0x140863ae0
 namespace f4m_140863ae0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct MemberAt30
@@ -1363,14 +1173,6 @@ HandleTargetReference* FUN_140863d90(HeldReferencePair* pair, HandleTargetRefere
 
 // @f4 0x140863df0
 namespace f4m_140863df0 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -1384,10 +1186,10 @@ NiPointer* FUN_140863df0(NiPointer* self, NiRefObject* other)
     NiRefObject* old = self->object;
     if (old != other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&other->m_uiRefCount));
         }
         self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
             old->DeleteThis();
         }
     }
@@ -1423,14 +1225,6 @@ OwnedRef** FUN_140863e30(OwnedRef** destination, OwnedRef* const* source) {
 
 // @f4 0x140863e70
 namespace f4m_140863e70 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -1444,10 +1238,10 @@ NiPointer* FUN_140863e70(NiPointer* self, NiRefObject* other)
     NiRefObject* old = self->object;
     if (old != other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&other->m_uiRefCount));
         }
         self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
             old->DeleteThis();
         }
     }
@@ -1457,14 +1251,6 @@ NiPointer* FUN_140863e70(NiPointer* self, NiRefObject* other)
 
 // @f4 0x140863eb0
 namespace f4m_140863eb0 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -1478,10 +1264,10 @@ NiPointer* FUN_140863eb0(NiPointer* self, NiRefObject* other)
     NiRefObject* old = self->object;
     if (old != other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&other->m_uiRefCount));
         }
         self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
             old->DeleteThis();
         }
     }
@@ -1491,14 +1277,6 @@ NiPointer* FUN_140863eb0(NiPointer* self, NiRefObject* other)
 
 // @f4 0x140863ef0
 namespace f4m_140863ef0 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -1512,10 +1290,10 @@ NiPointer* FUN_140863ef0(NiPointer* self, NiRefObject* other)
     NiRefObject* old = self->object;
     if (old != other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&other->m_uiRefCount));
         }
         self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
             old->DeleteThis();
         }
     }
@@ -1525,14 +1303,6 @@ NiPointer* FUN_140863ef0(NiPointer* self, NiRefObject* other)
 
 // @f4 0x140863f30
 namespace f4m_140863f30 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -1546,10 +1316,10 @@ NiPointer* FUN_140863f30(NiPointer* self, NiRefObject* other)
     NiRefObject* old = self->object;
     if (old != other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&other->m_uiRefCount));
         }
         self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
             old->DeleteThis();
         }
     }
@@ -1585,14 +1355,6 @@ OwnedRef** FUN_140863f70(OwnedRef** destination, OwnedRef* const* source) {
 
 // @f4 0x140863fb0
 namespace f4m_140863fb0 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -1606,10 +1368,10 @@ NiPointer* FUN_140863fb0(NiPointer* self, NiRefObject* other)
     NiRefObject* old = self->object;
     if (old != other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&other->m_uiRefCount));
         }
         self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
             old->DeleteThis();
         }
     }
@@ -1619,14 +1381,6 @@ NiPointer* FUN_140863fb0(NiPointer* self, NiRefObject* other)
 
 // @f4 0x140863ff0
 namespace f4m_140863ff0 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -1640,10 +1394,10 @@ NiPointer* FUN_140863ff0(NiPointer* self, NiRefObject* other)
     NiRefObject* old = self->object;
     if (old != other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&other->m_uiRefCount));
         }
         self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
             old->DeleteThis();
         }
     }

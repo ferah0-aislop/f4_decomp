@@ -74,7 +74,6 @@ public:
     void QueueAnimationGraphAdjustments(const AdjustmentArena&);
     void QueueAnimationAction(const DEFAULT_OBJECT&);
 };
-class BSHandleRefObject : public NiRefObject {};
 template<class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

@@ -1,6 +1,8 @@
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // src: PC_PDB_2019 0x141c298c0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -32,24 +34,6 @@ inline void* operator new[](unsigned __int64 aSize)
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
-// as CommonLibF4 NiRefObject.h spells it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (member); the assignment takes the new object, stores it, then releases the old one, as the game
 // does

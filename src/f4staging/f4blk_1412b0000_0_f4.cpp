@@ -7,6 +7,7 @@
 #include <memory>
 #include <new>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1412b0130
 namespace f4m_1412b0130 {
@@ -17,18 +18,6 @@ class PlayerCharacter;
 class TESFurniture;
 class UIMessageQueue;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&refCount)); }
-    void DecRefCount() {
-        unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned refCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

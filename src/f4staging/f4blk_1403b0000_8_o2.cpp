@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403b81d0
 namespace f4m_1403b81d0 {
@@ -703,15 +704,6 @@ struct ExtraDataList {
   bool RemoveExtra(unsigned char type) {
     BSAutoWriteLock guard(ExtraRWLock);
     return ExtraData.RemoveExtra(type);
-  }
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
   }
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

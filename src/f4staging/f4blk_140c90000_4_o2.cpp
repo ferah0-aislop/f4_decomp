@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c94100
 namespace f4m_140c94100 {
@@ -756,19 +757,6 @@ namespace f4m_140c94430 {
 // src: PC_PDB_2019 0x140c94430
 // Iterates occupied TESObjectREFR pointer handles in a set and disables parented audio markers.
 
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    volatile long uiRefCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 struct TESObjectREFR
 {

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1403b0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
@@ -9,6 +10,8 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403bf7f0
 namespace f4m_1403bf7f0 {
@@ -176,28 +179,6 @@ Ref_1403bfbc0* FUN_1403bfbc0(Owner_1403bfbc0* self)
 
 // @f4 0x1403bfc70
 namespace f4m_1403bfc70 {
-// src: RTTI. Only the reference-counting interface is needed here.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long IncRefCount()
-    {
-        return _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    long DecRefCount()
-    {
-        const long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-
-private:
-    long m_uiRefCount; // src: modding community
-};
 
 // src: PC_PDB_2019. The intermediate bases are omitted from this view.
 class NiNode : public NiRefObject {};
@@ -504,24 +485,7 @@ public:
 
 class TESFileArray;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

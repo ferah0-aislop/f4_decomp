@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -9,6 +10,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409cc290
 namespace f4m_1409cc290 {
@@ -616,20 +619,6 @@ class BSPointerHandle : public Handle {
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if ((lCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -1182,25 +1171,7 @@ bool Actor_1409cc980::FUN_1409cc980()
 namespace f4m_1409cca10 {
 class HandleManager;
 
-// src: PC_PDB_2019 (NiRefObject: the virtual functions and the reference count)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();   // src: modding-community layout (virtual slot 1)
-    long uiRefCount;
-};
 
-// src: RTTI (BSHandleRefObject; the low 10 bits of the count hold the references)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 // src: reasoned name (takes over the reference a handle lookup added and drops it when it goes out of scope)

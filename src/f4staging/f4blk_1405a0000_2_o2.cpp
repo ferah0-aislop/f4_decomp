@@ -8,6 +8,7 @@
 #include "ENUM_FORM_ID.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1405a2170
 namespace f4m_1405a2170 {
@@ -471,11 +472,6 @@ public:
 
 extern BGSSaveLoadGame* DAT_145a73360;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    uint32_t uiRefCount;
-};
 
 template <class T>
 class BSTEventSink {

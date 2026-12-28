@@ -1,14 +1,8 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((count & 0x3ff) == 0) DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 

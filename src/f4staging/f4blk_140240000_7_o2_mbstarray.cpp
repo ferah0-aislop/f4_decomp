@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140247bd0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -15,14 +16,6 @@ enum EXTRA_FLAGS_ENUM { PowerConnection = 0x40 };
 class ExtraDataList {
 public:
   bool GetExtraFlag(EXTRA_FLAGS_ENUM) const throw();
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() throw() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -37,7 +30,7 @@ public:
   template <class H> explicit NiPointer(H &handle) throw();
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) throw() {
     T *old = ptr;
@@ -46,7 +39,7 @@ public:
         value->IncRefCount();
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };

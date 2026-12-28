@@ -118,17 +118,6 @@ public:
     char formData[0x18];
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void Release() {
-        unsigned remaining = _InterlockedDecrement(&refCount);
-        if (!(remaining & 0x3ff))
-            DeleteThis();
-    }
-};
 
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -279,7 +268,7 @@ bool CombatController::CheckShouldUpdate() {
         result = false;
     }
     if (pheld)
-        pheld->Release();
+        pheld->DecRefCount();
     return result;
 }
 }   // namespace f4m_14089d230
@@ -506,20 +495,6 @@ struct Block64
     unsigned long long q0, q1, q2, q3, q4, q5, q6, q7;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 class Actor
 {
@@ -754,18 +729,6 @@ namespace f4m_14089de40 {
 class CombatGroup;
 class CombatManager;
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject() throw() {}
-    virtual void DeleteThis() throw() {}
-
-    volatile long m_uiRefCount;
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class Actor {
 public:

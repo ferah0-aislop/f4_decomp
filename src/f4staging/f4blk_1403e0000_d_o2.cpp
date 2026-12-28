@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403ed9e0
 namespace f4m_1403ed9e0 {
@@ -345,22 +346,6 @@ namespace f4m_1403edba0 {
 
 // src: PC_PDB_2019 0x1403edba0 (name, declaration, local spdoor, TESObjectREFR layout)
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned int QRefCount() const { return const_cast<const long&>(iRefCount) & 0x3ff; }
-
-    volatile long iRefCount;  // 08
-};
 
 template <int INDEX_BITS, int AGE_SHIFT>
 class BSUntypedPointerHandle

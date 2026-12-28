@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400cc220
 namespace f4m_1400cc220 {
@@ -494,20 +495,6 @@ template void BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator>::Conditio
 
 // @f4 0x1400cca70
 namespace f4m_1400cca70 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    volatile long uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESFormBase {
 public:
@@ -586,7 +573,7 @@ public:
             arSmartPointer = pRefObject ? reinterpret_cast<T*>(reinterpret_cast<char*>(pRefObject) - 0x20) : 0;
             const uint32_t iEntryBits = rEntry.iBits;
             if ((iEntryBits & 0x4000000) && (iEntryBits & 0x3E00000) == uiAge
-                && (static_cast<uint32_t>(arSmartPointer.pObject->uiRefCount) >> 11) == uiIndex) {
+                && (static_cast<uint32_t>(arSmartPointer.pObject->m_uiRefCount) >> 11) == uiIndex) {
                 return true;
             }
         }

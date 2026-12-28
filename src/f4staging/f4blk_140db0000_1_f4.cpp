@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
@@ -12,6 +13,8 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140db1a00
 namespace f4m_140db1a00 {
@@ -662,17 +665,7 @@ enum ForEachResult { kStop = 0, kContinue = 1 };   // value names are guesses
 class BSStringPool { public: struct Entry; };
 
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
 
-    long uiRefCount;
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 
 template <class Event>

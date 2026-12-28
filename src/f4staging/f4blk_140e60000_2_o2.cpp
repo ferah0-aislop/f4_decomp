@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140e60000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -9,19 +10,6 @@
 
 // @f4 0x140e62370
 namespace f4m_140e62370 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    __forceinline void DecRefHandle() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 struct TESObjectREFR {
     uint8_t unk00[0x1a];
@@ -56,7 +44,7 @@ void TargetPair::FUN_140e62370(PackageTarget* target) {
     TESObjectREFR* ref = LookupRef(handle);
     target->FUN_140d09aa0(ref, 0);
     if (ref) {
-        ref->handleRef.DecRefHandle();
+        ref->handleRef.DecRefCount();
     }
     target->FUN_140d09aa0(fallback, 0);
 }
@@ -693,23 +681,6 @@ public:
     float y;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount() throw()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;   // +0x08
-};
 
 
 class BSShaderProperty

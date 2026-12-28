@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140860000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140864030
 namespace f4m_140864030 {
@@ -33,14 +35,6 @@ OwnedRef** FUN_140864030(OwnedRef** destination, OwnedRef* const* source) {
 
 // @f4 0x140864070
 namespace f4m_140864070 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -54,10 +48,10 @@ NiPointer* FUN_140864070(NiPointer* self, NiRefObject* other)
     NiRefObject* old = self->object;
     if (old != other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&other->m_uiRefCount));
         }
         self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
             old->DeleteThis();
         }
     }
@@ -67,14 +61,6 @@ NiPointer* FUN_140864070(NiPointer* self, NiRefObject* other)
 
 // @f4 0x1408640b0
 namespace f4m_1408640b0 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -88,10 +74,10 @@ NiPointer* FUN_1408640b0(NiPointer* self, NiRefObject* other)
     NiRefObject* old = self->object;
     if (old != other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&other->m_uiRefCount));
         }
         self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
             old->DeleteThis();
         }
     }
@@ -101,14 +87,6 @@ NiPointer* FUN_1408640b0(NiPointer* self, NiRefObject* other)
 
 // @f4 0x1408640f0
 namespace f4m_1408640f0 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -122,10 +100,10 @@ NiPointer* FUN_1408640f0(NiPointer* self, NiRefObject* other)
     NiRefObject* old = self->object;
     if (old != other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&other->m_uiRefCount));
         }
         self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
             old->DeleteThis();
         }
     }
@@ -135,27 +113,6 @@ NiPointer* FUN_1408640f0(NiPointer* self, NiRefObject* other)
 
 // @f4 0x140864180
 namespace f4m_140864180 {
-// The engine's reference-counted base: a private stand-in.
-// src: PDB 1.10.155 (class name, member names)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    uint32_t IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-        {
-            DeleteThis();
-        }
-        return newRefCount;
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 
 class CombatPathingGoalPolicyCharge;

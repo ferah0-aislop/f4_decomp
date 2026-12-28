@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140fe03a0
 namespace f4m_140fe03a0 {
@@ -283,18 +284,6 @@ public:
 
 class VATSCommand;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-    long m_uiRefCount;
-};
 
 class HitData
 {

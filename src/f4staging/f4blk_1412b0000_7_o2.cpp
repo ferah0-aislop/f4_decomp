@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1412b0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <math.h>
 #include "Setting.h"
@@ -10,6 +11,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1412b7070
 namespace f4m_1412b7070 {
@@ -921,13 +923,6 @@ namespace f4m_1412b7b80 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 
 struct Object
 {
@@ -940,7 +935,7 @@ Object* FUN_1412b7b80(Object* apThis, unsigned int auiFlags)
 {
 	if (NiRefObject* p20 = apThis->p20)
 	{
-		if (_InterlockedDecrement(&p20->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p20->m_uiRefCount)) == 0)
 			p20->DeleteThis();
 	}
 	if (auiFlags & 1)
@@ -955,16 +950,6 @@ Object* FUN_1412b7b80(Object* apThis, unsigned int auiFlags)
 
 // @f4 0x1412b7bf0
 namespace f4m_1412b7bf0 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class ImageSpaceModifierInstance : public NiRefObject {
@@ -1204,20 +1189,6 @@ void INTERFACE_LIGHT_SCHEMEArray::MoveItems(uint32_t destIndex, uint32_t srcInde
 namespace f4m_1412b7fa0 {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 
 class ImageSpaceModifierInstance : public NiRefObject {};

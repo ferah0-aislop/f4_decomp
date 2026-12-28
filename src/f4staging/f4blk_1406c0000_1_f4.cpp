@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406c1780
 namespace f4m_1406c1780 {
@@ -73,21 +74,6 @@ BGSProcedureBase* FUN_1406c1780()
 namespace f4m_1406c1b60 {
 class HandleManager;
 
-// src: the handle reference count lives in a base at +0x20 of the reference.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&iRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long iRefCount;
-};
 
 class TESObjectREFR
 {
@@ -308,17 +294,6 @@ class VTablePad<Base, 0> : public Base
 {
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 
 template <unsigned int UI_BITS, unsigned int UI_AGE_BITS>

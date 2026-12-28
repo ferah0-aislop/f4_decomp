@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c02dc0
 namespace f4m_140c02dc0 {
@@ -17,13 +18,6 @@ public:
 class ActorValueInfo;
 class BGSKeyword;
 class TESObjectCELL;
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRef() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 template<class Event> class BSTEventSink {
 public:
     virtual ~BSTEventSink();
@@ -109,7 +103,7 @@ template<class Interface> struct BSPointerHandleSmartPointer {
     typename Interface::Object* ptr;
     ~BSPointerHandleSmartPointer() {
         if (ptr)
-            ptr->DecRef();
+            ptr->DecRefCount();
     }
 };
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > WorkshopPtr;

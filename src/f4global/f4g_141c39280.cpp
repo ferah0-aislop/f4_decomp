@@ -1,5 +1,7 @@
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
+#include "NiRefObject.h"
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -43,14 +45,6 @@ inline void* operator new(size_t auiSize)
     return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // inferred name
-
-    long uiRefCount;
-};
 
 class NiNode;
 class NiRTTI;

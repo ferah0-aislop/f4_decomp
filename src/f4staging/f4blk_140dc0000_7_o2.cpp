@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140dc0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -9,6 +10,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dc7050
 namespace f4m_140dc7050 {
@@ -671,17 +673,7 @@ bool FUN_140dc7950(LookupOwner* self)
 
 // @f4 0x140dc79c0
 namespace f4m_140dc79c0 {
-// Reference-counted base: deleted through the virtual destructor when the count drops to zero.
-class NiRefObject {
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-    long refCount;
-};
 
-// Reference-counted base whose low 10 count bits are the reference count, the rest handle bits.
-class BSHandleRefObject : public NiRefObject {
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
@@ -695,7 +687,7 @@ public:
     {
         if (ref) {
             BSHandleRefObject* handle = ref;
-            if ((_InterlockedDecrement(&handle->refCount) & 0x3ff) == 0) {
+            if ((_InterlockedDecrement(reinterpret_cast<long*>(&handle->m_uiRefCount)) & 0x3ff) == 0) {
                 handle->DeleteThis();
             }
         }
@@ -704,7 +696,7 @@ public:
     void Acquire(TESObjectREFR* acquired)
     {
         if (acquired) {
-            _InterlockedIncrement(&acquired->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&acquired->m_uiRefCount));
         }
         ref = acquired;
     }
@@ -719,7 +711,7 @@ public:
     ~NiRefObjectPtr()
     {
         NiRefObject* released = object;
-        if (released && _InterlockedDecrement(&released->refCount) == 0) {
+        if (released && _InterlockedDecrement(reinterpret_cast<long*>(&released->m_uiRefCount)) == 0) {
             delete released;
         }
     }

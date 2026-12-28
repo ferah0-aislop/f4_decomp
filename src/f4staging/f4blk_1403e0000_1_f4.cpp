@@ -10,6 +10,7 @@
 #include "BSSimpleList.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403e1000
 namespace f4m_1403e1000 {
@@ -506,21 +507,6 @@ public:
     virtual NiAVObject* IsLight();
 };
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class name).  Virtual slots this unit does not call are placeholders.
 class TESObjectREFR {
@@ -751,17 +737,6 @@ public:
   NiColor() {}
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  volatile long m_uiRefCount;
-};
 
 template <int A, int B> class BSUntypedPointerHandle {
 public:
@@ -935,17 +910,6 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 class HandleManager;
@@ -1084,15 +1048,6 @@ struct TESObjectREFR;
 struct ReferenceMethods {
     void *formMethods[13];
     void (*AddChange)(TESObjectREFR *, unsigned);
-};
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-            DeleteThis();
-    }
 };
 struct TESObjectREFR {
     ReferenceMethods *vtable;

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406d5360
 namespace f4m_1406d5360 {
@@ -448,20 +449,6 @@ public:
     }
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    uint32_t QRefCount() const { return uiRefCount & 0x3ff; }
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;   // 08
-};
 
 class TESObjectCELL;
 

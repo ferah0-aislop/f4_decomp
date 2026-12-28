@@ -3,24 +3,10 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1404380e0
 namespace f4m_1404380e0 {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRef() { _InterlockedIncrement(&refCount); }
-    void DecRef()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long refCount;  // 08
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -35,13 +21,13 @@ public:
     {
         T* obj = rhs.object;
         if (obj)
-            obj->IncRef();
+            obj->IncRefCount();
         object = obj;
     }
     ~NiPointer()
     {
         if (object)
-            object->DecRef();
+            object->DecRefCount();
     }
 
     T* object;

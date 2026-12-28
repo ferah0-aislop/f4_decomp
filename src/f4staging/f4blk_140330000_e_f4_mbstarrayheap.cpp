@@ -12,6 +12,7 @@
 #include <xmmintrin.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14033e510
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -459,7 +460,6 @@ public:
     bool bNotifying;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 class IAnimationGraphManagerHolder {
 public:

@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14051cae0
 namespace f4m_14051cae0 {
@@ -17,21 +18,6 @@ extern __declspec(thread) bool DAT_146a8c830;
 extern __declspec(thread) TESObjectREFR* DAT_146a8c878;
 
 
-// The counted part of an object that handles can refer to; the low ten bits of the count are the holders.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
@@ -157,17 +143,6 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 class HandleManager;

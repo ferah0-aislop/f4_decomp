@@ -583,24 +583,6 @@ void Object_1402be7c0::FUN_1402be7c0()
 
 // @f4 0x1402be800
 namespace f4m_1402be800 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // One 16-byte entry of the queue: a reference-counted pointer and an 8-byte value.

@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140f90000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140f9c370
 namespace f4m_140f9c370 {
@@ -1385,23 +1387,17 @@ bool FUN_140f9cdc0(Object2* apArg1, void* apArg2, Object* apArg3)
 namespace f4m_140f9ceb0 {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-    long refCount;
-};
 
 template <class T>
 struct NiPointer {
     NiPointer(T* object) throw() : ptr(object)
     {
         if (ptr)
-            _InterlockedIncrement(&ptr->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&ptr->m_uiRefCount));
     }
     ~NiPointer() throw()
     {
-        if (ptr && AtomicDecrement(&ptr->refCount) == 0)
+        if (ptr && AtomicDecrement(reinterpret_cast<long*>(&ptr->m_uiRefCount)) == 0)
             ptr->DeleteThis();
     }
     T* ptr;

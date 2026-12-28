@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140da6090
 namespace f4m_140da6090 {
@@ -800,7 +801,6 @@ extern const float DAT_145ac66f4; // Scalar world-to-Havok scale.
 extern const float DAT_142c5b754; // Search radius in world units.
 
 
-class BSHandleRefObject : public NiRefObject {};
 
 template <class Event> class BSTEventSink {
 public:

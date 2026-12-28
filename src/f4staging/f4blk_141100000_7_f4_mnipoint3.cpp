@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x141107a40
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -40,13 +41,6 @@ public:
   T *operator->() const { return m_pObject; }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   unsigned int QRefCount() const { return BSHandleRefObject::GetRefCount(); }

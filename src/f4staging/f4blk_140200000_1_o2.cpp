@@ -6,6 +6,7 @@
 #include <functional>
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140201010
 namespace f4m_140201010 {
@@ -291,17 +292,6 @@ template<class T, class Storage = BSUntypedPointerHandle<21, 5> > class BSPointe
 public:
     BSPointerHandle() {}
 };
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void Release() {
-        unsigned remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
-        if (!(remaining & 0x3ff))
-            DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     void Enable(bool aResetInventory) throw();
@@ -311,17 +301,17 @@ template<class T> class NiPointer {
 public:
     T* ptr;
     NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->Release(); }
+    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
     T* operator->() const { return ptr; }
     operator T*() const { return ptr; }
     NiPointer& operator=(T* apObject) {
         T* pold = ptr;
         if (pold != apObject) {
             if (apObject)
-                _InterlockedIncrement(&apObject->refCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&apObject->m_uiRefCount));
             ptr = apObject;
             if (pold)
-                pold->Release();
+                pold->DecRefCount();
         }
         return *this;
     }
@@ -345,7 +335,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleEntry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != iIndex) {
+            (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != iIndex) {
             aHandle.value = 0;
             spSmartPointerOut = 0;
         }

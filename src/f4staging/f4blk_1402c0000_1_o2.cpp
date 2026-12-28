@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1402c1150
 namespace f4m_1402c1150 {
@@ -179,20 +180,6 @@ struct ObjectRefHandle {
 
 extern uint32_t DAT_1438cce04;          // the invalid handle
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 class TESBoundObject;
 
@@ -276,9 +263,9 @@ bool BGSSceneActionConversationBase::ShouldFaceTarget(BGSScene* scene)
                 TESObjectREFR* furniture = LookupReference(actor->m_currentProcess->FUN_140e753a0());
                 if (!((TESFurniture*)furniture->m_baseForm)->QMustExitToTalk())
                     result = false;
-                furniture->m_handleRefObject.DecRefHandle();
+                furniture->m_handleRefObject.DecRefCount();
             }
-            ref->m_handleRefObject.DecRefHandle();
+            ref->m_handleRefObject.DecRefCount();
         }
     }
     return result;

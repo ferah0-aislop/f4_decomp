@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140670000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14067adc0
 namespace f4m_14067adc0 {
@@ -18,28 +20,7 @@ template<class T,class Policy> class BSTSmartPointer { public: T *pObject; };
 template<class T> class BSTAtomicValue { public: T value; };
 
 // src: PC_PDB_2019 NiRefObject, BSHandleRefObject. Used reference operations inferred from native call sites.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) == 0) DeleteThis();
-    }
-    unsigned int m_uiRefCount;
-};
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        unsigned int count = static_cast<unsigned int>(_InterlockedExchangeAdd(
-            reinterpret_cast<long *>(&m_uiRefCount),-1)) - 1;
-        if (!(count & 0x3ff)) DeleteThis();
-    }
-};
+
 // src: PC_PDB_2019 NiPointer<T>, 8B; this function only default constructs borrowed output wrappers.
 template<class T> class NiPointer
 {

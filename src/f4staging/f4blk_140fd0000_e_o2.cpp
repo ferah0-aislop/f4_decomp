@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <type_traits>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fde010
 namespace f4m_140fde010 {
@@ -899,20 +900,6 @@ public:
     uint8_t unknown008[0x18];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class Reference : public FormPart, public BSHandleRefObject
 {

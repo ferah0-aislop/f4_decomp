@@ -3,14 +3,8 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 extern const unsigned DAT_1438cce04;
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() throw() {
-        unsigned remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(remaining & 0x3ff)) DeleteThis();
-    }
-};
 
 class TESObjectCELL;
 class TESWorldSpace;

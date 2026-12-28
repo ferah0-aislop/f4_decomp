@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141290000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x14129f5f0
 namespace f4m_14129f5f0 {
@@ -173,19 +175,6 @@ struct BSSystemUtility {
     bool UserEngaged;
 };
 
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-
-    uint32_t DecRefCount()
-    {
-        uint32_t newRefCount = static_cast<uint32_t>(_InterlockedDecrement(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-        return newRefCount;
-    }
-};
 
 struct NiTexture : NiRefObject {};
 

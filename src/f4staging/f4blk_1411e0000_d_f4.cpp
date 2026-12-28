@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411ed7e0
 namespace f4m_1411ed7e0 {
@@ -26,20 +27,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCountAndHandle, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

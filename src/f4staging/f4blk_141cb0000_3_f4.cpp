@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141cb0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -297,12 +298,6 @@ public:
     const char* data;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    uint32_t uiRefCount;
-};
 
 class NiTexture : public NiRefObject {
 };
@@ -312,7 +307,7 @@ public:
     ~NiPointer() {
         T* pObject = m_pObject;
         if (pObject) {
-            uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount));
+            uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&pObject->m_uiRefCount));
             if (newRefCount == 0) {
                 pObject->DeleteThis();
             }

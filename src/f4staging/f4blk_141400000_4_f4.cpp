@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141404520
 namespace f4m_141404520 {
@@ -549,9 +550,6 @@ struct OBJ_REFR
     uint8_t pad28[0x30 - 0x28];
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // try-lock word guarding the Actor call below
 struct BSNonReentrantSpinLock

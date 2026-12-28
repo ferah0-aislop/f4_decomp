@@ -9,20 +9,12 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e2ee10
 namespace f4m_140e2ee10 {
 class TESWorldSpace;
 class HandleManager;
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };

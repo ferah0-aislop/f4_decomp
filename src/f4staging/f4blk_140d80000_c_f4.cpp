@@ -8,6 +8,7 @@
 #include "BSSimpleList.h"
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d8c020
 namespace f4m_140d8c020 {
@@ -41,13 +42,6 @@ struct SpinLockGuard {
     ~SpinLockGuard() { lock.Unlock(); }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
 public:

@@ -305,21 +305,6 @@ public:
     uint64_t unk18;
 };
 
-// The counted part of an object that handles can refer to; the low ten bits of the count are the holders.
-class BSHandleRefObject {
-public:
-    virtual void Unk00() throw();
-    virtual void DeleteThis() throw();
-
-    void DecRef() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 // src: RTTI
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -346,7 +331,7 @@ struct ResolvedReference {
     ~ResolvedReference() throw()
     {
         if (reference) {
-            reference->DecRef();
+            reference->DecRefCount();
         }
     }
 
@@ -420,23 +405,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (BGSLocation: a TESForm; its members are not needed here)
 class BGSLocation : public TESForm

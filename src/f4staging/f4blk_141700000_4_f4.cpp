@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_141700000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x141704610
 namespace f4m_141704610 {
@@ -26,21 +28,6 @@ public:
 
 namespace BSStringPool { class Entry; }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (!count)
-            DeleteThis();
-        return count;
-    }
-    long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 

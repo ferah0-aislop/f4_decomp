@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140840000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include <algorithm>
 #include <type_traits>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140849160
 namespace f4m_140849160 {
@@ -353,29 +355,20 @@ BuiltRecord* FUN_140849480(BuiltRecord* record, uint32_t first, uint32_t second,
 
 // @f4 0x140849780
 namespace f4m_140849780 {
-// src: modding community reference-counted object layout
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-protected:
-    volatile long refCount;
-};
 
 // src: modding community packed handle reference count
 class BSHandleRefObject : public NiRefObject {
 public:
     void DecRefCount()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(reinterpret_cast<volatile long*>(&m_uiRefCount)) & 0x3ff) == 0)
             DeleteThis();
     }
 
     template <class T, class S>
     unsigned int DecRefCountThen(T*& reloaded, S& source)
     {
-        const unsigned int count = static_cast<unsigned int>(_InterlockedDecrement(&refCount));
+        const unsigned int count = static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<volatile long*>(&m_uiRefCount)));
         if ((count & 0x3ff) == 0) {
             DeleteThis();
             reloaded = source.GetAcquiredPointer();

@@ -11,6 +11,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f16020
 namespace f4m_140f16020 {
@@ -1544,15 +1545,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   }
   float lengthSquared() const { return x * x + y * y + z * z; }
 };
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  volatile long references;
-  void release() throw() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 struct TESObjectREFR : TESForm, BSHandleRefObject {
   char referenceState[0x90];
   NiPoint3A angle, position;
@@ -1562,11 +1554,11 @@ struct ActorPtr {
   Actor *ptr;
   ActorPtr(Actor *actor) : ptr(actor) {
     if (ptr)
-      _InterlockedIncrement(&ptr->references);
+      _InterlockedIncrement(reinterpret_cast<volatile long*>(&ptr->m_uiRefCount));
   }
   ~ActorPtr() throw() {
     if (ptr)
-      ptr->release();
+      ptr->DecRefCount();
   }
 
 private:
@@ -1610,7 +1602,7 @@ struct ActorSearch {
     if (predicate->accepts(tested)) {
       RetainedActor owned;
       if (tested)
-        _InterlockedIncrement(&tested->references);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&tested->m_uiRefCount));
       owned.ptr = actor;
       FUN_140f14710(output, &owned);
     }
@@ -1626,13 +1618,13 @@ void FUN_140f16e30(ProcessLists &lists, const NiPoint3 &center, float radius,
       float distance = (current->position - NiPoint3A(center)).lengthSquared();
       if (!(distance >= radius * radius) &&
           search.predicate->accepts(current)) {
-        _InterlockedIncrement(&current->references);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&current->m_uiRefCount));
         RetainedActor selected;
         current = resolved;
         selected.ptr = current;
         FUN_140f14710(search.output, &selected);
       }
-      current->release();
+      current->DecRefCount();
     }
   }
   Actor *player = DAT_145aa4388;

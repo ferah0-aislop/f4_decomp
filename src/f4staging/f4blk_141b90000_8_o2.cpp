@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <wchar.h>
@@ -10,6 +11,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x141b98000
 namespace f4m_141b98000 {
@@ -1088,21 +1090,6 @@ uint64_t FUN_141b98cb0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141b98df0
 namespace f4m_141b98df0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 
 template <class T>

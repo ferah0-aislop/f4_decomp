@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141ba0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -19,22 +20,6 @@ namespace f4m_141ba3040 {
 // One bone of a flattened skeleton: local and world transforms, the tree links, the scene graph node and the
 // bone name. Copying it copies every member in order.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 class NiNode : public NiRefObject
 {

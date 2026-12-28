@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bd0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -14,6 +15,8 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140bd4740
 namespace f4m_140bd4740 {
@@ -38,35 +41,7 @@ class BSPointerHandle : public Handle
 class HandleManager;
 class ExtraDataList;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;   // +0x08
-};
-
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer
@@ -674,19 +649,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     }
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned refCount;
-    void IncRefCount() { _InterlockedIncrement((long*)&refCount); }
-    unsigned DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement((long*)&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-        return newRefCount;
-    }
-};
 template<class T>
 class NiPointer {
 public:

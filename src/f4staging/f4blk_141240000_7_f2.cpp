@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141247800
 namespace f4m_141247800 {
@@ -81,15 +82,6 @@ void HorseCameraState::HandleEvent(const ButtonEvent* apEvent)
 
 // @f4 0x141247c60
 namespace f4m_141247c60 {
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 // src: PC_PDB_2019 (NiPoint2, 8 bytes)

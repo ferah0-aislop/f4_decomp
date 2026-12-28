@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141060000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x14106c010
 namespace f4m_14106c010 {
@@ -1063,14 +1065,6 @@ void DestroyCombatMagicCaster_14106c690(CombatMagicCaster* caster)
 
 // @f4 0x14106c6d0
 namespace f4m_14106c6d0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 class CombatMagicCaster
 {
@@ -1092,7 +1086,7 @@ void CombatMagicCaster::FUN_14106c6d0()
 {
     vtable = DAT_142d5cfb8;
     NiRefObject* object = held;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
         object->DeleteThis();
     FUN_14108a530(this);
 }

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141114000
 namespace f4m_141114000 {
@@ -342,26 +343,6 @@ void FUN_141114b10(void* apArg1, void* apArg2)
 
 // @f4 0x141114be0
 namespace f4m_141114be0 {
-// Reference-counted object: the count at +8, deletion through the second virtual.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct LoadSource;

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ec7bc0
 namespace f4m_140ec7bc0 {
@@ -37,27 +38,6 @@ public:
     uint64_t form18;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 class NiPoint3
 {

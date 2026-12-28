@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142850000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
@@ -183,14 +184,6 @@ void BSLight::AddFadeNode(BSFadeNode* apFadeNode)
 
 // @f4 0x14285b9c0
 namespace f4m_14285b9c0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    uint32_t GetRefCount() const { return uiRefCount; }
-
-    uint32_t uiRefCount;  // +0x08
-};
 
 
 class BSLight;

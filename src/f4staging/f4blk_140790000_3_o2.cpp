@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140793010
 namespace f4m_140793010 {
@@ -227,11 +228,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  long uiRefCount;
-};
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -302,7 +298,7 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 static inline BSPointerHandle<TESObjectREFR> GetHandle(TESObjectREFR *apObject) {
-  if (apObject && !(apObject->uiRefCount & 0x3ff))
+  if (apObject && !(apObject->m_uiRefCount & 0x3ff))
     return BSPointerHandle<TESObjectREFR>();
   return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apObject);
 }

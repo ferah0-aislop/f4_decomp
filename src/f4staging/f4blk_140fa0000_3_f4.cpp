@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fa3560
 namespace f4m_140fa3560 {
@@ -175,16 +176,6 @@ public:
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
 };
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int uiRefCount;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     virtual MagicTarget* unresolved_vfunc_125();
@@ -201,7 +192,7 @@ public:
         T* pOld = m_pObject;
         if (pOld != apObject) {
             if (apObject)
-                _InterlockedIncrement(reinterpret_cast<long*>(&apObject->uiRefCount));
+                _InterlockedIncrement(reinterpret_cast<long*>(&apObject->m_uiRefCount));
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -237,7 +228,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleEntry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = 0;
         }

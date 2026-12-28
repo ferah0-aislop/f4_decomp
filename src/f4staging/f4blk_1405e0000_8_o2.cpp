@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1405e8140
 namespace f4m_1405e8140 {
@@ -1099,19 +1100,6 @@ template BSContainer::ForEachResult BSTArray<BGSScene*, BSTArrayHeapAllocator>::
 namespace f4m_1405e8be0 {
 // src: modding community (form header and reference counting)
 struct TESFileArray;
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRef()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
@@ -1125,7 +1113,7 @@ public:
     ~ScopedAliasedRef()
     {
         if (object)
-            object->DecRef();
+            object->DecRefCount();
     }
 
     TESObjectREFR* get() const { return object; }

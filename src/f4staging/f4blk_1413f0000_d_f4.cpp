@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_1413f0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1413fdf10
 namespace f4m_1413fdf10 {
@@ -20,24 +23,7 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();
-    long uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
-    }
-};
 
 
 template <class T>
@@ -85,7 +71,7 @@ public:
             HandleEntry& rEntry = DAT_1438cd030[uiIndex];
             aspObject = static_cast<T*>(rEntry.pObject);
             if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
-                || (static_cast<uint32_t>(aspObject->uiRefCount) >> 11) != uiIndex)
+                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
             {
                 aspObject = 0;
             }

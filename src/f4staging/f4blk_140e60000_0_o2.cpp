@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e601b0
 namespace f4m_140e601b0 {
@@ -136,18 +137,6 @@ namespace f4m_140e60280 {
 struct Actor;
 struct TESObjectREFR;
 
-struct BSHandleRefObject  // src: PDB 1.10.155
-{
-    virtual void slot0();
-    virtual void DeleteThis();  // src: PDB 1.10.155
-    unsigned int m_uiRefCount;  // src: PDB 1.10.155
-
-    void DecRefHandle()  // src: F4SE
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 struct TESObjectREFR  // src: PDB 1.10.155
 {
@@ -198,7 +187,7 @@ void FUN_140e60280(AIProcess* this_, Actor* apActor)
             Actor* target = m_pObject->cFormType == 0x41 ? reinterpret_cast<Actor*>(m_pObject) : nullptr;
             FUN_140e3b430(this_, apActor, target, nullptr);
         }
-        m_pObject->BSHandleRefObject.DecRefHandle();
+        m_pObject->BSHandleRefObject.DecRefCount();
     }
 }
 }   // namespace f4m_140e60280

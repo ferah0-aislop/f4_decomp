@@ -116,22 +116,6 @@ namespace f4m_140be5f20 {
 // void BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168> >::Clear(bool abFreeMemory)
 // (Game/Interface/Menus/VATSMenu.cpp): releases each action's references and, when asked, frees the storage.
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)

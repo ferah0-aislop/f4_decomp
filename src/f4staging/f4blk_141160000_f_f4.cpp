@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141160000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -9,35 +10,15 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14116f0f0
 namespace f4m_14116f0f0 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  long refCount;
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {
 public:
   bool FightsInWater() const throw();
   unsigned char GetTraversalFlags() const throw();
-};
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis() throw();
-  volatile long refCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-  void DecRefCount() throw() {
-    if (!_InterlockedDecrement(&refCount))
-      DeleteThis();
-  }
 };
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
@@ -854,16 +835,6 @@ void CombatBehaviorFindValidLocationLargeActor::Enter()
 namespace f4m_14116f5d0 {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR
@@ -1266,17 +1237,6 @@ namespace f4m_14116f6a0 {
 class HandleManager;
 class TESObjectWEAP;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -1617,16 +1577,6 @@ void CombatBehaviorFindValidLocationOnNavmesh::Enter()
 namespace f4m_14116f8c0 {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR

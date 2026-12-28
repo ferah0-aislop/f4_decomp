@@ -2,22 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14141d5f0
 namespace f4m_14141d5f0 {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRef()
-    {
-        unsigned long count = _InterlockedExchangeAdd(&refCount, -1) - 1;
-        if (!(count & 0x3ff)) DeleteThis();
-    }
-private:
-    long refCount;
-};
 
 class TESObjectREFR
 {
@@ -32,7 +20,7 @@ template<class T> class NiPointer
 public:
     T* p;
     NiPointer() : p(0) {}
-    ~NiPointer() { if (p) p->handleRef.DecRef(); }
+    ~NiPointer() { if (p) p->handleRef.DecRefCount(); }
 };
 template<unsigned int Bits, unsigned int Age> class BSUntypedPointerHandle
 {

@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include <cstdint>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1411150b0
 namespace f4m_1411150b0 {
@@ -139,26 +140,6 @@ void CombatPathT::FUN_1411150b0(void* arg) {
 
 // @f4 0x141115220
 namespace f4m_141115220 {
-// Reference-counted object: the count at +8, deletion through the second virtual.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct LoadSource;

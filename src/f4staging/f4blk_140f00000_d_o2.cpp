@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f00000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -8,20 +9,12 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140f0d1d0
 namespace f4m_140f0d1d0 {
 // src: PC_PDB_2019 0x140f0d1d0
 
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-	long DecRefCount() { long c = _InterlockedDecrement(&m_uiRefCount); if (c == 0) DeleteThis(); return c; }
-	volatile long m_uiRefCount;  // 08
-};
 
 class NiAVObject : public NiRefObject
 {

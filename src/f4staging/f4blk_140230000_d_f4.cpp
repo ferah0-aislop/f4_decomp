@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14023d2f0
 namespace f4m_14023d2f0 {
@@ -39,18 +40,6 @@ typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 // src: reasoned name (the invalid reference handle)
 extern const ObjectRefHandle DAT_1438cce04;
 
-// src: RTTI (reference handle base); modding community (packed count)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    uint32_t QHandleIndex() const { return m_uiRefCount >> 11; }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 // src: RTTI (reference event sink bases)
@@ -149,7 +138,7 @@ public:
             BSPointerHandleManagerEntry& entry = DAT_1438cd030[index];
             result = static_cast<T*>(entry.object);
             if (!(entry.handle & 0x4000000) || (entry.handle & 0x3e00000) != age ||
-                result->QHandleIndex() != index) {
+                result->QHandleEntryIndex() != index) {
                 handle.handle = 0;
                 result = nullptr;
             }

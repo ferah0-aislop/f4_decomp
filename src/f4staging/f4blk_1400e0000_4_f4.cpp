@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400e4240
 namespace f4m_1400e4240 {
@@ -24,15 +25,6 @@ public:
 };
 
 
-class BSHandleRefObject {
-public:
-    virtual void Release(uint32_t flags);
-    virtual void DeleteThis();
-    volatile long refCount;
-    uint32_t pad0c;
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() { if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) DeleteThis(); }
-};
 
 class TESObjectCELL {
 public:

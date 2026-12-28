@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141090000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14109a070
 namespace f4m_14109a070 {
@@ -548,24 +550,6 @@ void Owner_14109a9c0::FUN_14109a9c0()
 
 // @f4 0x14109aa40
 namespace f4m_14109aa40 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -612,24 +596,6 @@ void CombatPathRequestFindTargetLocation9aa40::FUN_14109aa40()
 
 // @f4 0x14109aa90
 namespace f4m_14109aa90 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -696,24 +662,6 @@ void CombatPathFindTargetLocation9aa90::FUN_14109aa90()
 
 // @f4 0x14109ab10
 namespace f4m_14109ab10 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -779,24 +727,6 @@ void CombatPathFindTargetLocation9ab10::FUN_14109ab10()
 
 // @f4 0x14109ab90
 namespace f4m_14109ab90 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -868,24 +798,6 @@ void CombatPathFindTargetLocation9ab90::FUN_14109ab90()
 
 // @f4 0x14109ac10
 namespace f4m_14109ac10 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -950,13 +862,6 @@ void CombatPathFindTargetLocation9ac10::FUN_14109ac10()
 
 // @f4 0x14109ac90
 namespace f4m_14109ac90 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	char pad00[0x190];
@@ -968,7 +873,7 @@ void FUN_14109ac90(Object* apThis)
 {
 	if (NiRefObject* p190 = apThis->p190)
 	{
-		if (_InterlockedDecrement(&p190->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p190->m_uiRefCount)) == 0)
 			p190->DeleteThis();
 	}
 	FUN_1411ed740(apThis);

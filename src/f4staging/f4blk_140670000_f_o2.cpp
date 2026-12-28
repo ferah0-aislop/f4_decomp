@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x14067f080
 namespace f4m_14067f080 {
@@ -47,12 +48,6 @@ public:
     volatile long uiLock;
 };
 
-class NiRefObject {
-public:
-    void* vtbl;
-    volatile long m_uiRefCount;
-    uint32_t pad;
-};
 
 class BSFaceGenModelMeshData {
 public:

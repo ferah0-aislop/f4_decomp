@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 class Actor;
 class AIProcess;
@@ -54,17 +55,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetOriginalReferenceHandle() const;
 };
 
-// src: RTTI and the reference count mask used when releasing a handle.
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        const unsigned int refs = _InterlockedDecrement(
-            reinterpret_cast<long*>(&m_uiRefCount));
-        if ((refs & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 template <class T, class Manager>

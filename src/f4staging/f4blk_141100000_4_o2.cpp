@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141100000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
 #include <cstdint>
 #include <stdint.h>
+#include "NiRefObject.h"
 
 // @f4 0x141104020
 namespace f4m_141104020 {
@@ -66,11 +68,6 @@ public:
     unsigned int uiStackPosition;
 };
 
-struct NiRefObject {
-    virtual void ReleaseRef() {}
-    virtual void DeleteThis() {}
-    volatile long m_uiRefCount;
-};
 
 extern "C" {
 void FUN_14086c050(CombatBehaviorStack* apStack, unsigned int aNewSize);
@@ -100,11 +97,11 @@ void CombatBehaviorTreeNodeObjectBase<T>::LoadGame(CombatBehaviorThread* apThrea
     if (pOld != pNew)
     {
         if (pNew != nullptr)
-            _InterlockedIncrement(&pNew->m_uiRefCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&pNew->m_uiRefCount));
         *pFrame = pNew;
         if (pOld != nullptr)
         {
-            int newRefCount = _InterlockedDecrement(&pOld->m_uiRefCount);
+            int newRefCount = _InterlockedDecrement(reinterpret_cast<volatile long*>(&pOld->m_uiRefCount));
             if (newRefCount == 0)
                 pOld->DeleteThis();
         }

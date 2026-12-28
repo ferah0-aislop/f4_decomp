@@ -12,6 +12,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f57020
 namespace f4m_140f57020 {
@@ -655,22 +656,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits count them)
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;              // 08
-};
 
 // src: PC_PDB_2019
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -808,7 +793,7 @@ void PatrolActorPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         HandlePointer<TESObjectREFR> spref = LookupHandle((*pReferences)[i]);
         apSaveGameBuffer->SaveFormID(spref.m_pointer, 0);
         if (spref.m_pointer)
-            spref.m_pointer->DecRefHandle();
+            spref.m_pointer->DecRefCount();
     }
 }
 }   // namespace f4m_140f579c0
@@ -876,13 +861,6 @@ namespace f4m_140f57c50 {
 class Actor;
 class ExtraDataList;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() throw() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((count & 0x3ff) == 0) DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char referenceState[0xa0];

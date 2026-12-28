@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140ef0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140ef2070
 namespace f4m_140ef2070 {
@@ -713,20 +715,6 @@ void FUN_140ef2860(void* storage, uint32_t first, uint32_t count)
 namespace f4m_140ef28c0 {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 
 class NiLight : public NiRefObject {};

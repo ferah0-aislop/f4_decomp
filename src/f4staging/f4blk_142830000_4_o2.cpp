@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_142830000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x142834060
 namespace f4m_142834060 {
@@ -270,13 +272,6 @@ void DebrisInstanceNode::CopyTo(DebrisInstanceNode* dest) const
 
 // @f4 0x1428345d0
 namespace f4m_1428345d0 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	void** pVtable;
@@ -291,7 +286,7 @@ void FUN_1428345d0(Object* apThis)
 	apThis->pVtable = DAT_1430970e8;
 	if (NiRefObject* p148 = apThis->p148)
 	{
-		if (_InterlockedDecrement(&p148->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p148->m_uiRefCount)) == 0)
 			p148->DeleteThis();
 	}
 	FUN_141cd4a20(apThis);

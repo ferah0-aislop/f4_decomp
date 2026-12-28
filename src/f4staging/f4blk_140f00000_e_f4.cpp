@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f0e060
 namespace f4m_140f0e060 {
@@ -241,23 +242,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 
 
@@ -520,23 +504,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 
 
@@ -834,19 +801,6 @@ class Actor;
 class HandleManager;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    unsigned int uiRefCount;
-    void IncRefCount() throw() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount() throw()
-    {
-        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&uiRefCount), -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESFormBase
 {
@@ -910,7 +864,7 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(BSPointerHandle<T, B
         HandleEntry& rEntry = DAT_1438cd030[iIndex];
         out = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (out.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (out.m_pObject->m_uiRefCount >> 11) != iIndex) {
             h.h = 0;
             out = 0;
         }
@@ -930,7 +884,7 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(const BSPointerHandl
         HandleEntry& rEntry = DAT_1438cd030[iIndex];
         out = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (out.m_pObject->uiRefCount >> 11) != iIndex)
+            || (out.m_pObject->m_uiRefCount >> 11) != iIndex)
             out = 0;
     } else {
         out = 0;
@@ -988,33 +942,22 @@ void ProcessLists::UnloadAllActorPermanentMagic()
 
 // @f4 0x140f0edf0
 namespace f4m_140f0edf0 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() {
-    unsigned remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *ptr;
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };
@@ -1101,7 +1044,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }

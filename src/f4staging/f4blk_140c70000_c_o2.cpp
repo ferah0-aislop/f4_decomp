@@ -11,6 +11,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c7c0f0
 namespace f4m_140c7c0f0 {
@@ -112,22 +113,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits count them)
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;              // 08
-};
 
 // src: PC_PDB_2019
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -326,7 +311,7 @@ void ReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     HandlePointer<TESObjectREFR> sptarget = LookupHandle(hTarget);
     apSaveGameBuffer->SaveFormID(sptarget.m_pointer, 0);
     if (sptarget.m_pointer)
-        sptarget.m_pointer->DecRefHandle();
+        sptarget.m_pointer->DecRefCount();
     bool bsaveController;
     char cownedControllerType;
     if (bOwnController && pController) {

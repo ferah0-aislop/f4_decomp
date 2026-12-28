@@ -10,6 +10,7 @@
 #include <string.h>
 #include "BSSimpleList.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1401fb040
 namespace f4m_1401fb040 {
@@ -93,7 +94,6 @@ public:
         return formType == T::FORM_ID ? static_cast<const T*>(this) : 0;
     }
 };
-class BSHandleRefObject : public NiRefObject {};
 template <class Event> class BSTEventSink {
 public:
     virtual ~BSTEventSink();

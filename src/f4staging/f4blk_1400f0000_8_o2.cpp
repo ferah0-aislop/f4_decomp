@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400f8810
 namespace f4m_1400f8810 {
@@ -368,18 +369,6 @@ public:
 };
 
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    long refCount;
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw() {
-        unsigned int remaining = _InterlockedDecrement(&refCount);
-        if (!(remaining & 0x3ff))
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer {

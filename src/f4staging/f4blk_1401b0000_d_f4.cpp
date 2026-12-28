@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_1401b0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1401bd700
 namespace f4m_1401bd700 {
@@ -14,23 +17,6 @@ class TESObjectARMA;
 class TESModel;
 class BGSTextureSet;
 
-// Base of the engine's intrusively counted scene objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // Scene graph object.  src: PC_PDB_2019 (class name)
 class NiAVObject : public NiRefObject
@@ -216,13 +202,6 @@ public:
     virtual ~BGSObjectInstanceExtra();
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;     // 0x08
-};
 
 class NiAVObject : public NiRefObject {};
 class ModelReferenceEffect : public NiRefObject {};
@@ -237,7 +216,7 @@ public:
         if (p)
         {
             m_pObject = 0;
-            if (AtomicDecrement(&p->m_uiRefCount) == 0)
+            if (AtomicDecrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount)) == 0)
                 p->DeleteThis();
         }
         return *this;
@@ -325,23 +304,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (IAnimationGraphManagerHolder)
 class IAnimationGraphManagerHolder

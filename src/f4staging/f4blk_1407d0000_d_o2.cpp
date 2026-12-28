@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1407d0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1407dd080
 namespace f4m_1407dd080 {
@@ -30,17 +32,6 @@ public:
   const char *data;
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject() throw();
-  virtual void DeleteThis() throw();
-  void DecRefCount() throw() {
-    unsigned count = _InterlockedDecrement(&m_uiRefCount);
-    if (count == 0)
-      DeleteThis();
-  }
-  long m_uiRefCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -52,7 +43,7 @@ public:
   NiPointer &operator=(T *rhs) throw() {
     if (m_pObject != rhs) {
       if (rhs)
-        _InterlockedIncrement(&rhs->m_uiRefCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&rhs->m_uiRefCount));
       T *old = m_pObject;
       m_pObject = rhs;
       if (old)

@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140e70000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFaceGenAnimationData.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e743e0
 #pragma push_macro("VSLOT")
@@ -599,24 +602,7 @@ class BGSKeyword : public TESForm {};
 class TESBoundObject : public TESForm {};
 class SpellItem : public TESForm {};
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 class BSIntrusiveRefCounted {

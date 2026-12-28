@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c4ec30
 namespace f4m_140c4ec30 {
@@ -16,30 +17,6 @@ public:
     volatile uint32_t uiRefCount;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual void VFunc0();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    uint32_t GetHandleIndex() const
-    {
-        return static_cast<uint32_t>(m_uiRefCount) >> 11;
-    }
-};
 
 class TESObjectREFR
 {
@@ -146,7 +123,7 @@ public:
         arSmartPointer = pObj;
         if ((rEntry.uiFlags & 0x4000000) == 0 ||
             (rEntry.uiFlags & 0x3E00000) != uiGen ||
-            arSmartPointer->kRefCount.GetHandleIndex() != uiIndex)
+            arSmartPointer->kRefCount.QHandleEntryIndex() != uiIndex)
         {
             arSmartPointer = 0;
         }

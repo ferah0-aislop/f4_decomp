@@ -2,6 +2,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 class ActorValueInfo;
 class BGSAction;
@@ -25,7 +26,7 @@ public:
 };
 
 // src: PC_PDB_2019 vtable bases of TESObjectREFR
-class BSHandleRefObject : public NiRefObject {};
+
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 struct BSActiveGraphIfInactiveEvent;

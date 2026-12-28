@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e2d800
 namespace f4m_140e2d800 {
@@ -25,11 +26,6 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    uint32_t GetHandleIndex() const { return (uint32_t)m_uiRefCount >> 11; }
-};
 
 
 
@@ -83,7 +79,7 @@ public:
             aspSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
             if (!(rEntry.uiBits & BSPointerHandle<T>::ACTIVE_BIT)
                 || (rEntry.uiBits & BSPointerHandle<T>::AGE_MASK) != uiAge
-                || (aspSmartPointerOut->GetHandleIndex()) != uiIndex)
+                || (aspSmartPointerOut->QHandleEntryIndex()) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspSmartPointerOut = 0;

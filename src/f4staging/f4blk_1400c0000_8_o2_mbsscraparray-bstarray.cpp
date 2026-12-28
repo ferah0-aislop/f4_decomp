@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <emmintrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400c8cd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -16,16 +17,6 @@ namespace f4m_1400c8cd0 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 class TESRace;
 class AIProcess;
-class BSHandleRefObject : public NiRefObject {
-public:
-  virtual void DeleteThis() throw();
-  void Release() throw() {
-    unsigned count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 1023))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {
 public:
@@ -47,7 +38,7 @@ public:
   NiPointer() throw() : ptr(0) {}
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   NiPointer(const NiPointer &rhs) throw() {
     if (rhs.ptr)
@@ -63,7 +54,7 @@ public:
         value->IncRefCount();
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };

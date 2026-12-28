@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include <new>
 #include <type_traits>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e7ca70
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -26,7 +27,7 @@ class TESBoundObject;
 class MiddleLowProcessData;
 
 // src: PC_PDB_2019 (the reference's base classes and object data).
-class BSHandleRefObject : public NiRefObject {};
+
 
 template <class Event>
 class BSTEventSink {

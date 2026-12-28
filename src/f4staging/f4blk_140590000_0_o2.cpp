@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140590010
 namespace f4m_140590010 {
@@ -197,20 +198,6 @@ template <class T, class Handle>
 class BSPointerHandle : public Handle {
 };
 
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR
 {
@@ -301,7 +288,7 @@ BSContainer::ForEachResult BGSScene::AllowFaceTargetFunctor::operator()(BGSScene
             result = action->Unk07(scene);
         }
         if (refr) {
-            refr->handleRefObject.DecRefHandle();
+            refr->handleRefObject.DecRefCount();
         }
     }
     return BSContainer::kContinue;

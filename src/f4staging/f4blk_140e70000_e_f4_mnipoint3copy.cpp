@@ -12,6 +12,7 @@
 #include "OBJ_REFR.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e7ec20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -167,20 +168,6 @@ public:
     uint8_t unknown01b[0x5];
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the
-// low ten bits of the count are the references, the bits from eleven up the object's handle entry; a private
-// stand-in because the shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 
 // src: PDB 1.10.155 (the class template, its member, IsBitwiseNull, QIndex and QAge); the bodies as the

@@ -5,16 +5,10 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14040da90
 namespace f4m_14040da90 {
-class BSHandleRefObject : public NiRefObject {
-  public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
   public:

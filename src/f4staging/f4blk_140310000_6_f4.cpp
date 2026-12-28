@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140316230
 namespace f4m_140316230 {
@@ -540,17 +541,6 @@ void TESFurniture::HandleMultiActorFurniture(TESObjectREFR& arFurnitureRef, TESO
 // @f4 0x1403165e0
 namespace f4m_1403165e0 {
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(&refCount); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  long refCount;
-};
 
 template <class Event> class BSTEventSink {
 public:
@@ -682,7 +672,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(spSmartPointerOut.pObject->refCount) >> 11) != index)
+          (static_cast<unsigned>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != index)
         spSmartPointerOut.Set(0);
     } else
       spSmartPointerOut.Set(0);
@@ -748,17 +738,6 @@ void TESFurniture::HandleMultiActorFurnitureFullOnLoad(
 // @f4 0x140316780
 namespace f4m_140316780 {
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(&refCount); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  long refCount;
-};
 
 template <class Event> class BSTEventSink {
 public:
@@ -889,7 +868,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(spSmartPointerOut.pObject->refCount) >> 11) != index)
+          (static_cast<unsigned>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != index)
         spSmartPointerOut.Set(0);
     } else
       spSmartPointerOut.Set(0);

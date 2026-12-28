@@ -10,17 +10,6 @@
 
 // @f4 0x140f57660
 namespace f4m_140f57660 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long iRefCount;
-  void DecRefCount() {
-    long count = _InterlockedDecrement(&iRefCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class Actor;
 class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -42,7 +31,7 @@ public:
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->iRefCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
         old->DecRefCount();
@@ -72,7 +61,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->iRefCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }

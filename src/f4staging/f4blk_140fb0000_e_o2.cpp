@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fb0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -9,6 +10,8 @@
 #include "NiPoint3A.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fbe050
 namespace f4m_140fbe050 {
@@ -41,17 +44,6 @@ public:
     TBOInstanceData* spInstanceData;
 };
 class BGSEquipIndex { public: uint32_t index; };
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() throw() {}
-    virtual void DeleteThis() throw() {}
-    volatile long refCount;
-    __forceinline void DecRef() throw()
-    {
-        if (!((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff))
-            DeleteThis();
-    }
-};
 class TESObjectREFR {
 public:
     uint8_t pad0[0x1a];
@@ -121,7 +113,7 @@ void HitData::InitializeHitData(const BSTSmartPointer<VATSCommand, BSTSmartPoint
         *(uint64_t*)&fResistedPhysicalDamage = 0;
         eStagger = 0;
     }
-    refr->handleRef.DecRef();
+    refr->handleRef.DecRefCount();
 }
 }   // namespace f4m_140fbe050
 
@@ -145,13 +137,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -160,7 +145,7 @@ public:
         T* pOld = m_pObject;
         if (pOld != pObject) {
             m_pObject = pObject;
-            if (pOld && _InterlockedDecrement(&pOld->m_uiRefCount) == 0) {
+            if (pOld && _InterlockedDecrement(reinterpret_cast<long*>(&pOld->m_uiRefCount)) == 0) {
                 pOld->DeleteThis();
             }
         }

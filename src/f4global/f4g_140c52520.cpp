@@ -1,9 +1,11 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // The game heap: a static buffer that is set up on first use.
 extern char DAT_1438cc980[];          // cbuffer
@@ -85,23 +87,6 @@ class NiNode;
 class BGSArtObject;
 class WeaponEnchantmentController;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-protected:
-    volatile long m_uiRefCount;  // 08
-};
 
 class BSLight : public NiRefObject
 {

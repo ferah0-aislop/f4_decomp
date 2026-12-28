@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14067a350
 namespace f4m_14067a350 {
@@ -283,15 +284,11 @@ extern bool FUN_1406899a0(TESNPC &arNPC, const TintArray &arData, BSFaceGenUtils
 extern Actor *DAT_145aa4388;
 extern __declspec(thread) bool DAT_146a8c8b8;
 
-struct NiRefObject {
-    void *vtable;
-    long refCount;
-};
 struct GeomPointer {
     NiAVObject *object;
     GeomPointer(NiAVObject *geom) : object(geom) {
         if (object)
-            _InterlockedIncrement(&((NiRefObject *)object)->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&((NiRefObject *)object)->m_uiRefCount));
     }
 };
 

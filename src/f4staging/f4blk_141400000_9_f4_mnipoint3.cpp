@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1414097a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -132,9 +133,6 @@ namespace BSScript
 
 
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 struct OBJ_REFR
 {

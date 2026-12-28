@@ -1,6 +1,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 class AIProcess;
 class Actor;
@@ -51,20 +52,6 @@ public:
     unsigned int uiIndex;
 };
 
-// An object that handles can point at; the low 10 bits of its count are references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    unsigned int QRefCount() const { return uiRefCount & 0x3ff; }
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int uiRefCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -118,7 +105,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = 0;
         }
     } else {

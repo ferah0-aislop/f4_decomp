@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c70000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -7,6 +8,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <new>
+#include "NiRefObject.h"
 
 // @f4 0x140c72000
 namespace f4m_140c72000 {
@@ -1184,14 +1186,6 @@ void PointerArray_140c72ca0::FUN_140c72ca0(bool freeMemory)
 
 // @f4 0x140c72d60
 namespace f4m_140c72d60 {
-// Reference-counted engine object (NiRefObject layout).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    volatile long refCount;  // 0x08
-};
 
 // Counted pointer (NiPointer): releasing the last reference deletes the object.
 struct RefPointer
@@ -1201,7 +1195,7 @@ struct RefPointer
     ~RefPointer()
     {
         NiRefObject* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0)
+        if (held && _InterlockedDecrement(reinterpret_cast<volatile long*>(&held->m_uiRefCount)) == 0)
             delete held;
     }
 };

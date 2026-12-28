@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141c40000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c45150
 namespace f4m_141c45150 {
@@ -168,14 +170,6 @@ NiSequence::NiSequence(char const* apcName, unsigned int auiInitSize, unsigned i
 
 // @f4 0x141c45440
 namespace f4m_141c45440 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-};
 
 // Counted reference passed to the array; it has no destructor, so the caller drops its reference by hand.
 struct NiObjectPointer
@@ -185,7 +179,7 @@ struct NiObjectPointer
     NiObjectPointer(NiRefObject* incoming) : object(incoming)
     {
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
 };
 
@@ -272,7 +266,7 @@ unsigned int NamedObjectList::FUN_141c45440(const char* name, NiRefObject* objec
     names.SetAtGrow(index, copy);
     objects.SetAtGrow(index, NiObjectPointer(object));
     // Drop the reference the temporary took; the array holds its own.
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
         object->DeleteThis();
     return index;
 }
@@ -786,21 +780,6 @@ NiObject* NiObjectArray::FUN_141c45cd0(uint32_t index) {
 
 // @f4 0x141c45d20
 namespace f4m_141c45d20 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        unsigned int newRefCount = (unsigned int)_InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    long refCount; // 0x08
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -814,7 +793,7 @@ public:
     NiPointer(NiAVObject* p) throw() : object(p)
     {
         if (p)
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&p->m_uiRefCount));
     }
 
     NiPointer(const NiPointer& other) throw()
@@ -822,7 +801,7 @@ public:
         object = other.object;
         NiAVObject* p = other.object;
         if (p)
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&p->m_uiRefCount));
         object = p;
     }
 
@@ -836,7 +815,7 @@ public:
     {
         object = other.object;
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         return *this;
     }
 
@@ -917,14 +896,6 @@ void FUN_141c45df0(SlotArray* array, unsigned int index, void** value)
 
 // @f4 0x141c45e60
 namespace f4m_141c45e60 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long DecRefCount() { long c = _InterlockedDecrement(&m_uiRefCount); if (c == 0) DeleteThis(); return c; }
-    volatile long m_uiRefCount;  // 08
-};
 
 class NiTransformController : public NiRefObject
 {
@@ -943,7 +914,7 @@ public:
         T* next = p.m_pObject;
         if (old != next) {
             if (next)
-                _InterlockedIncrement(&next->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&next->m_uiRefCount));
             m_pObject = next;
             if (old)
                 old->DecRefCount();

@@ -8,6 +8,7 @@
 #include <math.h>
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410135e0
 namespace f4m_1410135e0 {
@@ -38,21 +39,6 @@ uint32_t CombatMantlePathController::GetTypeId() const
 // @f4 0x141013620
 namespace f4m_141013620 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -512,18 +498,6 @@ public:
     long refCount;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRef() {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class TESBoundObject;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -759,7 +733,7 @@ uint8_t StartEnteringCoverLocation(Actor* apActor, const CombatCoverLocation* ap
                 TESObjectREFR* ref = doorRef;
                 const BSContainer::ForEachResult action = openDoor.Activate(ref);
                 if (ref)
-                    ref->DecRef();
+                    ref->DecRefCount();
                 if (action != BSContainer::kContinue)
                     break;
             }

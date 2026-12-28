@@ -299,23 +299,6 @@ namespace f4m_141cc2650 {
 void* NiMalloc(size_t size);
 void NiFree(void* pMemory);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&uiRefCount);
-        if (lCount == 0)
-            DeleteSelf();
-        return lCount;
-    }
-
-    long uiRefCount;
-};
 
 class NiAVObject : public NiObject
 {
@@ -482,21 +465,6 @@ void FUN_141cc2800(UnkPointerArray* self) {
 
 // @f4 0x141cc2860
 namespace f4m_141cc2860 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        unsigned int newRefCount = (unsigned int)_InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    long refCount; // 0x08
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -510,7 +478,7 @@ public:
     NiPointer(NiAVObject* p) throw() : object(p)
     {
         if (p)
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&p->m_uiRefCount));
     }
 
     NiPointer(const NiPointer& other) throw()
@@ -518,7 +486,7 @@ public:
         object = other.object;
         NiAVObject* p = other.object;
         if (p)
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&p->m_uiRefCount));
         object = p;
     }
 
@@ -532,7 +500,7 @@ public:
     {
         object = other.object;
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         return *this;
     }
 
@@ -582,14 +550,6 @@ NiPointer NiTArrayAV::FUN_141cc2860(uint32_t index) throw()
 
 // @f4 0x141cc2930
 namespace f4m_141cc2930 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long DecRefCount() { long c = _InterlockedDecrement(&m_uiRefCount); if (c == 0) DeleteThis(); return c; }
-    volatile long m_uiRefCount;  // 08
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -608,7 +568,7 @@ public:
         T* next = p.m_pObject;
         if (old != next) {
             if (next)
-                _InterlockedIncrement(&next->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&next->m_uiRefCount));
             m_pObject = next;
             if (old)
                 old->DecRefCount();

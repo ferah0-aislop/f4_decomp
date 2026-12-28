@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410b67d0
 namespace f4m_1410b67d0 {
@@ -27,9 +28,6 @@ float FUN_1410b67d0_Vector::FUN_1410b67d0() const
 
 // @f4 0x1410b67f0
 namespace f4m_1410b67f0 {
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred

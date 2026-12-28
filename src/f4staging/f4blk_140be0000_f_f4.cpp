@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140be0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140bef5e0
 namespace f4m_140bef5e0 {
@@ -252,26 +255,7 @@ public:
     } data;                        // +28
 };
 
-// A reference-counted object.  src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 
-// A reference-counted object that handles can point to; the low 10 bits of the count are references.
-// src: PC_PDB_2019 (class name)
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at
@@ -325,7 +309,7 @@ public:
             const unsigned int uiEntryAge = aHandle.iHandle & 0x3e00000;
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[uiEntryIndex];
             spSmartPointerOut = static_cast<T*>(static_cast<BSHandleRefObject*>(rEntry.spPointer));
-            if (!rEntry.IsValid(uiEntryAge) || (static_cast<unsigned int>(spSmartPointerOut->refCount) >> 11) != uiEntryIndex) {
+            if (!rEntry.IsValid(uiEntryAge) || (static_cast<unsigned int>(spSmartPointerOut->m_uiRefCount) >> 11) != uiEntryIndex) {
                 aHandle.iHandle = 0;
                 spSmartPointerOut = 0;
             }

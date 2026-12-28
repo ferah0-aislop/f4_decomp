@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142830000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x142830180
 namespace f4m_142830180 {
@@ -792,11 +794,6 @@ public:
     template<class P0> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P0 aP0);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    long refCount;
-};
 class BSGeometry : public NiRefObject {};
 
 template<class T> class NiPointer {
@@ -805,7 +802,7 @@ public:
     NiPointer(const NiPointer& other) : ptr(other.ptr) {
         T* incoming = other.ptr;
         if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->m_uiRefCount));
         ptr = incoming;
     }
 };

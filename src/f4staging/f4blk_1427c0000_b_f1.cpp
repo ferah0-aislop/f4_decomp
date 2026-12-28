@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1427c0000_b_f1.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1427cb5a0
 namespace f4m_1427cb5a0 {
@@ -18,13 +20,6 @@ private:
     void* m_pData;
 };
 
-class NiRefObject
-{
-public:
-    virtual void Unk_00();
-    virtual void DeleteThis();
-    volatile long m_iRefCount;
-};
 
 class BSShaderMaterial
 {
@@ -94,7 +89,7 @@ void BSEffectShaderProperty::ClearUnusedMaterialValues()
         if (pOld)
         {
             pMaterial->m_sp68 = 0;
-            if (_InterlockedDecrement(&pOld->m_iRefCount) == 0)
+            if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&pOld->m_uiRefCount)) == 0)
                 pOld->DeleteThis();
         }
 
@@ -102,7 +97,7 @@ void BSEffectShaderProperty::ClearUnusedMaterialValues()
         if (pOld)
         {
             pMaterial->m_sp70 = 0;
-            if (_InterlockedDecrement(&pOld->m_iRefCount) == 0)
+            if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&pOld->m_uiRefCount)) == 0)
                 pOld->DeleteThis();
         }
 

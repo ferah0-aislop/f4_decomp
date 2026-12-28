@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140510000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <functional>
 #include <string.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x140516360
 namespace f4m_140516360 {
@@ -390,13 +392,6 @@ void NiCamera::FUN_1405169e0(bool enable)
 
 // @f4 0x140516a10
 namespace f4m_140516a10 {
-// src: modding community (NiRefObject: virtual destructor, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    volatile long refCount;  // 08
-};
 
 // src: modding community (NiPointer: drops its reference when it goes away)
 class NiPointer {
@@ -404,7 +399,7 @@ public:
     ~NiPointer()
     {
         NiRefObject* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        if (held && _InterlockedDecrement(reinterpret_cast<volatile long*>(&held->m_uiRefCount)) == 0) {
             delete held;
         }
     }
@@ -446,13 +441,6 @@ void ScrapPointerArray::FUN_140516a10(bool freeMemory)
 
 // @f4 0x140516ae0
 namespace f4m_140516ae0 {
-// src: modding community (NiRefObject: virtual destructor, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    volatile long refCount;  // 08
-};
 
 // src: modding community (NiPointer: drops its reference when it goes away)
 class NiPointer {
@@ -460,7 +448,7 @@ public:
     ~NiPointer()
     {
         NiRefObject* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        if (held && _InterlockedDecrement(reinterpret_cast<volatile long*>(&held->m_uiRefCount)) == 0) {
             delete held;
         }
     }

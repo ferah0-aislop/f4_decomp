@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1411803c0
 namespace f4m_1411803c0 {
@@ -525,26 +526,6 @@ uint64_t FUN_141180aa0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141180b00
 namespace f4m_141180b00 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct LoadSource;

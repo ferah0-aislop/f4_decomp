@@ -274,16 +274,6 @@ void CombatAreaShape::SetupPathingRequest(CombatPathingRequest* apRequest) const
 namespace f4m_140ffbac0 {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs.
 class TESFile;
@@ -563,16 +553,6 @@ void CombatAreaShape::SetShape(const CombatMathUtilities::GenericShape& arShape)
 namespace f4m_140ffbc10 {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the members this function needs.
 class TESFile;

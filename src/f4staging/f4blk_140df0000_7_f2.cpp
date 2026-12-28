@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140df7080
 namespace f4m_140df7080 {
@@ -487,9 +488,6 @@ public:
 };
 
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 template <class Event>
 class BSTEventSink

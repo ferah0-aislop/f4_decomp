@@ -7,6 +7,7 @@
 #include <limits.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140496060
 namespace f4m_140496060 {
@@ -537,15 +538,6 @@ public:
     void AddReference(TESObjectREFR* apRef, bool abOnTop) throw();
 };
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount() {
-        if (((unsigned)_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0) DeleteThis();
-    }
-    long uiRefCount;
-};
 
 struct ReferenceMethods {
     void* formOperations[13];

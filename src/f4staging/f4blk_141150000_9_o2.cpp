@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141150000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_COUNTED_IN
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -11,6 +12,7 @@
 #include <atomic>
 #include <float.h>
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x141159070
 namespace f4m_141159070 {
@@ -265,14 +267,6 @@ void* FUN_141159270(Object* apArg1, int apArg2)
 
 // @f4 0x141159300
 namespace f4m_141159300 {
-// A reference-counted engine object: virtual table at +0x00, count at +0x08.
-// src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;  // +0x08
-};
 
 // A pointer that holds one reference to its object.  src: RTTI (NiPointer)
 struct NiPointer {
@@ -295,7 +289,7 @@ extern "C" void FUN_14108a530(NiRefObject* object);
 void* ScalarDeletingDestructor(DiveBombPathController* self, unsigned int flags)
 {
     NiRefObject* object = self->member.object;
-    if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
+    if (object != NULL && _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount)) == 0)
         object->DeleteThis();
     FUN_14108a530(self);
     if (flags & 1) {

@@ -126,18 +126,6 @@ struct BGSKeyword;
 extern unsigned char DAT_1458dfdbc[];  // Workshop::hCurrentWorkshop  // src: PDB 1.10.155
 extern void* DAT_1458dff40;             // Workshop::WorkshopItemKeyword.pForm  // src: PDB 1.10.155
 
-struct BSHandleRefObject  // src: PDB 1.10.155
-{
-    virtual void slot0();
-    virtual void DeleteThis();  // src: PDB 1.10.155
-    unsigned int m_uiRefCount;  // src: PDB 1.10.155
-
-    void DecRefHandle()  // src: F4SE
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 struct ExtraDataListSmartPointer  // BSTSmartPointer<ExtraDataList,BSTSmartPointerIntrusiveRefCount>  // src: PDB 1.10.155
 {
@@ -240,7 +228,7 @@ bool FUN_1401f7a90(WorkshopExtraData* extraData, TESObjectREFR* arRefr)
         func.__this = extraData;
         func.arRefr = arRefr;
         FUN_140226380(m_pObject->spExtraList.pPtr, &func, DAT_1458dff40);
-        m_pObject->BSHandleRefObject.DecRefHandle();
+        m_pObject->BSHandleRefObject.DecRefCount();
     }
 
     if (ppowerRadiator != nullptr)

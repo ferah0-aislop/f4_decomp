@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406c6cf0
 #pragma push_macro("BSHandleRefObject_1406c6cf0")
@@ -14,19 +15,6 @@ namespace f4m_1406c6cf0 {
 class TESForm_1406c6cf0;
 class BGSSaveGameBuffer_1406c6cf0;
 
-class BSHandleRefObject_1406c6cf0
-{
-public:
-    virtual ~BSHandleRefObject_1406c6cf0();
-    volatile long uiRefCountAndHandle;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCountAndHandle) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    virtual void DeleteThis();
-};
 
 class TESObjectREFR_1406c6cf0
 {

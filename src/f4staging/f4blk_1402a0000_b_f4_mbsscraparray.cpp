@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1402abd90
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -78,7 +79,6 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 
 

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142810000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -7,6 +8,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x142817040
 namespace f4m_142817040 {
@@ -162,16 +164,6 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::FUN_142817220(BSTEventSi
 
 // @f4 0x142817280
 namespace f4m_142817280 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSLight : public NiRefObject {
@@ -823,20 +815,6 @@ void Cls142817c00::FUN_142817c00(uint32_t p2, uint32_t p3)
 namespace f4m_142817c60 {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 
 class BSDeferredDecal {
@@ -879,22 +857,6 @@ void BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>::Rem
 
 // @f4 0x142817d40
 namespace f4m_142817d40 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class BSLight : public NiRefObject {
@@ -1036,24 +998,6 @@ Iterator SmartPtrArray::FUN_142817e90(Iterator pos)
 
 // @f4 0x142817f50
 namespace f4m_142817f50 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A BSTArray of counted pointers.

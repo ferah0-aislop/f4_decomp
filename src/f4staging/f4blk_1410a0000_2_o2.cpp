@@ -832,12 +832,6 @@ public:
 
 typedef BSPointerHandle<Actor> ActorPtrHandle;
 
-class NiRefObject {
-public:
-    virtual void ReleaseRef() throw();
-    virtual void DecRef() throw();
-    volatile long m_uiRefCount;
-};
 
 
 struct BSHandleRefObject { void** m_vtable; volatile long m_refCount; };

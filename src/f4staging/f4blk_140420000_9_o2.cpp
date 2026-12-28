@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140429000
 namespace f4m_140429000 {
@@ -817,12 +818,6 @@ public:
     BGSSoundTagComponent SoundTagComponent;
 };
 
-// src: modding community
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    long refCount;
-};
 
 template <class Event>
 class BSTEventSink {

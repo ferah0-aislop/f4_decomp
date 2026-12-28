@@ -4,23 +4,13 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140891690
 namespace f4m_140891690 {
 class HandleManager;
 class TESObjectWEAP;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 class Actor : public TESForm, public BSHandleRefObject
 {
@@ -236,27 +226,6 @@ typedef BSPointerHandle<Actor> ActorHandle;
 
 extern const ActorHandle DAT_1438cce04;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject() {}
-    virtual void DeleteThis() = 0;
-
-    volatile long m_uiRefCount;
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

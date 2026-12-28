@@ -13,13 +13,6 @@
 // @f4 0x1403b39a0
 namespace f4m_1403b39a0 {
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    long uiRefCount;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount;

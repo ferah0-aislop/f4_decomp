@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14071d430
 namespace f4m_14071d430 {
@@ -435,22 +436,6 @@ public:
     Handle m_handle;
 };
 
-// src: symbol map (BSHandleRefObject)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits count them)
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 class TESFile;
 
@@ -547,7 +532,7 @@ bool TESPackage::IsTargetAnActor(Actor* apActor)
             if (ref) {
                 if ((ref->GetFormType() == 0x41 ? static_cast<Actor*>(ref) : 0) != 0)
                     result = true;
-                ref->DecRefHandle();
+                ref->DecRefCount();
             }
             break;
         }
@@ -1020,22 +1005,6 @@ public:
     Handle m_handle;
 };
 
-// src: symbol map (BSHandleRefObject)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits count them)
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 class TESFile;
 
@@ -1139,7 +1108,7 @@ void TESPackage::InitializeChosenPackage(Actor* apActor)
                         pList = pLeader->pExtraList;
                         pList->RemoveFollower(apActor->GetActorHandle());
                     }
-                    ref->DecRefHandle();
+                    ref->DecRefCount();
                 }
             }
             apActor->pCurrentProcess->ChangePackage(apActor, pCurrent);

@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f6b180
 namespace f4m_140f6b180 {
@@ -1626,14 +1627,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 extern const ObjectRefHandle DAT_1438cce04;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class IKeywordFormBase {
 public:
   virtual ~IKeywordFormBase();

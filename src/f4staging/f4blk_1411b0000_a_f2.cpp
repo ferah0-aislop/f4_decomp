@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411badf0
 namespace f4m_1411badf0 {
@@ -21,22 +22,6 @@ namespace f4m_1411badf0 {
 // the distance is mapped through the optimal range settings.  A threatened or invalid attack
 // location (or an attack from cover that has already failed) moves the chance towards certainty.
 
-// The reference counted object behind a pointer handle: the low bits of the count are the count,
-// the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    __forceinline unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if ((uiCount & 0x3ff) == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-};
 
 
 // src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)

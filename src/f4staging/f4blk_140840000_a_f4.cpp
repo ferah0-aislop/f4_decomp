@@ -1,12 +1,15 @@
 // src/f4staging/f4blk_140840000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14084a090
 namespace f4m_14084a090 {
@@ -31,29 +34,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    uint32_t QHandleIndex() const { return (uint32_t)m_uiRefCount >> 11; }
-
-    // src: reasoned name (the number of references held)
-    uint32_t QRefCount() const { return m_uiRefCount & 0x3ff; }
-
-    long m_uiRefCount;                  // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -107,7 +87,7 @@ public:
             BSPointerHandleManagerEntry& entry = DAT_1438cd030[uiIndex];
             arSmartPointer = static_cast<T*>(static_cast<TESObjectREFR*>(entry.m_pObject));
             if (!(entry.m_handle & 0x4000000) || (entry.m_handle & 0x3e00000) != uiAge ||
-                arSmartPointer.m_pObject->QHandleIndex() != uiIndex) {
+                arSmartPointer.m_pObject->QHandleEntryIndex() != uiIndex) {
                 arSmartPointer = 0;
             }
         } else {
@@ -411,47 +391,7 @@ namespace f4m_14084a1f0 {
 // without hitting it for less than the charging go-close time; once the target has moved further
 // than the two actors' widths allow, a new path is built.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
-    unsigned int DecRefCount()
-    {
-        const unsigned int uiCount = static_cast<unsigned int>(
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-
-        if (uiCount == 0)
-            DeleteThis();
-
-        return uiCount;
-    }
-
-    unsigned int m_uiRefCount;
-};
-
-// The reference counted object behind a pointer handle: the low ten bits of the count are the
-// count, the rest belongs to the handle manager.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned int QHandleIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
@@ -561,7 +501,7 @@ public:
             BSPointerHandleManagerEntry& entry = DAT_1438cd030[uiIndex];
             arspOut = static_cast<T*>(static_cast<TESObjectREFR*>(entry.pObject));
             if (!(entry.uiHandle & 0x4000000) || (entry.uiHandle & 0x3e00000) != uiAge ||
-                arspOut->QHandleIndex() != uiIndex) {
+                arspOut->QHandleEntryIndex() != uiIndex) {
                 arspOut = 0;
             }
         } else {

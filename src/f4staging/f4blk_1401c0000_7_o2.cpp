@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1401c0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1401c7050
 namespace f4m_1401c7050 {
@@ -289,22 +291,6 @@ class ScrapHeap;
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void FUN_141b10fc0(BSTArrayBase* array);
 
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiAVObject : public NiRefObject {
@@ -441,13 +427,6 @@ BSModelDB::HandleListHead::HandleList::~HandleList() {
 
 // @f4 0x1401c7810
 namespace f4m_1401c7810 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	char pad00[0x18];
@@ -459,7 +438,7 @@ void FUN_1401c7810(Object* apThis)
 {
 	if (NiRefObject* p18 = apThis->p18)
 	{
-		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p18->m_uiRefCount)) == 0)
 			p18->DeleteThis();
 	}
 	FUN_140c7cf30(apThis);

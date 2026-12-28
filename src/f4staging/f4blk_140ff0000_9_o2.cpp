@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include <DirectXMath.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ff9030
 namespace f4m_140ff9030 {
@@ -1085,9 +1086,6 @@ public:
     __declspec(align(16)) NiPoint4 m_pEntry[3];
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 template <class Event>
 class BSTEventSink

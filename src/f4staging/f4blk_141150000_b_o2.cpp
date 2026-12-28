@@ -6,6 +6,7 @@
 #include <float.h>
 #include <string.h>
 #include <stdint.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14115b0e0
 namespace f4m_14115b0e0 {
@@ -1032,20 +1033,6 @@ void BehaviorTreeNode14115b930::FUN_14115b930(BehaviorThread14115b930* thread)
 
 // @f4 0x14115b940
 namespace f4m_14115b940 {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR
 {
@@ -1133,11 +1120,11 @@ void DiveBombPathController::Update(CombatPath* path)
     }
     if (targetObject)
     {
-        targetObject->handleRefObject.DecRefHandle();
+        targetObject->handleRefObject.DecRefCount();
         actorObject = actor.object;
     }
     if (actorObject)
-        actorObject->handleRefObject.DecRefHandle();
+        actorObject->handleRefObject.DecRefCount();
 }
 }   // namespace f4m_14115b940
 

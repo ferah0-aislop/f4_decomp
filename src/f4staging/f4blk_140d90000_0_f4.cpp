@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d904b0
 namespace f4m_140d904b0 {
@@ -35,18 +36,6 @@ struct BSAutoLockReadLockPolicy
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-// src: PC_PDB_2019 (class BSHandleRefObject: NiRefObject whose low 10 count bits are the reference count).
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PC_PDB_2019 (class NiPointer<T>: the intrusive smart pointer).
 template <class T>

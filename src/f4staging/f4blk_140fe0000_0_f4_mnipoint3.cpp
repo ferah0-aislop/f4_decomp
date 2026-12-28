@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fe0780
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -19,13 +20,6 @@ namespace f4m_140fe0780 {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

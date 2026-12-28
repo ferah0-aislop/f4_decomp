@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403bac30
 namespace f4m_1403bac30 {
@@ -61,17 +62,6 @@ public:
   bool IsDisabled() const { return (formFlags >> 5) & 1; }
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  long refCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

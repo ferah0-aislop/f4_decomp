@@ -725,21 +725,6 @@ NiControllerManager::NiControllerManager(NiAVObject* pkTarget, bool bCumulativeA
 
 // @f4 0x141c0cb20
 namespace f4m_141c0cb20 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class NiControllerSequence : public NiRefObject
 {

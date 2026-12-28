@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c00ab0
 namespace f4m_140c00ab0 {
@@ -331,19 +332,6 @@ public:
     uint8_t pad8[0x18];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -525,18 +513,6 @@ struct Params {
 }
 }
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-
-  void DecRefCount() {
-    if ((_InterlockedDecrement(&iRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-
-  volatile long iRefCount;  // 0x08
-};
 
 template <class T>
 class NiPointer {

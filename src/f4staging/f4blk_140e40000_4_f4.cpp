@@ -2,24 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e44930
 namespace f4m_140e44930 {
-// src: RTTI (BSHandleRefObject: NiRefObject whose low 10 count bits are the reference count)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;  // 08
-};
 
 // src: PC_PDB_2019 (TESObjectREFR; only the parts used here)
 class TESObjectREFR

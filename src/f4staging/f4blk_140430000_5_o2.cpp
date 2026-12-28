@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140435020
 namespace f4m_140435020 {
@@ -648,23 +649,7 @@ namespace f4m_1404357e0 {
 struct TESObjectREFR;
 
 // BSHandleRefObject, the reference-counted handle base of TESObjectREFR.  // src: CommonLibF4
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject() {}   // 00
-    virtual void DeleteThis() {}      // 08
-    uint32_t m_uiRefCount;            // 08
 
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // TESObjectREFR  // src: PDB 1.10.155
 struct TESObjectREFR

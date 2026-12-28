@@ -9,6 +9,7 @@
 #include "BSReadWriteLock.h"
 #include "Setting.h"
 #include <DirectXMath.h>
+#include "BSHandleRefObject.h"
 
 class Actor;
 class TESObjectREFR;
@@ -28,15 +29,6 @@ inline bool HasBit(unsigned flags, unsigned mask) {
     return (flags & mask) != 0;
 }
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void DecRefCount() {
-        if (!((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff))
-            DeleteThis();
-    }
-};
 
 struct Counted {
     virtual ~Counted();
@@ -277,7 +269,7 @@ public:
     ActorValueOwner* AVOwner() { return &Member<ActorValueOwner>(this, 0x58); }
     ActorState* GetActorState() { return &Member<ActorState>(this, 0x128); }
     void IncRefCount() {
-        _InterlockedIncrement(&refObj.m_uiRefCount);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&refObj.m_uiRefCount));
     }
     void DecRefCount() {
         refObj.DecRefCount();

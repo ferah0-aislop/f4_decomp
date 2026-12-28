@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c10000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -432,21 +433,6 @@ void* FUN_141c114a0(void* apArg1, void* apArg2)
 
 // @f4 0x141c114c0
 namespace f4m_141c114c0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        unsigned int newRefCount = (unsigned int)_InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    long refCount; // 0x08
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -460,7 +446,7 @@ public:
     NiPointer(NiAVObject* p) throw() : object(p)
     {
         if (p)
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&p->m_uiRefCount));
     }
 
     NiPointer(const NiPointer& other) throw()
@@ -468,7 +454,7 @@ public:
         object = other.object;
         NiAVObject* p = other.object;
         if (p)
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&p->m_uiRefCount));
         object = p;
     }
 
@@ -482,7 +468,7 @@ public:
     {
         object = other.object;
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         return *this;
     }
 
@@ -750,14 +736,6 @@ bool FUN_141c11790(HashTable* table, HashEntry* entries, uint32_t hash, const Ha
 
 // @f4 0x141c118e0
 namespace f4m_141c118e0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long DecRefCount() { long c = _InterlockedDecrement(&m_uiRefCount); if (c == 0) DeleteThis(); return c; }
-    volatile long m_uiRefCount;  // 08
-};
 
 class NiControllerSequence : public NiRefObject
 {
@@ -776,7 +754,7 @@ public:
         T* next = p.m_pObject;
         if (old != next) {
             if (next)
-                _InterlockedIncrement(&next->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&next->m_uiRefCount));
             m_pObject = next;
             if (old)
                 old->DecRefCount();

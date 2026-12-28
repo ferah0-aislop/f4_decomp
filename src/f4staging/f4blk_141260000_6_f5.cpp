@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1412668d0
 namespace f4m_1412668d0 {
@@ -10,16 +11,6 @@ class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData() throw();
   volatile long refCount;
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  volatile long refCount;
-  void DecRef() throw() {
-    if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-      DeleteThis();
-  }
 };
 class ExtraDataList {
 public:
@@ -95,16 +86,16 @@ public:
   NiPointer() throw() : ptr(0) {}
   ~NiPointer() throw() {
     if (ptr)
-      ptr->DecRef();
+      ptr->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
     T *pOld = ptr;
     if (pOld != apObject) {
       if (apObject)
-        _InterlockedIncrement(&apObject->refCount);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&apObject->m_uiRefCount));
       ptr = apObject;
       if (pOld)
-        pOld->DecRef();
+        pOld->DecRefCount();
     }
     return *this;
   }
@@ -136,7 +127,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<T *>(reinterpret_cast<TESForm *>(reinterpret_cast<char *>(rEntry.spPointer.ptr) - 0x20));
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned int)spSmartPointerOut.ptr->refCount >> 11) != iIndex)
+        ((unsigned int)spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;

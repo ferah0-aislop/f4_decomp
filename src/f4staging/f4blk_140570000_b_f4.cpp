@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14057b100
 namespace f4m_14057b100 {
@@ -79,13 +80,6 @@ public:
     void ApplyToRef(RefHandle ahRef, bool abRecalc) const;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff))
-            DeleteThis();
-    }
-};
 
 struct BaseExtraList {
     bool HasExtra(unsigned char type) const;
@@ -431,14 +425,6 @@ public:
     return data.HasExtra(type);
   }
 };
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xe0 - 0x30];
@@ -468,7 +454,7 @@ public:
   NiPointer() throw() : m_pObject(0) {}
   ~NiPointer() throw() {
     if (m_pObject)
-      m_pObject->Release();
+      m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
     T *pOld = m_pObject;
@@ -477,7 +463,7 @@ public:
         apObject->IncRefCount();
       m_pObject = apObject;
       if (pOld)
-        pOld->Release();
+        pOld->DecRefCount();
     }
     return *this;
   }

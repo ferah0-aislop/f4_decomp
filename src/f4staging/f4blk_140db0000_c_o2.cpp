@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dbc770
 namespace f4m_140dbc770 {
@@ -224,9 +225,6 @@ public:
     uint8_t  cFormType;         // 1a
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class BSActiveGraphIfInactiveEventSink
 {
@@ -481,11 +479,6 @@ public:
 };
 
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  unsigned int uiRefCount;
-};
 
 template <class T> class BSTEventSink {
 public:

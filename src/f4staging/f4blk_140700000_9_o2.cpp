@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140709070
 namespace f4m_140709070 {
@@ -332,13 +333,6 @@ namespace f4m_140709500 {
 // (Shared/AI/BGSProcedureUseIdleMarker.cpp): when the execution state holds no valid idle marker yet, asks the
 // procedure's target parameter (parameter 0) for it; fails the node when there is no target parameter.
 
-// src: PC_PDB_2019 (BSHandleRefObject, reduced: the handle index lives above bit 11 of the count word)
-class BSHandleRefObject
-{
-public:
-    void* vtable;           // 00
-    uint32_t uiRefCount;    // 08
-};
 
 // src: PC_PDB_2019 (HandleManager entry: in-use bit 26, age bits 21-25, next-free index bits 0-20)
 struct HandleEntry
@@ -367,7 +361,7 @@ struct ObjectRefHandle
         uint32_t index = uiHandle & INDEX_MASK;
         HandleEntry& entry = DAT_1438cd030[index];
         if ((entry.uiFlags & (1 << ACTIVE_BIT)) && !((uiHandle ^ entry.uiFlags) & AGE_MASK))
-            return (entry.pPointer->uiRefCount >> INDEX_SHIFT) == index;
+            return (entry.pPointer->m_uiRefCount >> INDEX_SHIFT) == index;
         return false;
     }
 
@@ -1021,21 +1015,6 @@ int BGSProcedureUseIdleMarkerExecState::FUN_140709a70(Event_140709a70* ev, void*
 // @f4 0x140709b90
 namespace f4m_140709b90 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1265,7 +1244,7 @@ void BGSProcedureUseIdleMarkerExecState::SaveGame(BGSSaveFormBuffer* apSaveGameB
     ObjectRefPointer target = LookupRef(hTarget);
     apSaveGameBuffer->SaveFormID(target.m_pointer, 0);
     if (target.m_pointer)
-        target.m_pointer->DecRefHandle();
+        target.m_pointer->DecRefCount();
     apSaveGameBuffer->SaveFormID(pCurrentIdle, 0);
     apSaveGameBuffer->Write(iPackageIdleNumber);
     AllowIdleTimer.SaveGame(apSaveGameBuffer);
@@ -1631,16 +1610,6 @@ namespace f4m_140709e50 {
 class Actor;
 class TESObjectREFR;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    long refCount;
-    void DecRefCount() throw() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 template<unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
     unsigned value;

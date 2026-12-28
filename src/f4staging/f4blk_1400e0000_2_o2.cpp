@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400e25a0
 namespace f4m_1400e25a0 {
@@ -15,14 +16,6 @@ void FUN_1400e25a0(void* self) { FUN_1400e20c0(self); }
 namespace f4m_1400e25b0 {
 class NiAVObject;
 class ExtraDataList;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0x100 - 0x30];
@@ -34,7 +27,7 @@ public:
   NiPointer() : ptr(0) {}
   void Release() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   operator T *() const { return ptr; }
   T *operator->() const { return ptr; }
@@ -53,7 +46,7 @@ public:
         value->IncRefCount();
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };
@@ -259,7 +252,7 @@ void QueuedReference::DoOnCollectionFinished() {
     }
   finished:
     DoTaskFinishedWork(this);
-    held->Release();
+    held->DecRefCount();
   }
 }
 }   // namespace f4m_1400e25b0

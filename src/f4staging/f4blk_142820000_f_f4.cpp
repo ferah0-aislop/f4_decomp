@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142820000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "NiRefObject.h"
 
 // @f4 0x14282f480
 namespace f4m_14282f480 {
@@ -95,18 +97,6 @@ extern void FUN_141b10d00(BSTArrayBase *);
 extern void FUN_141b10fc0(BSTArrayBase *);
 extern void FUN_141b11250(BSTArrayHeapAllocator *);
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-};
 
 class BSTriShape : public NiRefObject {};
 
@@ -118,14 +108,14 @@ public:
   NiPointer(const NiPointer &rhs) : m_pObject(rhs.m_pObject) {
     T *object = rhs.m_pObject;
     if (object)
-      _InterlockedIncrement(&object->m_uiRefCount);
+      _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     m_pObject = object;
   }
   void operator=(T *object) {
     T *old = m_pObject;
     if (old != object) {
       if (object)
-        _InterlockedIncrement(&object->m_uiRefCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
 
       m_pObject = object;
       if (old)

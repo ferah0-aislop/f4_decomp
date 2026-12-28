@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403c2010
 namespace f4m_1403c2010 {
@@ -661,24 +662,6 @@ struct NiNode : NiAVObject
     NiNodeChildrenArray m_kChildren; // 0x120  // src: PDB 1.10.155
 };
 
-// BSHandleRefObject : NiRefObject  // src: CommonLibF4
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject(); // 0x00
-    virtual void DeleteThis();    // 0x08
-    unsigned int m_uiRefCount;    // 0x08
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // TESObjectREFR  // src: PDB 1.10.155
 struct TESObjectREFR
@@ -1211,23 +1194,6 @@ public:
     FormType formType;
 };
 
-// src: modding community
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() {
-        // src: reasoned name for the count bits in the reference handle.
-        enum { kRefCountMask = 0x3ff };
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 // src: modding community
 class TESObjectREFR : public TESForm {

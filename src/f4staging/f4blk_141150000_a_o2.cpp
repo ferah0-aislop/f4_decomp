@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141150000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
 #include <float.h>
+#include "NiRefObject.h"
 
 // @f4 0x14115a020
 namespace f4m_14115a020 {
@@ -217,14 +219,6 @@ void FUN_14115a150(void* owner, PopStack16* stack)
 namespace f4m_14115a190 {
 // src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorOrbitDistant>, virtual function slot 3
 
-// Reference-counted object; DeleteThis is the second virtual function.
-class NiRefObject
-{
-public:
-    virtual void Destroy();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;   // +0x8
-};
 
 // Growth stack: byte offsets into one shared allocation.
 struct BehaviorStack
@@ -242,7 +236,7 @@ void FUN_14115a190(void* self, BehaviorStack& stack)
     if (*slot)
     {
         NiRefObject* obj = *slot;
-        if (_InterlockedDecrement(&obj->m_uiRefCount) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&obj->m_uiRefCount)) == 0)
             obj->DeleteThis();
     }
     stack.m_size -= 8;
@@ -251,20 +245,6 @@ void FUN_14115a190(void* self, BehaviorStack& stack)
 
 // @f4 0x14115a1d0
 namespace f4m_14115a1d0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-
-    long DecRefCount()
-    {
-        long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0)
-            DeleteThis();
-        return remaining;
-    }
-};
 
 template <class T>
 struct NiPointer {

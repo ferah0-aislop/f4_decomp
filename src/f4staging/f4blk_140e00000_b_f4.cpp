@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e0b430
 namespace f4m_140e0b430 {
@@ -445,8 +446,6 @@ public:
     mutable BSReadWriteLock RWLock;
 };
 
-class BSHandleRefObject : public NiRefObject {
-};
 
 class IAnimationGraphManagerHolder {
 public:

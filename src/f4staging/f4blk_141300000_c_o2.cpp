@@ -5,6 +5,7 @@
 #include <functional>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14130c090
 namespace f4m_14130c090 {
@@ -410,19 +411,6 @@ namespace f4m_14130c440 {
 // Allocates the callable stored in a std::function.  // src: PDB 1.10.155 — std::_Func_class::_Do_alloc
 extern "C" void FUN_14130dce0(void* self, void* functor, char* scratch);
 
-// Reference-counted handle base embedded in script objects.  // src: PDB 1.10.155
-struct BSHandleRefObject
-{
-    virtual void slot0();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // Script speaker reference with its handle base at offset 0x20.  // src: PDB 1.10.155
 struct SpeakerObject
@@ -448,7 +436,7 @@ FunctionBase* FUN_14130c440(FunctionBase* self, int allocatorTag, void* allocato
     FUN_14130dce0(self, args, &scratch);
     SpeakerObject* speaker = args->spSpeaker;
     if (speaker != nullptr)
-        speaker->handleRef.DecRefHandle();
+        speaker->handleRef.DecRefCount();
     return self;
 }
 }   // namespace f4m_14130c440

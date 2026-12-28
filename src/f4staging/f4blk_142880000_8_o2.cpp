@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142880000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1428887a0
 namespace f4m_1428887a0 {
@@ -361,14 +363,6 @@ NiObject* BSDistantTreeShaderProperty::CreateClone(NiCloningProcess& kCloning) {
 
 // @f4 0x142888ff0
 namespace f4m_142888ff0 {
-// The engine's reference-counted base object.  src: modding community
-class NiRefObject {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
-
-    volatile long refCount;
-};
 
 // A counted pointer to a reference-counted object.  src: modding community
 template <class T>
@@ -379,10 +373,10 @@ public:
         T* incoming = other.object;
         if (old != incoming) {
             if (incoming) {
-                _InterlockedIncrement(&incoming->refCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&incoming->m_uiRefCount));
             }
             object = incoming;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            if (old && _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->m_uiRefCount)) == 0) {
                 old->DeleteThis();
             }
         }

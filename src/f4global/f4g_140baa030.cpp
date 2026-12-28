@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "BSHandleRefObject.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -364,20 +365,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    uint32_t QHandleIndex() const { return static_cast<uint32_t>(refCount) >> 11; }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;
-};
 
 class TESForm {
 public:
@@ -693,7 +680,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
     public IKeywordFormBase {
 public:
     BSPointerHandle<TESObjectREFR> GetHandle();
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<volatile long*>(&m_uiRefCount)); }
     void DecRefCount() { BSHandleRefObject::DecRefCount(); }
 
     uint64_t unk058;
@@ -807,7 +794,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleEntry& entry = DAT_1438cd030[index];
         smartPointer = static_cast<T*>(entry.object);
         uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleEntryIndex() != index)
             smartPointer = 0;
     } else {
         smartPointer = 0;

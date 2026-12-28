@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include "BSFixedString.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140cec500
 namespace f4m_140cec500 {
@@ -331,26 +333,6 @@ public:
 };
 
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long c = _InterlockedDecrement(&m_uiRefCount);
-        CheckDelete(c);
-    }
-
-    void CheckDelete(const long& c)
-    {
-        if (c == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 
 class NiTexture : public NiRefObject

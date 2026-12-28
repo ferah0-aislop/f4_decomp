@@ -7,6 +7,7 @@
 #include <new>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141191160
 namespace f4m_141191160 {
@@ -39,19 +40,6 @@ void FUN_141191160(SortedArray70* array, SortCompareA* compare, uint32_t low, ui
 
 // @f4 0x1411911f0
 namespace f4m_1411911f0 {
-// Handle-counted object base found inside every reference.
-class BSHandleRefObject {
-public:
-	virtual void Unused();
-	virtual void DeleteThis();
-	volatile long refCount;
-
-	void DecRef()
-	{
-		if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-			DeleteThis();
-	}
-};
 
 class TESObjectREFR {
 public:
@@ -98,7 +86,7 @@ public:
 			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(hObject, slot.held);
 			slot.ptr = slot.held.m_pObject;
 			if (slot.held.m_pObject)
-				slot.held.m_pObject->handleRef.DecRef();
+				slot.held.m_pObject->handleRef.DecRefCount();
 		} else {
 			slot.ptr = pObject;
 		}
@@ -112,7 +100,7 @@ public:
 			slot.ptr = slot.held.m_pObject;
 			result = slot.held.m_pObject;
 			if (result) {
-				result->handleRef.DecRef();
+				result->handleRef.DecRefCount();
 				result = slot.ptr;
 			}
 		} else {
@@ -152,15 +140,6 @@ CombatUtilities::CheckDistanceProxy CombatUtilities::CheckDistance<CombatHandleP
 
 // @f4 0x1411912d0
 namespace f4m_1411912d0 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct Actor {
   char form[0x20];
@@ -236,7 +215,7 @@ struct ProximityVisitor {
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
     return Continue;
   }
 };
@@ -280,15 +259,6 @@ void FUN_1411912d0(HandleList &list, const ProximityVisitor &visit,
 
 // @f4 0x1411914e0
 namespace f4m_1411914e0 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct Actor {
   char form[0x20];
@@ -364,7 +334,7 @@ struct ProximityVisitor {
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
     return Continue;
   }
 };

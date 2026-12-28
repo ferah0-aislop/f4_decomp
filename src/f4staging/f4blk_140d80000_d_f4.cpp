@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d8dd60
 namespace f4m_140d8dd60 {
@@ -116,8 +117,6 @@ public:
     mutable BSReadWriteLock RWLock;
 };
 
-class BSHandleRefObject : public NiRefObject {
-};
 
 class IAnimationGraphManagerHolder {
 public:

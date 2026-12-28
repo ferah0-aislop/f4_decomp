@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14125c670
 namespace f4m_14125c670 {
@@ -114,14 +115,6 @@ struct ExtraPromotedRef : BSExtraData {
     PromotedRefOwners owners;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     const BSTSmartPointer<ExtraDataList>& GetExtraList() const { return spExtraList; }

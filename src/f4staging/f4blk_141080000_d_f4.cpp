@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141080000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
@@ -134,15 +135,6 @@ bool CombatState::GetTargetLastSeenLocation(NiPoint3& arLastSeenLocation) const 
 
 // @f4 0x14108d380
 namespace f4m_14108d380 {
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor
 {
@@ -318,15 +310,6 @@ bool CombatState::GetTargetLastDetectedLocation(NiPoint3& arLastDetectedLocation
 
 // @f4 0x14108d4e0
 namespace f4m_14108d4e0 {
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor
 {
@@ -526,26 +509,7 @@ class BSPointerHandle : public Handle {
 // The handle that names no object.
 extern const BSPointerHandle<Actor> DAT_1438cce04;
 
-// src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long uiRefCount;
-};
-
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 // src: RTTI (BaseFormComponent)
 class BaseFormComponent {
@@ -647,7 +611,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || ((unsigned int)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || ((unsigned int)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -834,15 +798,6 @@ bool CombatState::GetTargetLastSuspectedLocation(NiPoint3& arLastSuspectedLocati
 
 // @f4 0x14108d7a0
 namespace f4m_14108d7a0 {
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor
 {

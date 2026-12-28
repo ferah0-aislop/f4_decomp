@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <string.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1405f3010
 namespace f4m_1405f3010 {
@@ -70,18 +71,6 @@ public:
     Handle handle;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis(); // +0x08
-    volatile long m_uiRefCount; // +0x08
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR {
 public:

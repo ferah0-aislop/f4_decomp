@@ -9,6 +9,7 @@
 #include <math.h>
 #include <cstdint>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14005f020
 namespace f4m_14005f020 {
@@ -392,22 +393,6 @@ void FUN_14005f380(Object* apArg1, unsigned char apArg2)
 namespace f4m_14005f400 {
 // src: PC_PDB_2019 0x14005f400
 
-// The reference-counted base of every engine object. The second vtable slot
-// frees the object once its last reference is gone.
-class NiRefObject
-{
-public:
-    virtual void Unused();     // vtable slot 0
-    virtual void DeleteThis(); // vtable slot 1
-
-    long refCount;             // 0x08
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-};
 
 class bhkNPCollisionObject;
 

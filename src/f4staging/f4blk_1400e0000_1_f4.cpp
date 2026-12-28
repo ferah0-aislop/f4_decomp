@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400e1500
 namespace f4m_1400e1500 {
@@ -73,27 +74,6 @@ NiAVObject* QueuedReference::GetRequestedHandle3D(unsigned int auiIndex) const
 namespace f4m_1400e15e0 {
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

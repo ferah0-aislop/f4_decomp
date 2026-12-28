@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ec01a0
 namespace f4m_140ec01a0 {
@@ -187,16 +188,6 @@ public:
     BSPointerHandle() {}
     BSPointerHandle(const BSPointerHandle& other) : Base(other) {}
     NiPointer<T> get() const;
-};
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        const unsigned int newRefCount=_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if((newRefCount&0x3ff)==0) DeleteThis();
-    }
 };
 template<class T> class NiPointer
 {

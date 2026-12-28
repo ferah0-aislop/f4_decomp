@@ -13,6 +13,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1412e37c0
 namespace f4m_1412e37c0 {
@@ -90,18 +91,6 @@ public:
     ObjectRefHandle FUN_14008b660();
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-    void DecRef()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -126,7 +115,7 @@ struct ReferencePointer
 {
     TESObjectREFR* object;
     ReferencePointer(TESObjectREFR* p = 0) : object(p) {}
-    ~ReferencePointer() { if (object) object->handleRef.DecRef(); }
+    ~ReferencePointer() { if (object) object->handleRef.DecRefCount(); }
 };
 
 class InventoryItem;
@@ -244,17 +233,6 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 class TESContainer;

@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e80ba0
 namespace f4m_140e80ba0 {
@@ -22,18 +23,6 @@ enum PROCESS_TYPE {};
 
 class TESBoundObject : public TESForm {};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long uiRefCount;
-
-  void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
@@ -90,7 +79,7 @@ public:
       HandleEntry &rEntry = DAT_1438cd030[uiIndex];
       spSmartPointerOut = static_cast<T *>(rEntry.pObject);
       if (!(rEntry.uiState & 0x4000000) || ((rEntry.uiState ^ uiValue) & 0x3e00000) != 0 ||
-          (static_cast<unsigned int>(spSmartPointerOut->uiRefCount) >> 11) != uiIndex) {
+          (static_cast<unsigned int>(spSmartPointerOut->m_uiRefCount) >> 11) != uiIndex) {
         aHandle.uiHandle = 0;
         spSmartPointerOut = 0;
       }

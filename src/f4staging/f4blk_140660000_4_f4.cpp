@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406649f0
 namespace f4m_1406649f0 {
@@ -14,20 +15,6 @@ class BGSKeyword;
 class TBO_InstanceData;
 
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    volatile long refCount;
-};
 
 template <class T> class BSTEventSink {
 public:

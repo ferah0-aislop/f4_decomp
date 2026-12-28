@@ -18,22 +18,6 @@ namespace f4m_141033090 {
 // BSTArray<CombatStrengthActorData,BSScrapArrayAllocator>::Add_141033090<CombatMember*,CombatHandlePtr<Actor> >
 // (Game/AI/Combat/CombatGroup.cpp): appends one entry built from a member and its actor handle.
 
-// src: RTTI (BSHandleRefObject: NiRefObject with the handle count in the upper bits of the refcount)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;   // 08
-};
 
 // src: PC_PDB_2019 (reduced)
 class TESObjectREFR
@@ -146,22 +130,6 @@ public:
     uint64_t unk18;
 };
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public Unknown141033190Form, public BSHandleRefObject {
@@ -230,22 +198,6 @@ namespace f4m_1410332f0 {
 // BSTArray<Actor*,BSScrapArrayAllocator>::Add<CombatHandlePtr<Actor> > (Game/AI/Combat/CombatGroup.cpp): appends the
 // actor a combat handle points to.
 
-// src: RTTI (BSHandleRefObject: NiRefObject with the handle count in the upper bits of the refcount)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;   // 08
-};
 
 // src: PC_PDB_2019 (reduced)
 class TESObjectREFR

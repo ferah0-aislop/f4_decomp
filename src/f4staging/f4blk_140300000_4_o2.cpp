@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x140304000
 namespace f4m_140304000 {
@@ -338,22 +339,6 @@ void BSTArray<ModelHandle, BSTArrayHeapAllocator>::Clear(bool abFreeMemory) {
 
 // @f4 0x140304320
 namespace f4m_140304320 {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 
 // One page of the queue: 32 pointers, then the link to the next page.
@@ -424,22 +409,6 @@ void PointerQueue_140304320::FUN_140304320(bool a_freeMemory)
 
 // @f4 0x140304480
 namespace f4m_140304480 {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 
 // One page of the queue: 32 pointers, then the link to the next page.
@@ -584,22 +553,6 @@ void FUN_1403045e0(ObjectArena* arena, bool release)
 
 // @f4 0x140304730
 namespace f4m_140304730 {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue_140304730;
 void FUN_140305410(SmartPointerQueue_140304730* a_queue, bool a_flag);
@@ -636,22 +589,6 @@ void SmartPointerQueue_140304730::FUN_140304730(bool a_flag)
 
 // @f4 0x140304790
 namespace f4m_140304790 {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue_140304790;
 void FUN_140305490(SmartPointerQueue_140304790* a_queue, bool a_flag);
@@ -914,20 +851,6 @@ namespace f4m_140304b00 {
 // pointer lets go of its reference. NiRefObject and NiPointer are private stand-ins with CommonLibF4's names
 // (NiRefObject.h, NiSmartPointer.h); the array and its entries are in own words.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 
 struct ObjectEntry

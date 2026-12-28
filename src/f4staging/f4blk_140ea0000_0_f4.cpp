@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ea0240
 namespace f4m_140ea0240 {
@@ -362,21 +363,6 @@ public:
     char pad1b[5];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
 
 class TESWorldSpace : public TESForm
 {
@@ -539,7 +525,7 @@ public:
 
     BSPointerHandle<Actor> GetHandle()
     {
-        if ((uiRefCount & 0x3ff) == 0) {
+        if ((m_uiRefCount & 0x3ff) == 0) {
             BSPointerHandle<Actor> h;
             h.iHandle = DAT_1438cce04;
             return h;
@@ -691,16 +677,6 @@ public:
     long uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
-    }
-};
 
 
 class TESFile;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e5e6f0
 namespace f4m_140e5e6f0 {
@@ -17,17 +18,6 @@ class BGSAction;
 class TESObjectREFR;
 class AIProcess;
 class Actor;
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  volatile long refCount;
-  void release() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -81,26 +71,26 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->release();
+        old->DecRefCount();
     }
   }
   NiPointer &operator=(const NiPointer &rhs) {
     if (ptr != rhs.ptr) {
       T *old = ptr;
       if (rhs.ptr)
-        _InterlockedIncrement(&rhs.ptr->refCount);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&rhs.ptr->m_uiRefCount));
       ptr = rhs.ptr;
       if (old)
-        old->release();
+        old->DecRefCount();
     }
     return *this;
   }
@@ -127,7 +117,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
               index) {
         aHandle.value = 0;
         spSmartPointerOut.Set(0);
@@ -147,7 +137,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
               index) {
         spSmartPointerOut.Set(0);
       }

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406f79b0
 namespace f4m_1406f79b0 {
@@ -16,14 +17,6 @@ class Actor;
 class TESObjectREFR;
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:

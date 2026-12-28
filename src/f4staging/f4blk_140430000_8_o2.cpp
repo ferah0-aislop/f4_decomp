@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140438020
 namespace f4m_140438020 {
@@ -659,22 +660,6 @@ namespace f4m_140438940 {
 // Queues a {reference, value} message with the manager from FUN_140441830 (FUN_140458420), keeping a handle
 // reference on the object for the message's lifetime. Real name unknown.
 
-// src: RTTI (BSHandleRefObject: NiRefObject with the handle count in the upper bits of the refcount)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;   // 08
-};
 
 class TESObjectREFR
 {

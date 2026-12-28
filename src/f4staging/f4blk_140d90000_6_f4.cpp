@@ -14,21 +14,6 @@ namespace f4m_140d96340 {
 class Actor;
 class TESObjectREFR;
 
-// The counted part of an object that handles can refer to; the low ten bits of the count are the holders.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 // A counted pointer.
 template <class T>
@@ -178,15 +163,6 @@ public:
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void DecRefCount() {
-    if (((unsigned)_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  long uiRefCount;
-};
 
 
 template <int I, int J> class BSUntypedPointerHandle {
@@ -222,7 +198,7 @@ public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> HandleType;
   static HandleType CreateHandle(T *apPtr);
   static HandleType GetHandle(T *p) {
-    if (p && (p->uiRefCount & 0x3ff) == 0)
+    if (p && (p->m_uiRefCount & 0x3ff) == 0)
       return HandleType();
     return CreateHandle(p);
   }

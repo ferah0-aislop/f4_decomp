@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410573d0
 namespace f4m_1410573d0 {
@@ -201,21 +202,6 @@ public:
                                 NiPointer<T> &a_spObject);
 };
 
-// src: PDB 1.10.155
-class BSHandleRefObject
-{
-public:
-    virtual void slot0();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;  // 0x08
-
-    void DecRefHandle()  // src: F4SE
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155
 class Actor
@@ -365,7 +351,7 @@ bool CombatMagicCasterLight::CheckShouldEquip(const CombatController *apCombatCo
         }
 
         if (pResolved != nullptr)
-            pResolved->handleRefObject.DecRefHandle();
+            pResolved->handleRefObject.DecRefCount();
     }
     return bShouldEquip;
 }

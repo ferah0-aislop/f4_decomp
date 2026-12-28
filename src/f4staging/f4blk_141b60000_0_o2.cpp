@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -12,6 +13,7 @@
 #include <windows.h>
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141b60000
 namespace f4m_141b60000 {
@@ -95,22 +97,6 @@ void BSHashPtrArray::Clear(bool freeMemory)
 
 // @f4 0x141b60190
 namespace f4m_141b60190 {
-// The engine's reference-counted base: a vtable, then the count (layout inferred from how this function uses it).
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-		if (uiNewRefCount == 0) {
-			DeleteThis();
-		}
-	}
-
-	uint32_t m_uiRefCount;
-};
 
 // A smart pointer that drops its reference when it goes away (layout inferred from how this function uses it).
 
@@ -168,18 +154,6 @@ protected:
     unsigned char fileState[0x1a8];
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-private:
-    long refCount;
-};
 
 class Archive : public BSFile, public NiRefObject {};
 
@@ -465,13 +439,6 @@ void FUN_141b60760(void* unused, Object_141b60760* object)
 
 // @f4 0x141b60780
 namespace f4m_141b60780 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;   // 0x08
-};
 
 // A scene object whose reference-counted base lives at +0x1B0.
 class RefSceneObject;
@@ -484,7 +451,7 @@ struct ObjectPointer {
     {
         if (object) {
             NiRefObject* ref = reinterpret_cast<NiRefObject*>(reinterpret_cast<uint8_t*>(object) + 0x1B0);
-            long count = _InterlockedDecrement(&ref->refCount);
+            long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&ref->m_uiRefCount));
             if (count == 0)
                 ref->DeleteThis();
         }

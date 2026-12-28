@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1405dca50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -60,17 +61,6 @@ namespace BSCRC32
 }
 
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (the class template, its member)
 template <int iIndexBits, int iAgeBits>

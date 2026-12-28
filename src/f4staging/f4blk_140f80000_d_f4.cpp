@@ -87,15 +87,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(
-                 reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 
 class NiAVObject;

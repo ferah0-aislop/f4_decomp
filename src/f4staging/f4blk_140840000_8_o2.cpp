@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140848120
 namespace f4m_140848120 {
@@ -28,21 +29,6 @@ namespace f4m_140848160 {
 // CombatBehaviorContextChargingMovement::QCanSideswipe: the thread's current combat attacker may sideswipe when its
 // combat style allows it and it is not mobility-crippled.
 
-// src: RTTI (BSHandleRefObject: NiRefObject whose low 10 count bits are the reference count)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;  // 08
-};
 
 // src: RTTI (Actor; its BSHandleRefObject base sits at +0x20)
 class Actor

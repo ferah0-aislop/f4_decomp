@@ -11,6 +11,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14140d0d0
 namespace f4m_14140d0d0 {
@@ -262,9 +263,6 @@ namespace BSScript
 }
 
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle

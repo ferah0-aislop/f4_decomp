@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1411fa240
 namespace f4m_1411fa240 {
@@ -157,23 +158,6 @@ void FUN_1411fa9b0(void*, void* value)
 
 // @f4 0x1411faaa0
 namespace f4m_1411faaa0 {
-// Reference-counted base object.  src: reasoned (lock inc/dec at +8, DeleteThis via vtable slot 1)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-    uint32_t refCount;
-};
 
 // Reference-counting smart pointer.  src: reasoned
 

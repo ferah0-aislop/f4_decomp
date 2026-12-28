@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <float.h>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ebd5d0
 #pragma push_macro("RESERVED_128")
@@ -41,20 +42,6 @@ class TESForm {
     char formData[0x18];
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(&refCount) & 0x3ff)) {
-            DeleteThis();
-        }
-    }
-
-private:
-    volatile long refCount;
-};
 
 class ReferenceEventSinks {
 protected:

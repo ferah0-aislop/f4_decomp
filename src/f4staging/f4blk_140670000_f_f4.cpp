@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140670000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x14067f540
 namespace f4m_14067f540 {
@@ -34,12 +36,6 @@ public:
     const char* m_psz;                              // +0x0
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    volatile long m_uiRefCnt;                       // +0x8
-};
 
 class NiExtraData {
 public:
@@ -59,7 +55,7 @@ public:
     NiPointer(T* apObject) : m_pObject(apObject)
     {
         if (m_pObject != NULL) {
-            _InterlockedIncrement(&m_pObject->m_uiRefCnt);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&m_pObject->m_uiRefCount));
         }
     }
 

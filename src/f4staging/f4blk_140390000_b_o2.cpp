@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140390000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiRefObject.h"
 
 // @f4 0x14039b240
 namespace f4m_14039b240 {
@@ -47,17 +49,6 @@ void FUN_14039b240(Self_14039b240* self)
 
 // @f4 0x14039b2b0
 namespace f4m_14039b2b0 {
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-
-    unsigned DecRefCount() {
-        unsigned count = static_cast<unsigned>(_InterlockedDecrement(&refCount));
-        if (count == 0) DeleteThis();
-        return count;
-    }
-};
 struct NiInterpolator : NiRefObject {};
 struct NiFloatInterpolator : NiInterpolator {};
 struct NiColorInterpolator : NiInterpolator {};

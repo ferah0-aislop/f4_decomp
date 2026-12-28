@@ -1,9 +1,12 @@
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 // The shared header's own switch: it declares the array base's and the heap allocator's destructors, which the game's
 // code calls.
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // src: PC_PDB_2019 0x1411f7bd0 (function name, parameter names)
 // src: PC_PDB_2019 0x1411f79d0 (the one-location overload's name and parameter names)
@@ -153,20 +156,7 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the virtual destructor, member)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
 
-protected:
-    unsigned int m_uiRefCount;
-};
-
-// src: PDB 1.10.155 (base)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // src: PDB 1.10.155 (bases; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

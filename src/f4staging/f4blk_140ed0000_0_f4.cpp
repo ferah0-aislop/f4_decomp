@@ -664,27 +664,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference, as DecRefCount does on the engine's other counted classes;
-    // the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    uint32_t QHandleIndex() const { return (uint32_t)m_uiRefCount >> 11; }
-
-    long m_uiRefCount;          // 08
-};
 
 
 // src: PC_PDB_2019 (NiPoint3)
@@ -827,7 +806,7 @@ public:
             BSPointerHandleManagerEntry& entry = DAT_1438cd030[uiIndex];
             arSmartPointer = static_cast<T*>(entry.m_pObject);
             if (!(entry.m_handle & 0x4000000) || (entry.m_handle & 0x3e00000) != uiAge ||
-                arSmartPointer->QHandleIndex() != uiIndex) {
+                arSmartPointer->QHandleEntryIndex() != uiIndex) {
                 arHandle.m_handle.m_handle = 0;
                 arSmartPointer = 0;
             }

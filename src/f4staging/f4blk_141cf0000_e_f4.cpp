@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141cf0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -26,14 +27,6 @@ struct ScopedMemoryContext_141cfe190
 
 class NiCloningProcess;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;     // 0x08
-};
 
 class NiObject : public NiRefObject
 {
@@ -94,9 +87,9 @@ NiObject* BSPSysScaleModifier::CreateClone(NiCloningProcess& kCloning)
     if (old != incoming)
     {
         if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&incoming->m_uiRefCount));
         clone->curve.p = incoming;
-        if (old && AtomicDecrement(&old->refCount) == 0)
+        if (old && AtomicDecrement(reinterpret_cast<volatile long*>(&old->m_uiRefCount)) == 0)
             old->DeleteThis();
     }
     return clone;

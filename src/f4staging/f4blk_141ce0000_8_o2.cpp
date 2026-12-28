@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141ce0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141ce83a0
 namespace f4m_141ce83a0 {
@@ -895,21 +897,6 @@ private:
 //   leaves `this`'s home slot unused); not solved by six spellings of Clear and four of DestructItems.
 
 
-// Gamebryo's intrusive count (+8) and its smart pointer; DeleteThis is virtual slot 1.  src: modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 
 class BSTextureArray {

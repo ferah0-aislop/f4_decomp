@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406ec780
 namespace f4m_1406ec780 {
@@ -20,17 +21,6 @@ public:
   unsigned int iBits;
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESFormBase {
 public:
   virtual ~TESFormBase();

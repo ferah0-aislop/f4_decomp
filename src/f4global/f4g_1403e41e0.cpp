@@ -15,6 +15,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // src: PC_PDB_2019 0x140003110: the engine global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -36,18 +37,6 @@ class TESBoundObject;
 // src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and operator->)
 
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount and DecRefCount): the low
-// ten bits of the count are the references
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (base, the copy constructor)
 template <class T, class Handle>

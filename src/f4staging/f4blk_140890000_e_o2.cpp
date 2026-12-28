@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140890000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14089e230
 namespace f4m_14089e230 {
@@ -82,23 +85,7 @@ class Actor;
 class CombatController;
 
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  volatile long refCount;
-  void DecRefCount() {
-    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 class Actor : public TESForm, public BSHandleRefObject {};
 

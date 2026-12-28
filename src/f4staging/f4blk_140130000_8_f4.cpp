@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140130000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define TESFORM_HELPERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
 
 // @f4 0x140138260
 namespace f4m_140138260 {
@@ -20,21 +22,6 @@ public:
     virtual void InitComponent(TESForm* apOwner);
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long l = _InterlockedDecrement(&uiRefCount);
-        if (l == 0)
-            DeleteSelf();
-        return l;
-    }
-    long uiRefCount;
-};
 
 template <class T>
 class NiPointer

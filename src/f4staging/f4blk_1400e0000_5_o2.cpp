@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400e51a0
 namespace f4m_1400e51a0 {
@@ -190,19 +191,6 @@ namespace f4m_1400e5d70 {
 // src: PC_PDB_2019 0x1400e5d70
 // QueuedActor::DoRequestHandles
 
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -295,7 +283,7 @@ struct SmartPtr_14000ac90
         if (old != newObject)
         {
             if (newObject)
-                _InterlockedIncrement(&newObject->handleRef.refCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&newObject->handleRef.m_uiRefCount));
             object = newObject;
             if (old)
                 old->handleRef.DecRefCount();

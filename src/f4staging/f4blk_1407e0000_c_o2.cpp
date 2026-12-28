@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_1407e0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
 #include <stdint.h>
 #include <intrin.h>
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1407ec250
 namespace f4m_1407ec250 {
@@ -288,21 +291,6 @@ int32_t FUN_1407ec740_Id::FUN_1407ec740()
 // @f4 0x1407ec760
 namespace f4m_1407ec760 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -484,7 +472,7 @@ void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
             RefPointer ref = LookupRef(handle);
             apSaveGameBuffer->SaveFormID(ref.m_pointer, 0);
             if (ref.m_pointer)
-                ref.m_pointer->DecRefHandle();
+                ref.m_pointer->DecRefCount();
             break;
         }
         case 1:
@@ -524,19 +512,7 @@ class BGSLocation : public TESForm
 {
 };
 
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
 
-	uint32_t refCount;
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	uint32_t QRefCount() const { return refCount & 0x3FF; }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -11,6 +12,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x1404902c0
 namespace f4m_1404902c0 {
@@ -435,30 +437,13 @@ public:
 // src: PC_PDB_2019 0x141b3d920
 void NiFree(void* memory);
 
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        // The game keeps the decremented count in a local; testing the call result directly gives a different frame.
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t refCount;
-};
 
 // src: RTTI
 class BSHandleRefObject : public NiRefObject {
 public:
     void DecRefCount()
     {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
+        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
         if ((newRefCount & 0x3FF) == 0) {
             DeleteThis();
         }

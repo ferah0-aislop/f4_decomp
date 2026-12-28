@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1407d0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <memory>
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x1407d77f0
 namespace f4m_1407d77f0 {
@@ -29,14 +31,6 @@ class TESWaterForm;
 class hknpBodyId;
 namespace BSCurrent { class ActionArray; }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    long m_uiRefCount;
-};
 
 class bhkNPCollisionObject : public NiRefObject
 {

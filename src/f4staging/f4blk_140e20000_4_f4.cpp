@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140e20000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x140e24290
 namespace f4m_140e24290 {
@@ -12,18 +14,12 @@ public:
     virtual ~ActorValueOwner();
     virtual float GetActorValue(const ActorValueInfo &arActorValue) const;
 };
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 template <class T> class NiPointer {
 public:
     NiPointer() : p(0) {}
     ~NiPointer() {
         T *ptr = p;
-        if (ptr && _InterlockedDecrement(&ptr->refCount) == 0)
+        if (ptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptr->m_uiRefCount)) == 0)
             ptr->DeleteThis();
     }
     operator T *() const { return p; }

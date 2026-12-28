@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141010000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1410153f0
 namespace f4m_1410153f0 {
@@ -962,16 +964,6 @@ class CombatBlackboardKey : public CombatBlackboardMemberBase
 {
 };
 
-// src: PC_PDB_2019
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-
-    volatile long m_uiRefCount;     // 08
-};
 
 // src: PC_PDB_2019
 class CombatCoverLocation : public NiRefObject
@@ -989,9 +981,9 @@ public:
             T* pOld = m_pObject;
             T* pObject = arRHS.m_pObject;
             if (pObject)
-                _InterlockedIncrement(&pObject->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&pObject->m_uiRefCount));
             m_pObject = pObject;
-            if (pOld && _InterlockedDecrement(&pOld->m_uiRefCount) == 0)
+            if (pOld && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pOld->m_uiRefCount)) == 0)
                 pOld->DeleteThis();
         }
         return *this;

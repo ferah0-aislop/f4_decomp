@@ -15,6 +15,7 @@
 #include "NiPoint3.h"
 #include "OBJ_REFR.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 // src: PC_PDB_2019 SetTarget 0x140e2a2a0 passes a separate handle copy to SetTarget_MiddleHigh.
 // The shared layout lacks the nontrivial copy operation.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
@@ -158,22 +159,6 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_COUNT = 9
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount, QHandleEntryIndex and QRefCount): the low ten
-// bits of the count are the references, the bits from eleven up the object's handle entry; a private stand-in
-// because the shared header declares no QHandleEntryIndex or QRefCount
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    // Q14: stand-in body of the handle object reference release (private type; shared header is flag-only).
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-    unsigned int QRefCount() const { return m_uiRefCount & 0x3ff; }
-};
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the assignment from a pointer, the conversion,
 // operator->, operator* and getPtr, Acquire and Release with their parameters)

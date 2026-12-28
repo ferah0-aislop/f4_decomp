@@ -314,17 +314,6 @@ extern float FUN_141d73040(bhkPickData const *self,
 
 extern TESObjectREFR *DAT_145aa4388;
 
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  long refCount;
-  void IncRef() { _InterlockedIncrement(&refCount); }
-  void DecRef() {
-    long count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 
 struct ReferenceVTable {
   void *methods0[0x3d8 / 8];
@@ -349,11 +338,11 @@ template <class T> struct NiPointer {
   T *m_pObject;
   NiPointer(T *p) : m_pObject(p) {
     if (m_pObject)
-      m_pObject->handle.IncRef();
+      m_pObject->handle.IncRefCount();
   }
   ~NiPointer() {
     if (m_pObject)
-      m_pObject->handle.DecRef();
+      m_pObject->handle.DecRefCount();
   }
 };
 

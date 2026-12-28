@@ -8,6 +8,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "NiRefObject.h"
 
 // @f4 0x140ae51b0
 namespace f4m_140ae51b0 {
@@ -218,18 +219,6 @@ public:
     void SetRenderTargetPersistency(int target, bool persistent);
 };
 }
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-    long refCount;
-};
 namespace Interface3D {
 class Renderer {
 public:

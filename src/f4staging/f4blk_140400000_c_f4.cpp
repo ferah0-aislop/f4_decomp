@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140400000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiRefObject.h"
 
 // @f4 0x14040c270
 namespace f4m_14040c270 {
@@ -254,24 +256,16 @@ public:
     uint8_t doorFlags;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-protected:
-    long refCount;
-};
 
 class BSHandleRefObject : public NiRefObject {
 public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
     void DecRefCount()
     {
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0)
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & kRefCountMask) == 0)
             DeleteThis();
     }
-    bool HasReferences() const { return (refCount & kRefCountMask) != 0; }
+    bool HasReferences() const { return (m_uiRefCount & kRefCountMask) != 0; }
 
 private:
     enum { kRefCountMask = 0x3FF };

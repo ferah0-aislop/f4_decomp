@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <stdlib.h>
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x141405300
 #pragma push_macro("VSLOT")
@@ -129,9 +130,6 @@ struct OBJ_REFR
     uint8_t pad28[0x30 - 0x28];
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // try-lock word guarding the Actor call below
 struct BSNonReentrantSpinLock

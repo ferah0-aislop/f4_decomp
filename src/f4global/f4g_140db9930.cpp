@@ -1,16 +1,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  void Release() throw() {
-    unsigned count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 1023))
-      DeleteThis();
-  }
-};
 class Actor;
 class NiAVObject;
 class BGSScene;
@@ -38,7 +29,7 @@ public:
   NiPointer() throw() : m_pObject(0) {}
   ~NiPointer() throw() {
     if (m_pObject)
-      m_pObject->Release();
+      m_pObject->DecRefCount();
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -49,7 +40,7 @@ public:
         value->IncRefCount();
       m_pObject = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };

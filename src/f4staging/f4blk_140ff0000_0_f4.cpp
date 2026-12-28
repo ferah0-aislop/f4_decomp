@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ff0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "Actor.h"
@@ -565,25 +566,7 @@ bool CombatAimController::GetTargetLastDetectedEventLocation(NiPoint3& arLocatio
 namespace f4m_140ff0920 {
 class HandleManager;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    unsigned int uiRefCount;  // +08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 
 // Only the members this function needs.
@@ -644,7 +627,7 @@ public:
             arspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
-                || (arspObject->uiRefCount >> 11) != uiIndex)
+                || (arspObject->m_uiRefCount >> 11) != uiIndex)
                 arspObject = 0;
         }
         else

@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dac560
 namespace f4m_140dac560 {
@@ -412,20 +413,6 @@ namespace f4m_140dacd80 {
 class TESObjectREFR;
 class NiAVObject;
 
-class BSHandleRefObject
-{
-public:
-	virtual ~BSHandleRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement(&iRefCount) & 0x3ff) == 0)
-			DeleteThis();
-	}
-
-	volatile long iRefCount;
-};
 
 
 class BSIntrusiveRefCounted

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
@@ -581,15 +582,6 @@ namespace f4m_140401810 {
 // out of the precomputed-visibility data. A marker light unregisters its light node; a reference with static
 // visibility that has door-state extra data first marks its door as open; everything else unregisters its 3D.
 
-// src: PC_PDB_2019 (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;   // 08
-};
 
 // src: PC_PDB_2019 (NiPointer<T>)
 template <class T>
@@ -602,7 +594,7 @@ public:
         T* pObject = m_pObject;
         if (pObject)
         {
-            uint32_t newRefCount = _InterlockedDecrement(&pObject->m_uiRefCount);
+            uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<volatile long*>(&pObject->m_uiRefCount));
             if (newRefCount == 0)
                 pObject->DeleteThis();
         }

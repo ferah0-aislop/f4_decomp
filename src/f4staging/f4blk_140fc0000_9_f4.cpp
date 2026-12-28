@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fc91f0
 namespace f4m_140fc91f0 {
@@ -33,7 +34,6 @@ class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
 
-class BSHandleRefObject : public NiRefObject {};
 class NiAVObject;
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3

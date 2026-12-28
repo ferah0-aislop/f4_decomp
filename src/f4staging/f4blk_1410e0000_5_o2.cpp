@@ -6,6 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include <float.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410e5030
 namespace f4m_1410e5030 {
@@ -1046,15 +1047,6 @@ Arg1 Object::FUN_1410e5a60(unsigned __int64 auiArg2)
 
 // @f4 0x1410e5ad0
 namespace f4m_1410e5ad0 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct Actor {
   char form[0x20];
@@ -1130,7 +1122,7 @@ template <unsigned RequestSize> struct ProximityVisitor {
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
     return Continue;
   }
 };
@@ -1174,15 +1166,6 @@ void FUN_1410e5ad0(HandleList &list, const ProximityVisitor<0x78> &visit,
 
 // @f4 0x1410e5ce0
 namespace f4m_1410e5ce0 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct Actor {
   char form[0x20];
@@ -1258,7 +1241,7 @@ template <unsigned RequestSize> struct ProximityVisitor {
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
     return Continue;
   }
 };

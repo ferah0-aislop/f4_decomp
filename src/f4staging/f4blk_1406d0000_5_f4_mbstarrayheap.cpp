@@ -17,6 +17,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406d5e50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -53,26 +54,6 @@ template <class TMapKey, class TMapValue> struct BSTDefaultScatterTable;
 template <class TMapKey, class TMapValue, template <class, class> class TMapPolicy> class BSTHashMap;
 
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low ten bits
-// of the count are the references, the bits from eleven up the object's handle entry; a private stand-in because the
-// shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-    unsigned int QRefCount() const;
-    bool IsHandleValid() const;
-    void ClearHandleEntryIndex();
-    void SetHandleEntryIndex(unsigned int);
-};
 
 // src: PDB 1.10.155 (base, virtual slots 0 to 73, members, GetDisabled with its body as the game's own copy at
 // 0x140023460 has it); a private stand-in of the flag-only shared header because that header declares no GetDisabled

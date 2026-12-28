@@ -10,6 +10,7 @@
 #include <type_traits>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140efe5b0
 namespace f4m_140efe5b0 {
@@ -17,24 +18,6 @@ class Actor;
 class NiAVObject;
 class TESObjectREFR;
 
-// src: RTTI
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis(); // src: modding community
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        const long refCountMask = 0x3ff; // src: reference count bits in the handle object
-        if ((_InterlockedDecrement(&refCount) & refCountMask) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long refCount; // src: modding community
-};
 
 // src: reasoned names for virtual methods preceding the scene object query
 template <size_t Count, class Base>

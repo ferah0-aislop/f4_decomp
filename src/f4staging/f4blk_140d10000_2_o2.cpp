@@ -9,21 +9,6 @@
 
 // @f4 0x140d12010
 namespace f4m_140d12010 {
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long uiRefCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR
 {
@@ -760,15 +745,6 @@ uint32_t FUN_140d12eb0(Arr_140d12eb0* self, const Handle_140d12eb0* handle)
 
 // @f4 0x140d12f40
 namespace f4m_140d12f40 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct TESObjectREFR {
   char form[0x20];
@@ -831,7 +807,7 @@ struct ExpirationVisitor {
     TESObjectREFR *reference = resolved;
     if (reference) {
       reference->FUN_140c8d6e0();
-      reference->handleRef.release();
+      reference->handleRef.DecRefCount();
     }
     return Continue;
   }

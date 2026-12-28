@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140be0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -9,6 +10,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140be10d0
 namespace f4m_140be10d0 {
@@ -316,25 +318,7 @@ struct BSPointerHandle {
     BSUntypedPointerHandle handle;  // +0x00
 };
 
-// The reference count shared by every handle-tracked object.  src: PDB 1.10.155 NiRefObject
-class NiRefObject {
-public:
-    virtual ~NiRefObject();    // vtable +0x00
-    virtual void DeleteThis();  // vtable +0x08
 
-    unsigned int uiRefCount;  // +0x08
-};
-
-// src: PDB 1.10.155 BSHandleRefObject
-class BSHandleRefObject : public NiRefObject {
-public:
-    // The low 10 bits count the references; the rest carries the handle index.
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // Only the handle-tracking base of a reference is needed here.  src: PDB 1.10.155
 struct Actor {

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1412f0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x1412f2050
 namespace f4m_1412f2050 {
@@ -590,10 +592,6 @@ void FUN_1412f2590(Wrapper* wrapper, void* owner, Allocator* allocator, Query* q
 // @f4 0x1412f2660
 namespace f4m_1412f2660 {
 
-struct NiRefObject {
-    virtual ~NiRefObject();
-    volatile long refCount;  // 08
-};
 
 struct NiObjectNET : NiRefObject {
     BSFixedString name;  // 10
@@ -657,7 +655,7 @@ void FUN_1412f2660(Owner* owner, void* key, Container* container, RegistryEx_141
     NiObjectNET* object = 0;
     if (owner->data->object) {
         object = owner->data->object;
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
     }
     if (registry->Lookup(&object->name, &index)) {
         void* item = container->Find(0, key);
@@ -666,7 +664,7 @@ void FUN_1412f2660(Owner* owner, void* key, Container* container, RegistryEx_141
         }
     }
     if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount)) == 0) {
             delete object;
         }
     }

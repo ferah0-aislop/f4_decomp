@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140830000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14083f2f0
 namespace f4m_14083f2f0 {
@@ -367,22 +370,6 @@ ActorLookCameraState::~ActorLookCameraState() throw()
 
 // @f4 0x14083f930
 namespace f4m_14083f930 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (uiNewRefCount == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
 // register and the other three through SSE registers, which is how this forwarding compiles.
@@ -423,17 +410,6 @@ public:
     float m_fScale;
 };
 
-// The handle-managed part of a reference: the low 10 bits of its count are the references.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if ((uiNewRefCount & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor : public TESForm, public BSHandleRefObject
 {

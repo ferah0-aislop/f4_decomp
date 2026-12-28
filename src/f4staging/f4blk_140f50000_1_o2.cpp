@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f51020
 namespace f4m_140f51020 {
@@ -795,15 +796,6 @@ void FUN_141b0f450(MemoryManager*, int*) throw();
 void FUN_141b0f2e0(MemoryManager*, void*, bool) throw();
 void FUN_1400b4ae0(void*, int, int) throw();
 
-struct BSHandleRefObject {
-    virtual void v0() throw();
-    virtual void DeleteThis() throw();
-    long count;
-    __forceinline void DecRefCount() {
-        if (!(_InterlockedDecrement(&count) & 0x3ff))
-            DeleteThis();
-    }
-};
 
 struct Actor {
     char pad[0x20];

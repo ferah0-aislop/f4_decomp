@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140000000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESObjectREFR.h"
@@ -118,17 +119,10 @@ bool Target::FUN_140009260(Result& out)
 
 // @f4 0x140009330
 namespace f4m_140009330 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-protected:
-    volatile uint32_t refCount;
-};
 
 class BSHandleRefObject : public NiRefObject {
 public:
-    uint32_t HandleIndex() const { return refCount >> 11; }
+    uint32_t HandleIndex() const { return m_uiRefCount >> 11; }
 };
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {

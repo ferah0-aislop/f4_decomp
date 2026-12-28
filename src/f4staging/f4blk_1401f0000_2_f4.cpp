@@ -5,24 +5,13 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1401f2d20
 namespace f4m_1401f2d20 {
 class BGSKeyword;
 class ExtraDataList;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    volatile long m_uiRefCount;  // 08
-};
 
 
 class TESObjectREFR;

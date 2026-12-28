@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <atomic>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140681070
 namespace f4m_140681070 {
@@ -304,24 +305,6 @@ void (*g_touchEntry)() = &BSFaceGenModelMap::TouchEntry;
 
 // @f4 0x1406814d0
 namespace f4m_1406814d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // The base part (one pointer-sized field); FUN_141b41ed0 copies it from another.
 struct CopiedBase814d0
@@ -348,7 +331,7 @@ PointerRecord814d0& PointerRecord814d0::FUN_1406814d0(const PointerRecord814d0& 
 	NiRefObject* object = a_source.m_object.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_object.m_pObject = object;
 		if (old) {
@@ -1049,24 +1032,6 @@ bool FUN_140681e80(HashMap_140681e80* a_map, void** a_key)
 
 // @f4 0x140681ed0
 namespace f4m_140681ed0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // The base part (one pointer-sized field); FUN_141b41ed0 copies it from another.
 struct CopiedBase81ed0
@@ -1092,7 +1057,7 @@ void PointerRecord81ed0::FUN_140681ed0(const PointerRecord81ed0& a_source)
 	NiRefObject* object = a_source.m_object.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_object.m_pObject = object;
 		if (old) {
@@ -1104,24 +1069,6 @@ void PointerRecord81ed0::FUN_140681ed0(const PointerRecord81ed0& a_source)
 
 // @f4 0x140681f20
 namespace f4m_140681f20 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // The base part (one pointer-sized field); FUN_141b41ed0 copies it from another.
 struct CopiedBase81f20
@@ -1147,7 +1094,7 @@ void PointerRecord81f20::FUN_140681f20(const CopiedBase81f20& a_base, const NiPo
 	NiRefObject* object = a_object.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_object.m_pObject = object;
 		if (old) {

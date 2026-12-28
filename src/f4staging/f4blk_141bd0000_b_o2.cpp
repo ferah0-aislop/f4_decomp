@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141bdb030
 namespace f4m_141bdb030 {
@@ -825,24 +826,6 @@ NiPick::Results* NiPick::Results::FUN_141bdbc50(uint32_t maxSize, uint32_t growB
 
 // @f4 0x141bdbcf0
 namespace f4m_141bdbcf0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers, at +0 and +0x30; FUN_141bdbcf0 releases both, the one at +0x30 first.

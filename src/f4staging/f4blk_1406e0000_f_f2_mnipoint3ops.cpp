@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406ef6f0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -20,14 +21,6 @@ class Actor;
 class TESObjectREFR;
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:

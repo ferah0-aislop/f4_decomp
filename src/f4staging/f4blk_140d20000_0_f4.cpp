@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d20130
 namespace f4m_140d20130 {
@@ -466,17 +467,6 @@ ChainExplosion::ChainExplosion(SpawnExplosionData& arData) : Explosion(arData), 
 
 // @f4 0x140d20550
 namespace f4m_140d20550 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long iRefCount;
-  void DecRefCount() {
-    long count = _InterlockedDecrement(&iRefCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 class Projectile : public TESObjectREFR {};
@@ -586,7 +576,6 @@ public:
   unsigned int m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 
 class Actor : public TESForm, public BSHandleRefObject {};

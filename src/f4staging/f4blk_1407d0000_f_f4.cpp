@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1407d0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1407df1d0
 namespace f4m_1407df1d0 {
@@ -15,15 +17,6 @@ class NiAVObject; class NiNode; class BSMultiBoundAABB;
 class NiPoint2 {public:float x,y;};
 class NiPlane {public:NiPoint3 m_kNormal;float m_fConstant;};
 
-class NiRefObject
-{
-public:
- virtual ~NiRefObject();
- virtual void DeleteThis();
- void IncRefCount(){_InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));}
- void DecRefCount(){const unsigned int newRefCount=_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));if(newRefCount==0)DeleteThis();}
- unsigned int m_uiRefCount;
-};
 
 template<class T,class Allocator=BSTArrayHeapAllocator>class BSTArray:public Allocator,public BSTArrayBase
 {

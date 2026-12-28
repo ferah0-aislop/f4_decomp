@@ -1,22 +1,23 @@
 // src/f4staging/f4blk_141010000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x141015120
 namespace f4m_141015120 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(void* heap, int* state);
-struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
 // src: RTTI
 class Actor : public NiRefObject {};
 template<class T> struct NiPointer {
     T* p;
-    NiPointer(T* x) : p(x) { if (p) _InterlockedIncrement(&p->rc); }
+    NiPointer(T* x) : p(x) { if (p) _InterlockedIncrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount)); }
     template<class U> NiPointer(NiPointer<U>&& o) : p(o.p) { o.p = 0; }
-    ~NiPointer() { T* o = p; if (o && _InterlockedDecrement(&o->rc) == 0) delete o; }
+    ~NiPointer() { T* o = p; if (o && _InterlockedDecrement(reinterpret_cast<volatile long*>(&o->m_uiRefCount)) == 0) delete o; }
 };
 void FUN_1411e6330(void* self, const NiPointer<NiRefObject>& actor, void* data);
 // src: RTTI
@@ -50,14 +51,13 @@ namespace f4m_141015210 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(void* heap, int* state);
-struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
 // src: RTTI
 class Actor : public NiRefObject {};
 template<class T> struct NiPointer {
     T* p;
-    NiPointer(T* x) : p(x) { if (p) _InterlockedIncrement(&p->rc); }
+    NiPointer(T* x) : p(x) { if (p) _InterlockedIncrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount)); }
     template<class U> NiPointer(NiPointer<U>&& o) : p(o.p) { o.p = 0; }
-    ~NiPointer() { T* o = p; if (o && _InterlockedDecrement(&o->rc) == 0) delete o; }
+    ~NiPointer() { T* o = p; if (o && _InterlockedDecrement(reinterpret_cast<volatile long*>(&o->m_uiRefCount)) == 0) delete o; }
 };
 void FUN_1411e5170(void* self, const NiPointer<NiRefObject>& actor, void* data);
 // src: RTTI

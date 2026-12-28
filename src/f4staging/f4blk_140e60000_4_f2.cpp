@@ -413,9 +413,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 template <class Event>
 class BSTEventSink

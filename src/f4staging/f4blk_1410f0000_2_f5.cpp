@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410f2020
 namespace f4m_1410f2020 {
@@ -29,23 +30,6 @@ public:
     Handle m_handle;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    uint32_t QHandleIndex() const { return (uint32_t)m_uiRefCount >> 11; }
-
-    long m_uiRefCount;          // 08
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -77,7 +61,7 @@ public:
             BSPointerHandleManagerEntry& entry = DAT_1438cd030[uiIndex];
             arSmartPointer = static_cast<T*>(static_cast<TESObjectREFR*>(entry.m_pObject));
             if (!(entry.m_handle & 0x4000000) || (entry.m_handle & 0x3e00000) != uiAge ||
-                arSmartPointer->QHandleIndex() != uiIndex) {
+                arSmartPointer->QHandleEntryIndex() != uiIndex) {
                 arSmartPointer = 0;
             }
         } else {
@@ -208,23 +192,6 @@ public:
     Handle m_handle;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    uint32_t QHandleIndex() const { return (uint32_t)m_uiRefCount >> 11; }
-
-    long m_uiRefCount;          // 08
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -256,7 +223,7 @@ public:
             BSPointerHandleManagerEntry& entry = DAT_1438cd030[uiIndex];
             arSmartPointer = static_cast<T*>(static_cast<TESObjectREFR*>(entry.m_pObject));
             if (!(entry.m_handle & 0x4000000) || (entry.m_handle & 0x3e00000) != uiAge ||
-                arSmartPointer->QHandleIndex() != uiIndex) {
+                arSmartPointer->QHandleEntryIndex() != uiIndex) {
                 arSmartPointer = 0;
             }
         } else {

@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14086a280
 namespace f4m_14086a280 {
@@ -732,14 +733,6 @@ StackLocation CombatBehaviorStack::FUN_14086a920(uint32_t size)
 
 // @f4 0x14086a9b0
 namespace f4m_14086a9b0 {
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() throw() {
-    long count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class CombatBlackboard {
 public:
   char sharedData[0x48];
@@ -771,7 +764,7 @@ struct ActorRef {
     if (held) {
       Actor *old = held;
       held = 0;
-      old->Release();
+      old->DecRefCount();
     }
   }
   inline ActorRef(ActorHandle h) : held(0) {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140670000_f_f4_mbsfixedstring.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_COUNTED_IN
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -584,28 +585,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, uint64_t auiVal, unsigned int auiInit);
 }
 
-// src: PC_PDB_2019
-class NiRefObject {
-public:
-    NiRefObject() : m_uiRefCount(0) {
-        _InterlockedIncrement(reinterpret_cast<long*>(&ms_uiObjects));
-    }
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-    void DecRefCount() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static unsigned int ms_uiObjects;
-    unsigned int m_uiRefCount;
-    unsigned char pad_000c[4];
-};
 
 // src: PC_PDB_2019
 template <class T>

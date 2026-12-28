@@ -13,6 +13,7 @@
 #include "ENUM_FORM_ID.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140143020
 namespace f4m_140143020 {
@@ -789,7 +790,6 @@ public:
 
 class TESBoundObject : public TESForm {};
 
-class BSHandleRefObject : public NiRefObject {};
 
 template <class T>
 class BSTEventSink {

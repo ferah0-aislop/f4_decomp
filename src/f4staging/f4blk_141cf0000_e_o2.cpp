@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141cfe0d0
 namespace f4m_141cfe0d0 {
@@ -325,24 +326,6 @@ uint64_t * FUN_141cfe4e0(uint64_t *argument1,uint64_t argument2,int64_t argument
 
 // @f4 0x141cfe540
 namespace f4m_141cfe540 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // src: RTTI (??_7BSPSysScaleModifier@@6B@ at DAT_142e347e8, the vtable this teardown installs).

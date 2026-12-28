@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fb9010
 namespace f4m_140fb9010 {
@@ -22,20 +23,6 @@ struct bhkWorld {
     hknpBSWorld* world;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void Release()
-    {
-        if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long references;
-};
 
 struct TESObjectREFR {
     unsigned char formData[0x20];
@@ -223,7 +210,7 @@ void GrenadeProjectile::UpdateImpl(float delta)
         TESObjectREFR* reference = followed.get();
         if (reference) {
             FUN_14040c060(this, reference->position);
-            reference->handleObject.Release();
+            reference->handleObject.DecRefCount();
         }
     }
 

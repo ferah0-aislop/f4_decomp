@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141d90000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "NiRefObject.h"
 
 // @f4 0x141d9b5c0
 namespace f4m_141d9b5c0 {
@@ -23,13 +25,6 @@ struct ScopedMemoryContext_141d9b5c0
     uint32_t saved;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    int refCount;   // 0x08
-};
 
 struct DamageImpactData
 {
@@ -83,7 +78,7 @@ void bhkCharacterController::ClearHurtfulHits() throw()
                     if (d)
                     {
                         NiRefObject* body = d->spBody;
-                        if (body && AtomicDecrement((long*)&body->refCount) == 0)
+                        if (body && AtomicDecrement((long*)&body->m_uiRefCount) == 0)
                             body->DeleteThis();
                         if (DAT_1438cce00 != 2)
                             FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140aed0b0
 namespace f4m_140aed0b0 {
@@ -141,20 +142,6 @@ void FUN_140aed100(Object* apThis)
 
 // @f4 0x140aed200
 namespace f4m_140aed200 {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 struct TESObjectREFR
 {
@@ -187,7 +174,7 @@ void HandleOwner::FUN_140aed200(const uint32_t& newHandle)
     {
         handle = newHandle;
         FUN_1403fc990(object);
-        object->handleRefObject.DecRefHandle();
+        object->handleRefObject.DecRefCount();
     }
 }
 }   // namespace f4m_140aed200

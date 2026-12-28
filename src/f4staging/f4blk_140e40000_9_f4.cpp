@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140e40000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x140e494a0
 namespace f4m_140e494a0 {
@@ -10,13 +12,6 @@ inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecreme
 
 class Actor;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
 class BSGeometry : public NiRefObject
 {
@@ -32,7 +27,7 @@ public:
     NiPointer() : m_pObject(0) {}
     ~NiPointer() throw()
     {
-        if (m_pObject && AtomicDecrement(&m_pObject->m_uiRefCount) == 0)
+        if (m_pObject && AtomicDecrement(reinterpret_cast<volatile long*>(&m_pObject->m_uiRefCount)) == 0)
             m_pObject->DeleteThis();
     }
     T* m_pObject;

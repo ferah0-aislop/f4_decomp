@@ -30,17 +30,6 @@ public:
       spInstanceData->Release();
   }
 };
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  long references;
-  void Release() throw() {
-    unsigned count = _InterlockedDecrement(&references);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 struct ActorValueOwner {
   struct Methods {
     void *first;
@@ -101,16 +90,16 @@ public:
   NiPointer() : m_pObject(0) {}
   ~NiPointer() throw() {
     if (m_pObject)
-      m_pObject->Release();
+      m_pObject->DecRefCount();
   }
   __forceinline NiPointer &operator=(T *apObject) {
     T *pOld = m_pObject;
     if (pOld != apObject) {
       if (apObject)
-        _InterlockedIncrement(&apObject->references);
+        _InterlockedIncrement(reinterpret_cast<long*>(&apObject->m_uiRefCount));
       m_pObject = apObject;
       if (pOld)
-        pOld->Release();
+        pOld->DecRefCount();
     }
     return *this;
   }
@@ -158,7 +147,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.m_pObject->references) >>
+        (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }

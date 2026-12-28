@@ -1,22 +1,19 @@
 // src/f4staging/f4blk_141200000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x14120e210
 namespace f4m_14120e210 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    volatile long refCount;
-};
 
 template <class T>
 struct NiPointer {
     __forceinline NiPointer() : object(0) {}
     __forceinline NiPointer& operator=(T* other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&other->m_uiRefCount));
         }
         T* old = object;
         if (old != other) {
@@ -24,7 +21,7 @@ struct NiPointer {
             other = old;
         }
         if (other) {
-            if (_InterlockedDecrement(&other->refCount) == 0) {
+            if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&other->m_uiRefCount)) == 0) {
                 delete other;
             }
         }

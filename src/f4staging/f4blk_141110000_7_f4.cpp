@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include <xmmintrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x141117180
 namespace f4m_141117180 {
@@ -24,19 +25,6 @@ class TESObjectCELL;
 // The stalk range setting (src: PC_PDB_2019, the global fCombatFlankingStalkRange in the shared map)
 extern SettingT<GameSettingCollection> fCombatFlankingStalkRange;
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): a private
-// stand-in because the shared BSHandleRefObject header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 
 // src: PDB 1.10.155 (class template, member, the constructor, the destructor, the assignment from a pointer, the
@@ -293,17 +281,6 @@ namespace f4m_141117370 {
 class HandleManager;
 class TESObjectWEAP;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -722,17 +699,6 @@ namespace f4m_141117ea0 {
 class HandleManager;
 class TESObjectWEAP;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-			DeleteThis();
-	}
-	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 class TESObjectREFR : public TESForm
 {

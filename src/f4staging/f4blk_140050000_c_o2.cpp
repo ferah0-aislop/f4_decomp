@@ -92,11 +92,6 @@ struct CollisionArray : BSTArrayHeapAllocator, BSTArrayBase {
     NiPointer<bhkNPCollisionObject>* end() { return !size ? 0 : (NiPointer<bhkNPCollisionObject>*)data + size; }
 };
 
-class NiRefObject {
-public:
-    void* vtbl;
-    uint32_t m_uiRefCount;
-};
 
 class CellHfCollision : public NiRefObject {
 public:

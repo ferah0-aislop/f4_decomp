@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406e2030
 namespace f4m_1406e2030 {
@@ -1111,19 +1112,6 @@ namespace f4m_1406e2c20 {
 class TESForm;
 class BGSProcessContext;
 
-class BSHandleRefObject_1406e2c20
-{
-public:
-    virtual ~BSHandleRefObject_1406e2c20();
-    volatile long uiRefCountAndHandle;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCountAndHandle) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    virtual void DeleteThis();
-};
 
 class TESObjectREFR_1406e2c20
 {

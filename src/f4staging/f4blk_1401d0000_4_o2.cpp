@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1401d4020
 namespace f4m_1401d4020 {
@@ -788,12 +789,6 @@ struct BSReadWriteLock {
     void FUN_141b10bf0();
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    long refCount;
-};
 
 class TESForm {
 public:

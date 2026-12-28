@@ -5,6 +5,7 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410f2100
 namespace f4m_1410f2100 {
@@ -101,20 +102,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-class BSHandleRefObject
-{
-public:
-    virtual void Slot0();
-    virtual void DeleteThis() throw();
-
-    void DecRefHandle() throw()
-    {
-        if ((AtomicDecrement(&iRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long iRefCount;
-};
 
 class Actor
 {
@@ -255,6 +242,6 @@ void CombatBehaviorBash::Update()
     if (attacker->GetAttackState() == 0)
         DAT_146a8c8f0->Ascend();
     if (held)
-        held->handleRef.DecRefHandle();
+        held->handleRef.DecRefCount();
 }
 }   // namespace f4m_1410f2e50

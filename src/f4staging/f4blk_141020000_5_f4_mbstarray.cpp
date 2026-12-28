@@ -16,22 +16,13 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141025910
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_141025910 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1) & 0x3FFu) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class Actor
     : public TESForm

@@ -281,21 +281,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // inferred name
-    long uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&uiRefCount);
-        if (!count)
-            DeleteSelf();
-        return count;
-    }
-};
 template <class T>
 class NiPointer
 {

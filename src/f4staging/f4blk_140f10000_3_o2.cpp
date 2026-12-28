@@ -3,22 +3,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f13b80
 namespace f4m_140f13b80 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    __forceinline void DecRefHandle() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 struct TESObjectREFR {
     uint8_t unk00[0x1a];
@@ -45,7 +33,7 @@ uint32_t AliveCheckFunctor::FUN_140f13b80(const uint32_t& handle, uint8_t* alive
     }
     *alive = static_cast<uint8_t>(value);
     if (ref) {
-        ref->handleRef.DecRefHandle();
+        ref->handleRef.DecRefCount();
     }
     return 1;
 }

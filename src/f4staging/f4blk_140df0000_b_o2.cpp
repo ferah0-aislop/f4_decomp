@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <emmintrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dfb070
 namespace f4m_140dfb070 {
@@ -604,8 +605,6 @@ public:
     virtual void RestoreActorValue(const ActorValueInfo&, float);
 };
 
-// src: RTTI (base subobjects)
-class BSHandleRefObject : public NiRefObject {};
 
 template <class Event>
 class BSTEventSink

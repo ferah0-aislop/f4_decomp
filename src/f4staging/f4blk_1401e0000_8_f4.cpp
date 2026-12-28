@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401e0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -9,6 +10,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1401e8040
 namespace f4m_1401e8040 {
@@ -40,24 +42,6 @@ private:
     uint32_t previous;
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-protected:
-    volatile long m_uiRefCount; // 08
-};
 
 enum BATCHRENDERER_CREATION_MODE
 {

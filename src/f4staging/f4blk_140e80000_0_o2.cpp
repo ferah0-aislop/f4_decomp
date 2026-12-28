@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e80650
 namespace f4m_140e80650 {
@@ -189,14 +190,6 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor *apActor, bool abFlag) {
 namespace f4m_140e80940 {
 class TESObjectCELL;
 class TESWorldSpace;
-class BSHandleRefObject : public NiRefObject {
-public:
-    void ReleaseHandleRef() {
-        unsigned remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(remaining & 0x3ff))
-            DeleteThis();
-    }
-};
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned handle;
@@ -209,13 +202,13 @@ template<class T> class NiPointer {
 public:
     T* ptr;
     NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->ReleaseHandleRef(); }
+    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
     NiPointer& operator=(T* other) {
         if (ptr != other) {
             T* old = ptr;
             if (other) other->IncRefCount();
             ptr = other;
-            if (old) old->ReleaseHandleRef();
+            if (old) old->DecRefCount();
         }
         return *this;
     }

@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1427d3090
 namespace f4m_1427d3090 {
@@ -30,23 +31,6 @@ uint32_t BSFadeNode_FlattenedGeometryDataArray::AddUninitialized()
 
 // @f4 0x1427d30d0
 namespace f4m_1427d30d0 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 
 class BSFadeNode
@@ -149,19 +133,6 @@ template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>
 namespace f4m_1427d31f0 {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 
 class BSGeometry : public NiRefObject {};

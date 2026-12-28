@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1401be6d0
 namespace f4m_1401be6d0 {
@@ -29,20 +30,6 @@ public:
 	uint32_t uiHandle;
 };
 
-class BSHandleRefObject
-{
-public:
-	virtual ~BSHandleRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-			DeleteThis();
-	}
-
-	volatile long uiRefCount;
-};
 
 
 class HandleManager;

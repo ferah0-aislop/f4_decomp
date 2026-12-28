@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140880000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -1239,23 +1240,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 
 // src: PC_PDB_2019 (CombatSharedObject)
@@ -1462,11 +1446,6 @@ struct NiPointerActorWide {
     uint8_t padding[8];
 };
 
-struct NiRefObject {
-    virtual void Destroy() = 0;     // vtable slot 0
-    virtual void DeleteThis() = 0;  // vtable slot 1
-    uint32_t refCount;              // 0x08
-};
 
 class BGSSaveGameBuffer {
 public:
@@ -1524,7 +1503,7 @@ void CombatMovementRequestFollowActor::SaveGame(BGSSaveGameBuffer* apSaveGameBuf
     FUN_140d09aa0(apSaveGameBuffer, scratch.actorPtr, 0);
     if (scratch.actorPtr) {
         NiRefObject* refObject = (NiRefObject*)((char*)scratch.actorPtr + 0x20);
-        if ((_InterlockedDecrement((long*)&refObject->refCount) & 0x3ff) == 0) {
+        if ((_InterlockedDecrement((long*)&refObject->m_uiRefCount) & 0x3ff) == 0) {
             refObject->DeleteThis();
         }
     }
@@ -1538,7 +1517,7 @@ void CombatMovementRequestFollowActor::SaveGame(BGSSaveGameBuffer* apSaveGameBuf
     FUN_140d09aa0(apSaveGameBuffer, scratch.actorPtr, 0);
     if (scratch.actorPtr) {
         NiRefObject* refObject = (NiRefObject*)((char*)scratch.actorPtr + 0x20);
-        if ((_InterlockedDecrement((long*)&refObject->refCount) & 0x3ff) == 0) {
+        if ((_InterlockedDecrement((long*)&refObject->m_uiRefCount) & 0x3ff) == 0) {
             refObject->DeleteThis();
         }
     }
@@ -1580,23 +1559,6 @@ public:
 
 class BGSSaveGameBuffer;
 
-// A reference-counted object.  src: RTTI (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT

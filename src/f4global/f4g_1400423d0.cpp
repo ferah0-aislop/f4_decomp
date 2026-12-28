@@ -1,11 +1,7 @@
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    unsigned int m_uiRefCount;
-    void IncRefCount(){_InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));}
-};
+#include "NiRefObject.h"
 class NiAVObject:public NiRefObject {};
 class NiNode:public NiAVObject {};
 template<class T> class NiPointer {

@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141ccf510
 namespace f4m_141ccf510 {
@@ -437,23 +438,6 @@ extern "C" Cls_141ccfe70* FUN_141ccfe70(Cls_141ccfe70* self)
 
 // @f4 0x141ccfeb0
 namespace f4m_141ccfeb0 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 
 class CullingJob

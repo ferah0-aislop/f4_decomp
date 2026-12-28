@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1404f1270
 namespace f4m_1404f1270 {
@@ -103,8 +104,6 @@ public:
     virtual void ModValue(uint32_t aeMod, const ActorValueInfo& arInfo, float afDelta);
 };
 
-class BSHandleRefObject : public NiRefObject {
-};
 
 class BSTEventSinkBase0 {
 public:

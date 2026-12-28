@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1408b0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1408bc010
 namespace f4m_1408bc010 {
@@ -199,12 +201,6 @@ extern "C" bool FUN_1408bc470(ig_1408bc470::Search* self, ig_1408bc470::Node* no
 namespace f4m_1408bc580 {
 class BGSLoadGameBuffer;
 
-// Reference-counted node object (count at +8, deleted through its virtual destructor).
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    long refCount;
-};
 
 // Pathing request shared through an intrusive count at +0.
 struct BSPathingRequest {
@@ -251,12 +247,12 @@ struct CombatPathRef {
     {
         object = incoming;
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
     void Release()
     {
         NiRefObject* current = object;
-        if (current && _InterlockedDecrement(&current->refCount) == 0)
+        if (current && _InterlockedDecrement(reinterpret_cast<long*>(&current->m_uiRefCount)) == 0)
             delete current;
     }
 };

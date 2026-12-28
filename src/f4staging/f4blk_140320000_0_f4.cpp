@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x140320580
 namespace f4m_140320580 {
@@ -46,21 +47,6 @@ public:
     float z;
 };
 
-class NiRefObject
-{
-public:
-    virtual void Unk000();
-    virtual void DeleteThis();
-    uint32_t DecRefCount()
-    {
-        uint32_t count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    volatile long m_uiRefCount;
-};
 
 
 struct BSTScatterTableDefaultKVStorage;

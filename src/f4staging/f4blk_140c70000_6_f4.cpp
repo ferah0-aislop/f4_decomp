@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c76300
 namespace f4m_140c76300 {
@@ -22,20 +23,6 @@ class BSUntypedPointerHandle {
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : private Handle {};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCountAndHandle, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 class TESForm {
 public:

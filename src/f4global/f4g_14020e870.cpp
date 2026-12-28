@@ -1,6 +1,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
 template<class T, class U> struct BSTTuple;
 template<class T, class A> class BSTArray;
 
@@ -24,13 +25,6 @@ class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
     virtual float GetActorValue(const ActorValueInfo&) const;
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRef() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(count & 0x3ff)) DeleteThis();
-    }
 };
 struct TESObjectREFRMethods {
     void* formAndReferenceMethods[181];
@@ -85,7 +79,7 @@ template<> class BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TES
 public:
     TESObjectREFR* ptr;
     explicit BSPointerHandleSmartPointer(const BSPointerHandle<TESObjectREFR>& handle) throw() : ptr(0) { FUN_14000ac90(handle, ptr); }
-    ~BSPointerHandleSmartPointer() throw() { if (ptr) ptr->DecRef(); }
+    ~BSPointerHandleSmartPointer() throw() { if (ptr) ptr->DecRefCount(); }
 };
 namespace Workshop {
 struct ContextData;

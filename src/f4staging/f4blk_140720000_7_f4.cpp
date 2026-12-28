@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140727d70
 namespace f4m_140727d70 {
@@ -12,18 +13,6 @@ class IPackageData;
 class TESCustomPackageData;
 class BSString;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if ((newRefCount & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned refCount;
-};
 
 class TESForm {
 public:
@@ -146,7 +135,7 @@ bool ResolveHandle_14000ac90(const unsigned* ahHandle, SmartPtr_14000ac90& out)
         unsigned age = *ahHandle & 0x3e00000;
         HandleEntry& entry = DAT_1438cd030[index];
         out.Set(static_cast<TESObjectREFR*>(entry.object));
-        if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (out.p->refCount >> 11) != index)
+        if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (out.p->m_uiRefCount >> 11) != index)
             out.Set(0);
     } else
         out.Set(0);

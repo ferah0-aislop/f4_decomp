@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fe3ab0
 namespace f4m_140fe3ab0 {
@@ -96,16 +97,6 @@ extern float FUN_140fe3ab0(VATS const *self);
 extern void FUN_1402bfcd0(class VATSCommand * apPtr);
 extern bool FUN_1404a34c0(BGSCameraShot const *self);
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        unsigned count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff))
-            DeleteThis();
-    }
-};
 struct TESObjectREFR {
     char form[0x20];
     BSHandleRefObject handleRef;

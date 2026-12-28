@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14170c200
 namespace f4m_14170c200 {
@@ -445,24 +446,6 @@ void HavokReference::FUN_14170c650(HavokObject* replacement)
 
 // @f4 0x14170c6e0
 namespace f4m_14170c6e0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // A reference-counted pointer and a 32-bit value; FUN_14170c6e0 is its copy assignment: the pointer as a counted
 // assignment written out (new reference taken before the old one is dropped), then the value.
@@ -480,7 +463,7 @@ PointerWithValuec6e0& PointerWithValuec6e0::FUN_14170c6e0(const PointerWithValue
 	NiRefObject* old = m_object.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_object.m_pObject = object;
 		if (old) {

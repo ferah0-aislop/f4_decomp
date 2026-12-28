@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d30000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d32060
 namespace f4m_140d32060 {
@@ -95,12 +97,6 @@ public:
     bool Pop(T& arOut);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -110,7 +106,7 @@ public:
     __forceinline ~NiPointer() {
         T* p = m_pObject;
         if (p) {
-            long c = _InterlockedExchangeAdd(&p->m_uiRefCount, -1) - 1;
+            long c = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&p->m_uiRefCount), -1) - 1;
             if (c == 0) {
                 p->DeleteThis();
             }
@@ -120,11 +116,11 @@ public:
         if (m_pObject != p) {
             T* old = m_pObject;
             if (p) {
-                _InterlockedIncrement(&p->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount));
             }
             m_pObject = p;
             if (old) {
-                long c = _InterlockedExchangeAdd(&old->m_uiRefCount, -1) - 1;
+                long c = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&old->m_uiRefCount), -1) - 1;
                 if (c == 0) {
                     old->DeleteThis();
                 }
@@ -137,11 +133,11 @@ public:
         T* p = o.m_pObject;
         if (old != p) {
             if (p) {
-                _InterlockedIncrement(&p->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount));
             }
             m_pObject = p;
             if (old) {
-                long c = _InterlockedExchangeAdd(&old->m_uiRefCount, -1) - 1;
+                long c = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&old->m_uiRefCount), -1) - 1;
                 if (c == 0) {
                     old->DeleteThis();
                 }
@@ -263,12 +259,6 @@ public:
     bool Pop(T& arOut);
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer {
@@ -278,7 +268,7 @@ public:
     __forceinline ~NiPointer() {
         T* p = m_pObject;
         if (p) {
-            long c = _InterlockedExchangeAdd(&p->m_uiRefCount, -1) - 1;
+            long c = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&p->m_uiRefCount), -1) - 1;
             if (c == 0) {
                 p->DeleteThis();
             }
@@ -288,11 +278,11 @@ public:
         if (m_pObject != p) {
             T* old = m_pObject;
             if (p) {
-                _InterlockedIncrement(&p->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount));
             }
             m_pObject = p;
             if (old) {
-                long c = _InterlockedExchangeAdd(&old->m_uiRefCount, -1) - 1;
+                long c = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&old->m_uiRefCount), -1) - 1;
                 if (c == 0) {
                     old->DeleteThis();
                 }
@@ -305,11 +295,11 @@ public:
         T* p = o.m_pObject;
         if (old != p) {
             if (p) {
-                _InterlockedIncrement(&p->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount));
             }
             m_pObject = p;
             if (old) {
-                long c = _InterlockedExchangeAdd(&old->m_uiRefCount, -1) - 1;
+                long c = _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&old->m_uiRefCount), -1) - 1;
                 if (c == 0) {
                     old->DeleteThis();
                 }
@@ -807,15 +797,6 @@ public:
     Handle kHandle;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 enum EXTRA_DATA_TYPE

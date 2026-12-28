@@ -7,6 +7,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d73430
 namespace f4m_140d73430 {
@@ -222,10 +223,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

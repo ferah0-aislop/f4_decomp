@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1427d0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1427d1f80
 namespace f4m_1427d1f80 {
@@ -22,19 +24,6 @@ inline MemoryManager& GetMemoryManager() {
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        const long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0) DeleteThis();
-    }
-
-    volatile long m_uiRefCount;  // +0x08
-};
 
 
 class NiObjectNET : public NiRefObject {

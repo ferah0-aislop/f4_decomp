@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14124caa0
 #pragma push_macro("g_vectorfConstants")
@@ -176,17 +177,6 @@ public:
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> Handle;
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void release() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
 };
@@ -205,15 +195,15 @@ public:
     T *old = ptr;
     if (value != old) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->release();
+        old->DecRefCount();
     }
   }
   ~NiPointer() throw() {
     if (ptr)
-      ptr->release();
+      ptr->DecRefCount();
   }
 };
 
@@ -233,7 +223,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index)
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);

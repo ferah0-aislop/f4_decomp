@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400cb060
 namespace f4m_1400cb060 {
@@ -450,24 +451,6 @@ struct AllocatorFunctorStorage
     KeywordFormArray* allocator;
 };
 
-// BSHandleRefObject  // src: CommonLibF4
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject() {}
-    virtual void DeleteThis() {}
-    uint32_t m_uiRefCount;  // +8
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // IKeywordFormBase  // src: PDB 1.10.155
 struct IKeywordFormBase

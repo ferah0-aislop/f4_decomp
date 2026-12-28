@@ -12,20 +12,6 @@
 
 // @f4 0x140f0b0d0
 namespace f4m_140f0b0d0 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0)
-            DeleteThis();
-    }
-
-private:
-    enum { kRefCountMask = 0x3FF };
-    long refCount;
-};
 
 
 template <unsigned IndexBits = 21, unsigned AgeBits = 5>
@@ -374,20 +360,6 @@ inline bool IsBitSet(unsigned int auiFlags, unsigned int auiBit)
     return ((auiFlags >> auiBit) & 1) != 0;
 }
 
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-    uint32_t uiRefCount;
-};
 
 // src: PC_PDB_2019 (NiPointer)
 template <class T>
@@ -471,7 +443,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1406a0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -8,6 +9,8 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406ae000
 namespace f4m_1406ae000 {
@@ -680,24 +683,7 @@ Handle_1406ae7e0 Object_1406ae7e0::FUN_1406ae7e0()
 
 // @f4 0x1406ae7f0
 namespace f4m_1406ae7f0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    __declspec(nothrow) virtual void DeleteThis();
 
-    volatile long m_uiRefCount;  // 08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: modding community (TESObjectREFR::baseForm at +0xE0)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -858,17 +844,10 @@ public:
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
 class IAITarget : public IPackageDataAIWorldLocationHandle {};
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-protected:
-    volatile uint32_t refCount;
-};
 
 class BSHandleRefObject : public NiRefObject {
 public:
-    uint32_t HandleIndex() const { return refCount >> 11; }
+    uint32_t HandleIndex() const { return m_uiRefCount >> 11; }
 };
 
 template <unsigned IndexBits, unsigned AgeBits>

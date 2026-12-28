@@ -5,6 +5,7 @@
 #include <atomic>
 #include <stdint.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14020b0a0
 namespace f4m_14020b0a0 {
@@ -168,23 +169,6 @@ void SetAdjustmentMode(ContextData const& arContext, bool abUseAdjust);
 void UpdatePlacementItemTransl(NiPoint3 const& arTransl, ContextData const& arContext);
 }
 
-// The reference-count block a handle-referenced object carries at +0x20.
-struct BSHandleRefObject
-{
-    void** vtable;
-    std::atomic<long> refCount;
-
-    // Drops one reference; every 0x400th release deletes the object.
-    void DecRefCount()
-    {
-        long count = refCount.fetch_sub(1) - 1;
-        if ((count & 0x3ff) == 0)
-        {
-            void** vt = vtable;
-            ((void (*)(BSHandleRefObject*))vt[1])(this);
-        }
-    }
-};
 
 
 struct TESObjectREFR : TESForm

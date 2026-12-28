@@ -152,11 +152,6 @@ void FUN_141cd4a20(DispatchObject141cd4a20* self)
 
 // @f4 0x141cd4a40
 namespace f4m_141cd4a40 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    unsigned int m_uiRefCount;
-};
 class NiObject : public NiRefObject {};
 class NiTimeController;
 class NiExtraDataContainer;

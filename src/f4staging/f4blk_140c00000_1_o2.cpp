@@ -236,7 +236,7 @@ public:
 };
 
 // src: RTTI base classes for world references.
-class BSHandleRefObject : public NiRefObject {};
+
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }

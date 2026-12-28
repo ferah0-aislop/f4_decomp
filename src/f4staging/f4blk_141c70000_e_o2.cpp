@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141c70000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c7e000
 namespace f4m_141c7e000 {
@@ -339,26 +341,6 @@ void FUN_141c7ebf0(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x141c7ec40
 namespace f4m_141c7ec40 {
-// Reference-counted base of the engine's shared objects.  src: Gamebryo naming
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (IsZero(count)) {
-            DeleteThis();
-        }
-    }
-
-    // Whether a reference count has run out.
-    static bool IsZero(const long& count) { return count == 0; }
-
-    long refCount;
-};
 
 // Counted pointer.  src: Gamebryo naming
 
@@ -571,13 +553,6 @@ BSPSysRecycleBoundModifier* FUN_141c7ee50(BSPSysRecycleBoundModifier* self)
 
 // @f4 0x141c7eee0
 namespace f4m_141c7eee0 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	void** pVtable;
@@ -592,7 +567,7 @@ void FUN_141c7eee0(Object* apThis)
 	apThis->pVtable = DAT_142e2cf18;
 	if (NiRefObject* p48 = apThis->p48)
 	{
-		if (_InterlockedDecrement(&p48->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p48->m_uiRefCount)) == 0)
 			p48->DeleteThis();
 	}
 	FUN_141c65250(apThis);

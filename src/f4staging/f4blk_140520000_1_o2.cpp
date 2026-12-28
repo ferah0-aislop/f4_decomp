@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1405211e0
 namespace f4m_1405211e0 {
@@ -112,13 +113,6 @@ public:
     virtual float GetModifier(int modifier, ActorValueInfo* info); // 38
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual void Unk_00();
-
-    volatile long refCount; // 08
-};
 
 class BSTEventSinkActiveGraph { public: virtual void Unk_00(); };
 class BSTEventSinkAnimationGraph { public: virtual void Unk_00(); };

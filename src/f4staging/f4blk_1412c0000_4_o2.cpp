@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1412c4010
 namespace f4m_1412c4010 {
@@ -129,20 +130,6 @@ RobotSelectionCallback::RobotSelectionCallback()
 
 // @f4 0x1412c4160
 namespace f4m_1412c4160 {
-// A reference-counted base whose low 10 count bits are the strong references.  src: modding community (BSHandleRefObject)
-struct BSHandleRefObject
-{
-    virtual void Destroy();
-    virtual void DeleteThis();
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;
-};
 
 // The data in front of the counted base of the pointed-to objects.
 struct HandleOwnerHead
@@ -178,7 +165,7 @@ void HandleCountedObjectArray::FUN_1412c4160()
         for (uint32_t i = 0; i < count; ++i)
         {
             if (items[i])
-                items[i]->DecRefHandle();
+                items[i]->DecRefCount();
         }
         Deallocate();
         size = 0;

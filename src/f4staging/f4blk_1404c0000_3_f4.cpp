@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1404c3470
 namespace f4m_1404c3470 {
@@ -51,23 +53,6 @@ inline MemoryManager& MemoryManager::Instance()
 // src: PC_PDB_2019 (class name)
 
 
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A reference-counted pointer.  src: PC_PDB_2019
 

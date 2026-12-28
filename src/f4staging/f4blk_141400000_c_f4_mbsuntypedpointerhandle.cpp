@@ -16,6 +16,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14140ca00
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -32,25 +33,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
 
-// src: PDB 1.10.155 (base, IncRefCount, DecRefCount, QRefCount, IsHandleValid, QHandleEntryIndex, ClearHandleEntryIndex and
-// SetHandleEntryIndex; a private stand-in because the shared header declares no QRefCount)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QRefCount() const { return m_uiRefCount & 0x3ff; }
-    bool IsHandleValid() const { return QRefCount() != 0; }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-    void ClearHandleEntryIndex();
-    void SetHandleEntryIndex(unsigned int auiIndex);
-};
 
 // src: PDB 1.10.155 (class template, base, the constructors and assignments; a private stand-in because the shared header declares no constructors)
 template <class T, class Handle>

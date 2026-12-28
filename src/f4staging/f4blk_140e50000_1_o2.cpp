@@ -5,19 +5,10 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e51c30
 namespace f4m_140e51c30 {
-class BSHandleRefObject : public NiRefObject {
-public:
-  virtual void DeleteThis() throw();
-  void Release() throw() {
-    unsigned count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 1023))
-      DeleteThis();
-  }
-};
 class BGSLocation;
 class NiPoint3;
 class ExtraDataList;
@@ -39,7 +30,7 @@ public:
   NiPointer() throw() : ptr(0) {}
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   operator T *() const { return ptr; }
   T *operator->() const { return ptr; }
@@ -50,7 +41,7 @@ public:
         value->IncRefCount();
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };

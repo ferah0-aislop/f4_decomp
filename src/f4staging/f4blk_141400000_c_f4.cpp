@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141400000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -11,6 +12,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14140c540
 namespace f4m_14140c540 {
@@ -34,22 +36,6 @@ protected:
 };
 
 
-// src: PC_PDB_2019 (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement((long*)&uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    unsigned int uiRefCount;
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -283,26 +269,6 @@ class Actor;
 class ExtraDataList;
 class HandleManager;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRef()
-    {
-        _InterlockedIncrement(&refCountAndHandle);
-    }
-
-    void DecRef()
-    {
-        if ((_InterlockedDecrement(&refCountAndHandle) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -339,7 +305,7 @@ public:
     ~NiPointer()
     {
         if (object)
-            object->DecRef();
+            object->DecRefCount();
     }
 
     NiPointer& operator=(T* replacement)
@@ -348,10 +314,10 @@ public:
         {
             T* previous = object;
             if (replacement)
-                replacement->IncRef();
+                replacement->IncRefCount();
             object = replacement;
             if (previous)
-                previous->DecRef();
+                previous->DecRefCount();
         }
         return *this;
     }
@@ -362,10 +328,10 @@ public:
         {
             T* previous = object;
             if (other.object)
-                other.object->IncRef();
+                other.object->IncRefCount();
             object = other.object;
             if (previous)
-                previous->DecRef();
+                previous->DecRefCount();
         }
         return *this;
     }
@@ -701,9 +667,6 @@ namespace BSScript
 }
 
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle

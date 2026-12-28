@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f60000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140f61050
 namespace f4m_140f61050 {
@@ -351,16 +353,6 @@ Object* FUN_140f61420(Object* apThis, unsigned int auiFlags)
 
 // @f4 0x140f61490
 namespace f4m_140f61490 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class ActorKnowledge : public NiRefObject {
@@ -389,16 +381,6 @@ uint32_t ActorKnowledgeNiPtrArray::Add(const NiPointer<ActorKnowledge>& item)
 
 // @f4 0x140f61500
 namespace f4m_140f61500 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class DetectionState : public NiRefObject {
@@ -1099,20 +1081,6 @@ template class BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, B
 namespace f4m_140f61c50 {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        const unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 
 class ActorKnowledge : public NiRefObject {};

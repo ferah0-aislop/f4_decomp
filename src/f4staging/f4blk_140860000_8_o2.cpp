@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "NiRefObject.h"
 
 // @f4 0x140868040
 namespace f4m_140868040 {
@@ -965,20 +966,13 @@ Obj* FUN_140868b80(Obj* self) { if (self) _InterlockedIncrement(&self->m_refs); 
 
 // @f4 0x140868b90
 namespace f4m_140868b90 {
-// src: modding community (NiRefObject: reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 08
-};
 
 // src: reasoned name (one instance of a smart-pointer helper template). Takes a reference to the object, if any,
 // and returns it; the first argument is unused.
 NiRefObject* FUN_140868b90(void* unused, NiRefObject* object)
 {
     if (object) {
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
     return object;
 }
@@ -986,20 +980,13 @@ NiRefObject* FUN_140868b90(void* unused, NiRefObject* object)
 
 // @f4 0x140868ba0
 namespace f4m_140868ba0 {
-// src: modding community (NiRefObject: reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 08
-};
 
 // src: reasoned name (one instance of a smart-pointer helper template). Takes a reference to the object, if any,
 // and returns it; the first argument is unused.
 NiRefObject* FUN_140868ba0(void* unused, NiRefObject* object)
 {
     if (object) {
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
     return object;
 }
@@ -1007,20 +994,13 @@ NiRefObject* FUN_140868ba0(void* unused, NiRefObject* object)
 
 // @f4 0x140868bb0
 namespace f4m_140868bb0 {
-// src: modding community (NiRefObject: reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 08
-};
 
 // src: reasoned name (one instance of a smart-pointer helper template). Takes a reference to the object, if any,
 // and returns it; the first argument is unused.
 NiRefObject* FUN_140868bb0(void* unused, NiRefObject* object)
 {
     if (object) {
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
     return object;
 }
@@ -1028,20 +1008,13 @@ NiRefObject* FUN_140868bb0(void* unused, NiRefObject* object)
 
 // @f4 0x140868bc0
 namespace f4m_140868bc0 {
-// src: modding community (NiRefObject: reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 08
-};
 
 // src: reasoned name (one instance of a smart-pointer helper template). Takes a reference to the object, if any,
 // and returns it; the first argument is unused.
 NiRefObject* FUN_140868bc0(void* unused, NiRefObject* object)
 {
     if (object) {
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
     return object;
 }
@@ -1049,20 +1022,13 @@ NiRefObject* FUN_140868bc0(void* unused, NiRefObject* object)
 
 // @f4 0x140868bd0
 namespace f4m_140868bd0 {
-// src: modding community (NiRefObject: reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 08
-};
 
 // src: reasoned name (one instance of a smart-pointer helper template). Takes a reference to the object, if any,
 // and returns it; the first argument is unused.
 NiRefObject* FUN_140868bd0(void* unused, NiRefObject* object)
 {
     if (object) {
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
     return object;
 }
@@ -1070,20 +1036,13 @@ NiRefObject* FUN_140868bd0(void* unused, NiRefObject* object)
 
 // @f4 0x140868be0
 namespace f4m_140868be0 {
-// src: modding community (NiRefObject: reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 08
-};
 
 // src: reasoned name (one instance of a smart-pointer helper template). Takes a reference to the object, if any,
 // and returns it; the first argument is unused.
 NiRefObject* FUN_140868be0(void* unused, NiRefObject* object)
 {
     if (object) {
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
     return object;
 }
@@ -1091,20 +1050,13 @@ NiRefObject* FUN_140868be0(void* unused, NiRefObject* object)
 
 // @f4 0x140868bf0
 namespace f4m_140868bf0 {
-// src: modding community (NiRefObject: reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 08
-};
 
 // src: reasoned name (one instance of a smart-pointer helper template). Takes a reference to the object, if any,
 // and returns it; the first argument is unused.
 NiRefObject* FUN_140868bf0(void* unused, NiRefObject* object)
 {
     if (object) {
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
     return object;
 }
@@ -1112,20 +1064,13 @@ NiRefObject* FUN_140868bf0(void* unused, NiRefObject* object)
 
 // @f4 0x140868c00
 namespace f4m_140868c00 {
-// src: modding community (NiRefObject: reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 08
-};
 
 // src: reasoned name (one instance of a smart-pointer helper template). Takes a reference to the object, if any,
 // and returns it; the first argument is unused.
 NiRefObject* FUN_140868c00(void* unused, NiRefObject* object)
 {
     if (object) {
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
     return object;
 }
@@ -1133,20 +1078,13 @@ NiRefObject* FUN_140868c00(void* unused, NiRefObject* object)
 
 // @f4 0x140868c10
 namespace f4m_140868c10 {
-// src: modding community (NiRefObject: reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 08
-};
 
 // src: reasoned name (one instance of a smart-pointer helper template). Takes a reference to the object, if any,
 // and returns it; the first argument is unused.
 NiRefObject* FUN_140868c10(void* unused, NiRefObject* object)
 {
     if (object) {
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
     return object;
 }
@@ -1154,20 +1092,13 @@ NiRefObject* FUN_140868c10(void* unused, NiRefObject* object)
 
 // @f4 0x140868c20
 namespace f4m_140868c20 {
-// src: modding community (NiRefObject: reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 08
-};
 
 // src: reasoned name (one instance of a smart-pointer helper template). Takes a reference to the object, if any,
 // and returns it; the first argument is unused.
 NiRefObject* FUN_140868c20(void* unused, NiRefObject* object)
 {
     if (object) {
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
     return object;
 }

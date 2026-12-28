@@ -5,23 +5,10 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e9c730
 namespace f4m_140e9c730 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount));
-  }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-  uint32_t uiRefCount;
-};
 
 
 template <int I, int J> class BSUntypedPointerHandle {

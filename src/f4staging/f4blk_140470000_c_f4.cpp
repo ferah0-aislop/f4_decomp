@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14047c180
 namespace f4m_14047c180 {
@@ -157,27 +158,12 @@ public:
     ExtraDataList* spExtraList;
 };
 
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned int uiRefCount;
-};
 
 // src: PC_PDB_2019 (Actor)
 class Actor
 {
 public:
-    void IncRefCount() { _InterlockedIncrement((long*)&kHandleRefObject.uiRefCount); }
+    void IncRefCount() { _InterlockedIncrement((long*)&kHandleRefObject.m_uiRefCount); }
     void DecRefCount() { kHandleRefObject.DecRefCount(); }
 
     char pad000[0x20];

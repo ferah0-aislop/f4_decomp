@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1406f0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <new>
 #include <cstdint>
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x1406fc020
 namespace f4m_1406fc020 {
@@ -693,13 +695,6 @@ extern int DAT_1438cce00;
 void FUN_141b0f450(HeapManager* manager, int* state);
 void FUN_141b0f2e0(HeapManager* manager, void* block, bool aligned);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    long refCount;
-};
 
 struct RefHolder
 {
@@ -713,7 +708,7 @@ struct RefHolder
 RefHolder* RefHolder::FUN_1406fca10(uint32_t flags)
 {
     NiRefObject* current = object;
-    if (current && _InterlockedDecrement(&current->refCount) == 0) {
+    if (current && _InterlockedDecrement(reinterpret_cast<long*>(&current->m_uiRefCount)) == 0) {
         delete current;
     }
     if (flags & 1) {

@@ -40,19 +40,6 @@ public:
     void QueueNodeRemoveAllChildren(NiNode* __restrict apNode);
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
 
 template <class T>
 class NiPointer {

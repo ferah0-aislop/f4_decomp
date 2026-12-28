@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d50000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <string.h>
@@ -119,15 +120,6 @@ void TaskQueueInterface::ForceFlushQueues() {
 
 // @f4 0x140d58300
 namespace f4m_140d58300 {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};
@@ -649,15 +641,6 @@ void FUN_140d58bb0(Dispatcher_140d58bb0* dispatcher, RefCounted_140d58bb0* paylo
 
 // @f4 0x140d58c80
 namespace f4m_140d58c80 {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 class TESObjectREFR;
@@ -752,15 +735,6 @@ void TaskQueueInterface::QueueBiped3DDetach(BSPointerHandle<TESObjectREFR> ahOwn
 
 // @f4 0x140d58d70
 namespace f4m_140d58d70 {
-// Reference-counted base of the scene graph objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject {};
 

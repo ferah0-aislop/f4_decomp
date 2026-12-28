@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e14fa0
 namespace f4m_140e14fa0 {
@@ -83,20 +84,6 @@ inline NiPointer<T> BSPointerHandle<T, HandleT>::Get() const
     return spRef;
 }
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    enum
-    {
-        kMask_RefCount = 0x3FF
-    };
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & kMask_RefCount) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

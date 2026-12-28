@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140730000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -136,22 +137,6 @@ namespace BSContainer
     };
 }
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 class NiAVObject;
 
@@ -596,13 +581,6 @@ void BloodTable::FUN_1407396b0<BSContainer::ForEachResult(NiAVObject*, BSTempEff
 
 // @f4 0x140739750
 namespace f4m_140739750 {
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-};
 
 struct RefPtr_140739750
 {
@@ -614,9 +592,9 @@ struct RefPtr_140739750
         if (old != rhs)
         {
             if (rhs)
-                _InterlockedIncrement(&rhs->refCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&rhs->m_uiRefCount));
             object = rhs;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0)
                 old->DeleteThis();
         }
         return *this;

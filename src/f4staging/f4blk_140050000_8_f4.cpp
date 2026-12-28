@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140050000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x1400583d0
 namespace f4m_1400583d0 {
@@ -147,30 +149,23 @@ InitActionI* BSTDerivedCreator<BGSConveyorBelt::ConveyorBelt, InitActionI>::Crea
 
 // @f4 0x140058f30
 namespace f4m_140058f30 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;
-};
 
 template <class T>
 struct NiPointer {
     NiPointer() : object(0) {}
     NiPointer(T* p) : object(p) {
         if (object) {
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
         }
     }
     NiPointer(const NiPointer& other) : object(other.object) {
         if (object) {
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
         }
     }
     ~NiPointer() {
         T* current = object;
-        if (current && _InterlockedDecrement(&current->refCount) == 0) {
+        if (current && _InterlockedDecrement(reinterpret_cast<volatile long*>(&current->m_uiRefCount)) == 0) {
             current->DeleteThis();
         }
     }

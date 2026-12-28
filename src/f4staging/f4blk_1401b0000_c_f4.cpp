@@ -226,23 +226,6 @@ public:
 extern const NiPoint3 DAT_145c08da0;  // all-zero point (zero-filled data)
 extern const NiMatrix3 DAT_143848810; // identity rotation (data holds the identity rows)
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&uiRefCount);
-        if (lCount == 0)
-            DeleteSelf();
-        return lCount;
-    }
-
-    long uiRefCount;
-};
 
 
 class BSOcclusionShape : public NiObject

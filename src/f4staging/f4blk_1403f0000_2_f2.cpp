@@ -7,6 +7,7 @@
 #include <float.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403f2c70
 namespace f4m_1403f2c70 {
@@ -180,9 +181,6 @@ struct LOADED_REF_DATA {
     NiAVObject* data3D;   // 0x08  src: modding community
 };
 
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject {
-};
 
 class TESObjectREFR;
 

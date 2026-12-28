@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403280d0
 namespace f4m_1403280d0 {
@@ -646,9 +647,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -1087,17 +1085,6 @@ public:
     enum { kActorReference = 0x41 };
 };
 
-// src: modding community
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() throw()
-    {
-        const unsigned int count =
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((count & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: RTTI
 template <class Event>

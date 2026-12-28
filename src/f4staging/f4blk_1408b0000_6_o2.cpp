@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1408b0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1408b6290
 namespace f4m_1408b6290 {
@@ -1064,22 +1066,6 @@ float FUN_1408b6de0(HandleValueOwner* owner, void* a, void* b, HandleValueKey* k
 
 // @f4 0x1408b6e00
 namespace f4m_1408b6e00 {
-// Reference-counted base: vtable, then the count.  src: modding community (CommonLibF4 NiRefObject)
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		const uint32_t newRefCount = static_cast<uint32_t>(_InterlockedDecrement(&refCount));
-		if (newRefCount == 0) {
-			DeleteThis();
-		}
-	}
-
-	long refCount;
-};
 
 
 // src: PC_PDB_2019 0x1408b6e00 (element type)

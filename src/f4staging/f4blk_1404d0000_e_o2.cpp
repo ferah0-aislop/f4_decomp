@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1404d0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <windows.h>
+#include "NiRefObject.h"
 
 // @f4 0x1404de1a0
 namespace f4m_1404de1a0 {
@@ -1253,11 +1255,6 @@ unsigned char FUN_1404de9b0(const Record_1404de9b0* record)
 
 // @f4 0x1404de9c0
 namespace f4m_1404de9c0 {
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  long refCount;
-};
 struct CapturedNiPointer {
   uint64_t unknown00;
   NiRefObject *value;
@@ -1269,9 +1266,9 @@ void AssignCapturedNiPointer(const CapturedNiPointer *capture,
   NiRefObject *previous = *destination;
   if (value != previous) {
     if (value)
-      _InterlockedIncrement(&value->refCount);
+      _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
     *destination = value;
-    if (previous && !_InterlockedDecrement(&previous->refCount))
+    if (previous && !_InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount)))
       delete previous;
   }
 }

@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 class BGSPrimitiveBox;
 class ExtraDataList;
@@ -27,14 +28,6 @@ template <class T, class Storage = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public Storage {
 public:
   BSPointerHandle() {}
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() {
-    long remaining = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
 };
 class BGSKeyword : public TESForm {};
 class TESBoundObject : public TESForm {};
@@ -198,7 +191,7 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void reset() {
     if (ptr) {
@@ -216,7 +209,7 @@ public:
         apObject->IncRefCount();
       ptr = apObject;
       if (pold)
-        pold->Release();
+        pold->DecRefCount();
     }
     return *this;
   }

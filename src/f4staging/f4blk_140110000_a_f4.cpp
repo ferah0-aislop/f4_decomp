@@ -13,6 +13,7 @@
 #include <windows.h>
 #include "BSSimpleList.h"
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14011a350
 namespace f4m_14011a350 {
@@ -39,18 +40,6 @@ public:
     static void Destroy(const BSPointerHandle<T>& h);
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR
 {

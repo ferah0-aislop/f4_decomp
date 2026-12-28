@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1407b0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1407b80f0
 namespace f4m_1407b80f0 {
@@ -582,13 +584,6 @@ struct ObjectRefMap
     char mPol;
 };
 
-// Reference-counted stream node; the second vtable slot is DeleteThis.  // src: PDB 1.10.155
-struct NiRefObject
-{
-    virtual void ReleaseRef() {}
-    virtual void DeleteThis() {}
-    volatile long m_uiRefCount;  // 0x08
-};
 
 // Saves the thread-local tag on entry; the caller restores it when done.
 struct TagGuard
@@ -648,7 +643,7 @@ void BGSBtrDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BSTSmartPoin
     }
     NiRefObject* refObject = (NiRefObject*)kstream.spNodeRefObject;
     kstream.pObjectRefMap = nullptr;
-    if (refObject != nullptr && _InterlockedDecrement(&refObject->m_uiRefCount) == 0)
+    if (refObject != nullptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&refObject->m_uiRefCount)) == 0)
         refObject->DeleteThis();
 
     FUN_141bb91c0(&kstream);

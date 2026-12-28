@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e58310
 namespace f4m_140e58310 {
@@ -46,18 +47,6 @@ private:
     char remainingFormData[5];
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCountAndHandle) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

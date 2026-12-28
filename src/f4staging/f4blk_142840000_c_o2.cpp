@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142840000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiRefObject.h"
 
 // @f4 0x14284c180
 namespace f4m_14284c180 {
@@ -175,14 +177,6 @@ void Array::FUN_14284c3d0(uint32_t count)
 
 // @f4 0x14284c410
 namespace f4m_14284c410 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	long DecRefCount() { long c = _InterlockedDecrement(&m_uiRefCount); if (c == 0) DeleteThis(); return c; }
-	volatile long m_uiRefCount;  // 08
-};
 
 class NiNode : public NiRefObject
 {
@@ -201,7 +195,7 @@ public:
 		T* next = p.m_pObject;
 		if (old != next) {
 			if (next)
-				_InterlockedIncrement(&next->m_uiRefCount);
+				_InterlockedIncrement(reinterpret_cast<volatile long*>(&next->m_uiRefCount));
 			m_pObject = next;
 			if (old)
 				old->DecRefCount();

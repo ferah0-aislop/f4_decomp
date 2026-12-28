@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140de67e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -35,19 +36,6 @@ public:
 
 extern "C" BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-    long uiRefCount;
-};
 
 
 class ExtraDataList
@@ -292,7 +280,7 @@ inline NiPointer<TESObjectREFR> GetSmartPointer(const BSPointerHandle<TESObjectR
 
 inline BSPointerHandle<TESObjectREFR> MakeRefHandle(TESObjectREFR* apRef)
 {
-    if (apRef && (apRef->uiRefCount & 0x3FF) == 0) {
+    if (apRef && (apRef->m_uiRefCount & 0x3FF) == 0) {
         return DAT_1438cce04;
     }
     return FUN_14000a8a0(apRef);

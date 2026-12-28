@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fe5930
 #pragma push_macro("GetActorValues")
@@ -43,14 +44,6 @@ public:
 class BGSEquipIndex {
 public:
   unsigned uiIndex;
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
 };
 class ActorValueInfo;
 class ActorValueOwner {

@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140114ad0
 namespace f4m_140114ad0 {
@@ -166,7 +167,6 @@ public:
     TESObjectCELL* GetCellFromKey(unsigned int auiKey) const;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 

@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f05460
 namespace f4m_140f05460 {
@@ -167,13 +168,6 @@ inline bool IsBitSet(unsigned int auiFlags, unsigned int auiBit)
     return ((auiFlags >> auiBit) & 1) != 0;
 }
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 template <class T>
 class NiPointer {
 public:

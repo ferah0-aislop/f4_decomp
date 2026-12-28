@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141240000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include <float.h>
 #include <new>
+#include "NiRefObject.h"
 
 // @f4 0x141248a50
 namespace f4m_141248a50 {
@@ -275,12 +277,6 @@ struct MemoryContext {
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long refCount;
-};
 
 class NiNode : public NiRefObject {};
 
@@ -290,10 +286,10 @@ struct NiNodePtr {
     NiNode *old = ptr;
     if (old != rhs) {
       if (rhs)
-        _InterlockedIncrement(&rhs->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&rhs->m_uiRefCount));
       ptr = rhs;
       if (old) {
-        unsigned newRefCount = _InterlockedDecrement(&old->refCount);
+        unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount));
         if (newRefCount == 0)
           old->DeleteThis();
       }

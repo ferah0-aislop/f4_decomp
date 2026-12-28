@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <functional>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14140fdb0
 namespace f4m_14140fdb0 {
@@ -138,15 +139,6 @@ public:
     virtual void SetActorValue(const ActorValueInfo& info, float value);
 };
 
-// src: RTTI (reference object, event sinks, animation and keyword interfaces)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-private:
-    unsigned int refCount;
-};
 
 template <class Event>
 class BSTEventSink

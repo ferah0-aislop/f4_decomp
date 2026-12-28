@@ -6,6 +6,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <math.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x141031060
 namespace f4m_141031060 {
@@ -15,17 +16,6 @@ public:
   void *world;
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    long remaining = _InterlockedDecrement(&references);
-    if ((remaining & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 class TESObjectREFR {
 public:
   BGSWorldLocation GetWorldLocation() const throw();
@@ -49,7 +39,7 @@ struct CombatActorPtr {
   explicit CombatActorPtr(Actor *value) : actor(value) {}
   ~CombatActorPtr() {
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
   }
 };
 struct ResolvedActor {

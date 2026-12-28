@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1402b0000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1402b20e0
 namespace f4m_1402b20e0 {
@@ -17,12 +19,6 @@ extern void* FUN_141b0efd0(MemoryManager* self, unsigned __int64 aSize, unsigned
 class NiCloningProcess {};
 class BSCloningProcess : public NiCloningProcess {};
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    long m_uiRefCount;
-};
 class NiObject : public NiRefObject {
 public:
     NiObject* Clone(NiCloningProcess& kCloning) throw();
@@ -42,10 +38,10 @@ public:
         T* pOld = m_pObject;
         if (pOld != apObject) {
             if (apObject)
-                _InterlockedIncrement(&apObject->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&apObject->m_uiRefCount));
             m_pObject = apObject;
             if (pOld) {
-                unsigned int newRefCount = _InterlockedDecrement(&pOld->m_uiRefCount);
+                unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&pOld->m_uiRefCount));
                 if (newRefCount == 0)
                     pOld->DeleteThis();
             }

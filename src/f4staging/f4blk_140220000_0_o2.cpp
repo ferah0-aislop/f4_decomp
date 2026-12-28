@@ -5,21 +5,12 @@
 #include <intrin.h>
 #include <new>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140220020
 namespace f4m_140220020 {
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* array; };
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class HandleManager;
 template<class T, class Manager>
@@ -33,7 +24,7 @@ public:
     typename Interface::Object* ptr;
     BSPointerHandleSmartPointer(const BSPointerHandleSmartPointer& other) : ptr(other.ptr) {
         if (ptr)
-            _InterlockedIncrement(&ptr->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&ptr->m_uiRefCount));
     }
     ~BSPointerHandleSmartPointer() throw() {
         if (ptr)

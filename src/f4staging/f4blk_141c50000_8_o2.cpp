@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c581b0
 namespace f4m_141c581b0 {
@@ -606,24 +607,6 @@ void ResettableObject::FUN_141c58680()
 
 // @f4 0x141c586b0
 namespace f4m_141c586b0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // An entry handed to the owner: a reference-counted pointer at +0x10.
@@ -790,22 +773,6 @@ void Object_141c58820::FUN_141c58820(Inner_141c58820* a_object)
 
 // @f4 0x141c58840
 namespace f4m_141c58840 {
-// Ref-counted object; the release path is the engine's
-// DecRefCount(): atomic decrement, DeleteThis() at zero.
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-
-    void DecRefCount()
-    {
-        long refCount = _InterlockedDecrement(&m_uiRefCount);
-        if (refCount == 0)
-            DeleteThis();
-    }
-};
 
 struct NiTListItem
 {

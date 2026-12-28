@@ -6,27 +6,10 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1428282d0
 namespace f4m_1428282d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 
@@ -106,7 +89,7 @@ struct GlowmapMaterialNew : CountedCopyBase
 		m_objectC0.m_pObject = DAT_146541ff8;
 		NiRefObject* object = DAT_146541ff8;
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_objectC0.m_pObject = object;
 	}
@@ -125,24 +108,6 @@ GlowmapMaterialNew* FUN_1428282d0()
 
 // @f4 0x142828650
 namespace f4m_142828650 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 
@@ -222,7 +187,7 @@ struct ParallaxMaterialNew : CountedCopyBase
 		m_objectC0.m_pObject = DAT_146541fc0;
 		NiRefObject* object = DAT_146541fc0;
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_objectC0.m_pObject = object;
 	}
@@ -241,24 +206,6 @@ ParallaxMaterialNew* FUN_142828650()
 
 // @f4 0x142828f80
 namespace f4m_142828f80 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 
@@ -338,7 +285,7 @@ struct DismembermentMaterialNew : CountedCopyBase
 		m_objectC0.m_pObject = DAT_146541fc0;
 		NiRefObject* object = DAT_146541fc0;
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_objectC0.m_pObject = object;
 	}

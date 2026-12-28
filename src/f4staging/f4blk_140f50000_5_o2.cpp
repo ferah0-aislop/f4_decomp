@@ -312,19 +312,6 @@ int FUN_140f559b0(Target** slot)
 
 // @f4 0x140f55cc0
 namespace f4m_140f55cc0 {
-// Handle-counted base of a reference: the low ten bits of refCount count the strong references.
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 struct TESObjectREFR {
     virtual ~TESObjectREFR();
@@ -581,7 +568,7 @@ int StaleActorCheck::FUN_140f55cc0(const uint32_t& handle, bool& stale)
         }
     }
     if (ref)
-        ref->handleRef.DecRefHandle();
+        ref->handleRef.DecRefCount();
     return 1;
 }
 }   // namespace f4m_140f55cc0

@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140027200
 namespace f4m_140027200 {
@@ -740,21 +741,6 @@ void FUN_140027cf0(void* a1, S** pp)
 // @f4 0x140027d30
 namespace f4m_140027d30 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -978,7 +964,7 @@ public:
         ObjectRefPointer ref = LookupRef(handle);
         buffer->SaveFormID(ref.m_pointer, 0);
         if (ref.m_pointer)
-            ref.m_pointer->DecRefHandle();
+            ref.m_pointer->DecRefCount();
     }
 
     BSTSmartPointer<BSPathingRequest> spRequest;            // 08

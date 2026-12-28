@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140af0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140afc450
 namespace f4m_140afc450 {
@@ -356,23 +358,6 @@ public:
     BSPointerHandle(const BSPointerHandle<Y, Handle>& other) { Handle::handle = other.handle; }
 };
 
-// A reference-counted object; the low 10 bits of the count are references from handles.  src: PC_PDB_2019 (class
-// name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 // The kinds of forms.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum ENUM_FORM_ID {

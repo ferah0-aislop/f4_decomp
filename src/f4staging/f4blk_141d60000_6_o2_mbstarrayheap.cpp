@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x141d66720
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -120,13 +122,6 @@ inline void LoadPoint(NiPoint3& arPoint, NiStream& arStream)
 }
 
 
-// src: PC_PDB_2019 NiRefObject
-class NiRefObject
-{
-  public:
-    virtual ~NiRefObject();
-    unsigned int m_uiRefCount;
-};
 
 // src: PC_PDB_2019 NiExtraData
 class NiExtraData : public NiRefObject

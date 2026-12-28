@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1413c00e0
 namespace f4m_1413c00e0 {
@@ -122,10 +123,6 @@ public:
     unsigned int uiRefCount;
 };
 
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 
 // src: PC_PDB_2019 (NiPoint3)
@@ -370,10 +367,6 @@ public:
     unsigned int uiRefCount;
 };
 
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 
 
@@ -588,10 +581,6 @@ public:
     unsigned int uiRefCount;
 };
 
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 
 
@@ -827,10 +816,6 @@ public:
     unsigned int uiRefCount;
 };
 
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 
 

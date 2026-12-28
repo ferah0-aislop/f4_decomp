@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14008c230
 namespace f4m_14008c230 {
@@ -456,13 +457,6 @@ enum EXTRA_DATA_TYPE {
     kExtraData_ItemDropper = 0x38
 };
 
-// src: PC_PDB_2019 (class name).  The reference count's upper bits hold the object's handle index.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    volatile uint32_t m_uiRefCount;
-};
 
 // One slot of the reference handle table: in-use flag (bit 26), age (bits 21-25), then the object.  Reasoned layout.
 struct HandleEntry {

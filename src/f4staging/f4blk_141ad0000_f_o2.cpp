@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141adf120
 namespace f4m_141adf120 {
@@ -224,23 +225,7 @@ SharedBuffer& SharedBuffer::FUN_141adf330(const SharedBuffer& source)
 // @f4 0x141adf3c0
 namespace f4m_141adf3c0 {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
 
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // A 32-bit value, a reference-counted pointer at +8 and a pointer-sized value at +0x10; FUN_141adf3c0 is its copy
 // assignment: the first value, the pointer as a counted assignment written out (new reference taken before the old
@@ -261,7 +246,7 @@ ValuePointerValuedf3c0& ValuePointerValuedf3c0::FUN_141adf3c0(const ValuePointer
 	NiRefObject* object = a_source.m_object.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_object.m_pObject = object;
 		if (old) {

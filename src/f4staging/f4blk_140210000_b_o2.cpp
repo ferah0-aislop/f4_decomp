@@ -8,6 +8,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14021b0a0
 namespace f4m_14021b0a0 {
@@ -121,17 +122,6 @@ namespace f4m_14021b3e0 {
 extern uint32_t DAT_1438cce04;
 
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 struct TESObjectREFR {
     uint8_t pad00[0x20];

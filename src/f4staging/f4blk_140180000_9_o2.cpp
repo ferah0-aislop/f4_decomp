@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140180000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -8,6 +9,7 @@
 #include <dxgiformat.h>
 #include <DirectXMath.h>
 #include <xmmintrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x140189170
 namespace f4m_140189170 {
@@ -134,12 +136,6 @@ bool FUN_140189280(RealmOwner* self, void* aArg)
 
 // @f4 0x140189330
 namespace f4m_140189330 {
-// src: PC_PDB_2019
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    long m_uiRefCount;
-};
 
 // Intrusive reference-counted pointer.  src: PC_PDB_2019
 template <class T>
@@ -149,7 +145,7 @@ public:
     {
         T* object = other.m_pObject;
         if (object) {
-            _InterlockedIncrement(&object->m_uiRefCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
         m_pObject = object;
     }

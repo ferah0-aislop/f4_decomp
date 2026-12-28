@@ -6,6 +6,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -16,6 +17,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141059240
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -30,24 +33,7 @@ namespace f4m_141059240 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();   // name is a guess
-    long uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -149,7 +135,7 @@ public:
             arspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<unsigned int>(arspObject.m_pObject->uiRefCount) >> 11) != uiIndex)
+                || (static_cast<unsigned int>(arspObject.m_pObject->m_uiRefCount) >> 11) != uiIndex)
                 arspObject = 0;
         }
         else
@@ -171,7 +157,7 @@ public:
             arspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<unsigned int>(arspObject.m_pObject->uiRefCount) >> 11) != uiIndex)
+                || (static_cast<unsigned int>(arspObject.m_pObject->m_uiRefCount) >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 arspObject = 0;

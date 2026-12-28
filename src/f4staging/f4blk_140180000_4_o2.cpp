@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140180000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -125,12 +126,6 @@ unsigned int FUN_140184160(RefArray* array, RefCounted* item)
 
 // @f4 0x1401841d0
 namespace f4m_1401841d0 {
-class NiRefObject {
-public:
-    virtual void v00();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 template <class T>
 struct NiPointer {
@@ -138,11 +133,11 @@ struct NiPointer {
         T* old = object;
         if (old != rhs) {
             if (rhs) {
-                _InterlockedIncrement(&rhs->refCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&rhs->m_uiRefCount));
             }
             object = rhs;
             if (old) {
-                if (_InterlockedDecrement(&old->refCount) == 0) {
+                if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&old->m_uiRefCount)) == 0) {
                     old->DeleteThis();
                 }
             }

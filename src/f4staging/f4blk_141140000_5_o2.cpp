@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141140000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141145030
 namespace f4m_141145030 {
@@ -102,24 +104,6 @@ void FUN_1411450d0(void* object) {
 
 // @f4 0x141145130
 namespace f4m_141145130 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_141145130 releases both, the second first.
@@ -140,24 +124,6 @@ void PointerPair45130::FUN_141145130()
 
 // @f4 0x141145180
 namespace f4m_141145180 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_141145180 releases both, the second first.
@@ -178,24 +144,6 @@ void PointerPair45180::FUN_141145180()
 
 // @f4 0x1411451d0
 namespace f4m_1411451d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_1411451d0 releases both, the second first.
@@ -216,13 +164,6 @@ void PointerPair451d0::FUN_1411451d0()
 
 // @f4 0x141145220
 namespace f4m_141145220 {
-// src: PDB 1.10.155
-struct NiRefObject
-{
-  virtual void dtr_NiRefObject(); // vtable slot 0
-  virtual void DeleteThis();      // vtable slot 1
-  volatile long m_uiRefCount;     // offset 8
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorFleeToAlly
@@ -242,7 +183,7 @@ void CombatBehaviorFleeToAlly::FUN_141145220()
   object = spAimController;
   if (object != nullptr)
   {
-    remaining = _InterlockedDecrement(&object->m_uiRefCount);
+    remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
     if (remaining == 0)
       object->DeleteThis();
   }
@@ -250,7 +191,7 @@ void CombatBehaviorFleeToAlly::FUN_141145220()
   object = spPath;
   if (object != nullptr)
   {
-    remaining = _InterlockedDecrement(&object->m_uiRefCount);
+    remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
     if (remaining == 0)
       object->DeleteThis();
   }
@@ -259,24 +200,6 @@ void CombatBehaviorFleeToAlly::FUN_141145220()
 
 // @f4 0x141145270
 namespace f4m_141145270 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Five reference-counted pointers; FUN_141145270 releases them last to first.

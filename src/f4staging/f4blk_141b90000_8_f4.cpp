@@ -68,18 +68,6 @@ void FUN_141b98220(Obj_141b98220* self, RefObj_141b98220* obj) {
 
 // @f4 0x141b982b0
 namespace f4m_141b982b0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount() {
-        long l = _InterlockedDecrement(&m_uiRefCount);
-        if (l == 0) DeleteThis();
-        return l;
-    }
-    long m_uiRefCount;
-};
 namespace BSStringPool { struct Entry; }
 template<class T> class NiPointer {
 public:

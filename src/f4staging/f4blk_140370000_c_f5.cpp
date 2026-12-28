@@ -10,6 +10,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14037c5c0
 namespace f4m_14037c5c0 {
@@ -32,23 +33,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) { this->m_handle = arOther.m_handle; }
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: PC_PDB_2019 (NiPoint3)
 class NiPoint3
@@ -187,16 +171,6 @@ BSContainer::ForEachResult RunEnumRefsFunc::operator()(unsigned int, BSPointerHa
 namespace f4m_14037c720 {
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 template <class T>
 class NiPointer
 {

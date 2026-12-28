@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14123f090
 namespace f4m_14123f090 {
@@ -633,9 +634,6 @@ float CombatAIFormulas::CalcRangedGunSuppressionFireWaitTime(Actor *apActor,
 
 // @f4 0x14123fb70
 namespace f4m_14123fb70 {
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle

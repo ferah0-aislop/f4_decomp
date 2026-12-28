@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140490000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define TESFORM_HELPERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -8,6 +9,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14049b6c0
 namespace f4m_14049b6c0 {
@@ -24,31 +27,7 @@ namespace BSContainer
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 
 
-// Base of the engine's intrusively counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long refCount;
-};
-
-// A counted object that can be reached through a handle; the low 10 bits of the count are references.
-// src: PC_PDB_2019 (class name)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        long newRefCount = _InterlockedDecrement(&refCount);
-        if ((newRefCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 
 class TESBoundObject;

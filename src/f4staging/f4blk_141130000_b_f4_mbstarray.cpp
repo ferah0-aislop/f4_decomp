@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <float.h>
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14113b830
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -85,20 +86,6 @@ public:
     T* m_pObject;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long c = _InterlockedDecrement(&m_uiRefCount);
-        if ((c & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 class Actor {
 public:

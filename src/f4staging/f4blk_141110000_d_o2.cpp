@@ -6,6 +6,7 @@
 #include <new>
 #include <float.h>
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14111d4a0
 namespace f4m_14111d4a0 {
@@ -621,15 +622,6 @@ void* FUN_14111de30(Object* apArg1, Object2* __restrict apArg2, Object3* apArg3)
 
 // @f4 0x14111dea0
 namespace f4m_14111dea0 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct Actor {
   char form[0x20];
@@ -705,7 +697,7 @@ template <unsigned RequestSize> struct ProximityVisitor {
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
     return Continue;
   }
 };

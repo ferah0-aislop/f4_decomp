@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "NiRefObject.h"
 
 // @f4 0x1410fe000
 namespace f4m_1410fe000 {
@@ -1006,14 +1007,6 @@ uint64_t FUN_1410fec10(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1410fec90
 namespace f4m_1410fec90 {
-// Reference-counted object (NiRefObject): count at 0x08.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 0x08
-};
 
 // Where the target is and the object standing there.
 struct TargetLocation
@@ -1062,7 +1055,7 @@ TargetRequest* TargetRequest::FUN_1410fec90(const TargetInfo& newTarget, const R
     target.location.object = newTarget.location.object;
     NiRefObject* object = newTarget.location.object;
     if (object)
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     target.location.object = object;
     params = newParams;
     return this;

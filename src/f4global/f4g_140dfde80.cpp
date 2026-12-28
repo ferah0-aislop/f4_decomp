@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "ENUM_FORM_ID.h"
+#include "BSHandleRefObject.h"
 
 class TESAmmo : public TESForm {
 public:
@@ -279,7 +280,6 @@ public:
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {};
 
-class BSHandleRefObject : public NiRefObject {};
 
 template <class T>
 class BSTEventSink {

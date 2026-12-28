@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -531,25 +532,6 @@ namespace f4m_1428c9460 {
 // src: PC_PDB_2019 0x1428c9460 (function name, parameter name)
 // src: PDB 1.10.155 (class, member and method names, layouts)
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, DecRefCount); the decremented count in a named local; a private
-// stand-in until include/ has it
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-protected:
-    unsigned int m_uiRefCount;
-};
 
 class BSShaderAccumulator : public NiRefObject
 {
@@ -1014,24 +996,6 @@ void FUN_1428c9c20(Object* apArg1)
 
 // @f4 0x1428c9cb0
 namespace f4m_1428c9cb0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Owner of two reference-counted pointers at +0x40 and +0x48; what lies before them is not read here.

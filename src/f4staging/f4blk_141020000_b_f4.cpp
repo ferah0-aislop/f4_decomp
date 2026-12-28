@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14102b110
 namespace f4m_14102b110 {
@@ -21,20 +22,6 @@ class BSUntypedPointerHandle {
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : private Handle {};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&refCountAndHandle) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 
 class ActorValueInfo;
@@ -78,7 +65,7 @@ public:
     ~NiPointer()
     {
         if (object)
-            object->DecRefHandle();
+            object->DecRefCount();
     }
 
     T* get() const { return object; }
@@ -156,15 +143,6 @@ public:
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor
 {

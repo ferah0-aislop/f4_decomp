@@ -8,6 +8,7 @@
 #include <atomic>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406c9050
 namespace f4m_1406c9050 {
@@ -564,15 +565,6 @@ struct MemoryContext {
   ~MemoryContext() throw() { DAT_146a8c9c0 = previous; }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned refs =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(refs & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 extern const unsigned DAT_1438cce04;
 template <class T> class NiPointer {
@@ -1043,21 +1035,6 @@ extern "C" void FUN_1406c9e20(void* self, void* arg)
 // @f4 0x1406c9e80
 namespace f4m_1406c9e80 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (Actor)
 class Actor : public TESForm, public BSHandleRefObject
@@ -1285,7 +1262,7 @@ void BGSProcedureDialogueActivateExecState::SaveGame(BGSSaveFormBuffer* apSaveGa
     ActorPointer actor = LookupActor(hActorToSpeakTo);
     apSaveGameBuffer->SaveFormID(actor.m_pointer, 0);
     if (actor.m_pointer)
-        actor.m_pointer->DecRefHandle();
+        actor.m_pointer->DecRefCount();
     TopicSelection.SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->Write(bhasDialogueExecState);
     if (bhasDialogueExecState)

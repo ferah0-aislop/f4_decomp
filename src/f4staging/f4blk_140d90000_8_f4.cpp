@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d982c0
 namespace f4m_140d982c0 {
@@ -494,17 +495,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff))
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR {
 public:

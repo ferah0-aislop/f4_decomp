@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x140182210
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -30,21 +31,6 @@ public:
     void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    volatile long uiRefCount;
-};
 
 class NiNode;
 

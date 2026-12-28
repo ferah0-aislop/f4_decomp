@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400bf040
 namespace f4m_1400bf040 {
@@ -788,16 +789,6 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(QBuffer())[auiIndex]; }
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 

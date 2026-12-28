@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ea0630
 namespace f4m_140ea0630 {
@@ -258,17 +259,6 @@ struct __declspec(align(16)) NiPoint3A {
     NiPoint3A& operator=(const NiPoint3A& o) throw() { m = o.m; return *this; }
 };
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    volatile long m_refCount;
-
-    void IncRef() throw() { _InterlockedIncrement(&m_refCount); }
-    void DecRef() throw() {
-        if (((_InterlockedExchangeAdd(&m_refCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer {
@@ -303,8 +293,8 @@ public:
     char pad_c0[0xd0 - 0xc0];
     NiPoint3A kLocation;             // +0xd0
 
-    void IncRef() throw() { m_refObj.IncRef(); }
-    void DecRef() throw() { m_refObj.DecRef(); }
+    void IncRef() throw() { m_refObj.IncRefCount(); }
+    void DecRef() throw() { m_refObj.DecRefCount(); }
     bool GetMount(NiPointer<Actor>& apMount) const throw();
 };
 

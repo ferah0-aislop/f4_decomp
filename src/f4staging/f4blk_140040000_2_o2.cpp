@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140042020
 namespace f4m_140042020 {
@@ -766,24 +767,6 @@ void FUN_140042810(Table* table)
 
 // @f4 0x140042900
 namespace f4m_140042900 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A hundred reference-counted pointers at +8 and one more at +0x338; FUN_140042900 releases the single one, then the
@@ -830,24 +813,6 @@ void* FUN_140042970(char* self)
 
 // @f4 0x1400429a0
 namespace f4m_1400429a0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A hundred reference-counted pointers at +8 and one more at +0x338; FUN_1400429a0 releases the single one, then the

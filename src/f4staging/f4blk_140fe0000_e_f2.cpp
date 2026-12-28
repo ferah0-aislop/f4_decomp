@@ -8,6 +8,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fee850
 namespace f4m_140fee850 {
@@ -43,18 +44,6 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3 {
     }
 };
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long uiRefCount;
-};
 
 class TESObjectREFR {
 public:
@@ -143,7 +132,7 @@ struct SmartPtr_14000ac90 {
         TESObjectREFR* old = m_pObject;
         if (old != apNew) {
             if (apNew) {
-                _InterlockedIncrement(&apNew->handleRef.uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&apNew->handleRef.m_uiRefCount));
             }
             m_pObject = apNew;
             if (old) {

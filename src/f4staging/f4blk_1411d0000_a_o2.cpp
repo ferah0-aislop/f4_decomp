@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1411d0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "IMovementInterface.h"
@@ -76,19 +77,6 @@ KeyedNode_1411da5a0* FUN_1411da5a0(KeyedOwner_1411da5a0* owner, uint32_t key)
 
 // @f4 0x1411da5e0
 namespace f4m_1411da5e0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 
 class CombatObject : public NiRefObject {
@@ -151,26 +139,6 @@ void CombatPath::AddPathController(CombatPathController* apPathController) {
 
 // @f4 0x1411da690
 namespace f4m_1411da690 {
-// src: RTTI NiRefObject. Reference operations inferred from controller ownership.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long IncRefCount() { return _InterlockedIncrement(&refCount); }
-
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-
-private:
-    long refCount;
-};
 
 // src: PC_PDB_2019 0x1411da690. Pointer operations inferred from link replacement.
 template <class T>

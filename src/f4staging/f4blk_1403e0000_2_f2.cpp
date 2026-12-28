@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403e2d30
 namespace f4m_1403e2d30 {
@@ -46,7 +47,6 @@ public:
 };
 extern const ObjectRefHandle DAT_1438cce04;
 
-class BSHandleRefObject : public NiRefObject {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     virtual void unresolved_vfunc_74();

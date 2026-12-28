@@ -7,6 +7,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140642710
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -161,23 +162,6 @@ private:
 class HandleManager;
 class TESObjectREFR;
 
-// src: RTTI (BSHandleRefObject: the reference count of a form; the low 10 bits hold the references)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-    uint32_t QHandleEntryIndex() const { return (uint32_t)uiRefCount >> 11; }
-
-    long uiRefCount;  // 08
-};
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)

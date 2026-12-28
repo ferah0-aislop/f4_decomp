@@ -8,6 +8,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14140e8e0
 #pragma push_macro("VSLOT")
@@ -128,9 +129,6 @@ namespace BSScript
 
 
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 struct OBJ_REFR
 {

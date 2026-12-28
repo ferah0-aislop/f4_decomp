@@ -20,20 +20,6 @@ public:
   char pad1b[5];
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void DoDeleteThis() throw() { DeleteThis(); }
-
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-      DoDeleteThis();
-  }
-
-  unsigned int uiRefCount;
-};
 
 
 class Actor : public TESForm, public BSHandleRefObject {

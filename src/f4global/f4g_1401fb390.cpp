@@ -2,18 +2,8 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() {
-    unsigned remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class NiTransform {
 public:
   __declspec(align(16)) float m_Rotate[3][4];
@@ -120,7 +110,7 @@ public:
 
   void ReleaseHeld() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   ~NiPointer() { ReleaseHeld(); }
   T *operator->() const { return ptr; }
@@ -130,10 +120,10 @@ public:
     T *pold = ptr;
     if (pold != apObject) {
       if (apObject)
-        _InterlockedIncrement(&apObject->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&apObject->m_uiRefCount));
       ptr = apObject;
       if (pold)
-        pold->Release();
+        pold->DecRefCount();
     }
     return *this;
   }
@@ -160,7 +150,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+        (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
             iIndex) {
       aHandle.value = 0;
       spSmartPointerOut = 0;

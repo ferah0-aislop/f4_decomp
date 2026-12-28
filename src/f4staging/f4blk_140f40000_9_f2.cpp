@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f49510
 namespace f4m_140f49510 {
@@ -654,13 +655,6 @@ void FUN_140f49c20(MovementHandler* self, const ButtonEvent* event)
 
 // @f4 0x140f49d80
 namespace f4m_140f49d80 {
-class BSHandleRefObject : public NiRefObject {
-public:
-    void Release() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff))
-            DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char referenceState[0xe0-0x30];
@@ -670,7 +664,7 @@ template<class T> class NiPointer {
 public:
     T* ptr;
     NiPointer() : ptr(0) {}
-    ~NiPointer() { if (ptr) ptr->Release(); }
+    ~NiPointer() { if (ptr) ptr->DecRefCount(); }
     operator T*() const { return ptr; }
     T* operator->() const { return ptr; }
     void reset() {
@@ -685,7 +679,7 @@ public:
         if (old != value) {
             if (value) value->IncRefCount();
             ptr = value;
-            if (old) old->Release();
+            if (old) old->DecRefCount();
         }
     }
 };

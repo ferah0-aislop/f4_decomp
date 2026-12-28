@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c70000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
@@ -15,20 +16,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_uiRefCount;
-};
 
 class NiObjectNET : public NiObject {};
 class NiAVObject : public NiObjectNET {};
@@ -158,13 +145,6 @@ namespace f4m_141c7f570 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 
 struct Object
 {
@@ -180,7 +160,7 @@ Object* FUN_141c7f570(Object* apThis, unsigned int auiFlags)
 	apThis->pVtable = DAT_142e2cf18;
 	if (NiRefObject* p48 = apThis->p48)
 	{
-		if (_InterlockedDecrement(&p48->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p48->m_uiRefCount)) == 0)
 			p48->DeleteThis();
 	}
 	FUN_141c65250(apThis);

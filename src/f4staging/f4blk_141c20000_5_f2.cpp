@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c20000_5_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <emmintrin.h>
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c25010
 namespace f4m_141c25010 {
@@ -254,22 +256,6 @@ namespace f4m_141c25560 {
 extern const float DAT_142e1ee7c;
 extern const float DAT_142e1f30c;
 
-// src: PC_PDB_2019 (class name)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)
 

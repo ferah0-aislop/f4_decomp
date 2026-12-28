@@ -8,6 +8,7 @@
 #include <new>
 #include <type_traits>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ad91e0
 namespace f4m_140ad91e0 {
@@ -137,21 +138,6 @@ private:
     void* sinkVtable;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedExchangeAdd(&referenceCount, -1) - 1 & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    volatile long referenceCount;
-};
 
 class TESObjectREFR {
 public:

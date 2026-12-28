@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1403a0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <float.h>
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1403a7000
 namespace f4m_1403a7000 {
@@ -221,12 +223,6 @@ static inline MemoryManager *GetMemoryManager() throw() {
 class NiNode;
 class TESLandTexture;
 class hknpShape;
-class NiRefObject {
-public:
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  volatile long uiRefCount;
-};
 class BSTriShape : public NiRefObject {};
 template <class T> class NiPointer {
 public:
@@ -236,8 +232,8 @@ public:
       T *old = m_pObject;
       m_pObject = p;
       if (p)
-        _InterlockedIncrement(&p->uiRefCount);
-      if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount));
+      if (old && _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->m_uiRefCount)) == 0)
         old->DeleteThis();
     }
     return *this;

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d20000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -782,22 +783,6 @@ TempEffectCleanupQueue::~CleanupQueue()
 
 // @f4 0x140d2abf0
 namespace f4m_140d2abf0 {
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 class BSCloneReserver : public NiRefObject
 {
@@ -849,22 +834,6 @@ template class QueueWithOverflow<NiPointer<BSCloneReserver>, 64>;
 
 // @f4 0x140d2aca0
 namespace f4m_140d2aca0 {
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 class BSTempEffect : public NiRefObject
 {
@@ -916,22 +885,6 @@ template class QueueWithOverflow<NiPointer<BSTempEffect>, 2048>;
 
 // @f4 0x140d2ad00
 namespace f4m_140d2ad00 {
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 class NiAVObject : public NiRefObject
 {

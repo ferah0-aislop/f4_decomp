@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409ebba0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -85,7 +86,6 @@ public:
     void AddMod(const BGSMod::Attachment::Mod& arMod, unsigned char aucAttachIndex, unsigned char aucRank, bool abRemoveRankZero);
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 struct OBJ_REFR {
     NiPoint3 Angle;

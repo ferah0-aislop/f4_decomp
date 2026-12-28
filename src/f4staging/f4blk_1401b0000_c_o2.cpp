@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "NiRefObject.h"
 
 // @f4 0x1401bc2a0
 namespace f4m_1401bc2a0 {
@@ -416,20 +417,6 @@ namespace f4m_1401bcd80 {
 // src: RTTI (BSPortal). Constructor: base part (FUN_141cc9c70), then the portal's fields cleared, the flag at +0x54
 // set and its node pointer reset.
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() throw()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 template <class T>
 class NiPointer

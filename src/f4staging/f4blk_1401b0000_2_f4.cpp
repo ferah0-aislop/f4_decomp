@@ -30,20 +30,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return DAT_1438cc980;
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 class NiNode : public NiObject
 {

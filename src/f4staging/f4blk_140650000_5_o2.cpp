@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140650000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "NiRefObject.h"
 
 // @f4 0x140655180
 namespace f4m_140655180 {
@@ -354,22 +356,6 @@ namespace f4m_140655620 {
 // void Sky::ClearReferenceEffects() (Shared/Sky/Sky.cpp): detaches the current and the last reference effect from
 // their controllers and lets go of them.
 
-// src: modding community (NiRefObject)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;   // 08
-};
 
 // src: modding community (NiPointer<T>)
 template <class T>
@@ -714,12 +700,6 @@ void Sky::StoreCloudTextures()
 
 // @f4 0x140655860
 namespace f4m_140655860 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -729,13 +709,13 @@ template <class T>
 class NiPointer {
 public:
     NiPointer() throw() : m_pObject(0) {}
-    ~NiPointer() throw() { T* p = m_pObject; if (p && AtomicDecrement(&p->m_uiRefCount) == 0) p->DeleteThis(); }
+    ~NiPointer() throw() { T* p = m_pObject; if (p && AtomicDecrement(reinterpret_cast<long*>(&p->m_uiRefCount)) == 0) p->DeleteThis(); }
     void Clear() throw()
     {
         T* old = m_pObject;
         if (old) {
             m_pObject = 0;
-            if (AtomicDecrement(&old->m_uiRefCount) == 0) old->DeleteThis();
+            if (AtomicDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) old->DeleteThis();
         }
     }
     T* m_pObject;

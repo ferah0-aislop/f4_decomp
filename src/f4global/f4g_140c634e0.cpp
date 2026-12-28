@@ -2,14 +2,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() throw() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
+#include "BSHandleRefObject.h"
 
 class MagicTarget;
 class Actor;
@@ -46,7 +39,7 @@ public:
   }
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
@@ -55,7 +48,7 @@ public:
         _InterlockedIncrement(reinterpret_cast<long *>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };

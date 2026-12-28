@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e30000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "BSSimpleList.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x140e34070
 namespace f4m_140e34070 {
@@ -235,12 +237,6 @@ void BSTArray<f4m_140e34200::ObjectstoAcquire, f4m_140e34200::BSScrapArrayAlloca
 
 // @f4 0x140e34290
 namespace f4m_140e34290 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-    long refCount;
-};
 
 class TBO_InstanceData {
 public:
@@ -273,7 +269,7 @@ public:
 
     ~EquippedItem() throw() {
         EquippedItemData* old = data;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0)
             old->DeleteThis();
     }
 };

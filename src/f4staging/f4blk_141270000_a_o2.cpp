@@ -762,27 +762,6 @@ uint32_t FUN_14127ac80(char* p0)
 
 // @f4 0x14127aca0
 namespace f4m_14127aca0 {
-// src: RTTI and modding community
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        const long remaining = _InterlockedDecrement(&m_uiRefCount);
-        if (!remaining)
-            DeleteThis();
-    }
-
-private:
-    long m_uiRefCount;
-};
 
 // src: RTTI and modding community
 class NiObjectNET : public NiObject {};

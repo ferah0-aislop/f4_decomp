@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141dc0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "BSScrapArray.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141dc8070
 namespace f4m_141dc8070 {
@@ -380,23 +382,6 @@ protected:
     unsigned int uiAllocSize;
 };
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1, DecRefCount); the decremented count in a named local
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-
-protected:
-    unsigned int m_uiRefCount;
-};
 
 // src: PDB 1.10.155 (the first base's size, 0x10; its members are not used here)
 class hknpCharacterProxyListener

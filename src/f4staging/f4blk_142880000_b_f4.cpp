@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142880000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14288b290
 namespace f4m_14288b290 {
@@ -119,19 +121,6 @@ public:
     float r, g, b, a;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (!_InterlockedDecrement(&m_lRefCount))
-            DeleteThis();
-    }
-
-    volatile long m_lRefCount;  // 08
-};
 
 
 class NiAVObject : public NiRefObject {

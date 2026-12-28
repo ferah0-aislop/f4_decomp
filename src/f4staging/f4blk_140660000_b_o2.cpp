@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140660000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <vector>
 #include <string.h>
@@ -13,6 +14,7 @@
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14066b020
 namespace f4m_14066b020 {
@@ -719,18 +721,6 @@ struct FffTriFileDataS {
     BSTArray<NiPoint3> Morphs;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject() throw();
-    virtual void DeleteThis() throw();
-    long m_uiRefCount;
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() throw() {
-        unsigned int uiCount = _InterlockedDecrement(&m_uiRefCount);
-        if (uiCount == 0)
-            DeleteThis();
-    }
-};
 
 
 class BSFaceGenMorphData : public NiRefObject {

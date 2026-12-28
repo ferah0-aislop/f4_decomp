@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f4a130
 namespace f4m_140f4a130 {
@@ -248,24 +249,6 @@ struct ActivateHandler
     bool CanActivateRegisteredPress(const PlayerCharacter& player) const;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle

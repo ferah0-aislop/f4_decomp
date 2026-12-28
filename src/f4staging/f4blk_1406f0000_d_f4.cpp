@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406fdd00
 namespace f4m_1406fdd00 {
@@ -74,17 +75,6 @@ struct RefOps {
   void (*referenceOperations[0x5e])();
   bool (*IsDead)(const TESObjectREFR *, bool);
 };
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void DecRefCount() {
-    long count = _InterlockedDecrement(&refCount);
-    if ((count & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 class TESObjectREFR {
 public:
   RefOps *ops;
@@ -106,7 +96,7 @@ public:
   void SetDialogueItemTarget(RefHandle target) { hDialogueItemTarget = target; }
   ActorHandle FUN_140d89690();
   ActorHandle GetHandle() {
-    if (!(handleRef.refCount & 0x3ff))
+    if (!(handleRef.m_uiRefCount & 0x3ff))
       return ActorHandle();
     return FUN_1400229c0(this);
   }

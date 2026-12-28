@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <float.h>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406ef2c0
 namespace f4m_1406ef2c0 {
@@ -14,14 +15,6 @@ class Actor;
 class TESObjectREFR;
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   template <class Handle> explicit NiPointer(const Handle &h) throw();
@@ -411,19 +404,6 @@ struct NiPoint3 {
     return (*this - rhs).SquaredLength();
   }
 };
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  long refCount;
-
-  void Delete() throw() { DeleteThis(); }
-  void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-      Delete();
-  }
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -488,7 +468,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
               index) {
         aHandle.handle = 0;
         spSmartPointerOut.Set(0);
@@ -509,7 +489,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
               index) {
         spSmartPointerOut.Set(0);
       }

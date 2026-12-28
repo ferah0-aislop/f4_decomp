@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410b72a0
 namespace f4m_1410b72a0 {
@@ -98,9 +99,6 @@ public:
     unsigned char cNotifying;                                                        // +50
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -644,9 +642,6 @@ public:
     unsigned char cNotifying;                                                        // +50
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class IAnimationGraphManagerHolder
 {

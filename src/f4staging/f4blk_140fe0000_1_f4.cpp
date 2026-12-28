@@ -11,6 +11,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fe10d0
 #pragma push_macro("VPAD8")
@@ -23,17 +24,6 @@ extern unsigned DAT_1438cce00;
 extern void FUN_141b0f450(char*, unsigned*) throw();
 extern void* FUN_141b0efd0(MemoryManager*, unsigned __int64, unsigned, bool) throw();
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    volatile long refCount;
-    void IncRef() throw() { _InterlockedIncrement(&refCount); }
-    void DecRef() throw() {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T>
 class NiPointer {
@@ -42,24 +32,24 @@ public:
     NiPointer() throw() : ptr(0) {}
     NiPointer(T* p) throw() : ptr(p) {
         if (ptr)
-            ptr->IncRef();
+            ptr->IncRefCount();
     }
     NiPointer(const NiPointer& o) throw() : ptr(o.ptr) {
         if (ptr)
-            ptr->IncRef();
+            ptr->IncRefCount();
     }
     ~NiPointer() throw() {
         if (ptr)
-            ptr->DecRef();
+            ptr->DecRefCount();
     }
     NiPointer& operator=(T* p) throw() {
         if (ptr != p) {
             T* old = ptr;
             if (p)
-                p->IncRef();
+                p->IncRefCount();
             ptr = p;
             if (old)
-                old->DecRef();
+                old->DecRefCount();
         }
         return *this;
     }
@@ -304,7 +294,7 @@ void VATS::ProcessAttack(bool abForceVATS, TESObjectREFR* apTarget)
                         sppickRef = spviewPickRef->AsActor();
                         viewPick = sppickRef != 0;
                         // The successful lookup owns a reference until the picked actor is retained.
-                        spviewPickRef->DecRef();
+                        spviewPickRef->DecRefCount();
                     }
                     if (!sppickRef) {
                         TESAmmo* ammo = FUN_140db4ea0(DAT_145aa4388, DAT_1458e2998);
@@ -367,23 +357,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

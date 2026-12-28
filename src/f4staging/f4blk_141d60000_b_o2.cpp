@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include <stddef.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141d6b070
 namespace f4m_141d6b070 {
@@ -372,24 +373,6 @@ void FUN_141d6b590()
 
 // @f4 0x141d6b5a0
 namespace f4m_141d6b5a0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // Two reference-counted pointers and a value at +0x18; FUN_141d6b5a0 clears the value, then releases the pointers,
 // the second first.

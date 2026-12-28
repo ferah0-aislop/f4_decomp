@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403250f0
 namespace f4m_1403250f0 {
@@ -789,9 +790,6 @@ public:
     bool bNotifying;                                    // +50 guess
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class IAnimationGraphManagerHolder
 {

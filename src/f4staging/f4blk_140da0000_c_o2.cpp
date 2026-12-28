@@ -374,15 +374,6 @@ bool Actor::IsTargetInAggroRadius(Actor* target, ACTOR_AGGRO_RADIUS radius) {
 
 // @f4 0x140dacb70
 namespace f4m_140dacb70 {
-struct BSHandleRefObject {
-    virtual void vf0() throw();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-    __forceinline void DecRefCount() throw() {
-        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 struct TESObjectREFR {
     char pad0[0x20];

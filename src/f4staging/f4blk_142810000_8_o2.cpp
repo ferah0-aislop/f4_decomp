@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142810000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x142818210
 namespace f4m_142818210 {
@@ -64,15 +66,6 @@ namespace f4m_142818560 {
 
 class NiTexture;
 
-// Reference-counted engine base; the deleting destructor sits at vtable slot +8.
-class NiRefObject
-{
-public:
-    virtual void DestroyObject();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;  // +0x08
-};
 
 class NiTexture : public NiRefObject
 {

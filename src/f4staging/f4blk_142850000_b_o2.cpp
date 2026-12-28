@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142850000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -523,22 +524,6 @@ struct NiRTTI {
 extern const NiRTTI DAT_145c09018;
 extern const NiRTTI DAT_145c0a478;
 
-class NiRefObject { // src: RTTI
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis(); // src: reasoned name from the reference release
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount() {
-        const unsigned int count = static_cast<unsigned int>(_InterlockedDecrement(&m_uiRefCount));
-        if (count == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long m_uiRefCount; // src: reasoned name from the atomic reference count
-};
 
 template <class T>
 class NiPointer { // src: PC_PDB_2019, BSLight::spLight

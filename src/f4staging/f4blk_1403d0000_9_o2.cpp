@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "NiRefObject.h"
 
 // @f4 0x1403d9020
 namespace f4m_1403d9020 {
@@ -697,22 +698,6 @@ void PopEntry(EntryList* self, bool trim)
 
 // @f4 0x1403d99e0
 namespace f4m_1403d99e0 {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue;
 void FUN_1403dd110(SmartPointerQueue* a_queue, bool a_flag);

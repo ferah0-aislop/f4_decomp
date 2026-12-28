@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1402122e0
 namespace f4m_1402122e0 {
@@ -72,21 +73,6 @@ public:
 
 extern TESDataHandler* DAT_1458cf080;   // TESDataHandler::pinstanceS
 
-// src: PC_PDB_2019 (NiRefObject / BSHandleRefObject)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    unsigned int uiRefCount;
-};
 
 class IKeywordFormBase
 {

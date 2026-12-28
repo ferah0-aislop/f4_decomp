@@ -10,6 +10,8 @@
 #include <new>
 #include <float.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14088c000
 namespace f4m_14088c000 {
@@ -229,20 +231,13 @@ void FUN_14088c2c0()
 
 // @f4 0x14088c2f0
 namespace f4m_14088c2f0 {
-// src: modding community (NiRefObject: reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 08
-};
 
 // src: reasoned name (one instance of a smart-pointer helper template). Takes a reference to the object, if any,
 // and returns it; the first argument is unused.
 NiRefObject* FUN_14088c2f0(void* unused, NiRefObject* object)
 {
     if (object) {
-        _InterlockedIncrement(&object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
     }
     return object;
 }
@@ -319,21 +314,6 @@ void* FUN_14088c390(ArrayAllocator*, uint32_t count)
 
 // @f4 0x14088c460
 namespace f4m_14088c460 {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long uiRefCount;  // 08
-};
 
 class Actor : public TESForm, public BSHandleRefObject
 {

@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406ec000
 namespace f4m_1406ec000 {
@@ -38,21 +39,6 @@ public:
     uint64_t unk18;
 };
 
-// The counted part of an object that handles can refer to; the low ten bits of the count are the holders.
-class BSHandleRefObject {
-public:
-    virtual void Unk00() throw();
-    virtual void DeleteThis() throw();
-
-    void DecRef() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 // src: RTTI
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -135,7 +121,7 @@ void BGSProcedurePatrol::FUN_1406ec220(ProcedureData* data, ProcedureResult* res
         if (FUN_14040ee40(reference) && reference->IsDisabled()) {
             result->usable = false;
         }
-        reference->DecRef();
+        reference->DecRefCount();
     }
 }
 }   // namespace f4m_1406ec220
@@ -152,14 +138,6 @@ public:
 class TESFurniture : public TESForm {
 public:
   bool CanSleepOn();
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() {
-    long count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -187,7 +165,7 @@ public:
   explicit NiPointer(const RefHandle &handle);
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void reset() {
     if (ptr) {
@@ -205,7 +183,7 @@ public:
         apObject->IncRefCount();
       ptr = apObject;
       if (pold)
-        pold->Release();
+        pold->DecRefCount();
     }
     return *this;
   }

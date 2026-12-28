@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cd0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -1314,12 +1315,6 @@ void FUN_141b10fd0(BSTArrayHeapAllocator* allocator);
 void FUN_141b10d00(BSTArrayBase* base);
 bool FUN_141b10d50(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-
-    volatile long m_uiRefCount;  // 08
-};
 
 class NiAVObject;
 class NiNode;
@@ -1333,7 +1328,7 @@ public:
     NiPointer(T* object) : m_pObject(object)
     {
         if (m_pObject) {
-            _InterlockedIncrement(&m_pObject->m_uiRefCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&m_pObject->m_uiRefCount));
         }
     }
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTEventSink.h"
@@ -11,6 +12,8 @@
 #include <memory>
 #include <stdlib.h>
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140bede90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -260,27 +263,7 @@ public:
     uint64_t uiList[5];    // 0x20
 };
 
-// Counts references in the low bits of a word it shares with the handle index.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long iRefCount;    // 0x08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
-    unsigned int GetHandleIndex() const { return static_cast<unsigned int>(iRefCount) >> 11; }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -435,7 +418,7 @@ public:
             const HandleEntry& rEntry = DAT_1438cd030[uiIndex];
             arspObject = static_cast<T*>(rEntry.pObject);
             if (!(rEntry.uiBits & HandleEntry::IN_USE) || (rEntry.uiBits & HandleEntry::AGE_MASK) != uiAge
-                || arspObject.m_pObject->GetHandleIndex() != uiIndex)
+                || arspObject.m_pObject->QHandleEntryIndex() != uiIndex)
             {
                 arHandle.uiBits = 0;
                 arspObject = 0;

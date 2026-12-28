@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406606a0
 namespace f4m_1406606a0 {
@@ -208,14 +209,6 @@ class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    long m_uiRefCount;                  // 08
-};
 
 // src: PC_PDB_2019 (BSTEventSink<T>)
 template <class T>

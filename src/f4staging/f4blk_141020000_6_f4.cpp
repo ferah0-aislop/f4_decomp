@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410260c0
 namespace f4m_1410260c0 {
@@ -22,20 +23,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&refCountAndHandle) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
@@ -52,7 +39,7 @@ public:
     ~NiPointer()
     {
         if (object)
-            object->DecRefHandle();
+            object->DecRefCount();
     }
 
     T* get() const { return object; }
@@ -335,20 +322,6 @@ class BSUntypedPointerHandle {
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : private Handle {};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&refCountAndHandle) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCountAndHandle;
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
@@ -366,7 +339,7 @@ public:
     ~NiPointer()
     {
         if (object)
-            object->DecRefHandle();
+            object->DecRefCount();
     }
 
     T* get() const { return object; }

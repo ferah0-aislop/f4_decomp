@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406d8430
 namespace f4m_1406d8430 {
@@ -109,17 +110,6 @@ public:
   unsigned char formType;
   bool IsDisabled() const { return (formFlags >> 11) & 1; }
 };
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  unsigned int uiRefCount;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 template <class T> class NiPointer {
@@ -172,7 +162,7 @@ public:
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = DAT_1438cd030[iIndex];
     bool bValid = false;
     if ((rEntry.iHandleEntryBits & 0x4000000) && (aHandle.iBits & 0x3e00000) == (rEntry.iHandleEntryBits & 0x3e00000))
-      bValid = (rEntry.spPointer.m_pObject->uiRefCount >> 11) == iIndex;
+      bValid = (rEntry.spPointer.m_pObject->m_uiRefCount >> 11) == iIndex;
     return bValid;
   }
 };
@@ -185,7 +175,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
@@ -304,20 +294,6 @@ public:
     uint32_t uiPrevious;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long iRefCount;
-};
 
 
 class BSIntrusiveRefCounted

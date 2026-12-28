@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1411c0000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "NiRefObject.h"
 
 // @f4 0x1411c0d30
 namespace f4m_1411c0d30 {
@@ -23,28 +25,6 @@ namespace f4m_1411c0d30 {
 // timer armed the behaviour ends when the wait timer is up, and arms the attack timer once the last
 // attack is no older than the wait.
 
-// gamebryo/corelibs/nimain/nirefobject.h
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    // src: PC_PDB_2019 0x1400118f0
-    __forceinline void DecRefCount()
-    {
-        if (static_cast<unsigned int>(
-                _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount))) == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;
-};
 
 // The reference counted object behind a pointer handle: the low bits of the count are the count,
 // the rest belongs to the handle manager.

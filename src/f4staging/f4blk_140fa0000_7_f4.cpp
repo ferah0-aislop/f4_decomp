@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fa7a20
 namespace f4m_140fa7a20 {
@@ -34,17 +35,6 @@ public:
     FormType formType;
 };
 
-// src: RTTI (base class), modding community (packed handle reference count)
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1) & 0x3ff)
-            return;
-
-        DeleteThis();
-    }
-};
 
 // src: RTTI (primary form and handle bases), PC_PDB_2019 (Get3D)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

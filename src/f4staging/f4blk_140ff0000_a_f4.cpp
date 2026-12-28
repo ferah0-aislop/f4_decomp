@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ffa4a0
 namespace f4m_140ffa4a0 {
@@ -157,12 +158,6 @@ public:
 
 class TESFile;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t refCount;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;

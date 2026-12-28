@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1412e7730
 namespace f4m_1412e7730 {
@@ -14,17 +15,6 @@ public:
 
 class TESObjectREFR;
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-
-    void DecRef() {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 struct TESForm {
     uint8_t pad0[0x14];
@@ -38,7 +28,7 @@ struct SmartPtr_14000ac90 {
     SmartPtr_14000ac90() : ptr(nullptr) {}
     ~SmartPtr_14000ac90() {
         if (ptr) {
-            ptr->refObj.DecRef();
+            ptr->refObj.DecRefCount();
         }
     }
 };

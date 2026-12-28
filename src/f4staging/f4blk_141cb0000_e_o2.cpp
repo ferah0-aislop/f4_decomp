@@ -7,6 +7,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141cbe190
 namespace f4m_141cbe190 {
@@ -125,18 +126,13 @@ void* FUN_141cbe2d0(void* apArg1, int apArg2)
 
 // @f4 0x141cbe330
 namespace f4m_141cbe330 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    volatile long refCount;
-};
 
 struct NiPointer {
     __forceinline NiPointer(const NiPointer& other) {
         object = other.object;
         NiRefObject* value = other.object;
         if (value) {
-            _InterlockedIncrement(&value->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&value->m_uiRefCount));
         }
         object = value;
     }
@@ -712,24 +708,6 @@ void Table_141cbe9f0::FUN_141cbe9f0(void* const& a_key, void* a_value)
 
 // @f4 0x141cbea50
 namespace f4m_141cbea50 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A BSTArray of counted pointers.
@@ -753,24 +731,6 @@ void PointerArray_141cbea50::FUN_141cbea50(uint32_t a_index, uint32_t a_count)
 
 // @f4 0x141cbeaf0
 namespace f4m_141cbeaf0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A BSTArray of counted pointers.

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140df8010
 namespace f4m_140df8010 {
@@ -196,8 +197,6 @@ public:
     virtual void RestoreActorValue(const ActorValueInfo&, float);
 };
 
-class BSHandleRefObject : public NiRefObject
-{};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;

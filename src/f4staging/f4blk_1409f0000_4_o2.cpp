@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "NiRefObject.h"
 
 // @f4 0x1409f4020
 namespace f4m_1409f4020 {
@@ -727,22 +728,6 @@ void BSTObjectArena<BSTTupleBGSMod_Attachment_ModUcharItem, BSTObjectArenaScrapA
 
 // @f4 0x1409f49b0
 namespace f4m_1409f49b0 {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue_1409f49b0;
 void FUN_1409f6610(SmartPointerQueue_1409f49b0* a_queue, bool a_flag);
@@ -779,22 +764,6 @@ void SmartPointerQueue_1409f49b0::FUN_1409f49b0(bool a_flag)
 
 // @f4 0x1409f4a10
 namespace f4m_1409f4a10 {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue_1409f4a10;
 void FUN_1409f6690(SmartPointerQueue_1409f4a10* a_queue, bool a_flag);

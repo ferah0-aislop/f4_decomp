@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "NiRefObject.h"
 
 // @f4 0x1424ca620
 namespace f4m_1424ca620 {
@@ -235,13 +236,6 @@ Message_1424cad30* FUN_1424cad30(Message_1424cad30* self, const Object_1424cad30
 
 // @f4 0x1424cadd0
 namespace f4m_1424cadd0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 08
-};
 
 struct ObjectPointer
 {
@@ -278,7 +272,7 @@ PlacedRecord* PlacedRecord::FUN_1424cadd0(const RecordBase& base, const ObjectPo
     FUN_142488de0(this, base);
     object.object = source.object;
     if (source.object)
-        _InterlockedIncrement(&source.object->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&source.object->m_uiRefCount));
     position.x = point.x;
     position.y = point.y;
     position.z = point.z;

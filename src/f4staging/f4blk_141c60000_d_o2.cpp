@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -162,26 +163,6 @@ void FUN_141c6d240(NiPSysColliderManager* self, NiStream* stream)
 
 // @f4 0x141c6d270
 namespace f4m_141c6d270 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct LoadSource;
@@ -662,13 +643,6 @@ void FUN_141c6d730(void)
 
 // @f4 0x141c6d780
 namespace f4m_141c6d780 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	char pad00[0x30];
@@ -680,7 +654,7 @@ void FUN_141c6d780(Object* apThis)
 {
 	if (NiRefObject* p30 = apThis->p30)
 	{
-		if (_InterlockedDecrement(&p30->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p30->m_uiRefCount)) == 0)
 			p30->DeleteThis();
 	}
 	FUN_141c65250(apThis);
@@ -1609,13 +1583,6 @@ void FUN_141c6df60(void)
 
 // @f4 0x141c6df80
 namespace f4m_141c6df80 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	char pad00[0x30];
@@ -1627,7 +1594,7 @@ void FUN_141c6df80(Object* apThis)
 {
 	if (NiRefObject* p30 = apThis->p30)
 	{
-		if (_InterlockedDecrement(&p30->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p30->m_uiRefCount)) == 0)
 			p30->DeleteThis();
 	}
 	FUN_141c65250(apThis);
@@ -1639,13 +1606,6 @@ namespace f4m_141c6dfb0 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 
 struct Object
 {
@@ -1658,7 +1618,7 @@ Object* FUN_141c6dfb0(Object* apThis, unsigned int auiFlags)
 {
 	if (NiRefObject* p30 = apThis->p30)
 	{
-		if (_InterlockedDecrement(&p30->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p30->m_uiRefCount)) == 0)
 			p30->DeleteThis();
 	}
 	FUN_141c65250(apThis);

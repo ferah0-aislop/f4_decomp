@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140018010
 namespace f4m_140018010 {
@@ -666,16 +667,6 @@ extern void DAT_142b51850();
 
 unsigned char* InitializeFields8And10And19And0(unsigned char* manager);
 
-// src: modding community (handle reference count and mask)
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        const long count = _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1;
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: reasoned from the actor handle and immediate movement event source
 class Actor {
@@ -913,20 +904,6 @@ public:
     bool CheckRangeWaypointIdleTimer() const;
 };
 
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class Actor
 {

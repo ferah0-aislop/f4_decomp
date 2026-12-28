@@ -14,27 +14,10 @@
 #include "BSTSingletonSDM.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14285f090
 namespace f4m_14285f090 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // An entry handed to the owner: a reference-counted pointer at +0x10.
@@ -436,22 +419,6 @@ void FUN_14285f340(void* storage, uint32_t first, uint32_t count)
 
 // @f4 0x14285f5a0
 namespace f4m_14285f5a0 {
-// Ref-counted object; the release path is the engine's
-// DecRefCount(): atomic decrement, DeleteThis() at zero.
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-
-    void DecRefCount()
-    {
-        long refCount = _InterlockedDecrement(&m_uiRefCount);
-        if (refCount == 0)
-            DeleteThis();
-    }
-};
 
 struct NiTListItem
 {

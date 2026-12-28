@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14070a680
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,17 +20,6 @@ namespace f4m_14070a680 {
 class Actor;
 class TESObjectREFR;
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  long refCount;
-  void IncRefCount() { _InterlockedIncrement(&refCount); }
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
   unsigned value;
@@ -102,7 +92,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.ptr->refCount >> 11) != iIndex) {
+        ((unsigned)spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex) {
       spSmartPointerOut = 0;
       aHandle.value = DAT_1438cce04.value;
     }

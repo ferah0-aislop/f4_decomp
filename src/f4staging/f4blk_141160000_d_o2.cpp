@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14116d020
 namespace f4m_14116d020 {
@@ -35,26 +36,6 @@ void FUN_14116d020(TargetObject* self, void* param_rdx) {
 
 // @f4 0x14116d060
 namespace f4m_14116d060 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct LoadSource;
@@ -144,26 +125,6 @@ void FUN_14116d3c0(CombatBehaviorFaceAngle* aThis, BGSSaveGameBuffer* apSaveGame
 
 // @f4 0x14116d430
 namespace f4m_14116d430 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	void IncRefCount() { _InterlockedIncrement(&m_refCount); }
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 struct LoadSource;

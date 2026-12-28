@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -703,22 +704,6 @@ void BGSMaterialObject::UpdatePropertiesFromModel()
 
 // @f4 0x1404b1f30
 namespace f4m_1404b1f30 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount()
-    {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (!count)
-            DeleteThis();
-        return count;
-    }
-
-    long m_uiRefCount;
-};
 
 class NiProperty : public NiRefObject {};
 

@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x1406a5410
 namespace f4m_1406a5410 {
@@ -38,22 +40,6 @@ inline MemoryManager& MemoryManager::Instance()
 // src: PC_PDB_2019
 
 
-// src: PC_PDB_2019
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 
 // src: PC_PDB_2019
@@ -162,13 +148,6 @@ extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
 
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;  // 08
-};
 
 class BGSAttackData : public NiRefObject {
 };
@@ -180,7 +159,7 @@ public:
     {
         T* object = m_pObject;
         if (object) {
-            long count = _InterlockedDecrement(&object->m_uiRefCount);
+            long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
             if (count == 0) {
                 object->DeleteThis();
             }

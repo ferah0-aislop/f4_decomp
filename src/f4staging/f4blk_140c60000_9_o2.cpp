@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c69010
 namespace f4m_140c69010 {
@@ -724,24 +725,6 @@ namespace f4m_140c69b80 {
 // src: PC_PDB_2019 0x140c69b80
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-// Base of every object a pointer handle can hold: a vtable, then the reference count.  The low ten
-// bits of the count hold the number of handle references, the owning handle's index sits above bit 11.
-class BSHandleRefObject
-{
-public:
-	virtual void Unk_00();
-	virtual void DeleteThis() throw();
-
-	void IncRef() { _InterlockedIncrement(&m_uiRefCount); }
-	void DecRef() throw()
-	{
-		if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-			DeleteThis();
-	}
-	uint32_t GetHandleIndex() const { return static_cast<uint32_t>(m_uiRefCount) >> 11; }
-
-	volatile long m_uiRefCount;	// 0x08
-};
 
 
 // A reference keeps its handle-counted part at 0x20.
@@ -757,7 +740,7 @@ public:
 	~NiPointer()
 	{
 		if (m_pObject)
-			m_pObject->DecRef();
+			m_pObject->DecRefCount();
 	}
 
 	NiPointer& operator=(T* apObject)
@@ -765,11 +748,11 @@ public:
 		if (m_pObject != apObject)
 		{
 			if (apObject)
-				apObject->IncRef();
+				apObject->IncRefCount();
 			T* pOld = m_pObject;
 			m_pObject = apObject;
 			if (pOld)
-				pOld->DecRef();
+				pOld->DecRefCount();
 		}
 		return *this;
 	}
@@ -781,10 +764,10 @@ public:
 		if (pOld != apObject)
 		{
 			if (apObject)
-				apObject->IncRef();
+				apObject->IncRefCount();
 			m_pObject = apObject;
 			if (pOld)
-				pOld->DecRef();
+				pOld->DecRefCount();
 		}
 	}
 
@@ -842,7 +825,7 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 		spSmartPointerOut.Set(pEntry->pObject ? static_cast<TESObjectREFR*>(pEntry->pObject) : 0);
 		if ((pEntry->uiHandle & 0x4000000) == 0
 			|| (pEntry->uiHandle & 0x3e00000) != uiAge
-			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->GetHandleIndex() != uiIndex)
+			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->QHandleEntryIndex() != uiIndex)
 		{
 			aHandle.uiHandle = 0;
 			spSmartPointerOut = 0;

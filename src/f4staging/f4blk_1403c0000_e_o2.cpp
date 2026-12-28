@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403ce0d0
 namespace f4m_1403ce0d0 {
@@ -506,24 +507,6 @@ struct NiAVObject
     virtual void DeleteThis();
 };
 
-// BSHandleRefObject : NiRefObject  // src: CommonLibF4
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject(); // 0x00
-    virtual void DeleteThis();    // 0x08
-    unsigned int m_uiRefCount;    // 0x08
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // TESObjectREFR  // src: PDB 1.10.155
 struct TESObjectREFR

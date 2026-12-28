@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14108d250
 namespace f4m_14108d250 {
@@ -42,22 +43,6 @@ public:
 
 class HandleManager;
 
-// src: modding community
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    long refCount;
-};
 
 // src: reasoned name for the primary base preceding the handle reference base
 class TESForm {

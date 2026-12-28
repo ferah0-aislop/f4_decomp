@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e77520
 namespace f4m_140e77520 {
@@ -369,17 +370,6 @@ class Actor;
 class TESObjectREFR;
 
 extern unsigned DAT_1438cce04;
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void Delete() throw() { DeleteThis(); }
-  void DecRefCount() throw() {
-    if (((unsigned)_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-      Delete();
-  }
-  long uiRefCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -440,7 +430,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(HandleType &aH
     HandleEntry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;

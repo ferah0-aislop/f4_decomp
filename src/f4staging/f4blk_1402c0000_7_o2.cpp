@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1402c7000
 namespace f4m_1402c7000 {
@@ -258,13 +259,6 @@ class TESQuest {
 public:
   ObjectHandle GetAliasedRef(unsigned) const throw();
 };
-class BSHandleRefObject : public NiRefObject {
-public:
-    void release() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 1023))
-            DeleteThis();
-    }
-};
 struct RefMethods {
     void* preceding[192];
     bool (*IsDead)(TESObjectREFR*, bool);
@@ -294,12 +288,12 @@ public:
         value->IncRefCount();
       ptr = value;
       if (old)
-        old->release();
+        old->DecRefCount();
     }
   }
   ~NiPointer() throw() {
     if (ptr)
-      ptr->release();
+      ptr->DecRefCount();
   }
 };
 

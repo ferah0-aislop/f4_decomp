@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140430510
 namespace f4m_140430510 {
@@ -362,11 +363,6 @@ public:
 
 extern BSFixedString DAT_1458d5030, DAT_1458d5250, DAT_1458d52a0, DAT_1458d53d8;
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  long refs;
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,

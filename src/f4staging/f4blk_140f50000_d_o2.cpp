@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140f50000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "intrin.h"
+#include "NiRefObject.h"
 
 // @f4 0x140f5d120
 namespace f4m_140f5d120 {
@@ -327,14 +329,6 @@ inline void* GameHeapAllocate(size_t size)
     return FUN_141b0efd0(&DAT_1438cc980, size, 0, false);
 }
 
-// Reference-counted engine object (NiRefObject: count at 0x08, slot 1 deletes it).
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 0x08
-};
 
 // Optional sub-record (0x58 bytes, game heap).
 struct SubRecord : NiRefObject
@@ -357,9 +351,9 @@ struct NiPointer
         if (oldObject != newObject)
         {
             if (newObject)
-                _InterlockedIncrement(&newObject->refCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&newObject->m_uiRefCount));
             object = newObject;
-            if (oldObject && !_InterlockedDecrement(&oldObject->refCount))
+            if (oldObject && !_InterlockedDecrement(reinterpret_cast<long*>(&oldObject->m_uiRefCount)))
                 oldObject->DeleteThis();
         }
         return *this;

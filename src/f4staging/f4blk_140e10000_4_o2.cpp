@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
@@ -10,6 +11,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e14010
 namespace f4m_140e14010 {
@@ -276,12 +278,6 @@ public:
 template<class T, class H> class BSPointerHandle : public H {};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > ObjectRefHandle;
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff)) DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     ObjectRefHandle GetHandle();
@@ -1071,18 +1067,10 @@ public:
 
 class SpellItem : public TESForm {};
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-protected:
-    long refCount;
-};
 
 class BSHandleRefObject : public NiRefObject {
 public:
-    unsigned int GetRefCount() const { return refCount & 0x3ff; }
+    unsigned int GetRefCount() const { return m_uiRefCount & 0x3ff; }
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};

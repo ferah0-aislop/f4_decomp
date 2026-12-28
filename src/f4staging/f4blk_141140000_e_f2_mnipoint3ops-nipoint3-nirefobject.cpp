@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14114ebf0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -47,14 +48,6 @@ public:
   T *operator->() const { return m_pObject; }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:
   NiPoint3A(const NiPoint3 &pt) {

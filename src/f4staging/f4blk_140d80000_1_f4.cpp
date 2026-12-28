@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d81060
 namespace f4m_140d81060 {
@@ -1853,20 +1854,6 @@ public:
     char pad1b[5];
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
 
 class BSTEventSinkActiveGraph { public: virtual ~BSTEventSinkActiveGraph(); };
 class BSTEventSinkAnimationGraph { public: virtual ~BSTEventSinkAnimationGraph(); };

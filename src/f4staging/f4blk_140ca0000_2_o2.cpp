@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ca2190
 namespace f4m_140ca2190 {
@@ -613,18 +614,6 @@ struct BSPointerHandle  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<
     unsigned int uiHandle;
 };
 
-struct BSHandleRefObject  // src: PDB 1.10.155
-{
-    virtual void slot0();
-    virtual void DeleteThis();  // src: PDB 1.10.155
-    unsigned int m_uiRefCount;  // src: PDB 1.10.155
-
-    void DecRefHandle()  // src: F4SE
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 struct TESObjectREFR  // src: PDB 1.10.155
 {
@@ -721,7 +710,7 @@ void MenuTopicManager::ClearData()
     fButtonShowTimer = 0.0f;
 
     if (pSpeaker != nullptr)
-        pSpeaker->refObject.DecRefHandle();
+        pSpeaker->refObject.DecRefCount();
 
     DAT_146a8c9c0 = scope.iSaved;
 }
@@ -730,15 +719,6 @@ void MenuTopicManager::ClearData()
 // @f4 0x140ca29a0
 namespace f4m_140ca29a0 {
 extern const unsigned DAT_1438cce04;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class BGSScene {
 public:
   char sceneData[0xb8];

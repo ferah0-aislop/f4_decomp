@@ -12,6 +12,7 @@
 #include <float.h>
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140107450
 namespace f4m_140107450 {
@@ -35,13 +36,6 @@ public:
 static inline float SqrXYLength(const NiPoint3& point) {
     return point.x * point.x + point.y * point.y;
 }
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -154,13 +148,6 @@ static inline float SqrXYLength(const NiPoint3& point) {
     return point.x * point.x + point.y * point.y;
 }
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -282,19 +269,6 @@ static inline float SqrXYLength(const NiPoint3& point) {
 
 }
 
-class BSHandleRefObject : public NiRefObject {
-
-public:
-
-    void DecRefCount() {
-
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-
-            DeleteThis();
-
-    }
-
-};
 
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
@@ -485,19 +459,6 @@ static inline float SqrXYLength(const NiPoint3& point) {
 
 }
 
-class BSHandleRefObject : public NiRefObject {
-
-public:
-
-    void DecRefCount() {
-
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-
-            DeleteThis();
-
-    }
-
-};
 
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
@@ -688,19 +649,6 @@ static inline float SqrXYLength(const NiPoint3& point) {
 
 }
 
-class BSHandleRefObject : public NiRefObject {
-
-public:
-
-    void DecRefCount() {
-
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-
-            DeleteThis();
-
-    }
-
-};
 
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 

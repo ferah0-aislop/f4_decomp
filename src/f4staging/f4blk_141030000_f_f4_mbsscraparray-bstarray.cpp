@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14103f210
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -25,22 +26,6 @@ class CombatController;
 class CombatInventory;
 class HandleManager;
 
-// src: PDB 1.10.155 (class BSHandleRefObject with its base NiRefObject written flat: the virtual functions, the reference count and its increment and decrement)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 // ours: a placeholder for the form header, its size and virtual table only, so the handle-reference base sits at the game's offset in the actor stand-in
 class TESFormBase {

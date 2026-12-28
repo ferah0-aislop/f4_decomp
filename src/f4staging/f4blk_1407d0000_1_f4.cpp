@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1407d0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -7,6 +8,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1407d1080
 namespace f4m_1407d1080 {
@@ -20,23 +22,6 @@ struct NiMatrix3 { float m_entry[3][4]; }; // Three rows of four floats.
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;   // +0x08
-};
 
 
 class NiObject : public NiRefObject {};
@@ -335,20 +320,6 @@ public:
 
 extern const NiPoint3 DAT_145c08da0;
 
-class NiRefObject
-{
-public:
-    virtual void DeleteThis0();
-    virtual void DeleteThis();
-    uint32_t DecRefCount()
-    {
-        uint32_t count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-    volatile long m_uiRefCount;
-};
 
 template<class T> class NiPointer
 {
@@ -359,7 +330,7 @@ public:
         if (pOld != apObject)
         {
             if (apObject)
-                _InterlockedIncrement(&apObject->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&apObject->m_uiRefCount));
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();

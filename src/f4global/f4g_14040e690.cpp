@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 struct MemoryContext {
@@ -58,14 +59,6 @@ public:
   void BuildFromContainer(const TESContainer &) throw();
   void AddItem(TESBoundObject *, unsigned, ExtraDataList *,
                unsigned short) throw();
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
 };
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:

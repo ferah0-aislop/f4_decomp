@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140850000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
@@ -7,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <atomic>
+#include "NiRefObject.h"
 
 // @f4 0x14085a180
 namespace f4m_14085a180 {
@@ -524,13 +526,6 @@ void FUN_14085a960(void* owner, CountedRefHolder* result)
 
 // @f4 0x14085a9a0
 namespace f4m_14085a9a0 {
-// src: PDB 1.10.155
-struct NiRefObject
-{
-  virtual void dtr_NiRefObject(); // vtable slot 0
-  virtual void DeleteThis();     // vtable slot 1
-  volatile long m_uiRefCount;    // offset 8
-};
 
 // src: PDB 1.10.155
 struct CombatChargingSearchData : NiRefObject
@@ -557,9 +552,9 @@ void FUN_14085a9a0(BGSLoadGameBuffer* apLoadGameBuffer,
   if (m_pObject != v3)
   {
     if (v3 != nullptr)
-      _InterlockedIncrement(&v3->m_uiRefCount);
+      _InterlockedIncrement(reinterpret_cast<volatile long*>(&v3->m_uiRefCount));
     arspCombatObject->m_pObject = v3;
-    if (m_pObject != nullptr && _InterlockedDecrement(&m_pObject->m_uiRefCount) == 0)
+    if (m_pObject != nullptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&m_pObject->m_uiRefCount)) == 0)
       m_pObject->DeleteThis();
   }
 }

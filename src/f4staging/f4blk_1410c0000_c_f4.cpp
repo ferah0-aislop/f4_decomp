@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410cc580
 namespace f4m_1410cc580 {
@@ -17,18 +18,6 @@ struct BGSObjectInstance
     void* pInstanceData;
 };
 
-struct BSHandleRefObject
-{
-    virtual void Unk00();
-    virtual void DeleteThis();
-    volatile long uiRefCount;
-
-    void DecRef()
-    {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 struct TESObjectREFR
 {
@@ -60,7 +49,7 @@ struct NiPointerREFR
     ~NiPointerREFR()
     {
         if (ptr)
-            ptr->refObject.DecRef();
+            ptr->refObject.DecRefCount();
     }
 };
 
@@ -112,20 +101,6 @@ namespace f4m_1410cc620 {
 
 class TESObjectREFR;
 
-// src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
-// references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, operator= and its parameter, the conversion and
 // operator->)
@@ -382,14 +357,6 @@ namespace f4m_1410ccd00 {
 class Actor;
 class TESObjectREFR;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 
 
 template <int I, int J> class BSUntypedPointerHandle {

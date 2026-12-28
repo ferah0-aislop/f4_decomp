@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cb0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <atomic>
 #include <intrin.h>
@@ -955,13 +956,6 @@ public:
     T* GetData() const { return static_cast<T*>(data); }
 };
 
-class NiRefObject
-{
-public:
-    void* m_pkMeta;
-    uint32_t m_uiRefCount;
-    uint32_t m_uiFlags;
-};
 
 class BSPortalGraph : public NiRefObject
 {

@@ -4,17 +4,10 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14013d180
 namespace f4m_14013d180 {
-class BSHandleRefObject : public NiRefObject {
-public:
-    enum { kRefCountMask = 0x3FF };
-
-    virtual ~BSHandleRefObject();
-
-    uint32_t QRefCount() const { return m_uiRefCount & kRefCountMask; }
-};
 
 template <uint32_t T_BITS, uint32_t T_AGE_BITS>
 class BSUntypedPointerHandle {

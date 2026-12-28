@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140490000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiRefObject.h"
 
 // @f4 0x1404940f0
 namespace f4m_1404940f0 {
@@ -431,20 +433,15 @@ inline void *allocate(size_t size, unsigned alignment = 0) {
   return FUN_141b0efd0(&DAT_1438cc980, size, alignment, alignment != 0);
 }
 
-struct NiRefObject {
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long references;
-};
 template <class T> struct NiPointer {
   T *value;
   void reset(T *p) {
     T *old = value;
     if (old != p) {
       if (p)
-        _InterlockedIncrement(&p->references);
+        _InterlockedIncrement(reinterpret_cast<long*>(&p->m_uiRefCount));
       value = p;
-      if (old && !AtomicDecrement(&old->references))
+      if (old && !AtomicDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)))
         old->DeleteThis();
     }
   }

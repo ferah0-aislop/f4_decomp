@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d6ddb0
 namespace f4m_140d6ddb0 {
@@ -49,11 +50,6 @@ public:
     static BSPointerHandle<T> CreateHandle(T* apPtr);
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 (the form part of a reference, 0x20 bytes)
 class TESFormPart

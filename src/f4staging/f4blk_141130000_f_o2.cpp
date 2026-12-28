@@ -6,6 +6,7 @@
 #include <float.h>
 #include <emmintrin.h>
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14113f150
 namespace f4m_14113f150 {
@@ -913,15 +914,6 @@ FloatResult FUN_14113ff20(FloatResultSubject* subject, void* key)
 
 // @f4 0x14113ff50
 namespace f4m_14113ff50 {
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long references;
-  void release() {
-    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 struct Actor {
   char form[0x20];
@@ -997,7 +989,7 @@ struct ProximityVisitor {
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
-      actor->handleRef.release();
+      actor->handleRef.DecRefCount();
     return Continue;
   }
 };

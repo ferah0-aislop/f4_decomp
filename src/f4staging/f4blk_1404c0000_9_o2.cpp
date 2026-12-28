@@ -367,23 +367,6 @@ public:
     FormType formType;
 };
 
-// src: RTTI and modding community.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    static const long kRefCountMask = 0x3FF;
-
-    void DecRef()
-    {
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI and modding community.
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -428,7 +411,7 @@ public:
     ~FurnitureReference()
     {
         if (object) {
-            object->DecRef();
+            object->DecRefCount();
         }
     }
 

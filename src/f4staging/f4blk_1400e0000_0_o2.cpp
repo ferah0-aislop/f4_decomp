@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1400e00d0
 namespace f4m_1400e00d0 {
@@ -336,21 +337,6 @@ uint64_t FUN_1400e0160(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1400e01a0
 namespace f4m_1400e01a0 {
-// src: RTTI (BSHandleRefObject: NiRefObject whose low 10 count bits are the reference count)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;  // 08
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: 21 index bits, 5 age bits)
 template <int INDEX_BITS, int AGE_SHIFT>
@@ -624,8 +610,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-// src: PC_PDB_2019 vtables
-class BSHandleRefObject : public NiRefObject {};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -871,22 +855,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits count them)
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;              // 08
-};
 
 // src: PC_PDB_2019
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1007,7 +975,7 @@ void DoorTeleportData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     HandlePointer<TESObjectREFR> splinkedDoor = LookupHandle(hLinkedDoor);
     apSaveGameBuffer->SaveFormID(splinkedDoor.m_pointer, 0);
     if (splinkedDoor.m_pointer)
-        splinkedDoor.m_pointer->DecRefHandle();
+        splinkedDoor.m_pointer->DecRefCount();
 }
 }   // namespace f4m_1400e06d0
 

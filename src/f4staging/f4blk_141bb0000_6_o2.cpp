@@ -784,19 +784,6 @@ void FUN_141bb6ac0(Object_141bb6ac0* object, SaveData_141bb6ac0* data)
 namespace f4m_141bb6c50 {
 // src: PC_PDB_2019 0x141bb6c50
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount() {
-        long lCount = _InterlockedDecrement((long*)&m_uiRefCount);
-        if (lCount == 0) {
-            DeleteThis();
-        }
-    }
-    unsigned int m_uiRefCount;
-};
 
 
 class NiObject : public NiRefObject {};

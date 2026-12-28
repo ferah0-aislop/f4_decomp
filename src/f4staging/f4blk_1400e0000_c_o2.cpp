@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1400e0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NiRefObject.h"
 
 // @f4 0x1400ec040
 namespace f4m_1400ec040 {
@@ -410,15 +412,6 @@ inline void GameHeapFree(void* memory)
     FUN_141b0f2e0(&DAT_1438cc980, memory, false);
 }
 
-// Reference-counted scene object (NiRefObject: count at 0x08, slot 1 deletes it).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-
-    long refCount;  // 0x08
-};
 
 class IOTask;
 
@@ -440,7 +433,7 @@ public:
     virtual ~AttachDistant3DTask() throw()
     {
         NiRefObject* object = node;
-        if (object && !_InterlockedDecrement(&object->refCount))
+        if (object && !_InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)))
             object->DeleteThis();
         FUN_141ca4c30(this);
     }

@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14033c9b0
 namespace f4m_14033c9b0 {
@@ -203,14 +204,6 @@ public:
   TESWorldSpace *GetTeleportWorldSpace();
   const NiPoint3 &GetTeleportPosition();
   const NiPoint3 &GetTeleportRotation();
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    long refs = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(refs & 0x3ff))
-      DeleteThis();
-  }
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

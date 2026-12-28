@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140830000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "NiRefObject.h"
 
 // @f4 0x140836030
 namespace f4m_140836030 {
@@ -306,14 +308,6 @@ OwnedRef** FUN_1408367d0(OwnedRef** destination, OwnedRef* const* source) {
 
 // @f4 0x140836810
 namespace f4m_140836810 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -327,10 +321,10 @@ NiPointer* FUN_140836810(NiPointer* self, NiRefObject* other)
     NiRefObject* old = self->object;
     if (old != other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&other->m_uiRefCount));
         }
         self->object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0) {
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0) {
             old->DeleteThis();
         }
     }
@@ -370,14 +364,6 @@ void* FUN_1408368a0(void** self, uint32_t flags) {
 
 // @f4 0x140836910
 namespace f4m_140836910 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -395,7 +381,7 @@ extern int DAT_1438cce00;            // its construction state, 2 once construct
 NiPointer* FUN_140836910(NiPointer* holder, uint32_t flags)
 {
     NiRefObject* object = holder->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0) {
         object->DeleteThis();
     }
     if (flags & 1) {

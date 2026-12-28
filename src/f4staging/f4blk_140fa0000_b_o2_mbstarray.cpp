@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include <stddef.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fab6c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -118,7 +119,6 @@ struct MemoryContext {
   }
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
-class BSHandleRefObject : public NiRefObject {};
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {

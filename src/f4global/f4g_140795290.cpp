@@ -3,6 +3,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 class HandleManager;
 
@@ -22,9 +23,6 @@ public:
     BSPointerHandle() {}
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

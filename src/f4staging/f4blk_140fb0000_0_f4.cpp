@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <xmmintrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fb0520
 namespace f4m_140fb0520 {
@@ -268,13 +269,6 @@ class NiMatrix3 {
     __m128 m_pEntry[3];
 };
 
-class BSHandleRefObject : public NiRefObject {
-  public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
   public:

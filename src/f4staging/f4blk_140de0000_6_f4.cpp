@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140de65a0
 namespace f4m_140de65a0 {
@@ -153,21 +154,6 @@ public:
     uint64_t unk08[3]; // 08 not identified yet
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount; // 08
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

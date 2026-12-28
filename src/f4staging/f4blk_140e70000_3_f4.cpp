@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFaceGenAnimationData.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e73480
 #pragma push_macro("DUMMY_VFUNC")
@@ -48,21 +49,6 @@ public:
     H handle;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long iRefCount;
-};
 
 template <class T>
 class NiPointer

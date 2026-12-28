@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140240000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x140240100
 namespace f4m_140240100 {
@@ -96,11 +98,6 @@ namespace PowerUtils {
 
 struct TESObjectREFR;
 
-struct NiRefObject {
-    virtual void ReleaseRef() {}
-    virtual void DeleteThis() {}
-    volatile long m_uiRefCount;
-};
 
 struct TESObjectREFRRefObject {
     char pad[0x20];
@@ -166,7 +163,7 @@ bool PowerUtils::TraverseConnectionsOptions::CheckConnection(unsigned int aRoot,
                 FUN_1402276a0(refrObj->spExtraList, &arFunc);
 
                 NiRefObject* refObject = &refrObj->handleRefObject;
-                if ((_InterlockedDecrement(&refObject->m_uiRefCount) & 0x3FF) == 0)
+                if ((_InterlockedDecrement(reinterpret_cast<volatile long*>(&refObject->m_uiRefCount)) & 0x3FF) == 0)
                     refObject->DeleteThis();
             }
 

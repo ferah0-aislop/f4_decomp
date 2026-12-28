@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -269,16 +270,6 @@ public:
     NiPointer<SimpleAnimationGraphManagerLoadingTask> spLoadingTask;                                     // 10
 };
 
-// src: PDB 1.10.155 (base, IncRefCount, DecRefCount and QHandleEntryIndex): a private stand-in
-// because the shared header declares the layout only, without QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount() { if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0) DeleteThis(); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (bases at their offsets; the remaining bases and members are one gap; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,

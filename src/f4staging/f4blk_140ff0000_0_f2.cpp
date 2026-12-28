@@ -6,17 +6,10 @@
 #include <xmmintrin.h>
 #include <float.h>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ff0e90
 namespace f4m_140ff0e90 {
-class BSHandleRefObject : public NiRefObject {
-public:
-  void release() {
-    long n = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(n & 0x3ff))
-      DeleteThis();
-  }
-};
 class Actor;
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 class TESObjectREFR {
@@ -218,11 +211,11 @@ void CombatTrackTargetAimController::Update() {
     }
     UpdateTimer.Start(DAT_1437223d0);
     if (sptarget.held) {
-      sptarget.held->handle.release();
+      sptarget.held->handle.DecRefCount();
       held = spattacker.held;
     }
   }
   if (held)
-    held->handle.release();
+    held->handle.DecRefCount();
 }
 }   // namespace f4m_140ff0e90

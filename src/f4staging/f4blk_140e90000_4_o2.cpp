@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e94150
 namespace f4m_140e94150 {
@@ -46,15 +47,6 @@ extern "C" void FUN_140e94150(Cls_140e94150* self, void* arg)
 // @f4 0x140e946d0
 namespace f4m_140e946d0 {
 class Actor;
-class BSHandleRefObject : public NiRefObject {
-public:
-  virtual void DeleteThis() throw();
-  void Release() throw() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -72,7 +64,7 @@ public:
   template <class H> explicit NiPointer(const H &handle) throw();
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) throw() {
     T *old = ptr;
@@ -81,7 +73,7 @@ public:
         value->IncRefCount();
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };

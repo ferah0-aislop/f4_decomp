@@ -5,23 +5,13 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14058e050
 namespace f4m_14058e050 {
 class Actor;
 class TESObjectREFR;
 class TESObjectCELL;
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  long refCount;
-  void Release() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
   unsigned value;
@@ -102,7 +92,7 @@ struct RefPtr {
   RefPtr(ObjectHandle const &h);
   ~RefPtr() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
 };
 extern bool FUN_14000ac90(ObjectHandle const &, RefPtr &) throw();

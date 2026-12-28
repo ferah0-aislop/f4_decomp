@@ -12,6 +12,7 @@
 #include "OBJ_REFR.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 namespace BSStringPool
 {
@@ -39,7 +40,7 @@ public:
 class ExtraDataList;
 
 // src: PC_PDB_2019 vtable bases of TESObjectREFR
-class BSHandleRefObject : public NiRefObject {};
+
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 struct BSActiveGraphIfInactiveEvent;

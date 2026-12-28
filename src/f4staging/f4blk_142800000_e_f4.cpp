@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142800000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
@@ -9,6 +10,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14280e140
 namespace f4m_14280e140 {
@@ -188,17 +190,6 @@ BSDeferredDecal::BSDFDecal::BSDFDecal(const Point &p, const Matrix &m,
 
 // @f4 0x14280ebb0
 namespace f4m_14280ebb0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
 class BSLight : public NiRefObject {};
 class BSShadowDirectionalLight : public BSLight {};
 class BSFogProperty : public NiRefObject {};

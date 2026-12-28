@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140eca400
 namespace f4m_140eca400 {
@@ -90,27 +91,6 @@ public:
     Handle m_handle;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    void IncRefCount() {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    uint32_t QHandleIndex() const {
-        return static_cast<uint32_t>(m_uiRefCount) >> 11;
-    }
-
-    long m_uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
@@ -148,7 +128,7 @@ inline bool BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPoint
         BSPointerHandleManagerEntry& entry = DAT_1438cd030[uiIndex];
         arSmartPointer = static_cast<Actor*>(static_cast<TESObjectREFR*>(entry.m_pObject));
         if (!(entry.m_handle & 0x4000000) || (entry.m_handle & 0x3e00000) != uiAge ||
-            arSmartPointer->QHandleIndex() != uiIndex) {
+            arSmartPointer->QHandleEntryIndex() != uiIndex) {
             arSmartPointer = 0;
         }
     } else {

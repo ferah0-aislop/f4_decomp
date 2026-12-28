@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406e01a0
 namespace f4m_1406e01a0 {
@@ -34,9 +35,6 @@ public:
 	}
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // The handle-carrying base subobject sits at 0x20.
 class ActorBaseObject
@@ -1466,20 +1464,6 @@ bool FUN_1406e0dd0(void* context, Object* object)
 
 // @f4 0x1406e0e00
 namespace f4m_1406e0e00 {
-struct BSHandleRefObject
-{
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class Actor
 {

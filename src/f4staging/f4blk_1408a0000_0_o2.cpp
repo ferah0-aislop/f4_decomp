@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1408a0170
 namespace f4m_1408a0170 {
@@ -159,18 +160,6 @@ class TESObjectREFR;
 class BSFixedString;
 class HandleManager;
 
-// src: modding community (packed reference count and handle index)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        const unsigned int count =
-            _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1;
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 template <class Event>

@@ -17,13 +17,6 @@ extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 extern unsigned int DAT_1438cce04;
 extern float DAT_14371aad8;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <class T> class NiPointer {
 public:
@@ -397,17 +390,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-            DeleteThis();
-    }
-};
 template <class T> class NiPointer {
 public:
     T* pObject;
@@ -456,7 +438,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >> 11) != iIndex) {
+            || (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
             spSmartPointerOut = 0;
         }
     } else {
@@ -491,7 +473,7 @@ public:
 
 static inline BSPointerHandle<Actor> GetHandle(Actor* apObject)
 {
-    if (apObject && !(apObject->uiRefCount & 0x3ff))
+    if (apObject && !(apObject->m_uiRefCount & 0x3ff))
         return BSPointerHandle<Actor>();
     return BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apObject);
 }

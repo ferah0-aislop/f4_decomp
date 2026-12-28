@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140fe0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fe85b0
 namespace f4m_140fe85b0 {
@@ -273,23 +276,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -587,26 +573,7 @@ namespace f4m_140fe8870 {
 // A melee command is dropped when its target is gone or dead, or, for commands flagged that way, when the target
 // still has more health than the threshold at DAT_143726c48. Other commands are kept.
 
-// src: PC_PDB_2019 (NiRefObject, reduced: the vtable slot 1 deleter and the count)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long m_uiRefCount;   // 08
-};
-
-// src: RTTI (BSHandleRefObject: the low 10 bits of the count are references, the rest handle bits)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PC_PDB_2019 (TESForm, reduced: virtual slots 0-191 only keep the slot numbers)
 class TESForm
@@ -917,26 +884,7 @@ BSContainer::ForEachResult RemoveInvalidMeleeCommands::FUN_140fe8870(VATSCommand
 namespace f4m_140fe8f10 {
 // Only the bases and fields this function uses are modelled.
 
-// src: PC_PDB_2019 (class NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    long refCount;  // 08
-};
-
-// The low 10 bits of the count are the reference count; the rest are handle bits.  src: PC_PDB_2019 (class key)
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if ((newRefCount & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 // src: PC_PDB_2019 (class key)
 template <class T>

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409ecf00
 namespace f4m_1409ecf00 {
@@ -54,18 +55,6 @@ public:
   static BGSObjectInstanceExtra *MakeCopy(const BSExtraData &arCopy);
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&refCount)); }
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-    if ((newRefCount & 0x3ff) == 0)
-      DeleteThis();
-  }
-  unsigned refCount;
-};
 
 class ActorValueOwner {
 public:
@@ -123,7 +112,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (spSmartPointerOut.m_pObject->refCount >> 11) != index)
+          (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != index)
         spSmartPointerOut.Set(0);
     } else
       spSmartPointerOut.Set(0);

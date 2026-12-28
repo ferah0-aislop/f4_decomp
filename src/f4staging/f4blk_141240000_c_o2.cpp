@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14124c020
 namespace f4m_14124c020 {
@@ -215,17 +216,6 @@ public:
   ObjectHandle GetLastSpeaker();
   ObjectHandle GetLastTarget();
 };
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void release() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESForm {
 public:
   virtual ~TESForm();
@@ -278,15 +268,15 @@ public:
     T *old = ptr;
     if (value != old) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->release();
+        old->DecRefCount();
     }
   }
   ~NiPointer() throw() {
     if (ptr)
-      ptr->release();
+      ptr->DecRefCount();
   }
 };
 
@@ -306,7 +296,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index)
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);
@@ -319,7 +309,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         out.Set(0);
         h.value = 0;
       }
@@ -341,7 +331,7 @@ extern void FUN_140d96fc0(Actor *);
 extern void FUN_140d96ff0(Actor *);
 extern Handle FUN_1400229c0(Actor *);
 inline Handle GetActorHandle(Actor *a) {
-  if (a && !(a->refCount & 0x3ff))
+  if (a && !(a->m_uiRefCount & 0x3ff))
     return Handle();
   return FUN_1400229c0(a);
 }

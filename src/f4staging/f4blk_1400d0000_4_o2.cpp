@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1400d4020
 namespace f4m_1400d4020 {
@@ -66,24 +67,6 @@ void FUN_1400d4080(FUN_1400d4080_ExtraData_1400d4080* data)
 
 // @f4 0x1400d40d0
 namespace f4m_1400d40d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_1400d40d0 releases them last to first.

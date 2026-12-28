@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d84330
 namespace f4m_140d84330 {
@@ -23,16 +24,6 @@ class TESObjectREFR;
 class TESForm;
 extern unsigned DAT_1438cce04;
 
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() {
-    if (((unsigned)_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  long uiRefCount;
-};
 
 template <class T> class NiPointer {
 public:
@@ -97,7 +88,7 @@ public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > HandleType;
   static HandleType CreateHandle(T *apPtr);
   static HandleType GetHandle(T *apPtr) {
-    if (apPtr && (apPtr->uiRefCount & 0x3ff) == 0)
+    if (apPtr && (apPtr->m_uiRefCount & 0x3ff) == 0)
 {
       HandleType hNull;
       hNull.iBits = DAT_1438cce04;
@@ -122,7 +113,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
@@ -141,7 +132,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
       spSmartPointerOut = 0;
       aHandle.iBits = DAT_1438cce04;
     }

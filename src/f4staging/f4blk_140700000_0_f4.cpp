@@ -5,18 +5,12 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1407003d0
 namespace f4m_1407003d0 {
 class Actor;
 class TESPackage;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!(_InterlockedDecrement((long *)&m_uiRefCount) & 1023))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   bool HasFormFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
@@ -312,14 +306,6 @@ void BGSProcedureSitSleepExecState::ProcessHigh(BGSProcessContext &arContext) {
 
 // @f4 0x140700c00
 namespace f4m_140700c00 {
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRef() {
-    long count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectCELL;
 class TESWorldSpace;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -354,7 +340,7 @@ public:
         obj->IncRefCount();
       pObject = obj;
       if (old)
-        old->DecRef();
+        old->DecRefCount();
     }
     return *this;
   }
@@ -369,7 +355,7 @@ public:
   }
   ~NiPointer() {
     if (pObject)
-      pObject->DecRef();
+      pObject->DecRefCount();
   }
 };
 struct HandleEntry {

@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141e1af90
 namespace f4m_141e1af90 {
@@ -43,16 +44,6 @@ public:
     virtual void reset() {
         m_earlyOutThreshold = DAT_143828670;
         m_hits.clear();
-    }
-};
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        unsigned count = _InterlockedDecrement(&m_uiRefCount);
-        if (!count) DeleteThis();
     }
 };
 class BSTAlignedHeapArrayAllocatorBase {

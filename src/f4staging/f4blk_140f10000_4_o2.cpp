@@ -603,24 +603,6 @@ template unsigned int AddUnique<ActorHandle, BSTArrayHeapAllocator>(
 
 // @f4 0x140f14890
 namespace f4m_140f14890 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 class Element_140f14890;

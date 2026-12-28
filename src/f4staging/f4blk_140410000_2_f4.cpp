@@ -9,6 +9,7 @@
 #include <float.h>
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140412130
 namespace f4m_140412130 {
@@ -52,7 +53,6 @@ public:
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class BSHandleRefObject : public NiRefObject {};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

@@ -282,24 +282,6 @@ int32_t FUN_14075e910(void* param_rcx, void* param_rdx)
 
 // @f4 0x14075e9c0
 namespace f4m_14075e9c0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 class BSNavmeshObstacleData;

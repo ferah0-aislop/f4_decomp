@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1410a0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_COUNTED_IN
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1410ad040
 namespace f4m_1410ad040 {
@@ -1243,14 +1245,6 @@ void FUN_1410adbc0(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 namespace f4m_1410adbf0 {
 void FUN_141b107a0(uint32_t& result, uint32_t key, uint32_t start);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;
-};
 
 struct ScatterEntry
 {
@@ -1314,7 +1308,7 @@ ScatterIterator ScatterTable::FUN_1410adbf0(const ScatterIterator& where)
             }
             NiRefObject* value = removed->value;
             removed->next = 0;
-            if (value && _InterlockedDecrement(&value->refCount) == 0)
+            if (value && _InterlockedDecrement(reinterpret_cast<volatile long*>(&value->m_uiRefCount)) == 0)
                 value->DeleteThis();
             ++free;
         }

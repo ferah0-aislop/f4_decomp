@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141250390
 namespace f4m_141250390 {
@@ -183,17 +184,6 @@ public:
     volatile long uiRefCount;   // +08
 };
 
-// The low 10 bits of the count are references, the rest are handle data.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
-    }
-};
 
 
 class NiAVObject : public NiRefObject
@@ -952,21 +942,6 @@ namespace f4m_141250f60 {
 // vtable; NiPointer, BSTSmartPointer and BSHandleRefObject reference counting). The release keeps its new count in a
 // named local, as CommonLibF4 spells it (that spelling decides the stack slots; library note L0211, chaosen3).
 
-// The part of a reference that counts handles to it: the low 10 bits of its count.  src: modding community
-class BSHandleRefObject {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();  // 08
-
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;  // 08
-};
 
 // A placed object in the world (only its handle reference count is used here).  src: RTTI
 struct TESObjectREFR_141250f60 {

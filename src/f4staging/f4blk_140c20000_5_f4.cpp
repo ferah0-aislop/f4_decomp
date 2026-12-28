@@ -14,6 +14,7 @@
 #include <float.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c254c0
 namespace f4m_140c254c0 {
@@ -141,23 +142,6 @@ public:
     float z;
 };
 
-// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
-// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 // src: modding-community layout (the position at d0)
@@ -763,14 +747,6 @@ class DoorTeleportData {
 };
 class ExtraDataList;
 extern const BGSLocalizedString &FUN_14008b8c0(const ExtraDataList *) throw();
-class BSHandleRefObject : public NiRefObject {
-  public:
-    void release() {
-        unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
   public:
     char referenceData[0xd0];
@@ -792,7 +768,7 @@ template <class T> class NiPointer {
     explicit NiPointer(T *p) : pObject(p) {}
     ~NiPointer() {
         if (pObject)
-            pObject->release();
+            pObject->DecRefCount();
     }
     T *operator->() const { return pObject; }
 };

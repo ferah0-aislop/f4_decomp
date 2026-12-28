@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1407795e0
 namespace f4m_1407795e0 {
@@ -84,15 +85,6 @@ class TESActorBase;
 class Actor;
 class PlayerCharacter;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle

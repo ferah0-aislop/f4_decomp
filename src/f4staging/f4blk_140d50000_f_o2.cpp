@@ -6,10 +6,10 @@
 #include <intrin.h>
 #include <cstdint>
 #include <cstring>
+#include "NiRefObject.h"
 
 // @f4 0x140d5f120
 namespace f4m_140d5f120 {
-struct NiRefObject { void* vtbl; long refCount; };
 struct TESObjectREFR;
 struct NiAVObject;
 struct BSPackedTask {
@@ -51,7 +51,7 @@ void TaskQueueInterface::QueueRebuildBendableSpline(TESObjectREFR* ref, bool cre
         task.handle = *FUN_140411410(ref, &tmp);
         task.flag = createPhysics;
         task.node = child;
-        if (child) _InterlockedIncrement(&child->refCount);
+        if (child) _InterlockedIncrement(reinterpret_cast<long*>(&child->m_uiRefCount));
         if (DAT_1437905d8) {
           unsigned int owner = DAT_145ac64e8;
           if (owner != GetCurrentThreadId()) {

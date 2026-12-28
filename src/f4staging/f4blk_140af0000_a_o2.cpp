@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140afa220
 namespace f4m_140afa220 {
@@ -20,17 +21,6 @@ public:
   void Lock() { FUN_141b10930(this); }
   void Unlock() { FUN_141b10bf0(this); }
   unsigned thread, count;
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  volatile long refCount;
-  void IncRef() { _InterlockedIncrement(&refCount); }
-  void DecRef() {
-    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
 };
 template <int Bits, int AgeBits> class BSUntypedPointerHandle {
 public:
@@ -138,11 +128,11 @@ public:
   NiPointer() : ptr(0) {}
   explicit NiPointer(T *p) : ptr(p) {
     if (ptr)
-      ptr->IncRef();
+      ptr->IncRefCount();
   }
   ~NiPointer() {
     if (ptr)
-      ptr->DecRef();
+      ptr->DecRefCount();
   }
 };
 class PlayerCharacter : public Actor {
@@ -347,15 +337,6 @@ void BarterMenu::CompleteTrade() throw() {
 namespace f4m_140afa6e0 {
 class TESObjectREFR;
 class Actor;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 template <int Bits, int AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned handle;

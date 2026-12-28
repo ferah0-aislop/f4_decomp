@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e20000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -19,22 +20,6 @@ class BGSEquipSlot;
 // the lock guarding the process's equipped-item array (null when there is none)
 extern "C" BSSpinLock* FUN_140e7ace0(const AIProcess* apProcess);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount()
-    {
-        const long lCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -333,15 +318,6 @@ void AIProcess::ClearEquippedItem(Actor*, TESForm* apItem, const BGSEquipSlot* a
 namespace f4m_140e2c880 {
 class Actor;
 
-// Reference counting the engine's scene objects use; the last release calls DeleteThis.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -350,7 +326,7 @@ public:
     ~NiPointer()
     {
         T* pObject = m_pObject;
-        if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pObject->m_uiRefCount)) == 0)
         {
             pObject->DeleteThis();
         }

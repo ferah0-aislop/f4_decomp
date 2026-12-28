@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140711700
 namespace f4m_140711700 {
@@ -90,14 +91,6 @@ public:
 template <class T, class Storage = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public Storage {};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRef() {
-    long count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
 class ExtraDataList {
@@ -120,7 +113,7 @@ public:
         obj->IncRefCount();
       pObject = obj;
       if (old)
-        old->DecRef();
+        old->DecRefCount();
     }
     return *this;
   }
@@ -134,7 +127,7 @@ public:
   }
   ~NiPointer() {
     if (pObject)
-      pObject->DecRef();
+      pObject->DecRefCount();
   }
 };
 struct HandleEntry {

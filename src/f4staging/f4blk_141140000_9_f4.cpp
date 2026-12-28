@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141149140
 namespace f4m_141149140 {
@@ -51,22 +52,6 @@ void FUN_141149140(Node_141149140* node, Stack_141149140* stack)
 
 // @f4 0x1411497e0
 namespace f4m_1411497e0 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 

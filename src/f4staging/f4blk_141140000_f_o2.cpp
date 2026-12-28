@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14114f070
 namespace f4m_14114f070 {
@@ -44,16 +45,6 @@ struct ActorHandle
     uint32_t uiHandle;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((remaining & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class Actor
 {

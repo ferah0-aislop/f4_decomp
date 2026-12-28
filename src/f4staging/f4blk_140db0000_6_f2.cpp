@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <math.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140db62f0
 namespace f4m_140db62f0 {
@@ -53,16 +54,6 @@ struct InteractionPtr {
         RefrInteraction* interaction = ptr;
         if (interaction && !_InterlockedDecrement(&interaction->refCount))
             delete interaction;
-    }
-};
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
-    long refCount;
-    void DecRefCount() throw() {
-        long count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff)) DeleteThis();
     }
 };
 class NiPoint3 {

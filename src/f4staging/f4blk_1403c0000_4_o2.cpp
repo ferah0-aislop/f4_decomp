@@ -4,6 +4,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403c4460
 namespace f4m_1403c4460 {
@@ -33,17 +34,6 @@ public:
     RefHandle GetPortalLinkedRoomRef(int aiIndex);
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long uiRefCount;
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR {
 public:

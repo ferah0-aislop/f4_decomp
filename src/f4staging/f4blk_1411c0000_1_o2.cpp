@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411c1290
 namespace f4m_1411c1290 {
@@ -143,24 +145,6 @@ extern "C" void FUN_1411c15d0(void* self, void* arg)
 
 // @f4 0x1411c1620
 namespace f4m_1411c1620 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two floats read from a source by FUN_140e8f110 (which then adjusts the first when it is out of range).
@@ -192,7 +176,7 @@ void PairsAndPointer_1411c1620::FUN_1411c1620(void* a_source)
 	NiRefObject* old = m_pointer.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 		}
 		m_pointer.m_pObject = object;
 		if (old) {
@@ -209,20 +193,7 @@ namespace f4m_1411c1690 {
 // thread's current combat attacker's state bits and starts the behavior's two timers from their globals.
 
 // src: RTTI (BSHandleRefObject: NiRefObject whose low 10 count bits are the reference count)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject() throw();
-    virtual void DeleteThis() throw();
 
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;  // 08
-};
 
 // src: RTTI (Actor; its BSHandleRefObject base sits at +0x20)
 class Actor

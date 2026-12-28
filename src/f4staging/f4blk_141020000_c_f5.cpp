@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "AITimeStamp.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14102c0c0
 namespace f4m_14102c0c0 {
@@ -19,15 +20,6 @@ public:
     void* space;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefHandle()
-    {
-        long count = _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1;
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -58,7 +50,7 @@ public:
     ~NiPointer()
     {
         if (object)
-            object->DecRefHandle();
+            object->DecRefCount();
     }
 
     T* get() const { return object; }

@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140b89530
 namespace f4m_140b89530 {
@@ -264,15 +265,6 @@ int FUN_140b89530(MarkerContext* ctx, void* key, PipboyObject* object)
 
 // @f4 0x140b89950
 namespace f4m_140b89950 {
-// src: RTTI and the handle reference count's low ten bits
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: RTTI and the reference's handle-counted base
 class BGSLocation;

@@ -4,28 +4,13 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14020a3a0
 namespace f4m_14020a3a0 {
 // Enters workshop mode at a workbench: resets the workshop state, sets up the workshop input layer, stores the
 // workbench handle, makes sure the workbench carries its workshop extra data, then notifies the workshop systems.
 
-// Reference count shared by handle-addressable objects (vtable at +0, count at +8).
-class BSHandleRefObject
-{
-public:
-    virtual void Unk_00();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount; // 08
-};
 
 // The read/write lock guarding an extra data list.
 struct BSReadWriteLock

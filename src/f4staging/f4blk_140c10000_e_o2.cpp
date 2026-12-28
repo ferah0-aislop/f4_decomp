@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
@@ -9,6 +10,7 @@
 #include <type_traits>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x140c1e050
 namespace f4m_140c1e050 {
@@ -980,22 +982,6 @@ public:
 };
 }
 
-class NiRefObject { // src: RTTI
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis(); // src: modding community
-
-    void DecRefCount() { // src: modding community
-        const long remaining = _InterlockedDecrement(&refCount);
-        if (remaining != 0) {
-            return;
-        }
-        DeleteThis();
-    }
-
-private:
-    long refCount; // src: modding community
-};
 
 class BSTriShape : public NiRefObject {}; // src: RTTI
 

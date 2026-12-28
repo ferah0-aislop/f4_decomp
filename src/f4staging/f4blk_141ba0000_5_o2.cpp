@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141ba0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
@@ -7,6 +8,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "NiRefObject.h"
 
 // @f4 0x141ba5050
 namespace f4m_141ba5050 {
@@ -728,15 +730,6 @@ namespace f4m_141ba5950 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-// NiRefObject  // src: F4SE
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount; // 08
-};
 
 // BSTObjectArena<NiPointer<NiRefObject>, BSTObjectArenaHeapAlloc, 256>::Page  // src: PDB 1.10.155
 struct BSTObjectArenaPage
@@ -769,7 +762,7 @@ void FUN_141b137e0(void* pAlloc, void* pPage); // BSTObjectArenaHeapAlloc::Deall
 // Drops one reference to an object queued for deletion.  src: reasoned
 inline void ReleaseGarbageObject(NiRefObject* pObject)
 {
-    long uiRefCount = _InterlockedDecrement(&pObject->m_uiRefCount);
+    long uiRefCount = _InterlockedDecrement(reinterpret_cast<volatile long*>(&pObject->m_uiRefCount));
     if (uiRefCount == 0)
         pObject->DeleteThis();
 }

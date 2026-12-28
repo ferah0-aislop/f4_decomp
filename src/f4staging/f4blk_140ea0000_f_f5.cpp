@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ea0000_f_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -7,6 +8,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140eaf6b0
 #pragma push_macro("VF1")
@@ -241,17 +244,6 @@ public:
     };
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-};
 class NiAVObject : public NiRefObject {
 public:
     char pad10[0x60];
@@ -259,16 +251,6 @@ public:
 };
 class NiNode : public NiAVObject {};
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-            DeleteThis();
-    }
-};
 
 
 class CFilter {

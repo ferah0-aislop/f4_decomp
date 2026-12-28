@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140778020
 namespace f4m_140778020 {
@@ -21,17 +22,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public H {};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *pObject;
@@ -85,7 +75,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >>
+        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }
@@ -149,7 +139,7 @@ public:
 };
 extern Pathing *DAT_1458cd038;
 static inline BSPointerHandle<TESObjectREFR> GetHandle(TESObjectREFR *apObject) {
-  if (apObject && !(apObject->uiRefCount & 0x3ff))
+  if (apObject && !(apObject->m_uiRefCount & 0x3ff))
     return BSPointerHandle<TESObjectREFR>();
   return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apObject);
 }
@@ -748,12 +738,6 @@ bool PathingDoor::IsEqual(const BSTSmartPointer<const BSPathingDoor, BSTSmartPoi
 namespace f4m_1407789b0 {
 // src: PC_PDB_2019 0x1407789b0
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    uint32_t QRefCount() const { return m_uiRefCount & 0x3ff; }
-    long m_uiRefCount;
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};

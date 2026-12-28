@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1402007d0
 namespace f4m_1402007d0 {
@@ -28,18 +29,6 @@ public:
 
 class HandleManager {};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefHandle() {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;
-};
 
 class TESObjectREFR {
 public:
@@ -64,7 +53,7 @@ public:
     RefReleaser(TESObjectREFR* apRefr) : m_pRefr(apRefr) {}
     ~RefReleaser() {
         if (m_pRefr)
-            m_pRefr->m_refObject.DecRefHandle();
+            m_pRefr->m_refObject.DecRefCount();
     }
 
     TESObjectREFR* m_pRefr;
@@ -130,22 +119,6 @@ public:
     Handle kHandle;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer
@@ -407,22 +380,6 @@ public:
     Handle kHandle;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

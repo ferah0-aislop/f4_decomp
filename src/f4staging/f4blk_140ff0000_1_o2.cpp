@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ff11c0
 namespace f4m_140ff11c0 {
@@ -309,21 +310,6 @@ public:
 	}
 };
 
-// src: PDB 1.10.155
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	enum
-	{
-		kMask_RefCount = 0x3FF
-	};
-
-	void DecRefHandle()
-	{
-		if ((_InterlockedDecrement((long *)&m_uiRefCount) & kMask_RefCount) == 0)
-			DeleteThis();
-	}
-};
 
 // src: PDB 1.10.155
 class TESObjectREFR
@@ -339,7 +325,7 @@ class Actor : public TESObjectREFR
 public:
 	void DecRefHandle()
 	{
-		refObject.DecRefHandle();
+		refObject.DecRefCount();
 	}
 };
 

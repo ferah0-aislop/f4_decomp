@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140eb0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -138,23 +139,6 @@ struct Unknown140ebabb0Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A reference-counted scene graph object.  src: PC_PDB_2019 NiRefObject
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 class NiLight : public NiRefObject {
 };
@@ -465,27 +449,6 @@ void PlayerCharacter::AddPlayerLight(const NiPointer<NiLight>& aspLight, bool ab
 
 // @f4 0x140ebada0
 namespace f4m_140ebada0 {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject() {}
-    virtual void DeleteThis() {}
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-        {
-            DeleteThis();
-        }
-    }
-
-    volatile long uiRefCount;
-};
 
 
 class NiPoint3A

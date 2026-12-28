@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1413fc1e0
 namespace f4m_1413fc1e0 {
@@ -353,22 +354,6 @@ public:
     }
 };
 
-// src: reasoned from the reference-count release and handle mask.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    volatile long refCount;
-};
 
 // src: PC_PDB_2019 0x140153690
 class TESForm {

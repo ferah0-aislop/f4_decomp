@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "Setting.h"
 #include <string.h>
+#include "NiRefObject.h"
 
 // @f4 0x14007f020
 namespace f4m_14007f020 {
@@ -44,17 +45,12 @@ public:
     uint16_t flags;
     uint8_t type;
 };
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    volatile long referenceCount;
-};
 template<class T> class NiPointer {
 public:
     NiPointer(T* object) : object(object)
     {
         if (object)
-            _InterlockedIncrement(&object->referenceCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
     }
     T* object;
 };
@@ -108,15 +104,6 @@ public:
     uint8_t type;        // 12
 };
 
-// src: modding community (NiRefObject: vtable, then the reference count at +08)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    volatile long refCount;   // 08
-};
 
 // src: RTTI
 class bhkWorld : public NiRefObject
@@ -158,17 +145,12 @@ public:
     uint16_t flags;
     uint8_t type;
 };
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    volatile long referenceCount;
-};
 template<class T> class NiPointer {
 public:
     NiPointer(T* object) : object(object)
     {
         if (object)
-            _InterlockedIncrement(&object->referenceCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
     }
     T* object;
 };

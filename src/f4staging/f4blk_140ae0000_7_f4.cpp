@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
@@ -222,12 +223,6 @@ void Interface3D::Renderer::SetUpDisplayAndMask(BSGeometry* apGeometry)
 
 // @f4 0x140ae75a0
 namespace f4m_140ae75a0 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 template<class T> class NiPointer {
 public:
     T *ptr;
@@ -236,9 +231,9 @@ public:
     void operator=(T *value) {
         T *old = ptr;
         if (old != value) {
-            if (value) _InterlockedIncrement(&value->refCount);
+            if (value) _InterlockedIncrement(reinterpret_cast<volatile long*>(&value->m_uiRefCount));
             ptr = value;
-            if (old && !_InterlockedDecrement(&old->refCount)) old->DeleteThis();
+            if (old && !_InterlockedDecrement(reinterpret_cast<volatile long*>(&old->m_uiRefCount))) old->DeleteThis();
         }
     }
 };

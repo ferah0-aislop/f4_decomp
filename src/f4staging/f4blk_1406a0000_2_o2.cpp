@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406a2040
 namespace f4m_1406a2040 {
@@ -184,7 +185,6 @@ public:
 
 class TBO_InstanceData;
 
-class BSHandleRefObject : public NiRefObject {};
 
 template <class Event>
 class BSTEventSink

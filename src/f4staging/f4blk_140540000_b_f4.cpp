@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14054baf0
 namespace f4m_14054baf0 {
@@ -63,26 +64,6 @@ public:
 };
 
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long iRefCount;
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&iRefCount);
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3FF) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class Actor : public TESForm, public BSHandleRefObject
 {
@@ -174,7 +155,7 @@ public:
             uint32_t uiEntryFlags = rEntry.uiFlags;
             if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
             {
-                if ((static_cast<uint32_t>(arSmartPointer.pObject->iRefCount) >> 11) == uiIndex)
+                if ((static_cast<uint32_t>(arSmartPointer.pObject->m_uiRefCount) >> 11) == uiIndex)
                 {
                     return arSmartPointer != 0;
                 }

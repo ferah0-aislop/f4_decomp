@@ -3,25 +3,14 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ccadc0
 namespace f4m_140ccadc0 {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCountAndHandle)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int uiRefCountAndHandle;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCountAndHandle)); }
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
     void DecRefCount() { BSHandleRefObject::DecRefCount(); }
 };
 
@@ -87,7 +76,7 @@ public:
             BSHandleEntry& kEntry = DAT_1438cd030[uiIndex];
             arSmartPointer = kEntry.pObject ? static_cast<T*>(kEntry.pObject) : 0;
             if (!((kEntry.uiFlags >> 26) & 1) || (kEntry.uiFlags & 0x3e00000) != uiAge ||
-                (arSmartPointer->uiRefCountAndHandle >> 11) != uiIndex)
+                (arSmartPointer->m_uiRefCount >> 11) != uiIndex)
             {
                 arHandle.kHandle.uiHandle = 0;
                 arSmartPointer = 0;

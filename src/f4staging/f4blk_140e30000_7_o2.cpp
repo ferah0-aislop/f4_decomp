@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e374c0
 namespace f4m_140e374c0 {
@@ -83,15 +84,6 @@ void FUN_140e374c0(Object* apArg1, void* apArg2)
 // @f4 0x140e37560
 namespace f4m_140e37560 {
 extern const unsigned DAT_1438cce04;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESBoundObject;
 class BGSAction;
 class TESPackage;

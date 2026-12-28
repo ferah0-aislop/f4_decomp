@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140faa010
 namespace f4m_140faa010 {
@@ -227,20 +228,6 @@ void Explosion::Manager::Update(float afSecondsElapsed) {
 namespace f4m_140faa520 {
 
 
-class BSHandleRefObject
-{
-public:
-	virtual ~BSHandleRefObject();
-	virtual void DeleteThis();
-
-	void DecRefCount()
-	{
-		if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-			DeleteThis();
-	}
-
-	long m_uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

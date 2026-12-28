@@ -9,14 +9,6 @@
 
 // @f4 0x14080cbc0
 namespace f4m_14080cbc0 {
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class BSAnimationGraphManager {
 public:
   struct Methods {
@@ -66,7 +58,7 @@ public:
   NiPointer() throw() : m_pObject(0) {}
   ~NiPointer() throw() {
     if (m_pObject)
-      m_pObject->Release();
+      m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
     T *pOld = m_pObject;
@@ -75,7 +67,7 @@ public:
         apObject->IncRefCount();
       m_pObject = apObject;
       if (pOld)
-        pOld->Release();
+        pOld->DecRefCount();
     }
     return *this;
   }

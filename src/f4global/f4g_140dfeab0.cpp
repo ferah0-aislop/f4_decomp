@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 class AIProcess;
 class Actor;
@@ -139,14 +140,6 @@ struct OBJ_REFR {
     TESBoundObject* pObjectReference;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 
 template <unsigned int UI_BITS, unsigned int UI_TAG_BITS>

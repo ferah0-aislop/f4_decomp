@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -10,6 +11,8 @@
 #include <intrin.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140bf3d80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -54,27 +57,7 @@ public:
     uint8_t cFormType;          // 0x1A
 };
 
-// Counts references in the low bits of a word it shares with the handle index.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    volatile long iRefCount;    // 0x08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
-    unsigned int GetHandleIndex() const { return static_cast<unsigned int>(iRefCount) >> 11; }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&iRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 class IKeywordFormBase
 {
@@ -339,7 +322,7 @@ public:
             const HandleEntry& rEntry = DAT_1438cd030[uiIndex];
             arspObject = static_cast<T*>(rEntry.pObject);
             if (!(rEntry.uiBits & HandleEntry::IN_USE) || (rEntry.uiBits & HandleEntry::AGE_MASK) != uiAge
-                || arspObject.m_pObject->GetHandleIndex() != uiIndex)
+                || arspObject.m_pObject->QHandleEntryIndex() != uiIndex)
             {
                 arHandle.uiBits = 0;
                 arspObject = 0;

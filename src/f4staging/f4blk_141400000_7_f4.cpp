@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1414070f0
 namespace f4m_1414070f0 {
@@ -197,13 +198,6 @@ public:
     }
 };
 
-// src: modding community
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    unsigned int refCount;
-};
 
 // src: PC_PDB_2019 0x141407dd0
 struct BSActiveGraphIfInactiveEvent;

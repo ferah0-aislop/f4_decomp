@@ -2,32 +2,12 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 class HandleManager;
 class TESObjectREFR;
 class Actor;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-
-    unsigned int QRefCount() const
-    {
-        return m_uiRefCount & 0x3ff;
-    }
-};
 
 struct BSHandleEntry
 {

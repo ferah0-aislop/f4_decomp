@@ -46,16 +46,6 @@ extern "C" NiExtraData_141b970b0* FUN_141b970b0(NiExtraData_141b970b0* self, uin
 
 // @f4 0x141b97130
 namespace f4m_141b97130 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class NiExtraData : public NiRefObject {
@@ -100,24 +90,6 @@ void NiPointerNiExtraDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex,
 
 // @f4 0x141b971e0
 namespace f4m_141b971e0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A BSTArray of counted pointers.

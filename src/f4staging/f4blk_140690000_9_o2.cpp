@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140690000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -8,6 +9,8 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406990c0
 namespace f4m_1406990c0 {
@@ -705,19 +708,11 @@ Result_140699ae0* FUN_140699ae0(Result_140699ae0* output, Source_140699ae0* sour
 
 // @f4 0x140699c30
 namespace f4m_140699c30 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-protected:
-    volatile uint32_t refCount;
-};
 
 class BSHandleRefObject : public NiRefObject
 {
 public:
-    uint32_t HandleIndex() const { return refCount >> 11; }
+    uint32_t HandleIndex() const { return m_uiRefCount >> 11; }
 };
 
 template <unsigned IndexBits, unsigned AgeBits>
@@ -979,22 +974,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // src: reasoned name (drops one reference; the low 10 bits count them)
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;              // 08
-};
 
 // src: PC_PDB_2019
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1111,6 +1090,6 @@ void ActorCause::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     HandlePointer<Actor> spactor = LookupHandle(hActor);
     apSaveGameBuffer->SaveFormID(spactor.m_pointer, 0);
     if (spactor.m_pointer)
-        spactor.m_pointer->DecRefHandle();
+        spactor.m_pointer->DecRefCount();
 }
 }   // namespace f4m_140699f60

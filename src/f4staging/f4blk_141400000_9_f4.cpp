@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141409580
 namespace f4m_141409580 {
@@ -217,9 +218,6 @@ namespace BSScript
 
 
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 struct OBJ_REFR
 {
@@ -531,9 +529,6 @@ namespace BSScript
 
 
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 struct OBJ_REFR
 {

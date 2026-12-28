@@ -4,6 +4,7 @@
 #include "BSSimpleList.h"
 #include <new>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 class BGSSaveLoadStatsMap;
 class BGSSaveLoadFormInfo;
@@ -519,12 +520,6 @@ public:
     void SetPersistentCell(TESObjectCELL* apCell);
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    long uiRefCount;
-};
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:

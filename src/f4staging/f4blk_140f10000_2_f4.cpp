@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "hkPlanarPrelude.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f12c20
 #pragma push_macro("VSLOT")
@@ -228,9 +229,6 @@ public:
     }
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 template <class T>
 class BSTEventSink

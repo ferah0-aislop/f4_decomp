@@ -8,21 +8,13 @@
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14065d050
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_14065d050 {
 class Actor;
-class BSHandleRefObject : public NiRefObject {
-public:
-  virtual void DeleteThis() throw();
-  void Release() throw() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class ExtraDataList;
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   float w;
@@ -59,7 +51,7 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) throw() {
     T *old = ptr;
@@ -68,7 +60,7 @@ public:
         value->IncRefCount();
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };

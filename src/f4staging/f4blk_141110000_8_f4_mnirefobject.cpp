@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include <float.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x141118dc0
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
@@ -47,16 +48,6 @@ public:
   T *operator->() const { return m_pObject; }
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (!((_InterlockedExchangeAdd(reinterpret_cast<long *>(&m_uiRefCount),
-                                   -1) -
-           1) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   void IncRefCount() { BSHandleRefObject::IncRefCount(); }

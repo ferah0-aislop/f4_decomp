@@ -7,23 +7,11 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e3b8f0
 namespace f4m_140e3b8f0 {
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    volatile long refCount;
-};
 
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

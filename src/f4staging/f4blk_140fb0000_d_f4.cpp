@@ -2,23 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140fbd310
 namespace f4m_140fbd310 {
-// The handle-counted part of a reference.  src: modding community (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRef() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 class TESObjectREFR {
 public:
@@ -32,7 +19,7 @@ struct RefHolder {
     RefHolder() : object(0) {}
     ~RefHolder() {
         if (object) {
-            object->handleRef.DecRef();
+            object->handleRef.DecRefCount();
         }
     }
 

@@ -9,21 +9,11 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14084e000
 namespace f4m_14084e000 {
 class HandleManager;
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  long refCount;
-  void Release() throw() {
-    unsigned remaining = _InterlockedDecrement(&refCount);
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 
 
 template <class T> class NiPointer {
@@ -32,17 +22,17 @@ public:
   NiPointer() throw() : ptr(0) {}
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   operator T *() const throw() { return ptr; }
   void Set(T *value) throw() {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };
@@ -94,7 +84,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     HandleEntry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut.Set(static_cast<T *>(rEntry.object));
     if (!(rEntry.state & 0x4000000) || (rEntry.state & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != iIndex) {
+        (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != iIndex) {
       spSmartPointerOut.Set(0);
     }
   } else {
@@ -113,7 +103,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     HandleEntry &rEntry = DAT_1438cd030[iIndex];
     spSmartPointerOut.Set(static_cast<T *>(rEntry.object));
     if (!(rEntry.state & 0x4000000) || (rEntry.state & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != iIndex) {
+        (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != iIndex) {
       aHandle.value = 0;
       spSmartPointerOut.Set(0);
     }
@@ -230,20 +220,6 @@ namespace f4m_14084e160 {
 
 class TESObjectREFR;
 
-// src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
-// references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, operator= and its parameter, the conversion and
 // operator->)

@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406d0070
 namespace f4m_1406d0070 {
@@ -273,21 +274,6 @@ void BGSProcedureEscortExecState::ClearTarget()
 // @f4 0x1406d0320
 namespace f4m_1406d0320 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (Actor)
 class Actor : public TESForm, public BSHandleRefObject
@@ -534,7 +520,7 @@ void BGSProcedureEscortExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
         ActorPointer actor = LookupActor((*actors)[i]);
         apSaveGameBuffer->SaveFormID(actor.m_pointer, 0);
         if (actor.m_pointer)
-            actor.m_pointer->DecRefHandle();
+            actor.m_pointer->DecRefCount();
     }
     apSaveGameBuffer->Write(bInitialized);
     apSaveGameBuffer->Write(bPreferPreferredPath);

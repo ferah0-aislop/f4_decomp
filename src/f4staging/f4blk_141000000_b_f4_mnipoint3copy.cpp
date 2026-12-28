@@ -1,27 +1,17 @@
 // src/f4staging/f4blk_141000000_b_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIREFOBJECT_COUNTED_IN
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x14100b7f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace f4m_14100b7f0 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (NiRefObject; a private copy of the flag-only header with the engine's inline constructor, which
-// the shared header does not declare: vtable, count 0, one more object)
-class NiRefObject
-{
-public:
-    NiRefObject() { m_uiRefCount = 0; _InterlockedIncrement(reinterpret_cast<long*>(&ms_uiObjects)); }
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    unsigned int m_uiRefCount;
-    static unsigned int ms_uiObjects;
-};
 
 // src: PC_PDB_2019 (CombatObject, the base of CombatCoverLocation)
 class CombatObject : public NiRefObject

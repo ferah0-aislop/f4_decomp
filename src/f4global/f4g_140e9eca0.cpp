@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts,
 // virtual slots and template arguments of the stand-in types; template parameter names are ours as
@@ -82,25 +83,6 @@ public:
 // a .data global with no name in the shared map: the default equip index (DAT_1458e2998, src: PDB 1.10.155)
 extern const BGSEquipIndex DAT_1458e2998;
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount, QRefCount,
-// IsHandleValid, QHandleEntryIndex, ClearHandleEntryIndex and SetHandleEntryIndex; the low ten bits
-// of the count are handle references, the bits from eleven up the handle entry index; a private
-// stand-in because the shared header declares no QRefCount or QHandleEntryIndex)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QRefCount() const { return m_uiRefCount & 0x3ff; }
-    bool IsHandleValid() const { return QRefCount() != 0; }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-    void ClearHandleEntryIndex();
-    void SetHandleEntryIndex(unsigned int auiIndex);
-};
 
 // src: PDB 1.10.155 (the destructor, the size, 0x20)
 class TESForm

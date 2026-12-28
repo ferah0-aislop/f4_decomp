@@ -9,6 +9,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141036050
 namespace f4m_141036050 {
@@ -34,18 +35,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& out);
 };
 
-class BSHandleRefObject {
-public:
-    void** vptr;
-    volatile long refCount;
-    void DecRef() {
-        const long r = _InterlockedExchangeAdd(&refCount, -1) - 1;
-        if ((r & 0x3ff) == 0) {
-            typedef void (*FreeFn)(BSHandleRefObject*);
-            ((FreeFn)vptr[1])(this);
-        }
-    }
-};
 
 class Actor {
 public:
@@ -285,7 +274,7 @@ extern "C" ForEachResult FUN_141036050(const CombatGroup* group, const ForEachFu
                     *functor.found = pMember;
                 result = (*functor.found == 0) ? kContinue : kStop;
             }
-            pMember->handleRef.DecRef();
+            pMember->handleRef.DecRefCount();
         }
     }
     return result;
@@ -720,17 +709,6 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 namespace BSContainer
@@ -838,17 +816,6 @@ BSContainer::ForEachResult CombatGroup::FUN_141036770(const InCombatWithMemberLa
 namespace f4m_141036850 {
 struct Actor;
 
-// The handle reference object of a reference: a NiRefObject whose release only
-// frees the object when the low 10 handle bits are clear.
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 struct Actor
 {
@@ -941,17 +908,6 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 namespace BSContainer

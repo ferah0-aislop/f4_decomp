@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140130000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140138050
 namespace f4m_140138050 {
@@ -70,13 +72,6 @@ Object* FUN_1401380f0(Object* apThis)
 
 // @f4 0x140138110
 namespace f4m_140138110 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	void** pVtable;
@@ -90,7 +85,7 @@ void FUN_140138110(Object* apThis)
 	apThis->pVtable = DAT_142c57c48;
 	if (NiRefObject* p8 = apThis->p8)
 	{
-		if (_InterlockedDecrement(&p8->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p8->m_uiRefCount)) == 0)
 			p8->DeleteThis();
 	}
 	apThis->pVtable = DAT_142c4bf38;
@@ -112,22 +107,7 @@ namespace f4m_140138160 {
 
 
 // Private stand-ins until include/ has the types.
-// Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) == 0)
-            DeleteThis();
-    }
-
-    uint32_t refCount;
-};
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
 

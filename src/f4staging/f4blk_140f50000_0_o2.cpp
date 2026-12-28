@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f501a0
 namespace f4m_140f501a0 {
@@ -51,15 +52,6 @@ struct PlayerCharacter {
 };
 extern PlayerCharacter *DAT_145aa4388;
 
-struct BSHandleRefObject {
-    virtual void v0();
-    virtual void DeleteThis();
-    long count;
-    void DecRefCount() throw() {
-        if (!(_InterlockedDecrement(&count) & 0x3ff))
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR {
 public:

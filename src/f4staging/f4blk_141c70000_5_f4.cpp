@@ -90,14 +90,6 @@ public:
 extern const NiPoint3 DAT_1438487a0;
 extern const NiPoint3 DAT_1438487b0;
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // inferred name
-
-    long uiRefCount;
-};
 
 class NiNode;
 class NiRTTI;

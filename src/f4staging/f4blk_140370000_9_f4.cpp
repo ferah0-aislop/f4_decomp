@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403795d0
 namespace f4m_1403795d0 {
@@ -97,11 +98,6 @@ namespace f4m_140379a70 {
 
 class HandleManager;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-	uint32_t QRefCount() const { return m_uiRefCount & 0x3FF; }
-};
 
 class TESForm
 {

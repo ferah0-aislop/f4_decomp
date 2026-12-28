@@ -6,21 +6,10 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f5a0b0
 namespace f4m_140f5a0b0 {
-// src: RTTI and the packed reference count used by actor handles
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        const unsigned int count =
-            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if ((count & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 // src: RTTI, reference-counting base follows TESForm
 class TESObjectREFR : public TESForm, public BSHandleRefObject

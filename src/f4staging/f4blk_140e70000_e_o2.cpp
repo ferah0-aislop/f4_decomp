@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e7e530
 namespace f4m_140e7e530 {
@@ -32,14 +33,6 @@ struct OBJ_REFR {
 };
 class TESObjectCELL;
 class TESWorldSpace;
-class BSHandleRefObject : public NiRefObject {
-  public:
-    void ReleaseHandleRef() {
-        unsigned remaining = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-        if (!(remaining & 0x3ff))
-            DeleteThis();
-    }
-};
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
   public:
     unsigned handle;
@@ -51,7 +44,7 @@ template <class T> class NiPointer {
     NiPointer() : ptr(0) {}
     ~NiPointer() {
         if (ptr)
-            ptr->ReleaseHandleRef();
+            ptr->DecRefCount();
     }
     NiPointer &operator=(T *other) {
         if (ptr != other) {
@@ -60,7 +53,7 @@ template <class T> class NiPointer {
                 other->IncRefCount();
             ptr = other;
             if (old)
-                old->ReleaseHandleRef();
+                old->DecRefCount();
         }
         return *this;
     }
@@ -260,15 +253,6 @@ struct OBJ_REFR {
 };
 class TESObjectCELL;
 class TESWorldSpace;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void ReleaseHandleRef() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned handle;
@@ -281,7 +265,7 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->ReleaseHandleRef();
+      ptr->DecRefCount();
   }
   NiPointer &operator=(T *other) {
     if (ptr != other) {
@@ -290,7 +274,7 @@ public:
         other->IncRefCount();
       ptr = other;
       if (old)
-        old->ReleaseHandleRef();
+        old->DecRefCount();
     }
     return *this;
   }

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140d60000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <string.h>
 #include <new>
+#include "NiRefObject.h"
 
 // @f4 0x140d64030
 namespace f4m_140d64030 {
@@ -525,14 +527,6 @@ bool BSTScatterTableKernel::GetAt(const BSTScatterTableEntry* apTable, uint32_t 
 
 // @f4 0x140d64660
 namespace f4m_140d64660 {
-// A reference-counted scene-graph object: the vtable pointer first, the reference count at 0x08.
-// src: CommonLibF4
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long refCount;
-};
 
 // src: CommonLibF4
 class NiNode : public NiRefObject {
@@ -584,7 +578,7 @@ void FUN_140d64660(NiNodeSetTable* aTable, void (&aFunctor)(const NiPointer&, co
 				NiNode* object = entry->Item.m_pObject;
 				entry->pNext = nullptr;
 				if (object != nullptr) {
-					uint32_t newRefCount = _InterlockedDecrement(&object->refCount);
+					uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
 					if (newRefCount == 0)
 						object->DeleteThis();
 				}
@@ -1269,15 +1263,6 @@ void FUN_140d64f60(Object* apArg1)
 
 // @f4 0x140d64f70
 namespace f4m_140d64f70 {
-// Reference-counted engine object (NiRefObject layout): slot 1 deletes the object.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;  // 0x08
-};
 
 // Counted pointer (NiPointer).
 struct RefPointer
@@ -1291,7 +1276,7 @@ struct RefPointer
 void RefPointer::FUN_140d64f70()
 {
     NiRefObject* held = object;
-    if (held && _InterlockedDecrement(&held->refCount) == 0)
+    if (held && _InterlockedDecrement(reinterpret_cast<volatile long*>(&held->m_uiRefCount)) == 0)
         held->DeleteThis();
 }
 }   // namespace f4m_140d64f70

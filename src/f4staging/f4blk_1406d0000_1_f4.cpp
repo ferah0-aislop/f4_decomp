@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406d1740
 namespace f4m_1406d1740 {
@@ -76,13 +77,6 @@ class TESContainer;
 class TESWorldSpace;
 class TESBoundObject;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() {
-    if (((_InterlockedExchangeAdd(reinterpret_cast<long *>(&m_uiRefCount), -1) - 1) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 template <class T> class NiPointer {
 public:

@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e833e0
 namespace f4m_140e833e0 {
@@ -58,21 +59,6 @@ public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<TESObjectREFR>& a_handle, NiPointer<TESObjectREFR>& a_ptr);
 };
 
-// The handle reference count every reference object carries
-class BSHandleRefObject
-{
-public:
-    virtual void Destroy();   // slot 0
-    virtual void DeleteThis();   // slot 1
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    unsigned int m_uiRefCount;   // 0x8
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -231,7 +217,7 @@ bool AIProcess::ProcessDialogueActivate_MiddleHigh(Actor* apActor)
 
                 if (pStartedActor != nullptr)
                 {
-                    pStartedActor->handleRefObject.DecRefHandle();
+                    pStartedActor->handleRefObject.DecRefCount();
                     pTarget = sptarget.m_pObject;
                 }
             }
@@ -253,7 +239,7 @@ bool AIProcess::ProcessDialogueActivate_MiddleHigh(Actor* apActor)
         }
 
         if (pTarget != nullptr)
-            pTarget->handleRefObject.DecRefHandle();
+            pTarget->handleRefObject.DecRefCount();
     }
     else
     {

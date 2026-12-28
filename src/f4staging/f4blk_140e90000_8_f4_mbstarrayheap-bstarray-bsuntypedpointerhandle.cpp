@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -20,6 +21,8 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e986d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -216,34 +219,7 @@ public:
     ~BipedAnim();
 };
 
-// src: PDB 1.10.155 (the virtual destructor and DeleteThis in slot 1, the reference count at +8, DecRefCount)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-    unsigned int IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int DecRefCount()
-    {
-        unsigned int uiCount = _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1;
-        if (!uiCount)
-            DeleteThis();
-        return uiCount;
-    }
-
-protected:
-    unsigned int m_uiRefCount;
-
-public:
-    unsigned char unknown00C[0x4];
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-};
 
 // src: PDB 1.10.155 (the virtual destructor; the other slots by their offset)
 class NiAVObject : public NiRefObject

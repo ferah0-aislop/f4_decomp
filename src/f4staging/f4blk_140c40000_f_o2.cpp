@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c4f010
 namespace f4m_140c4f010 {
@@ -327,17 +328,6 @@ public:
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long references;
-    void DecRefCount() {
-        unsigned remaining = _InterlockedDecrement(&references);
-        if ((remaining & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 class Actor : public TESForm {
 public:
     BSHandleRefObject handleRef;
@@ -978,22 +968,6 @@ public:
                                 NiPointer<T>& pointer) throw();
 };
 
-// src: RTTI and modding community
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & kReferenceCountMask) == 0)
-            DeleteThis();
-    }
-
-private:
-    enum { kReferenceCountMask = 0x3ff };
-    volatile long refCount;
-};
 
 // src: modding community and the position member access
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

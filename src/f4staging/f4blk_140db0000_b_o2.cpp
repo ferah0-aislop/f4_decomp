@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dbb280
 namespace f4m_140dbb280 {
@@ -721,13 +722,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (class name)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t refCount;  // src: reasoned name
-};
 
 // src: PC_PDB_2019 (class name)
 class IAnimationGraphManagerHolder {

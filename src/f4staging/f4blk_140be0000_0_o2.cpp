@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140be0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
 #include <memory>
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140be0010
 namespace f4m_140be0010 {
@@ -785,12 +788,6 @@ void FUN_140be0a50(SortedRange* range, void* items, unsigned int low, unsigned i
 
 // @f4 0x140be0e10
 namespace f4m_140be0e10 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    volatile long m_uiRefCount;
-};
-class BSHandleRefObject : public NiRefObject {};
 class TESFileArray;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class NiAVObject : public NiRefObject {};
@@ -801,7 +798,7 @@ public:
     NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) {
         T* object = other.m_pObject;
         if (object)
-            _InterlockedIncrement(&object->m_uiRefCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
         m_pObject = object;
     }
 };

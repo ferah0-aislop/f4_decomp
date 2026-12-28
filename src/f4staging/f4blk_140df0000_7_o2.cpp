@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140df7020
 namespace f4m_140df7020 {
@@ -150,13 +151,6 @@ public:
 };
 
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-private:
-    uint32_t refCount;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;

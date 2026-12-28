@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142870000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x142877080
 namespace f4m_142877080 {
@@ -38,11 +40,6 @@ namespace f4m_142877750 {
 // Selects the technique of an image-space pass, fills its shader constants and binds its
 // textures and render states.  src: reasoned name
 
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
 
 // The renderer's view of a texture.
 struct RendererTexture {
@@ -269,9 +266,9 @@ struct TexturePointer {
         if (object != source) {
             NiTexture* previous = object;
             if (source)
-                _InterlockedIncrement(&source->refCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&source->m_uiRefCount));
             object = source;
-            if (previous && !_InterlockedDecrement(&previous->refCount))
+            if (previous && !_InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount)))
                 previous->DeleteThis();
         }
     }
@@ -279,14 +276,14 @@ struct TexturePointer {
         NiTexture* previous = object;
         NiTexture* source = other.object;
         if (source)
-            _InterlockedIncrement(&source->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&source->m_uiRefCount));
         object = source;
-        if (previous && !_InterlockedDecrement(&previous->refCount))
+        if (previous && !_InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount)))
             previous->DeleteThis();
     }
     void Release() {
         NiTexture* released = object;
-        if (released && !_InterlockedDecrement(&released->refCount))
+        if (released && !_InterlockedDecrement(reinterpret_cast<long*>(&released->m_uiRefCount)))
             released->DeleteThis();
     }
 };

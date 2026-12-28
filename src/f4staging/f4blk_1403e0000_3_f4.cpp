@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -14,6 +15,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403e30d0
 namespace f4m_1403e30d0 {
@@ -132,15 +134,6 @@ namespace ActorValueEvents {
 struct ActorValueChangedEvent;
 }
 
-// src: PC_PDB_2019 class key and base; modding community reference count mask
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: PC_PDB_2019 array bases
 
@@ -320,20 +313,6 @@ public:
 
 extern BSFixedString DAT_1459d6e30;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    long m_uiRefCount;
-};
 
 
 // The unused virtual slots preserve the inherited positions of the calls below.

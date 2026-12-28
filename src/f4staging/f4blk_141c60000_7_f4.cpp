@@ -8,14 +8,6 @@
 
 // @f4 0x141c672f0
 namespace f4m_141c672f0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long DecRefCount() { long c = _InterlockedDecrement(&m_uiRefCount); if (c == 0) DeleteThis(); return c; }
-    volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject
 {

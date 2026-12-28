@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142830000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1428325e0
 namespace f4m_1428325e0 {
@@ -18,26 +20,6 @@ BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty::FUN_1428325e0(Clon
 
 // @f4 0x1428327b0
 namespace f4m_1428327b0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        CheckDelete(lCount);
-    }
-
-    void CheckDelete(const long& lCount)
-    {
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 template <class T>
 class NiPointer

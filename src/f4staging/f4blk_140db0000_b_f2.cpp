@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <math.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dbb570
 namespace f4m_140dbb570 {
@@ -23,11 +24,6 @@ public:
 
 protected:
   virtual bool InitializeAnimationGraphVariables(const GraphPtr &) const;
-};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  long refCount;
 };
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

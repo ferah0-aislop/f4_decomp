@@ -5,26 +5,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140e863f0
 namespace f4m_140e863f0 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    volatile long uiRefCount;
-
-    void IncRefCount() {
-        _InterlockedIncrement(&uiRefCount);
-    }
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class Actor {
 public:

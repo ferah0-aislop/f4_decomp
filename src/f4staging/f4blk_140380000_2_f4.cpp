@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403824d0
 namespace f4m_1403824d0 {
@@ -77,22 +78,6 @@ void BGSLocation::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140382bb0
 namespace f4m_140382bb0 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    unsigned int DecRefCount()
-    {
-        unsigned int count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff))
-            DeleteThis();
-        return count;
-    }
-
-    long refCount;
-};
 
 
 struct SpecialRefMetaData {

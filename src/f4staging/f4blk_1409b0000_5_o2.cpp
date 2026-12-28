@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1409b0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -8,6 +9,8 @@
 #include <new>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409b5490
 namespace f4m_1409b5490 {
@@ -48,23 +51,6 @@ uint32_t FUN_1409b5510()
 
 // @f4 0x1409b5a70
 namespace f4m_1409b5a70 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 extern int DAT_1438cce00;
 extern MemoryManager DAT_1438cc980;
@@ -99,7 +85,7 @@ public:
 		T* old = m_object;
 		if (old != a_object) {
 			if (a_object) {
-				_InterlockedIncrement(&a_object->m_refCount);
+				_InterlockedIncrement(reinterpret_cast<volatile long*>(&a_object->m_uiRefCount));
 			}
 			m_object = a_object;
 			if (old) {
@@ -236,16 +222,6 @@ extern "C" bool FUN_1409b5bd0(Cls_1409b5bd0* self)
 // @f4 0x1409b5c40
 namespace f4m_1409b5c40 {
 class HandleManager;
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  long refCount;
-  void Release() throw() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 
 
 template <class T> class NiPointer {
@@ -255,16 +231,16 @@ public:
 
   ~NiPointer() throw() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) throw() {
     T *old = ptr;
     if (old != value) {
       if (value)
-        _InterlockedIncrement(&value->refCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };
@@ -310,7 +286,7 @@ public:
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }

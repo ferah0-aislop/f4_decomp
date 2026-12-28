@@ -6,17 +6,10 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140703940
 namespace f4m_140703940 {
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRef() {
-    long count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -42,7 +35,7 @@ public:
         obj->IncRefCount();
       pObject = obj;
       if (old)
-        old->DecRef();
+        old->DecRefCount();
     }
     return *this;
   }
@@ -57,7 +50,7 @@ public:
   }
   ~NiPointer() {
     if (pObject)
-      pObject->DecRef();
+      pObject->DecRefCount();
   }
 };
 struct HandleEntry {
@@ -285,17 +278,6 @@ class BSPathingAvoidNodeArray;
 class TESPackage;
 class TESObjectREFR;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount() {
-        unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned refCount;
-};
 
 template <unsigned A, unsigned B>
 class BSUntypedPointerHandle {

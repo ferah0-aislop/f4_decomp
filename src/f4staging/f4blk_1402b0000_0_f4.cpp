@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1402b0280
 namespace f4m_1402b0280 {
@@ -206,19 +207,6 @@ public:
     unsigned char pad1b[5];
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    unsigned int uiRefCount;
-};
 
 class TESObjectREFR : public TESFormT, public BSHandleRefObject {
 public:

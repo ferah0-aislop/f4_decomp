@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14058ce60
 namespace f4m_14058ce60 {
@@ -153,7 +154,6 @@ public:
     void* pStopWait;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 
 template <class T>
 class BSTEventSink {

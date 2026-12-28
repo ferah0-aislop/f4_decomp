@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140a92350
 namespace f4m_140a92350 {
@@ -281,21 +282,6 @@ void HUDQuickContainerDataModel::BeforeOpeningAnotherMenu()
 
 // @f4 0x140a926b0
 namespace f4m_140a926b0 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&handleAndRefCount, -1) - 1) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-private:
-    enum { kRefCountMask = 0x3ff };
-    volatile long handleAndRefCount;
-};
 
 class TESObjectREFR {
 public:
@@ -468,15 +454,6 @@ public:
 };
 class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
-struct BSHandleRefObject {
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  long refCount;
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm {
 public:
   BSHandleRefObject handleRefObject;

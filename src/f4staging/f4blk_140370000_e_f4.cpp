@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14037eb30
 namespace f4m_14037eb30 {
@@ -37,17 +38,6 @@ class BGSMusicType : public TESForm {};
 class TESFaction : public TESForm {};
 class BGSLocationRefType : public TESForm {};
 class TESNPC : public TESForm {};
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-  void Release() {
-    unsigned n = _InterlockedDecrement(&refCount);
-    if (!(n & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char refData[0x100 - sizeof(TESForm) - sizeof(BSHandleRefObject)];
@@ -58,11 +48,11 @@ struct RefPointer {
   TESObjectREFR *ptr;
   explicit RefPointer(TESObjectREFR *p) : ptr(p) {
     if (p)
-      _InterlockedIncrement(&p->refCount);
+      _InterlockedIncrement(reinterpret_cast<long*>(&p->m_uiRefCount));
   }
   ~RefPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
 };
 extern unsigned *FUN_14000a8a0(unsigned *, TESObjectREFR *);

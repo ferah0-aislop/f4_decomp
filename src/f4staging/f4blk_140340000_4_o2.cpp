@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140344000
 namespace f4m_140344000 {
@@ -595,7 +596,6 @@ public:
     static bool IsLockpick(TESForm* form);
 };
 
-class BSHandleRefObject : public NiRefObject {};
 template <class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 template <class Event> class BSTEventSource {
     BSSpinLock lock;

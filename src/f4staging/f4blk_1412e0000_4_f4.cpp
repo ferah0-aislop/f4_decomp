@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1412e4180
 namespace f4m_1412e4180 {
@@ -417,17 +418,6 @@ public:
     Handle kHandle;
 };
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 class TESContainer;

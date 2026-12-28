@@ -398,17 +398,6 @@ namespace f4m_1411d9400 {
 extern float DAT_143724200;
 extern float DAT_1437241e8;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRef() {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class MovementControllerNPC {
 public:
@@ -508,7 +497,7 @@ void CombatPath::StopImmediate()
             }
             pOwner->StopMoving(fTime);
             pOwner->QMovementControllerNPC().p->SetSprinting(false);
-            pOwner->ref.DecRef();
+            pOwner->ref.DecRefCount();
         }
     }
     int eOld = eState;
@@ -535,7 +524,7 @@ void CombatPath::StopImmediate()
                 e.eNewState = eState;
                 pSource->NotifyInternal<const CombatPathStateChangeEvent>(e);
             }
-            pOwner->ref.DecRef();
+            pOwner->ref.DecRefCount();
         }
     }
 }
@@ -546,17 +535,6 @@ namespace f4m_1411d9570 {
 extern float DAT_143724200;
 extern float DAT_1437241e8;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRef() {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class MovementControllerNPC {
 public:
@@ -642,7 +620,7 @@ void CombatPath::Pause()
             }
             pOwner->StopMoving(fTime);
             pOwner->QMovementControllerNPC().p->SetSprinting(false);
-            pOwner->ref.DecRef();
+            pOwner->ref.DecRefCount();
         }
     }
     int eOld = eState;
@@ -662,7 +640,7 @@ void CombatPath::Pause()
                 e.eNewState = eState;
                 pSource->NotifyInternal<const CombatPathStateChangeEvent>(e);
             }
-            pOwner->ref.DecRef();
+            pOwner->ref.DecRefCount();
         }
     }
 }
@@ -670,20 +648,6 @@ void CombatPath::Pause()
 
 // @f4 0x1411d96c0
 namespace f4m_1411d96c0 {
-class BSHandleRefObject
-{
-public:
-	virtual void Unk00();
-	virtual void DeleteThis();  // 08
-
-	void DecRefCount()
-	{
-		if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0)
-			DeleteThis();
-	}
-
-	long refCount;  // 08 (low 10 bits)
-};
 
 struct StateListener;
 

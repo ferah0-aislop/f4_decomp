@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140e70000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NiRefObject.h"
 
 // @f4 0x140e700a0
 namespace f4m_140e700a0 {
@@ -337,14 +339,6 @@ struct BGSEquipIndex {
     uint32_t index;
 };
 
-// A reference-counted object (Gamebryo): the count at 0x8, slot 1 deletes it.  src: Gamebryo NiRefObject
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;
-};
 
 // A smart pointer to a reference-counted object.  src: Gamebryo NiPointer
 template <class T>
@@ -353,7 +347,7 @@ public:
     NiPointer() : object(0) {}
     ~NiPointer()
     {
-        if (object && _InterlockedDecrement(&object->refCount) == 0) {
+        if (object && _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount)) == 0) {
             object->DeleteThis();
         }
     }

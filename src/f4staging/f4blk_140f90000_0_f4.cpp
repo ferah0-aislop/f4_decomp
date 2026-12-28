@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f90350
 namespace f4m_140f90350 {
@@ -516,9 +517,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class IAnimationGraphManagerHolder
 {

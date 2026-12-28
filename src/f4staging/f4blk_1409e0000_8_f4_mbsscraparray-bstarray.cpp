@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409e8e80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,20 +19,6 @@ class NiAVObject;
 class BSExtraData;
 class TESActorBase;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRef()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class BSReadWriteLock
 {
@@ -160,7 +147,7 @@ public:
     ~NiPointer()
     {
         if (m_pObject)
-            m_pObject->DecRef();
+            m_pObject->DecRefCount();
     }
     operator T*() const { return m_pObject; }
     T* operator->() const { return m_pObject; }

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410fa340
 namespace f4m_1410fa340 {
@@ -268,12 +269,6 @@ void CombatBehaviorCircle::Update() {
 
 // @f4 0x1410faaf0
 namespace f4m_1410faaf0 {
-class BSHandleRefObject : public NiRefObject {
-public:
-    void Release() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff)) DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
@@ -282,7 +277,7 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
   void Set(T *value) {
     T *old = ptr;
@@ -291,7 +286,7 @@ public:
         _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
       ptr = value;
       if (old)
-        old->Release();
+        old->DecRefCount();
     }
   }
 };

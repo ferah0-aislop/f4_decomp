@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x1403c9b10
 namespace f4m_1403c9b10 {
@@ -39,18 +40,6 @@ struct RefVTable
     NiObjectNET* (*Get3D)(TESObjectREFR* self);  // +0x460
 };
 
-// BSHandleRefObject  // src: CommonLibF4
-struct BSHandleRefObject
-{
-    RefVTable* vtable;          // +0x00
-    volatile long m_uiRefCount; // +0x08
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            vtable->DeleteThis(this);
-    }
-};
 
 // LOADED_REF_DATA  // src: PDB 1.10.155
 struct LoadedRefData

@@ -913,24 +913,6 @@ extern "C" void FUN_141c3bc90(FUN_1405adaf0_Target* rcx, void* rdx)
 
 // @f4 0x141c3bcb0
 namespace f4m_141c3bcb0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // An entry handed to the owner: a reference-counted pointer at +0x10.
@@ -1153,19 +1135,6 @@ void NiSequence::SetName(const char* apcName)
 
 // @f4 0x141c3bff0
 namespace f4m_141c3bff0 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-};
 
 class NiSequence : public NiRefObject {};
 
@@ -1187,7 +1156,7 @@ public:
         T* next = other.m_pObject;
         if (previous != next) {
             if (next)
-                _InterlockedIncrement(&next->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&next->m_uiRefCount));
             m_pObject = next;
             if (previous)
                 previous->DecRefCount();

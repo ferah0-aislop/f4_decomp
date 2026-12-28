@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14013c160
 namespace f4m_14013c160 {
@@ -20,7 +21,6 @@ class BGSModelMaterialSwap : public TESModel {};
 class BGSExplosion;
 class BGSDebris;
 
-class BSHandleRefObject : public NiRefObject {};
 
 
 template <class Event>

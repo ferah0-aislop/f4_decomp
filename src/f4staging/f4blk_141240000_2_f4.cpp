@@ -5,23 +5,10 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141242a50
 namespace f4m_141242a50 {
-// A reference-counted object that handles can point to; the low 10 bits of the count are references.  src: modding community
-class BSHandleRefObject {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 class TESForm {
 public:

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140bc87c0
 namespace f4m_140bc87c0 {
@@ -92,20 +93,6 @@ template <> inline ExtraTextDisplayData* ExtraDataList::GetByType<ExtraTextDispl
     return static_cast<ExtraTextDisplayData*>(GetTextDisplayDataExtraData(this));
 }
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (!(_InterlockedDecrement(&refCount) & 0x3ff))
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class TESObjectREFR {
 public:

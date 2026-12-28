@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140eb9000
 namespace f4m_140eb9000 {
@@ -18,17 +19,6 @@ void FUN_140eb9000(uint64_t arg1)
 
 // @f4 0x140eb9030
 namespace f4m_140eb9030 {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject() throw();
-  virtual void DeleteThis() throw();
-  void DeleteThisNT() throw() { DeleteThis(); }
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-      DeleteThisNT();
-  }
-  volatile long m_uiRefCount;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class TESObjectCELL {
 public:

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c24200
 namespace f4m_140c24200 {
@@ -18,16 +19,6 @@ public:
     void UnregisterSink(BSTEventSink<E>* pSink) throw();
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    long uiRefCount;
-    void DecRefCount() throw() {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -46,7 +37,7 @@ public:
         T* pOld = m_pObject;
         if (pOld != apObject) {
             if (apObject)
-                _InterlockedIncrement(&apObject->uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&apObject->m_uiRefCount));
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -84,7 +75,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleEntry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = 0;
         }
     } else {

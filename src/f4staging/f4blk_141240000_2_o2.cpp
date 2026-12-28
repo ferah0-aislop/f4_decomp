@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_141240000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141242140
 namespace f4m_141242140 {
@@ -185,11 +188,6 @@ extern const NiMatrix3 DAT_143848810;
 struct NiQuaternion {
   float w, x, y, z;
 };
-struct NiRefObject {
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long references;
-};
 class NiAVObject : public NiRefObject {};
 template <class T> struct NiPointer {
   T *ptr;
@@ -197,10 +195,10 @@ template <class T> struct NiPointer {
     T *old = ptr;
     if (old != p) {
       if (p)
-        _InterlockedIncrement(&p->references);
+        _InterlockedIncrement(reinterpret_cast<long*>(&p->m_uiRefCount));
       ptr = p;
       if (old) {
-        unsigned int uiCount = _InterlockedDecrement(&old->references);
+        unsigned int uiCount = _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount));
         if (uiCount == 0)
           old->DeleteThis();
       }
@@ -408,12 +406,6 @@ struct NiRefObject {
       DeleteThis();
   }
 };
-struct BSHandleRefObject : NiRefObject {
-  void release() {
-    if (!(_InterlockedDecrement(&references) & 0x3ff))
-      DeleteThis();
-  }
-};
 struct Actor {
   struct Methods {
     void *preceding[199];
@@ -421,7 +413,7 @@ struct Actor {
   } *methods;
   char objectHeader[24];
   BSHandleRefObject handle;
-  void release() { handle.release(); }
+  void release() { handle.DecRefCount(); }
 };
 struct NiUpdateData {
   NiUpdateData()

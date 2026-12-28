@@ -3,24 +3,11 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14070a020
 namespace f4m_14070a020 {
 struct Point { float x, y, z; };
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long uiRefCount;
-};
 
 class TESObjectREFR {
 public:
@@ -108,7 +95,7 @@ public:
             BSHandleEntry& rEntry = DAT_1438cd030[uiIndex];
             arPointer = rEntry.pObject ? reinterpret_cast<T*>(reinterpret_cast<char*>(rEntry.pObject) - 0x20) : 0;
             if ((rEntry.uiHandleBits & 0x4000000) == 0 || (rEntry.uiHandleBits & 0x3e00000) != (uiBits & 0x3e00000)
-                || (static_cast<uint32_t>(arPointer.m_pObject->handleRefObject.uiRefCount) >> 11) != uiIndex)
+                || (static_cast<uint32_t>(arPointer.m_pObject->handleRefObject.m_uiRefCount) >> 11) != uiIndex)
                 arPointer = 0;
         } else {
             arPointer = 0;

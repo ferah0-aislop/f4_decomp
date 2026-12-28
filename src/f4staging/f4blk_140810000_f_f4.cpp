@@ -1,26 +1,23 @@
 // src/f4staging/f4blk_140810000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x14081f9e0
 namespace f4m_14081f9e0 {
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    volatile long refCount;
-};
 
 struct GraphPointer {
     __forceinline GraphPointer() : object(0) {}
     __forceinline ~GraphPointer() {
         NiRefObject* current = object;
         if (current) {
-            if (_InterlockedDecrement(&current->refCount) == 0) {
+            if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&current->m_uiRefCount)) == 0) {
                 delete current;
             }
         }

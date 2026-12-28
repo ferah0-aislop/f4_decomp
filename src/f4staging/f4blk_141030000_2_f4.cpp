@@ -188,22 +188,6 @@ namespace f4m_141032f90 {
 // BSTArray<CombatStrengthActorData,BSScrapArrayAllocator>::Add<CombatMember*,CombatHandlePtr<Actor> >
 // (Game/AI/Combat/CombatGroup.cpp): appends one entry built from a member and its actor handle.
 
-// src: RTTI (BSHandleRefObject: NiRefObject with the handle count in the upper bits of the refcount)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;   // 08
-};
 
 // src: PC_PDB_2019 (reduced)
 class TESObjectREFR

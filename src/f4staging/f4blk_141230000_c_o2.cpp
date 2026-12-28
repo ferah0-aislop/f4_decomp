@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14123c030
 namespace f4m_14123c030 {
@@ -48,7 +49,6 @@ bool FUN_14123c030(void* context, Entry14123c030** item)
 
 // @f4 0x14123c080
 namespace f4m_14123c080 {
-class BSHandleRefObject : public NiRefObject {};
 class TESFile;
 class CombatController;
 class TESBoundObject;

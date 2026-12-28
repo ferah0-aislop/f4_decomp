@@ -275,14 +275,6 @@ inline void* operator new(size_t auiSize)
     return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf(); // inferred name
-
-    long uiRefCount;
-};
 
 class NiNode;
 class NiRTTI;
@@ -417,28 +409,6 @@ NiObject* NiParticles::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141bb6f50
 namespace f4m_141bb6f50 {
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-
-    void DecRefCount()
-    {
-        long lCount = _InterlockedDecrement(&m_uiRefCount);
-        CheckDelete(lCount);
-    }
-
-    void CheckDelete(const long& lCount)
-    {
-        if (lCount == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
 
 
 class NiParticlesData : public NiRefObject

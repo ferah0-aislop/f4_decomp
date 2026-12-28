@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140641080
 namespace f4m_140641080 {
@@ -163,21 +164,6 @@ public:
     Handle m_handle;
 };
 
-// src: RTTI (BSHandleRefObject; reference count at 08, released through DeleteThis)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;          // 08
-};
 
 
 class Actor;
@@ -382,9 +368,6 @@ public:
     long m_uiRefCount;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 template <class T>
 class NiPointer

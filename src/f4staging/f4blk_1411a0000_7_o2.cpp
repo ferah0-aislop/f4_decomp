@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1411a0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1411a7050
 namespace f4m_1411a7050 {
@@ -392,13 +394,6 @@ namespace f4m_1411a7590 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 
 struct Object
 {
@@ -411,7 +406,7 @@ Object* FUN_1411a7590(Object* apThis, unsigned int auiFlags)
 {
 	if (NiRefObject* p1d8 = apThis->p1d8)
 	{
-		if (_InterlockedDecrement(&p1d8->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p1d8->m_uiRefCount)) == 0)
 			p1d8->DeleteThis();
 	}
 	FUN_1408638f0(apThis);
@@ -430,13 +425,6 @@ namespace f4m_1411a7610 {
 extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* apManager, int* apState);
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 
 struct Object
 {
@@ -449,7 +437,7 @@ Object* FUN_1411a7610(Object* apThis, unsigned int auiFlags)
 {
 	if (NiRefObject* p1d8 = apThis->p1d8)
 	{
-		if (_InterlockedDecrement(&p1d8->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p1d8->m_uiRefCount)) == 0)
 			p1d8->DeleteThis();
 	}
 	FUN_1408638f0(apThis);

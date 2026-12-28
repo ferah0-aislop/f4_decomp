@@ -10,6 +10,7 @@
 #include <utility>
 #include <stdarg.h>
 #include <stdio.h>
+#include "NiRefObject.h"
 
 // @f4 0x1402a1170
 namespace f4m_1402a1170 {
@@ -72,22 +73,6 @@ void BSTObjectArena_1402a1170::FUN_1402a1170(bool abFreeMemory) {
 
 // @f4 0x1402a1200
 namespace f4m_1402a1200 {
-// NiRefObject (reasoned name: the engine base of reference-counted objects): the count at +8, deleted through its second virtual when the count reaches zero.
-struct NiRefObject
-{
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0)
-			DeleteThis();
-		return count;
-	}
-
-	volatile long m_refCount;
-};
 
 struct SmartPointerQueue_1402a1200;
 void FUN_1402a1b00(SmartPointerQueue_1402a1200* a_queue, bool a_flag);

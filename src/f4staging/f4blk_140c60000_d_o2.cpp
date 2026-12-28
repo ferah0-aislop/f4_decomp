@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140c60000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "NiRefObject.h"
 
 // @f4 0x140c6d090
 namespace f4m_140c6d090 {
@@ -761,11 +763,6 @@ extern MemoryManager DAT_1438cc980;
 extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int* state);
 
-struct NiRefObject {
-    virtual ~NiRefObject();
-
-    long refCount;
-};
 
 struct RefPointer {
     NiRefObject* object;
@@ -776,9 +773,9 @@ struct RefPointer {
         NiRefObject* old = object;
         if (incoming != old) {
             if (incoming)
-                _InterlockedIncrement(&incoming->refCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&incoming->m_uiRefCount));
             object = incoming;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+            if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->m_uiRefCount)) == 0)
                 delete old;
         }
         return *this;

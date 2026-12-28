@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406d4220
 namespace f4m_1406d4220 {
@@ -924,21 +925,6 @@ void FUN_1406d4f10(void* object, Container* const& containerRef)
 // @f4 0x1406d4f50
 namespace f4m_1406d4f50 {
 
-// stand-in: BSHandleRefObject (the refcount of a reference)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();          // 08
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long m_refCount;           // 08
-};
 
 // src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -1166,7 +1152,7 @@ public:
         ObjectRefPointer ref = LookupRef(handle);
         buffer->SaveFormID(ref.m_pointer, 0);
         if (ref.m_pointer)
-            ref.m_pointer->DecRefHandle();
+            ref.m_pointer->DecRefCount();
     }
 
     const IAIWorldLocation* pLocation;                      // 08

@@ -11,6 +11,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140811bc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -64,22 +65,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) : HandleT(arOther) {}
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount()
-    {
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-        {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

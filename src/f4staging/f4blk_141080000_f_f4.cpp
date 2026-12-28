@@ -2,22 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14108f640
 namespace f4m_14108f640 {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void Release()
-    {
-        long count = _InterlockedExchangeAdd(&refCount, -1) - 1;
-        if ((count & 0x3ff) == 0) DeleteThis();
-    }
-private:
-    long refCount;
-};
 class Actor;
 class TESObjectREFR
 {
@@ -42,7 +30,7 @@ struct ReferenceOwner
         ResolveHandle_14000ac90(&handle, out);
         p = out.p;
     }
-    ~ReferenceOwner() { if (p) p->handleRef.Release(); }
+    ~ReferenceOwner() { if (p) p->handleRef.DecRefCount(); }
 };
 
 struct Threat

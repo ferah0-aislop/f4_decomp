@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141280000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRefObject.h"
 
 // @f4 0x14128e120
 namespace f4m_14128e120 {
@@ -90,14 +92,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() = 0;
-
-    volatile long m_uiRefCount;
-    unsigned int m_padding;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -294,7 +288,7 @@ addToTable:
     NiNode* parent = apObj->m_pkParent;
     NiPointer<NiAVObject> key;
     key.m_pObject = apObj;
-    _InterlockedIncrement(&apObj->m_uiRefCount);
+    _InterlockedIncrement(reinterpret_cast<volatile long*>(&apObj->m_uiRefCount));
     InventoryTable* table = &visitor->m_data->m_table;
     unsigned int crc;
     BSCRC32::GenerateCRC(crc, reinterpret_cast<unsigned __int64>(apObj), 0);
@@ -302,7 +296,7 @@ addToTable:
     BSTScatterTableKernel<InventoryTraits>::NoOpPreviousValueFunctor handler;
     while (!table->SetAt(table->pTable, hash, key, parent, handler))
         table->Rehash();
-    if (_InterlockedDecrement(&apObj->m_uiRefCount) == 0)
+    if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&apObj->m_uiRefCount)) == 0)
         apObj->DeleteThis();
     return kContinue;
 }

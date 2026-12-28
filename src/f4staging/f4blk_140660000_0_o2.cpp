@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <xmmintrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1406601f0
 namespace f4m_1406601f0 {
@@ -306,13 +307,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-// src: PDB 1.10.155
-class NiRefObject
-{
-public:
-	virtual void dtr_NiRefObject();
-	long iRefCount;  // 08
-};
 
 // src: PDB 1.10.155
 struct AttackData

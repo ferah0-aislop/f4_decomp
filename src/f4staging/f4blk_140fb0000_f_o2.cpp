@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140fb0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x140fbf360
 namespace f4m_140fbf360 {
@@ -119,13 +121,6 @@ extern "C" void FUN_140fbfd40(void* rcx)
 
 // @f4 0x140fbfd70
 namespace f4m_140fbfd70 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;
-};
 
 // A counted pointer.  src: modding community (NiPointer)
 class NiObjectPointer {
@@ -135,10 +130,10 @@ public:
         NiRefObject* incoming = other.object;
         if (old != incoming) {
             if (incoming) {
-                _InterlockedIncrement(&incoming->refCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&incoming->m_uiRefCount));
             }
             object = incoming;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            if (old && _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->m_uiRefCount)) == 0) {
                 old->DeleteThis();
             }
         }

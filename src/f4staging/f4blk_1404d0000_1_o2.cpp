@@ -748,13 +748,6 @@ class BGSKeyword;
 class TBO_InstanceData;
 
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    unsigned char unknown008[0x8];
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

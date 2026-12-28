@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d60000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -9,6 +10,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141d6a130
 namespace f4m_141d6a130 {
@@ -1873,14 +1875,6 @@ void AllocatorArray::FUN_141d6ae70()
 
 // @f4 0x141d6aef0
 namespace f4m_141d6aef0 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	volatile long m_uiRefCount;
-};
 
 class NiAVObject : public NiRefObject
 {
@@ -1895,7 +1889,7 @@ public:
 		T* pobject = m_pObject;
 		if (pobject)
 		{
-			long lcount = _InterlockedDecrement(&pobject->m_uiRefCount);
+			long lcount = _InterlockedDecrement(reinterpret_cast<volatile long*>(&pobject->m_uiRefCount));
 			if (lcount == 0)
 				pobject->DeleteThis();
 		}
@@ -1912,7 +1906,7 @@ public:
 		NiRefObject* pobject = pBone;
 		if (pobject)
 		{
-			long lcount = _InterlockedDecrement(&pobject->m_uiRefCount);
+			long lcount = _InterlockedDecrement(reinterpret_cast<volatile long*>(&pobject->m_uiRefCount));
 			if (lcount == 0)
 				pobject->DeleteThis();
 		}
@@ -2025,24 +2019,6 @@ BSTScatterTableBase<BoneMapTraits>::~BSTScatterTableBase()
 
 // @f4 0x141d6afa0
 namespace f4m_141d6afa0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // Two reference-counted pointers; FUN_141d6afa0 releases both, the second first.
@@ -2063,24 +2039,6 @@ void PointerPair_141d6afa0::FUN_141d6afa0()
 
 // @f4 0x141d6aff0
 namespace f4m_141d6aff0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 // Two reference-counted pointers and a value at +0x18; FUN_141d6aff0 clears the value, then releases the pointers,
 // the second first.

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <functional>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x14130f070
 namespace f4m_14130f070 {
@@ -94,19 +95,6 @@ namespace f4m_14130f570 {
 extern const unsigned char DAT_142ca2068[];
 extern const unsigned char DAT_142d8f198[];
 
-// Reference-counted handle base embedded in script argument objects.  // src: PDB 1.10.155
-struct BSHandleRefObject
-{
-    virtual void slot0();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // Object carrying the handle base at offset 0x20.  // src: PDB 1.10.155 — TESObjectREFR layout
 struct ActorObject
@@ -129,7 +117,7 @@ void FUN_14130f570(FuncImplActor* self)
     self->vftable = DAT_142d8f198;
     ActorObject* object = self->pObject;
     if (object != nullptr)
-        object->handleRef.DecRefHandle();
+        object->handleRef.DecRefCount();
     self->vftable = DAT_142ca2068;
 }
 }   // namespace f4m_14130f570

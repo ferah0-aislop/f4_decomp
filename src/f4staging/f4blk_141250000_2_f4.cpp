@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141252fd0
 namespace f4m_141252fd0 {
@@ -22,14 +23,6 @@ public:
   float w, x, y, z;
   void FromRotation(const NiMatrix3 &);
   void FromEulerAnglesXYZ(float, float, float);
-};
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() {
-    long count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if ((count & 0x3ff) == 0)
-      DeleteThis();
-  }
 };
 class BGSKeyword;
 class TBO_InstanceData;
@@ -85,7 +78,7 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
 };
 class PlayerCamera {

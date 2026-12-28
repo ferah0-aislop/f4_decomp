@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x141093470
 namespace f4m_141093470 {
@@ -70,11 +71,6 @@ public:
 };
 class HandleManager;
 extern TESForm *FUN_140152c90(unsigned);
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  unsigned refCount;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 
@@ -94,7 +90,7 @@ extern unsigned DAT_1438cce04;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
 template <class T> __forceinline BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> MakeHandle(T *p) {
-  if (p && !(p->refCount & 0x3ff))
+  if (p && !(p->m_uiRefCount & 0x3ff))
     return BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>(DAT_1438cce04);
   return BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(p);
 }

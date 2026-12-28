@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1409b0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_COUNTED_IN
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
@@ -9,6 +10,7 @@
 #include <float.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "NiRefObject.h"
 
 // @f4 0x1409bb070
 namespace f4m_1409bb070 {
@@ -571,13 +573,6 @@ Object_1409bb4f0* Object_1409bb4f0::FUN_1409bb4f0(uint64_t arg, uint64_t value)
 
 // @f4 0x1409bb5c0
 namespace f4m_1409bb5c0 {
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long referenceCount;
-};
 
 struct ReferenceOwner : NiRefObject
 {
@@ -589,7 +584,7 @@ void FUN_14108a530(NiRefObject* owner);
 void FUN_1409bb5c0(ReferenceOwner* owner)
 {
     NiRefObject* object = owner->object;
-    if (object && !_InterlockedDecrement(&object->referenceCount))
+    if (object && !_InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)))
     {
         object->DeleteThis();
     }

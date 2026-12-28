@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406d7ae0
 namespace f4m_1406d7ae0 {
@@ -18,23 +19,6 @@ namespace BSContainer
     };
 }
 
-// Reference count base of objects that handles point to; the low 10 bits of refCount are the count.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
-
-    uint32_t uiRefCount;
-};
 
 class TESForm
 {
@@ -132,7 +116,7 @@ public:
             arSmartPointer = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (arSmartPointer->uiRefCount >> 11) != uiIndex)
+                || (arSmartPointer->m_uiRefCount >> 11) != uiIndex)
                 arSmartPointer = 0;
         }
         else

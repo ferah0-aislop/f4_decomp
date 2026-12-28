@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140baafc0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -20,20 +21,6 @@ namespace BSContainer {
 enum ForEachResult { STOP, CONTINUE };
 }
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    long refCount;
-};
 
 class TESObjectREFR {
 public:

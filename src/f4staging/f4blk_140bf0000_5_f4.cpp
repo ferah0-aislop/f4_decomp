@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <type_traits>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140bf5a60
 namespace f4m_140bf5a60 {
@@ -125,23 +126,6 @@ void WorkshopMenu::FUN_140bf5a60(uint32_t count)
 
 // @f4 0x140bf5ef0
 namespace f4m_140bf5ef0 {
-class BSHandleRefObject
-{
-public:
-    void DecRef()
-    {
-        if ((_InterlockedDecrement(&handleRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-    virtual ~BSHandleRefObject();
-
-protected:
-    virtual void DeleteThis();
-
-private:
-    long handleRefCount;
-};
 
 class TESObjectREFR
 {
@@ -149,7 +133,7 @@ public:
     unsigned char formData[0x20];
     BSHandleRefObject handleRefObject;
 
-    void DecRef() { handleRefObject.DecRef(); }
+    void DecRef() { handleRefObject.DecRefCount(); }
 };
 
 template <class T>

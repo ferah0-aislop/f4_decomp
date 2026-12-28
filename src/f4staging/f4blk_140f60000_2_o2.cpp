@@ -766,14 +766,6 @@ namespace BGSInventoryListEvent {
 struct Event;
 }
 
-// src: RTTI and modding community
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-private:
-    unsigned int refCount;
-};
 
 // src: RTTI
 template <class Event>

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1406ef080
 namespace f4m_1406ef080 {
@@ -16,20 +17,7 @@ class BGSVisitProceduresInitActorLocation;
 class BGSPackageDataList;
 
 // src: RTTI for the engine types. Opaque members cover data outside this routine.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-private:
-    long refCount;
-};
 
 class TESObjectREFR {
 public:

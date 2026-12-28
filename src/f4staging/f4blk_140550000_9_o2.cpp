@@ -842,12 +842,7 @@ public:
 class TESBoundObject : public TESForm {};
 
 // src: PC_PDB_2019 (TESObjectREFR base classes)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
 
-    uint32_t refCount;
-};
 
 template <class Event>
 class BSTEventSink {

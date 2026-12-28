@@ -1,23 +1,19 @@
 // src/f4staging/f4blk_140fe0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x140fe3760
 namespace f4m_140fe3760 {
 class NiAVObject;
 class VATSCommand;
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
 class ProjectileBase {
 public:
@@ -246,11 +242,11 @@ void VATS::SetFirstProjectile(const NiPointer<Projectile>& aspProjectile)
     Projectile* pNew = aspProjectile.m_pObject;
     if (pOld != pNew) {
         if (pNew)
-            _InterlockedIncrement(&pNew->m_uiRefCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&pNew->m_uiRefCount));
         spFirstProjectile.m_pObject = pNew;
         if (pOld) {
             NiRefObject* pRef = pOld;
-            if ((_InterlockedDecrement(&pRef->m_uiRefCount) & 0x3ff) == 0)
+            if ((_InterlockedDecrement(reinterpret_cast<volatile long*>(&pRef->m_uiRefCount)) & 0x3ff) == 0)
                 pRef->DeleteThis();
         }
     }

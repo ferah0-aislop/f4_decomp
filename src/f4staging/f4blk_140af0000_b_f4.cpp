@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140afb270
 namespace f4m_140afb270 {
@@ -491,17 +492,6 @@ public:
   }
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  volatile long refCount;
-  void IncRef() { _InterlockedIncrement(&refCount); }
-  void DecRef() {
-    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -517,11 +507,11 @@ public:
   T *ptr;
   explicit NiPointer(T *p) : ptr(p) {
     if (ptr)
-      ptr->IncRef();
+      ptr->IncRefCount();
   }
   ~NiPointer() {
     if (ptr)
-      ptr->DecRef();
+      ptr->DecRefCount();
   }
   T *operator->() const { return ptr; }
 };

@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ea71a0
 namespace f4m_140ea71a0 {
@@ -150,9 +151,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry

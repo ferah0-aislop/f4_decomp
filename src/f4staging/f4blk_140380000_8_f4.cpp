@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140388460
 namespace f4m_140388460 {
@@ -239,22 +240,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    unsigned int DecRefCount()
-    {
-        unsigned int count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff))
-            DeleteThis();
-        return count;
-    }
-
-    long refCount;
-};
 
 
 class BGSLocationRefType;

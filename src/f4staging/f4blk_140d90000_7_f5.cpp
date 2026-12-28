@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140d97520
 namespace f4m_140d97520 {
@@ -23,17 +24,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     float Length() const { return sqrtf(x * x + y * y + z * z); }
 };
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void DecRefCount() {
-        unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-        if ((count & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned refCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

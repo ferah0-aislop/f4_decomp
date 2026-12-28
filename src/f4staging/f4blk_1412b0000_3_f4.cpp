@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1412b3220
 namespace f4m_1412b3220 {
@@ -226,13 +227,6 @@ public:
     float GetDistanceSquared(const BGSWorldLocation&) const;
 };
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff))
-            DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     BGSWorldLocation GetWorldLocation() const;

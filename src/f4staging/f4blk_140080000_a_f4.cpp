@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "Setting.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14008a260
 namespace f4m_14008a260 {
@@ -375,21 +376,6 @@ enum EXTRA_DATA_TYPE {
 };
 
 
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class TESObjectREFR {

@@ -10,18 +10,10 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14020f640
 namespace f4m_14020f640 {
-class BSHandleRefObject : public NiRefObject {
-public:
-  void ReleaseHandleRef() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned handle;
@@ -37,7 +29,7 @@ public:
   NiPointer() : ptr(0) {}
   ~NiPointer() {
     if (ptr)
-      ptr->ReleaseHandleRef();
+      ptr->DecRefCount();
   }
   NiPointer &operator=(T *other) {
     if (ptr != other) {
@@ -46,7 +38,7 @@ public:
         other->IncRefCount();
       ptr = other;
       if (old)
-        old->ReleaseHandleRef();
+        old->DecRefCount();
     }
     return *this;
   }

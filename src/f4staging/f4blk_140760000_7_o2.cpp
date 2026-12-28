@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140760000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1407671b0
 namespace f4m_1407671b0 {
@@ -377,13 +379,6 @@ Obj* FUN_1407677d0(Obj* self)
 namespace f4m_140767850 {
 // src: PC_PDB_2019 0x140767850
 
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	uint32_t m_uiRefCount;
-};
 
 class BSNavmeshObstacleData : public NiRefObject {
 };
@@ -469,14 +464,6 @@ ObstacleTaskNavMeshOperation::ObstacleTaskNavMeshOperation(
 
 // @f4 0x1407678f0
 namespace f4m_1407678f0 {
-// NiRefObject: vtable at 0, count at +8.  src: PC_PDB_2019 (usage in 0x140767c00)
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	uint32_t m_uiRefCount;
-};
 
 // Navmesh: vtable at 0, intrusive count at +8.  src: PC_PDB_2019 0x1424aca20
 class BSNavmesh {
@@ -549,24 +536,6 @@ BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::~BSTArray()
 
 // @f4 0x140767980
 namespace f4m_140767980 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -791,14 +760,6 @@ uint32_t Array::FUN_140767bc0()
 
 // @f4 0x140767c00
 namespace f4m_140767c00 {
-// NiRefObject: vtable at 0, count at +8.  src: PC_PDB_2019 (usage in 0x140767c00)
-class NiRefObject {
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	uint32_t m_uiRefCount;
-};
 
 // Navmesh: vtable at 0, intrusive count at +8.  src: PC_PDB_2019 0x1424aca20
 class BSNavmesh {

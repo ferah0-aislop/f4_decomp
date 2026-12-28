@@ -7,23 +7,10 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f545f0
 namespace f4m_140f545f0 {
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefHandle()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    long refCount;  // 08
-};
 
 class TESObjectCELL;
 
@@ -78,7 +65,7 @@ bool Stand::FUN_140f545f0(TESObjectREFR* ref, void* context)
                                      FUN_140f54f10, ref);
     uint32_t handle;
     TESObjectREFR* best = DAT_145ad4708;
-    if (best && (best->handleRefObject.refCount & 0x3FF) == 0)
+    if (best && (best->handleRefObject.m_uiRefCount & 0x3FF) == 0)
         handle = DAT_1438cce04;
     else
         FUN_14000a8a0(&handle, best);
@@ -89,7 +76,7 @@ bool Stand::FUN_140f545f0(TESObjectREFR* ref, void* context)
     if (found)
     {
         DAT_145ad4708 = 0;
-        found->handleRefObject.DecRefHandle();
+        found->handleRefObject.DecRefCount();
     }
     return result;
 }
@@ -115,18 +102,6 @@ void FUN_140f54d30(Object* apArg1)
 
 // @f4 0x140f54d50
 namespace f4m_140f54d50 {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long uiFormRefCount;
-
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&uiFormRefCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 class TESObjectREFR {
 public:

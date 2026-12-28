@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_140eb0000_a_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140eba720
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -247,21 +250,7 @@ private:
     uint8_t unknown01B[0x5];
 };
 
-// src: PDB 1.10.155 (members, virtual slots 0 and 1)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    unsigned int m_uiRefCount;
-};
-
-// src: PDB 1.10.155 (base)
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 // src: PDB 1.10.155 (bases, IsDead in slot 192 and its parameter; the size, 0x110); its other slots by their offset
 class TESObjectREFR : public TESForm, public BSHandleRefObject

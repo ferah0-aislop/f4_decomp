@@ -9,6 +9,7 @@
 #include <type_traits>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14127a3e0
 namespace f4m_14127a3e0 {
@@ -185,12 +186,6 @@ public:
     uint8_t cFormType;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    unsigned int m_uiRefCount;
-};
 
 class IKeywordFormBase
 {

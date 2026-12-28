@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c57280
 namespace f4m_140c57280 {
@@ -22,17 +23,6 @@ public:
   unsigned char formPad[5];
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long refCount;
-
-  void DecRefCount() {
-    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 
 class EffectItem;
 class MagicItem;
@@ -387,7 +377,7 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
       for (unsigned i = 0; i < ActorsInRange.size; ++i) {
         Actor *actor = static_cast<Actor **>(ActorsInRange.data)[i];
         if (actor)
-          _InterlockedIncrement(&actor->refCount);
+          _InterlockedIncrement(reinterpret_cast<long*>(&actor->m_uiRefCount));
         if (actor && actor != targetActor) {
           EffectItem *costliest =
               magicItem->GetCostliestEffect(MagicSystem::kDeliveryCloak, false);

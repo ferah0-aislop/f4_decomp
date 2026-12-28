@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_1410d0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1410d6080
 namespace f4m_1410d6080 {
@@ -135,24 +137,6 @@ void FUN_1410d61e0(const ObservedLayout1* typed1)
 
 // @f4 0x1410d6240
 namespace f4m_1410d6240 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
@@ -277,13 +261,6 @@ void FUN_1410d6290(uint8_t* self)
 
 // @f4 0x1410d6330
 namespace f4m_1410d6330 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	char pad00[0x18];
@@ -295,7 +272,7 @@ void FUN_1410d6330(Object* apThis)
 {
 	if (NiRefObject* p18 = apThis->p18)
 	{
-		if (_InterlockedDecrement(&p18->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p18->m_uiRefCount)) == 0)
 			p18->DeleteThis();
 	}
 	FUN_1410d5ea0(apThis);

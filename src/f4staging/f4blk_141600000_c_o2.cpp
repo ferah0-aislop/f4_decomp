@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_ITERATORS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x14160c050
 namespace f4m_14160c050 {
@@ -844,20 +846,12 @@ void FUN_14160cc70(Arr* arr, bool freeMem) {
 
 // @f4 0x14160cce0
 namespace f4m_14160cce0 {
-// A reference-counted object.  src: modding community (NiRefObject)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long refCount;
-};
 
 // A counted pointer whose release deletes the object.
 struct RefPtr {
     ~RefPtr() {
         NiRefObject* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        if (held && _InterlockedDecrement(reinterpret_cast<volatile long*>(&held->m_uiRefCount)) == 0) {
             delete held;
         }
     }

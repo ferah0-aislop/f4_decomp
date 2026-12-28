@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1413fd9f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -129,15 +130,6 @@ namespace BSScript
     };
 }
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>

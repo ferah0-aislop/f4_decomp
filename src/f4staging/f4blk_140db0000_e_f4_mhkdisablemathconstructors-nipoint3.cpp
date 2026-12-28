@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dbe530
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -97,14 +98,6 @@ public:
   virtual ~BSTEventSink();
   virtual BSEventNotifyControl ProcessEvent(const T &, BSTEventSource<T> *) = 0;
 };
-class BSHandleRefObject : public NiRefObject {
-public:
-  void Release() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class NiAVObject;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -126,7 +119,7 @@ public:
   }
   ~NiPointer() {
     if (ptr)
-      ptr->Release();
+      ptr->DecRefCount();
   }
 };
 class hknpBSWorld;

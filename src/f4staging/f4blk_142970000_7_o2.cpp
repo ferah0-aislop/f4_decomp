@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1429770a0
 namespace f4m_1429770a0 {
@@ -274,24 +275,6 @@ BSParabolicCullingProcess::BSParabolicCullingProcess()
 
 // @f4 0x142977250
 namespace f4m_142977250 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // src: RTTI (??_7BSParabolicCullingProcess@@6B@ at DAT_1430a3568, the vtable this teardown installs).
@@ -535,13 +518,6 @@ public:
     float m_fRadius;
 };
 
-class NiRefObject
-{
-public:
-    virtual void Unused();
-
-    long m_uiRefCount;
-};
 
 class NiObjectNET : public NiRefObject
 {
@@ -572,7 +548,7 @@ public:
         if (m_pObject != apObject)
         {
             if (apObject)
-                _InterlockedIncrement(&apObject->m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&apObject->m_uiRefCount));
             m_pObject = apObject;
         }
         return *this;

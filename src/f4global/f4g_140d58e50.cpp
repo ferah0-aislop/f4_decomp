@@ -1,9 +1,12 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -82,17 +85,7 @@ public:
     unsigned char cFormType;          // 0x1A
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
 
-    long uiRefCount;   // 0x08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -111,7 +104,7 @@ public:
     // No handle for an object that is not handle-counted (same body as the game's copy at 0x1400234e0).
     static BSPointerHandle<T> GetHandle(T* apObject)
     {
-        if (apObject && !(apObject->uiRefCount & 0x3ff))
+        if (apObject && !(apObject->m_uiRefCount & 0x3ff))
             return DAT_1438cce04;
         return CreateHandle(apObject);
     }

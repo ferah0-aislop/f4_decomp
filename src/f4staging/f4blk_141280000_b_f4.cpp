@@ -111,15 +111,6 @@ public:
     NiCamera* pCamera;
     unsigned int Flags,RenderObjects,FadeNodeDepth;
 };
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount() { unsigned int newRefCount=_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));if(newRefCount==0) DeleteThis(); }
-    unsigned int m_uiRefCount;
-};
 template<class T> class NiPointer
 {
 public:

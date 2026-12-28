@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x142b5b010
 namespace f4m_142b5b010 {
@@ -384,24 +385,6 @@ void FUN_142b5b2d0()
 
 // @f4 0x142b5b2f0
 namespace f4m_142b5b2f0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A static array of 3 reference-counted pointers; FUN_142b5b2f0 is its atexit destructor.

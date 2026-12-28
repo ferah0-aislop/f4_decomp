@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140c60000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NiRefObject.h"
 
 // @f4 0x140c620b0
 namespace f4m_140c620b0 {
@@ -303,13 +305,6 @@ void FUN_140c62500(Source* source, Arg* arg)
 
 // @f4 0x140c62580
 namespace f4m_140c62580 {
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-	volatile long m_uiRefCount;
-};
 struct Object
 {
 	char pad00[0x98];
@@ -321,7 +316,7 @@ void FUN_140c62580(Object* apThis)
 {
 	if (NiRefObject* p98 = apThis->p98)
 	{
-		if (_InterlockedDecrement(&p98->m_uiRefCount) == 0)
+		if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&p98->m_uiRefCount)) == 0)
 			p98->DeleteThis();
 	}
 	FUN_140c4e550(apThis);

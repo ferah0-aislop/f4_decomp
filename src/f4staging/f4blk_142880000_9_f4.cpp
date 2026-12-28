@@ -4,27 +4,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x142889050
 namespace f4m_142889050 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // NiPointer as the constructor below uses it: built from a pointer (counted) and assigned one with the counting
@@ -37,7 +20,7 @@ public:
 	{
 		this->m_pObject = a_object;
 		if (this->m_pObject) {
-			_InterlockedIncrement(&this->m_pObject->m_refCount);
+			_InterlockedIncrement(reinterpret_cast<volatile long*>(&this->m_pObject->m_uiRefCount));
 		}
 	}
 
@@ -45,7 +28,7 @@ public:
 	{
 		if (this->m_pObject != a_object) {
 			if (a_object) {
-				_InterlockedIncrement(&a_object->m_refCount);
+				_InterlockedIncrement(reinterpret_cast<volatile long*>(&a_object->m_uiRefCount));
 			}
 			T* old = this->m_pObject;
 			this->m_pObject = a_object;

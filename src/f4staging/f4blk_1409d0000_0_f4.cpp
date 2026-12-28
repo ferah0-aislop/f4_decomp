@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1409d0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -10,6 +11,8 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409d0050
 namespace f4m_1409d0050 {
@@ -35,25 +38,7 @@ enum IO_TASK_PRIORITY
     kIOPriority7 = 7  // meaning unknown
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();  // name is a guess (slot 1, called when the count reaches zero)
 
-    long uiRefCount;  // +08
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
-            DeleteSelf();
-    }
-};
 
 
 extern const unsigned int DAT_1438cce04;  // the value of an empty handle
@@ -105,7 +90,7 @@ public:
             arspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
-                || ((unsigned int)arspObject->uiRefCount >> 11) != uiIndex)
+                || ((unsigned int)arspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.iHandle = 0;
                 arspObject = 0;

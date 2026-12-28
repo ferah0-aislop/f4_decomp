@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410c0000_f_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define TESFORM_HELPERS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -12,34 +13,10 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1410cf900
 namespace f4m_1410cf900 {
-class NiRefObject {
-  public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    unsigned int m_uiRefCount;
-    unsigned int IncRefCount() {
-        return _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-    }
-    unsigned int DecRefCount() {
-        unsigned int count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-};
-class BSHandleRefObject : public NiRefObject {
-  public:
-    unsigned int IncRefCount() {
-        return _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount));
-    }
-    void DecRefCount() {
-        if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 template <int I, int J> class BSUntypedPointerHandle {
   public:
     unsigned int iBits;
@@ -450,18 +427,6 @@ public:
     BSPointerHandle(const Handle& arHandle) : Handle(arHandle) {}
 };
 
-// src: RTTI (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    uint32_t QHandleIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; 0x110 bytes)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -556,7 +521,7 @@ public:
             BSPointerHandleManagerEntry& entry = DAT_1438cd030[uiIndex];
             arSmartPointer = static_cast<T*>(static_cast<TESObjectREFR*>(entry.m_pObject));
             if (!(entry.m_handle & 0x4000000) || (entry.m_handle & 0x3e00000) != uiAge ||
-                arSmartPointer->QHandleIndex() != uiIndex)
+                arSmartPointer->QHandleEntryIndex() != uiIndex)
             {
                 arSmartPointer = 0;
             }

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e90000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
@@ -85,23 +86,7 @@ void FUN_140e99540(PlayerCharacter* __restrict apThis, int aiHours)
 // @f4 0x140e996f0
 namespace f4m_140e996f0 {
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
 
-protected:
-    volatile long refCount;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
@@ -420,11 +405,6 @@ public:
     T* pObject;
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    uint32_t QRefCount() const { return m_uiRefCount & 0x3FF; }
-};
 
 class TESForm
 {

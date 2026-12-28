@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140f0f190
 namespace f4m_140f0f190 {
@@ -30,22 +31,6 @@ public:
     bool operator==(const BSPointerHandle& arOther) const { return this->uiHandle == arOther.uiHandle; }
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteSelf();
-
-    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
-            DeleteSelf();
-    }
-
-    long uiRefCount;
-    unsigned int uiUnknown0C;   // meaning unknown
-};
 
 template <class T>
 class NiPointer
@@ -111,7 +96,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
-                || (static_cast<uint32_t>(aspObject.m_pObject->uiRefCount) >> 11) != uiIndex)
+                || (static_cast<uint32_t>(aspObject.m_pObject->m_uiRefCount) >> 11) != uiIndex)
                 aspObject = 0;
         }
         else
@@ -131,7 +116,7 @@ public:
             HandleEntry& rEntry = DAT_1438cd030[uiIndex];
             aspObject = static_cast<T*>(rEntry.pObject);
             if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
-                || (static_cast<uint32_t>(aspObject.m_pObject->uiRefCount) >> 11) != uiIndex)
+                || (static_cast<uint32_t>(aspObject.m_pObject->m_uiRefCount) >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -532,27 +517,6 @@ class HandleManager;
 class Actor;
 
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount()
-    {
-        _InterlockedIncrement(&m_uiRefCount);
-    }
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
-        {
-            DeleteThis();
-        }
-    }
-
-    long m_uiRefCount;
-};
 
 class TESForm
 {
@@ -689,17 +653,6 @@ public:
     uint16_t inGameFormFlags;
     uint8_t formType;
 };
-// An object that handles can point at; low 10 bits of its count are references. src: PC_PDB_2019
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount() {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); if ((newRefCount & 0x3ff) == 0) DeleteThis();
-    }
-    uint32_t uiRefCount;
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<T>)
 template <class T> class NiPointer {
@@ -760,7 +713,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -780,7 +733,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {

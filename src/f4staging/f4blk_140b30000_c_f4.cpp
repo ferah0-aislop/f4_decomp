@@ -580,16 +580,6 @@ public:
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    long uiRefCount;
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 template <class T> class NiPointer {
 public:
     T *pObject;
@@ -620,7 +610,7 @@ public:
     char formData[0x1a];
     unsigned char cFormType;
     BSHandleRefObject handleRef;
-    void IncRefCount() { _InterlockedIncrement(&handleRef.uiRefCount); }
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&handleRef.m_uiRefCount)); }
     void DecRefCount() { handleRef.DecRefCount(); }
     ObjectRefHandle GetHandle();
 };

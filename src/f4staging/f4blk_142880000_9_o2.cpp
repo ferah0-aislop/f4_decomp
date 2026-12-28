@@ -7,27 +7,10 @@
 #include <DirectXMath.h>
 #include "NiPoint3A.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x1428890b0
 namespace f4m_1428890b0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // src: RTTI (??_7BSDistantTreeShaderProperty@@6B@ at DAT_143099868, the vtable this teardown installs).

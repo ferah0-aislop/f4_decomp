@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x140ac8cd0
 namespace f4m_140ac8cd0 {
@@ -12,22 +13,6 @@ namespace f4m_140ac8cd0 {
 // it. The lambda's own name cannot be spelled in source, so this instance is written as a plain member under its
 // placeholder name.
 
-// src: RTTI (BSHandleRefObject: NiRefObject whose low 10 count bits are the reference count)
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-
-    volatile long refCount;  // 08
-};
 
 // src: RTTI (TESObjectREFR; its BSHandleRefObject base sits at +0x20)
 class TESObjectREFR

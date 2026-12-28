@@ -1,6 +1,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:
@@ -16,21 +17,13 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRef() throw() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
-          0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 template <class T> class NiPointer {
 public:
   NiPointer() throw() : m_pObject(0) {}
   ~NiPointer() throw() {
     if (m_pObject)
-      m_pObject->DecRef();
+      m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
     T *pOld = m_pObject;
@@ -39,7 +32,7 @@ public:
         apObject->IncRefCount();
       m_pObject = apObject;
       if (pOld)
-        pOld->DecRef();
+        pOld->DecRefCount();
     }
     return *this;
   }

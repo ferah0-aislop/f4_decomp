@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140830000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -22,13 +23,6 @@ extern "C" const unsigned char DAT_142c5fba8[]; // BSInputEventUser
 extern "C" void FUN_14083bee0(void* self);
 extern "C" void FUN_141b41e60(void* self);
 
-// Refcounted scene object: vftable at +0, refcount at +8, slot 1 deletes it.  // src: PDB 1.10.155
-struct NiRefObject
-{
-    virtual void ReleaseRef();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount; // +8
-};
 
 // TESObjectREFR: its handle-refcount subobject lives at +0x20.  // src: PDB 1.10.155
 struct ObjectWithHandleRef
@@ -67,7 +61,7 @@ void FUN_140839130(DialogueCameraState* self)
     NiRefObject* midGround = self->spDialogueMidGround;
     if (midGround != nullptr)
     {
-        long remaining = _InterlockedDecrement(&midGround->m_uiRefCount);
+        long remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&midGround->m_uiRefCount));
         if (remaining == 0)
             midGround->DeleteThis();
     }
@@ -75,7 +69,7 @@ void FUN_140839130(DialogueCameraState* self)
     NiRefObject* midLookAt = self->spDialogueMidLookAt;
     if (midLookAt != nullptr)
     {
-        long remaining = _InterlockedDecrement(&midLookAt->m_uiRefCount);
+        long remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&midLookAt->m_uiRefCount));
         if (remaining == 0)
             midLookAt->DeleteThis();
     }
@@ -84,7 +78,7 @@ void FUN_140839130(DialogueCameraState* self)
     if (eventCamTarget != nullptr)
     {
         NiRefObject* handle = &eventCamTarget->handleRef;
-        long remaining = _InterlockedDecrement(&handle->m_uiRefCount);
+        long remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&handle->m_uiRefCount));
         if ((remaining & 0x3ff) == 0)
             handle->DeleteThis();
     }
@@ -93,7 +87,7 @@ void FUN_140839130(DialogueCameraState* self)
     if (eventCam != nullptr)
     {
         NiRefObject* handle = &eventCam->handleRef;
-        long remaining = _InterlockedDecrement(&handle->m_uiRefCount);
+        long remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&handle->m_uiRefCount));
         if ((remaining & 0x3ff) == 0)
             handle->DeleteThis();
     }
@@ -102,7 +96,7 @@ void FUN_140839130(DialogueCameraState* self)
     if (primary != nullptr)
     {
         NiRefObject* handle = &primary->handleRef;
-        long remaining = _InterlockedDecrement(&handle->m_uiRefCount);
+        long remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&handle->m_uiRefCount));
         if ((remaining & 0x3ff) == 0)
             handle->DeleteThis();
     }
@@ -111,7 +105,7 @@ void FUN_140839130(DialogueCameraState* self)
     if (listener != nullptr)
     {
         NiRefObject* handle = &listener->handleRef;
-        long remaining = _InterlockedDecrement(&handle->m_uiRefCount);
+        long remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&handle->m_uiRefCount));
         if ((remaining & 0x3ff) == 0)
             handle->DeleteThis();
     }
@@ -120,7 +114,7 @@ void FUN_140839130(DialogueCameraState* self)
     if (speaker != nullptr)
     {
         NiRefObject* handle = &speaker->handleRef;
-        long remaining = _InterlockedDecrement(&handle->m_uiRefCount);
+        long remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&handle->m_uiRefCount));
         if ((remaining & 0x3ff) == 0)
             handle->DeleteThis();
     }
@@ -129,7 +123,7 @@ void FUN_140839130(DialogueCameraState* self)
     if (target != nullptr)
     {
         NiRefObject* handle = &target->handleRef;
-        long remaining = _InterlockedDecrement(&handle->m_uiRefCount);
+        long remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&handle->m_uiRefCount));
         if ((remaining & 0x3ff) == 0)
             handle->DeleteThis();
     }
@@ -138,7 +132,7 @@ void FUN_140839130(DialogueCameraState* self)
     if (player != nullptr)
     {
         NiRefObject* handle = &player->handleRef;
-        long remaining = _InterlockedDecrement(&handle->m_uiRefCount);
+        long remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&handle->m_uiRefCount));
         if ((remaining & 0x3ff) == 0)
             handle->DeleteThis();
     }
@@ -147,7 +141,7 @@ void FUN_140839130(DialogueCameraState* self)
     self->__vftable = DAT_142d07a38;
     if (animatedBone != nullptr)
     {
-        long remaining = _InterlockedDecrement(&animatedBone->m_uiRefCount);
+        long remaining = _InterlockedDecrement(reinterpret_cast<volatile long*>(&animatedBone->m_uiRefCount));
         if (remaining == 0)
             animatedBone->DeleteThis();
     }

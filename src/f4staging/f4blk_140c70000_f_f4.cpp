@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c70000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -7,6 +8,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c7f760
 namespace f4m_140c7f760 {
@@ -16,22 +18,7 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
 
-class BSHandleRefObject : public NiRefObject {
-public:
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        long lCount = _InterlockedExchangeAdd(&m_uiRefCount, -1) - 1;
-        if ((lCount & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
 
 
 template <class T>
@@ -119,15 +106,6 @@ BSContainer::ForEachResult FindExplosionFunctor::operator()(BSPointerHandle<Expl
 namespace f4m_140c7f980 {
 extern const unsigned DAT_1438cce04;
 class MagicTarget;
-class BSHandleRefObject : public NiRefObject {
-public:
-  void DecRefCount() throw() {
-    unsigned remaining =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(remaining & 0x3ff))
-      DeleteThis();
-  }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   struct Methods {

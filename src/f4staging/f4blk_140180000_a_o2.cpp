@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140180000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -10,6 +11,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiRefObject.h"
 
 // @f4 0x14018a040
 namespace f4m_14018a040 {
@@ -1053,23 +1055,6 @@ extern "C" void FUN_14018ada0(Cls_14018ada0* self, uint32_t index)
 namespace f4m_14018ae10 {
 class NiRTTI;
 
-// Reference count at +0x08; slot 1 of the vtable frees the object, slot 2 returns its run-time type.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long m_uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {
@@ -1195,23 +1180,6 @@ namespace f4m_14018af70 {
 // are reasoned names (guesses).
 class NiRTTI;
 
-// Reference count at +0x08; slot 1 of the vtable frees the object, slot 2 returns its run-time type.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long DecRefCount()
-    {
-        long lRefCount = _InterlockedDecrement(&refCount);
-        if (lRefCount == 0)
-            DeleteThis();
-        return lRefCount;
-    }
-
-    long refCount;
-};
 
 class NiObject : public NiRefObject
 {

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1404fa070
 namespace f4m_1404fa070 {
@@ -953,20 +954,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  void IncRefCount() throw() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&refCount));
-  }
-  void DecRefCount() throw() {
-    unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-    if ((count & 0x3ff) == 0)
-      DeleteThis();
-  }
-  unsigned refCount;
-};
 
 class TESForm {
 public:
@@ -1249,7 +1236,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
               index) {
         aHandle.handle = 0;
         spSmartPointerOut.Set(0);
@@ -1270,7 +1257,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+          (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
               index) {
         spSmartPointerOut.Set(0);
       }
@@ -1378,7 +1365,7 @@ inline NiPointer<TESObjectREFR>::NiPointer(const ObjectHandle &h) throw()
   RefrHandles::GetSmartPointer(h, *this);
 }
 static inline ObjectHandle HandleFor(TESObjectREFR *ref) throw() {
-  if (ref && !(ref->refCount & 0x3ff))
+  if (ref && !(ref->m_uiRefCount & 0x3ff))
     return ObjectHandle(DAT_1438cce04);
   return FUN_14000a8a0(ref);
 }
@@ -1538,18 +1525,6 @@ struct TESObjectREFR;
 struct Actor;
 struct ProcessLists;
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    long refCount;
-
-    void DecRefCount() {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0) {
-            DeleteThis();
-        }
-    }
-};
 
 
 struct TESObjectREFR : public TESForm {

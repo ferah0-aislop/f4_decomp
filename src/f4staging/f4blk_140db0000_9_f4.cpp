@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140db90f0
 namespace f4m_140db90f0 {
@@ -184,14 +185,6 @@ public:
 // Number of face archetype keywords.  src: reasoned name
 extern uint8_t DAT_1459da538;
 
-// src: PC_PDB_2019 (class name)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-
-    uint32_t refCount;
-    uint32_t unk0C;
-};
 
 // Receives events of one type.  src: PC_PDB_2019 (class name)
 template <class Event>

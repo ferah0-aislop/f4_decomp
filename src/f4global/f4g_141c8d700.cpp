@@ -5,9 +5,11 @@
 // models their materials.
 // src: PC_PDB_2019 0x141c8d700 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts)
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -86,26 +88,6 @@ private:
     BSStringPool::Entry* pData;
 };
 
-// src: PDB 1.10.155 (member, DecRefCount, IncRefCount; the destructor in slot 0, DeleteThis in slot 1)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    unsigned int IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-
-    unsigned int DecRefCount()
-    {
-        unsigned int uiCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (uiCount == 0)
-            DeleteThis();
-        return uiCount;
-    }
-
-protected:
-    unsigned int m_uiRefCount;
-};
 
 class NiNode;
 class BSFadeNode;

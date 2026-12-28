@@ -15,6 +15,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x14014f040
 namespace f4m_14014f040 {
@@ -324,7 +325,6 @@ public:
     BGSProjectileData Data;
 };
 
-class BSHandleRefObject : public NiRefObject {};
 template <class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
 template <class Event> class BSTEventSource {
     BSSpinLock lock;

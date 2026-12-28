@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141430000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x141431040
 namespace f4m_141431040 {
@@ -1080,14 +1082,6 @@ inline void GameHeapFree(void* memory)
     FUN_141b0f2e0(&DAT_1438cc980, memory, false);
 }
 
-// Base of reference-counted engine objects (NiRefObject).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    long refCount;  // 0x08
-};
 
 // Script latent functor that moves a reference back to its editor location.
 struct MoveToOwnEditorLocFunctor
@@ -1104,7 +1098,7 @@ void FUN_1412d45e0(MoveToOwnEditorLocFunctor* functor);
 MoveToOwnEditorLocFunctor* MoveToOwnEditorLocFunctor::FUN_141431ec0(uint32_t flags)
 {
     NiRefObject* object = target;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
         delete object;
     FUN_1412d45e0(this);
     if (flags & 1)

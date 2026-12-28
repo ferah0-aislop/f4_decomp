@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140207eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -66,18 +67,6 @@ public:
 };
 class BGSKeyword : public TESForm {};
 
-class BSHandleRefObject {
-public:
-  virtual void v00();
-  virtual void DeleteThis();
-  unsigned m_uiRefCount;
-  char pad0c[4];
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&m_uiRefCount)); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
-      DeleteThis();
-  }
-};
 class IKeywordFormBase {
 public:
   virtual void v00();

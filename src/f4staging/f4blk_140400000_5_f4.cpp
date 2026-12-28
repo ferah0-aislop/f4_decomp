@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140405c60
 namespace f4m_140405c60 {
@@ -25,20 +26,6 @@ public:
 };
 
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-
-  void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
-      DeleteThis();
-    }
-  }
-
-  volatile long refCount;
-};
 
 template <class Event> class BSTEventSink {
 public:
@@ -131,7 +118,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(rEntry.pObject));
       if (!(rEntry.uiState & 0x4000000) ||
           ((rEntry.uiState ^ uiValue) & 0x3e00000) != 0 ||
-          (static_cast<unsigned int>(spSmartPointerOut.m_pObject->refCount) >>
+          (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >>
            11) != uiIndex) {
         spSmartPointerOut.Set(0);
       }

@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <memory>
 #include "BSFixedString.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140af9200
 namespace f4m_140af9200 {
@@ -34,11 +35,6 @@ inline void* AllocateMemory(size_t auiSize, uint32_t auiAlignment)
     return DAT_1438cc980.Allocate(auiSize, auiAlignment, true);
 }
 
-struct BSHandleRefObject
-{
-    uint64_t uiVTable;
-    uint32_t uiRefCountAndHandle;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -81,7 +77,7 @@ inline bool IsHandleValid(const BSUntypedPointerHandle<21, 5>& arHandle)
     uint32_t index = arHandle.uiHandle & 0x1fffff;
     HandleEntry& entry = DAT_1438cd030[index];
     if ((entry.uiBits & 0x4000000) && ((entry.uiBits ^ arHandle.uiHandle) & 0x3e00000) == 0)
-        return (entry.pObject->uiRefCountAndHandle >> 11) == index;
+        return (entry.pObject->m_uiRefCount >> 11) == index;
     return false;
 }
 
@@ -107,21 +103,6 @@ namespace f4m_140af9300 {
 class HandleManager;
 class TESWorldSpace;
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
-    void DecRefCount()
-    {
-        if (((_InterlockedExchangeAdd(&iRefCount, -1) - 1) & 0x3FF) == 0)
-            DeleteThis();
-    }
-
-    volatile long iRefCount;
-};
 
 class TESObjectREFR
 {
@@ -214,7 +195,7 @@ public:
             arSmartPointer = pRefObject ? reinterpret_cast<T*>(reinterpret_cast<char*>(pRefObject) - 0x20) : 0;
             const uint32_t iEntryBits = rEntry.iBits;
             if ((iEntryBits & 0x4000000) && (iEntryBits & 0x3E00000) == uiAge
-                && (static_cast<uint32_t>(arSmartPointer.pObject->kHandleRef.iRefCount) >> 11) == uiIndex)
+                && (static_cast<uint32_t>(arSmartPointer.pObject->kHandleRef.m_uiRefCount) >> 11) == uiIndex)
                 return true;
             arHandle.kHandle.iBits = 0;
         }

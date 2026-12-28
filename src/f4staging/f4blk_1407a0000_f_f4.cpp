@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1407a0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1407af600
 namespace f4m_1407af600 {
@@ -63,17 +65,6 @@ extern void FUN_141b0f450(char* apInstanceBuffer, unsigned* apuiInitFence);
 extern void FUN_141b10fc0(BSTArrayBase*);
 extern void FUN_141b11250(BSTArrayHeapAllocator*);
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        unsigned remaining = _InterlockedDecrement(&m_uiRefCount);
-        if (remaining == 0)
-            DeleteThis();
-    }
-};
 
 class NiAVObject : public NiRefObject {
 public:

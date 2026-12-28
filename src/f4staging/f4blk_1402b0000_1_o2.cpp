@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1402b0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiRefObject.h"
 
 // @f4 0x1402b1bd0
 namespace f4m_1402b1bd0 {
@@ -148,12 +150,6 @@ void AttachSkinPart(BSGeometry *apGeom, NiNode *apRoot) {
 
 // @f4 0x1402b1da0
 namespace f4m_1402b1da0 {
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // +0x08
-};
 
 struct GeometryBase : NiRefObject {
     uint64_t unk10;
@@ -243,7 +239,7 @@ struct SegmentLookup {
     {
         Geometry* current = geometry;
         if (current) {
-            long remaining = _InterlockedDecrement(&current->refCount);
+            long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&current->m_uiRefCount));
             if (remaining == 0)
                 current->DeleteThis();
         }

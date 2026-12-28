@@ -7,6 +7,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x141033280
 namespace f4m_141033280 {
@@ -564,16 +565,6 @@ template void BSTArray<ClusterMember, BSScrapArrayAllocator>::ConstructItems(
 namespace f4m_141033f60 {
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* array; };
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-    void DecRefCount() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class HandleManager;
 template<class T, class Manager>
@@ -587,7 +578,7 @@ public:
     typename Interface::Object* ptr;
     BSPointerHandleSmartPointer(const BSPointerHandleSmartPointer& other) : ptr(other.ptr) {
         if (ptr)
-            _InterlockedIncrement(&ptr->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&ptr->m_uiRefCount));
     }
     ~BSPointerHandleSmartPointer() throw() {
         if (ptr)

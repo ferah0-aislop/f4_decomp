@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiRefObject.h"
 
 // @f4 0x1411d1060
 namespace f4m_1411d1060 {
@@ -41,20 +42,6 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>::Adjus
 
 // @f4 0x1411d1070
 namespace f4m_1411d1070 {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-
-    long DecRefCount()
-    {
-        long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0)
-            DeleteThis();
-        return remaining;
-    }
-};
 
 template <class T>
 struct NiPointer {

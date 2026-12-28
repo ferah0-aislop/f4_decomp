@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141cd10c0
 namespace f4m_141cd10c0 {
@@ -458,23 +459,6 @@ EntryCursor EntryRange::FUN_141cd15c0() const
 
 // @f4 0x141cd1640
 namespace f4m_141cd1640 {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 
@@ -913,21 +897,6 @@ extern "C" void FUN_141cd1c30(void* self)
 
 // @f4 0x141cd1c60
 namespace f4m_141cd1c60 {
-// Reference-counted base of the engine's shared objects.  src: Gamebryo naming
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long refCount;
-};
 
 // Counted pointer.  src: Gamebryo naming
 

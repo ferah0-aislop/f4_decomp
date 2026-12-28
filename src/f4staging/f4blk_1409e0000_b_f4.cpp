@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1409eb680
 namespace f4m_1409eb680 {
@@ -62,13 +63,6 @@ public:
     }
 };
 
-class BSHandleRefObject
-{
-protected:
-    virtual ~BSHandleRefObject();
-
-    uint32_t refCount;
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;

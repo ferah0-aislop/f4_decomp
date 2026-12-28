@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1408a0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "NiRefObject.h"
 
 // @f4 0x1408a8040
 namespace f4m_1408a8040 {
@@ -89,14 +91,6 @@ void* FUN_1408a80f0(void* apArg1, int apArg2)
 
 // @f4 0x1408a8150
 namespace f4m_1408a8150 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -114,7 +108,7 @@ extern int DAT_1438cce00;            // its construction state, 2 once construct
 NiPointer* FUN_1408a8150(NiPointer* holder, uint32_t flags)
 {
     NiRefObject* object = holder->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0) {
         object->DeleteThis();
     }
     if (flags & 1) {
@@ -129,14 +123,6 @@ NiPointer* FUN_1408a8150(NiPointer* holder, uint32_t flags)
 
 // @f4 0x1408a81c0
 namespace f4m_1408a81c0 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long refCount;  // 08
-};
 
 // src: modding community (NiPointer: one counted reference)
 struct NiPointer {
@@ -154,7 +140,7 @@ extern int DAT_1438cce00;            // its construction state, 2 once construct
 NiPointer* FUN_1408a81c0(NiPointer* holder, uint32_t flags)
 {
     NiRefObject* object = holder->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0) {
+    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0) {
         object->DeleteThis();
     }
     if (flags & 1) {

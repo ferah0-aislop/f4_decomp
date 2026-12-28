@@ -1191,11 +1191,6 @@ public:
     uint8_t formType;               // 1A
 };
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-};
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;

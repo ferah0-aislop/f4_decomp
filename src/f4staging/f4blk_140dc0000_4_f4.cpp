@@ -11,6 +11,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSTArray_inst.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140dc40a0
 namespace f4m_140dc40a0 {
@@ -371,12 +372,6 @@ public:
     unsigned char cNotifying;
 };
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    long uiRefCount;
-};
 
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred

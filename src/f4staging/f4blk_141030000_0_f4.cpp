@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BSHandleRefObject.h"
 
 // @f4 0x141030610
 namespace f4m_141030610 {
@@ -46,17 +47,6 @@ public:
 
 extern BSPointerHandle<TESObjectREFR> DAT_1438cce04;   // the invalid handle
 
-// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
-// src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
 
 // src: Gamebryo (NiPointer)
 template <class T>
@@ -205,15 +195,6 @@ public:
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-struct BSHandleRefObject {
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
-            DeleteThis();
-    }
-};
 
 class TESForm {
 public:
@@ -318,7 +299,7 @@ public:
         T *pOld = m_pObject;
         if (pOld != apObject) {
             if (apObject)
-                _InterlockedIncrement(&apObject->handleRef.m_uiRefCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&apObject->handleRef.m_uiRefCount));
             m_pObject = apObject;
             if (pOld)
                 pOld->handleRef.DecRefCount();

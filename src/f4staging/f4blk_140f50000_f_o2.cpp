@@ -83,22 +83,6 @@ void NiPointerDetectionListenerArray::MoveItems(uint32_t destIndex, uint32_t src
 
 // @f4 0x140f5f140
 namespace f4m_140f5f140 {
-// The base of reference-counted engine objects.  src: RTTI
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
 
 // src: RTTI (class key)
 class DetectionListener : public NiRefObject {
@@ -240,24 +224,6 @@ Iterator SmartPtrArray::FUN_140f5f290(Iterator pos)
 
 // @f4 0x140f5f350
 namespace f4m_140f5f350 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
 
 
 // A BSTArray of counted pointers.
@@ -524,16 +490,6 @@ public:
 // A counted reference to an engine object.
 
 
-// The reference-counted base of the detection objects.
-class NiRefObject
-{
-public:
-    virtual void Unmodelled();
-    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRefCount() { _InterlockedDecrement((long*)&m_uiRefCount); }
-
-    uint32_t m_uiRefCount;      // 0x08
-};
 
 // What one actor knows about another one.
 class ActorKnowledge : public NiRefObject
