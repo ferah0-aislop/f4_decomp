@@ -43,14 +43,6 @@ public:
 };
 
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
@@ -333,14 +325,6 @@ public:
     if (!_InterlockedDecrement(&refCount))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
 };
 class BGSEquipSlot;
 class BGSEquipIndex {

@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x140e77520
 namespace f4m_140e77520 {
@@ -446,11 +447,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(HandleType &aH
   }
   return spSmartPointerOut.m_pObject != 0;
 }
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle() throw();

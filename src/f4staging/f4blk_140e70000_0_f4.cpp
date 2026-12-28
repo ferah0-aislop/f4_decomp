@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x140e701e0
 namespace f4m_140e701e0 {
@@ -62,17 +63,6 @@ public:
     }
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;      // +0x08
-    uint32_t uiFormFlags;    // +0x10
-    uint32_t uiFormID;       // +0x14
-    uint16_t usInGameFlags;  // +0x18
-    uint8_t ucFormType;      // +0x1a
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -258,20 +248,6 @@ void AIProcess::SetTarget_MiddleHigh(Actor* apActor, RefHandle ahRef)
 
 // @f4 0x140e70310
 namespace f4m_140e70310 {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // Form flag 0x20 marks a deleted form.
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {

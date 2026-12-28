@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x14088f6e0
 namespace f4m_14088f6e0 {
@@ -24,18 +25,6 @@ public:
     }
 };
 
-// Only the members this function needs.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
 struct BGSEquipIndex
 {
@@ -521,14 +510,6 @@ public:
 };
 
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -864,12 +845,6 @@ public:
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm
 {

@@ -289,14 +289,6 @@ public:
       DeleteThis();
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {
 public:
@@ -838,20 +830,6 @@ inline NiPointer<T> BSPointerHandle<T, Handle>::get() const
     return spObject;
 }
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    void* pSourceFiles;        // 08
-    uint32_t uiFormFlags;      // 10
-    uint32_t uiFormID;         // 14
-    uint16_t usInGameFlags;    // 18
-    uint8_t ucFormType;        // 1A
-    uint8_t pad1B[5];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -979,7 +957,7 @@ void ProcessLists::GetActorTargetinganObject(uint32_t aId, TESObjectREFR* apTarg
                     }
                     NiPointer<TESObjectREFR> sptarget = spactor->GetCurrentTarget().get();
                     if (sptarget) {
-                        if (sptarget->uiFormID == aId && apTarget != spactor) {
+                        if (sptarget->iFormID == aId && apTarget != spactor) {
                             arOutArray.Add(hactor);
                         }
                     }

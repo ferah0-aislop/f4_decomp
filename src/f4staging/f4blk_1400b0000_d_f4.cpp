@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1400bd490
 namespace f4m_1400bd490 {
@@ -173,10 +174,6 @@ template<class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
-};
-class TESForm : public BaseFormComponent {
-public:
-    char formState[24];
 };
 class TESBoundAnimObject : public TESForm {
 public:

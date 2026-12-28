@@ -1,15 +1,16 @@
 // src/f4staging/f4blk_1403a0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1403add60
 namespace f4m_1403add60 {
 class TESFile;
-class TESForm;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
@@ -127,18 +128,6 @@ public:
 
 extern void FUN_1401b2e60(BGSLocalizedString* self, const char* apData);
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-
-    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
-};
 
 extern void FUN_140153d70(TESForm* self, bool abInit);
 extern TESFile* FUN_140153690(const TESForm* self, int aiIndex);

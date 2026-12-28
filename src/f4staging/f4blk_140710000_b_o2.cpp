@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14071b0e0
 namespace f4m_14071b0e0 {
@@ -490,24 +491,6 @@ public:
 
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf0a();
-    virtual void vf0b(); virtual void vf0c();
-    // src: reasoned name (slot 13, sets change flags)
-    virtual void AddChange(uint32_t aiChangeFlags);
-    // src: reasoned name (slot 14, clears change flags)
-    virtual void RemoveChange(uint32_t aiChangeFlags);
-
-    uint8_t pad08[0x14 - 0x08];
-    uint32_t iFormID;           // 14
-    uint8_t pad18[0x1a - 0x18];
-    uint8_t cFormType;          // 1a
-    uint8_t pad1b[0x20 - 0x1b];
-};
 
 class BGSKeyword;
 class TESPackage;

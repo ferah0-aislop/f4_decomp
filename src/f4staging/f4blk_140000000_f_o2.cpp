@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x14000f080
 namespace f4m_14000f080 {
@@ -663,12 +664,6 @@ namespace f4m_14000fe70 {
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
-class TESForm  // src: RTTI; a private stand-in until include/ has the type
-{
-public:
-    unsigned char unknown000[0x1A];
-    uint8_t formType;  // src: modding community (TESForm::formType at +0x1A)
-};
 
 class FormList;
 void FUN_140011500(FormList* list, TESForm* const& form);  // appends a form
@@ -684,7 +679,7 @@ public:
 
 uint32_t FormTypeCollector::FUN_14000fe70(TESForm* const& form)
 {
-    if (form->formType == *wantedType)
+    if (form->cFormType == *wantedType)
         FUN_140011500(*list, form);
     return 1;
 }

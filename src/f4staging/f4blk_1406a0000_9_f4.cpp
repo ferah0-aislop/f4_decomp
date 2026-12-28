@@ -29,13 +29,6 @@ private:
     unsigned int previous;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formState[0x18];
-};
 
 
 template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {

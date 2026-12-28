@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1404cf2e0
 namespace f4m_1404cf2e0 {
@@ -265,15 +266,6 @@ bool Cmd_GetIdleDoneOnce_Eval(ConditionCheckParams& params, void* param1, void* 
 namespace f4m_1404cf830 {
 // Condition function: sets the result to 1.0 when the subject is an actor that passes a test.
 
-struct TESForm
-{
-    void* vtable;
-    void* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 struct ConditionCheckParams
 {
@@ -288,7 +280,7 @@ bool FUN_1404cf830(ConditionCheckParams* params, void* param1, void* param2, flo
     TESForm* subject = params->subject;
     if (subject)
     {
-        TESForm* actor = subject->formType == 0x41 ? subject : 0;
+        TESForm* actor = subject->cFormType == 0x41 ? subject : 0;
         if (actor && FUN_140d71de0(actor))
             *result = 1.0f;
     }
@@ -300,15 +292,6 @@ bool FUN_1404cf830(ConditionCheckParams* params, void* param1, void* param2, flo
 namespace f4m_1404cf880 {
 // Condition function: sets the result to 1.0 when the subject is an actor that passes a test.
 
-struct TESForm
-{
-    void* vtable;
-    void* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 struct ConditionCheckParams
 {
@@ -323,7 +306,7 @@ bool FUN_1404cf880(ConditionCheckParams* params, void* param1, void* param2, flo
     TESForm* subject = params->subject;
     if (subject)
     {
-        TESForm* actor = subject->formType == 0x41 ? subject : 0;
+        TESForm* actor = subject->cFormType == 0x41 ? subject : 0;
         if (actor && FUN_1404de5e0(actor))
             *result = 1.0f;
     }
@@ -335,15 +318,6 @@ bool FUN_1404cf880(ConditionCheckParams* params, void* param1, void* param2, flo
 namespace f4m_1404cf8d0 {
 // Condition function: sets the result to 1.0 when the subject is an actor that passes a test.
 
-struct TESForm
-{
-    void* vtable;
-    void* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 struct ConditionCheckParams
 {
@@ -358,7 +332,7 @@ bool FUN_1404cf8d0(ConditionCheckParams* params, void* param1, void* param2, flo
     TESForm* subject = params->subject;
     if (subject)
     {
-        TESForm* actor = subject->formType == 0x41 ? subject : 0;
+        TESForm* actor = subject->cFormType == 0x41 ? subject : 0;
         if (actor && FUN_1404de3d0(actor))
             *result = 1.0f;
     }

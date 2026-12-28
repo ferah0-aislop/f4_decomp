@@ -327,14 +327,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    char unk08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (Actor, reduced: TESObjectREFR's BSHandleRefObject base at +0x20, data.location at +0xd0)
 class Actor : public TESForm, public BSHandleRefObject

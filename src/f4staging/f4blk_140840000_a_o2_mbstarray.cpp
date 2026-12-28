@@ -11,6 +11,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14084a910
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -116,16 +117,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 
 class TESBoundObject;

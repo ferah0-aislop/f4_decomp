@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 class ScrapHeap
 {
@@ -150,21 +151,6 @@ public:
     volatile long iRefCount;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    uint64_t uiUnk08;
-    uint32_t uiFormFlags;     // +0x10
-    uint32_t uiFormID;        // +0x14
-    uint16_t usUnk18;         // +0x18
-    uint8_t cFormType;        // +0x1a
-    uint8_t ucUnk1B;
-    uint32_t uiUnk1C;
-};
 
 class TESObjectREFR : public TESForm
 {

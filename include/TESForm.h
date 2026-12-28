@@ -33,6 +33,8 @@ template<class T0, class T1> struct BSTDefaultScatterTable;
 template<class T0, class T1, template<class, class> class T2> class BSTHashMap;
 
 // shared/formcomponents/tesform.h:263  (size 0x20)
+// Opt-in: #define it before the first #include.
+//   TESFORM_HELPERS: inline helpers and kTypeID. Five sources that include this header call global functions of these names.
 class TESForm : public BaseFormComponent
 {
 public:
@@ -109,6 +111,45 @@ public:
     virtual unsigned int GetFilledSlots() const;   // slot 71 (+0x238)
     virtual unsigned int GetFilledSlotsImpl() const;   // slot 72 (+0x240), named from TESAmmo and TESObjectWEAP overrides
     virtual float GetDesirability(TBO_InstanceData *, TESForm const *) const;   // slot 73 (+0x248)
+
+    // Functions of their own in the game, not virtual. Addresses: build/units. PC_PDB_2019 is cited for the names
+    // GetFormByNumericID, GetFile, AddCompileIndex and SetInitialized; the others are those of the sources that call them.
+    static TESForm * GetFormByNumericID(unsigned int auiFormID);   // 0x140152c90
+    static TESForm * GetFormByEditorID(BSFixedString const & arEditorID);   // 0x140152d40
+    static void AddCompileIndex(unsigned int & aruiFormID, TESFile * apFile);   // 0x1401549f0
+    static void ReserveUnloadedFormID(unsigned int auiFormID);   // 0x140152ef0
+    static bool IsDefaultForm(unsigned int auiFormID);   // 0x1401541f0
+    TESFile * GetFile(int aiIndex) const;   // 0x140153690
+    void SetFile(TESFile * apFile);   // 0x140153710
+    void InitItem();   // 0x140152bc0
+    void InitializeDataAllComponents();   // 0x140152150
+    void ClearDataAllComponents();   // 0x140152250
+    void LoadForm(TESFile * apFile);   // 0x140154520
+    void LoadVMData(TESFile * apFile) const;   // 0x140154230
+    void LoadSoundTagComponent(TESFile * apFile);   // 0x1401544d0
+    void RemoveFromDataStructures();   // 0x140153940, name only from private copies
+    void SetInitialized(bool abInitialized);   // 0x140153d70
+    void SetDisabled(bool abDisabled);   // 0x140154080, name only from private copies
+    void SetDestroyed(bool abDestroyed);   // 0x140154110
+    void SetDestructible(bool abDestructible);   // 0x140154160, name only from private copies
+    void SetHavokDeath(bool abHavokDeath);   // 0x140153b50, name only from private copies
+    void SetNeedToChangeProcess(bool abChange);   // 0x140153ae0, name only from private copies
+    void SetHasSpokenFlag(bool abSpoken);   // 0x140153b00, name only from private copies
+    void SetFireOff(bool abOff);   // 0x140153ee0, name only from private copies
+    void SetTemporary();   // 0x140153f00
+    void SetInGameFormFlags(unsigned short ausFlags, bool abSet);   // 0x1401547a0
+    bool IsCreated() const;   // 0x140153cc0
+
+#if defined(TESFORM_HELPERS)
+    // Inline in the sources that use them. Each name here is a guess, kTypeID too: no symbol shows one.
+    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
+    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
+    bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
+    bool IsTemporary() const { return (iFormFlags >> 14) & 1; }
+    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
+    enum { kTypeID = 0x00 };
+#endif
+
     TESFileContainer SourceFiles;   // 0x8
     unsigned int iFormFlags;   // 0x10
     unsigned int iFormID;   // 0x14

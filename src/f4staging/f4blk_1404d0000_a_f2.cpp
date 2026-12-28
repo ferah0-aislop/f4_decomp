@@ -2,19 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x1404da1a0
 namespace f4m_1404da1a0 {
 class Actor;
-class TESForm;
 
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    void* m_vtable;                     // 00
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
-};
 
 // stand-in: REFR_LOCK (only the key is used here)
 struct REFR_LOCK {
@@ -64,7 +57,7 @@ bool Cmd_HasKey_Eval(ConditionCheckParams& params, void* param1, void* param2, f
     Actor* actor = params.m_actionRef->AsActor();
     TESObjectREFR* ref = (TESObjectREFR*)param1;
     if (actor && ref) {
-        const uint8_t type = ref->m_baseObject->m_formType;
+        const uint8_t type = ref->m_baseObject->cFormType;
         if (type == 0x1f || type == 0x20 || type == 0x37) {
             REFR_LOCK* lock = ref->FUN_14047fee0();
             if (lock) {

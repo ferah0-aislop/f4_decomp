@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140eb8c50
 namespace f4m_140eb8c50 {
@@ -95,15 +96,6 @@ public:
   void SetInputActionsScene() throw();
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[8];
-  unsigned formFlags, formID;
-  unsigned short inGameFlags;
-  unsigned char formType;
-  char tail[5];
-};
 
 struct RefMethods {
   void *formMethods[78];
@@ -154,7 +146,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
   return spSmartPointerOut.ptr != 0;
 }
 
-inline Actor *TESObjectREFR::AsActor() throw() { return formType == 0x41 ? static_cast<Actor *>(this) : 0; }
+inline Actor *TESObjectREFR::AsActor() throw() { return cFormType == 0x41 ? static_cast<Actor *>(this) : 0; }
 inline void TESObjectREFR::StopCurrentDialogue() throw() { methods()->StopCurrentDialogue(static_cast<Actor *>(this)); }
 inline bool TESObjectREFR::IsInDialogueWithPlayer() const throw() { return methods()->IsInDialogueWithPlayer(static_cast<const Actor *>(this)); }
 

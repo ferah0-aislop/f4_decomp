@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410c0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "Setting.h"
@@ -321,19 +322,6 @@ enum ENUM_FORM_ID
     FORM_TYPE_TERMINAL = 0x37
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-
-    ENUM_FORM_ID GetFormType() const { return (ENUM_FORM_ID)cFormType; }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR

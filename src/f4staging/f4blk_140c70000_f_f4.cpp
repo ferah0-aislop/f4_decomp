@@ -33,13 +33,6 @@ public:
     }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
 template <class T>
 class NiPointer {

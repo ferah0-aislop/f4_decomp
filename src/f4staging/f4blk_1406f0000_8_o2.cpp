@@ -4,16 +4,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1406f8ad0
 namespace f4m_1406f8ad0 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

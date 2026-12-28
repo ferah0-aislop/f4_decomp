@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1410b0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -22,22 +23,6 @@ enum ENUM_FORM_ID : int {
     kShout = 0x7B
 };
 
-// src: modding community
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-
-    ENUM_FORM_ID GetFormType() const
-    {
-        return static_cast<ENUM_FORM_ID>(formType);
-    }
-};
 
 // src: modding community
 class TESFullName {

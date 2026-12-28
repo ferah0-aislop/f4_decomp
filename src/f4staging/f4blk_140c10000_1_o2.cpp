@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "TESForm.h"
 
 // @f4 0x140c11040
 namespace f4m_140c11040 {
@@ -920,7 +921,7 @@ void PipboyInventoryData::ClearAllItems()
 // @f4 0x140c11f00
 namespace f4m_140c11f00 {
 // src: PDB 1.10.155
-struct TESForm;
+
 
 // src: PDB 1.10.155 (TESForm_vtbl, slot 71)
 struct TESFormVtbl
@@ -929,21 +930,6 @@ struct TESFormVtbl
     unsigned int (*GetFilledSlots)(TESForm* form);
 };
 
-// src: PDB 1.10.155 (from the PDB class layout)
-struct TESForm
-{
-    TESFormVtbl* pVtbl;                 // 0x00
-    unsigned __int64 unk08;             // 0x08
-    unsigned int iFormFlags;            // 0x10
-    unsigned int iFormID;               // 0x14
-    unsigned __int16 sInGameFormFlags;  // 0x18
-    unsigned __int8 cFormType;          // 0x1a
-
-    unsigned int GetFilledSlots()
-    {
-        return pVtbl->GetFilledSlots(this);
-    }
-};
 
 // src: PDB 1.10.155
 struct BGSInventoryItem

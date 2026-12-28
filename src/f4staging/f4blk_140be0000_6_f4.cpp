@@ -155,11 +155,6 @@ protected:
 
 class NiAVObject : public NiRefObject {};
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-    unsigned char formData[0x18];
-};
 class BGSBodyPart;
 namespace ActionPoints { enum Action : int; }
 namespace VATSMenuPrivate {

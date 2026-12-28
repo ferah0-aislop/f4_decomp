@@ -400,13 +400,6 @@ public:
     T* ptr;
 };
 
-// A record of the game's data.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x12];
-    uint8_t formType;         // +1A
-};
 
 // An object with its instance data.  src: PC_PDB_2019 (class name)
 class BGSObjectInstance {

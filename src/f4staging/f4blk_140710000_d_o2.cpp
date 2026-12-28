@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140710000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -28,14 +29,6 @@ struct PACKAGE_DATA
     uint16_t packageSpecificFlags;    // A
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (TESPackageData)
 class TESPackageData
@@ -461,26 +454,6 @@ public:
 
 class TESFile;
 
-class TESForm
-{
-public:
-    uint8_t GetFormType() const { return cFormType; }
-
-    virtual ~TESForm();
-    virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf0a();
-    virtual void vf0b(); virtual void vf0c();
-    // src: reasoned name (slot 13, sets change flags)
-    virtual void AddChange(uint32_t aiChangeFlags);
-    // src: reasoned name (slot 14, clears change flags)
-    virtual void RemoveChange(uint32_t aiChangeFlags);
-
-    uint8_t pad08[0x14 - 0x08];
-    uint32_t iFormID;           // 14
-    uint8_t pad18[0x1a - 0x18];
-    uint8_t cFormType;          // 1a
-    uint8_t pad1b[0x20 - 0x1b];
-};
 
 class BGSKeyword;
 
@@ -643,13 +616,6 @@ public:
     PACK_SCHED_DATA SchedData;  // 00
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 class TESPackage : public TESForm
 {
@@ -723,15 +689,6 @@ bool TESPackage::IsitDayofTheWeek(bool bTestPreviousDay)
 
 // @f4 0x14071d990
 namespace f4m_14071d990 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x14 - 0x08];
-    uint32_t iFormID;   // 14
-    uint8_t pad18[0x20 - 0x18];
-};
 
 // src: PC_PDB_2019 (TESDataHandler)
 class TESDataHandler
@@ -881,15 +838,6 @@ __forceinline MemoryManager& GetMemoryManager()
 }
 
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x14 - 0x08];
-    uint32_t iFormID;   // 14
-    uint8_t pad18[0x20 - 0x18];
-};
 
 // src: PC_PDB_2019 (TESDataHandler)
 class TESDataHandler
@@ -1091,24 +1039,6 @@ public:
 
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf0a();
-    virtual void vf0b(); virtual void vf0c();
-    // src: reasoned name (slot 13, sets change flags)
-    virtual void AddChange(uint32_t aiChangeFlags);
-    // src: reasoned name (slot 14, clears change flags)
-    virtual void RemoveChange(uint32_t aiChangeFlags);
-
-    uint8_t pad08[0x14 - 0x08];
-    uint32_t iFormID;           // 14
-    uint8_t pad18[0x1a - 0x18];
-    uint8_t cFormType;          // 1a
-    uint8_t pad1b[0x20 - 0x1b];
-};
 
 class BGSKeyword;
 class TESPackage;

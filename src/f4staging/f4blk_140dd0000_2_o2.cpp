@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x140dd2080
 namespace f4m_140dd2080 {
@@ -1539,11 +1540,6 @@ namespace f4m_140dd2e80 {
 struct NiAVObject;  // src: PDB 1.10.155
 class Actor;        // src: PDB 1.10.155
 
-// A form's type byte.  src: F4SE (GameForms.h, formType at 0x1A)
-struct TESForm {
-    char pad00[0x1A];
-    unsigned char formType;  // +0x1A
-};
 
 // The equip slot an item sits in.  src: PDB 1.10.155
 struct BGSEquipIndex {
@@ -1613,7 +1609,7 @@ int FUN_140dd2e80(const EquippedItemArray* pArray, const EquippedItemLambda* pFu
 {
     for (EquippedItem* pItem = pArray->begin(), *pItemEnd = pArray->end(); pItem != pItemEnd; ++pItem)
     {
-        if (pItem->Item.pObject->formType == *pFunctor->aeFormType)
+        if (pItem->Item.pObject->cFormType == *pFunctor->aeFormType)
             FUN_140d979b0(pFunctor->arFunctor->arFunctor->__this, pItem->EquipIndex);
     }
     return 1;

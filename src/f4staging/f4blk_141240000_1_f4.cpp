@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x141241030
 namespace f4m_141241030 {
@@ -16,11 +17,6 @@ enum ForEachResult {
 };
 }
 
-class TESForm {
-public:
-    uint8_t auiData00[0x1A];
-    uint8_t ucFormType;  // +0x1A
-};
 
 class Actor;
 class TESObjectWEAP;
@@ -88,7 +84,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown141241030Lambda
     BSTArray<EquippedItem, BSTArrayHeapAllocator>* pArray = FUN_140e7ad00();
     if (pArray) {
         for (EquippedItem& rItem : *pArray) {
-            if (rItem.kItem.pObject->ucFormType == aeFormType) {
+            if (rItem.kItem.pObject->cFormType == aeFormType) {
                 if (arFunctor(rItem) != BSContainer::kContinue)
                     break;
             }

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x141405240
 namespace f4m_141405240 {
@@ -255,49 +256,6 @@ public:
     virtual void CopyComponentTo();           // 06
 };
 
-class TESForm : public BaseFormComponent {
-public:
-    virtual void InitializeData();                             // 07
-    virtual void ClearData();                                  // 08
-    virtual bool Load(void* apFile);                           // 09
-    virtual bool LoadPartial(void* apFile);                    // 0A
-    virtual bool LoadEdit(void* apFile);                       // 0B
-    virtual TESForm* CreateDuplicateForm(bool a_newEditorID);  // 0C
-    virtual bool AddChange(uint32_t a_flags);                  // 0D
-    virtual void RemoveChange(uint32_t a_flags);               // 0E
-    virtual bool FindInFileFast(void* apFile);                  // 0F
-    virtual bool CheckSaveGame(void* apBuffer);                 // 10
-    virtual void SaveGame(void* apBuffer);                      // 11
-    virtual void LoadGame(void* apBuffer);                      // 12
-    virtual void InitLoadGame(void* apBuffer);                  // 13
-    virtual void FinishLoadGame(void* apBuffer);                // 14
-    virtual void Revert(void* apBuffer);                        // 15
-    virtual void InitItemImpl();                                // 16
-    virtual void* GetRevertFile();                              // 17
-    virtual void* GetDescriptionOwnerFile();                    // 18
-    virtual int32_t GetSavedFormType();                         // 19
-    virtual void GetFormDetailedString(char* apDest, uint32_t a_size);  // 1A
-    virtual bool GetKnown();                                    // 1B
-    virtual bool GetRandomAnim();                               // 1C
-    virtual bool GetPlayable(void* apData);                     // 1D
-    virtual bool IsHeadingMarker();                             // 1E
-    virtual bool IsHeadtrackMarker();                           // 1F
-    virtual bool GetDangerous();                                // 20
-    virtual bool QHasCurrents();                                // 21
-    virtual bool GetObstacle();                                 // 22
-    virtual bool QIsLODLandObject();                            // 23
-    virtual bool GetOnLocalMap();                               // 24
-    virtual bool GetMustUpdate();                               // 25
-    virtual void SetOnLocalMap(bool a_val);                      // 26
-    virtual bool GetIgnoredBySandbox();                         // 27
-    virtual void SetDelete(bool a_deleted);                      // 28
-    virtual void SetAltered(bool a_altered);                     // 29
-    virtual void SaveObjectBound();                              // 2A
-    virtual void LoadObjectBound(void* apFile);                  // 2B
-    virtual void SavePreviewTransform(int32_t a_chunk);           // 2C
-    virtual void LoadPreviewTransform(void* apFile);              // 2D
-    virtual bool IsBoundObject();                                // 2E
-};
 
 // BSTArray<TESBoundObject*, BSScrapArrayAllocator>; its layout is the callee's business.
 class BSTArrayScrapBoundObjects;

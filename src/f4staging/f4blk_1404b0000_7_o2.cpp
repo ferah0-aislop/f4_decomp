@@ -3,20 +3,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1404b7150
 namespace f4m_1404b7150 {
 class TESFile;
 
-class TESForm
-{
-public:
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formId, TESFile* file);
-
-    virtual ~TESForm();
-    char pad08[0x20 - 0x8];
-};
 
 class FormSecondBase_1404b7150
 {

@@ -120,11 +120,6 @@ public:
   TESObjectREFR *GetLinkedRef(BGSKeyword *apKeyword, bool abWarn) const throw();
   BGSPrimitive *GetPrimitive() const throw();
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char refData[0x100 - 0x30];
@@ -267,18 +262,6 @@ public:
     long uiRefCount;  // 08
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;         // 08
-    uint32_t uiFormFlags;       // 10
-    uint32_t uiFormID;          // 14
-    uint16_t usInGameFormFlags; // 18
-    uint8_t ucFormType;         // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

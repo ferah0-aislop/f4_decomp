@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x14038d3c0
 namespace f4m_14038d3c0 {
@@ -100,14 +101,6 @@ namespace f4m_14038d680 {
 // Private stand-ins until include/ has the types.
 
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (BGSKeyword); formEditorID after CommonLibF4 TESForms.h
 class BGSKeyword : public TESForm

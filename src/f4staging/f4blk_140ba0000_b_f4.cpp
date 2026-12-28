@@ -259,14 +259,6 @@ void RobotModMenu::SwitchMod(int aiIndex, Scaleform::GFx::Value& aEntryList)
 
 // @f4 0x140babbd0
 namespace f4m_140babbd0 {
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned formFlags, formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle;
 template <class T, class Handle> class BSPointerHandle;

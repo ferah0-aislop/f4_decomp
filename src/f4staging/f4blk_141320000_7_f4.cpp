@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include <functional>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x141327160
 namespace f4m_141327160 {
@@ -1331,11 +1332,6 @@ public:
 };
 class BSFixedString;
 class GameVM;
-class TESForm {
-public:
-  char formData[0x1a];
-  unsigned char formType;
-};
 struct RefCountBase {
   virtual ~RefCountBase();
   virtual void DeleteThis();
@@ -1476,7 +1472,7 @@ InventoryEventHandler::ProcessEvent(const HolotapePlayEvent &arEvt,
     }
     if (arEvt.form) {
       VMHandle handle =
-          rHandlePolicy.GetHandle(arEvt.form->formType, arEvt.form);
+          rHandlePolicy.GetHandle(arEvt.form->cFormType, arEvt.form);
       if (hasEffect) {
         Filter filter;
         FUN_141375060(&rGameVM, handle, DAT_145adcd88,

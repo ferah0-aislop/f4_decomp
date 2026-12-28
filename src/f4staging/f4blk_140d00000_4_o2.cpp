@@ -5,15 +5,10 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x140d04110
 namespace f4m_140d04110 {
-class TESForm {
-public:
-	static TESForm* GetFormByNumericID(uint32_t aiID);
-	uint8_t pad[0x1A];
-	uint8_t cFormType;
-};
 
 class BGSChangeFlags {
 public:

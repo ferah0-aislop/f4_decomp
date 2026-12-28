@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1406649f0
 namespace f4m_1406649f0 {
@@ -12,13 +13,6 @@ class ActorValueInfo;
 class BGSKeyword;
 class TBO_InstanceData;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formData[0x18];
-};
 
 class BSHandleRefObject {
 public:

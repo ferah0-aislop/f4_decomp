@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1400e1500
 namespace f4m_1400e1500 {
@@ -94,75 +95,6 @@ public:
     }
 };
 
-class TESForm
-{
-public:
-    virtual void vfunc00();
-    virtual void vfunc01();
-    virtual void vfunc02();
-    virtual void vfunc03();
-    virtual void vfunc04();
-    virtual void vfunc05();
-    virtual void vfunc06();
-    virtual void vfunc07();
-    virtual void vfunc08();
-    virtual void vfunc09();
-    virtual void vfunc10();
-    virtual void vfunc11();
-    virtual void vfunc12();
-    virtual void vfunc13();
-    virtual void vfunc14();
-    virtual void vfunc15();
-    virtual void vfunc16();
-    virtual void vfunc17();
-    virtual void vfunc18();
-    virtual void vfunc19();
-    virtual void vfunc20();
-    virtual void vfunc21();
-    virtual void vfunc22();
-    virtual void vfunc23();
-    virtual void vfunc24();
-    virtual void vfunc25();
-    virtual void vfunc26();
-    virtual void vfunc27();
-    virtual void vfunc28();
-    virtual void vfunc29();
-    virtual void vfunc30();
-    virtual void vfunc31();
-    virtual void vfunc32();
-    virtual void vfunc33();
-    virtual void vfunc34();
-    virtual void vfunc35();
-    virtual void vfunc36();
-    virtual void vfunc37();
-    virtual void vfunc38();
-    virtual void vfunc39();
-    virtual void vfunc40();
-    virtual void vfunc41();
-    virtual void vfunc42();
-    virtual void vfunc43();
-    virtual void vfunc44();
-    virtual void vfunc45();
-    virtual void vfunc46();
-    virtual void vfunc47();
-    virtual void vfunc48();
-    virtual void vfunc49();
-    virtual void vfunc50();
-    virtual void vfunc51();
-    virtual void vfunc52();
-    virtual void vfunc53();
-    virtual void vfunc54();
-    virtual void vfunc55();
-    virtual void vfunc56();
-    virtual void vfunc57();
-    virtual const char* GetFormEditorID() const;
-
-    uint64_t m_unk08;
-    uint32_t m_unk10;
-    uint32_t m_iFormID;
-    uint16_t m_unk18;
-    uint8_t m_cFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -321,8 +253,8 @@ bool QueuedReference::GetDescription(char* apDescription, unsigned int auiBuffer
             ResolveHandle_14000ac90(&uiHandle, spref);
             if (spref.m_pObject)
             {
-                const char* pTypeName = DAT_1436d67d8[spref.m_pObject->m_pObjectReference->m_cFormType].pName;
-                uint32_t uiFormID = spref.m_pObject->m_iFormID;
+                const char* pTypeName = DAT_1436d67d8[spref.m_pObject->m_pObjectReference->cFormType].pName;
+                uint32_t uiFormID = spref.m_pObject->iFormID;
                 const char* pEditorID = spref.m_pObject->GetFormEditorID();
                 FormatTextBuffer(apDescription, auiBufferSize, "Queued ref '%s' (%08X) of type %s", pEditorID, uiFormID, pTypeName);
             }
@@ -400,37 +332,6 @@ struct OBJ_REFR
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    // Unused placeholder slots: they only keep the later slots at their real offsets.
-    virtual void UnknownVirtual008(); virtual void UnknownVirtual010(); virtual void UnknownVirtual018(); virtual void UnknownVirtual020();
-    virtual void UnknownVirtual028(); virtual void UnknownVirtual030(); virtual void UnknownVirtual038(); virtual void UnknownVirtual040();
-    virtual void UnknownVirtual048(); virtual void UnknownVirtual050(); virtual void UnknownVirtual058(); virtual void UnknownVirtual060();
-    virtual void UnknownVirtual068(); virtual void UnknownVirtual070(); virtual void UnknownVirtual078(); virtual void UnknownVirtual080();
-    virtual void UnknownVirtual088(); virtual void UnknownVirtual090(); virtual void UnknownVirtual098(); virtual void UnknownVirtual0A0();
-    virtual void UnknownVirtual0A8(); virtual void UnknownVirtual0B0(); virtual void UnknownVirtual0B8(); virtual void UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8(); virtual void UnknownVirtual0D0(); virtual void UnknownVirtual0D8(); virtual void UnknownVirtual0E0();
-    virtual void UnknownVirtual0E8(); virtual void UnknownVirtual0F0(); virtual void UnknownVirtual0F8(); virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108(); virtual void UnknownVirtual110(); virtual void UnknownVirtual118(); virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128(); virtual void UnknownVirtual130(); virtual void UnknownVirtual138(); virtual void UnknownVirtual140();
-    virtual void UnknownVirtual148(); virtual void UnknownVirtual150(); virtual void UnknownVirtual158(); virtual void UnknownVirtual160();
-    virtual void UnknownVirtual168(); virtual void UnknownVirtual170(); virtual void UnknownVirtual178(); virtual void UnknownVirtual180();
-    virtual void UnknownVirtual188(); virtual void UnknownVirtual190(); virtual void UnknownVirtual198(); virtual void UnknownVirtual1A0();
-    virtual void UnknownVirtual1A8(); virtual void UnknownVirtual1B0(); virtual void UnknownVirtual1B8(); virtual void UnknownVirtual1C0();
-    virtual void UnknownVirtual1C8(); virtual void UnknownVirtual1D0(); virtual void UnknownVirtual1D8(); virtual void UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8(); virtual void UnknownVirtual1F0(); virtual void UnknownVirtual1F8(); virtual void UnknownVirtual200();
-    virtual void UnknownVirtual208(); virtual void UnknownVirtual210(); virtual void UnknownVirtual218(); virtual void UnknownVirtual220();
-    virtual void UnknownVirtual228(); virtual void UnknownVirtual230(); virtual void UnknownVirtual238(); virtual void UnknownVirtual240();
-    virtual void UnknownVirtual248();
-
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 template <class Event>
 class BSTEventSink
@@ -854,37 +755,6 @@ struct OBJ_REFR
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    // Unused placeholder slots: they only keep the later slots at their real offsets.
-    virtual void UnknownVirtual008(); virtual void UnknownVirtual010(); virtual void UnknownVirtual018(); virtual void UnknownVirtual020();
-    virtual void UnknownVirtual028(); virtual void UnknownVirtual030(); virtual void UnknownVirtual038(); virtual void UnknownVirtual040();
-    virtual void UnknownVirtual048(); virtual void UnknownVirtual050(); virtual void UnknownVirtual058(); virtual void UnknownVirtual060();
-    virtual void UnknownVirtual068(); virtual void UnknownVirtual070(); virtual void UnknownVirtual078(); virtual void UnknownVirtual080();
-    virtual void UnknownVirtual088(); virtual void UnknownVirtual090(); virtual void UnknownVirtual098(); virtual void UnknownVirtual0A0();
-    virtual void UnknownVirtual0A8(); virtual void UnknownVirtual0B0(); virtual void UnknownVirtual0B8(); virtual void UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8(); virtual void UnknownVirtual0D0(); virtual void UnknownVirtual0D8(); virtual void UnknownVirtual0E0();
-    virtual void UnknownVirtual0E8(); virtual void UnknownVirtual0F0(); virtual void UnknownVirtual0F8(); virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108(); virtual void UnknownVirtual110(); virtual void UnknownVirtual118(); virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128(); virtual void UnknownVirtual130(); virtual void UnknownVirtual138(); virtual void UnknownVirtual140();
-    virtual void UnknownVirtual148(); virtual void UnknownVirtual150(); virtual void UnknownVirtual158(); virtual void UnknownVirtual160();
-    virtual void UnknownVirtual168(); virtual void UnknownVirtual170(); virtual void UnknownVirtual178(); virtual void UnknownVirtual180();
-    virtual void UnknownVirtual188(); virtual void UnknownVirtual190(); virtual void UnknownVirtual198(); virtual void UnknownVirtual1A0();
-    virtual void UnknownVirtual1A8(); virtual void UnknownVirtual1B0(); virtual void UnknownVirtual1B8(); virtual void UnknownVirtual1C0();
-    virtual void UnknownVirtual1C8(); virtual void UnknownVirtual1D0(); virtual void UnknownVirtual1D8(); virtual void UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8(); virtual void UnknownVirtual1F0(); virtual void UnknownVirtual1F8(); virtual void UnknownVirtual200();
-    virtual void UnknownVirtual208(); virtual void UnknownVirtual210(); virtual void UnknownVirtual218(); virtual void UnknownVirtual220();
-    virtual void UnknownVirtual228(); virtual void UnknownVirtual230(); virtual void UnknownVirtual238(); virtual void UnknownVirtual240();
-    virtual void UnknownVirtual248();
-
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 template <class Event>
 class BSTEventSink

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x14072d020
 namespace f4m_14072d020 {
@@ -408,39 +409,6 @@ public:
     virtual void vf06();
 };
 
-class TESForm : public BaseFormComponent {
-public:
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void GetFormDetailedString(char* apBuffer, uint32_t auiSize);
-
-    TESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(uint32_t& arFormID, TESFile* apFile);
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    void* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class MagicItem : public TESForm {
 };

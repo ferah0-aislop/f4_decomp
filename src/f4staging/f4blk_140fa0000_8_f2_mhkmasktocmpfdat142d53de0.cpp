@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include <new>
+#include "TESForm.h"
 extern "C" { extern __declspec(align(16)) const int DAT_142d53de0[16 * 4]; }
 
 // @f4 0x140fa80f0
@@ -181,18 +182,11 @@ public:
     virtual ~TESMagicTargetForm();
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char pad08[0x12];
-    unsigned char formType;
-    char pad1b[5];
-};
 
 class Actor;
 class TESObjectREFR : public TESForm {
 public:
-    __forceinline Actor *AsActor() { return formType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
+    __forceinline Actor *AsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
     char pad20[0xe0 - 0x20];
     TESForm *pObjectReference;
 };

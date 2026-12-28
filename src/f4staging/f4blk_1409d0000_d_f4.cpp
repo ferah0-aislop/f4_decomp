@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1409dd880
 namespace f4m_1409dd880 {
@@ -64,16 +65,6 @@ public:
 
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // Member name inferred.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESBoundObject;
 struct __declspec(align(16)) NiPoint3A : public NiPoint3

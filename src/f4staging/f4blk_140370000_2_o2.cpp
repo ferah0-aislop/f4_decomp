@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x140372060
 namespace f4m_140372060 {
@@ -1011,15 +1012,6 @@ public:
 extern Actor* DAT_145aa4388;
 extern float DAT_1436e89c0;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-private:
-    void* sourceFiles;
-    uint32_t formFlags, formID;
-    uint16_t changeFlags;
-    uint8_t formType, pad1B;
-};
 
 struct ENCOUNTER_ZONE_DATA {
     TESForm* owner;

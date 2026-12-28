@@ -6,6 +6,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1406606a0
 namespace f4m_1406606a0 {
@@ -206,19 +207,6 @@ class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members)
-class TESForm
-{
-public:
-    virtual ~TESForm();                 // 00
-
-    void* sourceFiles;                  // 08
-    unsigned int formFlags;             // 10
-    unsigned int formID;                // 14
-    unsigned short inGameFormFlags;     // 18
-    unsigned char formType;             // 1a
-};
 
 // src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
 class BSHandleRefObject
@@ -446,7 +434,7 @@ float CombatFormulas::CalcTargetedLimbDamage(Actor& arTarget, const BGSBodyPart&
         for (BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>& rEntry : *apDamageTypes) {
             BGSTypedFormValuePair::SharedVal value = rEntry.second;
             TESForm* pForm = rEntry.first;
-            if (pForm && pForm->formType == ENUM_FORM_ID_DMGT) {
+            if (pForm && pForm->cFormType == ENUM_FORM_ID_DMGT) {
                 const ActorValueInfo* pResistance = static_cast<BGSDamageType*>(pForm)->pResistance;
                 fDamage += pResistance ? calcLimbDamage.FUN_140662580(value.f, pResistance) : value.f;
             }

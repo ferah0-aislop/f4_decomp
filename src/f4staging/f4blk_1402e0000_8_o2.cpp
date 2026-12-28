@@ -494,12 +494,6 @@ BGSConstructibleObject* BGSConstructibleObject::FindRecipe(const TESForm* apForm
 
 // @f4 0x1402e85b0
 namespace f4m_1402e85b0 {
-// The game's form records.  src: modding community (Buffout 4 PDB)
-class TESForm {
-public:
-    // TESForm::SetInGameFormFlags(ushort,bool)  // src: modding community (Buffout 4 PDB)
-    void FUN_1401547a0(uint16_t flags, bool set);
-};
 
 // The lambda.  src: reasoned (a lambda's operator(), written as a functor)
 struct SetFormFlagOne {
@@ -510,7 +504,7 @@ struct SetFormFlagOne {
 uint32_t SetFormFlagOne::operator()(TESForm* form) const
 {
     if (form) {
-        form->FUN_1401547a0(1, true);
+        form->SetInGameFormFlags(1, true);
     }
     return 1;
 }
@@ -518,12 +512,6 @@ uint32_t SetFormFlagOne::operator()(TESForm* form) const
 
 // @f4 0x1402e85e0
 namespace f4m_1402e85e0 {
-// The game's form records.  src: modding community (Buffout 4 PDB)
-class TESForm {
-public:
-    // TESForm::SetInGameFormFlags(ushort,bool)  // src: modding community (Buffout 4 PDB)
-    void FUN_1401547a0(uint16_t flags, bool set);
-};
 
 // The lambda's static thunk.  src: reasoned (a lambda's cdecl helper, written as a static function)
 struct SetFormFlagOne {
@@ -534,7 +522,7 @@ struct SetFormFlagOne {
 uint32_t __cdecl SetFormFlagOne::Invoke(TESForm* form)
 {
     if (form) {
-        form->FUN_1401547a0(1, true);
+        form->SetInGameFormFlags(1, true);
     }
     return 1;
 }

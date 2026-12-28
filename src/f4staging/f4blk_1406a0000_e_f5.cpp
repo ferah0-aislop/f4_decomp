@@ -205,13 +205,6 @@ public:
 };
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-    const TESFileArray* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 class NiRefObject {
 public:

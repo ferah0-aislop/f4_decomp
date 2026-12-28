@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1411c13b0
 namespace f4m_1411c13b0 {
@@ -63,15 +64,6 @@ public:
 };
 
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

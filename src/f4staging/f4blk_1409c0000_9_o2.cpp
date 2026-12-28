@@ -9,13 +9,6 @@
 
 // @f4 0x1409c9020
 namespace f4m_1409c9020 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 class BGSPerk : public TESForm
 {

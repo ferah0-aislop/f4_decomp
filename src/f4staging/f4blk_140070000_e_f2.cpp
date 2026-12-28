@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x14007ea90
 namespace f4m_14007ea90 {
@@ -63,12 +64,6 @@ extern MemoryManager DAT_1438cc980;     // cbuffer
 extern unsigned int DAT_1438cce00;      // uiinitFence
 void FUN_141b0f450(MemoryManager* manager, unsigned int* state) throw();   // MemoryManager::UpdateInitState
 
-class TESForm
-{
-public:
-    char pad00[0x1a];
-    uint8_t formType;       // 0x1a
-};
 
 class TESGlobal;
 class TESBoundObject;
@@ -143,7 +138,7 @@ void ContainerItemExtra::AddToExtraDataList(BSTSmartPointer<ExtraDataList, BSTSm
         if (pOwnerForm)
         {
             aspExtra->SetOwnership(pOwnerForm, false);
-            unsigned int uiOwnerType = pOwnerForm->formType;
+            unsigned int uiOwnerType = pOwnerForm->cFormType;
             switch (uiOwnerType)
             {
             case 0x0e:

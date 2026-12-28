@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140bfc030
 namespace f4m_140bfc030 {
@@ -449,15 +450,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 template <unsigned int N>
 struct BGSTypedKeywordValueArray
@@ -635,15 +627,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 template <unsigned int N>
 struct BGSTypedKeywordValueArray
@@ -822,10 +805,6 @@ void FUN_140bfc9b0(ListOwner* owner, int index, void* context)
 
 // @f4 0x140bfca20
 namespace f4m_140bfca20 {
-struct TESForm
-{
-    uint8_t pad;
-};
 
 struct Item
 {

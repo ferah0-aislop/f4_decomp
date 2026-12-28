@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1404d7140
 namespace f4m_1404d7140 {
@@ -201,13 +202,6 @@ namespace f4m_1404d75c0 {
 class Actor;
 class BGSEquipSlot;
 
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    void* m_vtable;                     // 00
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
-};
 
 // stand-in: TESObjectWEAP (only the weapon flags are used here)
 class TESObjectWEAP : public TESForm {
@@ -292,7 +286,7 @@ bool Cmd_HasBoundWeaponEquipped_Eval(ConditionCheckParams& params, void* param1,
         Actor* actor = params.m_actionRef->AsActor();
         if (actor && actor->m_currentProcess) {
             TESForm* item = actor->m_currentProcess->FUN_140e2bf70(actor->FUN_140e11710(hand)).m_object;
-            if (item && item->m_formType == 0x2b && ((TESObjectWEAP*)item)->IsBoundWeapon())
+            if (item && item->cFormType == 0x2b && ((TESObjectWEAP*)item)->IsBoundWeapon())
                 result = 1.0f;
         }
     }
@@ -391,13 +385,6 @@ namespace f4m_1404d7c20 {
 class TESObjectREFR;
 class TESRegion;
 
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    void* m_vtable;                     // 00
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a (0x3d: region)
-};
 
 class TESRegion : public TESForm {};
 
@@ -452,7 +439,7 @@ extern __declspec(thread) bool DAT_146a8c830;       // set while a console comma
 bool Cmd_IsPlayerInRegion_Eval(ConditionCheckParams& params, TESForm* region, void* param2, float& result)
 {
     result = 0;
-    if (region && region->m_formType == 0x3d) {
+    if (region && region->cFormType == 0x3d) {
         PlayerCharacter* player = DAT_145aa4388;
         if (player && player->m_parentCell && !player->IsInChargen() && !player->IsTeleporting()) {
             TESRegionList* regions = player->m_parentCell->FUN_1403b4bb0(false);

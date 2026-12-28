@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1405ab380
 namespace f4m_1405ab380 {
@@ -184,17 +185,6 @@ public:
     TESFile** pArray;
 };
 
-// src: PC_PDB_2019 TESForm (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // A list of conditions.  src: PC_PDB_2019 TESIdleForm (field type)
 class TESCondition {

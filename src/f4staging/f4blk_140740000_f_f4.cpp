@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14074f3c0
 namespace f4m_14074f3c0 {
@@ -27,13 +28,6 @@ template <class T> struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formState[0x18];
-};
 
 class BSNavmeshInfo {
 public:
@@ -616,7 +610,6 @@ class BSReadWriteLock;
 class MemoryManager;
 class NavMeshInfoMap;
 class TESFile;
-class TESForm;
 extern void FUN_141b109b0(BSReadWriteLock *self);
 extern void FUN_141b107a0(unsigned int &aiCRC, unsigned int auiData,
                           unsigned int aInitialValue);
@@ -644,11 +637,6 @@ struct WriteGuard {
     if (lock)
       FUN_141b10c00(lock);
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char data[0x18];
 };
 class TESChildCell {
 public:

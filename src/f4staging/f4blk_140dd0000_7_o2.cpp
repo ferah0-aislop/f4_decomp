@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x140dd7100
 namespace f4m_140dd7100 {
@@ -274,14 +275,6 @@ public:
     T* end() const { return size ? (T*)data + size : 0; }
 };
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    void* vtable;                 // 00
-    char pad08[0x12];             // 08
-    unsigned char formType;       // 1a
-};
 
 // src: PC_PDB_2019 (BGSEquipIndex)
 class BGSEquipIndex
@@ -344,7 +337,7 @@ BSContainer::ForEachResult AIProcess::FUN_140dd7450(unsigned char aeFormType, co
         EquippedItem* pEnd = !pItems->size ? 0 : (EquippedItem*)pItems->data + pItems->size;
         for (; pItem != pEnd; ++pItem)
         {
-            if (pItem->pObject->formType == aeFormType)
+            if (pItem->pObject->cFormType == aeFormType)
                 arFunctor(*pItem);
         }
     }

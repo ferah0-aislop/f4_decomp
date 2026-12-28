@@ -349,17 +349,6 @@ public:
 };
 
 class TESFile;
-class TESForm {
-public:
-    virtual ~TESForm();
-private:
-
-    TESFile** sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESObjectCELL;
 class TESWorldSpace;

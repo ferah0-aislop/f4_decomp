@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cmath>
+#include "TESForm.h"
 
 // @f4 0x1404d03d0
 namespace f4m_1404d03d0 {
@@ -254,12 +255,6 @@ bool Cmd_GetActorAggroRadiusViolated_Eval(ConditionCheckParams& params, void* pa
 
 // @f4 0x1404d0a90
 namespace f4m_1404d0a90 {
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -291,7 +286,7 @@ bool Cmd_IsCarryable_Eval(ConditionCheckParams& params, void* param1, void* para
 {
     result = 0;
     if (params.m_actionRef) {
-        if (FUN_14014f1f0(params.m_actionRef->m_baseForm->m_formType))
+        if (FUN_14014f1f0(params.m_actionRef->m_baseForm->cFormType))
             result = 1.0f;
         if (DAT_146a8c830) {
             if (result > 0.0f) {

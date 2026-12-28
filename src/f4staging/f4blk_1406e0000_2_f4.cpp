@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1406e2450
 namespace f4m_1406e2450 {
@@ -106,28 +107,6 @@ public:
     void AddGuard(Actor* guard, uint64_t guardTime, bool hostile);
 };
 
-// src: modding community. Unknown virtual slots and state retain their positions.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void UnmappedFormFunction01();
-    virtual void UnmappedFormFunction02();
-    virtual void UnmappedFormFunction03();
-    virtual void UnmappedFormFunction04();
-    virtual void UnmappedFormFunction05();
-    virtual void UnmappedFormFunction06();
-    virtual void UnmappedFormFunction07();
-    virtual void UnmappedFormFunction08();
-    virtual void UnmappedFormFunction09();
-    virtual void UnmappedFormFunction10();
-    virtual void UnmappedFormFunction11();
-    virtual void UnmappedFormFunction12();
-    virtual bool AddChange(int flags);
-
-private:
-    UnmappedObjectState<3> formState;
-};
 
 // src: PC_PDB_2019 0x140481000. The extra data location follows from its use.
 class TESObjectREFR : public TESForm, public BSHandleRefObject

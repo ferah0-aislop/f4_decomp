@@ -238,17 +238,6 @@ int FUN_140b27590(Self* a1, void* a2)
 // @f4 0x140b275f0
 namespace f4m_140b275f0 {
 class TESFile;
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFile** pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t usInGameFormFlags;
-    uint8_t cFormType;
-
-    static TESForm* GetFormByNumericID(uint32_t);
-};
 
 
 class BGSListForm : public TESForm {
@@ -424,12 +413,6 @@ namespace f4m_140b27aa0 {
 // BGSConstructibleObject (pRequiredItemA at +0x50) and TESFullName (GetFullName at +0x20/+0x40 in Mod).
 extern "C" int strcmp(const char* left, const char* right);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad_0008[0x18];
-};
 
 class TESFullName
 {

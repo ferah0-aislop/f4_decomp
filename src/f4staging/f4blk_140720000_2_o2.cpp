@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <new>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140722050
 namespace f4m_140722050 {
@@ -92,12 +93,6 @@ bool FUN_140722110(ManagedObject* const& object)
 
 // @f4 0x140722190
 namespace f4m_140722190 {
-// Base of every game form; the form type is at 0x1a.
-struct TESForm
-{
-    uint8_t pad00[0x1a];
-    uint8_t formType;  // 0x1a
-};
 
 struct FormList;
 
@@ -122,7 +117,7 @@ struct CollectFormsOfType
 // Adds the form to the list when its type matches.
 VisitResult CollectFormsOfType::FUN_140722190(TESForm* const* form)
 {
-    if ((*form)->formType == *formType)
+    if ((*form)->cFormType == *formType)
         FUN_140011500(*list, form);
     return kContinue;
 }
@@ -857,13 +852,6 @@ uint64_t FUN_140722a00(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140722a70
 namespace f4m_140722a70 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 class TESTopic : public TESForm
 {

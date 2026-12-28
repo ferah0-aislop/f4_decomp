@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1424e55a0
 namespace f4m_1424e55a0 {
@@ -45,14 +46,6 @@ public:
 class BSNavmeshObstacleData : public NiRefObject {};
 
 class TESFileContainer;
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileContainer* SourceFiles;
-    unsigned iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESChildCell { public: virtual ~TESChildCell(); };
 class BSNavmesh {
 public:
@@ -121,14 +114,6 @@ public:
     }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* SourceFiles;
-    unsigned iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESChildCell {
 public:
     virtual void* GetChildCell() = 0;

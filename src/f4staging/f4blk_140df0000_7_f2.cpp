@@ -4,6 +4,7 @@
 #include <math.h>
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "TESForm.h"
 
 // @f4 0x140df7080
 namespace f4m_140df7080 {
@@ -485,15 +486,6 @@ public:
     TESFile** pFiles;  // name is a guess
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BSHandleRefObject : public NiRefObject
 {

@@ -15,6 +15,7 @@
 #include "TESFileContainer.h"
 #include "BSTArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "TESForm.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -45,70 +46,6 @@ namespace BGSMod { namespace Template {
 template<class T0, class T1> struct BSTDefaultScatterTable;
 template<class T0, class T1, template<class, class> class T2> class BSTHashMap;
 
-// TESForm.h layout (Q5 debt: TESForm.h is flag-only). The shared header lists the two IsReference overloads in vtable
-// order; VS2012 lays overloads out in reverse declaration order, so the source order (non-const first) is used here to
-// keep the const one at +0x190 and the non-const one at +0x198 as the PDB has them.
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual ~TESForm();   // slot 0 (+0x0)
-    virtual void InitializeDataComponent();   // slot 2 (+0x10)
-    virtual void ClearDataComponent();   // slot 3 (+0x18)
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);   // slot 6 (+0x30)
-    virtual void InitializeData();   // slot 7 (+0x38)
-    virtual void ClearData();   // slot 8 (+0x40)
-    virtual bool Load(TESFile * __formal);   // slot 9 (+0x48)
-    virtual bool LoadPartial(TESFile * __formal);   // slot 10 (+0x50)
-    virtual bool LoadEdit(TESFile * apFile);   // slot 11 (+0x58)
-    virtual TESForm * CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *,TESForm *,BSTDefaultScatterTable> * apCopyMap);   // slot 12 (+0x60)
-    virtual bool AddChange(int aiChangeFlags);   // slot 13 (+0x68)
-    virtual void RemoveChange(int aiChangeFlags);   // slot 14 (+0x70)
-    virtual bool CheckSaveGame(BGSSaveFormBuffer * __formal) const;   // slot 15 (+0x78)
-    virtual void unresolved_vfunc_16();   // slot 16 (+0x80)
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);   // slot 17 (+0x88)
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);   // slot 18 (+0x90)
-    virtual void InitLoadGame(BGSLoadFormBuffer * apBuffer);   // slot 19 (+0x98)
-    virtual void FinishLoadGame(BGSLoadFormBuffer * __formal);   // slot 20 (+0xa0)
-    virtual void Revert(BGSLoadFormBuffer * __formal);   // slot 21 (+0xa8)
-    virtual void InitItemImpl();   // slot 22 (+0xb0)
-    virtual TESFile * GetRevertFile() const;   // slot 23 (+0xb8)
-    virtual TESFile * GetDescriptionOwnerFile() const;   // slot 24 (+0xc0)
-    virtual ENUM_FORM_ID GetSavedFormType() const;   // slot 25 (+0xc8)
-    virtual void GetFormDetailedString(char * apDest, unsigned int auiSize) const;   // slot 26 (+0xd0)
-    virtual bool GetKnown() const;   // slot 27 (+0xd8)
-    virtual bool GetRandomAnim() const;   // slot 28 (+0xe0)
-    virtual bool GetPlayable(TBO_InstanceData const * __formal) const;   // slot 29 (+0xe8)
-    virtual bool IsHeadingMarker() const;   // slot 30 (+0xf0)
-    virtual bool IsHeadtrackMarker() const;   // slot 31 (+0xf8)
-    virtual bool GetDangerous() const;   // slot 32 (+0x100)
-    virtual bool QHasCurrents() const;   // slot 33 (+0x108)
-    virtual bool GetObstacle() const;   // slot 34 (+0x110)
-    virtual bool QIsLODLandObject() const;   // slot 35 (+0x118)
-    virtual bool GetOnLocalMap() const;   // slot 36 (+0x120)
-    virtual bool GetMustUpdate() const;   // slot 37 (+0x128)
-    virtual void SetOnLocalMap(bool abVal);   // slot 38 (+0x130)
-    virtual bool GetIgnoredBySandbox() const;   // slot 39 (+0x138)
-    virtual void SetDelete(bool abDeleted);   // slot 40 (+0x140)
-    virtual void SetAltered(bool abAltered);   // slot 41 (+0x148)
-    virtual void SaveObjectBound();   // slot 42 (+0x150)
-    virtual void LoadObjectBound(TESFile * __formal);   // slot 43 (+0x158)
-    virtual void SavePreviewTransform(CHUNK_ID __formal);   // slot 44 (+0x160)
-    virtual void LoadPreviewTransform(TESFile * __formal);   // slot 45 (+0x168)
-    virtual bool IsBoundObject() const;   // slot 46 (+0x170)
-    virtual bool IsObject() const;   // slot 47 (+0x178)
-    virtual bool IsMagicItem() const;   // slot 48 (+0x180)
-    virtual bool IsWater() const;   // slot 49 (+0x188)
-    virtual TESObjectREFR * IsReference();   // slot 51 (+0x198)
-    virtual TESObjectREFR const * IsReference() const;   // slot 50 (+0x190)
-    virtual unsigned int GetRefCount() const;   // slot 52 (+0x1a0)
-
-    TESFileContainer SourceFiles;   // 0x8
-    unsigned int iFormFlags;   // 0x10
-    unsigned int iFormID;   // 0x14
-    unsigned short sInGameFormFlags;   // 0x18
-    unsigned char cFormType;   // 0x1a
-    unsigned char pad_001b[0x5];
-};
 
 // the form types this function tells apart (src: reasoned from the compares: 'KYWD' 4, 'CMPO' 8, 'LVLI' 0x38, 'FLST' 0x5e)
 enum {

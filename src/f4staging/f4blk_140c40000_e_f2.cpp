@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140c4e230
 namespace f4m_140c4e230 {
@@ -124,17 +125,6 @@ class TESFile;
 class TESObjectLIGH;
 class TESEffectShader;
 
-class TESForm {
-public:
-    bool IsCreated() const;
-    virtual ~TESForm();
-
-    TESFile** sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 class BSHandleRefObject {
 public:
@@ -406,7 +396,7 @@ ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEf
     }
 
     const unsigned char kAlchemyFormType = 0x30;
-    if (pSpell && pSpell->formType == kAlchemyFormType && pSpell->IsCreated()) {
+    if (pSpell && pSpell->cFormType == kAlchemyFormType && pSpell->IsCreated()) {
         const SaveLoadState* saveLoad = DAT_145a73360;
         if (!saveLoad || !saveLoad->IsLoading()) {
             DAT_1458d0788->IncrementRef(static_cast<AlchemyItem*>(pSpell));

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140bde050
 namespace f4m_140bde050 {
@@ -194,28 +195,6 @@ public:
 };
 
 
-class TESForm
-{
-public:
-    // Placeholders for virtual slots this function does not use (keep the slot offsets).
-    virtual void Unused000(), Unused008(), Unused010(), Unused018(), Unused020(), Unused028();
-    virtual void Unused030(), Unused038(), Unused040(), Unused048(), Unused050(), Unused058();
-    virtual void Unused060(), Unused068(), Unused070(), Unused078(), Unused080(), Unused088();
-    virtual void Unused090(), Unused098(), Unused0A0(), Unused0A8(), Unused0B0(), Unused0B8();
-    virtual void Unused0C0(), Unused0C8(), Unused0D0(), Unused0D8(), Unused0E0(), Unused0E8();
-    virtual void Unused0F0(), Unused0F8(), Unused100(), Unused108(), Unused110(), Unused118();
-    virtual void Unused120(), Unused128(), Unused130(), Unused138(), Unused140(), Unused148();
-    virtual void Unused150(), Unused158(), Unused160(), Unused168(), Unused170(), Unused178();
-    virtual void Unused180(), Unused188(), Unused190(), Unused198(), Unused1A0(), Unused1A8();
-    virtual void Unused1B0(), Unused1B8(), Unused1C0(), Unused1C8(), Unused1D0(), Unused1D8();
-    virtual void Unused1E0(), Unused1E8(), Unused1F0(), Unused1F8(), Unused200(), Unused208();
-    virtual void Unused210(), Unused218(), Unused220(), Unused228(), Unused230(), Unused238();
-    virtual void Unused240(), Unused248();
-
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

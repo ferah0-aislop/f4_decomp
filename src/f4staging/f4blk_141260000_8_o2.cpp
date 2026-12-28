@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x141268090
 namespace f4m_141268090 {
@@ -515,14 +516,6 @@ struct BGSKeywordForm : BaseFormComponent, IKeywordFormBase // src: PDB 1.10.155
   unsigned int uiNumKeywords; // 0x18
 };
 
-struct TESForm : BaseFormComponent // src: PDB 1.10.155
-{
-  void *sourceFiles; // 0x08
-  unsigned int iFormFlags; // 0x10
-  unsigned int iFormID; // 0x14
-  unsigned short sInGameFormFlags; // 0x18
-  unsigned char cFormType; // 0x1a
-};
 
 // BSTArray<T, Allocator>: the allocator's block members come first, the
 // element-count base second.  src: PDB 1.10.155

@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1411fbc00
 namespace f4m_1411fbc00 {
@@ -31,13 +32,6 @@ private:
     long refCountAndHandle;
 };
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};

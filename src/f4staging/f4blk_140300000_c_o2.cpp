@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x14030c030
 namespace f4m_14030c030 {
@@ -12,11 +13,6 @@ public:
     void AdjustFormIDFileIndex(uint32_t& aiFormID) const;
 };
 
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(uint32_t aiFormID);
-};
 
 // Array of file pointers as laid out in TESFileCollection.
 struct TESFileArray

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1411ed7e0
 namespace f4m_1411ed7e0 {
@@ -40,13 +41,6 @@ private:
     long refCountAndHandle;
 };
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
     uint8_t referenceData[0xe0];

@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1410b72a0
 namespace f4m_1410b72a0 {
@@ -61,90 +62,7 @@ namespace MagicSystem { enum CastingSource; }
 
 // Virtual slot names come from the symbol map (TESForm and TESObjectREFR vtables);
 // slots it does not name are UnknownVirtual<offset>. Parameter names are guesses.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void UnknownVirtual008();
-    virtual void UnknownVirtual010();
-    virtual void UnknownVirtual018();
-    virtual void UnknownVirtual020();
-    virtual void UnknownVirtual028();
-    virtual void CopyComponent(BaseFormComponent* component);
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile* file);
-    virtual void UnknownVirtual050();
-    virtual bool LoadEdit(TESFile* file);
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*, BSTDefaultScatterTable>* map);
-    virtual bool AddChange(int flags);
-    virtual void UnknownVirtual070();
-    virtual void UnknownVirtual078();
-    virtual bool CheckSaveGame(BGSSaveFormBuffer* buf) const;
-    virtual void SaveGame(BGSSaveFormBuffer* buf);
-    virtual void LoadGame(BGSLoadFormBuffer* buf);
-    virtual void InitLoadGame(BGSLoadFormBuffer* buf);
-    virtual void FinishLoadGame(BGSLoadFormBuffer* buf);
-    virtual void Revert(BGSLoadFormBuffer* buf);
-    virtual void InitItemImpl();
-    virtual void UnknownVirtual0B8();
-    virtual void UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8();
-    virtual void GetFormDetailedString(char* buffer, unsigned int size) const;
-    virtual void UnknownVirtual0D8();
-    virtual void UnknownVirtual0E0();
-    virtual void UnknownVirtual0E8();
-    virtual void UnknownVirtual0F0();
-    virtual void UnknownVirtual0F8();
-    virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108();
-    virtual bool GetObstacle() const;
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-    virtual void SetDelete(bool deleted);
-    virtual void SetAltered(bool altered);
-    virtual void UnknownVirtual150();
-    virtual void UnknownVirtual158();
-    virtual void UnknownVirtual160();
-    virtual void UnknownVirtual168();
-    virtual void UnknownVirtual170();
-    virtual void UnknownVirtual178();
-    virtual void UnknownVirtual180();
-    virtual void UnknownVirtual188();
-    virtual void UnknownVirtual190();
-    virtual void UnknownVirtual198();
-    virtual void UnknownVirtual1A0();
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& tag) const;
-    virtual void Copy(TESForm* src);
-    virtual bool BelongsInGroup(FORM* group, bool a, bool b);
-    virtual void UnknownVirtual1C0();
-    virtual void UnknownVirtual1C8();
-    virtual void UnknownVirtual1D0();
-    virtual void UnknownVirtual1D8();
-    virtual void UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8();
-    virtual void UnknownVirtual1F0();
-    virtual void UnknownVirtual1F8();
-    virtual void UnknownVirtual200();
-    virtual void SetFormID(unsigned int formID, bool updateFile);
-    virtual void UnknownVirtual210();
-    virtual void UnknownVirtual218();
-    virtual void UnknownVirtual220();
-    virtual void UnknownVirtual228();
-    virtual void UnknownVirtual230();
-    virtual void UnknownVirtual238();
-    virtual void UnknownVirtual240();
-    virtual void UnknownVirtual248();
 
-    void* SourceFiles;  // +08 a TESFileContainer, not used here
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class NiPoint3
 {
@@ -690,90 +608,7 @@ namespace MagicSystem { enum CastingSource; }
 
 // Virtual slot names come from the symbol map (TESForm and TESObjectREFR vtables);
 // slots it does not name are UnknownVirtual<offset>. Parameter names are guesses.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void UnknownVirtual008();
-    virtual void UnknownVirtual010();
-    virtual void UnknownVirtual018();
-    virtual void UnknownVirtual020();
-    virtual void UnknownVirtual028();
-    virtual void CopyComponent(BaseFormComponent* component);
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile* file);
-    virtual void UnknownVirtual050();
-    virtual bool LoadEdit(TESFile* file);
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*, BSTDefaultScatterTable>* map);
-    virtual bool AddChange(int flags);
-    virtual void UnknownVirtual070();
-    virtual void UnknownVirtual078();
-    virtual bool CheckSaveGame(BGSSaveFormBuffer* buf) const;
-    virtual void SaveGame(BGSSaveFormBuffer* buf);
-    virtual void LoadGame(BGSLoadFormBuffer* buf);
-    virtual void InitLoadGame(BGSLoadFormBuffer* buf);
-    virtual void FinishLoadGame(BGSLoadFormBuffer* buf);
-    virtual void Revert(BGSLoadFormBuffer* buf);
-    virtual void InitItemImpl();
-    virtual void UnknownVirtual0B8();
-    virtual void UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8();
-    virtual void GetFormDetailedString(char* buffer, unsigned int size) const;
-    virtual void UnknownVirtual0D8();
-    virtual void UnknownVirtual0E0();
-    virtual void UnknownVirtual0E8();
-    virtual void UnknownVirtual0F0();
-    virtual void UnknownVirtual0F8();
-    virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108();
-    virtual bool GetObstacle() const;
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-    virtual void SetDelete(bool deleted);
-    virtual void SetAltered(bool altered);
-    virtual void UnknownVirtual150();
-    virtual void UnknownVirtual158();
-    virtual void UnknownVirtual160();
-    virtual void UnknownVirtual168();
-    virtual void UnknownVirtual170();
-    virtual void UnknownVirtual178();
-    virtual void UnknownVirtual180();
-    virtual void UnknownVirtual188();
-    virtual void UnknownVirtual190();
-    virtual void UnknownVirtual198();
-    virtual void UnknownVirtual1A0();
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& tag) const;
-    virtual void Copy(TESForm* src);
-    virtual bool BelongsInGroup(FORM* group, bool a, bool b);
-    virtual void UnknownVirtual1C0();
-    virtual void UnknownVirtual1C8();
-    virtual void UnknownVirtual1D0();
-    virtual void UnknownVirtual1D8();
-    virtual void UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8();
-    virtual void UnknownVirtual1F0();
-    virtual void UnknownVirtual1F8();
-    virtual void UnknownVirtual200();
-    virtual void SetFormID(unsigned int formID, bool updateFile);
-    virtual void UnknownVirtual210();
-    virtual void UnknownVirtual218();
-    virtual void UnknownVirtual220();
-    virtual void UnknownVirtual228();
-    virtual void UnknownVirtual230();
-    virtual void UnknownVirtual238();
-    virtual void UnknownVirtual240();
-    virtual void UnknownVirtual248();
 
-    void* SourceFiles;  // +08 a TESFileContainer, not used here
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class NiPoint3
 {

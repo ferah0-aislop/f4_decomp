@@ -991,14 +991,6 @@ namespace f4m_1402e4b00 {
 // Names from the PDB (src: PDB 1.10.155): BGSAimModel with ClearData and AimModelData, BGSAimModel::Data with its
 // members and its own constructor; class names also from RTTI. The types are private stand-ins until include/ has them.
 
-// src: RTTI
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x18];
-};
 
 // src: RTTI; members from PDB 1.10.155
 class BGSAimModel : public TESForm

@@ -8,6 +8,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140b211b0
 namespace f4m_140b211b0 {
@@ -191,12 +192,6 @@ public:
     }
 };
 
-// A record of the game's data.  src: PC_PDB_2019 (class name)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at
 // +20)
@@ -470,15 +465,6 @@ struct BSTTuple {
     T2 second;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t formID;
-    uint64_t unk18;
-};
 
 class TESFullName {
 public:
@@ -546,7 +532,7 @@ void ExamineMenu::FillPerkArrayForRecipe(const ModChoiceData& arData, Scaleform:
         PipboyPerksData::GetPerkRankInfo(perk->first, plowestPerkInChain, uihighestPlayerPerkRank, uimaxPerkRank);
 
         perkInfo.SetMember("perkLocked", uihighestPlayerPerkRank < perk->second);
-        perkInfo.SetMember("perkID", perk->first->formID);
+        perkInfo.SetMember("perkID", perk->first->iFormID);
         perkInfo.SetMember("perkRank", perk->second);
         arArrayToFill.PushBack(perkInfo);
         tmpVal.SetUndefined();

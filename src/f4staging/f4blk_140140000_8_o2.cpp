@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <stdlib.h>
+#include "TESForm.h"
 
 // @f4 0x140148010
 namespace f4m_140148010 {
@@ -622,13 +623,6 @@ enum ENUM_FORM_ID
     LVLN_ID = 0x2E
 };
 
-// src: RTTI; member from PDB 1.10.155
-class TESForm
-{
-public:
-    uint8_t unknown000[0x1A];
-    uint8_t cFormType;   // 1A
-};
 
 // src: PDB 1.10.155 (member)
 struct ACTOR_BASE_DATA

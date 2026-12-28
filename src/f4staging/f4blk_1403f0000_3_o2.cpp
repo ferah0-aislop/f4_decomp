@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1403f33f0
 namespace f4m_1403f33f0 {
@@ -312,17 +313,6 @@ enum
     kProjectileType_Arrow = 0x400000
 };
 
-// Only the fields this function reads.
-class TESForm
-{
-public:
-    void* vtable;          // 00
-    void* sourceFiles;     // 08
-    uint32_t formFlags;    // 10
-    uint32_t formID;       // 14
-    uint16_t inGameFormFlags; // 18
-    uint8_t formType;      // 1A
-};
 
 // BGSProjectile data flags (+0xC0).
 inline int GetProjectileFlags(const TESForm* form)
@@ -336,7 +326,7 @@ int GetProjectileSourceCategory(const TESForm* form)
 {
     int category = kCategory_None;
     if (form) {
-        switch (form->formType) {
+        switch (form->cFormType) {
         case kFormType_NPC:
             category = kCategory_Actor;
             break;
@@ -557,13 +547,6 @@ struct ObjectPair {
     uint64_t unk10;
 };
 
-struct TESForm {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 struct ExtraDataList;
 bool FUN_14008ae40(ExtraDataList* list, ObjectPair* pair) throw();
@@ -612,7 +595,7 @@ struct TESObjectREFR {
 // still has its pair of objects also calls FUN_1427d70d0.
 void TESObjectREFR::FUN_1403f3950(bool set) throw()
 {
-    if (baseForm->formType == 0x22) {
+    if (baseForm->cFormType == 0x22) {
         ObjectPair pair;
         if (FUN_14008ae40(extraList, &pair) && !set) {
             FUN_1427d70d0();
@@ -929,10 +912,6 @@ uint8_t FUN_1403f3b80(uint64_t arg1)
 
 // @f4 0x1403f3bc0
 namespace f4m_1403f3bc0 {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 struct ExtraLight {
     uint8_t unk00[0x40];
@@ -1163,7 +1142,7 @@ void FUN_1403f3bc0(TESObjectREFR* ref, bool enable) {
     if ((light->flags & 1) || !light->light) {
         return;
     }
-    uint8_t type = ref->baseForm->formType;
+    uint8_t type = ref->baseForm->cFormType;
     if (type == 0x1f) {
         return;
     }

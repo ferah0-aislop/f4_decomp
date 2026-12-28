@@ -428,14 +428,6 @@ public:
     T* pObject;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
 class BSHandleRefObject {
 public:

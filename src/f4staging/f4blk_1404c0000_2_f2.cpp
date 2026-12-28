@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1404c2080
 namespace f4m_1404c2080 {
@@ -138,11 +139,6 @@ public:
     bool IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const;
 };
 
-struct TESForm
-{
-    virtual ~TESForm();
-    uint8_t unknown008[0x18];
-};
 
 class BSISoundOutputModel
 {

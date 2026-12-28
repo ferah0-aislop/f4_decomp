@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140c24200
 namespace f4m_140c24200 {
@@ -26,14 +27,6 @@ public:
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
-};
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
 };
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

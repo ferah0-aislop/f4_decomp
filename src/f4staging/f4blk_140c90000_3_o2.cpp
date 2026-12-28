@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140c90000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <cstdint>
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x140c93210
 namespace f4m_140c93210 {
@@ -919,19 +921,6 @@ struct Unknown140c93e40Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A form.  src: RTTI (TESForm)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-};
 
 // The part of the form that is collected.
 class Unknown140c93e40Part {

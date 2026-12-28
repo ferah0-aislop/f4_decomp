@@ -7,6 +7,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14116d280
 namespace f4m_14116d280 {
@@ -35,18 +36,6 @@ public:
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-// Only the members this function needs. No virtual function of TESForm is called here.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
 class TESObjectCELL;
 

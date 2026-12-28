@@ -6,12 +6,6 @@
 
 // @f4 0x1404dc0c0
 namespace f4m_1404dc0c0 {
-class TESForm
-{
-public:
-    char pad[0x1a];
-    uint8_t formType;               // 0x1a
-};
 
 class BGSListForm
 {
@@ -51,7 +45,7 @@ struct Visitor_1404dc0c0
 
     int operator()(const EquippedItem* it) const
     {
-        if (it->item->formType == *type)
+        if (it->item->cFormType == *type)
         {
             ConditionResult* c = *captured;
             BGSListForm* list = *c->list;

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140641080
 namespace f4m_140641080 {
@@ -178,18 +179,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-// src: RTTI (TESForm) and modding-community layout
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;          // 08
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 class Actor;
 
@@ -211,7 +200,7 @@ class Actor : public TESObjectREFR
 // The reference as an actor when it is one, else null.
 inline Actor* TESObjectREFR::AsActor()
 {
-    return formType == 0x41 ? static_cast<Actor*>(this) : 0;
+    return cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
 }
 
 

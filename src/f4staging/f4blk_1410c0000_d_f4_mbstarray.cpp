@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1410cdce0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -14,16 +15,6 @@ namespace f4m_1410cdce0 {
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

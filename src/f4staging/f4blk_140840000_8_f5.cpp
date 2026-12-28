@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <type_traits>
+#include "TESForm.h"
 
 // @f4 0x140848d90
 namespace f4m_140848d90 {
@@ -145,7 +146,6 @@ public:
 
 // src: PC_PDB_2019 BGSWorldLocation  (shared/tesforms/world/bgsworldlocation.h)
 class BSPathingLocation;
-class TESForm;
 
 class BGSWorldLocation
 {
@@ -156,18 +156,6 @@ public:
     TESForm* pSpace;
 };
 
-// src: modding community form layout
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    unsigned int uiFormFlags;
-    unsigned int uiFormID;
-    unsigned short usInGameFormFlags;
-    unsigned char ucFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

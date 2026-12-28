@@ -6,6 +6,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <type_traits>
+#include "TESForm.h"
 
 // @f4 0x1411bcf40
 namespace f4m_1411bcf40 {
@@ -171,16 +172,6 @@ public:
 // The null actor handle (BSUntypedPointerHandle<21,5>::hNull).
 extern const ActorHandle DAT_1438cce04;
 
-// src: modding community form layout
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x141037010
 namespace f4m_141037010 {
@@ -109,16 +110,6 @@ public:
     bool LoadFormID(uint32_t& arFormID);
 };
 
-// src: symbol map (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(uint32_t formID);
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: symbol map (BSHandleRefObject)
 class BSHandleRefObject

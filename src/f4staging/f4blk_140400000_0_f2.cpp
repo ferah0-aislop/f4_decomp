@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <functional>
+#include "TESForm.h"
 
 // @f4 0x140400470
 namespace f4m_140400470 {
@@ -183,28 +184,6 @@ struct ActorValueModifiers;
 struct ActorValueEventSource;
 struct Actor;
 
-struct TESForm
-{
-    virtual ~TESForm();
-    virtual void InitializeComponent();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void VisitComponent();
-    virtual void CopyComponentFrom();
-    virtual void CopyComponent();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load();
-    virtual bool LoadPartial();
-    virtual bool LoadEdit();
-    virtual TESForm* CreateDuplicateForm();
-    virtual bool AddChange(uint32_t changeFlags);
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint64_t formRuntimeData;
-};
 
 struct ReferenceInterfaces
 {

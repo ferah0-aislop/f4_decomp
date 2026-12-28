@@ -7,23 +7,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1406ed110
 namespace f4m_1406ed110 {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // Form flag 0x20 marks a deleted form.
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -424,7 +411,7 @@ void BGSProcedurePatrol::StartAtRefBehavior(BGSProcessContext& arContext) const
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > href = rExecState.pPatrolData->GetCurrentReference();
         NiPointer<TESObjectREFR> spref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spref);
-        if (!spref || spref->data.pObjectReference->formType != 0x31) {
+        if (!spref || spref->data.pObjectReference->cFormType != 0x31) {
             pProcess->SetIdleTimer(0.0f);
         }
     }
@@ -900,14 +887,6 @@ public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arspPointer);
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad08[0x12];
-    uint8_t cFormType;
-    char pad1b[0x5];
-};
 
 class TESBoundObject : public TESForm {};
 

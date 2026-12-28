@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <memory>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x14145b020
 namespace f4m_14145b020 {
@@ -994,11 +995,6 @@ public:
 };
 class BSFixedString;
 class GameVM;
-class TESForm {
-public:
-  char formData[0x1a];
-  unsigned char formType;
-};
 struct TESLimbCrippleEvent {
   TESForm *pActor;
   void *pLimbValue;
@@ -1171,7 +1167,7 @@ public:
 BSEventNotifyControl BasicEventHandler::ProcessEvent(const TESLimbCrippleEvent &arEvt,
                                                      BSTEventSource<TESLimbCrippleEvent> *) {
   ScriptContext context;
-  VMHandle handle = rHandlePolicy.GetHandle(arEvt.pActor->formType, arEvt.pActor);
+  VMHandle handle = rHandlePolicy.GetHandle(arEvt.pActor->cFormType, arEvt.pActor);
   {
     Filter filter;
     CrippleCaptures captures = {&arEvt, this};

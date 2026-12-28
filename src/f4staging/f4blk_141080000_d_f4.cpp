@@ -553,15 +553,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-// src: RTTI (TESForm)
-class TESForm : public BaseFormComponent {
-public:
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t iInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // Stand-in for a placed reference.  src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

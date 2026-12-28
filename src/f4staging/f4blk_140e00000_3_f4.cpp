@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140e03d80
 namespace f4m_140e03d80 {
@@ -61,14 +62,6 @@ public:
     T* m_pObject;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

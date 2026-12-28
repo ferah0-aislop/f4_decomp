@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1404e0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSimpleList.h"
@@ -195,7 +196,6 @@ void FUN_141b10d00(BSTArrayBase* base) throw();
 void FUN_141b10fc0(BSTArrayBase* base) throw();
 bool FUN_141b10d50(BSTArrayBase* base, Unknown1404ef7c0Functor& functor, uint32_t count, uint32_t itemSize);
 
-class TESForm;
 class TESBoundObject;
 class BGSKeyword;
 
@@ -334,65 +334,6 @@ enum ENUM_FORM_ID {
     FLST_ID = 0x5e
 };
 
-// src: PC_PDB_2019 TESForm (the members this function reads)
-class TESForm {
-public:
-    virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
-    virtual void Unk0b0();
-    virtual void Unk0b8();
-    virtual void Unk0c0();
-    virtual void Unk0c8();
-    virtual void Unk0d0();
-    virtual void Unk0d8();
-    virtual void Unk0e0();
-    virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual bool IsBoundObject() const;
-
-    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
-
-    void* sourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESBoundObject : public TESForm {
 };

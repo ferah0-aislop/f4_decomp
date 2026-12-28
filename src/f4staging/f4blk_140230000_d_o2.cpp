@@ -6,22 +6,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <functional>
+#include "TESForm.h"
 
 // @f4 0x14023d050
 namespace f4m_14023d050 {
-// src: RTTI and modding community
-class TESForm {
-public:
-    virtual ~TESForm();
-    bool IsCreated() const;
-
-private:
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class NiRefObject {
 public:

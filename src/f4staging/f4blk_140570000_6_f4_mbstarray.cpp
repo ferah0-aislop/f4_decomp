@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140576af0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -24,15 +25,6 @@ public:
     unsigned short usBufferLength;
 };
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    char cData00[0x1a];
-    unsigned char ucFormType;   // 0x1a
-};
 
 class TESNPC;
 
@@ -162,7 +154,7 @@ struct InstanceDataParserFunc
             {
                 FindAliasFormVisitor kFinder = { pAlias->uiAliasID, 0 };
                 pTextData->AliasFormsA.ForEach(kFinder);
-                if (kFinder.pForm && kFinder.pForm->ucFormType == 0x2d)
+                if (kFinder.pForm && kFinder.pForm->cFormType == 0x2d)
                 {
                     arpNPC = reinterpret_cast<TESNPC*>(kFinder.pForm);
                 }

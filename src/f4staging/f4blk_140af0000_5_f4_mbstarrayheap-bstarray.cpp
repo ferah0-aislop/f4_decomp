@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140af5590
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -134,15 +135,6 @@ struct BSTTuple
     SecondType Second;
 };
 
-// src: PDB 1.10.155 (the virtual destructor, the form type member); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x12];
-    unsigned char cFormType;
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class TESObject : public TESForm

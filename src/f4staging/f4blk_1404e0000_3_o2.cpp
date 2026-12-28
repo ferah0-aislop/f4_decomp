@@ -203,7 +203,6 @@ namespace f4m_1404e36a0 {
 // Shared/TESForms/Gameplay/TESScript.cpp
 
 class Script;
-class TESForm;
 
 class ScriptLocals
 {
@@ -220,11 +219,6 @@ struct SCRIPT_REFERENCED_OBJECT
     unsigned int unk1c;         // +0x1c
 };
 
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int aiFormID);
-};
 
 class Script
 {

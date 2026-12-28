@@ -457,15 +457,6 @@ public:
     T* m_pObject;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -940,14 +931,6 @@ public:
     }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    char formState[8];
-};
 
 class BSTEventSinkStub { public: virtual ~BSTEventSinkStub(); };
 class IMovementProcessMessageInterface { public: virtual ~IMovementProcessMessageInterface(); };

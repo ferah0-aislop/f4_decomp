@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140dac560
 namespace f4m_140dac560 {
@@ -222,13 +223,6 @@ bool Actor::FUN_140dac6c0()
 
 // @f4 0x140dac770
 namespace f4m_140dac770 {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    char formFields[0x18];
-};
 
 class TESObjectREFR : public TESForm {
 protected:

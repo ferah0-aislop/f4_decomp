@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140040000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x140047620
@@ -33,7 +34,6 @@ enum CHUNK_ID {
     kAttachParentChunk = 0x52505041        // APPR
 };
 
-class TESForm;
 
 // A plugin file being loaded.  src: PC_PDB_2019
 class TESFile {
@@ -138,24 +138,6 @@ enum ENUM_FORM_ID {
     kKeywordForm = 4  // KYWD
 };
 
-// A form record.  src: PC_PDB_2019
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // src: PC_PDB_2019 0x140153690
-    TESFile* GetFile(int index);
-    // src: PC_PDB_2019 0x1401549f0
-    static void AddCompileIndex(uint32_t& formID, TESFile* file);
-    // src: PC_PDB_2019 0x140152c90
-    static TESForm* GetFormByNumericID(uint32_t formID);
-
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t formID;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 // A keyword form.  src: PC_PDB_2019
 class BGSKeyword : public TESForm {
@@ -208,7 +190,7 @@ void BGSAttachParentArray::Load(TESFile* file, TESForm* form)
             if (group) {
                 TESForm::AddCompileIndex(keywordID, form->GetFile(-1));
                 TESForm* keyword = TESForm::GetFormByNumericID(keywordID);
-                if (keyword && keyword->formType == kKeywordForm) {
+                if (keyword && keyword->cFormType == kKeywordForm) {
                     SetParentGroupNumber(static_cast<BGSKeyword*>(keyword), group);
                 }
             }

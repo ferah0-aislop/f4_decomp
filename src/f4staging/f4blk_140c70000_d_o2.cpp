@@ -63,15 +63,6 @@ namespace f4m_140c7d070 {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (TESForm); formType after CommonLibF4 TESForms.h
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x12];
-    uint8_t formType;   // 1A (ENUM_FORM_ID: 0x41 is kACHR)
-};
 
 class Actor;
 
@@ -90,7 +81,7 @@ class Actor : public TESObjectREFR
 // The reference as an actor (ACHR), or null.
 inline Actor* TESObjectREFR::AsActor()
 {
-    return formType == 0x41 ? static_cast<Actor*>(this) : NULL;
+    return cFormType == 0x41 ? static_cast<Actor*>(this) : NULL;
 }
 
 // src: RTTI (ReferenceEffectController); virtual slots by their vtable offset
@@ -843,12 +834,6 @@ char* FUN_140c7d890(char* arg0)
 
 // @f4 0x140c7d8b0
 namespace f4m_140c7d8b0 {
-class TESForm
-{
-public:
-    char pad00[0x1A];
-    uint8_t formType;           // 0x1A
-};
 
 class Actor_140c7d8b0
 {
@@ -992,7 +977,7 @@ bool ActiveEffectReferenceEffectController::FUN_140c7d8b0()
 {
     TESForm* form = effect->GetBaseObject();
     TESForm* typed = 0;
-    if (form && form->formType == 0x41)
+    if (form && form->cFormType == 0x41)
         typed = form;
     if (effect->FUN_140c4fcb0(typed) && effect->target->GetState() == 2 && effect->data)
         return true;

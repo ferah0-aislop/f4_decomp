@@ -200,23 +200,12 @@ public:
 }
 }
 
-// src: RTTI and modding community form layout.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned int formData;
-};
 
 // src: reasoned name for the optional form's identifier.
 inline unsigned int GetFormID(const TESForm* form)
 {
     if (form)
-        return form->formID;
+        return form->iFormID;
     return 0;
 }
 
@@ -426,7 +415,7 @@ bool lambda_830a8caa0c7b4d97ea59150812389743::operator()(
 
     bool isReserved = false;
     if (menu->checkReservations)
-        isReserved = TESQuest::IsFormReserved(apWorkshop->formID);
+        isReserved = TESQuest::IsFormReserved(apWorkshop->iFormID);
 
     unsigned int isFull;
     if (menu->sourceWorkshop == DAT_1459d73c0)

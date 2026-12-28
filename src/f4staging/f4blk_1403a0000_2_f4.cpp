@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1403a2be0
 namespace f4m_1403a2be0 {
@@ -127,15 +128,6 @@ struct TESFileContainer {
     const TESFileArray* pArray;
 };
 
-// src: PC_PDB_2019 TESForm (layout)
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // src: PC_PDB_2019 TESObject
 class TESObject : public TESForm {

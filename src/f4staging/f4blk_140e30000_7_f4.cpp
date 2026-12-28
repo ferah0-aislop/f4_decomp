@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140e37930
 namespace f4m_140e37930 {
@@ -34,12 +35,6 @@ public:
   BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formIdentity[0x12];
-  unsigned char formType;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   Handle GetHandle() throw();

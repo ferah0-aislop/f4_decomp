@@ -7,6 +7,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <stddef.h>
+#include "TESForm.h"
 
 // @f4 0x1405630f0
 namespace f4m_1405630f0 {
@@ -1195,14 +1196,6 @@ namespace f4m_140563ba0 {
 
 class ActorValueInfo;
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (BGSEquipSlot); members after CommonLibF4 TESForms.h
 class BGSEquipSlot : public TESForm

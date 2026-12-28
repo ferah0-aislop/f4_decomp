@@ -222,14 +222,6 @@ public:
       DeleteThis();
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-};
 class AIProcess;
 class ExtraDataList;
 class Crime;

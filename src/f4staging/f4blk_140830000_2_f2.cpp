@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1408329a0
 namespace f4m_1408329a0 {
@@ -114,11 +115,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char formData[0x18];
-};
 
 template <class CharT, int N, class Pol> class BSStringT {
 public:
@@ -312,11 +308,6 @@ public:
   unsigned int formID;
 };
 
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

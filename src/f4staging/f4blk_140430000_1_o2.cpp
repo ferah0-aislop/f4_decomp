@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140430000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140431070
 namespace f4m_140431070 {
@@ -606,19 +608,6 @@ private:
     Flags flags;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-    bool IsDisabled() const { return (formFlags >> 11) & 1; }
-
-private:
-    uint8_t sourceFiles[8];
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESObjectREFR : public TESForm {
 public:

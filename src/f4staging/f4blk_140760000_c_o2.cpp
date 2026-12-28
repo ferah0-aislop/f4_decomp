@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
+#include "TESForm.h"
 
 // @f4 0x14076c070
 namespace f4m_14076c070 {
@@ -497,14 +498,6 @@ public:
 };
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-public:
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class NiRefObject {
 public:
@@ -561,7 +554,7 @@ public:
 
 template <class T> T* FormCast(TESForm* form)
 {
-    return form && form->formType == T::kFormType ? static_cast<T*>(form) : 0;
+    return form && form->cFormType == T::kFormType ? static_cast<T*>(form) : 0;
 }
 class TESObjectCELL;
 class NiAVObject;

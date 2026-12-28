@@ -6,6 +6,7 @@
 #include "BSTSingletonImplicit.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14072c530
 namespace f4m_14072c530 {
@@ -35,7 +36,6 @@ class IPackageData;
 class IAITarget;
 class BGSKeyword;
 class TESGlobal;
-class TESForm;
 class BGSStoryEventManager;
 struct ConditionCheckParams;
 struct AITargetContext;
@@ -69,18 +69,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<ReferencedObject, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<ReferencedObject>& spRef);
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t unk008;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-    unsigned char unk01b;
-    unsigned int unk01c;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

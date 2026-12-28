@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140d20130
 namespace f4m_140d20130 {
@@ -465,14 +466,6 @@ ChainExplosion::ChainExplosion(SpawnExplosionData& arData) : Explosion(arData), 
 
 // @f4 0x140d20550
 namespace f4m_140d20550 {
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *SourceFiles;
-  unsigned iFormFlags, iFormID;
-  unsigned short sInGameFormFlags;
-  unsigned char cFormType;
-};
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();
@@ -595,11 +588,6 @@ public:
 
 class BSHandleRefObject : public NiRefObject {};
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char pad8[0x18];
-};
 
 class Actor : public TESForm, public BSHandleRefObject {};
 

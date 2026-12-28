@@ -320,14 +320,6 @@ namespace f4m_1404c09a0 {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-09)
 class BSISoundOutputModel
@@ -385,14 +377,6 @@ namespace f4m_1404c0a00 {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSISoundOutputModel

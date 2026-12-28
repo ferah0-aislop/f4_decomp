@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140e2d800
 namespace f4m_140e2d800 {
@@ -31,12 +32,6 @@ public:
 };
 
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad08[0x20 - 0x08];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

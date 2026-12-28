@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140bd9670
 namespace f4m_140bd9670 {
@@ -551,21 +552,6 @@ class ActorValueInfo;
 class BGSKeyword;
 class TBO_InstanceData;
 
-// A form: the form ID lies at 0x14.  src: PC_PDB_2019 (TESForm)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t iInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t unk1b;
-    uint32_t unk1c;
-};
 
 // The keyword interface of a form.  src: PC_PDB_2019 (IKeywordFormBase)
 class IKeywordFormBase {

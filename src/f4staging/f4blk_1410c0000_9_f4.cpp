@@ -232,16 +232,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

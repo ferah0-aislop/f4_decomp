@@ -5,6 +5,7 @@
 #include <type_traits>
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x14113c7d0
 namespace f4m_14113c7d0 {
@@ -168,18 +169,6 @@ public:
 
 
 
-// src: modding community form layout
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    unsigned int uiFormFlags;
-    unsigned int uiFormID;
-    unsigned short usInGameFormFlags;
-    unsigned char ucFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

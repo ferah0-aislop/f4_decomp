@@ -13,6 +13,7 @@
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1412b9410
 namespace f4m_1412b9410 {
@@ -404,10 +405,6 @@ enum UI_MESSAGE_TYPE {
     UI_MESSAGE_NONE = 0
 };
 
-class TESForm {
-public:
-    uint64_t fields[4];
-};
 
 class TESFormUIData;
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x140c13930
 namespace f4m_140c13930 {
@@ -53,13 +54,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent {
-    void* SourceFiles;  // TESFileContainer in the pdb; only its size matters here
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class BGSLocalizedString {
     const char* pData;

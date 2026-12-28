@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1400fc030
 namespace f4m_1400fc030 {
@@ -79,15 +80,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent {
-    struct SourceFiles;
-
-    SourceFiles* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 class TESFullName : public BaseFormComponent {
     const char* fullName;

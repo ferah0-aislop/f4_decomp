@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 
 // @f4 0x141388140
@@ -100,62 +101,6 @@ public:
 
 class TESRace;
 
-class TESForm {
-public:
-    virtual void VUnk000();
-    virtual void VUnk001();
-    virtual void VUnk002();
-    virtual void VUnk003();
-    virtual void VUnk004();
-    virtual void VUnk005();
-    virtual void VUnk006();
-    virtual void VUnk007();
-    virtual void VUnk008();
-    virtual void VUnk009();
-    virtual void VUnk010();
-    virtual void VUnk011();
-    virtual void VUnk012();
-    virtual void VUnk013();
-    virtual void VUnk014();
-    virtual void VUnk015();
-    virtual void VUnk016();
-    virtual void VUnk017();
-    virtual void VUnk018();
-    virtual void VUnk019();
-    virtual void VUnk020();
-    virtual void VUnk021();
-    virtual void VUnk022();
-    virtual void VUnk023();
-    virtual void VUnk024();
-    virtual void VUnk025();
-    virtual void VUnk026();
-    virtual void VUnk027();
-    virtual void VUnk028();
-    virtual void VUnk029();
-    virtual void VUnk030();
-    virtual void VUnk031();
-    virtual void VUnk032();
-    virtual void VUnk033();
-    virtual void VUnk034();
-    virtual void VUnk035();
-    virtual void VUnk036();
-    virtual void VUnk037();
-    virtual void VUnk038();
-    virtual void VUnk039();
-    virtual void VUnk040();
-    virtual void VUnk041();
-    virtual void VUnk042();
-    virtual void VUnk043();
-    virtual void VUnk044();
-    virtual void VUnk045();
-    virtual bool IsBoundObject() const;
-
-    uint64_t SourceFiles;          // 08
-    uint32_t iFormFlags;           // 10
-    uint32_t iFormID;              // 14
-    uint16_t sInGameFormFlags;     // 18
-    uint8_t cFormType;             // 1a
-};
 
 class TESBoundObject : public TESForm {
 };

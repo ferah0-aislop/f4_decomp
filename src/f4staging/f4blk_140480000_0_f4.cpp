@@ -405,16 +405,6 @@ enum ENUM_FORM_ID
 {
 };
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    char unk08[0x1a - 0x08];
-    unsigned char formType;   // 1a
-    char unk1b[0x20 - 0x1b];
-};
 
 class TESBoundObject : public TESForm
 {
@@ -535,7 +525,7 @@ public:
 
 void TESObjectREFR::SetSpawnContainer(BSPointerHandle<TESObjectREFR> ahCont)
 {
-    if (TESContainer::ContainerCanHoldType(ENUM_FORM_ID(data.objectReference->formType)))
+    if (TESContainer::ContainerCanHoldType(ENUM_FORM_ID(data.objectReference->cFormType)))
     {
         HandleLock<TESObjectREFR> cont(ahCont);
         if (cont.spObject && FUN_1404011f0(cont.spObject))

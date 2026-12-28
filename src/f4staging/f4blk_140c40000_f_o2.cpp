@@ -327,7 +327,6 @@ public:
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-class TESForm { char formState[32]; };
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();

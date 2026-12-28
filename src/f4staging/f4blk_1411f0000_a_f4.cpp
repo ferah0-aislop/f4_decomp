@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1411fa100
 namespace f4m_1411fa100 {
@@ -150,15 +151,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -364,13 +356,6 @@ private:
     long refCountAndHandle;
 };
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
@@ -680,15 +665,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

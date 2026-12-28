@@ -17,6 +17,7 @@
 #include <new>
 #include <type_traits>
 #include <DirectXMath.h>
+#include "TESForm.h"
 
 // @f4 0x1411bfb20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -162,16 +163,6 @@ public:
 // The null actor handle (BSUntypedPointerHandle<21,5>::hNull).
 extern const ActorHandle DAT_1438cce04;
 
-// src: modding community form layout
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-};
 
 class TESBoundObject;
 

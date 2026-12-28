@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1403f9030
 namespace f4m_1403f9030 {
@@ -456,14 +457,6 @@ struct ExtraDataPointer
     void Release() { Release(list); }
 };
 
-struct TESForm
-{
-    void* vtable;
-    uint8_t unk08[0x08];
-    uint32_t flags;      // 10
-    uint8_t unk14[0x06];
-    uint8_t formType;    // 1a
-};
 
 struct OutfitItem
 {
@@ -571,7 +564,7 @@ void ObjectReference::FUN_1403f9380(ObjectReference* reference, int32_t count)
     extra = reference->extraList;
     RemoveCountExtraData(extra.list);
     bool persistent = reference->IsPersistent();
-    TESNPC* npc = reference->baseObject->formType == 0x2b ? static_cast<TESNPC*>(reference->baseObject) : 0;
+    TESNPC* npc = reference->baseObject->cFormType == 0x2b ? static_cast<TESNPC*>(reference->baseObject) : 0;
     if (extra.list->head)
     {
         if (!persistent)
@@ -585,7 +578,7 @@ void ObjectReference::FUN_1403f9380(ObjectReference* reference, int32_t count)
             FUN_140082610(extra.list, 0);
             copy.Release();
         }
-        if (reference->baseObject->formType != 0x2c && !(npc && (npc->category == 10 || npc->category == 11)))
+        if (reference->baseObject->cFormType != 0x2c && !(npc && (npc->category == 10 || npc->category == 11)))
             FUN_140087410(extra.list, reference->healthPercent * DAT_142c4b198);
         FUN_14008a260(extra.list, reference->baseObject, true);
     }

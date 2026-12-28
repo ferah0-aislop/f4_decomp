@@ -155,15 +155,6 @@ public:
     void* pUnknown10;    // 0x10 meaning unknown
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnknown08;  // 0x08 meaning unknown
-    uint64_t uiUnknown10;  // 0x10 meaning unknown
-    uint64_t uiUnknown18;  // 0x18 meaning unknown
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -324,15 +315,6 @@ public:
     void* pUnknown10;    // 0x10 meaning unknown
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnknown08;  // 0x08 meaning unknown
-    uint64_t uiUnknown10;  // 0x10 meaning unknown
-    uint64_t uiUnknown18;  // 0x18 meaning unknown
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -603,18 +585,6 @@ public:
     }
 };
 
-// Only the members this function needs. No virtual function of TESForm is called here.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
 // Only the members this function needs.
 class TESObjectREFR : public TESForm, public BSHandleRefObject

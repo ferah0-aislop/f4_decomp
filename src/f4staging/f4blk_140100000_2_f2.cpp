@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140102f80
 namespace f4m_140102f80 {
@@ -40,15 +41,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    void* pSourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESFullName : public BaseFormComponent
 {

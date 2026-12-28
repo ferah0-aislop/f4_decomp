@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x14072f010
 namespace f4m_14072f010 {
@@ -350,16 +351,10 @@ public:
     bhkWorld* GetHavokWorld() throw();
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char formState[0x12];
-    unsigned char formType;
-};
 
 class TESObjectREFR : public TESForm {
 public:
-    Actor* AsActor() { return formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 };
 
 class Actor : public TESObjectREFR {

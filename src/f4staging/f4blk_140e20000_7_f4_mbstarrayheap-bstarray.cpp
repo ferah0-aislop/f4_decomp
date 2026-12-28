@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140e27040
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -72,19 +73,7 @@ struct BSTTuple
 
 // src: PDB 1.10.155 (the virtual destructor, members, GetFormID and GetFormByNumericID; GetFormID with the body of the
 // game's own copy 0x1400234c0); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    unsigned int GetFormID() const { return iFormID; }
-    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
-
-private:
-    uint8_t unknown008[0xC];
-    unsigned int iFormID;
-    uint8_t unknown018[0x8];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x190); a private stand-in until include/ has it
 class ActorValueInfo : public TESForm

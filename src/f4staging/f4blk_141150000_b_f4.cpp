@@ -8,6 +8,7 @@
 #include <float.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14115b060
 namespace f4m_14115b060 {
@@ -592,14 +593,6 @@ public:
     if (!(count & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {

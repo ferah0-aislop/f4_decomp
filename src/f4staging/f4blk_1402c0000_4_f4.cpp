@@ -216,15 +216,6 @@ public:
                                                                        *this);
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned int formFlags;
-  unsigned int formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-};
 class ExtraDataList;
 class AIProcess;
 class Actor;
@@ -235,7 +226,7 @@ public:
   char refData[0x100 - 0x30];
   ExtraDataList *spExtraList;
   Actor *AsActor() {
-    return formType == 0x41 ? reinterpret_cast<Actor *>(this) : 0;
+    return cFormType == 0x41 ? reinterpret_cast<Actor *>(this) : 0;
   }
 };
 struct RefMethods {

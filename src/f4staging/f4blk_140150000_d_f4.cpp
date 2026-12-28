@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140150000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x14015d1e0
@@ -105,21 +106,6 @@ struct BaseFormComponent {
     virtual ~BaseFormComponent() {}
 };
 
-struct TESForm : public BaseFormComponent {
-    virtual void vfn1() {}
-    virtual void vfn2() {}
-    virtual void vfn3() {}
-    virtual void vfn4() {}
-    virtual void vfn5() {}
-    virtual void vfn6() {}
-    virtual void vfn7() {}
-    virtual void vfn8() {}
-    virtual void vfn9() {}
-    virtual void vfn10() {}
-    virtual void vfn11() {}
-    virtual void vfn12() {}
-    virtual void AddChange(uint32_t auiChangeFlags) {}
-};
 
 class TESLeveledList : public BaseFormComponent {
 public:

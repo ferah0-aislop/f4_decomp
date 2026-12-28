@@ -464,17 +464,6 @@ public:
     TESFile** pArray;
 };
 
-// src: PC_PDB_2019 TESForm (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // Two form ids.
 struct Unknown1409f0380Tuple {
@@ -727,17 +716,6 @@ public:
     TESFile** pArray;
 };
 
-// src: PC_PDB_2019 TESForm (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // Two form ids.
 struct Unknown1409f0610Tuple {

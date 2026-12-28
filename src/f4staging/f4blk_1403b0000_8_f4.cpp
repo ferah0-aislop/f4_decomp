@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1403b8330
 namespace f4m_1403b8330 {
@@ -197,35 +198,6 @@ void FUN_1403b8440(Actor* actor)
 
 // @f4 0x1403b8510
 namespace f4m_1403b8510 {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    // src: PC_PDB_2019 0x1401529b0 (TESForm::RemoveChange)
-    virtual void RemoveChange(int aiChangeFlags);
-
-    // Form flag 0x20 marks a deleted form.
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -636,14 +608,6 @@ public:
     T* m_pObject;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;  // 0x08
-    void* pUnknown10;  // 0x10
-    void* pUnknown18;  // 0x18
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

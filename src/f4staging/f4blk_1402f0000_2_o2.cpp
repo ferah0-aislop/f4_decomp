@@ -24,10 +24,6 @@ struct BaseFormComponent
     virtual void CopyComponent(BaseFormComponent* a_copy);                 // 06
 };
 
-struct TESForm : BaseFormComponent
-{
-    char pad08[0x18];
-};
 
 struct TESFullName : BaseFormComponent
 {
@@ -149,10 +145,6 @@ struct BaseFormComponent
     virtual void CopyComponent(BaseFormComponent* a_copy);                 // 06
 };
 
-struct TESForm : BaseFormComponent
-{
-    char pad08[0x18];
-};
 
 struct TESFullName : BaseFormComponent
 {
@@ -303,13 +295,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 
 namespace BSCRC32 { void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed); }
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void ClearData();
-    char pad08[0x18];
-};
 
 template <int N> struct BGSTypedKeywordValue { unsigned short usIndex; };
 template <int N> struct BGSTypedKeywordValueArray

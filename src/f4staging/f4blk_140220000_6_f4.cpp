@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140226040
 namespace f4m_140226040 {
@@ -880,14 +881,6 @@ public:
     T& operator*() const { return *m_pObject; }
 };
 
-class TESForm {
-public:
-    virtual void VFunc0();
-
-    uint64_t m_field08;
-    uint64_t m_field10;
-    uint64_t m_field18;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

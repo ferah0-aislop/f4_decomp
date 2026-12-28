@@ -380,12 +380,6 @@ public:
     uint32_t hDoor;
 };
 
-class TESForm
-{
-public:
-    char pad00[0x1a];
-    uint8_t formType;
-};
 
 class TESObjectREFR
 {
@@ -674,7 +668,7 @@ bool PlayerCharacter::ActivateReference(BSPointerHandleSmartPointer<BSPointerHan
         }
         if (aspActivateRef.get() && bActivated)
         {
-            if (aspActivateRef->pObjectReference->formType != 0x20 || !aspActivateRef->GetTeleport())
+            if (aspActivateRef->pObjectReference->cFormType != 0x20 || !aspActivateRef->GetTeleport())
                 SetActionSoundValue(AiFormulas::GetSoundLevelValue(IsSneaking() ? SOUND_LEVEL_QUIET : SOUND_LEVEL_NORMAL, DAT_142c48d60));
         }
         else

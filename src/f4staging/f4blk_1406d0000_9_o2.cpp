@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1406d9550
 namespace f4m_1406d9550 {
@@ -114,13 +115,6 @@ extern "C" void FUN_1406d95e0(Cls_1406d95e0* self, void** arg)
 
 // @f4 0x1406d9660
 namespace f4m_1406d9660 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1412f7020
 namespace f4m_1412f7020 {
@@ -125,16 +126,6 @@ public:
     T& operator[](unsigned int auiIndex) const { return ((T*)data)[auiIndex]; }
 };
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    virtual ~TESForm();
-
-    char unk08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BGSListForm)
 class BGSListForm : public TESForm

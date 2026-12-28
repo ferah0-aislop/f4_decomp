@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x141419010
 namespace f4m_141419010 {
@@ -597,17 +598,6 @@ enum ForEachResult
 
 class TESActorBase;
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    void* pVTable;
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList
@@ -1107,11 +1097,6 @@ void __fastcall _141419e10_Self::ApplyValue(void* key, _141419e10_Ctx* ctx, _141
 
 // @f4 0x141419f00
 namespace f4m_141419f00 {
-struct TESForm
-{
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 struct ExtraDataList;
 
@@ -1143,7 +1128,7 @@ int FUN_141419f00(TESObjectREFRBindingCapture* aStack, TESObjectREFRBindingEntry
         TESForm*** holder = *(TESForm****)aStack->output;
         TESForm* owner = FUN_14008afa0(obj->extraData);
         TESForm* checkedOwner = owner;
-        if (checkedOwner != nullptr && checkedOwner->formType == 0x2d)
+        if (checkedOwner != nullptr && checkedOwner->cFormType == 0x2d)
         {
             TESForm** target = *holder;
             *target = checkedOwner;

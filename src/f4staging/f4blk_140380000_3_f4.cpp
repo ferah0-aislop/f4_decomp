@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x140383260
 namespace f4m_140383260 {
@@ -140,18 +141,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-
-    uint32_t GetFormID() const { return iFormID; }
-};
 
 class TESObjectREFR : public TESForm
 {

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140db1730
 namespace f4m_140db1730 {
@@ -184,89 +185,6 @@ public:
 // AIProcess::GetRunOncePackage (src: PDB 1.10.155)
 TESPackage* FUN_140e72bb0(AIProcess* process);
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20); the other slots of the form and its component base by
-// their offset (slot 1 as unknownVirtual008, the name of the field at 08)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual void unknown0E8();
-    virtual void unknown0F0();
-    virtual void unknown0F8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1A0();
-    virtual void unknown1A8();
-    virtual void unknown1B0();
-    virtual void unknown1B8();
-    virtual void unknown1C0();
-    virtual void unknown1C8();
-    virtual void unknown1D0();
-    virtual void unknown1D8();
-    virtual void unknown1E0();
-    virtual void unknown1E8();
-    virtual void unknown1F0();
-    virtual void unknown1F8();
-    virtual void unknown200();
-    virtual void unknown208();
-    virtual void unknown210();
-    virtual void unknown218();
-    virtual void unknown220();
-    virtual void unknown228();
-    virtual void unknown230();
-    virtual void unknown238();
-    virtual void unknown240();
-    virtual void unknown248();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (base, member, GetPackType)
 class TESPackage : public TESForm

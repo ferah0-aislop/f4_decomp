@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "TESForm.h"
 
 // @f4 0x1406a3000
 namespace f4m_1406a3000 {
@@ -833,12 +834,6 @@ public:
     bool FUN_1406a5300(AttackData& arData);                          // GetChunkDataStructStream<AttackData>
 };
 
-// src: PC_PDB_2019 (layout)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
 
 struct NoOpPreviousValueFunctor {
 };

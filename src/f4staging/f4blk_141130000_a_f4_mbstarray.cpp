@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14113ac90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -31,12 +32,6 @@ public:
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x18];
-};
 
 class BGSWorldLocation
 {

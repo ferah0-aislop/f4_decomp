@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x140e87780
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -111,15 +112,6 @@ private:
     RACE_DATA Data;
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (Get3D with the array; the size, 0x110)
 class TESObjectREFR : public TESForm

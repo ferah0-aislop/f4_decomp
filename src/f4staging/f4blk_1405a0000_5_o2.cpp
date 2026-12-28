@@ -5,6 +5,7 @@
 #include <float.h>
 #include <string.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1405a5260
 namespace f4m_1405a5260 {
@@ -722,15 +723,6 @@ namespace f4m_1405a5c20 {
 
 class BGSLoadFormBuffer;
 
-class TESForm
-{
-public:
-    virtual void Unused(); // stand-in for the first vtable slot
-
-    uint64_t m_unk08; // +0x08
-    uint64_t m_unk10; // +0x10
-    uint64_t m_unk18; // +0x18
-};
 
 // TESForm::Revert: the base implementation this override chains to.
 void FUN_140152bb0(TESForm* pThis, BGSLoadFormBuffer* apLoadGameBuffer);

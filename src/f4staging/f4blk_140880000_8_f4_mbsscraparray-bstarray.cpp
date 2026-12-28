@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
+#include "TESForm.h"
 
 // @f4 0x1408881d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -37,11 +38,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char pad08[0x18];
-};
 
 template <class T> class NiPointer {
 public:

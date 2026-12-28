@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140e003b0
 namespace f4m_140e003b0 {
@@ -59,16 +60,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESBoundObject : public TESForm {};
 class TESObjectWEAP : public TESBoundObject {};
@@ -354,13 +345,6 @@ void Actor::WeaponSwingCallBack(BGSEquipIndex aEquipIndex)
 
 // @f4 0x140e00590
 namespace f4m_140e00590 {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    char formFields[0x18];
-};
 
 class TESObjectREFR : public TESForm {};
 class BGSAction : public TESForm {};

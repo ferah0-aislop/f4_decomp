@@ -7,6 +7,7 @@
 #include "BSTEventSink.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140f03ba0
 namespace f4m_140f03ba0 {
@@ -206,19 +207,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (TESForm); only what this function uses
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void SetNeedToChangeProcess(bool abNeed);
-
-    void* pSourceFiles;         // +08
-    unsigned int uiFormFlags;   // +10
-    unsigned int uiFormID;      // +14
-    unsigned short usInGameFormFlags;   // +18
-    unsigned char cFormType;    // +1A
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

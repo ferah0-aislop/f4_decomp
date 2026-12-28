@@ -147,15 +147,6 @@ namespace BSRandom
     float Float0To1Seed(unsigned int aSeed);
 }
 
-// src: PDB 1.10.155 (member; the ranges this function does not touch are gaps)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0xC];
-    unsigned int iFormID;
-};
 
 // src: PDB 1.10.155 (member, GetWeight and its parameters; the range this function does not touch is a gap)
 class TESNPC

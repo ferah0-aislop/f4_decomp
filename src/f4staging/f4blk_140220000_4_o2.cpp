@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140220000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <stdlib.h>
 #include <new>
@@ -212,10 +213,6 @@ void FUN_140224060(const TESObjectREFR* ref, void* visitor, bool parents, const 
 
 // @f4 0x140224790
 namespace f4m_140224790 {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 struct Entry {
     uint32_t count;
@@ -245,7 +242,7 @@ struct FindFunctor {
                 sub->count = count < 1 ? 1 : count;
             }
             TESForm* form = target->value;
-            if (form && form->formType == 0x32) {
+            if (form && form->cFormType == 0x32) {
                 **out = form;
             }
             result = 0;
@@ -800,16 +797,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent {
-public:
-    bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
-
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BGSKeyword : public TESForm {};
 class BGSConstructibleObject : public TESForm {};

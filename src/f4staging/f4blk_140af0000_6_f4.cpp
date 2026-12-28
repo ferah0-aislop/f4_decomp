@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x140af6110
 namespace f4m_140af6110 {
@@ -50,14 +51,6 @@ struct BSTTuple
     T2 second;
 };
 
-struct TESForm
-{
-    void* pVtable;
-    uint64_t uiFlagsAndID;
-    uint64_t pFileAndSource;
-    uint16_t usUnk18;
-    uint8_t cFormType;
-};
 
 class BGSInventoryItem
 {

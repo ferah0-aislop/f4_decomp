@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404d0000_6_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x1404d6180
@@ -220,14 +221,6 @@ bool Cmd_GetArrestingActor_Eval(ConditionCheckParams& params, void* param1, void
 
 // @f4 0x1404d6b80
 namespace f4m_1404d6b80 {
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    TESForm* AsDamageType() { return m_formType == 0xc ? this : 0; }
-
-    uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
-};
 
 // stand-in: what a perk entry point condition is evaluated on
 struct ConditionCheckParams {
@@ -245,7 +238,7 @@ bool Cmd_EPIsDamageType_Eval(ConditionCheckParams& params, void* param1, void* p
         for (uint32_t i = 0; i < 5 && searching == 1; ++i) {
             TESForm* form = params.m_damageTypes[i];
             if (form) {
-                if (form->m_formType == 0xc && param1 == form)
+                if (form->cFormType == 0xc && param1 == form)
                     result = 1.0f;
                 searching = result == 0.0f;
             }

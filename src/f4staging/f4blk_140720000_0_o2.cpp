@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140720000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140720130
 namespace f4m_140720130 {
@@ -85,23 +87,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-// src: PC_PDB_2019
-class TESForm : public BaseFormComponent {
-public:
-    // src: modding community (form flag 3 = initialized)
-    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
-
-    void InitItem();
-    TESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(uint32_t& arFormID, TESFile* apFile);
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    void* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // src: PC_PDB_2019
 struct PACKAGE_DATA {

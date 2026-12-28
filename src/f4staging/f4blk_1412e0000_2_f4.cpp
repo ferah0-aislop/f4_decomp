@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <string.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1412e2370
 namespace f4m_1412e2370 {
@@ -546,18 +547,6 @@ struct ActiveEffectList
 class TESObjectREFR;
 class BGSBaseAlias;
 
-// src: PC_PDB_2019 (TESForm, 0x20 bytes; the form type at +0x1a)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;               // 0x08
-    unsigned int iFormFlags;          // 0x10
-    unsigned int iFormID;             // 0x14
-    unsigned short sInGameFormFlags;  // 0x18
-    unsigned char cFormType;          // 0x1a
-};
 
 TESForm* FUN_140152c90(unsigned int auiFormID);   // TESForm::GetFormByNumericID (a static member; the shared TESForm does not declare it)
 

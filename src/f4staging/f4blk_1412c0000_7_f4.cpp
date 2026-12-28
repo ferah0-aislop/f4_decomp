@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1412c0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x1412c7180
 namespace f4m_1412c7180 {
@@ -342,7 +344,6 @@ struct BSAutoMemContext {
     }
 };
 
-class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
 class BGSLocationRefType { public: enum { kTypeID = 0x05 }; };
 class BGSComponent { public: enum { kTypeID = 0x08 }; };

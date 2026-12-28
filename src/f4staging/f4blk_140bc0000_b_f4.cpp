@@ -5,6 +5,7 @@
 #include <memory>
 #include <new>
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x140bcb060
 namespace f4m_140bcb060 {
@@ -246,13 +247,6 @@ namespace BSContainer {
     };
 }
 
-// A record of the game's data.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x12];
-    uint8_t formType;         // +1A
-};
 class TESBoundObject : public TESForm {
 };
 
@@ -381,7 +375,7 @@ struct FindHolotapeFunctor {
     BSPointerHandle<TESObjectREFR>& arhHolotapeOriginalRef;
     __forceinline BSContainer::ForEachResult operator()(BGSInventoryItem& item) const
     {
-        if (item.object && item.object->formType == kNOTE) {
+        if (item.object && item.object->cFormType == kNOTE) {
             pterminalHolotape = reinterpret_cast<BGSNote*>(item.object);
             item.stackData->extra->GetUniqueID(arusCurrentHolotapeRefID, aruiCurrentHolotapeBaseID);
             ExtraDataList* extra = item.stackData->extra;

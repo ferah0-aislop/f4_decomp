@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140fb7f30
 namespace f4m_140fb7f30 {
@@ -22,15 +23,6 @@ public:
     Handle handle;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 class BSHandleRefObject
 {
@@ -56,7 +48,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 public:
     TESObjectREFR* GetActor()
     {
-        return (formType == 0x41) ? this : 0;
+        return (cFormType == 0x41) ? this : 0;
     }
 };
 

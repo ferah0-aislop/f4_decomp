@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140846050
 namespace f4m_140846050 {
@@ -404,11 +405,6 @@ struct HandleEntry {
 };
 extern HandleEntry DAT_1438cd030[];
 
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char formData[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;

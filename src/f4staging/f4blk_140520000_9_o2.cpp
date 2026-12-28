@@ -802,12 +802,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-class TESForm
-{
-public:
-    unsigned char pad0[0x1a];
-    unsigned char formType;
-};
 
 extern "C" TESForm* FUN_140152eb0(const char* apEditorID);
 extern "C" const char DAT_142c9ffe0[];
@@ -830,7 +824,7 @@ extern "C" __declspec(thread) unsigned char DAT_146a8c830;
 
 inline BGSKeyword* AsKeyword(TESForm* apForm)
 {
-    if (apForm && apForm->formType == 4)
+    if (apForm && apForm->cFormType == 4)
         return reinterpret_cast<BGSKeyword*>(apForm);
     return 0;
 }
@@ -978,12 +972,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-class TESForm
-{
-public:
-    unsigned char pad0[0x1a];
-    unsigned char formType;
-};
 
 extern "C" TESForm* FUN_140152eb0(const char* apEditorID);
 extern "C" const char DAT_142ca00c0[];   // "normal (i.e. no flavor)"
@@ -1007,7 +995,7 @@ extern "C" __declspec(thread) unsigned char DAT_146a8c830;
 
 inline BGSKeyword* AsKeyword(TESForm* apForm)
 {
-    if (apForm && apForm->formType == 4)
+    if (apForm && apForm->cFormType == 4)
         return reinterpret_cast<BGSKeyword*>(apForm);
     return 0;
 }

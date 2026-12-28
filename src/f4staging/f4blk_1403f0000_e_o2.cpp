@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <cstdint>
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x1403fe040
 namespace f4m_1403fe040 {
@@ -849,16 +850,6 @@ public:
     virtual void CopyComponent(BaseFormComponent* component, void* owner);
 };
 
-class TESForm : public BaseFormComponent {
-public:
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(void* file);
-    virtual bool LoadPartial(void* file);
-    virtual bool LoadEdit(void* file);
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, void* copies);
-    virtual bool AddChange(uint32_t changeFlags);
-};
 
 void FUN_1403fe6b0(TESForm* form)
 {

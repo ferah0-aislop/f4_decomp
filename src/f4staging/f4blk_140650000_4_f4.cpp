@@ -428,10 +428,6 @@ class NiPoint3;
 class TESWeather;
 class TESClimate;
 
-class TESForm {
-public:
-    static TESForm* GetFormByNumericID(unsigned int id);
-};
 
 class TESRegion {
 public:

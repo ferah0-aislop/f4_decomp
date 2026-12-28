@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1410e3900
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -105,18 +106,6 @@ public:
 // The null actor handle (BSUntypedPointerHandle<21,5>::hNull).
 extern const ActorHandle DAT_1438cce04;
 
-// src: modding community form layout
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    unsigned int uiFormFlags;
-    unsigned int uiFormID;
-    unsigned short usInGameFormFlags;
-    unsigned char ucFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

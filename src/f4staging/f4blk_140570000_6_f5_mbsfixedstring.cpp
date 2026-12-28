@@ -5,18 +5,13 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "TESForm.h"
 
 // @f4 0x1405769a0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace f4m_1405769a0 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class TESForm {
-public:
-    void* vtable;
-    uint8_t pad08[0x12];
-    uint8_t formType;
-};
 
 extern "C" TESForm* FUN_140152eb0(const char* apEditorID);
 
@@ -79,7 +74,7 @@ public:
 const char* InstanceDataParserFunc::GetGlobalText(const char* apSubTag, const char* apLabel) {
     const char* pResult = nullptr;
     TESForm* pForm = FUN_140152eb0(apLabel);
-    if (pForm && pForm->formType == 0xB && pTextData) {
+    if (pForm && pForm->cFormType == 0xB && pTextData) {
         for (const GlobalValue& rEntry : pTextData->Globals) {
             if (rEntry.pGlobal == pForm) {
                 float fValue = rEntry.fValue;

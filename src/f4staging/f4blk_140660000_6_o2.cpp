@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140666060
 namespace f4m_140666060 {
@@ -494,10 +495,6 @@ extern "C" bool FUN_140666540(TargetStruct* self, void* unused)
 
 // @f4 0x140666560
 namespace f4m_140666560 {
-struct TESForm {
-    char baseFields[0x14];
-    uint32_t formID;
-};
 
 void FUN_141b10f40(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor&, uint32_t, uint32_t, uint32_t);
 extern uint32_t DAT_14372e298;
@@ -513,7 +510,7 @@ struct FormIDArray : BSScrapArrayAllocator, BSTArrayBase {
     }
 
     void Append(const TESForm* form) {
-        uint32_t id = form ? form->formID : 0;
+        uint32_t id = form ? form->iFormID : 0;
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
         uint32_t index = AddUninitialized(allocator, capacity, sizeof(id));
         new (static_cast<uint32_t*>(data) + index) uint32_t(id);

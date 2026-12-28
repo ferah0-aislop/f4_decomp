@@ -93,11 +93,6 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(const BSPointerHandl
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formState[0x18];
-};
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {};
 struct OBJ_REFR {
   NiPoint3A Angle;

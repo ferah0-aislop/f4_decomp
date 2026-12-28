@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1409d0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiAVObject.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1409d3700
 namespace f4m_1409d3700 {
@@ -25,17 +27,6 @@ public:
     uint32_t capacity;
 };
 
-struct TESForm {
-    const void* vfptr;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-
-    bool TestFlag(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
-    bool IsDeleted() const { return TestFlag(5); }
-};
 
 struct TESBoundObject : TESForm {};
 
@@ -340,15 +331,15 @@ struct Closure {
 // src: PC_PDB_2019 0x1409d3700
 int FUN_1409d3700(Closure* self, TESForm* apForm)
 {
-    if (apForm && apForm->formType == 0x8F && !apForm->IsDeleted()) {
+    if (apForm && apForm->cFormType == 0x8F && !apForm->IsDeleted()) {
         BGSConstructibleObject* pconstructObject = static_cast<BGSConstructibleObject*>(apForm);
         ItemArray* items = pconstructObject->requiredItems;
         if (items) {
             ItemEntry* it = items->begin();
             if (it != items->end()) {
                 TESForm* first = it->item;
-                if (first && first->formID == self->pconstructObject->formID) {
-                    if (pconstructObject->createdItem && pconstructObject->createdItem->formType == 0x90) {
+                if (first && first->iFormID == self->pconstructObject->iFormID) {
+                    if (pconstructObject->createdItem && pconstructObject->createdItem->cFormType == 0x90) {
                         ExtraDataList* extraList = self->ref->extraList;
                         BGSObjectInstanceExtra* extra = static_cast<BGSObjectInstanceExtra*>(FUN_1400436a0(extraList, 0x35));
                         *self->bFound = true;

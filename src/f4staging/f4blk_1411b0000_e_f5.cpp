@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1411be920
 namespace f4m_1411be920 {
@@ -70,14 +71,6 @@ public:
     if (!(_InterlockedDecrement(&refCount) & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
@@ -579,15 +572,6 @@ public:
     float fTimeStamp;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

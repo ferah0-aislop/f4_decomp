@@ -7,6 +7,7 @@
 #include <new>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140eb3110
 namespace f4m_140eb3110 {
@@ -790,11 +791,6 @@ public:
                                 NiPointer<T>& aOutPointer);
 };
 
-class TESForm {
-public:
-    virtual void FormVirtual() {}
-    char reserved[24];
-};
 
 class BSHandleRefObject {
 public:
@@ -1327,15 +1323,6 @@ void FUN_140eb3900()
 
 // @f4 0x140eb3920
 namespace f4m_140eb3920 {
-class TESForm {
-public:
-    void* vtable;
-    unsigned char fileData[8];
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESBoundObject;
 class ExtraDataList;

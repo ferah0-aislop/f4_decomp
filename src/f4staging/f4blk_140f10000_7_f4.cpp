@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x140f172f0
 namespace f4m_140f172f0 {
@@ -29,10 +30,6 @@ struct BSHandleRefObject {
     if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
       DeleteThis();
   }
-};
-struct TESForm {
-  virtual ~TESForm();
-  char formData[0x18];
 };
 struct TESObjectREFR : TESForm, BSHandleRefObject {
   char referenceState[0x90];
@@ -167,10 +164,6 @@ struct BSHandleRefObject {
         if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
             DeleteThis();
     }
-};
-struct TESForm {
-    virtual ~TESForm();
-    char formData[0x18];
 };
 struct TESObjectREFR : TESForm, BSHandleRefObject {
     char referenceState[0x90];

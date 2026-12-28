@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1406eedf0
 namespace f4m_1406eedf0 {
@@ -82,12 +83,6 @@ public:
 
 class BSPathingRequest : public BSIntrusiveRefCounted {};
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

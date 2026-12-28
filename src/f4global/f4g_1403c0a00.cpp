@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "TESForm.h"
 
 // src: PC_PDB_2019 0x1403c0a00 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, slots, bases, layouts, the save helpers'
@@ -6,7 +7,6 @@
 
 class BGSLoadFormBuffer;
 class SeenData;
-class TESForm;
 
 // src: PDB 1.10.155 (the four change flags this function tests, with their values)
 enum CHANGE_TYPE
@@ -93,34 +93,6 @@ private:
     BGSSaveLoadFormHeader Header;
 };
 
-// src: PDB 1.10.155 (the virtual destructor, slot 1, CheckSaveGame, SaveGame and LoadGame in slots 16 to 18; the size,
-// 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual bool CheckSaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (the virtual destructor and slots 1 to 8, GetFullName; the size, 0x10)
 class TESFullName

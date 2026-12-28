@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "TESForm.h"
 
 // @f4 0x14124caa0
 #pragma push_macro("g_vectorfConstants")
@@ -185,14 +186,6 @@ public:
     if (!(count & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-
-  char formFields[0x12];
-  unsigned char formType;
-  char remainingForm[5];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

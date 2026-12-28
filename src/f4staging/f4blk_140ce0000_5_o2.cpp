@@ -626,14 +626,6 @@ void BGSSaveLoadGlobalData::SaveLocationData(BGSSaveGameBuffer *apSaveGameBuffer
 // @f4 0x140ce5ee0
 namespace f4m_140ce5ee0 {
 struct Position { float x, y, z; };
-class TESForm {
-public:
-    virtual void Destroy();
-    char formHeader[0xc];
-    unsigned formId;
-    unsigned short changeFlags;
-    unsigned char formType;
-};
 class TESWorldSpace : public TESForm {
 public:
     char worldData[0x88 - sizeof(TESForm)];
@@ -725,7 +717,7 @@ void FUN_140ce5ee0(LoadBuffer* buffer)
     TESForm* location = ReadForm(buffer);
     Position position;
     FUN_140d06e20(buffer, &position, sizeof(position), 4);
-    if (location && location->formType == 0x3f) {
+    if (location && location->cFormType == 0x3f) {
         if (savedWorld) FUN_1400f7a90(DAT_145aa4288, savedWorld, true);
         TESObjectCELL* cell = static_cast<TESObjectCELL*>(location);
         if (DAT_145aa4388->parentCell != cell)
@@ -733,7 +725,7 @@ void FUN_140ce5ee0(LoadBuffer* buffer)
         DAT_145aa4288->gridX = gridX;
         DAT_145aa4288->gridY = gridY;
     } else {
-        if (location && location->formType == 0x4a) {
+        if (location && location->cFormType == 0x4a) {
             TESWorldSpace* world = static_cast<TESWorldSpace*>(location);
             if (savedWorld) {
                 FUN_1400f7a90(DAT_145aa4288, savedWorld, true);
@@ -761,7 +753,7 @@ void FUN_140ce5ee0(LoadBuffer* buffer)
                 }
                 if (cell) {
                     EventQueue* queue = FUN_140c9ce60();
-                    unsigned cellId = cell->formId;
+                    unsigned cellId = cell->iFormID;
                     unsigned handle;
                     if (DAT_145aa4388 && !(DAT_145aa4388->handleCount & 0x3ff))
                         handle = DAT_1438cce04;

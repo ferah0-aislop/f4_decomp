@@ -4,6 +4,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BaseFormComponent.h"
+#include "TESForm.h"
 
 // @f4 0x140b1d660
 namespace f4m_140b1d660 {
@@ -58,13 +59,6 @@ enum ENUM_FORM_ID {
     kAMMO = 0x2c,
 };
 
-// A record of the game's data.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x12];
-    uint8_t formType;         // +1A
-};
 class TESBoundObject : public TESForm {
 };
 
@@ -197,7 +191,7 @@ void ExamineMenu::CreateModdedInventoryItem()
             extra->CopyList(item->GetExtraDataAt(entry.GetFirstStack()));
         }
         unsigned int count = 0;
-        if (item->object && item->object->formType == kAMMO) {
+        if (item->object && item->object->cFormType == kAMMO) {
             count = 0;
             _lambda_2b82c6cd2b376296f24f961b4c377aaf_ lambda = { count };
             entry.FUN_140b2b9a0(lambda);
@@ -594,15 +588,6 @@ namespace Scaleform
     }
 }
 
-// src: PC_PDB_2019 0x140152c90 (GetFormByNumericID); src: PDB 1.10.155 (base; the size, 0x20). A private stand-in: the shared
-// TESForm header declares no static member yet.
-class TESForm : public BaseFormComponent
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
-
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
 class SWFToCodeFunctionHandler

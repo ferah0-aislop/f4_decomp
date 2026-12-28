@@ -192,16 +192,6 @@ public:
     }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle {

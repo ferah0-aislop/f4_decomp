@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1406110a0
 namespace f4m_1406110a0 {
@@ -305,20 +306,6 @@ int FUN_140611b90(Closable221* self)
 
 // @f4 0x140611bc0
 namespace f4m_140611bc0 {
-// src: RTTI
-class TESForm
-{
-public:
-    // src: PC_PDB_2019 0x140152c90
-    static TESForm* GetFormByNumericID(uint32_t formID);
-
-    void* vtable;
-    void* sourceFiles;        // src: modding community
-    uint32_t formFlags;       // src: modding community
-    uint32_t formID;          // src: modding community
-    uint16_t inGameFormFlags; // src: modding community
-    uint8_t formType;         // src: modding community
-};
 
 // src: RTTI (form type 4)
 class BGSKeyword : public TESForm
@@ -381,7 +368,7 @@ void RESPONSE_DATA_FILE::LoadFrom(const BSStreamer::ScrapStreamer& stream)
         if (keywordID != 0xFFFFFFFF)
         {
             TESForm* form = TESForm::GetFormByNumericID(keywordID);
-            keyword = (form && form->formType == 4) ? static_cast<BGSKeyword*>(form) : 0;
+            keyword = (form && form->cFormType == 4) ? static_cast<BGSKeyword*>(form) : 0;
         }
     }
     if (stream.version < 0x77)

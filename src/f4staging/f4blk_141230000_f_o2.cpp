@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14123f090
 namespace f4m_14123f090 {
@@ -658,15 +659,6 @@ public:
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 template <class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 

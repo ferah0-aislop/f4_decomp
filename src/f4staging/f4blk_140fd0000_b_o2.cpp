@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140fdb710
 namespace f4m_140fdb710 {
@@ -339,17 +340,6 @@ extern const void* DAT_142c496c8[];
 
 class TESBoundObject;
 
-// The base of every form.  src: RTTI (TESForm), modding community (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An item of an inventory.  src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
 struct Unknown140fdbd10InventoryItem {
@@ -451,7 +441,7 @@ public:
 Unknown140fdbd10Result Unknown140fdbd10Array::FUN_140fdbd10(const Unknown140fdbd10Lambda& functor)
 {
     for (auto& item : *this) {
-        if (item.pObject && item.pObject->formType == *functor.formType) {
+        if (item.pObject && item.pObject->cFormType == *functor.formType) {
             functor.indices->Add(*functor.index);
         }
         ++*functor.index;
@@ -533,16 +523,6 @@ namespace f4m_140fdbeb0 {
 extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
-// A form; its type sits at 0x1a.  src: PC_PDB_2019 (TESForm layout)
-class TESForm {
-public:
-    void* vtable;
-    void* sourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESBoundObject : public TESForm {
 };

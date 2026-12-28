@@ -5,6 +5,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <memory>
+#include "TESForm.h"
 
 // @f4 0x140be0010
 namespace f4m_140be0010 {
@@ -791,14 +792,6 @@ public:
 };
 class BSHandleRefObject : public NiRefObject {};
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class NiAVObject : public NiRefObject {};
 class BGSBodyPart;

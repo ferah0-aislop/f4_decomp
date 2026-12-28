@@ -46,12 +46,6 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& object);
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-private:
-    uint8_t formFields[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};

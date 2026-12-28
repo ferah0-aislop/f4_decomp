@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <DirectXMath.h>
 #include "NiPoint3.h"
+#include "TESForm.h"
 
 // @f4 0x14040c5f0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -16,16 +17,6 @@ namespace f4m_14040c5f0 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void* pSourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

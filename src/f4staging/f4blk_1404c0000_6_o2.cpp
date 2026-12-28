@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404c0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x1404c6150
@@ -432,13 +433,6 @@ bool Cmd_HasBeenEaten_Eval(ConditionCheckParams& params, void* param1, void* par
 
 // @f4 0x1404c6f10
 namespace f4m_1404c6f10 {
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    void* m_vtable;                     // 00
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
-};
 
 // stand-in: TESObjectBOOK (only the flags are used here)
 class TESObjectBOOK : public TESForm {
@@ -476,7 +470,7 @@ bool Cmd_HasBeenRead_Eval(ConditionCheckParams& params, void* param1, void* para
     result = 0;
     if (params.m_actionRef) {
         TESForm* base = params.m_actionRef->m_baseObject;
-        if (base->m_formType == 0x1e)
+        if (base->cFormType == 0x1e)
             result = ((TESObjectBOOK*)base)->HasBeenRead() ? 1.0f : 0.0f;
     }
     if (DAT_146a8c830)

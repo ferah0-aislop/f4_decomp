@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140e00000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140e0c3d0
 namespace f4m_140e0c3d0 {
@@ -396,11 +398,6 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(GetCurrentWeaponHealth
 
 // @f4 0x140e0c7a0
 namespace f4m_140e0c7a0 {
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    uint8_t formType;
-};
 
 struct TBO_InstanceData
 {
@@ -449,7 +446,7 @@ BGSObjectInstance* Actor::FUN_140e0c7a0(BGSObjectInstance* apResult, int aEquipI
 {
     BGSObjectInstance equippedObj = FUN_140dff9a0(aEquipIndex);
     FUN_1402f7bf0(apResult,
-        (equippedObj.form != 0 && equippedObj.form->formType == 0x22)
+        (equippedObj.form != 0 && equippedObj.form->cFormType == 0x22)
             ? BGSObjectInstance(equippedObj.form, equippedObj.instanceData)
             : BGSObjectInstance(0, 0));
     return apResult;
@@ -466,17 +463,6 @@ public:
 };
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-public:
-    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(formType); }
-
-private:
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESBoundObject : public TESForm {};
 class TESObjectWEAP : public TESBoundObject {};

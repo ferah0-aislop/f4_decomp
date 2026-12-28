@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14037f800
 namespace f4m_14037f800 {
@@ -44,15 +45,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESQuest : public TESForm
 {

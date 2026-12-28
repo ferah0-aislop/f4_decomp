@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140f54900
 namespace f4m_140f54900 {
@@ -21,12 +22,6 @@ class Actor;
 struct ActorMethods {
   void *precedingMethods[0xfe];
   bool (*IsInCombat)(Actor *);
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formState[0x12];
-  unsigned char cFormType;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};

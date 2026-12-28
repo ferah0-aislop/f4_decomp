@@ -5,19 +5,12 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x140c8c190
 namespace f4m_140c8c190 {
 // Builds a named entry for a form and adds it to the global entry list.
 
-struct TESForm {
-    void* vtable;      // 00
-    void* unk08;
-    uint32_t unk10;
-    uint32_t formID;   // 14
-    uint16_t unk18;
-    uint8_t formType;  // 1A
-};
 
 struct Actor : TESForm {
     void* unk020;
@@ -208,7 +201,7 @@ void FUN_140c8c190(TESForm* form, NameBuffer* name, void* arg3, void* arg4, void
         }
         FUN_141b10c00(&DAT_145a6b408);
     } else {
-        Actor* actor = form->formType == 0x41 ? static_cast<Actor*>(form) : 0;
+        Actor* actor = form->cFormType == 0x41 ? static_cast<Actor*>(form) : 0;
         if (actor && (bool)((actor->actorFlags >> 3) & 1)) {
             NameSource* source = FUN_14082fb90();
             FUN_141ac8310(name, source ? &source->name : 0, 1000);

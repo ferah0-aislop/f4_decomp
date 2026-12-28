@@ -187,11 +187,6 @@ enum ForEachResult {
 };
 }
 
-class TESForm {
-public:
-    uint8_t auiData00[0x1A];
-    uint8_t ucFormType;  // +0x1A
-};
 
 class EquippedWeaponData {
 public:
@@ -231,7 +226,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown140dd6d70Lambda
     BSTArray<EquippedItem, BSTArrayHeapAllocator>* pArray = FUN_140e7ad00();
     if (pArray) {
         for (EquippedItem& rItem : *pArray) {
-            if (rItem.pObject->ucFormType == aeFormType) {
+            if (rItem.pObject->cFormType == aeFormType) {
                 if (arFunctor(rItem) != BSContainer::kContinue)
                     break;
             }

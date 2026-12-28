@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x140d73430
 namespace f4m_140d73430 {
@@ -220,15 +221,6 @@ public:
     bool GetGraphVariable(const BSFixedString& name, bool& value) const { return GetGraphVariableImpl(name, value); }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (base)
 class BSHandleRefObject : public NiRefObject

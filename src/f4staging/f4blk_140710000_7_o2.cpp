@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "TESForm.h"
 
 // @f4 0x140717010
 namespace f4m_140717010 {
@@ -535,13 +536,6 @@ struct FormTypeScope
 class TESObjectREFR;
 class TESObjectCELL;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: symbol map (PTYPE)
 enum PTYPE
@@ -1273,13 +1267,6 @@ PackageLocation* TESPackage::GetPackageSecondLocation()
 
 // @f4 0x140717f60
 namespace f4m_140717f60 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA

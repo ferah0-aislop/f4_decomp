@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x140c8a270
 namespace f4m_140c8a270 {
@@ -110,11 +111,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[24];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];

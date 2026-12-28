@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1403530f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -25,17 +26,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // shared/formcomponents/ikeywordformbase.h: only the slot this function calls is named.
 class IKeywordFormBase

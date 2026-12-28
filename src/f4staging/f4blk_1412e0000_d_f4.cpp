@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1412ed410
 namespace f4m_1412ed410 {
@@ -134,18 +135,6 @@ namespace GameScript
 namespace f4m_1412edb50 {
 // src: PC_PDB_2019 0x1412edb50
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint64_t pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t pad1B;
-    uint32_t pad1C;
-};
 
 struct MagicEffectApplyFilter {
     uint64_t hCasterFilter;

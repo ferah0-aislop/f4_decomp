@@ -7,6 +7,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14003e040
 namespace f4m_14003e040 {
@@ -332,19 +333,6 @@ struct ModEntry
     unsigned char ucPad;
 };
 
-// The form as the mod list sees it: the lookup by numeric id and the flags and type every entry is checked against.
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    void* vftable;
-    void* unk08;
-    unsigned int iFormFlags;   // 0x10
-    unsigned int iFormID;      // 0x14
-    unsigned short sInGameFormFlags;   // 0x18
-    unsigned char cFormType;   // 0x1a
-};
 
 // Counts the mods of an instance: the first entry (the item itself) is skipped when abFirst is set.
 struct ModCountFunctor

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404d0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x1404d7030
@@ -8,30 +9,6 @@ namespace f4m_1404d7030 {
 class Actor;
 class TESNPC;
 
-// stand-in: TESForm (virtuals up to the editor ID getter)
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void vf008(); virtual void vf010(); virtual void vf018(); virtual void vf020();
-    virtual void vf028(); virtual void vf030(); virtual void vf038(); virtual void vf040();
-    virtual void vf048(); virtual void vf050(); virtual void vf058(); virtual void vf060();
-    virtual void vf068(); virtual void vf070(); virtual void vf078(); virtual void vf080();
-    virtual void vf088(); virtual void vf090(); virtual void vf098(); virtual void vf0A0();
-    virtual void vf0A8(); virtual void vf0B0(); virtual void vf0B8(); virtual void vf0C0();
-    virtual void vf0C8(); virtual void vf0D0(); virtual void vf0D8(); virtual void vf0E0();
-    virtual void vf0E8(); virtual void vf0F0(); virtual void vf0F8(); virtual void vf100();
-    virtual void vf108(); virtual void vf110(); virtual void vf118(); virtual void vf120();
-    virtual void vf128(); virtual void vf130(); virtual void vf138(); virtual void vf140();
-    virtual void vf148(); virtual void vf150(); virtual void vf158(); virtual void vf160();
-    virtual void vf168(); virtual void vf170(); virtual void vf178(); virtual void vf180();
-    virtual void vf188(); virtual void vf190(); virtual void vf198(); virtual void vf1A0();
-    virtual void vf1A8(); virtual void vf1B0(); virtual void vf1B8(); virtual void vf1C0();
-    virtual void vf1C8();
-    virtual const char* GetFormEditorID();  // 1d0
-
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
-};
 
 // stand-in: TESFullName (only the name getter is used here)
 class TESFullName {
@@ -258,15 +235,6 @@ bool Cmd_IsRecoiling_Eval(ConditionCheckParams& params, void* param1, void* para
 
 // @f4 0x1404d74f0
 namespace f4m_1404d74f0 {
-struct TESForm
-{
-    void* vtable;
-    void* unk08;
-    uint32_t unk10;
-    uint32_t formID;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 struct Actor;
 struct ConsoleLog;
@@ -291,7 +259,7 @@ bool FUN_1404d74f0(TESForm** subject, void* parameter1, void* parameter2, Condit
     TESForm* form = *subject;
     if (form)
     {
-        Actor* actor = form->formType == 0x41 ? reinterpret_cast<Actor*>(form) : 0;
+        Actor* actor = form->cFormType == 0x41 ? reinterpret_cast<Actor*>(form) : 0;
         if (actor && FUN_140daf800(actor))
             result->value = 1.0f;
     }
@@ -1029,11 +997,6 @@ bool Cmd_GetRealHoursPassed_Eval(ConditionCheckParams& params, void* param1, voi
 
 // @f4 0x1404d7f20
 namespace f4m_1404d7f20 {
-// A form's type byte; +0x1a is the record type.  src: reasoned name (TESForm layout)
-struct TESForm {
-    uint8_t pad00[0x1a];
-    uint8_t formType; // +0x1a
-};
 
 // A placed reference and the base form it instances.  src: reasoned name (TESObjectREFR layout)
 struct TESObjectREFR {
@@ -1070,7 +1033,7 @@ bool IsUnlockedDoor(void* handle, void* unused1, void* unused2, float* result)
     *(uint32_t*)result = 0;
 
     TESObjectREFR* reference = *(TESObjectREFR**)handle;
-    if (reference != NULL && reference->baseForm->formType == 0x20) {
+    if (reference != NULL && reference->baseForm->cFormType == 0x20) {
         LockState* lock = (LockState*)FUN_14047fee0(reference);
         *result = (lock != NULL && (lock->flags & 1) != 0) ? 0.0f : 1.0f;
     }

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404f0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x1404fe220
@@ -207,13 +208,6 @@ class Script;
 class ScriptLocals;
 class Actor;
 
-// stand-in: TESForm (polymorphic, RTTI name used by dynamic_cast)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: a SpellItem up to its TESFullName component
 class SpellItemBase : public TESForm {

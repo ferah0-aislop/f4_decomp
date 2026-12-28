@@ -8,7 +8,6 @@
 
 // @f4 0x140afa220
 namespace f4m_140afa220 {
-class TESForm;
 class TESContainer;
 class Actor;
 class TESObjectREFR;
@@ -110,11 +109,6 @@ struct BGSInventoryList {
         break;
     }
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

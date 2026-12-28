@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140d8fd20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -104,13 +105,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 
 class BGSEquipSlot;
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char pad00[0x1a];
-    uint8_t ucFormType;     // 0x1a
-};
 
 // src: PC_PDB_2019 (TBO_InstanceData: virtual destructor, then the intrusive count)
 class TBO_InstanceData
@@ -462,7 +456,7 @@ bool Actor::Disarm(Actor* apAttacker)
             for (BSScrapArray<EquippedItem>::iterator it = equippedItemArray.begin(), itEnd = equippedItemArray.end(); it != itEnd; ++it)
             {
                 TESForm* pObject = (*it).item.pObject;
-                if (pObject->ucFormType == 0x22 || pObject->ucFormType == 0x1d)
+                if (pObject->cFormType == 0x22 || pObject->cFormType == 0x1d)
                 {
                     BGSObjectInstance instance(pObject, 0);
                     DAT_1459d75c8->UnequipObject(this, instance, 1, (*it).pEquipSlot, 0xffffffff, false, false, true, false, 0);

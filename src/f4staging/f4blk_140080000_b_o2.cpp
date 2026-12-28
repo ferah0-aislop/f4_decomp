@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSSimpleList.h"
+#include "TESForm.h"
 
 // @f4 0x14008b010
 namespace f4m_14008b010 {
@@ -25,16 +26,6 @@ enum FORM_TYPE {
     kFormType_ACHR = 0x41
 };
 
-// src: PC_PDB_2019 (class and member names).  Reasoned layout.
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    uint8_t unk08[0x1a - 0x08];
-    uint8_t cFormType;
-};
 
 class TESNPC : public TESForm {};
 

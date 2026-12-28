@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140027200
 namespace f4m_140027200 {
@@ -738,13 +739,6 @@ void FUN_140027cf0(void* a1, S** pp)
 
 // @f4 0x140027d30
 namespace f4m_140027d30 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

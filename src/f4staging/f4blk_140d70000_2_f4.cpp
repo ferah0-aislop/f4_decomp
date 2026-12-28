@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140d72ae0
 namespace f4m_140d72ae0 {
@@ -92,18 +93,6 @@ namespace TESHavokUtilities
 TESObjectREFR* FindBodyIdRef(const hknpBSWorld& arWorld, hknpBodyId aBodyId);
 }
 
-// Only the members this function reads (TESForm.h is flag-only).
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* SourceFiles;                  // 0x8
-    unsigned int iFormFlags;            // 0x10
-    unsigned int iFormID;               // 0x14
-    unsigned short sInGameFormFlags;    // 0x18
-    unsigned char cFormType;            // 0x1a
-};
 
 class TESBoundObject : public TESForm
 {

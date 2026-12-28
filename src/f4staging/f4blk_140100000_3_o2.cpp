@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x140103b20
 namespace f4m_140103b20 {
@@ -30,13 +31,6 @@ public:
     ForEachResult FUN_140102c30(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESForm {
-    virtual ~TESForm();
-    void* pFormData;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sFormInfo;
-};
 
 struct TESFullName {
     virtual ~TESFullName();

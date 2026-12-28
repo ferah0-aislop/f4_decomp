@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <algorithm>
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x14048d330
 namespace f4m_14048d330 {
@@ -169,7 +170,6 @@ struct WeatherFog {
     float dayFarHeightMid, dayFarHeightRange, nightFarHeightMid, nightFarHeightRange;
 };
 
-struct TESForm;
 struct BaseFormComponent {
     virtual ~BaseFormComponent();
     virtual unsigned GetFormComponentType() const;
@@ -180,13 +180,6 @@ struct BaseFormComponent {
     virtual void CopyComponent(BaseFormComponent*, TESForm*);
 };
 
-struct TESForm : BaseFormComponent {
-    virtual void InitializeData();
-    void* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 enum WeatherColor { waterMultiplier = 14, sunGlare, moonGlare };
 
@@ -284,21 +277,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 0x140152220
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void ClearData();  // src: PC_PDB_2019 0x140152220
-
-    uint8_t formData[0x18];
-};
 
 // src: RTTI
 class TESWeather : public TESForm {

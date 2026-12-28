@@ -12,6 +12,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x140d76000
 namespace f4m_140d76000 {
@@ -144,13 +145,6 @@ class ExtraDataList {
     RagDollData *GetRagDollData();
 };
 
-class TESForm {
-  public:
-    virtual ~TESForm();
-    unsigned char pad0[0xc];
-    unsigned int iFormID;
-    unsigned char padFormEnd[0x8];
-};
 
 class TESObjectCELL : public TESForm {
   public:

@@ -22,11 +22,6 @@ public:
       DeleteThis();
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formState[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {
 public:
@@ -333,17 +328,6 @@ public:
 // Actor bases from the 2019 symbols; only the members this function needs are named.
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 template <class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 

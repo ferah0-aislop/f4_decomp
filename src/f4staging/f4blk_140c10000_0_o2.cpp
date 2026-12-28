@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 
 // @f4 0x140c10370
@@ -84,11 +85,6 @@ struct PipboyObject : PipboyValue {
 };
 extern BSFixedString DAT_145a69380;
 
-class TESForm {
-public:
-  char formHeader[0x14];
-  unsigned formID;
-};
 
 class BGSInventoryItem {
 public:
@@ -146,7 +142,7 @@ PipboyInventoryData::StackEntry *PipboyInventoryData::GetMergeableStackEntry(
     const BGSInventoryItem *apInventoryItem,
     const BGSInventoryItem::Stack *apStack) {
   ItemEntry *pItemEntry;
-  if (ItemEntries.GetAt(apInventoryItem->object->formID, pItemEntry)) {
+  if (ItemEntries.GetAt(apInventoryItem->object->iFormID, pItemEntry)) {
     for (StackList::iterator it = pItemEntry->Stacks.begin();
          it != pItemEntry->Stacks.end(); ++it) {
       StackEntry *pStackEntry = *it;

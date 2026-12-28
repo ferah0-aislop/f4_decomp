@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 
 // @f4 0x14141a060
@@ -16,17 +17,6 @@ enum ForEachResult
 };
 } // namespace BSContainer
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    void* pVTable;
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList

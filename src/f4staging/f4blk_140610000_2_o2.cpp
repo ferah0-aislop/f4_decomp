@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x140612140
 namespace f4m_140612140 {
@@ -21,21 +22,6 @@ class BGSBaseAlias;
 class BGSSoundDescriptorForm;
 class BGSCameraPath;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFile* GetFile(int aiIndex);
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-    static void AddCompileIndex(unsigned int& auiFormID, TESFile* apFile);
-
-    void* pad08;
-    unsigned int iFormFlags;      // 0x10
-    unsigned int iFormID;         // 0x14
-    unsigned short sInGameFormFlags;  // 0x18
-    unsigned char cFormType;      // 0x1a
-};
 
 class TESIdleForm : public TESForm
 {

@@ -2,18 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x140217150
 namespace f4m_140217150 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint64_t unk8;
-    uint64_t unk10;
-    uint8_t unk18;
-    uint8_t unk19;
-    uint8_t formType;  // +0x1a
-};
 
 class ActorValueInfo : public TESForm {
 };
@@ -49,7 +41,7 @@ extern TESForm* DAT_1458e00c8;
 
 static inline ActorValueInfo* AsActorValueInfo(TESForm* apForm)
 {
-    if (apForm && apForm->formType == kFormType_AVIF)
+    if (apForm && apForm->cFormType == kFormType_AVIF)
         return static_cast<ActorValueInfo*>(apForm);
     return 0;
 }

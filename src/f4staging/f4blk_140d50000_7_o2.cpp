@@ -13,6 +13,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140d570c0
 namespace f4m_140d570c0 {
@@ -748,16 +749,6 @@ public:
 };
 
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class NiRefObject {
 public:

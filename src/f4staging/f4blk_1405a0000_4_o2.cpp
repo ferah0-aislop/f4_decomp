@@ -536,19 +536,6 @@ struct AITimeStamp {
     float fTime;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm() {}
-    virtual void InitializeData() {}
-    virtual void ClearData() {}
-    virtual bool Load() { return false; }
-    virtual bool LoadPartial() { return false; }
-    virtual bool LoadEdit() { return false; }
-    virtual TESForm* CreateDuplicateForm() { return 0; }
-    virtual void vf7() {}
-
-    uint8_t pad08[0x18];
-};
 
 class TESFullName {
 public:

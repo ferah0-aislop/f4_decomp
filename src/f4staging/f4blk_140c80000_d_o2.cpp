@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "BSTArray.h"
 #include "BSSimpleList.h"
+#include "TESForm.h"
 
 // @f4 0x140c8d100
 namespace f4m_140c8d100 {
@@ -457,13 +458,6 @@ extern "C" void FUN_140c8d770(void* self)
 
 // @f4 0x140c8d800
 namespace f4m_140c8d800 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint64_t formData08;
-    uint64_t formData10;
-    uint64_t formData18;
-};
 
 class BSIReverbType {
 public:

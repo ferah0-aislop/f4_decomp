@@ -760,11 +760,6 @@ namespace f4m_140dd37c0 {
 // Calls FUN_140e6f5d0 on the object (+0x20) of every 0x28-byte entry whose form has the wanted form type; always
 // continues. Reached only through a pointer table, so its real name is unknown.
 
-struct TESForm
-{
-    char unk00[0x1a];
-    uint8_t formType;   // 1a
-};
 
 struct Target;
 void FUN_140e6f5d0(Target* target);
@@ -794,7 +789,7 @@ struct FormTypeFilter
 int FUN_140dd37c0(FormEntryArray& entries, const FormTypeFilter& filter)
 {
     for (FormEntry* it = entries.begin(), *last = entries.end(); it != last; ++it) {
-        if (it->form->formType == *filter.formType)
+        if (it->form->cFormType == *filter.formType)
             FUN_140e6f5d0(it->target);
     }
     return 1;
@@ -1088,12 +1083,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 // The instance data of a base object (its mods).  src: RTTI
 class TBO_InstanceData;
@@ -1156,7 +1145,7 @@ public:
 struct ReleaseSoundsBa68b3c5 {
     BSContainer::ForEachResult operator()(EquippedItem& item)
     {
-        if (item.item.object->formType == formType) {
+        if (item.item.object->cFormType == formType) {
             static_cast<EquippedWeaponData*>(item.data.get())->FUN_140e6f680(false);
         }
         return BSContainer::kContinue;
@@ -1216,14 +1205,6 @@ uint32_t FUN_140dd3af0(const ElementArray* array, const void* const& source)
 namespace f4m_140dd3be0 {
 class Actor;
 
-class TESForm {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 class TESObjectWEAP : public TESForm {};
 
@@ -1261,7 +1242,7 @@ struct ReparentWeaponsFunctor {
     ActorOwner* const& owner;
 
     BSContainer::ForEachResult operator()(const EquippedItem& item) const {
-        TESObjectWEAP* weapon = item.object->formType == formType ? static_cast<TESObjectWEAP*>(item.object) : 0;
+        TESObjectWEAP* weapon = item.object->cFormType == formType ? static_cast<TESObjectWEAP*>(item.object) : 0;
         if (weapon) {
             DAT_145ac64f0->QueueReparentWeapon(owner->actor, weapon, item.equipIndex, false);
         }
@@ -1307,7 +1288,7 @@ BSContainer::ForEachResult EquippedItemArray::FUN_140dd3be0(const ReparentWeapon
 namespace f4m_140dd3c80 {
 namespace BSContainer{enum ForEachResult{Stop,Continue};}
 class TBO_InstanceData;class EquippedItemData;class ActorValueInfo;class Actor;class BGSSoundDescriptorForm;
-class TESForm{public:virtual ~TESForm();void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;};class TESBoundObject:public TESForm{};
+class TESBoundObject:public TESForm{};
 class BGSEquipSlot;
 template<class T>class BSTArrayConstIterator{const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T* p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T* end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
 template<class T,class A>class BSTArray:public A,public BSTArrayBase{public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}template<class F>BSContainer::ForEachResult ForEach(const F& functor)const{BSTArrayConstIterator<T> current=begin();const T* finish=end();BSContainer::ForEachResult result=BSContainer::Continue;for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}return result;}};

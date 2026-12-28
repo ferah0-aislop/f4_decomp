@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140e187c0
 namespace f4m_140e187c0 {
@@ -32,12 +33,6 @@ namespace BSContainer {
 // src: PC_PDB_2019 (class and member names)
 
 
-// src: PC_PDB_2019 (class name)
-class TESForm {
-public:
-    char Unknown00[0x1a];
-    unsigned char cFormType;   // +0x1a
-};
 
 // An equipped item: the object, its instance data, the slot and the equip index.  src: PC_PDB_2019 (struct name).
 // Reasoned layout.

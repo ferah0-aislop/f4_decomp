@@ -8,6 +8,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1405ed0e0
 namespace f4m_1405ed0e0 {
@@ -18,15 +19,6 @@ struct TESFileContainer
     const void* pArray;
 };
 
-struct __declspec(align(8)) TESForm
-{
-    void* __vftable;                  // BaseFormComponent
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned __int16 sInGameFormFlags;
-    unsigned __int8 cFormType;
-};
 
 
 struct __declspec(align(8)) TESFullName

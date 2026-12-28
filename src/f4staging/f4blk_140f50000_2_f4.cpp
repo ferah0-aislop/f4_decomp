@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140f52080
 namespace f4m_140f52080 {
@@ -521,14 +522,6 @@ public:
     T* pObject;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    char formState[8];
-};
 
 class BGSScene;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

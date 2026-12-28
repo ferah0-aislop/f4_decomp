@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1413e5360
 namespace f4m_1413e5360 {
@@ -609,15 +610,6 @@ namespace f4m_1413e5c80 {
 struct SaveReader;
 struct LoadContext;
 
-struct TESForm
-{
-    void* vtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t changeFlags;
-    uint8_t formType;
-};
 
 struct ScriptState
 {
@@ -662,7 +654,7 @@ __forceinline bool ScrollCastFunctor::ReadPayload(SaveReader* reader, bool* reso
     {
         TESForm* form = FUN_140152c90(formId);
         bool isScroll;
-        if (form && form->formType == 0x1a)
+        if (form && form->cFormType == 0x1a)
         {
             isScroll = true;
             scroll = form;

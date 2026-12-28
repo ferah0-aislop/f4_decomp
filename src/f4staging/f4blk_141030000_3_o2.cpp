@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "TESForm.h"
 
 // @f4 0x141033280
 namespace f4m_141033280 {
@@ -563,14 +564,6 @@ template void BSTArray<ClusterMember, BSScrapArrayAllocator>::ConstructItems(
 namespace f4m_141033f60 {
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* array; };
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();

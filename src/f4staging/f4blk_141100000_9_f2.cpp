@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <math.h>
+#include "TESForm.h"
 
 // @f4 0x141109620
 namespace f4m_141109620 {
@@ -24,12 +25,6 @@ public:
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -162,7 +157,6 @@ struct ActorSmartPtr
 	operator T*() const { return pPointer; }
 };
 
-class TESForm;
 
 class BGSWorldLocation
 {

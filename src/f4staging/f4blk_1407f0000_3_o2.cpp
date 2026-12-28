@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x1407f3270
 namespace f4m_1407f3270 {
@@ -15,7 +16,6 @@ extern const void* DAT_142c496c8[];
 
 class ScrapHeap;
 class TESObjectREFR;
-class TESForm;
 class TESQuest;
 class Actor;
 class BGSStoryEvent;
@@ -113,17 +113,6 @@ public:
     void* pHead;
 };
 
-// The base of every form.  src: PC_PDB_2019 TESForm
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // A form in the story manager tree.  src: PC_PDB_2019 BGSStoryManagerTreeForm
 class BGSStoryManagerTreeForm : public TESForm {

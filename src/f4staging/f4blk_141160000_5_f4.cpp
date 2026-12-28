@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x141165e70
 namespace f4m_141165e70 {
@@ -37,17 +38,6 @@ struct TESFileContainer
     class TESFileArray* pFiles; // inferred from TESForm source-file access
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
@@ -335,7 +325,6 @@ public:
     uint64_t uiIdentifier;  // name inferred
 };
 
-class TESForm;
 class TBO_InstanceData;
 class BGSObjectInstance
 {

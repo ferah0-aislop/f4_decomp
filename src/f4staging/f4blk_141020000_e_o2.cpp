@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14102e560
 namespace f4m_14102e560 {
@@ -57,13 +58,6 @@ void FUN_14102ef00(void* a_object, void* a_target, void* a_extra, int a_code)
 
 // @f4 0x14102ef20
 namespace f4m_14102ef20 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

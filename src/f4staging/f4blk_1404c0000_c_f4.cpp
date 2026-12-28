@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1404cc190
 namespace f4m_1404cc190 {
@@ -12,17 +13,6 @@ public:
 };
 
 class TESFileArray;
-class TESForm : public BaseFormComponent
-{
-private:
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-
-protected:
-    uint8_t formType;
-};
 
 class Actor;
 class TESObjectREFR : public TESForm
@@ -95,7 +85,7 @@ private:
 inline Actor* TESObjectREFR::AsActor()
 {
     enum { kActorFormType = 0x41 };
-    return formType == kActorFormType ? static_cast<Actor*>(this) : nullptr;
+    return cFormType == kActorFormType ? static_cast<Actor*>(this) : nullptr;
 }
 
 class ConsoleLog

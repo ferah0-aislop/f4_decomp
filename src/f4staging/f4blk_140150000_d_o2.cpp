@@ -7,18 +7,12 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14015d1b0
 namespace f4m_14015d1b0 {
 // src: PC_PDB_2019 0x14015d1b0
 
-class TESForm
-{
-public:
-    char cPad0[0x1a];
-    unsigned char ucFormType;
-    char cPad1[0x68 - 0x1b];
-};
 
 class TESLeveledList
 {
@@ -30,7 +24,7 @@ TESLeveledList* TESLeveledList::GetFormAsLeveledList(TESForm* apForm)
 {
     if (apForm != 0)
     {
-        const unsigned int uiFormType = apForm->ucFormType;
+        const unsigned int uiFormType = apForm->cFormType;
 
         switch (uiFormType)
         {

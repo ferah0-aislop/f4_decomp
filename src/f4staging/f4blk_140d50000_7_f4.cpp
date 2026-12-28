@@ -1,25 +1,14 @@
 // src/f4staging/f4blk_140d50000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140d57b30
 namespace f4m_140d57b30 {
 // Handle, smart-pointer and GetSmartPointer classes follow library claim L0582's probe source.
 
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {

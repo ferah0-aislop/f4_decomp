@@ -21,6 +21,7 @@
 #include <float.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14102c540
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -42,7 +43,6 @@ namespace f4m_14102c540 {
 
 // Private stand-ins until include/ has the types.
 
-class TESForm;
 class TESObjectREFR;
 class Actor;
 class HandleManager;
@@ -79,18 +79,6 @@ public:
     TESForm* pSpace;
 };
 
-// src: PC_PDB_2019 (TESForm layout: the form type byte at +0x1a, size 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PDB 1.10.155 (GetWorldLocation); the refcounted second base sits at +0x20
 class TESObjectREFR : public TESForm, public BSHandleRefObject

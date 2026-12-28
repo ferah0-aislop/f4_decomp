@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x140c80250
 namespace f4m_140c80250 {
@@ -768,13 +769,6 @@ void* TargetOwner::FUN_140c80f80()
 
 // @f4 0x140c80fe0
 namespace f4m_140c80fe0 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 class TESBoundObject : public TESForm
 {

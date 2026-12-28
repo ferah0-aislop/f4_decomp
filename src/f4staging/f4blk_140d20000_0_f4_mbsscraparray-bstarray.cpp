@@ -8,6 +8,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
+#include "TESForm.h"
 
 // @f4 0x140d20b90
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -148,14 +149,6 @@ public:
     BSScrapArray(uint32_t count) : BSTArray<T, BSScrapArrayAllocator>(count) {}
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

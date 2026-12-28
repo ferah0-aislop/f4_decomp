@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "TESForm.h"
 
 // @f4 0x140017e00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -19,15 +20,6 @@ public:
     if (!(count & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *pSourceFiles;
-  unsigned iFormFlags;
-  unsigned iFormID;
-  unsigned short sInGameFormFlags;
-  unsigned char cFormType;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};

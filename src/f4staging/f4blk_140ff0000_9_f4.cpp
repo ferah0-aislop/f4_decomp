@@ -180,7 +180,6 @@ CombatAnimation::CombatAnimation(Actor* apActor, BGSAction* apAction, ActionInpu
 // @f4 0x140ff9750
 namespace f4m_140ff9750 {
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class TESForm:public BaseFormComponent {public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;};
 class BGSAction:public TESForm {};
 class TESObjectREFR {public:virtual ~TESObjectREFR();};
 class Actor:public TESObjectREFR {};

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140dba000
 namespace f4m_140dba000 {
@@ -39,12 +40,6 @@ extern MemoryManager DAT_1438cc980;
 void FUN_141b0f450(MemoryManager* manager, int* initState);
 void FUN_141b0f2e0(MemoryManager* manager, void* memory, bool aligned);
 
-struct TESForm
-{
-    void*    vtable;
-    uint8_t  pad08[0x12];
-    uint8_t  formType;
-};
 
 struct ResourceScope
 {
@@ -269,7 +264,7 @@ void FUN_140dba020(Actor* actor, TESForm* item, bool silent, bool quiet)
                 actor->UnequipItem(item, silent);
                 add = false;
             }
-            if (item->formType == 0x2c)
+            if (item->cFormType == 0x2c)
                 count = heldCount;
         }
         else

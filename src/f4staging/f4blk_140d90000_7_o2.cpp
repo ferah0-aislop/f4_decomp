@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140d97020
 namespace f4m_140d97020 {
@@ -250,10 +251,6 @@ struct SharedPtr {
     SharedData* object;
 };
 
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 class Controller {
 public:
@@ -331,7 +328,7 @@ void DataUser::FUN_140d97900(SharedPtr& data, bool enabled) {
     DataEntry* entries = reinterpret_cast<DataEntry*>(data.object);
     if (entries && current) {
         int32_t index = current->index;
-        if (index != -1 && entries[index].form && entries[index].form->formType == 0x1d && entries[index].controller) {
+        if (index != -1 && entries[index].form && entries[index].form->cFormType == 0x1d && entries[index].controller) {
             entries[index].controller->SetEnabled(enabled);
         }
     }
@@ -347,7 +344,6 @@ namespace f4m_140d979b0 {
 
 class NiAVObject {};
 class NiNode : public NiAVObject {};
-class TESForm {};
 class TBO_InstanceData {};
 class BipedAnim {};
 struct BSTSmartPointerIntrusiveRefCount {};

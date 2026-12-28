@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x1407932e0
 namespace f4m_1407932e0 {
@@ -23,16 +24,6 @@ public:
     virtual void WriteNumericID(unsigned int) = 0;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void *sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-    unsigned int GetFormID() const { return formID; }
-};
 class TESIdleForm : public TESForm {};
 extern unsigned DAT_1438cce04;
 template <int Bits, int Age> class BSUntypedPointerHandle {

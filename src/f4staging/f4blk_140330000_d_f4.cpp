@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x14033d320
 namespace f4m_14033d320 {
@@ -51,13 +52,6 @@ public:
     uint8_t cFlags;
 };
 
-class TESForm
-{
-public:
-    char pad00[0x10];
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
 
 class TESObjectREFR
 {

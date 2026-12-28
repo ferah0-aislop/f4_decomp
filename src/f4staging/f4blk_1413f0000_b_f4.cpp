@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1413f0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1413fb0b0
 namespace f4m_1413fb0b0 {
@@ -1033,79 +1035,6 @@ public:
 class TESBoundObject;
 class TESContainer;
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    virtual void Unk000();  // 0x0
-    virtual void Unk008();  // 0x8
-    virtual void Unk010();  // 0x10
-    virtual void Unk018();  // 0x18
-    virtual void Unk020();  // 0x20
-    virtual void Unk028();  // 0x28
-    virtual void Unk030();  // 0x30
-    virtual void Unk038();  // 0x38
-    virtual void Unk040();  // 0x40
-    virtual void Unk048();  // 0x48
-    virtual void Unk050();  // 0x50
-    virtual void Unk058();  // 0x58
-    virtual void Unk060();  // 0x60
-    virtual void Unk068();  // 0x68
-    virtual void Unk070();  // 0x70
-    virtual void Unk078();  // 0x78
-    virtual void Unk080();  // 0x80
-    virtual void Unk088();  // 0x88
-    virtual void Unk090();  // 0x90
-    virtual void Unk098();  // 0x98
-    virtual void Unk0A0();  // 0xa0
-    virtual void Unk0A8();  // 0xa8
-    virtual void Unk0B0();  // 0xb0
-    virtual void Unk0B8();  // 0xb8
-    virtual void Unk0C0();  // 0xc0
-    virtual void Unk0C8();  // 0xc8
-    virtual void Unk0D0();  // 0xd0
-    virtual void Unk0D8();  // 0xd8
-    virtual void Unk0E0();  // 0xe0
-    virtual void Unk0E8();  // 0xe8
-    virtual void Unk0F0();  // 0xf0
-    virtual void Unk0F8();  // 0xf8
-    virtual void Unk100();  // 0x100
-    virtual void Unk108();  // 0x108
-    virtual void Unk110();  // 0x110
-    virtual void Unk118();  // 0x118
-    virtual void Unk120();  // 0x120
-    virtual void Unk128();  // 0x128
-    virtual void Unk130();  // 0x130
-    virtual void Unk138();  // 0x138
-    virtual void SetDelete(bool abDeleted);  // 0x140
-    virtual void Unk148();  // 0x148
-    virtual void Unk150();  // 0x150
-    virtual void Unk158();  // 0x158
-    virtual void Unk160();  // 0x160
-    virtual void Unk168();  // 0x168
-    virtual void Unk170();  // 0x170
-    virtual void Unk178();  // 0x178
-    virtual void Unk180();  // 0x180
-    virtual void Unk188();  // 0x188
-    virtual void Unk190();  // 0x190
-    virtual void Unk198();  // 0x198
-    virtual void Unk1A0();  // 0x1a0
-    virtual void Unk1A8();  // 0x1a8
-    virtual void Unk1B0();  // 0x1b0
-    virtual void Unk1B8();  // 0x1b8
-    virtual void Unk1C0();  // 0x1c0
-    virtual void Unk1C8();  // 0x1c8
-    virtual const char* GetFormEditorID() const;  // 0x1d0
-
-    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
-    unsigned int GetFormID() const { return iFormID; }
-
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int I, int J>

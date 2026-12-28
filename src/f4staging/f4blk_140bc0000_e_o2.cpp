@@ -7,6 +7,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140bce010
 namespace f4m_140bce010 {
@@ -47,16 +48,6 @@ extern "C" int32_t FUN_140bce130(Obj_140bce130** self, Param_140bce130* param)
 
 // @f4 0x140bce1a0
 namespace f4m_140bce1a0 {
-struct TESForm
-{
-    void* vtable;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint16_t unk14;
-    uint16_t unk16;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 struct NamedNode
 {
@@ -135,7 +126,7 @@ int FindFormVisitor::FUN_140bce1a0(Element* element)
         {
             TESForm** found = FUN_1401a3650(DAT_1458d4980, &key);
             uint32_t value = entry->holder->node->value;
-            if (found && (*found)->formType == 0x32)
+            if (found && (*found)->cFormType == 0x32)
             {
                 result->form = *found;
                 result->count = 1;

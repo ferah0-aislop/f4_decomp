@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1404a0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x1404a70c0
 namespace f4m_1404a70c0 {
@@ -78,23 +80,6 @@ public:
     BGSCollisionLayer*& operator[](uint32_t index) { return static_cast<BGSCollisionLayer**>(pBuffer)[index]; }
 };
 
-// A form.  src: PC_PDB_2019 TESForm
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(unsigned int& aruiFormID, TESFile* apFile);
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    bool IsInitialized() const { return ((iFormFlags >> 3) & 1) != 0; }
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sFormEditorIDFlags;
-    uint8_t cFormType;
-};
 
 // TESForm::SetInitialized  src: PC_PDB_2019 0x140153d70
 void FUN_140153d70(TESForm* form, bool abInit);

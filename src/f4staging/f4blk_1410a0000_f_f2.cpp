@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x1410afa50
 namespace f4m_1410afa50 {
@@ -91,15 +92,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;      // 0x08 SourceFiles (TESFileContainer), not used here
-    uint32_t iFormFlags;       // 0x10
-    uint32_t iFormID;          // 0x14
-    uint16_t sInGameFormFlags; // 0x18
-    uint8_t cFormType;         // 0x1A
-};
 
 class TESObject : public TESForm
 {

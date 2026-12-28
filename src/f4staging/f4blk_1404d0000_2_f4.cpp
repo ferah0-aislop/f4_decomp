@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1404d2a30
 namespace f4m_1404d2a30 {
@@ -32,15 +33,6 @@ public:
     long lRefCount;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    char pad08[0x1a - 0x08];
-    unsigned char cFormType;
-    char pad1b[0x20 - 0x1b];
-};
 
 class TESFurniture;
 class Actor;
@@ -198,15 +190,6 @@ public:
     long lRefCount;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    char pad08[0x1a - 0x08];
-    unsigned char cFormType;
-    char pad1b[0x20 - 0x1b];
-};
 
 class TESFurniture;
 class Actor;

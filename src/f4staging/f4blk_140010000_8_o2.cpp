@@ -13,6 +13,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140018010
 namespace f4m_140018010 {
@@ -237,13 +238,6 @@ void FUN_140018020(BGSProcedureRangeExecState_140018020* self)
 
 // @f4 0x140018130
 namespace f4m_140018130 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

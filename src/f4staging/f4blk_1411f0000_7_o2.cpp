@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <float.h>
+#include "TESForm.h"
 
 // @f4 0x1411f7060
 namespace f4m_1411f7060 {
@@ -1058,11 +1059,6 @@ public:
       DeleteThis();
   }
   unsigned int uiRefCount;
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1404b0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <string.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1404b3020
 namespace f4m_1404b3020 {
@@ -348,26 +350,6 @@ struct FormTypeScope
 
 class TESFile;
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-    static void AddCompileIndex(uint32_t& arFormID, TESFile* apFile);
-    TESFile* GetFile(int32_t aiIndex);
-    // src: symbol map (TESForm::SetInitialized)
-    void FUN_140153d70(bool abInitialized);
-
-    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
-
-    uint8_t pad08[0x10 - 0x08];
-    uint32_t iFormFlags;        // 10
-    uint8_t pad14[0x1a - 0x14];
-    uint8_t cFormType;          // 1a
-    uint8_t pad1b[0x20 - 0x1b];
-};
 
 // src: PC_PDB_2019
 class BGSImpactDataSet : public TESForm
@@ -575,7 +557,7 @@ void BGSMaterialType::InitItemImpl()
             }
         }
         DAT_1436ef340.SetAt(uiMaterialID, this);
-        FUN_140153d70(true);
+        SetInitialized(true);
     }
     scope.Restore();
 }

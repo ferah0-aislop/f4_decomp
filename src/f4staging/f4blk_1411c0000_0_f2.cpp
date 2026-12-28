@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1411c0d30
 namespace f4m_1411c0d30 {
@@ -145,15 +146,6 @@ public:
     float fTargetTime;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

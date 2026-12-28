@@ -58,13 +58,6 @@ public:
 
 };
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cTESForm[0x1a];
-    unsigned char cFormType;
-};
 
 class TBO_InstanceData;
 class BGSEquipSlot;

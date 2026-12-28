@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1400e4240
 namespace f4m_1400e4240 {
@@ -22,13 +23,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class TESForm {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    uint8_t pad08[0x18];
-};
 
 class BSHandleRefObject {
 public:

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1410c0000_f_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -72,16 +73,6 @@ struct OBJ_REFR {
 class BaseFormComponent {
   public:
     virtual ~BaseFormComponent();
-};
-class TESForm : public BaseFormComponent {
-  public:
-    uint64_t unmodeledSourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-    bool IsDisabled() const { return ((unsigned char)(iFormFlags >> 11) & 1) != 0; }
-    bool IsDeleted() const { return ((unsigned char)(iFormFlags >> 5) & 1) != 0; }
 };
 class TESObjectCELL;
 class AIProcess;

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x1405c10b0
 namespace f4m_1405c10b0 {
@@ -218,62 +219,6 @@ public:
 template <class T, class Allocator, class Key>
 bool RemoveFirstEqual(BSTArray<T, Allocator>& arArray, const Key& arItem);
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual bool IsBoundObject() const;
-
-    void* pSourceFiles;
-    uint32_t uiFormFlags;
-    uint32_t uiFormID;
-    uint16_t usInGameFormFlags;
-    uint8_t ucFormType;
-};
 
 // src: PC_PDB_2019 component layouts.
 class BaseFormComponent {
@@ -461,7 +406,7 @@ void ModForcedInventory(TESNPC::InstanceData& arData, const BGSMod::Property::Mo
                 arData.pForcedInventory->Clear();
                 // A replacement clears the inventory before adding its new entries.
             case BGSMod::Property::OP_ADD:
-                if (form->ucFormType == FORM_TYPE_LVLI) {
+                if (form->cFormType == FORM_TYPE_LVLI) {
                     BSScrapArray<CALCED_OBJECT> calcobjA(16);
                     const uint16_t level = DAT_145aa4388->GetLevel();
                     static_cast<TESLevItem*>(form)->CalculateCurrentFormList(

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1411ee260
 namespace f4m_1411ee260 {
@@ -199,9 +200,6 @@ public:
   }
 };
 
-struct TESForm {
-  char formData[0x20];
-};
 extern void FUN_140d09aa0(BGSSaveGameBuffer *, TESForm *, unsigned);
 struct HandleRef {
   virtual ~HandleRef();

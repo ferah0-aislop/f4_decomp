@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140889010
 namespace f4m_140889010 {
@@ -899,14 +900,6 @@ uint32_t FUN_140889a40(uint64_t* source, uint32_t scale, uint32_t count)
 
 // @f4 0x140889a90
 namespace f4m_140889a90 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();

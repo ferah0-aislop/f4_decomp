@@ -11,18 +11,10 @@
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "TESForm.h"
 
 // @f4 0x140353060
 namespace f4m_140353060 {
-class TESForm {
-public:
-    void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 struct FormScrapArray : BSScrapArrayAllocator, BSTArrayBase {
     void Clear()
@@ -51,9 +43,9 @@ struct FormVisitor {
 // Collects forms of type 0x11 into the scratch list, files them in the table and clears the list again.
 int FormVisitor::FUN_140353060(TESForm* form)
 {
-    if (form && form->formType == 0x11) {
+    if (form && form->cFormType == 0x11) {
         FUN_140354c50(list, form);
-        FUN_140030c80(DAT_1458ced70, form->formID, value);
+        FUN_140030c80(DAT_1458ced70, form->iFormID, value);
         list->Clear();
     }
     return 1;

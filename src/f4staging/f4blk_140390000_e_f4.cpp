@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "TESForm.h"
 
 // @f4 0x14039ef40
 namespace f4m_14039ef40 {
@@ -100,74 +101,6 @@ private:
 };
 
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void FormSlot01();
-    virtual void FormSlot02();
-    virtual void FormSlot03();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void FormSlot06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void FormSlot09();
-    virtual void FormSlot10();
-    virtual void FormSlot11();
-    virtual void FormSlot12();
-    virtual void FormSlot13();
-    virtual void FormSlot14();
-    virtual void FormSlot15();
-    virtual void FormSlot16();
-    virtual void FormSlot17();
-    virtual void FormSlot18();
-    virtual void FormSlot19();
-    virtual void FormSlot20();
-    virtual void FormSlot21();
-    virtual void FormSlot22();
-    virtual void FormSlot23();
-    virtual void FormSlot24();
-    virtual void FormSlot25();
-    virtual void GetFormDetailedString(char* buffer, unsigned int capacity) const;
-    virtual void FormSlot27();
-    virtual void FormSlot28();
-    virtual void FormSlot29();
-    virtual void FormSlot30();
-    virtual void FormSlot31();
-    virtual void FormSlot32();
-    virtual void FormSlot33();
-    virtual void FormSlot34();
-    virtual void FormSlot35();
-    virtual void FormSlot36();
-    virtual void FormSlot37();
-    virtual void FormSlot38();
-    virtual void FormSlot39();
-    virtual void SetDelete(bool deleted);
-    virtual void SetAltered(bool altered);
-    virtual void FormSlot42();
-    virtual void FormSlot43();
-    virtual void FormSlot44();
-    virtual void FormSlot45();
-    virtual void FormSlot46();
-    virtual void FormSlot47();
-    virtual void FormSlot48();
-    virtual void FormSlot49();
-    virtual void FormSlot50();
-    virtual void FormSlot51();
-    virtual void FormSlot52();
-    virtual void FormSlot53();
-    virtual void FormSlot54();
-    virtual void FormSlot55();
-    virtual void FormSlot56();
-    virtual void FormSlot57();
-    virtual const char* GetFormEditorID() const;
-
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESWorldSpace : public TESForm {
 public:
@@ -264,8 +197,8 @@ void TESObjectLAND::OutputToFile(const char* suffix)
     const int suffixEmpty = IsEmpty(suffix);
     const int separatorEmpty = IsEmpty(suffix);
     TESObjectCELL* cell = parentCell;
-    const uint32_t landID = formID;
-    const uint32_t cellID = cell->formID;
+    const uint32_t landID = iFormID;
+    const uint32_t cellID = cell->iFormID;
     FormatTextBuffer(fileName, sizeof(fileName), "Land_%08X_%08X_%d_%d%s%s.txt", cellID, landID,
                      cell->GetDataX(), cell->GetDataY(), (separatorEmpty & 0xff) == 0 ? "_" : "",
                      (suffixEmpty & 0xff) == 0 ? suffix : "");
@@ -288,7 +221,7 @@ void TESObjectLAND::OutputToFile(const char* suffix)
         for (uint16_t layer = 0; layer < kTextureCount; ++layer) {
             TESLandTexture* texture = GetTexture(block, layer);
             if (texture) {
-                const uint32_t textureID = texture->formID;
+                const uint32_t textureID = texture->iFormID;
                 FormatBSString(&text, "%u: %08x '%s'\n", layer, textureID, texture->GetFormEditorID());
                 file.Write(text.c_str(), text.length());
             } else {

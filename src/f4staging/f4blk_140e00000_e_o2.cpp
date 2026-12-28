@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
+#include "TESForm.h"
 
 // @f4 0x140e0e060
 namespace f4m_140e0e060 {
@@ -523,16 +524,6 @@ public:
     }
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t uiUnknown08, uiUnknown10;
-    uint16_t uiUnknown18;
-    uint8_t cFormType;
-    uint8_t ucUnknown1B;
-    uint32_t uiUnknown1C;
-};
 
 class TESObjectREFR : public TESForm
 {

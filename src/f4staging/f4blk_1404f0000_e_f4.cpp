@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1404fea80
 namespace f4m_1404fea80 {
@@ -96,16 +97,6 @@ public:
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned formFlags;
-  unsigned formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-  char pad1b[0x20 - 0x1b];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -177,7 +168,7 @@ bool Script::StopWaitingFunction(const SCRIPT_PARAMETER *apParameters, const cha
       if (pPackage->cPackType == 7 || pPackage->cPackType == 1) {
         BSPointerHandleSmartPointer<RefManager> sptarget(pActor->pCurrentProcess->FUN_140e2a230());
         Actor *pTarget = 0;
-        if (sptarget && sptarget->formType == 0x41)
+        if (sptarget && sptarget->cFormType == 0x41)
           pTarget = static_cast<Actor *>(sptarget.m_pObject);
         if (pTarget == DAT_145aa4388 && !DAT_145aa4388->IsPlayerFollower(pActor)) {
           int iMaxFollowers = DAT_14371af28;

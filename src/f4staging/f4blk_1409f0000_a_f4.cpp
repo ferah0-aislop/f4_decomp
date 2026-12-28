@@ -3,16 +3,10 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1409fa080
 namespace f4m_1409fa080 {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formData[0x18];
-};
 
 class TESObjectCELL : public TESForm {};
 

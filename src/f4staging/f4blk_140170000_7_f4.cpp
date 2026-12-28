@@ -6,6 +6,7 @@
 #include <new>
 #include <string.h>
 #include "NiPoint3.h"
+#include "TESForm.h"
 
 // @f4 0x1401770f0
 namespace f4m_1401770f0 {
@@ -528,68 +529,6 @@ public:
 class TESObjectREFR;
 class TESWorldSpace;
 
-class TESForm {
-public:
-    virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
-    virtual void unk018();
-    virtual void unk020();
-    virtual void unk028();
-    virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual void unk048();
-    virtual void unk050();
-    virtual void unk058();
-    virtual void unk060();
-    virtual void unk068();
-    virtual void unk070();
-    virtual void unk078();
-    virtual void unk080();
-    virtual void unk088();
-    virtual void unk090();
-    virtual void unk098();
-    virtual void unk0A0();
-    virtual void unk0A8();
-    virtual void unk0B0();
-    virtual void unk0B8();
-    virtual void unk0C0();
-    virtual void unk0C8();
-    virtual void unk0D0();
-    virtual void unk0D8();
-    virtual void unk0E0();
-    virtual void unk0E8();
-    virtual void unk0F0();
-    virtual void unk0F8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual TESObjectREFR* unk198();   // the form as a reference, or none
-
-    bool GetTemporary() const { return (sInGameFormFlags & 2) != 0; }
-
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t iFormID;
-    unsigned short sInGameFormFlags;
-};
 
 class TESObjectREFR : public TESForm {
 public:
@@ -842,68 +781,6 @@ public:
 class TESObjectREFR;
 class TESWorldSpace;
 
-class TESForm {
-public:
-    virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
-    virtual void unk018();
-    virtual void unk020();
-    virtual void unk028();
-    virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual void unk048();
-    virtual void unk050();
-    virtual void unk058();
-    virtual void unk060();
-    virtual void unk068();
-    virtual void unk070();
-    virtual void unk078();
-    virtual void unk080();
-    virtual void unk088();
-    virtual void unk090();
-    virtual void unk098();
-    virtual void unk0A0();
-    virtual void unk0A8();
-    virtual void unk0B0();
-    virtual void unk0B8();
-    virtual void unk0C0();
-    virtual void unk0C8();
-    virtual void unk0D0();
-    virtual void unk0D8();
-    virtual void unk0E0();
-    virtual void unk0E8();
-    virtual void unk0F0();
-    virtual void unk0F8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual TESObjectREFR* unk198();   // the form as a reference, or none
-
-    bool GetTemporary() const { return (sInGameFormFlags & 2) != 0; }
-
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t iFormID;
-    unsigned short sInGameFormFlags;
-};
 
 class TESObjectREFR : public TESForm {
 public:

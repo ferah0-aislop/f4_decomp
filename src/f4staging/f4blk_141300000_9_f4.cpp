@@ -304,17 +304,6 @@ namespace BSScript {
     };
 }
 
-class TESForm {
-public:
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    void* pVtable;                  // 0x00 (no virtuals used here)
-    void* pSourceFiles;             // 0x08
-    uint32_t uiFormFlags;           // 0x10
-    uint32_t uiFormID;              // 0x14
-    uint16_t usInGameFormFlags;     // 0x18
-    uint8_t ucFormType;             // 0x1A
-};
 
 enum {
     FORM_TYPE_QUEST = 0x50   // name guessed: GetAlias below is a TESQuest member
@@ -418,7 +407,7 @@ bool SceneActionAliasArgument::operator()(BSScrapArray<BSScript::Variable>& arAr
     arArgs.SetSize(1);
 
     TESForm* pForm = TESForm::GetFormByNumericID(aEvent.uiQuestFormID);
-    if (pForm && pForm->ucFormType == FORM_TYPE_QUEST) {
+    if (pForm && pForm->cFormType == FORM_TYPE_QUEST) {
         BGSBaseAlias* pBaseAlias = static_cast<TESQuest*>(pForm)->GetAlias(aEvent.uiAliasID);
         const BGSRefAlias* pAlias = 0;
         if (pBaseAlias && (pBaseAlias->QType() == DAT_1459da838 || pBaseAlias->QType() == DAT_1458e29a8)) {

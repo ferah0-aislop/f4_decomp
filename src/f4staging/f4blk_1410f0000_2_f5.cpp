@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1410f2020
 namespace f4m_1410f2020 {
@@ -46,16 +47,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -235,16 +226,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -392,15 +373,6 @@ namespace f4m_1410f2590 {
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; }; // member name inferred
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class NiRefObject {
 public:

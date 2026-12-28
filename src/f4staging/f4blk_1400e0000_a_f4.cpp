@@ -40,15 +40,6 @@ public:
     void* pFiles;   // guess: name and type
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // Queued I/O work; ModelLoader passes a QueuedReference to IOManager::CancelTask as an IOTask.
 class IOTask

@@ -36,17 +36,6 @@ public:
     }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-protected:
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -58,7 +47,7 @@ class Actor : public TESObjectREFR {};
 inline Actor* TESObjectREFR::AsActor()
 {
     const uint8_t kActorReference = 0x41;
-    return formType == kActorReference ? static_cast<Actor*>(this) : nullptr;
+    return cFormType == kActorReference ? static_cast<Actor*>(this) : nullptr;
 }
 
 template <unsigned int IndexBits, unsigned int AgeBits>

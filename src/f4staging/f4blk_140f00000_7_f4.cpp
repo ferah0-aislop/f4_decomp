@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140f00000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140f07000
 namespace f4m_140f07000 {
@@ -15,13 +17,6 @@ namespace f4m_140f07000 {
 
 class HandleManager;
 
-class TESForm {
-public:
-	virtual ~TESForm();
-	char _pad8[8];
-	unsigned int formFlags;
-	char _pad14[0xc];
-};
 
 class BSHandleRefObject {
 public:
@@ -39,7 +34,7 @@ public:
 class Actor : public TESObjectREFR {
 };
 
-static_assert(offsetof(TESForm, formFlags) == 0x10, "formFlags");
+static_assert(offsetof(TESForm, iFormFlags) == 0x10, "formFlags");
 static_assert(offsetof(TESObjectREFR, handleRef) == 0x20, "handleRef");
 
 
@@ -143,7 +138,7 @@ void ProcessLists::IterateMobs(MobIterOperator& arIterOp)
 		BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
 		Actor* pActor = spactor.m_pObject;
 		if (pActor) {
-			unsigned char stillLoading = static_cast<unsigned char>(pActor->formFlags >> 21);
+			unsigned char stillLoading = static_cast<unsigned char>(pActor->iFormFlags >> 21);
 			if ((stillLoading & 1) == 0) {
 				arIterOp.Operate(pActor);
 			}
@@ -196,20 +191,6 @@ public:
     uint32_t uiRefCount;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm() throw();
-
-    uint8_t GetFormType() const { return cFormType; }
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t cFormType;                // +0x1a
-    uint8_t unk1b;
-    uint32_t unk1c;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

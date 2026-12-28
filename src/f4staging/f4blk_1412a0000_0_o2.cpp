@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x1412a05c0
 namespace f4m_1412a05c0 {
@@ -163,12 +164,6 @@ public:
 class BSISoundCategory {
 public:
     virtual ~BSISoundCategory();
-};
-// A form.  src: PC_PDB_2019 (class name); layout src: reasoned (0x20 bytes)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
 };
 // A form's name.  src: PC_PDB_2019 (class name); layout src: reasoned (0x10 bytes)
 class TESFullName {

@@ -7,17 +7,10 @@
 #include <new>
 #include <emmintrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1406009e0
 namespace f4m_1406009e0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    char header[8];
-    uint32_t flags, formID;
-    uint16_t version;
-    uint8_t type;
-};
 class BGSVoiceType : public TESForm {};
 class BGSBodyPartData : public TESForm {};
 class BGSSoundDescriptorForm : public TESForm {};
@@ -256,7 +249,7 @@ inline unsigned HashKey(unsigned key) {
 }
 
 void FUN_1406009e0(TESRace* race) {
-    if ((bool)((race->flags >> 3) & 1)) return;
+    if ((bool)((race->iFormFlags >> 3) & 1)) return;
     for (unsigned i=0;i<32;++i) FUN_141b42170(&race->slots[i]);
     uint32_t voice1ID, bodyID, materialID, movementID, entryID, soundID;
     LinkPointer(race,race->voices[0]);
@@ -267,7 +260,7 @@ void FUN_1406009e0(TESRace* race) {
     if (race->material) {
         materialID=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(race->material));
         TESForm* form=ResolveFormID(race,materialID);
-        if (form && form->type==0x66) race->material=form;
+        if (form && form->cFormType==0x66) race->material=form;
         else race->material=0;
     }
     uint32_t assetID;
@@ -290,7 +283,7 @@ void FUN_1406009e0(TESRace* race) {
     for (unsigned i=0, count=race->movements.size; i<count; ++i) {
         RaceArray<MovementEntry>& a=race->movements;
         entryID=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a.Items()[i].movement)); TESForm* f=ResolveFormID(race,entryID);
-        if (f && f->type==0x83) a.Items()[i].movement=f;
+        if (f && f->cFormType==0x83) a.Items()[i].movement=f;
         else {
             unsigned tail=a.size-i-1;
             unsigned n=tail<1?tail:1;
@@ -301,7 +294,7 @@ void FUN_1406009e0(TESRace* race) {
     for (unsigned i=0, count=race->namedSounds.size; i<count; ++i) {
         RaceArray<NamedSound>& a=race->namedSounds;
         soundID=static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a.Items()[i].sound)); TESForm* f=ResolveFormID(race,soundID);
-        if (f && f->type==0x7c) a.Items()[i].sound=f;
+        if (f && f->cFormType==0x7c) a.Items()[i].sound=f;
         else {
             unsigned tail=a.size-i-1;
             unsigned n=tail<1?tail:1;
@@ -479,8 +472,8 @@ void FUN_1406009e0(TESRace* race) {
     lookup.first=0; lookup.tail=&lookup.first; lookup.count=0;
     lookup.bounds = _mm_setzero_si128(); lookup.current=0; lookup.index=0;
     char* graphData = race->graphData;
-    bool found = FUN_1400307b0(DAT_1458ced70, race->formID, 0, graphData, ScratchList(), false, &graph, &graphName, &lookup)
-        || FUN_1400307b0(DAT_1458ced70, race->formID, 1, graphData, ScratchList(), false, &graph, &graphName, &lookup);
+    bool found = FUN_1400307b0(DAT_1458ced70, race->iFormID, 0, graphData, ScratchList(), false, &graph, &graphName, &lookup)
+        || FUN_1400307b0(DAT_1458ced70, race->iFormID, 1, graphData, ScratchList(), false, &graph, &graphName, &lookup);
     if (found) {
         FixedStringBuffer260 filename,path;
         FormatFixedString260(&filename,"%llu.txt",graph.value);

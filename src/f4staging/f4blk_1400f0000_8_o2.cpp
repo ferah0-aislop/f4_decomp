@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1400f8810
 namespace f4m_1400f8810 {
@@ -210,14 +211,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-    TESFile** sourceFiles;  // src: modding community
-    unsigned int formFlags;  // src: modding community
-    unsigned int formID;  // src: modding community
-    unsigned short inGameFormFlags;  // src: modding community
-    unsigned char formType;  // src: modding community
-};
 
 class TESFullName : public BaseFormComponent
 {
@@ -374,11 +367,6 @@ public:
     T& operator[](unsigned int i) { return static_cast<T*>(data)[i]; }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm() throw();
-    char formData[0x18];
-};
 
 class BSHandleRefObject {
 public:

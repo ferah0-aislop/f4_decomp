@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x140749f80
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -53,59 +54,6 @@ struct ArrayQuickSortFunctor
 template <class T, class Allocator>
 uint32_t AddUnique(BSTArray<T, Allocator>& arArray, const T& arValue);
 
-class TESForm
-{
-public:
-    // Unknown virtuals keep their offsets in the primary table.
-    virtual ~TESForm();
-    virtual void UnknownVirtual008();
-    virtual void UnknownVirtual010();
-    virtual void UnknownVirtual018();
-    virtual void UnknownVirtual020();
-    virtual void UnknownVirtual028();
-    virtual void UnknownVirtual030();
-    virtual void UnknownVirtual038();
-    virtual void UnknownVirtual040();
-    virtual void UnknownVirtual048();
-    virtual void UnknownVirtual050();
-    virtual void UnknownVirtual058();
-    virtual void UnknownVirtual060();
-    virtual void UnknownVirtual068();
-    virtual void UnknownVirtual070();
-    virtual void UnknownVirtual078();
-    virtual void UnknownVirtual080();
-    virtual void UnknownVirtual088();
-    virtual void UnknownVirtual090();
-    virtual void UnknownVirtual098();
-    virtual void UnknownVirtual0A0();
-    virtual void UnknownVirtual0A8();
-    virtual void InitItemImpl();
-    virtual void UnknownVirtual0B8();
-    virtual void UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8();
-    virtual void UnknownVirtual0D0();
-    virtual void UnknownVirtual0D8();
-    virtual void UnknownVirtual0E0();
-    virtual void UnknownVirtual0E8();
-    virtual void UnknownVirtual0F0();
-    virtual void UnknownVirtual0F8();
-    virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108();
-    virtual void UnknownVirtual110();
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-    virtual void UnknownVirtual140();
-    virtual void SetAltered(bool abAltered);
-
-    void* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class NavMeshInfoMap : public TESForm {};
 

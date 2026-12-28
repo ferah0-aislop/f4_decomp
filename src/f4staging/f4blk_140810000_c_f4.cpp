@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkcdRay.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x14081c630
 namespace f4m_14081c630 {
@@ -252,10 +253,6 @@ struct SmartPointer {
     T* object;
 };
 
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 void FUN_1416080d0(RefCounted* package, TESForm* form);
 
@@ -293,7 +290,7 @@ public:
 bool PackageBuilder::FUN_14081cf50(TESForm* form) {
     bool result = false;
     SmartPointer<RefCounted> package;
-    if ((form->formType != 0 || IsReady()) && Begin(&package)) {
+    if ((form->cFormType != 0 || IsReady()) && Begin(&package)) {
         Prepare(&package);
         FUN_1416080d0(package.object, form);
         Finish(&package);

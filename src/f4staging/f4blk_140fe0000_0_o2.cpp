@@ -634,14 +634,6 @@ void RefTracker::FUN_140fe0690(TESObjectREFR* candidate)
 
 // @f4 0x140fe06c0
 namespace f4m_140fe06c0 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 template <class T>
 class NiPointer

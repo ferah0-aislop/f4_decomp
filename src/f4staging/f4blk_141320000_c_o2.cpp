@@ -8,6 +8,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x14132c060
 namespace f4m_14132c060 {
@@ -24,10 +25,6 @@ extern "C" void FUN_141b41ca0(void* apString);    // BSFixedString ctor
 extern "C" void FUN_141b41e60(void* apString);    // BSFixedString dtor
 extern "C" void FUN_14270a8f0(void* apLogger, void const* apMessage, bool abError);
 
-class TESForm {
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-};
 
 
 struct InventoryTableEntry {

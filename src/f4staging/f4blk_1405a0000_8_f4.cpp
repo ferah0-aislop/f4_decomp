@@ -1,13 +1,14 @@
 // src/f4staging/f4blk_1405a0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x1405a8de0
 namespace f4m_1405a8de0 {
 class IDLE_ANIM_ROOT;
 class NiFormArray;
-class TESForm;
 class TESIdleForm;
 class TESIdleManager;
 extern class NiFormArray * FUN_1405aaf80(TESIdleManager const *self, class TESForm * apForm);
@@ -25,13 +26,6 @@ struct MemoryContextScope {
 };
 
 extern TESIdleManager* DAT_1458d0aa0;
-class TESForm {
-public:
-    char formBase[16];
-    unsigned formFlags;
-    char formIDAndType[12];
-    bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
-};
 class NiFormArray {
 public:
     char arrayStorage[20];

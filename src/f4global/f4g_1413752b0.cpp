@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 class BSFixedString
 {
@@ -15,14 +16,6 @@ public:
     void* pData;
 };
 
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int id);
-
-    unsigned char pad00[0x1a];
-    unsigned char cFormType;
-};
 
 class TESQuest;
 

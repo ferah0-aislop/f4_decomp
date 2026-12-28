@@ -861,13 +861,6 @@ enum ENUM_FORM_ID {
     kWEAP = 0x2b,
 };
 
-// A record of the game's data.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x12];
-    uint8_t formType;         // +1A
-};
 
 // An object that can be placed in the world.  src: PC_PDB_2019 (class name)
 class TESBoundObject : public TESForm {

@@ -627,15 +627,6 @@ bool Cmd_GetInfamy_Eval(ConditionCheckParams& params, void* param1, void* param2
 
 // @f4 0x1404d5f40
 namespace f4m_1404d5f40 {
-// The common head of every form.  src: modding community
-struct TESForm {
-    void* vtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // The subject of a condition check.
 struct ConditionSubject {
@@ -655,7 +646,7 @@ bool FUN_1404d5f40(ConditionSubject* params, TESForm* faction, void* unused, flo
     if (!faction) {
         TESForm* subject = params->subject;
         if (subject) {
-            TESForm* reference = subject->formType == 0x41 ? subject : nullptr;
+            TESForm* reference = subject->cFormType == 0x41 ? subject : nullptr;
             if (reference) {
                 faction = FUN_140d7ed10(reference);
             }

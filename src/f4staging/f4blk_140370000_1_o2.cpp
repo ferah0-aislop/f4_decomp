@@ -6,6 +6,7 @@
 #include <new>
 #include <string.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140371070
 namespace f4m_140371070 {
@@ -303,11 +304,6 @@ public:
     void AttachCombinedObjectArt();
 };
 
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-};
 
 class TES
 {

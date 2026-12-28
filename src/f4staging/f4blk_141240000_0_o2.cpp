@@ -926,11 +926,6 @@ namespace f4m_141240f30 {
 // src: reasoned name. Per-entry callback: for entries whose form has the wanted form type, computes a value through FUN_1412406a0 and
 // keeps the smallest one seen; always continues.
 
-struct TESForm
-{
-    char unk00[0x1a];
-    uint8_t formType;   // 1a
-};
 
 struct FormEntry
 {
@@ -964,7 +959,7 @@ struct FormTypeMinimumFunctor
 
 ForEachResult FormTypeMinimumFunctor::operator()(FormEntry& entry)
 {
-    if (entry.form->formType == *formType) {
+    if (entry.form->cFormType == *formType) {
         MinimumState* s = *state;
         float value = FUN_1412406a0(*s->evaluator, &entry, entry.value);
         float current = *s->minimum;

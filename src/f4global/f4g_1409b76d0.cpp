@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 class HandleManager;
 
@@ -41,19 +42,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members)
-class TESForm
-{
-public:
-    virtual ~TESForm();         // 00
-
-    void* sourceFiles;          // 08
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

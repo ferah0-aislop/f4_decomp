@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140da6180
 namespace f4m_140da6180 {
@@ -535,13 +536,6 @@ public:
     long lRefCount;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    char pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

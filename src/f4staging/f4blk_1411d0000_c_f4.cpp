@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1411dc340
 namespace f4m_1411dc340 {
@@ -132,16 +133,6 @@ class MovementControllerNPC : public MovementControllerAI {};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR
@@ -641,16 +632,6 @@ class MovementControllerNPC : public MovementControllerAI {};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR
@@ -882,9 +863,6 @@ public:
   }
 };
 
-struct TESForm {
-  char formData[0x20];
-};
 extern void FUN_140d09aa0(BGSSaveGameBuffer *, TESForm *, unsigned);
 struct HandleRef {
   virtual ~HandleRef();

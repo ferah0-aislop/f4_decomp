@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1409cc290
 namespace f4m_1409cc290 {
@@ -119,17 +120,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-// Only the members this function reads are placed.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unk008[0xc];
-    unsigned int iFormID;        // 0x14
-    unsigned short usFlags;      // 0x18
-    unsigned char cFormType;     // 0x1a
-};
 
 class TESBoundObject : public TESForm
 {
@@ -1244,16 +1234,6 @@ class BSPointerHandle : public Handle {};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 class NiPoint3
 {

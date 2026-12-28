@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include <emmintrin.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1404d6080
 namespace f4m_1404d6080 {
@@ -116,15 +117,6 @@ bool Cmd_IsSmallBump_Eval(ConditionCheckParams& params, void* param1, void* para
 namespace f4m_1404d64e0 {
 // Condition function: sets the result to 1.0 when the subject is an actor that passes a test.
 
-struct TESForm
-{
-    void* vtable;
-    void* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 struct ConditionCheckParams
 {
@@ -139,7 +131,7 @@ bool FUN_1404d64e0(ConditionCheckParams* params, void* param1, void* param2, flo
     TESForm* subject = params->subject;
     if (subject)
     {
-        TESForm* actor = subject->formType == 0x41 ? subject : 0;
+        TESForm* actor = subject->cFormType == 0x41 ? subject : 0;
         if (actor && FUN_140db8730(actor))
             *result = 1.0f;
     }
@@ -229,12 +221,6 @@ bool Cmd_IsAttacking_Eval(ConditionCheckParams& params, void* param1, void* para
 namespace f4m_1404d65e0 {
 class Actor;
 
-// Only the form type byte is needed here.
-class TESForm {
-public:
-    uint8_t pad[0x1a];
-    uint8_t formType;
-};
 
 // The subject the query is run on.
 struct QuerySubject {
@@ -249,7 +235,7 @@ bool FUN_1404d65e0(QuerySubject* subject, void* param1, void* param2, float* res
     *(uint32_t*)result = 0;
     TESForm* form = subject->form;
     if (form) {
-        Actor* actor = form->formType == 0x41 ? (Actor*)form : 0;
+        Actor* actor = form->cFormType == 0x41 ? (Actor*)form : 0;
         if (actor)
             *result = FUN_140e00bc0(actor) ? 1.0f : 0.0f;
     }
@@ -293,13 +279,6 @@ bool FUN_1404d6640(TaggedNodeList* a1, void* a2, void* a3, float* out) {
 
 // @f4 0x1404d6780
 namespace f4m_1404d6780 {
-struct TESForm {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 struct Actor : TESForm {
 };
@@ -308,7 +287,7 @@ struct Actor : TESForm {
 inline Actor* AsActor(TESForm* form) throw()
 {
     if (form) {
-        return form->formType == 0x41 ? static_cast<Actor*>(form) : 0;
+        return form->cFormType == 0x41 ? static_cast<Actor*>(form) : 0;
     }
     return 0;
 }

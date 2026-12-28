@@ -350,13 +350,6 @@ private:
     long refCountAndHandle;
 };
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 

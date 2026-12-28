@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <xmmintrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140336050
 namespace f4m_140336050 {
@@ -561,12 +562,6 @@ public:
     uint64_t unk08[3];
 };
 
-struct TESForm
-{
-    uint64_t unk00[2];
-    uint32_t unk10;
-    uint32_t formID;             // +0x14
-};
 
 struct BookTeaches
 {
@@ -687,7 +682,7 @@ bool TESObjectBOOK::FUN_140336220(TESFile* file)
                 teaches.flags = flags;
                 if (flags & 1) {
                     TESForm* form = FUN_14069b3a0((uint32_t)old.value);
-                    teaches.value = form ? form->formID : 0;
+                    teaches.value = form ? form->iFormID : 0;
                 } else if (flags & 4) {
                     teaches.value = old.value;
                 }

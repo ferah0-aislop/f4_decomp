@@ -148,7 +148,6 @@ void AIProcess::SetEquippedItem(Actor* apActor, const BGSObjectInstance& arItem,
 namespace f4m_140e2ca00 {
 class NiAVObject { public: char pad[0xa0]; NiPoint3 worldTranslate; };
 class BSISoundDescriptor { public: struct ExtraResolutionData; virtual ~BSISoundDescriptor(); };
-class TESForm { public: virtual ~TESForm(); char pad08[0x12]; unsigned char formType; };
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class TESAmmo;
 class TESBoundObject : public TESForm {};
@@ -360,7 +359,7 @@ public:
 // src: PC_PDB_2019 0x140e2ca00
 void AIProcess::NotifyItemEquipped(Actor* apActor, const EquippedItem& arEquippedItem)
 {
-    if (arEquippedItem.Item.pObject->formType == 0x2b) {
+    if (arEquippedItem.Item.pObject->cFormType == 0x2b) {
         SetCurrentAmmo(arEquippedItem.EquipIndex, static_cast<TESObjectWEAP*>(arEquippedItem.Item.pObject)->GetAmmo(arEquippedItem.Item.pInstanceData));
         float fDistance = apActor->Get3D() ? GetListenerDistance(apActor->Get3D()->worldTranslate) : 0.0f;
         if (static_cast<TESObjectWEAP*>(arEquippedItem.Item.pObject)->GetAttackSound(arEquippedItem.Item.pInstanceData)) {

@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1408a0170
 namespace f4m_1408a0170 {
@@ -155,7 +156,6 @@ class CombatObject;
 class CombatBehaviorTree;
 class TESCombatStyle;
 class TESObjectREFR;
-class TESForm;
 class BSFixedString;
 class HandleManager;
 
@@ -172,20 +172,6 @@ public:
     }
 };
 
-// src: modding community (form header layout)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    void* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-    unsigned int : 32;
-};
 
 template <class Event>
 class BSTEventSink

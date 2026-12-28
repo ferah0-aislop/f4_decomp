@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "TESForm.h"
 
 // @f4 0x140c0d000
 namespace f4m_140c0d000 {
@@ -423,12 +424,6 @@ uint32_t FUN_140c0d760(char* arg0)
 namespace f4m_140c0d7b0 {
 // src: PC_PDB_2019 0x140c0d7b0
 
-// The form whose ID keys the inventory data.
-class TESForm {
-public:
-    uint8_t unk00[0x14];
-    uint32_t formID;      // 0x14
-};
 
 class BGSInventoryItem {
 public:
@@ -482,7 +477,7 @@ class PipboyHashTable {
 public:
     __forceinline PipboyHashEntry* FindEntry(const BGSInventoryItem* apInventoryItem)
     {
-        uint32_t key = apInventoryItem->form->formID;
+        uint32_t key = apInventoryItem->form->iFormID;
         uint32_t crc;
         BSCRC32::GenerateCRC(crc, key, 0);
 

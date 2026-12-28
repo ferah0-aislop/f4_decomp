@@ -44,12 +44,6 @@ public:
     T* pPtr;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad08[0x18];
-};
 
 class BGSObjectInstance
 {
@@ -402,16 +396,6 @@ public:
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 template <class Event>
 class BSTEventSink
@@ -679,20 +663,6 @@ float CombatInventoryItemRanged::CalculateScore(CombatController* apCombatContro
 
 // @f4 0x14104ef00
 namespace f4m_14104ef00 {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // Form flag 0x20 marks a deleted form.
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {

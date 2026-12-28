@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140faa010
 namespace f4m_140faa010 {
@@ -225,13 +226,6 @@ void Explosion::Manager::Update(float afSecondsElapsed) {
 // @f4 0x140faa520
 namespace f4m_140faa520 {
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-
-	char pad08[0x20 - 0x8];
-};
 
 class BSHandleRefObject
 {

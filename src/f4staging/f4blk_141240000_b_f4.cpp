@@ -32,11 +32,6 @@ public:
   virtual void DeleteThis();
   long refCount;
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formFields[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char refFields[0xe0 - 0x30];

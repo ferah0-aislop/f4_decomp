@@ -91,13 +91,6 @@ bool Cmd_IsUnderWater_Eval(ConditionCheckParams& params, void* param1, void* par
 
 // @f4 0x1404da360
 namespace f4m_1404da360 {
-struct TESForm {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 // The part of an actor that runs its behavior.
 struct ActorProcess {
@@ -220,7 +213,7 @@ bool UseFastTurnInPlaceFunction(ConditionSubject* subject, void* param1, void* p
 {
     TESForm* reference = subject->reference;
     if (reference) {
-        Actor* actor = reference->formType == 0x41 ? static_cast<Actor*>(reference) : 0;
+        Actor* actor = reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : 0;
         if (actor) {
             *result = actor->process && actor->process->FUN_140e48e90() ? 1.0f : 0.0f;
             if (DAT_146a8c830) {

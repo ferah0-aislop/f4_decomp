@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x1402c0060
 namespace f4m_1402c0060 {
@@ -766,16 +767,6 @@ namespace f4m_1402c0fd0 {
 class TESFile;
 class TESQuest;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFile* GetFile(int32_t index);
-    static void AddCompileIndex(uint32_t& formID, TESFile* file);
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 TESForm* FUN_140152c90(uint32_t formID);                          // looks a form up by its form ID
 

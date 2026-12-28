@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141280000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x14128c6e0
@@ -64,7 +65,6 @@ class BSString {
   unsigned short sMaxLen;
 };
 
-class TESForm;
 
 class TESBoundObject {
  public:
@@ -102,15 +102,6 @@ class BGSMenuDisplayObject {
 extern char DAT_1438cc980[];
 extern unsigned DAT_1438cce00;
 
-class TESForm {
- public:
-  virtual ~TESForm();
-  void* SourceFiles;
-  unsigned iFormFlags;
-  unsigned iFormID;
-  unsigned short sInGameFormFlags;
-  unsigned char cFormType;
-};
 
 // Form subtype that carries a description and a linked bound object.
 class TESFormWithDescription : public TESForm {

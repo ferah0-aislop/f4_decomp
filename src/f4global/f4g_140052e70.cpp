@@ -1,17 +1,11 @@
 #include "f4_common.h"
+#include "TESForm.h"
 
 class BGSModelMaterialSwap;
 class TESFile;
-class TESForm;
 class BGSModelMaterialSwap {
 public:
     virtual void InitComponent(::TESForm * apOwner);
-};
-class TESForm {
-public:
-    static ::TESForm * GetFormByNumericID(unsigned int);
-    ::TESFile * GetFile(int);
-    static void AddCompileIndex(unsigned int &, ::TESFile *);
 };
 
 extern uint8_t DAT_1436cb140;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x14116e350
 namespace f4m_14116e350 {
@@ -148,16 +149,6 @@ namespace BSCRC32
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t DAT_1438cce04;
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject

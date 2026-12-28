@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14108e230
 namespace f4m_14108e230 {
@@ -224,12 +225,6 @@ void CombatState::UpdateThreatRatio()
 
 // @f4 0x14108e4d0
 namespace f4m_14108e4d0 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    unsigned char pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

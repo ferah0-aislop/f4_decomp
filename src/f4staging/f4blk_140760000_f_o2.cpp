@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140760000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x14076fd10
 namespace f4m_14076fd10 {
@@ -92,20 +94,6 @@ namespace BSContainer
     };
 }
 
-// src: modding community form layout
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-
-    bool IsDeleted() const { return (formFlags & (1u << 5)) != 0; }
-};
 
 // src: modding community child-cell interface
 class TESChildCell

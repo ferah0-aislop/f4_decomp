@@ -358,9 +358,6 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class TESForm:public BaseFormComponent {
-public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
-};
 class TESBoundObject:public TESForm {};
 class BGSTerminal:public TESBoundObject {};
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};

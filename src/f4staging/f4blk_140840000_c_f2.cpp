@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include "NiPoint3.h"
+#include "TESForm.h"
 
 // @f4 0x14084c070
 namespace f4m_14084c070 {
@@ -143,18 +144,6 @@ public:
                                 NiPointer<T>& arspOut) throw();
 };
 
-// src: modding community form layout
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    unsigned int uiFormFlags;
-    unsigned int uiFormID;
-    unsigned short usInGameFormFlags;
-    unsigned char ucFormType;
-};
 
 class TESBoundObject;
 class TESObjectCELL;

@@ -1,8 +1,8 @@
 // src: PC_PDB_2019 0x1402a6bf0
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
-class TESForm { public: uint8_t pad[0x20]; };
 class BGSLocalizedString { public: void SetString(const char* str); uint8_t pad[8]; };
 
 namespace BGSCharacterTint {

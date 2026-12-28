@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1400e6250
 namespace f4m_1400e6250 {
@@ -83,13 +84,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther) { this->uiHandle = arOther.uiHandle; }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char pad08[0x12];
-    uint8_t cFormType;         // 1a
-    char pad1b[0x5];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140346110
 namespace f4m_140346110 {
@@ -687,9 +688,6 @@ struct BaseFormComponent {
     void* vtable;
 };
 
-struct TESForm : BaseFormComponent {
-    void* sourceFiles;  // 0x08
-};
 
 BaseFormComponent* __fastcall FUN_140346970(TESForm* apForm, unsigned int auiType)
 {

@@ -625,12 +625,6 @@ namespace f4m_140384980 {
 
 class TESFile_140384980;
 
-class TESForm_140384980
-{
-public:
-    TESFile_140384980* GetFile(int aiIndex);
-    static void AddCompileIndex(uint32_t& auiFormID, TESFile_140384980* apFile);
-};
 
 class BGSLocationRefType_140384980;
 
@@ -1261,13 +1255,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-    uint8_t pad1B[0x5];
-};
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {

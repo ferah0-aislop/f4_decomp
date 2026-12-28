@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140a95020
 namespace f4m_140a95020 {
@@ -596,11 +597,6 @@ bool FUN_140a95380(Object* apArg1)
 namespace f4m_140a955a0 {
 class FormKey;
 
-// src: modding community (TESForm: form type byte at +0x1a)
-struct TESForm {
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 // src: reasoned name. A record that points at its form at +0xe0.
 struct FormRecord {
@@ -623,7 +619,7 @@ struct FormHolder {
 // src: reasoned name. Returns the form type of the held key's record's form.
 uint8_t FUN_140a955a0(const FormHolder* holder)
 {
-    return FUN_140a9e8b0(holder->key)->record->form->formType;
+    return FUN_140a9e8b0(holder->key)->record->form->cFormType;
 }
 }   // namespace f4m_140a955a0
 

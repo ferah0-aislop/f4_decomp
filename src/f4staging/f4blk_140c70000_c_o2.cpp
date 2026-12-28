@@ -10,6 +10,7 @@
 #include <new>
 #include <float.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140c7c0f0
 namespace f4m_140c7c0f0 {
@@ -110,14 +111,6 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
 class BSHandleRefObject
@@ -354,14 +347,6 @@ namespace f4m_140c7c390 {
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t DAT_1438cce04;
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject

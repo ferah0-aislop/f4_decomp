@@ -186,20 +186,6 @@ public:
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 };
 
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // src: f4decomp_symbols.json (TESForm::GetFormByNumericID)
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // A cell.  src: RTTI (TESObjectCELL); form type 0x3f
 class TESObjectCELL : public TESForm {
@@ -429,7 +415,7 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(const BGSActorCellEvent& aE
     BSAutoLock<BSReadWriteLock, Unknown140f01a80WritePolicy> guard(MyDataLock);
     if (aEvt.eType == BGSActorCellEvent::CELL_EVENT_TYPE_0) {
         TESForm* pForm = TESForm::GetFormByNumericID(aEvt.uiCellID);
-        TESObjectCELL* pCell = pForm->formType == 0x3f ? static_cast<TESObjectCELL*>(pForm) : nullptr;
+        TESObjectCELL* pCell = pForm->cFormType == 0x3f ? static_cast<TESObjectCELL*>(pForm) : nullptr;
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aEvt.hActor, spactor);
         if (pCell && spactor) {

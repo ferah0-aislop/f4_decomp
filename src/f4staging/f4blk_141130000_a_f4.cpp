@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14113a6e0
 namespace f4m_14113a6e0 {
@@ -30,17 +31,6 @@ struct TESFileContainer
     class TESFileArray* pFiles; // inferred from TESForm source-file access
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -383,12 +373,6 @@ public:
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x18];
-};
 
 class BGSWorldLocation
 {

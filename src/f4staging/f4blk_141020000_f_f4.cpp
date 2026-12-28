@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14102fc80
 namespace f4m_14102fc80 {
@@ -47,18 +48,6 @@ public:
     }
 };
 
-// Only the members this function needs. No virtual function of TESForm is called here.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;               // +08 name guessed
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 template <class Event>
 class BSTEventSink

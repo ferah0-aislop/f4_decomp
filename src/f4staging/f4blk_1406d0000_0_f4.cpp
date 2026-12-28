@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1406d0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1406d0110
 namespace f4m_1406d0110 {
@@ -203,15 +205,6 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  bool IsDisabled() const { return ((formFlags >> 11) & 1) != 0; }
-  void *sourceFiles;
-  uint32_t formFlags;
-  uint32_t formID;
-  char pad18[8];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 

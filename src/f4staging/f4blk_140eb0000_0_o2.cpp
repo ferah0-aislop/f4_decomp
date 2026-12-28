@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140eb02c0
 namespace f4m_140eb02c0 {
@@ -853,14 +854,6 @@ namespace f4m_140eb0a20 {
 extern SettingT<INIPrefSettingCollection> iDifficultySetting_G;
 extern SettingT<INISettingCollection> bStroud;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t formType;   // +0x1a
-    uint8_t pad1b[0x20 - 0x1b];
-};
 
 // A global variable form (GLOB).
 class TESGlobal : public TESForm {
@@ -933,7 +926,7 @@ void PlayerCharacter::UpdateHardcoreSettingsFormList() const {
     if (list) {
         float value = GetDifficultyLevel() == DIFFICULTY_SURVIVAL_HARDCORE ? 1.0f : 0.0f;
         for (TESForm* form : *list) {
-            if (form && form->formType == 0xb) {
+            if (form && form->cFormType == 0xb) {
                 static_cast<TESGlobal*>(form)->value = value;
             }
         }

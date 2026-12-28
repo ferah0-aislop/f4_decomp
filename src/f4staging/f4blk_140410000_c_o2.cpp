@@ -1110,12 +1110,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A form.  src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x14];
-    uint32_t formID;  // src: modding community (TESForm, +0x14)
-};
 
 // An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
 struct BGSInventoryItem {
@@ -1131,7 +1125,7 @@ struct BGSInventoryItem {
 struct FindFormIDFunctor {
     BSContainer::ForEachResult operator()(BGSInventoryItem& item)
     {
-        if (item.object->formID == formID) {
+        if (item.object->iFormID == formID) {
             found = true;
         } else if (!objectsOnly) {
             item.FUN_14041fb30(*this);
@@ -1566,12 +1560,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// A form.  src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x14];
-    uint32_t formID;  // src: modding community (TESForm, +0x14)
-};
 
 // A reference.  src: RTTI
 class TESObjectREFR {

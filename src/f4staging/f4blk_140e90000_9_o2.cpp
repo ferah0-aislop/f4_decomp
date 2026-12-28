@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiAVObject.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140e99470
 namespace f4m_140e99470 {
@@ -178,11 +179,6 @@ void PlayerCharacter::PassTime(int hours, bool allowAutoSave)
 
 // @f4 0x140e99940
 namespace f4m_140e99940 {
-struct TESForm
-{
-    char pad0[0x1a];
-    unsigned char cFormType;
-};
 
 struct BGSObjectInstance
 {

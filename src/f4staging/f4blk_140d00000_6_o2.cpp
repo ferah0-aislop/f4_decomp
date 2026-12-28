@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140d06080
 namespace f4m_140d06080 {
@@ -306,13 +307,6 @@ void FUN_140d06410_Object::FUN_140d06410(void* target, int32_t reference) const
 
 // @f4 0x140d06430
 namespace f4m_140d06430 {
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    unsigned char m_pad_0000[32];           // +0x00
-};
 
 class BGSLoadFormData
 {

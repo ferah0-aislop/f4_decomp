@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14115e800
 namespace f4m_14115e800 {
@@ -693,12 +694,6 @@ CombatBehaviorContextMagic::CombatBehaviorContextMagic(CombatInventoryItem* apEq
 
 // @f4 0x14115ec60
 namespace f4m_14115ec60 {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    char pad08[0x20 - 0x08];
-};
 
 class BSHandleRefObject {
 public:

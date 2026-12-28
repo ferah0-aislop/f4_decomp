@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140393110
 namespace f4m_140393110 {
@@ -653,11 +654,6 @@ bool FUN_1403938a0(ManagedObject* const& object)
 namespace f4m_140393910 {
 // src: reasoned name unknown; kept as the placeholder.
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t unk08[0x20 - 0x08];
-};
 
 class BSHandleRefObject {
 public:

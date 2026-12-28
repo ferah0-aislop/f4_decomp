@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140f97cc0
 namespace f4m_140f97cc0 {
@@ -149,17 +150,6 @@ public:
     virtual ~IKeywordFormBase();
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned int GetFormID() const { return formID; }
-
-    uint8_t unknown008[0xc];
-    unsigned int formID;
-    uint8_t unknown018[0x8];
-};
 
 class TESRace : public TESForm
 {

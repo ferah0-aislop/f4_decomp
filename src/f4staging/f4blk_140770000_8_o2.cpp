@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140778020
 namespace f4m_140778020 {
@@ -293,13 +294,6 @@ namespace f4m_140778300 {
 extern unsigned int DAT_1438cce04;
 extern void* DAT_1458cd038;
 
-struct TESForm
-{
-    unsigned char pad00[0x1a];
-    unsigned char formType;
-    unsigned char pad1b[0x0d];
-    unsigned int flags28;
-};
 
 struct TESObjectREFR;
 struct SmartPtr
@@ -358,7 +352,7 @@ bool FUN_140778300(PathingDoor* self, float& arfOutHeading)
         TESForm* form = FUN_14076c940(DAT_1458cd038, self->DoorID);
         TESObjectREFR* candidate = object;
         if (form != nullptr)
-            candidate = form->formType == 0x40 ? reinterpret_cast<TESObjectREFR*>(form) : nullptr;
+            candidate = form->cFormType == 0x40 ? reinterpret_cast<TESObjectREFR*>(form) : nullptr;
 
         unsigned int bits;
         if (candidate != nullptr && (candidate->handleRef.refCount & 0x3ff) == 0)
@@ -761,13 +755,6 @@ public:
     long m_uiRefCount;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t unk08[0x1a - 0x08];
-    uint8_t formType;
-    uint8_t unk1b[0x20 - 0x1b];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
@@ -834,7 +821,7 @@ BSPointerHandle<TESObjectREFR> PathingDoor::QDoor() const
         TESForm* pForm = DAT_1458cd038->GetFormByNumericID(DoorID);
         TESObjectREFR* pDoor = 0;
         if (pForm)
-            pDoor = pForm->formType == 0x40 ? static_cast<TESObjectREFR*>(pForm) : 0;
+            pDoor = pForm->cFormType == 0x40 ? static_cast<TESObjectREFR*>(pForm) : 0;
         hDoor = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(pDoor);
     }
     return hDoor;

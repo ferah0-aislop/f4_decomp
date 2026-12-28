@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x141028eb0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -86,17 +87,6 @@ extern float DAT_145ac7a08;          // the current AI time
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles; // 0x08
-    unsigned int iFormFlags;   // 0x10
-    unsigned int iFormID;      // 0x14
-    unsigned short sInGameFormFlags; // 0x18
-    unsigned char cFormType;   // 0x1A
-};
 
 class NiRefObject
 {

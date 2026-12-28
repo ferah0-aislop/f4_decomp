@@ -425,10 +425,7 @@ bool FUN_140009e80(void** handle)
 namespace f4m_140009eb0 {
 // RTTI type descriptors present in the executable; stand-in class shapes only
 // need to be polymorphic for the dynamic_cast.  src: RTTI (type descriptors)
-class TESForm {
-public:
-    virtual void v00();
-};
+
 
 // Stand-in owner of FUN_140009eb0.  src: reasoned (staging file, no RTTI for it yet)
 class ResolveHelper {

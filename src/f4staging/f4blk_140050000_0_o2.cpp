@@ -953,19 +953,6 @@ public:
     void* pFileA;  // meaning guessed: list of source files
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(unsigned int& aruiFormID, TESFile* apFile);
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BGSKeyword : public TESForm
 {

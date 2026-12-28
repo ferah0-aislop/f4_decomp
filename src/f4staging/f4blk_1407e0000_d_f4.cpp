@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1407ed030
 namespace f4m_1407ed030 {
@@ -99,19 +100,6 @@ struct FormMethods {
   const char *(*GetFormEditorID)(const void *);
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned int formFlags;
-  unsigned int formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-  const char *GetFormEditorID() const {
-    return (*reinterpret_cast<const FormMethods *const *>(this))
-        ->GetFormEditorID(this);
-  }
-};
 class BGSKeyword : public TESForm {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 

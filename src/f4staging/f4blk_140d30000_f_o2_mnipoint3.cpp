@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140d3f5c0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -25,17 +26,6 @@ class GridCellArray;
 // src: PC_PDB_2019
 
 
-// src: modding community
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFile** sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // src: PC_PDB_2019
 class TESFullName {

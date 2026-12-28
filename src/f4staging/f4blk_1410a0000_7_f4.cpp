@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1410a7ae0
 namespace f4m_1410a7ae0 {
@@ -228,11 +229,6 @@ struct ThreatPtr {
     }
 };
 
-struct TESForm {
-    uint64_t m00[2];
-    uint32_t m10;
-    uint32_t formID14;
-};
 
 struct ThreatMap {
     uint8_t m00[0x20];
@@ -255,7 +251,7 @@ struct CombatThreatMap {
 void fn_1410a7d50(CombatThreatMap* self, TESForm* apForm) {
     BSAutoWriteLock guard(&self->Lock);
     ThreatPtr spthreat;
-    if (self->map10.Remove(apForm->formID14, spthreat)) {
+    if (self->map10.Remove(apForm->iFormID, spthreat)) {
         spthreat.ptr->val10 = 0;
     }
 }

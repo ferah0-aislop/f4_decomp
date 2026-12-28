@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1412613d0
 namespace f4m_1412613d0 {
@@ -111,17 +112,6 @@ class Unknown141261e70Value;
 // The value a new console script starts with.
 extern Unknown141261e70Value* DAT_145adb408;
 
-// The base of every form.  src: PC_PDB_2019 TESForm
-class TESForm {
-public:
-    void SetTemporary();
-
-    void* vtable;
-    void* unk08;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    void* unk18;
-};
 
 // A compiled script.  src: PC_PDB_2019 Script
 class Script : public TESForm {

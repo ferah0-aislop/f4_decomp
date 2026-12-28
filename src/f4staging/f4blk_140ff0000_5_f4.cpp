@@ -3,11 +3,11 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140ff51d0
 namespace f4m_140ff51d0 {
 class BGSSaveGameBuffer;
-class TESForm;
 extern void FUN_140d0a110(BGSSaveGameBuffer *self, unsigned auiMinSize);
 extern void FUN_140d09aa0(BGSSaveGameBuffer *self, const TESForm *apForm,
                           unsigned aiUnusedMetaDataArg);
@@ -60,15 +60,6 @@ struct BSHandleRefObject {
       DeleteThis();
   }
   long uiRefCount;
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *pSourceFiles;
-  unsigned uiFormFlags;
-  unsigned uiFormID;
-  char formData[8];
-  unsigned GetFormID() const { return uiFormID; }
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 

@@ -1,27 +1,17 @@
 // src/f4staging/f4blk_140130000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140139080
 namespace f4m_140139080 {
-// Base of the game's forms; the type code is at 0x1A.
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint32_t GetFormType() const { return formType; }
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 // The part that forms of type 0x1D and 0x2B have in common and that instance data is set up from.
 class SharedFormPart {
@@ -188,7 +178,7 @@ public:
 void AttachmentOwner::FUN_140139080(const FormReference& reference, TESForm* source)
 {
     TESForm* form = reference.form;
-    TESForm* attached = form && form->formType == 0x66 ? form : 0;
+    TESForm* attached = form && form->cFormType == 0x66 ? form : 0;
     AttachedData* data = GetData();
     if (attached && !data) {
         CreateData();

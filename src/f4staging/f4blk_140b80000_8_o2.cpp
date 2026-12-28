@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "TESForm.h"
 
 // @f4 0x140b88100
 namespace f4m_140b88100 {
@@ -196,13 +197,6 @@ BSTEventSource_140b88680* GetEventSource_140b88680()
 
 // @f4 0x140b88aa0
 namespace f4m_140b88aa0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formData[0x18];
-};
 
 class TESWorldSpace : public TESForm {
 public:

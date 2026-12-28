@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140661300
 namespace f4m_140661300 {
@@ -161,14 +162,6 @@ public:
     ActorValueInfo* pUnknown020;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
 class BSHandleRefObject {
 public:

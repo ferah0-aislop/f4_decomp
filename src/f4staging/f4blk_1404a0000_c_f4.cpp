@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1404ac380
 namespace f4m_1404ac380 {
@@ -385,13 +386,6 @@ public:
     void QueueTextureSet(IO_TASK_PRIORITY aePriority, QueuedFile* apQueuedFile, bool abNow) const;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    char pad08[0x20 - 0x08];
-};
 
 class BGSImpactData : public TESForm, public TESModel
 {

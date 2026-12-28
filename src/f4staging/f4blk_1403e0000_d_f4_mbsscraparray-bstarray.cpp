@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "TESForm.h"
 
 // @f4 0x1403edf30
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -57,17 +58,6 @@ public:
     BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
 
-// shared/formcomponents/tesform.h:263 (flag-only copy of TESForm.h, fields up to the last one used)
-class TESForm : public BaseFormComponent {
-public:
-    void SetInGameFormFlags(unsigned short ausFlags, bool abSet);   // src: PC_PDB_2019 (map 0x1401547a0)
-
-    TESFileContainer SourceFiles;   // 0x8
-    unsigned int iFormFlags;   // 0x10
-    unsigned int iFormID;   // 0x14
-    unsigned short sInGameFormFlags;   // 0x18
-    unsigned char cFormType;   // 0x1a
-};
 
 // src: PC_PDB_2019 BGSKeyword (TESForm base)
 class BGSKeyword : public TESForm {

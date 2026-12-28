@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14118c030
 namespace f4m_14118c030 {
@@ -65,16 +66,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -697,15 +688,6 @@ public:
     float fTargetTime;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

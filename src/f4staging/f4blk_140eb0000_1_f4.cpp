@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140eb18d0
 namespace f4m_140eb18d0 {
@@ -303,14 +304,6 @@ public:
 };
 BSExtraData* GetFollowerExtraData(const ExtraDataList* apList) throw();
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned flags;
-    unsigned formID;
-    char formState[8];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char referenceData[0xd0];

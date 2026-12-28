@@ -528,10 +528,6 @@ bool CanPayCrimeGold(TESObjectREFR** subject, void* param1, void* param2, Condit
 
 // @f4 0x1404d4940
 namespace f4m_1404d4940 {
-struct TESForm {
-    char header[0x1a];
-    uint8_t formType;
-};
 
 struct ConditionTarget1404d4940 {
     TESForm* subject;
@@ -862,7 +858,7 @@ bool GetCrimeGoldViolent(ConditionTarget1404d4940* target, TESForm* factionArg, 
     *result = 0;
     if (target->subject) {
         TESForm* form = target->subject;
-        TESForm* actor = form->formType == 0x41 ? form : 0;
+        TESForm* actor = form->cFormType == 0x41 ? form : 0;
         TESForm* faction = 0;
         if (factionArg) {
             faction = factionArg;

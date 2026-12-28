@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1405c6040
 namespace f4m_1405c6040 {
@@ -1184,14 +1185,6 @@ public:
     iterator end() { return iterator(size == 0 ? nullptr : static_cast<T*>(data) + size); }
 };
 
-struct TESForm {
-    uint64_t vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-    uint8_t pad1B[5];
-};
 
 struct TESActorBaseData {
     virtual void vfunc00();
@@ -1225,7 +1218,7 @@ public:
 void TESDataHandler::ResetNPCTemplateForms(int32_t formType, TESForm** target) {
     for (TESForm* form : formArrays[formType]) {
         if (form) {
-            TESNPC* npc = (form->formType == 0x2d) ? static_cast<TESNPC*>(form) : nullptr;
+            TESNPC* npc = (form->cFormType == 0x2d) ? static_cast<TESNPC*>(form) : nullptr;
             for (uint32_t i = 0; i < 13; ++i) {
                 if (FUN_140148890(&npc->actorBaseData, i) == *target) {
                     FUN_140148800(&npc->actorBaseData, false);

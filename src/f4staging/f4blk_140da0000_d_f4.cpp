@@ -9,16 +9,10 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140dad140
 namespace f4m_140dad140 {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    char formFields[0x18];
-};
 
 class TESObjectREFR : public TESForm {
 protected:
@@ -698,13 +692,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent {
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class NiRefObject {
 public:

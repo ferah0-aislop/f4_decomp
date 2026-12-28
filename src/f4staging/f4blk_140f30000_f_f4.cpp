@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "NiObject.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140f3f1a0
 namespace f4m_140f3f1a0 {
@@ -120,14 +121,6 @@ public:
     NiTransform m_kWorld;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

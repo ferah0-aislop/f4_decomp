@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140150000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x1401599b0
@@ -59,16 +60,6 @@ public:
     virtual void CopyComponent(BaseFormComponent* apComponent, class TESForm* apForm);
 };
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm : public BaseFormComponent
-{
-public:
-    void* SourceFiles;                  // 08
-    unsigned int iFormFlags;            // 10
-    unsigned int iFormID;               // 14
-    unsigned short sInGameFormFlags;    // 18
-    unsigned char cFormType;            // 1A
-};
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<const TESForm*, BGSLocalizedString>)
 struct FormNameMapEntry

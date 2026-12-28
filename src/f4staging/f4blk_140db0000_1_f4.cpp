@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140db1a00
 namespace f4m_140db1a00 {
@@ -702,15 +703,6 @@ public:
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;      // +08
-    unsigned int iFormFlags;           // +10
-    unsigned int iFormID;              // +14
-    unsigned short sInGameFormFlags;   // +18
-    unsigned char cFormType;           // +1A
-};
 
 class IAnimationGraphManagerHolder
 {

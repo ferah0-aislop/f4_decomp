@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x141042080
 namespace f4m_141042080 {
@@ -23,11 +24,6 @@ public:
 };
 
 class HandleManager;
-class TESForm {
-public:
-    virtual ~TESForm() throw();
-    char formData[0x18];
-};
 
 class BSHandleRefObject {
 public:

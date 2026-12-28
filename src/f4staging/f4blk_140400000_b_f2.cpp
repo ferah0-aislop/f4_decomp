@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "TESForm.h"
 
 // @f4 0x14040bd70
 namespace f4m_14040bd70 {
@@ -46,28 +47,6 @@ extern float DAT_1459d7014;   // 2 pi
 
 class Actor;
 
-// src: RTTI / CommonLibF4 (TESForm vtable: slot 13 AddChange)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual bool AddChange(uint32_t auiChangeFlags);
-
-    char unk08[0x1a - 0x08];
-    uint8_t formType;   // 1a
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -92,7 +71,7 @@ void TESObjectREFR::SetAngleOnReference(const NiPoint3& arPoint)
     {
         EnsureStartingPosition();
         data.angle = arPoint;
-        Actor* pActor = formType == kACHR ? reinterpret_cast<Actor*>(this) : 0;
+        Actor* pActor = cFormType == kACHR ? reinterpret_cast<Actor*>(this) : 0;
         if (pActor)
         {
             float fZ = fmodf(data.angle.z, DAT_1459d7014);

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string>
+#include "TESForm.h"
 
 // @f4 0x1412be010
 namespace f4m_1412be010 {
@@ -211,18 +212,6 @@ void Object_1412be2b0::FUN_1412be2b0()
 
 // @f4 0x1412be320
 namespace f4m_1412be320 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t unk18;
-    uint8_t formType;
-    uint8_t unk1B;
-};
 
 class BGSSoundDescriptor
 {
@@ -303,7 +292,7 @@ void FUN_1412be320(const char* name)
     else
     {
         TESForm* form = FUN_140152eb0(name);
-        if (form && form->formType == 0x71)
+        if (form && form->cFormType == 0x71)
         {
             MusicRequest request = { static_cast<BGSMusicTypeForm*>(form), 0, "" };
             FUN_142486d40(&request);

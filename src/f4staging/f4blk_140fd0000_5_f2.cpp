@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140fd53b0
 namespace f4m_140fd53b0 {
@@ -220,14 +221,6 @@ public:
   __m128 entry[3];
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[12];
-  unsigned formID;
-  char formFlags[2];
-  unsigned char cFormType;
-};
 struct TESModelMethods {
   void *lifetime[7];
   const char *(*GetModel)(const void *);
@@ -519,9 +512,9 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
   if (apCollidee) {
     unsigned int uisourceID = 0;
     if (WeaponSource.pObject)
-      uisourceID = WeaponSource.pObject->formID;
+      uisourceID = WeaponSource.pObject->iFormID;
     else if (pSpell)
-      uisourceID = pSpell->formID;
+      uisourceID = pSpell->iFormID;
     ActorCause *pcause = GetActorCause();
     BSPointerHandle<Actor> hactorCause =
         pcause ? pcause->GetActor() : BSPointerHandle<Actor>();
@@ -534,7 +527,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hrefrCause, sprefrCause);
     BSPointerHandleSmartPointer<TESObjectREFR> sptarget(apCollidee->GetHandle());
     FUN_140436070(sptarget, sprefrCause, uisourceID,
-                  pObjectReference->formID,
+                  pObjectReference->iFormID,
                   pmaterial ? pmaterial->GetName() : FUN_140158810());
   }
 

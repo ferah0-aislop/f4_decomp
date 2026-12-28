@@ -3,11 +3,13 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSTARRAY_ITERATORS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140e8a690
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -37,20 +39,6 @@ enum ENUM_FORM_ID
     WEAP_ID = 0x2B
 };
 
-// src: PDB 1.10.155 (the virtual destructor, the form type member and GetFormType; the size, 0x20); a private stand-in
-// until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
-
-private:
-    uint8_t unknown008[0x12];
-    unsigned char cFormType;
-    uint8_t unknown01b[0x5];
-};
 
 class Actor;
 class TESObjectWEAP;

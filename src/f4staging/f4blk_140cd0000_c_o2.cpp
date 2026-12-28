@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "TESForm.h"
 
 // @f4 0x140cdc660
 namespace f4m_140cdc660 {
@@ -660,7 +661,6 @@ bool Owner_140cdce40::FUN_140cdce40(Target_140cdce40* obj, bool force)
 
 // @f4 0x140cdcee0
 namespace f4m_140cdcee0 {
-class TESForm { public: char pad[0x14]; uint32_t iFormID; };
 class BGSChangeFlags { public: int iFlags; };
 class BGSSaveLoadChangesMap { public: void AddChangeFlags(uint32_t aiFormID, BGSChangeFlags aChanges); };
 class BGSSaveLoadGame {
@@ -686,12 +686,6 @@ struct BGSChangeFlags {
     uint32_t flags;
 };
 
-// The game's form records.  src: modding community (Buffout 4 PDB)
-class TESForm {
-public:
-    uint8_t pad00[0x14];
-    uint32_t formID;  // src: modding community
-};
 
 // The change records of a save.  src: modding community (Buffout 4 PDB)
 class BGSSaveLoadChangesMap {
@@ -712,7 +706,7 @@ public:
 // Whether the form has any of these changes recorded.  src: modding community (Buffout 4 PDB)
 bool BGSSaveLoadGame::GetChange(TESForm* form, BGSChangeFlags flags)
 {
-    return changesMap->FUN_140cd8290(form->formID, flags);
+    return changesMap->FUN_140cd8290(form->iFormID, flags);
 }
 }   // namespace f4m_140cdcf40
 

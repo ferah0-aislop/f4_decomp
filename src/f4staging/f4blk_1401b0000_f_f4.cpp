@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1401bfa40
 namespace f4m_1401bfa40 {
@@ -93,7 +94,6 @@ class BGSObjectInstanceExtra;
 class FindEquippedExtraDataFunctor;
 class QueuedFile;
 class TESBipedModelForm;
-class TESForm;
 class TESModel;
 class TESObjectARMA;
 class TESObjectREFR;
@@ -112,11 +112,6 @@ extern int FUN_1401c66a0(BGSInventoryItem const *self,
                          class FindEquippedExtraDataFunctor &arFunctor);
 extern unsigned int FUN_14003ba30(BGSObjectInstanceExtra const *self,
                                   struct QueueData const &arData);
-class TESForm {
-public:
-  char formData[0x1a];
-  unsigned char formType;
-};
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
@@ -262,13 +257,13 @@ void BipedAnim::QueueBipedParts(IO_TASK_PRIORITY aePriority,
     BIPOBJECT &slot = object[i];
     TESModel *modelPart = slot.part;
     if (!modelPart || !slot.parent.object ||
-        slot.parent.object->formType == 105 ||
+        slot.parent.object->cFormType == 105 ||
         modelPart == reinterpret_cast<TESModel *>(-1LL))
       continue;
     bool face = (modelPart->flags & 1) != 0;
     FUN_140160c40(modelPart, &queuedtex, loadLevel);
     BSModelDB::DBTraits::ArgsType args(3, 0, false, face, true, true,
-                                       slot.parent.object->formType == 43,
+                                       slot.parent.object->cFormType == 43,
                                        true);
     queued->AddRequest(slot.part, args);
     Actor *actor =
@@ -313,16 +308,6 @@ public:
 
 class NiNode;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint16_t unk1A;
-    uint32_t unk1C;
-};
 
 class BSHandleRefObject
 {
@@ -553,38 +538,6 @@ public:
     T* pObject;                 // 00
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members; 4a virtual functions, none of them used here)
-class TESForm
-{
-public:
-    virtual ~TESForm();         // 00
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
-    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
-    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
-    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
-    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
-    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
-    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
-    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
-    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
-    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
-    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Virtual40();
-    virtual void Virtual41(); virtual void Virtual42(); virtual void Virtual43(); virtual void Virtual44();
-    virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
-    virtual void Virtual49();
-
-    void* sourceFiles;          // 08  container of the files that define or change the form
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 // src: PC_PDB_2019 (TESBoundObject; 0x68 bytes)
 class TESBoundObject : public TESForm
@@ -840,7 +793,7 @@ public:
 void BipedAnim::SetBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex)
 {
     // Only a weapon with an animation type is shown on the biped.
-    if (arWeapon.pObject && arWeapon.pObject->formType == 0x2b &&
+    if (arWeapon.pObject && arWeapon.pObject->cFormType == 0x2b &&
         static_cast<TESObjectWEAP*>(arWeapon.pObject)->animationType > -1) {
         // Find the actor that owns this biped.
         // Q14: the looked-up pointer is copied into a second holder that owns the release; a single holder with a

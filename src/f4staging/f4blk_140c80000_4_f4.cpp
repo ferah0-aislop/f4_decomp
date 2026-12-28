@@ -256,13 +256,6 @@ public:
     virtual float GetPermanentActorValue(const ActorValueInfo& value) const;
 };
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
 
 struct ReferenceInterfaces {
     virtual ~ReferenceInterfaces();

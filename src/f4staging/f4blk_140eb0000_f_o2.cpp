@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x140ebf3f0
 namespace f4m_140ebf3f0 {
@@ -203,13 +204,6 @@ public:
     virtual ~BaseFormComponent();
 };
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 class BSHandleRefObject : public NiRefObject {};
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent {

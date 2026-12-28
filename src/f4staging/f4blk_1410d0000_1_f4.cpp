@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1410d1ed0
 namespace f4m_1410d1ed0 {
@@ -14,15 +15,6 @@ public:
     if (!(_InterlockedDecrement(&refCount) & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
 };
 class BGSWorldLocation;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

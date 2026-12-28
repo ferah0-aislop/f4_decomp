@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140822510
 namespace f4m_140822510 {
@@ -44,14 +45,6 @@ class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; }; // member name inferred
 
-class TESForm : public BaseFormComponent
-{
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class NiRefObject
 {

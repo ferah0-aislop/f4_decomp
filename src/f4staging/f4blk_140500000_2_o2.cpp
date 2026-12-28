@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140500000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x140502090
@@ -10,27 +11,6 @@ class Script;
 class ScriptLocals;
 class Actor;
 
-// stand-in: TESForm (virtuals up to AddChange)
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
-    virtual void vf40();
-    virtual void vf48();
-    virtual void vf50();
-    virtual void vf58();
-    virtual void vf60();
-    virtual void AddChange(uint32_t changeFlags);   // 68
-
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
-};
 
 // stand-in: TESFullName
 class TESFullName {
@@ -107,7 +87,7 @@ bool Cmd_SetActorFullName_Execute(const SCRIPT_PARAMETER* paramInfo, const char*
                 return true;
             }
             TESForm* base = thisObj->m_baseObject;
-            if (base->m_formType == 0x1c) {
+            if (base->cFormType == 0x1c) {
                 ((BGSTalkingActivator*)base)->FUN_140052af0(message->GetFullName());
                 base->AddChange(4);
             }

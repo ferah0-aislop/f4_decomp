@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSSimpleList.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140f04000
 namespace f4m_140f04000 {
@@ -25,16 +26,6 @@ public:
     if (!(remaining & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  unsigned short formInfo;
-  unsigned char formType;
-  char formState[5];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -152,7 +143,7 @@ public:
     RefHandle GetCurrentPackageTarget();
 };
 inline Actor *TESObjectREFR::AsActor() {
-    return formType == 0x41 ? static_cast<Actor *>(this) : 0;
+    return cFormType == 0x41 ? static_cast<Actor *>(this) : 0;
 }
 class ProcessLists {
 public:
@@ -181,7 +172,7 @@ void ProcessLists::UpdateFollowerTempList() {
         if (!spactor.ptr)
             continue;
         Actor *actor = spactor.ptr->AsActor();
-        if (!actor || IsBitSet(actor->actorFlags, 9) || IsBitSet(actor->flags, 21) ||
+        if (!actor || IsBitSet(actor->actorFlags, 9) || IsBitSet(actor->iFormFlags, 21) ||
             !IsBitSet(actor->actorFlags, 1) || !actor->currentProcess ||
             !FUN_140e2a710(actor->currentProcess))
             continue;
@@ -212,14 +203,6 @@ public:
     if (!(remaining & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
 };
 template <class T> class NiPointer {
 public:
@@ -670,15 +653,6 @@ class TESFileContainer
 {
 public:
     TESFile** pFiles;  // name is a guess
-};
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR

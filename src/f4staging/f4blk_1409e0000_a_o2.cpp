@@ -38,19 +38,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& result, unsigned int data, unsigned int seed);
 }
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int formID);
-
-    void* vtable;                // 00
-    void* sourceFiles;           // 08
-    unsigned int formFlags;      // 10
-    unsigned int formID;         // 14
-    unsigned short inGameFormFlags;  // 18
-    unsigned char formType;      // 1a
-};
 
 class TESRace;
 class TESBoundObject;
@@ -185,9 +172,9 @@ void ChangeRace(Actor& arRobot)
         TESForm* pRobot = ((TESForm**)pData->robots.data)[pData->selected];
         if (pRobot) {
             unsigned int raceID;
-            if (DAT_143759a30.GetAt(pRobot->formID, raceID)) {
+            if (DAT_143759a30.GetAt(pRobot->iFormID, raceID)) {
                 TESForm* pRace = TESForm::GetFormByNumericID(raceID);
-                if (pRace && pRace->formType == 0x11) {
+                if (pRace && pRace->cFormType == 0x11) {
                     arRobot.DispelPermanentMagic(true, true, true, true, true);
                     arRobot.UpdateMagic(0.0f);
                     arRobot.SwitchRace((TESRace*)pRace, false, false);
@@ -796,15 +783,6 @@ typedef BSTScatterTableBase<BSTScatterTableTraits<uint32_t, uint32_t, BSTScatter
 
 extern FormIDMap DAT_143759a38;
 
-class TESForm {
-public:
-    const void* const* vtable; // +0x00
-    void* sourceFiles;         // +0x08
-    uint32_t formFlags;        // +0x10
-    uint32_t formID;           // +0x14
-    uint16_t inGameFormFlags;  // +0x18
-    uint8_t formType;          // +0x1A
-};
 
 // Visitor over the mod forms: records each object mod (form type 0x90) in the map with the captured value.
 struct RecordModFormVisitor {
@@ -815,8 +793,8 @@ struct RecordModFormVisitor {
 
 int RecordModFormVisitor::FUN_1409eaff0(TESForm* apModForm) const
 {
-    if (apModForm && apModForm->formType == 0x90) {
-        uint32_t formID = apModForm->formID;
+    if (apModForm && apModForm->cFormType == 0x90) {
+        uint32_t formID = apModForm->iFormID;
         DAT_143759a38.Insert(formID, value);
     }
     return 1;

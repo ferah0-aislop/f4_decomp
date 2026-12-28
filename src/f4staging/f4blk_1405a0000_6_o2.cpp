@@ -405,31 +405,6 @@ enum FormType
     FORM_TYPE_FACTION = 0x0E
 };
 
-// src: PC_PDB_2019 (TESForm, reduced; vtable slot 13 = AddChange)
-class TESForm
-{
-public:
-    virtual void VirtualSlot00();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void AddChange(uint32_t auiChangeFlags);   // 13
-
-    void* SourceFiles;               // 08
-    unsigned int iFormFlags;         // 10
-    unsigned int iFormID;            // 14
-    unsigned short sInGameFormFlags; // 18
-    unsigned char cFormType;         // 1a
-};
 
 // src: PC_PDB_2019 (FIGHT_REACTION)
 enum FIGHT_REACTION

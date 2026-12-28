@@ -316,14 +316,6 @@ public:
     void SetNoSim(bool abNoSim);
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    char formState[8];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -537,16 +529,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };

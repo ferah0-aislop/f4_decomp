@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140f57660
 namespace f4m_140f57660 {
@@ -22,12 +23,6 @@ public:
 };
 class Actor;
 class ExtraDataList;
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formState[0x12];
-  unsigned char cFormType;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char referenceData[0xd0];

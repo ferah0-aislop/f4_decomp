@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140847ef0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -39,18 +40,6 @@ public:
     }
 };
 
-// Only the members this function needs.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* SourceFiles;                // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 class Actor : public TESForm, public BSHandleRefObject
 {

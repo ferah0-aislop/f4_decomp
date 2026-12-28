@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1402fd4c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -30,7 +31,6 @@ public:
     unsigned char pad_000c[0x4];
 };
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
-class TESForm : public BaseFormComponent { public: uint8_t formFields[0x18]; };
 class TESBoundObject;
 class TESObjectCELL;
 struct LOADED_REF_DATA;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140d91080
 namespace f4m_140d91080 {
@@ -223,11 +224,6 @@ struct Actor
 	unsigned int uiFlags; // 0x43c
 };
 
-struct TESForm
-{
-	char pad0[0x1a];
-	unsigned char cFormType; // 0x1a
-};
 
 struct TrespassPackage
 {

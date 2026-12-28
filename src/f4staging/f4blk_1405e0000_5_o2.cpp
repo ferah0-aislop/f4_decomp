@@ -69,12 +69,6 @@ uint32_t FUN_1405e5060(uint32_t** resultPtr, ItemContainer* container) {
 
 // @f4 0x1405e50e0
 namespace f4m_1405e50e0 {
-class TESForm
-{
-public:
-    uint8_t pad[0x10];
-    uint32_t iFormFlags;   // 0x10
-};
 
 class BGSSaveLoadGame
 {

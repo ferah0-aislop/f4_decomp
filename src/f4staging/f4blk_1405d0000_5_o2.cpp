@@ -584,19 +584,6 @@ public:
 
 class BGSQuestInstanceText;
 
-// src: modding community
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    struct SourceFileList;
-    SourceFileList* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 // src: modding community
 class BGSStoryManagerTreeForm : public TESForm {

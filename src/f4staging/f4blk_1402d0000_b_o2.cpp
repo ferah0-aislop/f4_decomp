@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1402db150
 namespace f4m_1402db150 {
@@ -529,12 +530,6 @@ int FUN_1402dbbf0(Owner_1402dbbf0* owner, TESForm* keyword)
 namespace f4m_1402dbd20 {
 class TESFile;
 class BGSSoundDescriptorForm;
-class TESForm
-{
-public:
-    TESFile* GetFile(int);
-    static void AddCompileIndex(unsigned int&, TESFile*);
-};
 
 namespace BGSAudio
 {

@@ -9,6 +9,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "TESFileContainer.h"
 #include <math.h>
+#include "TESForm.h"
 
 class BSBinarySerializer;
 class BGSKeyword;
@@ -28,19 +29,6 @@ namespace BSContainer
     };
 }
 
-// Private stand-in: TESForm.h does not yet declare static GetFormByNumericID.
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual ~TESForm();
-    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
-
-    TESFileContainer SourceFiles;     // 08
-    unsigned int iFormFlags;          // 10
-    unsigned int iFormID;             // 14
-    unsigned short sInGameFormFlags;  // 18
-    unsigned char cFormType;          // 1a
-};
 
 class ActorValueInfo : public TESForm
 {

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x140a1a0e0
 namespace f4m_140a1a0e0 {
@@ -331,14 +332,6 @@ namespace f4m_140a1a520 {
 extern "C" unsigned __int64 DAT_145aa4388;
 extern "C" void FUN_140a1a800(void* player, void* functor);
 
-struct TESForm {
-    void* vftable;
-    void* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 struct EquippedWeapon {
     TESForm* pObject;
@@ -371,7 +364,7 @@ struct EquippedItemVisitor {
 int FUN_140a1a520(EquippedItemVisitor* self, const EquippedWeapon* weapon)
 {
     TESForm* object = weapon->pObject;
-    if (object->formType == *self->formType)
+    if (object->cFormType == *self->formType)
     {
         InnerFunctor* inner = self->functor->inner;
         int result = 1;
@@ -475,14 +468,6 @@ namespace BSContainer {
 
 class TESObjectREFR;
 
-class TESForm {
-public:
-    uint64_t f00;
-    uint64_t f08;
-    uint64_t f10;
-    uint16_t f18;
-    uint8_t formType;
-};
 
 struct WeapPad64 {
     uint64_t a, b, c, d, e, f, g, h;
@@ -536,7 +521,7 @@ void FUN_140a1a800(TESObjectREFR* apRef, const HUDThrownAmmoCountFunctor& arFunc
 struct HUDFindThrownWeaponFunctor {
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const
     {
-        if (arItem.pObject->formType != rFormType)
+        if (arItem.pObject->cFormType != rFormType)
             return BSContainer::kContinue;
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
         HUDAmmoCountModel* pModel = rpModel;

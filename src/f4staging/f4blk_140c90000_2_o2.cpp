@@ -4,6 +4,7 @@
 #include <type_traits>
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140c92000
 namespace f4m_140c92000 {
@@ -723,12 +724,7 @@ bool FUN_140c92de0(ManagedObject* const& object)
 // @f4 0x140c92ec0
 namespace f4m_140c92ec0 {
 // The base of every game form: a vtable and 24 bytes of form data.  src: PC_PDB_2019 0x140c92ec0
-class TESForm {
-public:
-	virtual ~TESForm();
 
-	char formData[24];
-};
 
 // The interface a sound output model offers to the audio system.  src: PC_PDB_2019 0x140c92ec0
 class BSISoundOutputModel {

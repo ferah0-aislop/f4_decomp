@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1406f96a0
 namespace f4m_1406f96a0 {
@@ -40,13 +41,6 @@ public:
     long refCount;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* formFields[3];
-};
 
 
 // A reference handle (index and age bits).

@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <stddef.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140704470
 namespace f4m_140704470 {
@@ -234,16 +235,6 @@ public:
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -333,7 +324,6 @@ class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-class TESForm;
 class BGSLocation;
 
 class Actor : public TESObjectREFR,

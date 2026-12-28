@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140afb270
 namespace f4m_140afb270 {
@@ -450,7 +451,6 @@ void BarterMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRef,
 
 // @f4 0x140afbed0
 namespace f4m_140afbed0 {
-class TESForm;
 class TESObjectREFR;
 class BarterMenu;
 
@@ -503,11 +503,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

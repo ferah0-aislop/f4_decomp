@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1402d47d0
 namespace f4m_1402d47d0 {
@@ -204,17 +205,6 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor)
     }
 }
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void* pSourceFiles;               // +08
-    uint32_t iFormFlags;              // +10
-    uint32_t iFormID;                 // +14
-    uint16_t sInGameFormFlags;        // +18
-    uint8_t cFormType;                // +1A
-    uint32_t uiUnknown1C;             // meaning unknown
-};
 
 class BGSInstanceNamingRules : public TESForm
 {

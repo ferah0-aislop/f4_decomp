@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140316230
 namespace f4m_140316230 {
@@ -144,15 +145,6 @@ public:
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;      // +08
-    unsigned int iFormFlags;           // +10
-    unsigned int iFormID;              // +14
-    unsigned short sInGameFormFlags;   // +18
-    unsigned char cFormType;           // +1A
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -547,11 +539,6 @@ void TESFurniture::HandleMultiActorFurniture(TESObjectREFR& arFurnitureRef, TESO
 
 // @f4 0x1403165e0
 namespace f4m_1403165e0 {
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 
 class BSHandleRefObject {
 public:
@@ -760,11 +747,6 @@ void TESFurniture::HandleMultiActorFurnitureFullOnLoad(
 
 // @f4 0x140316780
 namespace f4m_140316780 {
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 
 class BSHandleRefObject {
 public:

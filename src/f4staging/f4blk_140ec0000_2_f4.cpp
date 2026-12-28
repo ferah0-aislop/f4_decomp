@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x140ec2230
 namespace f4m_140ec2230 {
@@ -58,12 +59,6 @@ public:
     }
 };
 
-class TESForm {
-public:
-    void* vtable;
-    char formData[0x1a - 8];
-    unsigned char formType;
-};
 class TESBoundObject : public TESForm {};
 class TESAmmo : public TESBoundObject {
 public:
@@ -131,7 +126,7 @@ extern PlayerCharacter* DAT_145aa4388;
 void PlayerCharacter::OnInventoryItemRemoved(TESObjectREFR::RemoveItemData& arData)
 {
     TESBoundObject* object = arData.object;
-    if (object && object->formType == 43 && ammoContainer && ammoContainer->inventoryList &&
+    if (object && object->cFormType == 43 && ammoContainer && ammoContainer->inventoryList &&
         TESAmmo::GetReloadsWithAmmoRef(static_cast<TESObjectWEAP*>(object)->ammo)) {
         ScopedRemoveCounter counter;
         BSAutoWriteLock lock(&ammoContainer->inventoryList->rwLock);

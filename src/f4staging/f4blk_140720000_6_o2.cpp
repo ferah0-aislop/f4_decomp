@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140726010
 namespace f4m_140726010 {
@@ -1563,7 +1564,6 @@ bool PackageLocation::IsLocationGeneric()
 
 // @f4 0x140726f30
 namespace f4m_140726f30 {
-class TESForm;
 class TESObjectREFR;
 class TESObjectCELL;
 
@@ -1630,15 +1630,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    void* SourceFiles;          // 08
-    uint32_t iFormFlags;        // 10
-    uint32_t iFormID;           // 14
-    uint16_t sInGameFormFlags;  // 18
-    uint8_t cFormType;          // 1a
-};
 
 class TESObjectREFR : public TESForm
 {

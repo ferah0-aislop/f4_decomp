@@ -2,22 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1403f7410
 namespace f4m_1403f7410 {
 // Handle, smart-pointer and GetSmartPointer classes follow library claim L0582's probe source.
 
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -173,7 +163,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 // src: PC_PDB_2019 BGSLocation (layout to +0x74)
 class BGSLocation : public TESForm {
 public:
-    bool IsLoaded() const { return (formFlags >> 11) & 1; }
+    bool IsLoaded() const { return (iFormFlags >> 11) & 1; }
 
     uint8_t pad20[0x50];
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hWorldLocMarker;

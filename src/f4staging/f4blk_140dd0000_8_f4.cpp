@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140dd8200
 namespace f4m_140dd8200 {
@@ -109,11 +110,6 @@ enum ForEachResult {
 };
 }
 
-class TESForm {
-public:
-    uint8_t auiData00[0x1A];
-    uint8_t ucFormType;  // +0x1A
-};
 
 class EquippedWeaponData {
 public:
@@ -158,7 +154,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown140dd82f0Lambda
     BSTArray<EquippedItem, BSTArrayHeapAllocator>* pArray = FUN_140e7ad00();
     if (pArray) {
         for (EquippedItem& rItem : *pArray) {
-            if (rItem.pObject->ucFormType == aeFormType) {
+            if (rItem.pObject->cFormType == aeFormType) {
                 eResult = arFunctor(rItem);
                 if (eResult != BSContainer::kContinue)
                     break;

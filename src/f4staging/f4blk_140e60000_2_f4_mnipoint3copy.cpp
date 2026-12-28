@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140e62b60
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -23,16 +24,6 @@ public:
     if (!(remaining & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  unsigned short formInfo;
-  unsigned char formType;
-  char formState[5];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -250,7 +241,7 @@ void OnNewHeadTrackTarget(HighProcessData &data,
     NiPoint3 position;
     data.HeadTrackTargetOffset = reference.ptr->GetLookingAtLocation(position);
     Actor *actor =
-        reference.ptr->formType == 65 ? static_cast<Actor *>(reference.ptr) : 0;
+        reference.ptr->cFormType == 65 ? static_cast<Actor *>(reference.ptr) : 0;
     if (actor == DAT_145aa4388 && !DAT_145aa4388->IsThirdPerson())
       eye.Set(FUN_140d3c6b0());
     else

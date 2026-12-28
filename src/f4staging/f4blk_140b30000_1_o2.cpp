@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "TESForm.h"
 
 // @f4 0x140b31090
 namespace f4m_140b31090 {
@@ -721,12 +722,6 @@ struct Scaleform_GFx_Value_ObjectInterface
     void* movieRoot; // 08
 };
 
-// TESForm (minimal, for iFormID at offset 0x14) // src: PDB 1.10.155
-struct TESForm
-{
-    char        _pad[0x14];   // 00
-    int32_t     iFormID;      // 14
-};
 
 // FindFormFunc functor // src: PDB 1.10.155
 struct FindFormFunc

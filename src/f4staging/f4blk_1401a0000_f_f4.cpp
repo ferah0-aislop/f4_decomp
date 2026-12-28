@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x1401afbd0
 namespace f4m_1401afbd0 {
@@ -109,14 +110,6 @@ class TESFileContainer {
     void* pFiles;
 };
 
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    unsigned iFormFlags;
-    unsigned iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESBoundObject : public TESForm {};
 // TESForm::GetFormComponent, mutable overload.
 BaseFormComponent* FUN_140154b60(TESForm*, unsigned);

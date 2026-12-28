@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140dc81e0
 namespace f4m_140dc81e0 {
@@ -16,16 +17,6 @@ struct BSHandleRefObject {
         if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0)
             DeleteThis();
     }
-};
-struct TESForm {
-    void* vtable;
-    uint64_t formData;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t changeFlags;
-    uint8_t formType;
-    uint8_t loadOrder;
-    uint32_t formState;
 };
 class TESObjectREFR : public TESForm {
 public:
@@ -51,7 +42,7 @@ uint32_t FUN_140dc81e0(TargetSelection* selection, void*, void* handle) {
     if (target) {
         if (selection->actor->CanHeadTrack(*target, false)) {
             float desirability = selection->actor->FUN_140dc1460(target);
-            Actor* targetActor = target->formType == 0x41 ? static_cast<Actor*>(target) : 0;
+            Actor* targetActor = target->cFormType == 0x41 ? static_cast<Actor*>(target) : 0;
             if (!targetActor) desirability *= DAT_142c49180;
             if (desirability > *selection->bestDesirability) {
                 *selection->bestDesirability = desirability;

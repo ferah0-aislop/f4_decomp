@@ -979,7 +979,6 @@ public:
 class BSLightingShaderProperty : public BSShaderProperty {};
 extern const NiRTTI DAT_146721908;
 
-class TESForm;
 class TESFileArray;
 class TESConditionItem;
 class BGSMaterialSwap;
@@ -1001,16 +1000,6 @@ public:
     virtual void CopyComponent(BaseFormComponent*);
 };
 
-class TESForm : public BaseFormComponent {
-public:
-    struct TESFileContainer {
-        const TESFileArray* pArray;
-    } SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESFullName : public BaseFormComponent {
 public:

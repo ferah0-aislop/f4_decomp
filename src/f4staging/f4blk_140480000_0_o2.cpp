@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
+#include "TESForm.h"
 
 // @f4 0x140480020
 namespace f4m_140480020 {
@@ -859,15 +860,6 @@ uint64_t FUN_140480c40(uint64_t arg1)
 
 // @f4 0x140480d10
 namespace f4m_140480d10 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 class BGSLocationRefType;
 class BaseFormComponent {
 public:

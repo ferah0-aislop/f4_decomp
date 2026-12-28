@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x140f3c0e0
 namespace f4m_140f3c0e0 {
@@ -1061,12 +1062,6 @@ namespace f4m_140f3cdb0 {
 
 class Actor;
 
-class TESForm
-{
-public:
-    unsigned char pad00[0x1a];
-    uint8_t formType;
-};
 
 TESForm* FUN_140152c90(uint32_t a_formID);
 bool FUN_140d72760(Actor* a_actor);
@@ -1097,7 +1092,7 @@ void MovementPlannerAgentWarp::FUN_140f3cdb0()
 {
     TESForm* form = FUN_140152c90(agent->GetFormID());
     if (form) {
-        Actor* found = form->formType == 0x41 ? reinterpret_cast<Actor*>(form) : 0;
+        Actor* found = form->cFormType == 0x41 ? reinterpret_cast<Actor*>(form) : 0;
         actor = found;
         cannotMove = !FUN_140d72760(found);
     }

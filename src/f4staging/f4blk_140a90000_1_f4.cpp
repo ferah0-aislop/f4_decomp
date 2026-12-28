@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140a91630
 namespace f4m_140a91630 {
@@ -291,14 +292,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class PlayerCharacter : public TESObjectREFR {};
 extern PlayerCharacter* DAT_145aa4388;

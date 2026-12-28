@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140bef5e0
 namespace f4m_140bef5e0 {
@@ -272,14 +273,6 @@ public:
     }
 };
 
-class TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    virtual ~TESForm();
-    uint64_t unknown08;   // +08
-    uint64_t unknown10;   // +10
-    uint64_t unknown18;   // +18
-};
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at
 // +20)

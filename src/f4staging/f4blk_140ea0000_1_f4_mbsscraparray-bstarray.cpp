@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140ea1400
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -20,7 +21,6 @@ namespace f4m_140ea1400 {
 class TESObjectREFR;
 class Actor;
 class TESPackage;
-class TESForm;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -191,88 +191,6 @@ class AIProcess;
 // AIProcess::ForEachEquippedItem<lambda_d835c3fda7142fcfb55bbca4eac380fd>
 void FUN_140ecfa80(AIProcess* apProcess, uint8_t aucFlags, const lambda_d835c3fda7142fcfb55bbca4eac380fd& arFunctor);
 
-class TESForm
-{
-public:
-    virtual void UnknownVirtual0();
-    virtual void UnknownVirtual1();
-    virtual void UnknownVirtual2();
-    virtual void UnknownVirtual3();
-    virtual void UnknownVirtual4();
-    virtual void UnknownVirtual5();
-    virtual void UnknownVirtual6();
-    virtual void UnknownVirtual7();
-    virtual void UnknownVirtual8();
-    virtual void UnknownVirtual9();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual11();
-    virtual void UnknownVirtual12();
-    virtual void UnknownVirtual13();
-    virtual void UnknownVirtual14();
-    virtual void UnknownVirtual15();
-    virtual void UnknownVirtual16();
-    virtual void UnknownVirtual17();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual19();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual21();
-    virtual void UnknownVirtual22();
-    virtual void UnknownVirtual23();
-    virtual void UnknownVirtual24();
-    virtual void UnknownVirtual25();
-    virtual void UnknownVirtual26();
-    virtual void UnknownVirtual27();
-    virtual void UnknownVirtual28();
-    virtual void UnknownVirtual29();
-    virtual void UnknownVirtual30();
-    virtual void UnknownVirtual31();
-    virtual void UnknownVirtual32();
-    virtual void UnknownVirtual33();
-    virtual void UnknownVirtual34();
-    virtual void UnknownVirtual35();
-    virtual void UnknownVirtual36();
-    virtual void UnknownVirtual37();
-    virtual void UnknownVirtual38();
-    virtual void UnknownVirtual39();
-    virtual void UnknownVirtual40();
-    virtual void UnknownVirtual41();
-    virtual void UnknownVirtual42();
-    virtual void UnknownVirtual43();
-    virtual void UnknownVirtual44();
-    virtual void UnknownVirtual45();
-    virtual void UnknownVirtual46();
-    virtual void UnknownVirtual47();
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual49();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual51();
-    virtual void UnknownVirtual52();
-    virtual void UnknownVirtual53();
-    virtual void UnknownVirtual54();
-    virtual void UnknownVirtual55();
-    virtual void UnknownVirtual56();
-    virtual void UnknownVirtual57();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual59();
-    virtual void UnknownVirtual60();
-    virtual void UnknownVirtual61();
-    virtual void UnknownVirtual62();
-    virtual void UnknownVirtual63();
-    virtual void UnknownVirtual64();
-    virtual void UnknownVirtual65();
-    virtual void UnknownVirtual66();
-    virtual void UnknownVirtual67();
-    virtual void UnknownVirtual68();
-    virtual void UnknownVirtual69();
-    virtual void UnknownVirtual70();
-    virtual void UnknownVirtual71();
-    virtual void UnknownVirtual72();
-    virtual void UnknownVirtual73();
-
-    char pad08[0x12];
-    uint8_t formType;
-    char pad1b[5];
-};
 
 class TESFurniture : public TESForm
 {
@@ -592,7 +510,7 @@ bool PlayerCharacter::InitiateSitSleepPackage(TESObjectREFR* apCurrentFurniture)
             NiPointer<TESObjectREFR> spworkstation;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hWorkstation, spworkstation);
             if (apCurrentFurniture == spworkstation ||
-                (apCurrentFurniture->pObjectReference && (apCurrentFurniture->pObjectReference->formType == 0x37 || apCurrentFurniture->pObjectReference->IsWorkbench(apCurrentFurniture)))) {
+                (apCurrentFurniture->pObjectReference && (apCurrentFurniture->pObjectReference->cFormType == 0x37 || apCurrentFurniture->pObjectReference->IsWorkbench(apCurrentFurniture)))) {
                 BSPointerHandle<Actor> hactor = apCurrentFurniture->GetMarkerUser(0, true);
                 NiPointer<Actor> spactor;
                 BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <functional>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140244150
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -187,12 +188,6 @@ public:
 class TESObjectREFR;
 class TESFile;
 
-class TESForm
-{
-public:
-    TESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(uint32_t& auiFormID, TESFile* apFile);
-};
 
 class BSTObjectArenaScrapAllocBase
 {

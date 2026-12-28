@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140db0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x140db6020
@@ -97,10 +98,6 @@ bool Actor::IsNPC()
 namespace f4m_140db60a0 {
 // src: PC_PDB_2019 0x140db60a0
 
-struct TESForm {
-    char pad[0x1a];
-    uint8_t formType;
-};
 
 struct BGSDefaultObjectManager {
     char pad[0x668];
@@ -139,7 +136,7 @@ struct Actor {
 bool Actor::CalculateCachedOwnerIsUndead() const
 {
     TESForm* kw = FUN_14006b2a0().undeadKeyword;
-    bool undead = kw && kw->formType == 4 && const_cast<KeywordHolder&>(keywords).HasKeyword(kw, 0);
+    bool undead = kw && kw->cFormType == 4 && const_cast<KeywordHolder&>(keywords).HasKeyword(kw, 0);
     AIProcessFlags* flags = pCurrentProcess ? pCurrentProcess->GetFlags() : 0;
     if (flags) {
         if (undead) flags->flags28 |= 4; else flags->flags28 &= ~4u;

@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1413f3090
 namespace f4m_1413f3090 {
@@ -491,11 +492,6 @@ namespace BSScript
 struct IVirtualMachine;
 }
 
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;
-};
 
 struct TESLeveledList
 {

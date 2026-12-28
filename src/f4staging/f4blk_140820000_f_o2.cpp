@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x14082f0a0
 namespace f4m_14082f0a0 {
@@ -388,11 +389,6 @@ struct KeywordStringSearchTree
     void* field40;
 };
 
-struct TESForm
-{
-    uint8_t pad00[0x10];
-    uint32_t flags10;
-};
 
 struct TESDataHandler
 {
@@ -430,7 +426,7 @@ void RegisterAllKeywordMappings()
         TESForm* form = *it;
         if (form == nullptr)
             continue;
-        uint32_t flags = form->flags10;
+        uint32_t flags = form->iFormFlags;
         uint32_t bit = flags >> 5;
         if (static_cast<uint8_t>(bit) & 1U)
             continue;

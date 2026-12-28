@@ -384,13 +384,6 @@ void Actor::LoadLipFile(const char* apSoundFile, bool abQue)
 // @f4 0x140d93cd0
 namespace f4m_140d93cd0 {
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char pad08[0x18];
-};
 
 class BSUntypedPointerHandle
 {

@@ -15,6 +15,7 @@
 #include <DirectXMath.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x141059240
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -62,12 +63,6 @@ struct OBJ_REFR
     NiPoint3A Location;  // +10 name guessed
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    unsigned char pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

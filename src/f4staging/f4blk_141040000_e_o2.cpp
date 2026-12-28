@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14104e000
 namespace f4m_14104e000 {
@@ -81,11 +82,6 @@ public:
     if (!(_InterlockedDecrement(&refCount) & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
 };
 class BGSEquipSlot : public TESForm {
 public:
@@ -249,15 +245,6 @@ public:
       DeleteThis();
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
-};
 struct OBJ_REFR {
   char Angle[0x10];
   NiPoint3 Location;
@@ -405,13 +392,6 @@ public:
     long m_uiRefCount;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char pad08[0x18];
-};
 
 class BGSEquipSlot;
 
@@ -1014,13 +994,6 @@ public:
     long m_uiRefCount;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char pad08[0x18];
-};
 
 class BGSEquipSlot;
 

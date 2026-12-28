@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <float.h>
+#include "TESForm.h"
 
 // @f4 0x1406db000
 namespace f4m_1406db000 {
@@ -569,9 +570,6 @@ public:
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-struct TESForm {
-  char formData[0x20];
-};
 extern void FUN_140d09aa0(BGSSaveGameBuffer *, TESForm *, bool);
 extern void FUN_140d09b30(BGSSaveGameBuffer *, const char *, bool);
 struct TypeName;

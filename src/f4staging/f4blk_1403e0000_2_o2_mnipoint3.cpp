@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPoint3.h"
+#include "TESForm.h"
 
 // @f4 0x1403e26b0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -49,16 +50,6 @@ public:
     if (!(count & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[8];
-  unsigned flags, formID;
-  unsigned short gameFlags;
-  unsigned char formType;
-  bool TestFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
-  bool IsDeleted() const { return TestFlag(5); }
 };
 template <class T> class NiPointer {
 public:

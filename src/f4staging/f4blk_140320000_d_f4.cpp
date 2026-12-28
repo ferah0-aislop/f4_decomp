@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x14032d5d0
 namespace f4m_14032d5d0 {
@@ -229,13 +230,6 @@ public:
     };
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unk08[0x20 - 0x8];
-};
 
 class BGSModelMaterialSwap
 {

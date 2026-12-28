@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x1403bcfc0
 namespace f4m_1403bcfc0 {
@@ -62,14 +63,6 @@ struct WaterSetStorage
     uint64_t unk28;  // +0x28
 };
 
-class TESForm
-{
-public:
-    uint64_t unk00;  // +0x00
-    uint64_t unk08;  // +0x08
-    uint64_t unk10;  // +0x10
-    uint64_t unk18;  // +0x18
-};
 
 class TESFullName
 {

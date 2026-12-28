@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1402abd90
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -80,11 +81,6 @@ public:
 class BSHandleRefObject : public NiRefObject {};
 
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char pad08[0x20 - 0x08];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 

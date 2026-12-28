@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "TESForm.h"
 
 // @f4 0x141004670
 namespace f4m_141004670 {
@@ -33,11 +34,6 @@ struct BSHandleRefObject {
     if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData8[0x18];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {

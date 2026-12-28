@@ -6,6 +6,7 @@
 #include <new>
 #include <float.h>
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x140f4f000
 namespace f4m_140f4f000 {
@@ -1060,15 +1061,6 @@ public:
 class TESFile;
 struct TESFileContainer {
     TESFile** files;
-};
-// src: PC_PDB_2019 (layout)
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
 };
 class TESBoundObject : public TESForm {
 };

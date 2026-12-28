@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <errno.h>
 #include "CHUNK_ID.h"
+#include "TESForm.h"
 
 // @f4 0x140131110
 namespace f4m_140131110 {
@@ -1047,15 +1048,6 @@ struct FORM
     uint32_t uiFormVersion;
 };
 
-class TESForm
-{
-public:
-    uint8_t pad00[0x10];
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESFile
 {
@@ -1111,87 +1103,12 @@ TES_RETURN_CODE TESFile::StartForm(TESForm* apForm)
 // @f4 0x140131cd0
 namespace f4m_140131cd0 {
 struct TESFile;
-struct TESForm;
 
 bool FUN_140132740(TESFile* file);
 void FUN_140132830(TESFile* file);
 uint32_t FUN_1401537f0(uint32_t formTypeCode);
 void FUN_140153710(TESForm* form, TESFile* file);
 
-struct TESForm {  // src: RTTI
-    virtual void vfunc00() = 0;
-    virtual void vfunc01() = 0;
-    virtual void vfunc02() = 0;
-    virtual void vfunc03() = 0;
-    virtual void vfunc04() = 0;
-    virtual void vfunc05() = 0;
-    virtual void vfunc06() = 0;
-    virtual void vfunc07() = 0;
-    virtual void vfunc08() = 0;
-    virtual void vfunc09() = 0;
-    virtual void vfunc10() = 0;
-    virtual void vfunc11() = 0;
-    virtual void vfunc12() = 0;
-    virtual void vfunc13() = 0;
-    virtual void vfunc14() = 0;
-    virtual void vfunc15() = 0;
-    virtual void vfunc16() = 0;
-    virtual void vfunc17() = 0;
-    virtual void vfunc18() = 0;
-    virtual void vfunc19() = 0;
-    virtual void vfunc20() = 0;
-    virtual void vfunc21() = 0;
-    virtual void vfunc22() = 0;
-    virtual void vfunc23() = 0;
-    virtual void vfunc24() = 0;
-    virtual void vfunc25() = 0;
-    virtual void vfunc26() = 0;
-    virtual void vfunc27() = 0;
-    virtual void vfunc28() = 0;
-    virtual void vfunc29() = 0;
-    virtual void vfunc30() = 0;
-    virtual void vfunc31() = 0;
-    virtual void vfunc32() = 0;
-    virtual void vfunc33() = 0;
-    virtual void vfunc34() = 0;
-    virtual void vfunc35() = 0;
-    virtual void vfunc36() = 0;
-    virtual void vfunc37() = 0;
-    virtual void vfunc38() = 0;
-    virtual void vfunc39() = 0;
-    virtual void vfunc40() = 0;
-    virtual void vfunc41() = 0;
-    virtual void vfunc42() = 0;
-    virtual void vfunc43() = 0;
-    virtual void vfunc44() = 0;
-    virtual void vfunc45() = 0;
-    virtual void vfunc46() = 0;
-    virtual void vfunc47() = 0;
-    virtual void vfunc48() = 0;
-    virtual void vfunc49() = 0;
-    virtual void vfunc50() = 0;
-    virtual void vfunc51() = 0;
-    virtual void vfunc52() = 0;
-    virtual void vfunc53() = 0;
-    virtual void vfunc54() = 0;
-    virtual void vfunc55() = 0;
-    virtual void vfunc56() = 0;
-    virtual void vfunc57() = 0;
-    virtual void vfunc58() = 0;
-    virtual void vfunc59() = 0;
-    virtual void vfunc60() = 0;
-    virtual void vfunc61() = 0;
-    virtual void vfunc62() = 0;
-    virtual void vfunc63() = 0;
-    virtual void vfunc64() = 0;
-    virtual void SetFormID(uint32_t formID, bool generateID) = 0;
-
-    uint64_t unk08;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 struct Block64 {  // src: reasoned
     uint64_t u0, u1, u2, u3, u4, u5, u6, u7;
@@ -1237,13 +1154,13 @@ struct TESFile {  // src: reasoned
 };
 
 void TESFile::FUN_140131cd0(TESForm* form) {
-    form->formType = static_cast<uint8_t>(GetNextType());
+    form->cFormType = static_cast<uint8_t>(GetNextType());
 
-    uint32_t keptFlags = form->formFlags & 0x604000;
-    if ((static_cast<uint8_t>(form->formFlags >> 3) & 1) != 0 && (headerFlags & 0x20) != 0) {
+    uint32_t keptFlags = form->iFormFlags & 0x604000;
+    if ((static_cast<uint8_t>(form->iFormFlags >> 3) & 1) != 0 && (headerFlags & 0x20) != 0) {
         keptFlags |= 8;
     }
-    form->formFlags = headerFlags | keptFlags;
+    form->iFormFlags = headerFlags | keptFlags;
     form->SetFormID(headerFormID, true);
     FUN_140153710(form, this);
 }

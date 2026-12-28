@@ -67,13 +67,6 @@ public:
 };
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class NiRefObject {
 public:
@@ -187,15 +180,6 @@ struct RadioReceiverData {
     bool NoStatic;
 };
 }
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* pSourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };

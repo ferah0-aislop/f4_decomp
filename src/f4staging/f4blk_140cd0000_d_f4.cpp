@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140cdd070
 namespace f4m_140cdd070 {
@@ -31,12 +32,6 @@ public:
 class TESFileArray;
 struct TESFileContainer {
     TESFileArray* files;
-};
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
 };
 
 // Member names below are inferred from the lookup and removal operations.

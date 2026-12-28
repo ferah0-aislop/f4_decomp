@@ -656,12 +656,6 @@ public:
     char pad08[0x30 - 0x08];
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad08[0x20 - 0x08];
-};
 
 // src: reasoned layout (only the property list is used here)
 class BSMaterialObject

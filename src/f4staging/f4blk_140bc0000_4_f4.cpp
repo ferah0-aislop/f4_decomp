@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bc0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x140bc44b0
@@ -183,7 +184,6 @@ public:
 }  // namespace Scaleform
 
 class TESFile;
-class TESForm;
 // A part of a form.  src: PC_PDB_2019 (class name); virtual functions src: modding community (CommonLibF4)
 class BaseFormComponent {
 public:
@@ -197,16 +197,6 @@ public:
     virtual void CopyComponent(BaseFormComponent* component, TESForm* owner);
 };
 
-// A form.  src: PC_PDB_2019 (class name and layout)
-class TESForm : public BaseFormComponent {
-public:
-    uint64_t SourceFiles;            // +08 (a TESFileContainer)
-    unsigned int iFormFlags;         // +10
-    unsigned int iFormID;            // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;         // +1A
-    uint8_t pad1B[0x5];
-};
 
 // A form's name.  src: PC_PDB_2019 (class name); virtual functions src: modding community (CommonLibF4)
 class TESFullName : public BaseFormComponent {

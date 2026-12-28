@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1402d0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <string.h>
 #include <new>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1402df060
 namespace f4m_1402df060 {
@@ -15,22 +17,6 @@ namespace BSCRC32
 
 class TESFile;
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static void AddCompileIndex(uint32_t& arFormID, TESFile* apFile);
-    TESFile* GetFile(int32_t aiIndex);
-    void SetInitialized(bool abInitialized);
-
-    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
-
-    uint8_t pad08[0x10 - 0x08];
-    uint32_t iFormFlags;        // 10
-    uint8_t pad14[0x20 - 0x14];
-};
 
 class BGSSoundDescriptorForm;
 

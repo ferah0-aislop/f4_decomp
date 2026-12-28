@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140651d00
 namespace f4m_140651d00 {
@@ -31,15 +32,6 @@ namespace BSGraphics
 }
 
 
-// src: PC_PDB_2019 0x140152c90 (GetFormByNumericID and its parameter); src: PDB 1.10.155 (base; the size, 0x20). A
-// private stand-in: the shared TESForm header declares no such static member yet.
-class TESForm : public BaseFormComponent
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
-
-    uint8_t unknown008[0x18];
-};
 
 // src: PC_PDB_2019 0x141b41d40 (the constructor from a C string and its parameter), 0x141b41e60 (the destructor),
 // 0x141b41fc0 (move assignment and its parameter), 0x141b41ed0 (copy assignment and its parameter); src: PDB 1.10.155

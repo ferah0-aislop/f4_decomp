@@ -1,10 +1,6 @@
 #include "f4_common.h"
+#include "TESForm.h"
 
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(uint32_t aFormID);
-};
 
 struct InventoryErrorFunctor;
 

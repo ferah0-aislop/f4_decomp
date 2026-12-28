@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x14074ec50
 namespace f4m_14074ec50 {
@@ -33,17 +34,6 @@ struct ReadLockScope {
     BSReadWriteLock* lock;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formID, TESFile* file);
-
-    void* unk08;
-    void* unk10;
-    void* unk18;
-};
 
 class BSNavmeshInfoMap {
 public:

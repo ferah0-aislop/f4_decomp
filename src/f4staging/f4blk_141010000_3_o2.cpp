@@ -37,13 +37,6 @@ uint32_t CombatMantlePathController::GetTypeId() const
 
 // @f4 0x141013620
 namespace f4m_141013620 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

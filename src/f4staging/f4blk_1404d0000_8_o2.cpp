@@ -273,15 +273,6 @@ bool Cmd_GetVoiceLineLength_Eval(ConditionCheckParams& params, void* param1, voi
 
 // @f4 0x1404d82c0
 namespace f4m_1404d82c0 {
-class TESForm {
-public:
-    const void* const* vtable;
-    void* unk08;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 class TESObjectREFR : public TESForm {
 };
@@ -309,7 +300,7 @@ bool GetPlayerActivated(TESObjectREFR** subject, void*, void*, ConditionValue* r
     *result = cleared;
     TESObjectREFR* ref = *subject;
     if (ref) {
-        Actor* actor = ref->formType == 0x41 ? static_cast<Actor*>(ref) : 0;
+        Actor* actor = ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
         if (actor) {
             result->value = static_cast<float>(actor->FUN_140db9040());
         }

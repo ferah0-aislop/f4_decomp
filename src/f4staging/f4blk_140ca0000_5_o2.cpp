@@ -652,26 +652,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-class TESForm
-{
-public:
-    virtual void v000(); virtual void v008(); virtual void v010(); virtual void v018();
-    virtual void v020(); virtual void v028(); virtual void v030(); virtual void v038();
-    virtual void v040(); virtual void v048(); virtual void v050(); virtual void v058();
-    virtual void v060(); virtual void v068(); virtual void v070(); virtual void v078();
-    virtual void v080(); virtual void v088(); virtual void v090(); virtual void v098();
-    virtual void v0a0(); virtual void v0a8(); virtual void v0b0(); virtual void v0b8();
-    virtual void v0c0(); virtual void v0c8(); virtual void v0d0(); virtual void v0d8();
-    virtual void v0e0(); virtual void v0e8(); virtual void v0f0(); virtual void v0f8();
-    virtual void v100(); virtual void v108(); virtual void v110(); virtual void v118();
-    virtual void v120(); virtual void v128(); virtual void v130(); virtual void v138();
-    virtual void v140(); virtual void v148(); virtual void v150(); virtual void v158();
-    virtual void v160(); virtual void v168();
-    virtual bool IsBoundObject() const;
-
-    uint8_t pad08[0x0c];
-    uint32_t uiFormID;
-};
 
 class TESObjectREFR
 {
@@ -711,7 +691,7 @@ bool ActorUtils::HasHealObject(const TESObjectREFR& arActor)
     if (pKwStimpak && arActor.HasKeyword(pKwStimpak) && !IsRobot(arActor))
     {
         TESForm* pStimpak = DAT_1459dcbb0;
-        if (pStimpak && pStimpak->IsBoundObject() && arActor.HasObjectId(pStimpak->uiFormID, false))
+        if (pStimpak && pStimpak->IsBoundObject() && arActor.HasObjectId(pStimpak->iFormID, false))
         {
             bResult = true;
         }
@@ -722,7 +702,7 @@ bool ActorUtils::HasHealObject(const TESObjectREFR& arActor)
         if (pKwRepair && arActor.HasKeyword(pKwRepair) && IsRobot(arActor))
         {
             TESForm* pKit = DAT_1459dcde0;
-            if (pKit && pKit->IsBoundObject() && arActor.HasObjectId(pKit->uiFormID, false))
+            if (pKit && pKit->IsBoundObject() && arActor.HasObjectId(pKit->iFormID, false))
             {
                 bResult = true;
             }

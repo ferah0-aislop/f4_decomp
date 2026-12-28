@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140b80000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140b86000
 namespace f4m_140b86000 {
@@ -211,18 +213,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-class TESForm
-{
-public:
-    unsigned char GetFormType() const { return cFormType; }
-
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int iFormFlags;   // 0x10
-    unsigned int iFormID;   // 0x14
-    unsigned short sInGameFormFlags;   // 0x18
-    unsigned char cFormType;   // 0x1a
-};
 
 class TESWorldSpace : public TESForm
 {

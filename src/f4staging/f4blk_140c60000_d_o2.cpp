@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140c6d090
 namespace f4m_140c6d090 {
@@ -949,18 +950,6 @@ public:
     virtual const char* GetFullName() const;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    const void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class BaseFormComponent
 {

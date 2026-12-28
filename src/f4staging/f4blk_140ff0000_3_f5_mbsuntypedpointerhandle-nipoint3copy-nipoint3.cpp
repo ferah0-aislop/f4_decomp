@@ -12,6 +12,7 @@
 #include "OBJ_REFR.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140ff3930
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -47,14 +48,6 @@ enum ACTOR_LOS_LOCATION : int
 };
 
 
-// src: PDB 1.10.155 (the virtual destructor, members; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases, member data at 0xc0; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

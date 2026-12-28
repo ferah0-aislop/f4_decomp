@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14073ee00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -29,15 +30,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    void* SourceFiles;                  // TESFileContainer
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESChildCell
 {

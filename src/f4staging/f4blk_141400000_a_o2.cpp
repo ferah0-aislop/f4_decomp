@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x14140a380
 namespace f4m_14140a380 {
@@ -19,13 +20,6 @@ public:
     uint64_t value;
 };
 
-class TESForm {
-public:
-    uint64_t formIdentity;
-    uint64_t formFlags;
-    uint64_t formIdAndType;
-    uint64_t formData;
-};
 
 class TESFullName {
 public:

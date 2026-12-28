@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BaseFormComponent.h"
 #include <new>
+#include "TESForm.h"
 
 class TESNPC;
 class TESRace;
@@ -15,19 +16,6 @@ class BGSColorForm;
 class BGSTextureSet;
 class BGSAttackDataMap;
 class BGSLoadFormBuffer;
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual ~TESForm();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    void* pSourceFiles;                 // 0x08
-    uint32_t iFormFlags;                // 0x10
-    uint32_t iFormID;                   // 0x14
-    uint16_t sInGameFormFlags;          // 0x18
-    unsigned char cFormType;            // 0x1A
-};
 class TESClass : public TESForm {};
 class BGSHeadPart : public TESForm {};
 class BGSOutfit : public TESForm {};

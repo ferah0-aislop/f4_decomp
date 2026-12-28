@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x1409b5490
 namespace f4m_1409b5490 {
@@ -246,15 +247,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char pad08[0x8];
-  unsigned flags;
-  char pad14[6];
-  unsigned char formType;
-  char pad1b[5];
-};
 
 template <class T> class NiPointer {
 public:

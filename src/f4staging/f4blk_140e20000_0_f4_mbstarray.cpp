@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140e20060
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -64,17 +65,6 @@ enum ENUM_FORM_ID
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-
-};
 
 class TESBoundObject : public TESForm {};
 class MagicItem : public TESBoundObject {};

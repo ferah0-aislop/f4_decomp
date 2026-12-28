@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x140af6060
 namespace f4m_140af6060 {
@@ -581,12 +582,7 @@ extern "C" void FUN_140af6e70(void* self, void* a, void* b)
 // @f4 0x140af6ec0
 namespace f4m_140af6ec0 {
 // InventoryUserUIInterface::UpdateInventory_Partial<<lambda_0589...>,InventoryUserUIUtils::ItemSorter> (src: PC_PDB_2019 0x140af6ec0)
-class TESForm
-{
-public:
-    char pad[0x1a];
-    unsigned char formType;   // +0x1a
-};
+
 
 template <class T> class FormArray_140af6ec0
 {
@@ -658,8 +654,8 @@ void InventoryUserUIInterface::FUN_140af6ec0(const FormArray_140af6ec0<TESForm*>
     {
         if (*it)
         {
-            shouldUpdateWeaponData = shouldUpdateWeaponData || (*it)->formType == 0x2b || (*it)->formType == 0x1d;
-            shouldUpdateArmorData = shouldUpdateArmorData || (*it)->formType == 0x1d;
+            shouldUpdateWeaponData = shouldUpdateWeaponData || (*it)->cFormType == 0x2b || (*it)->cFormType == 0x1d;
+            shouldUpdateArmorData = shouldUpdateArmorData || (*it)->cFormType == 0x1d;
         }
     }
     FUN_140af6d50(RemoveLambda_140af6ec0());

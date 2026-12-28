@@ -533,16 +533,6 @@ public:
       DeleteThis();
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[2];
-  unsigned char formType;
-  char formPad[5];
-};
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
@@ -657,14 +647,14 @@ extern bool DAT_1459d6ee1;
 
 // src: PC_PDB_2019 0x1401c0d00
 void BipedAnim::SetBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipIndex) {
-  if (!apTorch || apTorch->formType != 34)
+  if (!apTorch || apTorch->cFormType != 34)
     return;
   NiPointer<TESObjectREFR> spactorRef;
   BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hActorRef, spactorRef);
   if (!spactorRef)
     return;
   int slot;
-  if (apTorch->formType != 43)
+  if (apTorch->cFormType != 43)
     slot = aEquipIndex.index > 0 ? FUN_1403f5f00(spactorRef) : 32;
   else
     slot = aEquipIndex.index > 0 ? FUN_1403f5f00(spactorRef) : DAT_1436e5538[apTorch->animationType];

@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1413f2000
 namespace f4m_1413f2000 {
@@ -275,10 +276,6 @@ struct TESLevCharacter {
     LeveledList leveledList;
 };
 
-struct TESForm {
-    unsigned char field_00[0x1a];
-    unsigned char formType;
-};
 
 struct CachedErrorMessageBase {
     void* vtable;
@@ -301,7 +298,7 @@ extern char DAT_142d8dce0;
 void FUN_1413f2230(VirtualMachine* vm, unsigned int stackId, TESLevCharacter* leveledActor, TESForm* form, uint16_t level)
 {
     if (form != 0) {
-        if (leveledActor->leveledList.AcceptsFormType(form->formType)) {
+        if (leveledActor->leveledList.AcceptsFormType(form->cFormType)) {
             FUN_14015d3d0(&leveledActor->leveledList, leveledActor, level, 1, form);
         } else {
             FUN_141359110(form, "Cannot add invalid form to leveled actor", vm, stackId, 2);

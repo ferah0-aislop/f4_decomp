@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x140402270
@@ -262,13 +263,6 @@ public:
     void RemoveWaterObject(BGSWaterCollisionManager::BGSWaterUpdateI& arWater);
 };
 
-// src: PC_PDB_2019 (TESForm: its form type at 0x1a)
-class TESForm
-{
-public:
-    char cData00[0x1a];
-    unsigned char ucFormType;   // 0x1a
-};
 
 // src: PC_PDB_2019 (LOADED_REF_DATA: its flags at 0x20)
 struct LOADED_REF_DATA
@@ -475,7 +469,7 @@ bool TESObjectREFR::DetachHavok(NiAVObject* ap3d)
     if (!bOther3D)
     {
         GeneratePhysicsSaveExtra();
-        if (pObjectReference && pObjectReference->ucFormType == FORM_TYPE_ACOUSTIC_SPACE)
+        if (pObjectReference && pObjectReference->cFormType == FORM_TYPE_ACOUSTIC_SPACE)
         {
             TESAudio::ExitAcousticSpaceBound(*this);
             BGSAcousticSpaceListener::Evict(*this);

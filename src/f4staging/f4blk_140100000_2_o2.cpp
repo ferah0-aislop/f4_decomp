@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140102000
 namespace f4m_140102000 {
@@ -932,13 +933,6 @@ public:
     ForEachResult FUN_140102c30(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESForm {
-    virtual ~TESForm();
-    void* pFormData;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sFormInfo;
-};
 
 struct TESFullName {
     virtual ~TESFullName();

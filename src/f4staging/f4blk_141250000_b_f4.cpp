@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14125b230
 namespace f4m_14125b230 {
@@ -457,11 +458,6 @@ public:
   operator unsigned() const { return value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-class TESForm {
-public:
-  virtual ~TESForm();
-  char form[0x18];
-};
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();

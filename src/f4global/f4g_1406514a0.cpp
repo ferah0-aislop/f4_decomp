@@ -1,15 +1,11 @@
 #include "f4_common.h"
+#include "TESForm.h"
 
 class Sky;
-class TESForm;
 void FUN_1406514a0(uint8_t *self,uint8_t *a1,bool a2);
 class Sky {
 public:
     void ResetWeather();
-};
-class TESForm {
-public:
-    static ::TESForm * GetFormByNumericID(unsigned int);
 };
 
 extern uint8_t DAT_1436cb140;

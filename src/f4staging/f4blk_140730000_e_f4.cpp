@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14073e2b0
 namespace f4m_14073e2b0 {
@@ -89,16 +90,6 @@ struct BSIntrusiveRefCounted
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 
 

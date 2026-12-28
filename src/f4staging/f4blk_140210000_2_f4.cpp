@@ -14,18 +14,6 @@ namespace f4m_1402122e0 {
 class TBO_InstanceData;
 class BGSKeyword;
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    unsigned int GetFormID() const { return iFormID; }
-
-    void* pSourceFiles;         // 08
-    unsigned int iFormFlags;    // 10
-    unsigned int iFormID;       // 14
-    char cPad18[0x20 - 0x18];
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

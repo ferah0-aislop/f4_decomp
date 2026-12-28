@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140ffb070
 namespace f4m_140ffb070 {
@@ -913,11 +914,6 @@ struct NiPointer_TESObjectREFR
     TESObjectREFR* object;
 };
 
-struct TESForm
-{
-    virtual void Dummy();
-    char pad[0x18];
-};
 
 struct BSHandleRefObject
 {

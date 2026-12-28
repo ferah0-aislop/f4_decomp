@@ -1004,12 +1004,6 @@ void Object3::FUN_140d23a80()
 
 // @f4 0x140d23b10
 namespace f4m_140d23b10 {
-class TESForm
-{
-public:
-    char pad00[0x1a];
-    uint8_t formType;       // 0x1a
-};
 
 class EffectSetting
 {
@@ -1118,7 +1112,7 @@ void EnhanceWeaponEffect::Finish()
 
     if (QEffectSetting()->pAssociatedForm)
     {
-        if (QEffectSetting()->pAssociatedForm->formType == 0x18)
+        if (QEffectSetting()->pAssociatedForm->cFormType == 0x18)
             pForm = QEffectSetting()->pAssociatedForm;
     }
 

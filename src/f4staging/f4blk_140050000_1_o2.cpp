@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1400510c0
 namespace f4m_1400510c0 {
@@ -48,10 +49,6 @@ void FUN_1400510c0(ItemOwner* self)
 
 // @f4 0x140051370
 namespace f4m_140051370 {
-struct TESForm
-{
-    uint8_t pad00[0x20];
-};
 
 struct BGSMod_Template_Item
 {

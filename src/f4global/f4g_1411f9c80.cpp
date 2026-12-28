@@ -5,19 +5,11 @@
 #include "NiPoint3.h"
 #include "BSTSmartPointer_MovementControllerNPC_BSTSmartPointerIntrusiv_ceab66.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // src: PC_PDB_2019 0x1411f9c80 (function name, parameter names, local names)
 // src: PC_PDB_2019 (class, base, member, method and parameter names, layouts and slots)
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20); a private stand-in until include/ has the class
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PC_PDB_2019 (bases); the location member sits at its measured offset, 0xd0 (the reference frame's second point)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

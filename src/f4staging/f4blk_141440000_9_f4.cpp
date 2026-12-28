@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141440000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x141449550
@@ -162,20 +163,6 @@ template <class T, unsigned int N, class Policy> inline const T* BSStringT<T, N,
     return pString ? pString : DAT_142c4bb83;
 }
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned int GetFormID() const { return iFormID; }
-
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (TESQuest)
 class TESQuest : public TESForm
@@ -427,20 +414,6 @@ template <class T, unsigned int N, class Policy> inline const T* BSStringT<T, N,
     return pString ? pString : DAT_142c4bb83;
 }
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned int GetFormID() const { return iFormID; }
-
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (TESQuest)
 class TESQuest : public TESForm

@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x140dbc770
 namespace f4m_140dbc770 {
@@ -479,11 +480,6 @@ public:
   NiPoint3 kWorldTranslate;
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  unsigned char pad_0008[0x18];
-};
 
 class BSHandleRefObject {
 public:

@@ -136,15 +136,6 @@ enum ForEachResult {
 };
 }
 
-class TESForm {
-public:
-	void* vtbl;
-	void* unk08;
-	unsigned int iFormFlags;
-	unsigned int iFormID;
-	unsigned short sInGameFormFlags;
-	unsigned char cFormType;
-};
 
 namespace BGSMod {
 namespace Attachment {

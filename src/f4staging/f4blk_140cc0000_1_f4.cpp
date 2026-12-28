@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x140cc10d0
 namespace f4m_140cc10d0 {
@@ -722,13 +723,6 @@ public:
     virtual ~BSIMusicType();
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    char formData[0x18];
-};
 
 class BGSMusicType : public TESForm, public BSIMusicType {};
 

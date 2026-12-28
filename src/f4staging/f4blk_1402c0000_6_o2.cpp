@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x1402c6050
 #pragma push_macro("BGSDialogueBranch_1402c6050")
@@ -407,15 +408,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned int formFlags;
-  unsigned int formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-};
 class ExtraDataList;
 class AIProcess;
 class DialogueItem {
@@ -429,7 +421,7 @@ public:
   virtual void Refr0();
   char refData[0x100 - 0x30];
   ExtraDataList *spExtraList;
-  Actor *AsActor() throw() { return formType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
+  Actor *AsActor() throw() { return cFormType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
 };
 class Actor : public TESObjectREFR {
 public:

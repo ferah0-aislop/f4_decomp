@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1410a3160
 namespace f4m_1410a3160 {
@@ -31,18 +32,6 @@ public:
     }
 };
 
-// Only the members this function needs. No virtual function of TESForm is called here.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
 // Only the members this function needs.
 class TESObjectREFR : public TESForm, public BSHandleRefObject

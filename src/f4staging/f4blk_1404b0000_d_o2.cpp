@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1404b0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -343,23 +344,6 @@ bool BGSSoundCategory::Load(TESFile* file)
 namespace f4m_1404bd420 {
 class TESFile;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(unsigned int& auiID, TESFile* apFile);
-    static TESForm* GetFormByNumericID(unsigned int auiID);
-    void SetInitialized(bool abInit);
-
-    bool IsInitialized() const {
-        return static_cast<uint8_t>(uiFormFlags >> 3) & 1;
-    }
-
-    uint8_t pad08[0x08];
-    uint32_t uiFormFlags;
-    uint8_t pad14[0x0C];
-};
 
 class TESFullName {
 public:
@@ -455,13 +439,6 @@ void BGSSoundCategory::FUN_1404bd4f0()
 
 // @f4 0x1404bd520
 namespace f4m_1404bd520 {
-class TESForm
-{
-public:
-	virtual ~TESForm();
-
-	unsigned char pad08[0x20 - 8];
-};
 
 class TESFullName
 {
@@ -629,13 +606,7 @@ void BGSSoundCategory::FUN_1404bd660(float value)
 // @f4 0x1404bd670
 namespace f4m_1404bd670 {
 // Minimal private layouts, accepted while the shared headers lack them.
-struct TESForm {
-	virtual ~TESForm();
-	void*    sourceFiles;
-	unsigned flags;
-	unsigned formID;
-	void*    pFormExtra;
-};
+
 
 struct TESFullName {
 	virtual ~TESFullName();
@@ -837,11 +808,6 @@ bool BGSSoundCategory::CategoryMute() const
 
 // @f4 0x1404bd7f0
 namespace f4m_1404bd7f0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    char formData[24];
-};
 
 class TESFullName {
 public:

@@ -190,19 +190,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence);
 };
 
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-    unsigned int GetFormID() const { return iFormID; }
-
-    void* pVTable;
-    void* pSourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESBoundObject;
 

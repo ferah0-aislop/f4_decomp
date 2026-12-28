@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x141188850
 namespace f4m_141188850 {
@@ -16,7 +17,6 @@ class BSUntypedPointerHandle { public: uint32_t handle; };
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle { public: Handle handle; };
 
-class TESForm { public: virtual ~TESForm(); uint64_t unk08, unk10, unk18; };
 
 class BSHandleRefObject
 {

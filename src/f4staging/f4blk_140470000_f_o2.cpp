@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "TESForm.h"
 
 // @f4 0x14047f0b0
 namespace f4m_14047f0b0 {
@@ -582,27 +583,6 @@ public:
     T* _ptr;
 };
 
-// Slots after CommonLibF4 TESForms.h (AddChange, slot 0D); the others named by their offsets.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual bool AddChange(uint32_t changeFlags);
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (TESObjectREFR); extraList after CommonLibF4 TESObjectREFRs.h.
 class TESObjectREFR : public TESForm

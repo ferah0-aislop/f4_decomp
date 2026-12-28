@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1407ec250
 namespace f4m_1407ec250 {
@@ -286,13 +287,6 @@ int32_t FUN_1407ec740_Id::FUN_1407ec740()
 
 // @f4 0x1407ec760
 namespace f4m_1407ec760 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -521,18 +515,6 @@ public:
 	bool LoadFormID(uint32_t& formID);
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	static TESForm* GetFormByNumericID(uint32_t formID);
-
-	void* sourceFiles;
-	uint32_t formFlags;
-	uint32_t formID;
-	uint16_t inGameFormFlags;
-	uint8_t formType;
-};
 
 class BGSKeyword : public TESForm
 {

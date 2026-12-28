@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140f51020
 namespace f4m_140f51020 {
@@ -144,7 +145,6 @@ typedef uint64_t vfunc_t(...);
 
 class AlarmPackage;
 class MemoryManager;
-class TESForm;
 class AlarmPackage {
 public:
     virtual void Copy(TESForm * apCopy);
@@ -156,10 +156,6 @@ public:
     void Deallocate(void *, bool);
 protected:
     static void UpdateInitState(char *, unsigned int *);
-};
-class TESForm {
-public:
-    virtual void Copy(TESForm *);
 };
 
 extern uint8_t DAT_1436cb140;

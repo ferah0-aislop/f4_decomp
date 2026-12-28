@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140802140
 namespace f4m_140802140 {
@@ -124,7 +125,6 @@ namespace AnimationSystemUtils {
 
 // @f4 0x1408022c0
 namespace f4m_1408022c0 {
-class TESForm;
 
 class TESFileContainer {
 public:
@@ -142,14 +142,6 @@ public:
     virtual void CopyComponent(BaseFormComponent*, TESForm*);
 };
 
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t  cFormType;
-};
 
 class TESModel : public BaseFormComponent {
 public:

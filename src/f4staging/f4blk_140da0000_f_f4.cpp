@@ -49,17 +49,6 @@ public:
     uint32_t uiPad0C;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t cFormType;
-    uint8_t unk1B;
-    uint32_t uiPad1C;
-};
 
 class TESObjectCELL : public TESForm {
 };

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140f71b00
 namespace f4m_140f71b00 {
@@ -65,7 +66,6 @@ void FUN_140f71b00(Container* container, void* context)
 // @f4 0x140f71da0
 namespace f4m_140f71da0 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class TESForm {public:virtual ~TESForm();void* SourceFiles;unsigned int formFlags,formID;unsigned short inGameFlags;unsigned char formType;};
 class TESBoundObject:public TESForm {};
 class TBO_InstanceData;
 struct BGSObjectInstance {TESBoundObject* object;TBO_InstanceData* instanceData;};
@@ -111,7 +111,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<EquippedAttackVisitor>
  if(items){
   BSTArrayConstIterator<EquippedItem> current=items->begin();const EquippedItem* end=items->end();
   for(;current!=end;++current){
-   if(current->Item.object->formType==aeFormType){if(arFunctor(*current)==BSContainer::Stop){result=BSContainer::Stop;break;}}
+   if(current->Item.object->cFormType==aeFormType){if(arFunctor(*current)==BSContainer::Stop){result=BSContainer::Stop;break;}}
   }
  }
  return result;

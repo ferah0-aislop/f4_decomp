@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140830000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <ctype.h>
 #include <stdlib.h>
@@ -10,6 +11,7 @@
 #include "Setting.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x140830340
 namespace f4m_140830340 {
@@ -343,18 +345,6 @@ int FUN_140830880(Entry* entry)
 
 // @f4 0x1408308c0
 namespace f4m_1408308c0 {
-// src: RTTI and form record layout
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-
-    bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
-};
 
 // src: RTTI
 class TESFullName {

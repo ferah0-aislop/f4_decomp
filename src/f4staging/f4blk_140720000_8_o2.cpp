@@ -313,10 +313,6 @@ TESObjectREFR* PackageLocation::GetRunningPackageLocReference(Actor* apActor)
 
 // @f4 0x140728300
 namespace f4m_140728300 {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 struct Actor {
     uint8_t unk00[0xe0];
@@ -340,7 +336,7 @@ bool RelationCheck::FUN_140728300(Arg* arg, void* other, bool* result) {
     if (!actor) {
         return false;
     }
-    if (actor->baseForm->formType != 0x1b) {
+    if (actor->baseForm->cFormType != 0x1b) {
         return false;
     }
     if (FUN_140641000(actor)) {

@@ -4,23 +4,12 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140e38380
 namespace f4m_140e38380 {
 class Actor;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t cPad1B;
-    uint32_t iPad1C;
-};
 
 class BSHandleRefObject
 {
@@ -309,16 +298,6 @@ public:
     virtual ~IKeywordFormBase();
 };
 
-// src: RTTI (TESForm: virtual table at 0)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;   // 08
-    uint64_t unk10;   // 10
-    uint64_t unk18;   // 18
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, IKeywordFormBase at 50)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140dfe180
 namespace f4m_140dfe180 {
@@ -419,12 +420,6 @@ bool Actor::AreCombatTargetsInCombatantFaction() const
 
 // @f4 0x140dfe2c0
 namespace f4m_140dfe2c0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-private:
-    unsigned char formData[0x18];
-};
 
 class NiRefObject {
 public:

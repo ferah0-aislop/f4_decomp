@@ -230,12 +230,6 @@ public:
     template <class Visitor> void ForEachLinkedRefChild(Visitor&, BGSKeyword*);
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-private:
-    char formData[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 private:

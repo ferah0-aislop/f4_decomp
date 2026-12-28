@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140e73370
 namespace f4m_140e73370 {
@@ -1080,31 +1081,6 @@ struct Event;
 }
 struct BGSActorCellEvent;
 
-// src: RTTI
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void Save();
-    virtual void LoadHeader();
-    virtual void Sort();
-    virtual void CreateDuplicateForm();
-    virtual bool AddChange(int changeFlags);
-
-private:
-    void* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 class BSHandleRefObject : public BSIntrusiveRefCounted {};
 class IKeywordFormBase {

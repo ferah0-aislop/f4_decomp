@@ -6,16 +6,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140e3b8f0
 namespace f4m_140e3b8f0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t formState[0x18];
-};
 
 class BSHandleRefObject {
 public:

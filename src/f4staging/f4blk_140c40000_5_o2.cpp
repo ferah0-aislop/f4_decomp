@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140c45140
 namespace f4m_140c45140 {
@@ -949,19 +950,6 @@ public:
     virtual bool Unk38(BIPED_OBJECT aeSlot);
 };
 
-// The form part of an object: the form ID at 0x14, the form type at 0x1a.  src: PC_PDB_2019 (TESForm)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t iInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t unk1b;
-    uint32_t unk1c;
-};
 
 // An object with bounds; only the form part is modelled, and the armor's biped slots at 0x1e0.
 // src: PC_PDB_2019 (TESBoundObject, TESObjectARMO)

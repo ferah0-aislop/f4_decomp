@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1410c0000_c_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1410cc7f0
 namespace f4m_1410cc7f0 {
@@ -49,15 +51,6 @@ public:
 };
 
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -803,16 +796,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
 }
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned formFlags, formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-  char pad1b[5];
-  int GetFormType() const { return formType; }
-};
 class AIProcess {
 public:
   ObjectRefHandle FUN_140e75370() const throw();

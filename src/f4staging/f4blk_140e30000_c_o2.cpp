@@ -6,11 +6,12 @@
 #include "NiAVObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140e3c000
 namespace f4m_140e3c000 {
 // src: PC_PDB_2019 0x140e3c000
-class TESForm;
+
 class TESObjectREFR;
 class ExtraDataList;
 class Actor;
@@ -21,7 +22,6 @@ extern "C" Calendar* DAT_1458d0ac0;
 extern "C" const float DAT_142d411d8;
 extern "C" const float DAT_142d42588;
 class TESObjectREFR { public: virtual NiAVObject* Get3D() const; };
-class TESForm { public: void SetHavokDeath(bool b); };
 class ExtraDataList { public: void SetRagDollData(TESObjectREFR* p); };
 class Calendar { public: float GetTimeScale() const; };
 class bhkWorld { public: static bool IsActive(NiAVObject* obj, bool a, bool b); };

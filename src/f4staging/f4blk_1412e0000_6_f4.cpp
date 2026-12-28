@@ -313,13 +313,6 @@ public:
 	volatile long m_uiRefCount;
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-
-	unsigned char pad08[0x20 - 8];
-};
 
 class TESObjectREFR : public TESForm, public NiRefObject
 {

@@ -489,15 +489,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

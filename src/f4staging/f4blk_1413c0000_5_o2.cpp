@@ -4,6 +4,7 @@
 #include "NiPointer.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1413c5770
 namespace f4m_1413c5770 {
@@ -106,11 +107,6 @@ void FUN_1413c5830()
 
 // @f4 0x1413c5850
 namespace f4m_1413c5850 {
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(uint32_t formID);
-};
 
 // FUN_1413c5850: forwards the fourth argument (numeric form ID) to TESForm::GetFormByNumericID.
 TESForm* FUN_1413c5850(int unused1, int unused2, int unused3, uint32_t formID)

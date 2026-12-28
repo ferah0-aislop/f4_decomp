@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <stddef.h>
+#include "TESForm.h"
 
 // @f4 0x14039c020
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -662,18 +663,6 @@ struct OBJ_LAND {
     uint32_t unk04;    // 0x04
 };
 
-class TESForm {
-public:
-    virtual void SetFormID(uint32_t aiID, bool abUpdateFile);
-    bool IsCreated() const;
-
-    uint32_t unk08;    // 0x08
-    uint32_t unk0c;    // 0x0C
-    uint32_t unk10;    // 0x10
-    uint32_t formID;   // 0x14
-    uint32_t unk18;    // 0x18
-    uint32_t unk1c;    // 0x1C
-};
 
 class TESChildCell {
 public:
@@ -701,7 +690,7 @@ void TESObjectLAND::SetFormID(uint32_t aiID, bool abUpdateFile)
 {
     const bool loading = (Data.flags & 0x400) != 0;
     if (pLoadedData && !loading && !IsCreated()) {
-        BSPreCulledObjects::UpdateIDto3DMap(formID, nullptr);
+        BSPreCulledObjects::UpdateIDto3DMap(iFormID, nullptr);
 
         NiNode* pNode = pParentCell->Get3D();
         NiAVObject* pObject = pNode ? pNode->children.GetAt(2) : nullptr;
@@ -711,7 +700,7 @@ void TESObjectLAND::SetFormID(uint32_t aiID, bool abUpdateFile)
             BSTTuple<void (*)(void*, bool), void*> callback;
             callback.first = &FUN_1403a9200;
             callback.second = pParentCell;
-            BSPreCulledObjects::AddVisibilityCallBackForID(formID, callback);
+            BSPreCulledObjects::AddVisibilityCallBackForID(iFormID, callback);
         }
     }
     TESForm::SetFormID(aiID, abUpdateFile);

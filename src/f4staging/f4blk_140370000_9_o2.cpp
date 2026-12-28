@@ -1042,16 +1042,6 @@ struct NiPoint3 {
     float z;
 };
 
-class TESForm {
-public:
-    void* vtable;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // A 32-bit handle to a reference.  src: modding community (ObjectRefHandle)
 class ObjectRefHandle {
@@ -1094,7 +1084,7 @@ struct FormTarget {
 };
 
 FormTarget::FormTarget(TESForm* form, TESObjectREFR* ref, const NiPoint3& position, float radius)
-    : formType(form->formType), form(form), unk14(0), distance(-3.402823466e+38F), position(position), radius(radius) {
+    : formType(form->cFormType), form(form), unk14(0), distance(-3.402823466e+38F), position(position), radius(radius) {
     target = GetHandle(ref);
 }
 }   // namespace f4m_140379cd0

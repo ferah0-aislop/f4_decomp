@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1404081d0
 namespace f4m_1404081d0 {
@@ -892,10 +893,6 @@ public:
 
 extern ProcessListsVT* DAT_145aa4388;
 
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 struct OwnerData {
     uint8_t unk000[0xe0];
@@ -941,7 +938,7 @@ OwnerData* FUN_140408580(SceneNode* node) {
             if (info) {
                 result = info->owner;
                 if (result) {
-                    if (result->baseForm && result->baseForm->formType == 0x2c) {
+                    if (result->baseForm && result->baseForm->cFormType == 0x2c) {
                         OwnerData* outer = FUN_140408580(node->parent);
                         if (outer) {
                             result = outer;

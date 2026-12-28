@@ -7,6 +7,7 @@
 #include <windows.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140634030
 namespace f4m_140634030 {
@@ -846,11 +847,6 @@ namespace f4m_140634ae0 {
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
 
-class TESForm
-{
-public:
-    char pad00[0x20];
-};
 
 class BGSCollisionLayer : public TESForm
 {

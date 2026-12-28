@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x141249d70
 namespace f4m_141249d70 {
@@ -240,15 +241,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (members)
 struct OBJ_REFR

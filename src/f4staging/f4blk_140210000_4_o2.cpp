@@ -12,14 +12,6 @@ public:
     virtual ~BaseFormComponent();
 };
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-public:
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 enum FormType { kFormList = 0x5e, kMaterialType = 0x66 };
 class BGSMaterialType : public TESForm {
@@ -45,7 +37,7 @@ struct MatchMaterial {
 
     bool operator()(const TESForm* entry) const
     {
-        const BGSMaterialType* parent = entry && entry->formType == kMaterialType ?
+        const BGSMaterialType* parent = entry && entry->cFormType == kMaterialType ?
             static_cast<const BGSMaterialType*>(entry) : 0;
         matched = material->IsDescendant(parent);
         return !matched;
@@ -58,12 +50,12 @@ bool IsMatchingMaterial(unsigned int materialID, const BGSDefaultObject& default
     bool matched = false;
     BGSMaterialType* material = BGSMaterialType::GetMaterialFromID(materialID);
     if (defaultObject.form && material) {
-        if (defaultObject.form->formType == kFormList) {
+        if (defaultObject.form->cFormType == kFormList) {
             MatchMaterial visit = { matched, material };
             static_cast<BGSListForm*>(defaultObject.form)->FUN_140225900(visit);
         } else {
             TESForm* form = defaultObject.form;
-            return material->IsDescendant(form->formType == kMaterialType ? static_cast<BGSMaterialType*>(form) : 0);
+            return material->IsDescendant(form->cFormType == kMaterialType ? static_cast<BGSMaterialType*>(form) : 0);
         }
     }
     return matched;

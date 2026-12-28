@@ -1000,15 +1000,6 @@ public:
     T* pObject;
 };
 
-// src: PC_PDB_2019 (class key)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // src: PC_PDB_2019 (class key)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

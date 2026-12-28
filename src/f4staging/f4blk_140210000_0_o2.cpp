@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1402100f0
 namespace f4m_1402100f0 {
@@ -149,15 +150,6 @@ public:
   float GetValue(const ActorValueInfo &arInfo) const throw() { return GetActorValue(arInfo); }
 };
 
-class TESForm {
-public:
-  void **methods;
-  void *pSourceFiles;
-  unsigned int formFlags;
-  unsigned int formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-};
 class ActorValueInfo : public TESForm {
 public:
   char infoData[0x14c];
@@ -245,7 +237,7 @@ const Actor *IsTurret(const TESObjectREFR *apItem) throw();
 static inline Actor *AsActor(TESObjectREFR *apRef) {
   if (!apRef)
     return 0;
-  return apRef->formType == 0x41 ? static_cast<Actor *>(apRef) : 0;
+  return apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0;
 }
 
 template <class F> static inline void ForEachResourceValue(F &arFunctor) {

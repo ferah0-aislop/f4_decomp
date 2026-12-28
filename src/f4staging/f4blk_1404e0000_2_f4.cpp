@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x1404e29b0
 namespace f4m_1404e29b0 {
@@ -50,13 +51,6 @@ public:
 };
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 struct SCRIPT_HEADER {
     uint32_t variableCount;

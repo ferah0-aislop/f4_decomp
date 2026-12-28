@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140350000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x140350010
@@ -850,12 +851,6 @@ bool GetWeaponWeightProperty(const TBO_InstanceData* data, BGSModPropertyValue* 
 
 // @f4 0x140350680
 namespace f4m_140350680 {
-class TESForm
-{
-public:
-    char m_pad[0x14];
-    unsigned int formID;  // +0x14
-};
 
 class TBO_InstanceData
 {
@@ -885,7 +880,7 @@ struct BGSModPropertyValue
 // src: reasoned name. Getter of the "paAimModel" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponAimModelProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
-    value->SetInt(data->aimModel ? data->aimModel->formID : 0);
+    value->SetInt(data->aimModel ? data->aimModel->iFormID : 0);
     return true;
 }
 }   // namespace f4m_140350680

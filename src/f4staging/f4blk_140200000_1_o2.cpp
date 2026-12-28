@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <functional>
 #include "MemoryManager.h"
+#include "TESForm.h"
 
 // @f4 0x140201010
 namespace f4m_140201010 {
@@ -300,14 +301,6 @@ public:
         if (!(remaining & 0x3ff))
             DeleteThis();
     }
-};
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned flags;
-    unsigned formID;
-    char formState[8];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

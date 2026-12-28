@@ -3,21 +3,13 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x14080dc60
 namespace f4m_14080dc60 {
 class AIProcess;
 class Actor;
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned int formFlags;
-  unsigned int formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-};
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();
@@ -162,7 +154,7 @@ void BGSSynchronizedAnimationInstance::Revert() {
       NiPointer<TESObjectREFR> spRef;
       BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(current->hRef, spRef);
       if (spRef) {
-        Actor *pActor = spRef->formType == 0x41 ? static_cast<Actor *>(spRef.m_pObject) : 0;
+        Actor *pActor = spRef->cFormType == 0x41 ? static_cast<Actor *>(spRef.m_pObject) : 0;
         if (pActor) {
           if (pActor->currentProcess)
             FUN_140e79d20(pActor->currentProcess);

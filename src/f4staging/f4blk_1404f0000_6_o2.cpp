@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x1404f6250
 namespace f4m_1404f6250 {
@@ -306,13 +307,6 @@ struct SCRIPT_PARAMETER;
 class Script;
 class ScriptLocals;
 
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    void* m_vtable;                     // 00
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
-};
 
 // stand-in: TESObjectREFR (only the base object is used here)
 class TESObjectREFR : public TESForm {
@@ -350,7 +344,7 @@ bool Cmd_GetIsFormType_Execute(const SCRIPT_PARAMETER* paramInfo, const char* sc
     if (!FUN_1404e37d0(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, typeName))
         return false;
 
-    if (!strcmp(DAT_1436d67d8[thisObj->m_baseObject->m_formType].m_name, typeName))
+    if (!strcmp(DAT_1436d67d8[thisObj->m_baseObject->cFormType].m_name, typeName))
         result = 1.0f;
     if (DAT_146a8c830)
         DAT_1458e0ae0->FUN_141262e90("Get Is Form Type >> %0.2f", result);

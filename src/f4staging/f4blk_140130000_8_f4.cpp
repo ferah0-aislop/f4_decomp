@@ -1,12 +1,13 @@
 // src/f4staging/f4blk_140130000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140138260
 namespace f4m_140138260 {
-class TESForm;
 
 class BaseFormComponent
 {
@@ -93,17 +94,6 @@ enum ENUM_FORM_ID
     FORM_TYPE_NPC_ = 0x2D
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    ENUM_FORM_ID GetFormType() const { return (ENUM_FORM_ID)cFormType; }
-
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BGSAttackDataForm : public BaseFormComponent
 {

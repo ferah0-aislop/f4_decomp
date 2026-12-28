@@ -6,6 +6,7 @@
 #include <float.h>
 #include <new>
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x14070a300
 namespace f4m_14070a300 {
@@ -92,13 +93,6 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char state[8];
-  unsigned formFlags, formID;
-  char end[8];
-};
 class TESBoundObject {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

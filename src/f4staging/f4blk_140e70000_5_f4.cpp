@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e70000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -60,18 +61,6 @@ enum ENUM_FORM_ID {
     FORM_TYPE_ACHR = 0x41
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
-
-    void* pUnknown08;
-    uint32_t iFormFlags;                  // +0x10
-    uint32_t iFormID;                     // +0x14
-    uint16_t sInGameFormFlags;            // +0x18
-    uint8_t cFormType;                    // +0x1a
-};
 
 class TESBoundObject : public TESForm {
 };
@@ -270,14 +259,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arsmartPointerOut);
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
 class TESBoundObject : public TESForm {
 };

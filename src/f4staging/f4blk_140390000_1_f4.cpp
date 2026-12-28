@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140391390
 namespace f4m_140391390 {
@@ -551,15 +552,6 @@ enum MEM_CONTEXT : int {};
 class TESFileContainer { public: const TESFileArray *pArray; };
 // src: PC_PDB_2019 BaseFormComponent
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
-// src: PC_PDB_2019 TESForm
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 // src: PC_PDB_2019 TESObjectCELL
 class TESObjectCELL : public TESForm {};
 

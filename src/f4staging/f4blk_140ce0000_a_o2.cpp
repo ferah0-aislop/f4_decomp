@@ -725,14 +725,6 @@ struct BGSChangeFlags {
     uint32_t flags;
 };
 
-// The game's form records.  src: modding community (Buffout 4 PDB)
-class TESForm {
-public:
-    uint8_t pad00[0x14];
-    uint32_t formID;  // src: modding community
-    uint8_t pad18[2];
-    uint8_t formType;  // src: modding community
-};
 
 // src: modding community (Buffout 4 PDB)
 class BGSSaveLoadInitialData {
@@ -747,8 +739,8 @@ public:
 // The kind of initial data a changed form saves.  src: modding community (Buffout 4 PDB)
 uint32_t BGSSaveLoadInitialData::GetInitialDataType(TESForm* form, BGSChangeFlags flags)
 {
-    ENUM_FORM_ID formType = static_cast<ENUM_FORM_ID>(form->formType);
-    return FUN_140ceaaa0(form->formID, formType, flags);
+    ENUM_FORM_ID formType = static_cast<ENUM_FORM_ID>(form->cFormType);
+    return FUN_140ceaaa0(form->iFormID, formType, flags);
 }
 }   // namespace f4m_140ceaa80
 

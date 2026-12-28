@@ -509,7 +509,6 @@ fail:
 // @f4 0x140205540
 namespace f4m_140205540 {
 class Actor;
-struct TESForm;
 struct TESObjectREFR;
 
 extern unsigned __int64 DAT_1458e0020;
@@ -548,11 +547,6 @@ struct KeywordForm
     KeywordVTable* vtbl;
 };
 
-struct TESForm
-{
-    char pad[0x1a];
-    unsigned char formType;
-};
 
 struct TESObjectREFR
 {
@@ -589,7 +583,7 @@ haveActor:
     {
         if (!apRef->keywords.vtbl->HasKeyword(&apRef->keywords, DAT_1458e0020, bStatic))
         {
-            if (apRef->baseForm->formType == 0x29)
+            if (apRef->baseForm->cFormType == 0x29)
                 fLimit = DAT_1436dbf90;
             else
                 return 0.0f;

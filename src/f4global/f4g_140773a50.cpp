@@ -1,7 +1,9 @@
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "TESForm.h"
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -39,16 +41,6 @@ public:
     }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint64_t uiUnknown08;      // meaning unknown
-    uint32_t uiFormFlags;
-    uint32_t uiFormID;
-    uint64_t uiUnknown18;      // meaning unknown
-
-    bool IsDeleted() const { return (uiFormFlags >> 5) & 1; }
-};
 
 class TESChildCell {
 public:

@@ -98,11 +98,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
 }
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 class Actor;
 extern bool FUN_140daf800(const Actor *self) throw();
 

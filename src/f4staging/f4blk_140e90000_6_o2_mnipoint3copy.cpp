@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140e96f70
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -14,12 +15,6 @@ namespace f4m_140e96f70 {
 // PLAYER_TARGET_LOC::SaveData: writes where the player is being sent (world, position, rotation, references, options) to a save.
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (TESForm, the base of every game object)
-class TESForm
-{
-public:
-    char cFormData[0x20];
-};
 class HandleManager;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)

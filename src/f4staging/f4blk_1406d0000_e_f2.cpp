@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <float.h>
 #include <xmmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x1406de620
 namespace f4m_1406de620 {
@@ -39,15 +40,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-class TESForm {
-public:
-    virtual ~TESForm() throw();
-    char formData[8];
-    unsigned formFlags, formID;
-    char formState[2];
-    unsigned char formType;
-    char formEnd[5];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     struct Methods {
@@ -60,7 +52,7 @@ public:
     char rotation[16];
     NiPoint3 location;
     char referenceTail[0x110-0xdc];
-    bool HasFormFlag(unsigned bit) const { return ((formFlags >> bit) & 1) != 0; }
+    bool HasFormFlag(unsigned bit) const { return ((iFormFlags >> bit) & 1) != 0; }
 };
 class AIProcess {
 public:
@@ -238,7 +230,7 @@ void BGSProcedureFollowExecState::ProcessLow(BGSProcessContext& arContext, bool 
     RequestPointer<PathingRequest> spcurrentRequest;
     FUN_140dae8e0(actor, &spcurrentRequest);
     if (spRequest.ptr != spcurrentRequest.ptr) spRequest.Set(0);
-    Actor* leader = sptarget.ptr->formType == 65 ? static_cast<Actor*>(sptarget.ptr) : 0;
+    Actor* leader = sptarget.ptr->cFormType == 65 ? static_cast<Actor*>(sptarget.ptr) : 0;
     if (leader) {
         TaskQueueInterface* queue = DAT_145ac64f0;
         queue->QueueAddFollower(leader->GetActorHandle(), actor->GetActorHandle(), (fFollowRadiusMin + fFollowRadiusMax) * 0.5f);
@@ -270,7 +262,7 @@ void BGSProcedureFollowExecState::ProcessLow(BGSProcessContext& arContext, bool 
             request.ptr->Goal.SetAngleToFace(rotAngles.z, DAT_145a05394);
         } else request.ptr->Goal.SetPointToFace(leader->location, DAT_145a05394);
     }
-    request.ptr->SetActorAvoidanceParametersIgnoreOneActor(sptarget.ptr->formID);
+    request.ptr->SetActorAvoidanceParametersIgnoreOneActor(sptarget.ptr->iFormID);
     BSPathingGoal& goal = request.ptr->Goal;
     goal.flags &= ~1;
     goal.flags |= 2;

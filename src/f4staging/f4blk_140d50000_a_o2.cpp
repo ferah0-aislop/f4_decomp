@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x140d5a190
 namespace f4m_140d5a190 {
@@ -399,13 +400,6 @@ public:
 };
 
 class NiAVObject : public NiRefObject {};
-// The common head of every form.
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint8_t ucFormData[0x18];
-};
 
 // A placed reference: a form that is also reference counted.
 class TESObjectREFR : public TESForm, public NiRefObject {};
@@ -828,13 +822,6 @@ public:
 };
 
 class NiAVObject : public NiRefObject {};
-// The common head of every form.
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint8_t ucFormData[0x18];
-};
 
 // A placed reference: a form that is also reference counted.
 class TESObjectREFR : public TESForm, public NiRefObject {};

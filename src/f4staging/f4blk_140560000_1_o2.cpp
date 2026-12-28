@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140561020
 namespace f4m_140561020 {
@@ -587,19 +588,6 @@ extern uint32_t DAT_1437135a0;
 
 class ActorValueInfo;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint32_t uiUnknown10;   // meaning unknown
-    uint32_t uiFormID;
-    uint16_t usUnknown18;   // meaning unknown
-    uint8_t cFormType;
-    uint8_t cUnknown1B;     // meaning unknown
-    uint32_t uiUnknown1C;   // meaning unknown
-};
 
 class BSHandleRefObject
 {

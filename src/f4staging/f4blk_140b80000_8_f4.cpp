@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x140b88120
 namespace f4m_140b88120 {
@@ -60,13 +61,6 @@ private:
 }
 }
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formData[0x18];
-};
 
 class TESObjectCELL : public TESForm {};
 

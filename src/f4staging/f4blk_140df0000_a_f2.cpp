@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x140dfa1f0
 namespace f4m_140dfa1f0 {
@@ -172,17 +173,6 @@ class MiddleHighProcessData;
 class HighProcessData;
 class TESObjectCELL;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 class BaseFormComponent
 {

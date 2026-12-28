@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140700000
 namespace f4m_140700000 {
@@ -141,13 +142,6 @@ extern "C" void FUN_1407000e0(void* self, void* arg)
 
 // @f4 0x140700150
 namespace f4m_140700150 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 
 // src: symbol map (BGSSaveGameBuffer)

@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <memory>
 #include <stdlib.h>
+#include "TESForm.h"
 
 // @f4 0x140bede90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -249,14 +250,6 @@ public:
     uint64_t uiState[40];
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void SetTemporary();
-
-    uint64_t uiFormState[3];    // 0x08
-};
 
 class BGSListForm : public TESForm
 {

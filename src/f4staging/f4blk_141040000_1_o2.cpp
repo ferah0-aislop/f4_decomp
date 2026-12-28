@@ -289,15 +289,6 @@ bool CombatInventory::AddItem(const BGSObjectInstance &arItem) {
 
 // @f4 0x141041930
 namespace f4m_141041930 {
-struct TESForm
-{
-    const void* const* vtable;  // 00
-    void* sourceFiles;  // 08
-    uint32_t formFlags;  // 10
-    uint32_t formID;  // 14
-    uint16_t inGameFormFlags;  // 18
-    uint8_t formType;  // 1A
-};
 
 struct ObjectInstance
 {
@@ -320,7 +311,7 @@ struct ItemHandler
 bool ItemHandler::FUN_141041930(ItemTarget* target, ObjectInstance* item)
 {
     bool result = false;
-    if (item->object->formType != 0x30 || !item->FUN_1401a6390(0))
+    if (item->object->cFormType != 0x30 || !item->FUN_1401a6390(0))
     {
         if (FUN_141041760(target))
         {

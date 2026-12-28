@@ -3,17 +3,12 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x14072a110
 namespace f4m_14072a110 {
 class TESObjectREFR;
 
-// src: symbol map (TESForm)
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(uint32_t formID);
-};
 
 // src: symbol map (BSUntypedPointerHandle<21, 5>)
 template <int IndexBits, int AgeBits>
@@ -501,18 +496,6 @@ uint8_t* InitializeFieldsFromArgumentAt0And8And10And18And20And28And30And64And38A
 namespace f4m_14072a820 {
 // Finds the quest that owns a dialogue info, quest, package or scene, and caches it with one of its fields.
 
-struct TESForm
-{
-    void* vtable;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint16_t unk14;
-    uint16_t unk16;
-    uint16_t unk18;
-    uint8_t formType;
-    uint8_t unk1B;
-    uint32_t unk1C;
-};
 
 struct TESQuest : TESForm
 {
@@ -680,7 +663,7 @@ void FUN_14072a820(UnkQuestContext_14072a820* self, TESForm* form)
     if (!form)
         return;
 
-    switch (form->formType)
+    switch (form->cFormType)
     {
     case 0x4F:
         self->quest = static_cast<TESTopicInfo*>(form)->parentTopic->ownerQuest;

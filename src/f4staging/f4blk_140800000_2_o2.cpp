@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x140802090
 namespace f4m_140802090 {
@@ -420,12 +421,6 @@ NamedStaticEntry* FUN_140802bb0()
 
 // @f4 0x140802c30
 namespace f4m_140802c30 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a58128;  // a cached form
@@ -435,18 +430,12 @@ extern TESForm* DAT_145a58128;  // a cached form
 TESForm* FUN_140802c30()
 {
     TESForm* form = DAT_145a58128;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802c30
 
 // @f4 0x140802c50
 namespace f4m_140802c50 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a58160;  // a cached form
@@ -456,18 +445,12 @@ extern TESForm* DAT_145a58160;  // a cached form
 TESForm* FUN_140802c50()
 {
     TESForm* form = DAT_145a58160;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802c50
 
 // @f4 0x140802c70
 namespace f4m_140802c70 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a58320;  // a cached form
@@ -477,18 +460,12 @@ extern TESForm* DAT_145a58320;  // a cached form
 TESForm* FUN_140802c70()
 {
     TESForm* form = DAT_145a58320;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802c70
 
 // @f4 0x140802c90
 namespace f4m_140802c90 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a58198;  // a cached form
@@ -498,18 +475,12 @@ extern TESForm* DAT_145a58198;  // a cached form
 TESForm* FUN_140802c90()
 {
     TESForm* form = DAT_145a58198;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802c90
 
 // @f4 0x140802cb0
 namespace f4m_140802cb0 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a581d0;  // a cached form
@@ -519,18 +490,12 @@ extern TESForm* DAT_145a581d0;  // a cached form
 TESForm* FUN_140802cb0()
 {
     TESForm* form = DAT_145a581d0;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802cb0
 
 // @f4 0x140802cd0
 namespace f4m_140802cd0 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a58208;  // a cached form
@@ -540,18 +505,12 @@ extern TESForm* DAT_145a58208;  // a cached form
 TESForm* FUN_140802cd0()
 {
     TESForm* form = DAT_145a58208;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802cd0
 
 // @f4 0x140802cf0
 namespace f4m_140802cf0 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a58240;  // a cached form
@@ -561,18 +520,12 @@ extern TESForm* DAT_145a58240;  // a cached form
 TESForm* FUN_140802cf0()
 {
     TESForm* form = DAT_145a58240;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802cf0
 
 // @f4 0x140802d10
 namespace f4m_140802d10 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a58278;  // a cached form
@@ -582,18 +535,12 @@ extern TESForm* DAT_145a58278;  // a cached form
 TESForm* FUN_140802d10()
 {
     TESForm* form = DAT_145a58278;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802d10
 
 // @f4 0x140802d30
 namespace f4m_140802d30 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a582b0;  // a cached form
@@ -603,18 +550,12 @@ extern TESForm* DAT_145a582b0;  // a cached form
 TESForm* FUN_140802d30()
 {
     TESForm* form = DAT_145a582b0;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802d30
 
 // @f4 0x140802d50
 namespace f4m_140802d50 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a582e8;  // a cached form
@@ -624,18 +565,12 @@ extern TESForm* DAT_145a582e8;  // a cached form
 TESForm* FUN_140802d50()
 {
     TESForm* form = DAT_145a582e8;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802d50
 
 // @f4 0x140802d70
 namespace f4m_140802d70 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a58358;  // a cached form
@@ -645,18 +580,12 @@ extern TESForm* DAT_145a58358;  // a cached form
 TESForm* FUN_140802d70()
 {
     TESForm* form = DAT_145a58358;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802d70
 
 // @f4 0x140802d90
 namespace f4m_140802d90 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a58390;  // a cached form
@@ -666,18 +595,12 @@ extern TESForm* DAT_145a58390;  // a cached form
 TESForm* FUN_140802d90()
 {
     TESForm* form = DAT_145a58390;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802d90
 
 // @f4 0x140802db0
 namespace f4m_140802db0 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a583c8;  // a cached form
@@ -687,18 +610,12 @@ extern TESForm* DAT_145a583c8;  // a cached form
 TESForm* FUN_140802db0()
 {
     TESForm* form = DAT_145a583c8;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802db0
 
 // @f4 0x140802dd0
 namespace f4m_140802dd0 {
-// src: modding community (TESForm: form type byte at +0x1a; type 6 is BGSAction)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 
 extern TESForm* DAT_145a58400;  // a cached form
@@ -708,18 +625,12 @@ extern TESForm* DAT_145a58400;  // a cached form
 TESForm* FUN_140802dd0()
 {
     TESForm* form = DAT_145a58400;
-    return form && form->formType == 6 ? form : 0;
+    return form && form->cFormType == 6 ? form : 0;
 }
 }   // namespace f4m_140802dd0
 
 // @f4 0x140802df0
 namespace f4m_140802df0 {
-// src: modding community (TESForm: form type byte at +0x1a)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 extern TESForm* DAT_145a58470;  // a cached form
 
@@ -728,18 +639,12 @@ extern TESForm* DAT_145a58470;  // a cached form
 TESForm* FUN_140802df0()
 {
     TESForm* form = DAT_145a58470;
-    return form && form->formType == 0x51 ? form : 0;
+    return form && form->cFormType == 0x51 ? form : 0;
 }
 }   // namespace f4m_140802df0
 
 // @f4 0x140802e10
 namespace f4m_140802e10 {
-// src: modding community (TESForm: form type byte at +0x1a)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 extern TESForm* DAT_145a58438;  // a cached form
 
@@ -748,18 +653,12 @@ extern TESForm* DAT_145a58438;  // a cached form
 TESForm* FUN_140802e10()
 {
     TESForm* form = DAT_145a58438;
-    return form && form->formType == 0x51 ? form : 0;
+    return form && form->cFormType == 0x51 ? form : 0;
 }
 }   // namespace f4m_140802e10
 
 // @f4 0x140802e30
 namespace f4m_140802e30 {
-// src: modding community (TESForm: form type byte at +0x1a)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 extern TESForm* DAT_145a584a8;  // a cached form
 
@@ -768,18 +667,12 @@ extern TESForm* DAT_145a584a8;  // a cached form
 TESForm* FUN_140802e30()
 {
     TESForm* form = DAT_145a584a8;
-    return form && form->formType == 0x51 ? form : 0;
+    return form && form->cFormType == 0x51 ? form : 0;
 }
 }   // namespace f4m_140802e30
 
 // @f4 0x140802e50
 namespace f4m_140802e50 {
-// src: modding community (TESForm: form type byte at +0x1a)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 extern TESForm* DAT_145a584e0;  // a cached form
 
@@ -788,18 +681,12 @@ extern TESForm* DAT_145a584e0;  // a cached form
 TESForm* FUN_140802e50()
 {
     TESForm* form = DAT_145a584e0;
-    return form && form->formType == 0x51 ? form : 0;
+    return form && form->cFormType == 0x51 ? form : 0;
 }
 }   // namespace f4m_140802e50
 
 // @f4 0x140802e70
 namespace f4m_140802e70 {
-// src: modding community (TESForm: form type byte at +0x1a)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 extern TESForm* DAT_145a58518;  // a cached form
 
@@ -808,18 +695,12 @@ extern TESForm* DAT_145a58518;  // a cached form
 TESForm* FUN_140802e70()
 {
     TESForm* form = DAT_145a58518;
-    return form && form->formType == 0x51 ? form : 0;
+    return form && form->cFormType == 0x51 ? form : 0;
 }
 }   // namespace f4m_140802e70
 
 // @f4 0x140802e90
 namespace f4m_140802e90 {
-// src: modding community (TESForm: form type byte at +0x1a)
-class TESForm {
-public:
-    char unk00[0x1a];
-    uint8_t formType;  // 1a
-};
 
 extern TESForm* DAT_145a58550;  // a cached form
 
@@ -828,6 +709,6 @@ extern TESForm* DAT_145a58550;  // a cached form
 TESForm* FUN_140802e90()
 {
     TESForm* form = DAT_145a58550;
-    return form && form->formType == 0x51 ? form : 0;
+    return form && form->cFormType == 0x51 ? form : 0;
 }
 }   // namespace f4m_140802e90

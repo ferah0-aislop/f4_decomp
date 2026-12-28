@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1403a1fe0
 namespace f4m_1403a1fe0 {
@@ -297,15 +298,6 @@ public:
 
 class NiObject;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0xc];
-    uint32_t formID;
-    uint32_t unk18;
-    uint32_t unk1c;
-};
 
 class TESObjectCELL : public TESForm {
 public:
@@ -361,7 +353,7 @@ void TESObjectLAND::Detach3D()
     MemoryContextScope context(0x69);
     spQueuedTextures = 0;
     if (pLoadedData) {
-        uint32_t uiID = GetParentCellFlag() ? pParentCell->formID : formID;
+        uint32_t uiID = GetParentCellFlag() ? pParentCell->iFormID : iFormID;
         BSPreCulledObjects::UpdateIDto3DMap(uiID, 0);
         BSPreCulledObjects::RemoveVisibilityCallBackForID(uiID);
         if (pLoadedData->pMesh[0]) {

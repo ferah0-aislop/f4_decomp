@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x140e07830
 namespace f4m_140e07830 {
@@ -896,14 +897,6 @@ int FUN_140e07cc0(Context* context, GameRef* object)
 
 // @f4 0x140e07df0
 namespace f4m_140e07df0 {
-// src: modding community (F4SE TESForm: formID at 0x14, formType at 0x1a)
-struct TESForm
-{
-    uint8_t unknown000[0x14];
-    uint32_t formID;
-    uint8_t unknown018[0x2];
-    uint8_t formType;
-};
 
 struct FormOwner
 {
@@ -928,10 +921,10 @@ void FUN_140e95ef0(void* matches, TESForm* form);
 // Stops at the first form of type 0x5a that is the owner's linked form, and records it.
 VisitResult FUN_140e07df0(FormMatchVisitor* visitor, TESForm* form)
 {
-    if (form != NULL && form->formType == 0x5a)
+    if (form != NULL && form->cFormType == 0x5a)
     {
         TESForm* linked = (*visitor->owner)->linkedForm;
-        if (linked != NULL && form->formID == linked->formID)
+        if (linked != NULL && form->iFormID == linked->iFormID)
         {
             FUN_140e95ef0(visitor->matches, form);
             return kVisitStop;

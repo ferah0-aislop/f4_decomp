@@ -4,17 +4,10 @@
 #include <functional>
 #include <intrin.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x14145a140
 namespace f4m_14145a140 {
-struct TESForm {
-  void *methods;
-  void *sourceFiles;
-  unsigned formFlags;
-  unsigned formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-};
 struct TESBookReadEvent {
   TESForm *reference;
   unsigned ownerID;
@@ -156,7 +149,7 @@ BSEventNotifyControl FUN_14145a140(BookReadEventSink *sink,
   }
   if (event.reference) {
     uint64_t handle = sink->handles->methods->getHandle(
-        sink->handles, event.reference->formType, event.reference);
+        sink->handles, event.reference->cFormType, event.reference);
     if (hasInstance) {
       EventFilter filter;
       ArgumentBuilder arguments(FUN_1426fcec0);

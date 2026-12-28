@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1404fc030
 namespace f4m_1404fc030 {
@@ -559,14 +560,6 @@ bool FUN_1404fcb80(const ScriptParameter* parameters, const uint8_t* bytecode,
 
 // @f4 0x1404fccd0
 namespace f4m_1404fccd0 {
-// src: RTTI
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint8_t unk08[0x12];
-    uint8_t formType;
-};
 
 // src: RTTI
 class TESIdleForm : public TESForm {

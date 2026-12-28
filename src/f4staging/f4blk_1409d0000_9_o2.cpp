@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1409d9010
 namespace f4m_1409d9010 {
@@ -391,13 +392,6 @@ public:
     const T& GetAt(unsigned int i) const { return m_pBase[i]; }
 };
 
-class TESForm
-{
-public:
-    void* __vftable;
-    char m_pad08[0x14 - 0x08];
-    unsigned int formID;  // +0x14
-};
 
 // Extra data that tags a geometry with the form it belongs to.
 class FormIDExtraData
@@ -446,7 +440,7 @@ struct CullFormGeometryFunctor
         if (pChild->IsGeometry())
         {
             const FormIDExtraData* pExtra = (const FormIDExtraData*)pChild->GetExtraData(DAT_146542bd8);
-            if (pExtra && pExtra->formID == pForm->formID)
+            if (pExtra && pExtra->formID == pForm->iFormID)
             {
                 pChild->SetAppCulled(true);
             }
@@ -565,14 +559,6 @@ public:
     void* pFiles;  // meaning unknown
 };
 
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESObject : public TESForm {
 };
@@ -1252,14 +1238,6 @@ public:
     void* pFiles;  // meaning unknown
 };
 
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class TESObject : public TESForm {
 };
@@ -1584,7 +1562,6 @@ uint32_t FUN_1409d99c0(RecordList* list, Holder* holder)
 namespace f4m_1409d9a50 {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class TESForm:public BaseFormComponent {public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;};
 class TESBoundObject:public TESForm {};
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 struct BSTSmartPointerIntrusiveRefCount;

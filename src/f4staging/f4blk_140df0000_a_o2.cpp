@@ -553,19 +553,6 @@ int32_t FUN_140dfaee0(PointerArray* array, void* const& item)
 
 // @f4 0x140dfaf30
 namespace f4m_140dfaf30 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    uint8_t unk1B;
-    uint32_t unk1C;
-};
 
 
 void FUN_140023740(const uint32_t& handle, NiPointer<TESObjectREFR>& out);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140430510
 namespace f4m_140430510 {
@@ -282,7 +283,6 @@ int FUN_1404305c0(SubHolder* self)
 // @f4 0x1404305e0
 namespace f4m_1404305e0 {
 class NiAVObject;
-class TESForm;
 
 class BSFixedString;
 extern BSFixedString *FUN_141b41ca0(BSFixedString *) throw();
@@ -362,14 +362,6 @@ public:
 
 extern BSFixedString DAT_1458d5030, DAT_1458d5250, DAT_1458d52a0, DAT_1458d53d8;
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *pSourceFiles;
-  unsigned int flags, formID;
-  unsigned short inGameFormFlags;
-  unsigned char cFormType;
-};
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();

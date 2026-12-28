@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1404980d0
 namespace f4m_1404980d0 {
@@ -801,14 +802,6 @@ public:
 };
 
 struct TESFileContainer { class TESFileArray* pFiles; };
-class TESForm : public BaseFormComponent
-{
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BGSLocalizedString { BSFixedString cString; };
 class TESFullName : public BaseFormComponent { BGSLocalizedString cFullName; };

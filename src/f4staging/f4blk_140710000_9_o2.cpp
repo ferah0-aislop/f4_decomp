@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "TESForm.h"
 
 // @f4 0x1407190d0
 namespace f4m_1407190d0 {
@@ -387,13 +388,6 @@ __forceinline MemoryManager& GetMemoryManager()
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA

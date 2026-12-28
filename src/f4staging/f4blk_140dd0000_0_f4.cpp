@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140dd0400
 namespace f4m_140dd0400 {
@@ -24,11 +25,6 @@ struct BSHandleRefObject
     }
 };
 
-struct TESForm
-{
-    virtual void slot0();
-    unsigned char pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

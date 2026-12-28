@@ -32,17 +32,6 @@ struct TESFileContainer
     class TESFileArray* pFiles; // inferred from TESForm source-file access
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;               // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
@@ -422,18 +411,6 @@ public:
     }
 };
 
-// Only the members this function needs. No virtual function of TESForm is called here.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* SourceFiles;                // +08 real type TESFileContainer
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {

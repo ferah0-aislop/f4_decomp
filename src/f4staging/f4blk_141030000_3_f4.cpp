@@ -370,14 +370,6 @@ void WeightedItemArray::FUN_141033e20(uint32_t index, uint32_t count, void* owne
 
 // @f4 0x141033ec0
 namespace f4m_141033ec0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();

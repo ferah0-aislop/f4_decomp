@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140ce0020
 namespace f4m_140ce0020 {
@@ -476,16 +477,6 @@ namespace f4m_140ce0370 {
 class Actor;
 class BGSSaveLoadGame;
 
-class TESForm
-{
-public:
-    virtual void Unused00();
-    virtual void Unused08();
-
-    uint8_t aucUnk08[0x0c];     // 0x08
-    uint32_t uiFormID;          // 0x14
-    uint8_t aucUnk18[0x08];     // 0x18
-};
 
 // The engine's reference-counted base object: the count follows the vtable pointer.
 class BSHandleRefObject
@@ -660,7 +651,7 @@ namespace BGSSaveLoadGameUtil
             {
                 if (a.p->pUnk300)
                 {
-                    const BGSChangeFlags kFlags = DAT_145a73360->pChangesMap->GetChangeFlags(a.p->uiFormID);
+                    const BGSChangeFlags kFlags = DAT_145a73360->pChangesMap->GetChangeFlags(a.p->iFormID);
                     if (FUN_140ceaa80(a.p, kFlags) == 0)
                         a.p->InitPackageLocations(true);
                 }

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140ca70c0
 namespace f4m_140ca70c0 {
@@ -79,7 +80,6 @@ class ActorValueInfo;
 class MagicItem;
 class TESActorBase;
 class TESClass;
-class TESForm;
 class TESRace;
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
@@ -93,14 +93,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x18];
-};
 
 // src: PC_PDB_2019 0x140054d70 (GetPropertyValue); src: PDB 1.10.155 (class; the size, 0x10)
 class BGSPropertySheet

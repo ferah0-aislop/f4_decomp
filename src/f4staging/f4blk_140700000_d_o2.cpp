@@ -685,16 +685,6 @@ class BGSProcedureTravelExecState : public IProcedureTreeExecState
 {
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(uint32_t formID);
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: RTTI (MagicItem)
 class MagicItem : public TESForm

@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1410b67d0
 namespace f4m_1410b67d0 {
@@ -39,15 +40,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 enum
 {

@@ -12,6 +12,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1400c9030
 namespace f4m_1400c9030 {
@@ -471,12 +472,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class and its virtual destructor)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
 class TESObjectREFR;
 class Actor;

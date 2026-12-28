@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BaseFormComponent.h"
 #include "TESFileContainer.h"
+#include "TESForm.h"
 
 // src: PC_PDB_2019 (the game's global operator delete, 0x140003110)
 inline void operator delete(void* apMemory)
@@ -18,18 +19,6 @@ inline void* operator new(size_t size)
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
-// TESForm.h provides the field layout; the static lookup is in the symbol map.
-class TESForm : public BaseFormComponent
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class DynamicMemoryManagementPol;
 class ScriptVariable;

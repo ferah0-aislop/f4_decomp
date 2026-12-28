@@ -123,12 +123,6 @@ public:
   virtual void Other();
   virtual float GetBaseValue(ActorValueInfo *) const throw();
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formFields[0x12];
-  unsigned char cFormType;
-};
 class TESObjectREFR : public TESForm, public HandleRef {
 public:
   struct Methods {

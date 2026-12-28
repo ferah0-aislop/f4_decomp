@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14100b060
 namespace f4m_14100b060 {
@@ -805,13 +806,6 @@ extern "C" void FUN_14100be50(void* self)
 
 // @f4 0x14100be90
 namespace f4m_14100be90 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

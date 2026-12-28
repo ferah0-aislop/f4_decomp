@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x1400bb300
 namespace f4m_1400bb300 {
@@ -64,22 +65,6 @@ public:
 class TESFile;
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (class layout)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(unsigned int& aiFormID, TESFile* apFile);
-    static TESForm* GetFormByNumericID(unsigned int aiFormID);
-
-    TESFile** SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class ExtraDataList
 {

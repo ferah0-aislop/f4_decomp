@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x140146090
 namespace f4m_140146090 {
@@ -796,12 +797,6 @@ void FUN_140146e60(SoundFields* object, BaseFormComponent* source)
 namespace f4m_140146eb0 {
 class TESFile;
 
-// src: RTTI; function names from the modding community
-class TESForm {
-public:
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formID, TESFile* file);
-};
 
 TESForm* FUN_14082f6b0(uint32_t formID);
 

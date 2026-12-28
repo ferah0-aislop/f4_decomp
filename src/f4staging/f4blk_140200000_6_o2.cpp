@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x140206c80
 namespace f4m_140206c80 {
@@ -15,11 +16,6 @@ public:
     void Release() throw() {
         if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) DeleteThis();
     }
-};
-class TESForm {
-public:
-    virtual ~TESForm() throw();
-    char record[0x18];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 template <class T> class NiPointer {

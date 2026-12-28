@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1404fa070
 namespace f4m_1404fa070 {
@@ -1533,7 +1534,6 @@ struct ScriptParam;
 struct Script;
 struct ScriptLocals;
 struct AIProcess;
-struct TESForm;
 struct TESObjectREFR;
 struct Actor;
 struct ProcessLists;
@@ -1551,11 +1551,6 @@ struct BSHandleRefObject {
     }
 };
 
-struct TESForm {
-    uint8_t headerBytes[0x1A];
-    uint8_t formType;
-    uint8_t tailBytes[0x05];
-};
 
 struct TESObjectREFR : public TESForm {
     BSHandleRefObject handleRefObject;
@@ -1572,7 +1567,7 @@ struct Actor : public TESObjectREFR {
     }
 
     static Actor* FromRef(TESObjectREFR* ref) {
-        return (ref->formType == 0x41) ? static_cast<Actor*>(ref) : nullptr;
+        return (ref->cFormType == 0x41) ? static_cast<Actor*>(ref) : nullptr;
     }
 };
 

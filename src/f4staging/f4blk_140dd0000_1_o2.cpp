@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140dd1010
 namespace f4m_140dd1010 {
@@ -800,10 +801,6 @@ void FUN_140dd1c50(LockedPartOwner* owner, void* argument)
 
 // @f4 0x140dd1cc0
 namespace f4m_140dd1cc0 {
-struct TESForm {
-    uint8_t pad0[0x1a];
-    uint8_t formType;
-};
 
 struct TBO_InstanceData {
     virtual ~TBO_InstanceData();
@@ -837,7 +834,7 @@ extern bool FUN_140e1bcd0(ActorEquipManager* manager, Actor* actor, const BGSObj
 
 int FUN_140dd1cc0(const FormArray* forms, Actor* const* actorPtr) {
     for (TESForm* form : *forms) {
-        if (form && FUN_14014f2a0(form) && form->formType != 0x2b) {
+        if (form && FUN_14014f2a0(form) && form->cFormType != 0x2b) {
             BGSObjectInstance instance;
             FUN_1402f7b50(&instance, form, 0);
             FUN_140e1bcd0(DAT_1459d75c8, *actorPtr, instance, 0, 1, 0, true, false, false, true, false);

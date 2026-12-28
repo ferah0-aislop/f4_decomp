@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140404320
 namespace f4m_140404320 {
@@ -534,7 +535,6 @@ class BSPortal;
 class BSPortalGraph;
 class BaseExtraList;
 class TES;
-class TESForm;
 class TESObjectREFR;
 
 class RefHandle {
@@ -581,15 +581,6 @@ public:
     unsigned char cCellState;
 };
 
-class TESForm {
-public:
-    void* vtbl;
-    char pad08[8];
-    unsigned int uiFormFlags;
-    char pad14[6];
-    unsigned char cFormType;
-    char pad1b[5];
-};
 
 class BSPortalView {
 public:
@@ -863,7 +854,7 @@ void TESObjectREFR::Release3DRelatedData()
     if (!pGraph || !pObjectReference)
         return;
     if (pObjectReference == DAT_1459d6f00) {
-        if (!(unsigned char)((uiFormFlags >> 14) & 1)) {
+        if (!(unsigned char)((iFormFlags >> 14) & 1)) {
             BSMultiBoundRoom* pRoom = FUN_140090e70(spExtraList);
             if (pRoom)
                 FUN_141cbc910(pGraph, pRoom);

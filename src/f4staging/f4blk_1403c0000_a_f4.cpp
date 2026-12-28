@@ -360,11 +360,6 @@ public:
   virtual ~TESFormBase();
   char pad[0x20];
 };
-class TESForm {
-public:
-  char pad[0x1a];
-  unsigned char formType;
-};
 
 class TESObjectREFR {
 public:
@@ -681,7 +676,7 @@ int lambda_40eac6fc85b88dcc6c01940b4d9ba373::operator()(TESObjectREFR *apRef) co
       pobjdata = p ? FUN_1403d3970(p) : 0;
     }
     NiPointer<NiAVObject> spref3D(apRef->Get3D());
-    if (apRef->baseForm->formType == 0x25) {
+    if (apRef->baseForm->cFormType == 0x25) {
       CloningProcess cloneData(FUN_1403f8540(apRef));
       FUN_1402fdd10((BGSStaticCollection *)apRef->baseForm, spref3D, &cloneData, false, false);
       if (spref3D.ptr) {

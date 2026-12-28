@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140dd61d0
 namespace f4m_140dd61d0 {
@@ -148,10 +149,6 @@ uint32_t FUN_140dd6380(const InventoryEntries* inventory, const EntryVisit* visi
 namespace f4m_140dd6410 {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class TESForm:public BaseFormComponent {public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
- // ABI view of TESForm virtual slot48, until the full shared interface is available.
- bool IsMagicItem()const {typedef bool(*Call)(const TESForm*);return reinterpret_cast<Call>((*reinterpret_cast<void* const* const*>(this))[48])(this);}
-};
 class TESBoundObject:public TESForm {};
 class MagicItem:public TESBoundObject {
 public:
@@ -223,9 +220,6 @@ class ExtraDataList;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;};
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class TESForm:public BaseFormComponent {
-public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
-};
 class TESObject:public TESForm {};
 class TESBoundObject:public TESObject {};
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
@@ -660,11 +654,6 @@ uint32_t FUN_140dd68d0(RecordList* list, Holder* holder)
 
 // @f4 0x140dd6960
 namespace f4m_140dd6960 {
-class TESForm
-{
-public:
-    virtual void ClearForm();
-};
 
 struct Enchantment;
 class TESEnchantableForm

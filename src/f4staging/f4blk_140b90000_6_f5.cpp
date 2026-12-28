@@ -2,16 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140b969b0
 namespace f4m_140b969b0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    char formFields[0x18];
-};
 
 class TESGlobal : public TESForm {
 public:

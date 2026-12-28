@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x14058e050
 namespace f4m_14058e050 {
@@ -33,15 +34,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char formData[8];
-  unsigned formFlags, formID;
-  char formState[2];
-  unsigned char formType;
-  char formEnd[5];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   struct Methods {
@@ -56,7 +48,7 @@ public:
   char rotation[16];
   NiPoint3 location;
   char referenceTail[0x110 - 0xdc];
-  bool HasFormFlag(unsigned bit) const { return ((formFlags >> bit) & 1) != 0; }
+  bool HasFormFlag(unsigned bit) const { return ((iFormFlags >> bit) & 1) != 0; }
 };
 class AIProcess {
 public:
@@ -136,7 +128,7 @@ void BGSScene::SetSceneRandomDialoguePack() {
       RefPtr ref(pParentQuest->GetAliasedRef(*it));
       if (ref.ptr) {
         Actor *actor =
-            ref.ptr->formType == 0x41 ? static_cast<Actor *>(ref.ptr) : 0;
+            ref.ptr->cFormType == 0x41 ? static_cast<Actor *>(ref.ptr) : 0;
         if (actor) {
           if (!speaker)
             speaker = actor;

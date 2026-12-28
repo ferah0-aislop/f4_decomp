@@ -290,12 +290,6 @@ float Owner_14047e920::FUN_14047e920(float base)
 
 // @f4 0x14047e9e0
 namespace f4m_14047e9e0 {
-// src: PDB 1.10.155
-struct TESForm
-{
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
 
 // src: PDB 1.10.155
 struct __declspec(align(16)) OBJ_REFR

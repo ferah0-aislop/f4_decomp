@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x1402da1e0
 namespace f4m_1402da1e0 {
@@ -195,19 +196,6 @@ public:
     Unknown1402daeb0ScatterTable kTable;
 };
 
-// src: PC_PDB_2019 (TESForm layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pSourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t ucPad1B;
-    uint32_t uiPad1C;
-};
 
 // src: PC_PDB_2019 BGSSoundKeywordMapping (KeywordSet at 0x20)
 class BGSSoundKeywordMapping : public TESForm {

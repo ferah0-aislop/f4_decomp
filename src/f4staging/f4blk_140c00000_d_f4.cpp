@@ -428,13 +428,6 @@ struct FixedString
     void* data;
 };
 
-struct TESForm
-{
-    void*    vtbl;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t formID;             // +0x14
-};
 
 struct EntrySource
 {
@@ -475,7 +468,7 @@ void FUN_140c0df50(void* owner, EntrySource* source, EntryData* data, PipboyObje
     void* formOwner = source->form ? FUN_1401414d0(source->form) : 0;
 
     {
-        int id = source->form->formID;
+        int id = source->form->iFormID;
         if (DAT_1438cce00 != 2)
             FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
         void* memory = FUN_141b0efd0(&DAT_1438cc980, 0x20, 0, false);

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140832600
 namespace f4m_140832600 {
@@ -124,18 +125,6 @@ enum ENUM_FORM_ID {
     FORM_TYPE_ACHR = 0x41
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
-
-    void* pUnknown08;
-    uint32_t iFormFlags;                  // +0x10
-    uint32_t iFormID;                     // +0x14
-    uint16_t sInGameFormFlags;            // +0x18
-    uint8_t cFormType;                    // +0x1a
-};
 
 class TESBoundObject : public TESForm {
 };

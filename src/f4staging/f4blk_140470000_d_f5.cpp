@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x14047d4e0
 namespace f4m_14047d4e0 {
@@ -151,14 +152,6 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    void* pVTable;
-    char pad08[0x12];
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (TESObjectACTI)
 class TESObjectACTI : public TESForm
@@ -297,29 +290,6 @@ namespace RadioManager
 bool SetReceiverActive(BSPointerHandle<TESObjectREFR> aReceiver, bool abActive);
 }
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    // UnknownVirtual slots: not used here, kept only for the vtable layout.
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual28();
-    virtual void UnknownVirtual30();
-    virtual void UnknownVirtual38();
-    virtual void UnknownVirtual40();
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual60();
-    virtual bool AddChange(int aiChangeFlags);
-    void* SourceFiles;                // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -803,14 +773,6 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    void* pVTable;
-    char pad08[0x12];
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (TESObjectACTI)
 class TESObjectACTI : public TESForm
@@ -1033,14 +995,6 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    void* pVTable;
-    char pad08[0x12];
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (TESObjectACTI)
 class TESObjectACTI : public TESForm

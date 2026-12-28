@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1404e0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include <string.h>
@@ -7,6 +8,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <stdlib.h>
+#include "TESForm.h"
 
 // @f4 0x1404e7180
 #pragma push_macro("MemoryManager_1404e7180")
@@ -739,7 +741,6 @@ bool FUN_1404e7d80(void* owner, Source_1404e7d80* source, uint32_t argument)
 
 // @f4 0x1404e7e00
 namespace f4m_1404e7e00 {
-class TESForm;
 class TESObjectREFR;
 class TESFile;
 
@@ -755,71 +756,6 @@ public:
     virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile* file);
-    virtual bool LoadPartial(TESFile* file);
-    virtual bool LoadEdit(TESFile* file);
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, void* copyMap);
-    virtual bool AddChange(uint32_t changeFlags);
-    virtual void RemoveChange(uint32_t changeFlags);
-    virtual bool FindInFileFast(TESFile* file);
-    virtual bool CheckSaveGame(void* saveGameBuffer) const;
-    virtual void SaveGame(void* saveGameBuffer);
-    virtual void LoadGame(void* loadGameBuffer);
-    virtual void InitLoadGame(void* loadGameBuffer);
-    virtual void FinishLoadGame(void* loadGameBuffer);
-    virtual void Revert(void* loadGameBuffer);
-    virtual void InitItemImpl();
-    virtual TESFile* GetRevertFile() const;
-    virtual TESFile* GetDescriptionOwnerFile() const;
-    virtual uint8_t GetSavedFormType() const;
-    virtual void GetFormDetailedString(char* dest, uint32_t size) const;
-    virtual bool GetKnown() const;
-    virtual bool GetRandomAnim() const;
-    virtual bool GetPlayable(const void* data) const;
-    virtual bool IsHeadingMarker() const;
-    virtual bool IsHeadtrackMarker() const;
-    virtual bool GetDangerous() const;
-    virtual bool QHasCurrents() const;
-    virtual bool GetObstacle() const;
-    virtual bool QIsLODLandObject() const;
-    virtual bool GetOnLocalMap() const;
-    virtual bool GetMustUpdate() const;
-    virtual void SetOnLocalMap(bool value);
-    virtual bool GetIgnoredBySandbox() const;
-    virtual void SetDelete(bool deleted);
-    virtual void SetAltered(bool altered);
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound(TESFile* file);
-    virtual void SavePreviewTransform(uint32_t chunk);
-    virtual void LoadPreviewTransform(TESFile* file);
-    virtual bool IsBoundObject() const;
-    virtual bool IsObject() const;
-    virtual bool IsMagicItem() const;
-    virtual bool IsWater() const;
-    virtual TESObjectREFR* IsReference();
-    virtual const TESObjectREFR* IsReference() const;
-    virtual uint32_t GetRefCount() const;
-    virtual const char* GetTextForParsedSubTag(const void* subTag) const;
-    virtual void Copy(TESForm* copy);
-    virtual bool BelongsInGroup(void* groupForm, bool allowParentGroups, bool currentOnly);
-    virtual void CreateGroupData(void* outGroupForm, void* parentGroup);
-    virtual uint32_t GetFormEditorIDLength() const;
-    virtual const char* GetFormEditorID() const;
-
-    uint8_t GetFormType() const { return formType; }
-
-    TESFile** sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    uint8_t field_1b;
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -1057,7 +993,7 @@ inline void WriteIdleState(ScriptLineBuffer* line, const MovementSelectIdleState
 
 inline Actor* AsActor(TESObjectREFR* reference)
 {
-    return reference->formType == 0x41 ? static_cast<Actor*>(reference) : 0;
+    return reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : 0;
 }
 
 // Copies a word for use as a format argument, with every '%' replaced by '0'.

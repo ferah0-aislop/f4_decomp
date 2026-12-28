@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140bf7e60
 namespace f4m_140bf7e60 {
@@ -109,10 +110,6 @@ bool FUN_140bf7e60(RowPredicate* self, BaseLoadedInventoryModel* aDisplayItem, u
 
 // @f4 0x140bf7f90
 namespace f4m_140bf7f90 {
-struct TESForm {
-  char formFields[0x1a];
-  unsigned char formType;
-};
 struct FormManager;
 extern bool FUN_140153cc0(TESForm *);
 extern FormManager *DAT_1458d0788;
@@ -166,7 +163,7 @@ int FUN_140bf7f90(DisplayVisitor *visit, const DisplayItem &item) {
       current.form = o.form;
       TESForm *sourceForm = o.form;
       if (sourceForm && FUN_140153cc0(sourceForm) &&
-          sourceForm->formType == 0x30)
+          sourceForm->cFormType == 0x30)
         FUN_140d14a80(DAT_1458d0788, sourceForm);
       current.model = o.model;
       current.scene = o.scene;

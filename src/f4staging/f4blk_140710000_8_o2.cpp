@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "TESForm.h"
 
 // @f4 0x140718000
 namespace f4m_140718000 {
@@ -24,14 +25,6 @@ struct PACKAGE_DATA
     uint16_t packageSpecificFlags;    // A
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (TESPackageData)
 class TESPackageData
@@ -132,14 +125,6 @@ struct PACKAGE_DATA
     uint16_t packageSpecificFlags;    // A
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 // src: RTTI (TESPackageData)
 class TESPackageData
@@ -485,13 +470,6 @@ __forceinline MemoryManager& GetMemoryManager()
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -878,13 +856,6 @@ __forceinline MemoryManager& GetMemoryManager()
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -965,13 +936,6 @@ __forceinline MemoryManager& GetMemoryManager()
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -1055,13 +1019,6 @@ __forceinline MemoryManager& GetMemoryManager()
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -1386,16 +1343,6 @@ void* AllocateDefaultAlignedBytes(size_t size);
 // src: reasoned name (thread flag read by InitializeData)
 extern __declspec(thread) bool DAT_146a8c6f9;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x10 - 0x08];
-    uint32_t iFormFlags;        // 10
-    uint32_t iFormID;           // 14
-    uint8_t pad18[0x20 - 0x18];
-};
 
 // src: symbol map (TESDataHandler)
 class TESDataHandler

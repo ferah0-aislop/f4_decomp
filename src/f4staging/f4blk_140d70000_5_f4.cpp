@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140d75280
 namespace f4m_140d75280 {
@@ -99,11 +100,6 @@ class ExtraDataList {
 };
 extern bool FUN_14008cc70(ExtraDataList *self); // RemoveDroppedItemListExtraData
 
-class TESForm {
-  public:
-    virtual ~TESForm();
-    char pad08[0x20 - 0x08];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
   public:
     bool GetQuestObject() const;

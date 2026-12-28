@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141320000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -199,7 +200,6 @@ void GameScript::InventoryEventHandler::DumpEventInformationToLog(
 
 // @f4 0x141328c00
 namespace f4m_141328c00 {
-class TESForm;
 class BGSKeyword;
 class TBO_InstanceData;
 template <class T1, class T2> struct BSTTuple;
@@ -226,17 +226,6 @@ enum ENUM_FORM_ID
     kMiscObjectType = 0x23
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    void* pSourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-
-    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
-};
 
 class BGSKeyword : public TESForm
 {
@@ -330,11 +319,6 @@ bool SimpleFormPassesFilter(const TESForm& aBaseObjectToCheck, const TESObjectRE
 
 // @f4 0x141328cf0
 namespace f4m_141328cf0 {
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
 struct TESObjectREFR;
 

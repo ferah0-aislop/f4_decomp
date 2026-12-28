@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "TESForm.h"
 
 // @f4 0x140e260a0
 namespace f4m_140e260a0 {
@@ -57,13 +58,6 @@ private:
     uint32_t previousContext;
 };
 
-// src: modding community (form ID layout)
-struct TESForm {
-    void* unk00;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-};
 
 // src: reasoned name (a record keyed by form ID)
 struct FormEntry {
@@ -153,7 +147,7 @@ void FormEntryCollection::FUN_140e260a0(const TESForm* form)
     ScopedMemoryContext memoryGuard(101);
     uint32_t remaining;
     for (FormEntryArray::Iterator entry(entries.begin(remaining)); entries.hasNext(&entry, remaining);) {
-        if (entry->formID == form->formID) {
+        if (entry->formID == form->iFormID) {
             entry.entry = entries.erase(entry.entry, remaining);
         } else {
             ++entry;

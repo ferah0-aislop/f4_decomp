@@ -310,11 +310,6 @@ public:
   NiPoint3() {}
   NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 class TESObjectCELL {
 public:
   bool IsInterior() const { return (cellFlags & 1) != 0; }

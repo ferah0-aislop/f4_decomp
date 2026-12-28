@@ -6,6 +6,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14141d0e0
 namespace f4m_14141d0e0 {
@@ -788,17 +789,6 @@ public:
     TESFile** pArray;
 };
 
-// src: PC_PDB_2019 TESForm (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // A position in a BSTArray.
 template <class T>
@@ -1064,12 +1054,6 @@ public:
     static TESLeveledList* AddCalcedObject(BSScrapArray<CALCED_OBJECT>& arCalcedObjects, TESBoundObject* apObject, int aiCount, const ContainerItemExtra* apExtra, const INSTANCE_FILTER* apFilter, const char* apName);
 };
 
-class TESForm
-{
-public:
-    virtual void vf000();
-    bool IsBoundObject() const { return (*(bool (**)(const TESForm*))((*(char**)this) + 0x170))(this); }
-};
 
 struct Functor_14141daf0
 {

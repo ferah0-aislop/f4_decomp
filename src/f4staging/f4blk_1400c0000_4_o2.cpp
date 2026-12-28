@@ -476,20 +476,6 @@ public:
     bool LoadFormID(uint32_t& auiFormID);
 };
 
-// The base of every form.  src: RTTI (TESForm), modding community (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // src: f4decomp_symbols.json (TESForm::GetFormByNumericID)
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low ten bits of its count are references.  src: RTTI (BSHandleRefObject)
 class BSHandleRefObject {

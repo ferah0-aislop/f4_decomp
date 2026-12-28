@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x1405e7880
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -78,14 +79,6 @@ public:
     BSContainer::ForEachResult ForEach(const ItemFunctor& functor);
 };
 
-// src: PDB 1.10.155 (member); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class TESTopicInfo : public TESForm

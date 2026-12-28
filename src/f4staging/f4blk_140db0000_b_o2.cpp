@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140dbb280
 namespace f4m_140dbb280 {
@@ -719,15 +720,6 @@ public:
     T* ptr;  // src: reasoned name
 };
 
-// src: PC_PDB_2019 (class name)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSHandleRefObject {

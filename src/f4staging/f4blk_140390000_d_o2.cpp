@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x14039d030
 namespace f4m_14039d030 {
@@ -68,14 +69,6 @@ struct FORM_GROUP {
     unsigned __int64 iGroupOffset;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* SourceFiles;
-    unsigned iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESChildCell {
 public:
     virtual ~TESChildCell();

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140bb05d0
 namespace f4m_140bb05d0 {
@@ -11,12 +12,6 @@ class TESAmmo;
 class EnchantmentItem;
 class ActorValueInfo;
 class TESObjectWEAP;
-class TESForm {
-public:
-  virtual ~TESForm();
-  char pad[0x12];
-  unsigned char formType;
-};
 class TESEnchantableForm {
 public:
   virtual ~TESEnchantableForm();
@@ -145,7 +140,7 @@ struct lambda_699499244ecfb084a60abfa49fb3b0d2 {
 };
 // src: PC_PDB_2019 0x140bb05d0
 int lambda_699499244ecfb084a60abfa49fb3b0d2::operator()(TESForm *apObj) const {
-  if (apObj->formType == 0x2b) {
+  if (apObj->cFormType == 0x2b) {
     TBO_InstanceData *data = static_cast<TESObjectWEAP *>(apObj)->instance();
     BGSObjectInstance weapInstance(apObj, data);
     float generalDamageMult = 1.0f;

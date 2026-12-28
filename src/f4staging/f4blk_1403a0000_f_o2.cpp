@@ -124,87 +124,6 @@ struct BSHandleRefObject {
     long handleRefCount;
 };
 
-// src: RTTI and primary vtable
-class TESForm {
-public:
-    virtual void UnknownVirtual000();
-    virtual void UnknownVirtual001();
-    virtual void UnknownVirtual002();
-    virtual void UnknownVirtual003();
-    virtual void UnknownVirtual004();
-    virtual void UnknownVirtual005();
-    virtual void UnknownVirtual006();
-    virtual void UnknownVirtual007();
-    virtual void UnknownVirtual008();
-    virtual void UnknownVirtual009();
-    virtual void UnknownVirtual00A();
-    virtual void UnknownVirtual00B();
-    virtual void UnknownVirtual00C();
-    virtual void UnknownVirtual00D();
-    virtual void UnknownVirtual00E();
-    virtual void UnknownVirtual00F();
-    virtual void UnknownVirtual010();
-    virtual void UnknownVirtual011();
-    virtual void UnknownVirtual012();
-    virtual void UnknownVirtual013();
-    virtual void UnknownVirtual014();
-    virtual void UnknownVirtual015();
-    virtual void UnknownVirtual016();
-    virtual void UnknownVirtual017();
-    virtual void UnknownVirtual018();
-    virtual void UnknownVirtual019();
-    virtual void UnknownVirtual01A();
-    virtual void UnknownVirtual01B();
-    virtual void UnknownVirtual01C();
-    virtual void UnknownVirtual01D();
-    virtual void UnknownVirtual01E();
-    virtual void UnknownVirtual01F();
-    virtual void UnknownVirtual020();
-    virtual void UnknownVirtual021();
-    virtual void UnknownVirtual022();
-    virtual void UnknownVirtual023();
-    virtual void UnknownVirtual024();
-    virtual void UnknownVirtual025();
-    virtual void UnknownVirtual026();
-    virtual void UnknownVirtual027();
-    virtual void UnknownVirtual028();
-    virtual void UnknownVirtual029();
-    virtual void UnknownVirtual02A();
-    virtual void UnknownVirtual02B();
-    virtual void UnknownVirtual02C();
-    virtual void UnknownVirtual02D();
-    virtual void UnknownVirtual02E();
-    virtual void UnknownVirtual02F();
-    virtual void UnknownVirtual030();
-    virtual void UnknownVirtual031();
-    virtual void UnknownVirtual032();
-    virtual void UnknownVirtual033();
-    virtual void UnknownVirtual034();
-    virtual void UnknownVirtual035();
-    virtual void UnknownVirtual036();
-    virtual void UnknownVirtual037();
-    virtual void UnknownVirtual038();
-    virtual void UnknownVirtual039();
-    virtual void UnknownVirtual03A();
-    virtual void UnknownVirtual03B();
-    virtual void UnknownVirtual03C();
-    virtual void UnknownVirtual03D();
-    virtual void UnknownVirtual03E();
-    virtual void UnknownVirtual03F();
-    virtual void UnknownVirtual040();
-    virtual void UnknownVirtual041();
-    virtual void UnknownVirtual042();
-    virtual void UnknownVirtual043();
-    virtual void UnknownVirtual044();
-    virtual void UnknownVirtual045();
-    virtual void UnknownVirtual046();
-    virtual void UnknownVirtual047();
-    virtual void UnknownVirtual048();
-    virtual void UnknownVirtual049();
-    uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-};
 
 // src: RTTI and primary vtable, with a reasoned name for the cell callback
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -756,74 +675,6 @@ bool FUN_1403af940(ActorBase* actor, Form* criterion, int32_t minimumRank)
 // @f4 0x1403afa20
 namespace f4m_1403afa20 {
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void FormSlot01();
-    virtual void FormSlot02();
-    virtual void FormSlot03();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void FormSlot06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void FormSlot09();
-    virtual void FormSlot10();
-    virtual void FormSlot11();
-    virtual void FormSlot12();
-    virtual void FormSlot13();
-    virtual void FormSlot14();
-    virtual void FormSlot15();
-    virtual void FormSlot16();
-    virtual void FormSlot17();
-    virtual void FormSlot18();
-    virtual void FormSlot19();
-    virtual void FormSlot20();
-    virtual void FormSlot21();
-    virtual void FormSlot22();
-    virtual void FormSlot23();
-    virtual void FormSlot24();
-    virtual void FormSlot25();
-    virtual void GetFormDetailedString(char* buffer, unsigned int capacity) const;
-    virtual void FormSlot27();
-    virtual void FormSlot28();
-    virtual void FormSlot29();
-    virtual void FormSlot30();
-    virtual void FormSlot31();
-    virtual void FormSlot32();
-    virtual void FormSlot33();
-    virtual void FormSlot34();
-    virtual void FormSlot35();
-    virtual void FormSlot36();
-    virtual void FormSlot37();
-    virtual void FormSlot38();
-    virtual void FormSlot39();
-    virtual void SetDelete(bool deleted);
-    virtual void SetAltered(bool altered);
-    virtual void FormSlot42();
-    virtual void FormSlot43();
-    virtual void FormSlot44();
-    virtual void FormSlot45();
-    virtual void FormSlot46();
-    virtual void FormSlot47();
-    virtual void FormSlot48();
-    virtual void FormSlot49();
-    virtual void FormSlot50();
-    virtual void FormSlot51();
-    virtual void FormSlot52();
-    virtual void FormSlot53();
-    virtual void FormSlot54();
-    virtual void FormSlot55();
-    virtual void FormSlot56();
-    virtual void FormSlot57();
-    virtual const char* GetFormEditorID() const;
-
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESWorldSpace : public TESForm {};
 
@@ -838,7 +689,7 @@ public:
 
 private:
     bool IsInterior() const { return (cellFlags & 1) != 0; }
-    bool IsPersistent() const { return (formFlags >> 10) & 1; }
+    bool IsPersistent() const { return (iFormFlags >> 10) & 1; }
     int GetGridX() const { return exteriorData ? exteriorData->gridX : 0; }
     int GetGridY() const { return exteriorData ? exteriorData->gridY : 0; }
 
@@ -856,19 +707,19 @@ int FormatTextBuffer(char* buffer, size_t capacity, const char* format, ...);
 void TESObjectCELL::GetFormDetailedString(char* buffer, unsigned int capacity) const
 {
     if (IsInterior()) {
-        const unsigned int cellID = formID;
+        const unsigned int cellID = iFormID;
         FormatTextBuffer(buffer, capacity, "'%s' (%08X)", GetFormEditorID(), cellID);
     } else if (TESWorldSpace* world = worldSpace) {
-        const unsigned int worldID = world->formID;
+        const unsigned int worldID = world->iFormID;
         const int gridY = GetGridY();
         const int gridX = GetGridX();
         const bool persistent = IsPersistent();
-        const unsigned int cellID = formID;
+        const unsigned int cellID = iFormID;
         FormatTextBuffer(buffer, capacity, "%s'%s' (%08X) (%i, %i) in WorldSpace '%s' (%08X)",
                          persistent ? "Persistent cell " : "", GetFormEditorID(), cellID, gridX, gridY,
                          world->GetFormEditorID(), worldID);
     } else {
-        const unsigned int cellID = formID;
+        const unsigned int cellID = iFormID;
         FormatTextBuffer(buffer, capacity, "'%s' (%08X) Invalid WorldSpace", GetFormEditorID(), cellID);
     }
 }

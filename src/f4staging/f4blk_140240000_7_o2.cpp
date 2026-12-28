@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <atomic>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1402472c0
 namespace f4m_1402472c0 {
@@ -569,16 +570,6 @@ struct BSHandleRefObject
     }
 };
 
-struct TESForm
-{
-    void** vtable;
-    unsigned int unk08;
-    unsigned int unk0C;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1C;
-};
 
 struct TESObjectREFR : TESForm
 {

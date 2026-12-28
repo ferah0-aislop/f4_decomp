@@ -5,6 +5,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1412ec210
 namespace f4m_1412ec210 {
@@ -757,12 +758,6 @@ int FUN_1412ecde0(__int64 obj)
 
 // @f4 0x1412ece70
 namespace f4m_1412ece70 {
-class TESForm
-{
-public:
-    uint8_t formData[0x14];
-    uint32_t formID;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -812,9 +807,9 @@ namespace GameScript
                   bool abMatch)
         {
             hCause = ahCause;
-            const uint32_t sourceID = apSource ? apSource->formID : 0;
+            const uint32_t sourceID = apSource ? apSource->iFormID : 0;
             uiSourceID = sourceID;
-            const uint32_t projectileID = apProjectile ? apProjectile->formID : 0;
+            const uint32_t projectileID = apProjectile ? apProjectile->iFormID : 0;
             uiProjectileID = projectileID;
             ePowerHit = aePowerHit;
             eSneakHit = aeSneakHit;

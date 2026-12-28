@@ -733,17 +733,6 @@ namespace f4m_1413877c0 {
 // src: RTTI
 class SpellItem;
 
-// src: PC_PDB_2019 TESForm
-class TESForm
-{
-public:
-    void* vtbl;
-    void* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 // src: PC_PDB_2019 0x140e146b0
 class Actor

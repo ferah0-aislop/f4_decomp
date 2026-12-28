@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1402c2af0
 namespace f4m_1402c2af0 {
@@ -400,16 +401,6 @@ class TESQuest {
 public:
   ObjectHandle GetAliasedRef(unsigned) const;
 };
-class TESForm {
-public:
-  bool TestFormFlag(unsigned bit) const { return (formFlags >> bit) & 1; }
-  virtual ~TESForm();
-  char formData[8];
-  unsigned formFlags, formID;
-  unsigned short inGameFlags;
-  unsigned char formType;
-  char tail[5];
-};
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();
@@ -461,7 +452,7 @@ public:
   unsigned nVisFlags;
 };
 inline Actor *TESObjectREFR::AsActor() {
-  return formType == 65 ? static_cast<Actor *>(this) : 0;
+  return cFormType == 65 ? static_cast<Actor *>(this) : 0;
 }
 class PlayerCharacter : public Actor {
 public:

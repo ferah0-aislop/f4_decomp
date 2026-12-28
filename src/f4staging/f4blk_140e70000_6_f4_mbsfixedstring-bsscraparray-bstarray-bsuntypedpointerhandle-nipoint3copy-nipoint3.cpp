@@ -20,6 +20,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140e76110
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -153,94 +154,6 @@ public:
     unsigned char unknown00c[0x4];
 };
 
-// src: PDB 1.10.155 (class, base, virtual slots 0 to 73, members, GetFormType and its return, the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void unknown8();
-    virtual void unknown10();
-    virtual void unknown18();
-    virtual void unknown20();
-    virtual void unknown28();
-    virtual void unknown30();
-    virtual void unknown38();
-    virtual void unknown40();
-    virtual void unknown48();
-    virtual void unknown50();
-    virtual void unknown58();
-    virtual void unknown60();
-    virtual void unknown68();
-    virtual void unknown70();
-    virtual void unknown78();
-    virtual void unknown80();
-    virtual void unknown88();
-    virtual void unknown90();
-    virtual void unknown98();
-    virtual void unknowna0();
-    virtual void unknowna8();
-    virtual void unknownb0();
-    virtual void unknownb8();
-    virtual void unknownc0();
-    virtual void unknownc8();
-    virtual void unknownd0();
-    virtual void unknownd8();
-    virtual void unknowne0();
-    virtual void unknowne8();
-    virtual bool IsHeadingMarker() const;
-    virtual void unknownf8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0();
-    virtual void unknown1d8();
-    virtual void unknown1e0();
-    virtual void unknown1e8();
-    virtual void unknown1f0();
-    virtual void unknown1f8();
-    virtual void unknown200();
-    virtual void unknown208();
-    virtual void unknown210();
-    virtual void unknown218();
-    virtual void unknown220();
-    virtual void unknown228();
-    virtual void unknown230();
-    virtual void unknown238();
-    virtual void unknown240();
-    virtual void unknown248();
-
-    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
-
-    unsigned char unknown008[0x8];
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-    unsigned char unknown01b[0x5];
-};
 
 // src: PDB 1.10.155 (base, the size, 0x68)
 class TESBoundObject : public TESForm

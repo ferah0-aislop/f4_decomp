@@ -771,13 +771,6 @@ class TESObjectREFR;
 class Script;
 class ScriptLocals;
 
-// stand-in: TESForm (polymorphic; only the vtable is used here)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: TESFullName (only the name getter is used here)
 class TESFullName {

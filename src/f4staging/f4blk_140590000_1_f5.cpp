@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1405911d0
 namespace f4m_1405911d0 {
@@ -36,11 +37,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char formData[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   struct Methods {

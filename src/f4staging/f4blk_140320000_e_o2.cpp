@@ -306,15 +306,6 @@ public:
     const char *pString;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm() throw();
-    void *sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 class BGSTextureSet;
 
@@ -350,7 +341,7 @@ public:
 class Actor;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
-    Actor *AsActor() throw() { return formType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
+    Actor *AsActor() throw() { return cFormType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
     char refrData[0x440 - 0x30];
 };
 

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x140211870
 namespace f4m_140211870 {
@@ -95,10 +96,6 @@ uint32_t FUN_140211bf0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140211ea0
 namespace f4m_140211ea0 {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 struct FormRegistry;
 struct FormOwner;
@@ -113,7 +110,7 @@ struct RegisterFormFunctor {
 
 // Registers the form under the matching slot.
 uint32_t RegisterFormFunctor::FUN_140211ea0(TESForm* form) {
-    if (form->formType == 4) {
+    if (form->cFormType == 4) {
         FUN_140211cf0(registry, *owner, form, *owner, 0);
     } else {
         FUN_140211cf0(registry, *owner, 0, *owner, form);

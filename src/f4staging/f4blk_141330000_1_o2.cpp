@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <functional>
+#include "TESForm.h"
 
 // @f4 0x1413311d0
 namespace f4m_1413311d0 {
@@ -266,12 +267,6 @@ namespace f4m_141331950 {
 class Actor;
 class TESObjectREFR;
 
-// Only the form type byte is needed here.
-class TESForm {
-public:
-    uint8_t pad[0x1a];
-    uint8_t formType;
-};
 
 namespace BSScript {
 // src: RTTI (class); slot order from the modding community
@@ -324,7 +319,7 @@ bool LOSDetectionEventData::Process(void* context, BSScript::IObjectHandlePolicy
     TESForm* viewerForm = policy->GetObjectForHandle(0x40, viewerHandle);
     TESForm* target = policy->GetObjectForHandle(0x40, targetHandle);
     Actor* viewer = 0;
-    if (viewerForm && viewerForm->formType == 0x41)
+    if (viewerForm && viewerForm->cFormType == 0x41)
         viewer = (Actor*)viewerForm;
     bool handled = false;
     if (viewer && target) {

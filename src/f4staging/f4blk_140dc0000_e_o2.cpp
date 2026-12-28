@@ -244,12 +244,6 @@ uint32_t FUN_140dce300(char* arg0, char* arg1)
 
 // @f4 0x140dce350
 namespace f4m_140dce350 {
-class TESForm
-{
-public:
-    char pad00[0x1A];
-    uint8_t formType;           // 0x1A
-};
 
 // The actor's inventory-change listener interface (slot 6 takes the signed count).
 class ItemCountSink_140dce350
@@ -285,7 +279,7 @@ struct CountVisitor_140dce350
 
 int CountVisitor_140dce350::FUN_140dce350(TESForm* item, uint32_t count)
 {
-    if (item && item->formType == 0x62 && count)
+    if (item && item->cFormType == 0x62 && count)
     {
         float sign = *adding ? DAT_142c48d60 : DAT_142c4b1f0;
         owner->sink.OnItemCount(1, item, (float)count * sign);

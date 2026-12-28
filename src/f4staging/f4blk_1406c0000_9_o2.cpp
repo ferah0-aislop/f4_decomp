@@ -1042,13 +1042,6 @@ extern "C" void FUN_1406c9e20(void* self, void* arg)
 
 // @f4 0x1406c9e80
 namespace f4m_1406c9e80 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

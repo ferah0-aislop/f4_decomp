@@ -529,25 +529,6 @@ public:
 };
 BSExtraData *GetFactionChangesExtraData(const ExtraDataList *) throw();
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  virtual void V1();
-  virtual void V2();
-  virtual void V3();
-  virtual void V4();
-  virtual void V5();
-  virtual void V6();
-  virtual void V7();
-  virtual void V8();
-  virtual void V9();
-  virtual void V10();
-  virtual void V11();
-  virtual void V12();
-  virtual void AddChange(unsigned int auiChangeFlags);
-  char pad[0x12];
-  unsigned char formType;
-};
 class TESObjectREFR : public TESForm {
 public:
   char pad2[0x100 - 0x20];
@@ -574,7 +555,7 @@ bool Script::RemoveFromAllFactionsFunction(const SCRIPT_PARAMETER *apParameters,
                                            Script *apScript, ScriptLocals *apScriptLocals,
                                            float &afReturnValue, unsigned int &auiOffset) {
   if (apRefObject) {
-    Actor *pActor = apRefObject->formType == 0x41 ? static_cast<Actor *>(apRefObject) : 0;
+    Actor *pActor = apRefObject->cFormType == 0x41 ? static_cast<Actor *>(apRefObject) : 0;
     if (pActor) {
       pActor->AddChange(0x80000000);
       TESNPC *pNPC = pActor->GetNPC();

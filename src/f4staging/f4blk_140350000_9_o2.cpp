@@ -10,6 +10,7 @@
 #include <string.h>
 #include <type_traits>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140359040
 namespace f4m_140359040 {
@@ -1465,12 +1466,6 @@ namespace f4m_140359dc0 {
 // src: PC_PDB_2019 0x140359dc0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class TESForm
-{
-public:
-    char pad[0x14];
-    unsigned int formID; // +0x14
-};
 
 struct LEVELED_OBJECT
 {
@@ -1483,7 +1478,7 @@ struct Lambda_140359dc0
     unsigned int& raiFormID;
     BSContainer::ForEachResult operator()(TESForm* apForm) const
     {
-        return apForm->formID != raiFormID ? BSContainer::kContinue : BSContainer::kStop;
+        return apForm->iFormID != raiFormID ? BSContainer::kContinue : BSContainer::kStop;
     }
 };
 

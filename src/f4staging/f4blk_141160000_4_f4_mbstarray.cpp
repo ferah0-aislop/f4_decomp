@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1411649e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -29,14 +30,6 @@ public:
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x1a - 0x8];
-	uint8_t ucFormType;
-	uint8_t pad1b[0x20 - 0x1b];
-};
 
 class TBO_InstanceData
 {
@@ -482,7 +475,7 @@ CombatBehaviorContextMelee::CombatBehaviorContextMelee(const CombatInventoryItem
 	EquipIndex = spattacker.pPointer->GetEquipIndex(apEquippedItem->pSlot);
 	BGSObjectInstance& rItem = Item;
 	rItem = apEquippedItem->GetItem();
-	BGSObjectInstanceT<TESObjectWEAP> weapon(rItem.pObject->ucFormType == 0x2b ? BGSObjectInstanceT<TESObjectWEAP>(rItem.pObject, rItem.pInstanceData) : BGSObjectInstanceT<TESObjectWEAP>(0, 0));
+	BGSObjectInstanceT<TESObjectWEAP> weapon(rItem.pObject->cFormType == 0x2b ? BGSObjectInstanceT<TESObjectWEAP>(rItem.pObject, rItem.pInstanceData) : BGSObjectInstanceT<TESObjectWEAP>(0, 0));
 	if (eType == ATTACK_TYPE_1)
 		fReach = DAT_143726d80;
 	else if (weapon.pObject && (uint8_t)(((uint8_t*)weapon.pObject)[0x2cf] - 7) <= 2)

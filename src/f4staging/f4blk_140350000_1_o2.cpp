@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140350000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x140351070
@@ -1046,12 +1047,6 @@ bool GetWeaponAimModelBaseStabilityProperty(const TBO_InstanceData* data, BGSMod
 
 // @f4 0x1403518b0
 namespace f4m_1403518b0 {
-class TESForm
-{
-public:
-    char m_pad[0x14];
-    unsigned int formID;  // +0x14
-};
 
 class TBO_InstanceData
 {
@@ -1081,7 +1076,7 @@ struct BGSModPropertyValue
 // src: reasoned name. Getter of the "pzZoomData" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponZoomDataProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
-    value->SetInt(data->zoomData ? data->zoomData->formID : 0);
+    value->SetInt(data->zoomData ? data->zoomData->iFormID : 0);
     return true;
 }
 }   // namespace f4m_1403518b0
@@ -1857,12 +1852,6 @@ void SetWeaponAttackSoundProperty(TBO_InstanceData* data, const BGSModPropertyMo
 
 // @f4 0x140351d60
 namespace f4m_140351d60 {
-class TESForm
-{
-public:
-    char m_pad[0x14];
-    unsigned int formID;  // +0x14
-};
 
 class TBO_InstanceData
 {
@@ -1892,7 +1881,7 @@ struct BGSModPropertyValue
 // src: reasoned name. Getter of the "psAttackSound" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponAttackSoundProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
-    value->SetInt(data->attackSound ? data->attackSound->formID : 0);
+    value->SetInt(data->attackSound ? data->attackSound->iFormID : 0);
     return true;
 }
 }   // namespace f4m_140351d60
@@ -1933,12 +1922,6 @@ void SetWeaponAttackSound2DProperty(TBO_InstanceData* data, const BGSModProperty
 
 // @f4 0x140351db0
 namespace f4m_140351db0 {
-class TESForm
-{
-public:
-    char m_pad[0x14];
-    unsigned int formID;  // +0x14
-};
 
 class TBO_InstanceData
 {
@@ -1968,7 +1951,7 @@ struct BGSModPropertyValue
 // src: reasoned name. Getter of the "psAttackSound2D" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponAttackSound2DProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
-    value->SetInt(data->attackSound2D ? data->attackSound2D->formID : 0);
+    value->SetInt(data->attackSound2D ? data->attackSound2D->iFormID : 0);
     return true;
 }
 }   // namespace f4m_140351db0
@@ -2009,12 +1992,6 @@ void SetWeaponAttackLoopProperty(TBO_InstanceData* data, const BGSModPropertyMod
 
 // @f4 0x140351e00
 namespace f4m_140351e00 {
-class TESForm
-{
-public:
-    char m_pad[0x14];
-    unsigned int formID;  // +0x14
-};
 
 class TBO_InstanceData
 {
@@ -2044,7 +2021,7 @@ struct BGSModPropertyValue
 // src: reasoned name. Getter of the "psAttackLoop" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponAttackLoopProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
-    value->SetInt(data->attackLoop ? data->attackLoop->formID : 0);
+    value->SetInt(data->attackLoop ? data->attackLoop->iFormID : 0);
     return true;
 }
 }   // namespace f4m_140351e00
@@ -2085,12 +2062,6 @@ void SetWeaponAttackFailSoundProperty(TBO_InstanceData* data, const BGSModProper
 
 // @f4 0x140351e50
 namespace f4m_140351e50 {
-class TESForm
-{
-public:
-    char m_pad[0x14];
-    unsigned int formID;  // +0x14
-};
 
 class TBO_InstanceData
 {
@@ -2120,7 +2091,7 @@ struct BGSModPropertyValue
 // src: reasoned name. Getter of the "psAttackFailSound" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponAttackFailSoundProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
-    value->SetInt(data->attackFailSound ? data->attackFailSound->formID : 0);
+    value->SetInt(data->attackFailSound ? data->attackFailSound->iFormID : 0);
     return true;
 }
 }   // namespace f4m_140351e50
@@ -2161,12 +2132,6 @@ void SetWeaponIdleSoundProperty(TBO_InstanceData* data, const BGSModPropertyMod*
 
 // @f4 0x140351ea0
 namespace f4m_140351ea0 {
-class TESForm
-{
-public:
-    char m_pad[0x14];
-    unsigned int formID;  // +0x14
-};
 
 class TBO_InstanceData
 {
@@ -2196,7 +2161,7 @@ struct BGSModPropertyValue
 // src: reasoned name. Getter of the "psIdleSound" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponIdleSoundProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
-    value->SetInt(data->idleSound ? data->idleSound->formID : 0);
+    value->SetInt(data->idleSound ? data->idleSound->iFormID : 0);
     return true;
 }
 }   // namespace f4m_140351ea0
@@ -2237,12 +2202,6 @@ void SetWeaponEquipSoundProperty(TBO_InstanceData* data, const BGSModPropertyMod
 
 // @f4 0x140351ef0
 namespace f4m_140351ef0 {
-class TESForm
-{
-public:
-    char m_pad[0x14];
-    unsigned int formID;  // +0x14
-};
 
 class TBO_InstanceData
 {
@@ -2272,7 +2231,7 @@ struct BGSModPropertyValue
 // src: reasoned name. Getter of the "psEquipSound" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponEquipSoundProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
-    value->SetInt(data->equipSound ? data->equipSound->formID : 0);
+    value->SetInt(data->equipSound ? data->equipSound->iFormID : 0);
     return true;
 }
 }   // namespace f4m_140351ef0
@@ -2313,12 +2272,6 @@ void SetWeaponUnEquipSoundProperty(TBO_InstanceData* data, const BGSModPropertyM
 
 // @f4 0x140351f40
 namespace f4m_140351f40 {
-class TESForm
-{
-public:
-    char m_pad[0x14];
-    unsigned int formID;  // +0x14
-};
 
 class TBO_InstanceData
 {
@@ -2348,7 +2301,7 @@ struct BGSModPropertyValue
 // src: reasoned name. Getter of the "psUnEquipSound" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponUnEquipSoundProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
-    value->SetInt(data->unEquipSound ? data->unEquipSound->formID : 0);
+    value->SetInt(data->unEquipSound ? data->unEquipSound->iFormID : 0);
     return true;
 }
 }   // namespace f4m_140351f40
@@ -2389,12 +2342,6 @@ void SetWeaponFastEquipSoundProperty(TBO_InstanceData* data, const BGSModPropert
 
 // @f4 0x140351f90
 namespace f4m_140351f90 {
-class TESForm
-{
-public:
-    char m_pad[0x14];
-    unsigned int formID;  // +0x14
-};
 
 class TBO_InstanceData
 {
@@ -2424,7 +2371,7 @@ struct BGSModPropertyValue
 // src: reasoned name. Getter of the "psFastEquipSound" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponFastEquipSoundProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
-    value->SetInt(data->fastEquipSound ? data->fastEquipSound->formID : 0);
+    value->SetInt(data->fastEquipSound ? data->fastEquipSound->iFormID : 0);
     return true;
 }
 }   // namespace f4m_140351f90
@@ -2465,12 +2412,6 @@ void SetWeaponImpactDataSetProperty(TBO_InstanceData* data, const BGSModProperty
 
 // @f4 0x140351fe0
 namespace f4m_140351fe0 {
-class TESForm
-{
-public:
-    char m_pad[0x14];
-    unsigned int formID;  // +0x14
-};
 
 class TBO_InstanceData
 {
@@ -2500,7 +2441,7 @@ struct BGSModPropertyValue
 // src: reasoned name. Getter of the "piImpactDataSet" weapon instance property (the string sits next to it in the property table).
 bool GetWeaponImpactDataSetProperty(const TBO_InstanceData* data, BGSModPropertyValue* value)
 {
-    value->SetInt(data->impactDataSet ? data->impactDataSet->formID : 0);
+    value->SetInt(data->impactDataSet ? data->impactDataSet->iFormID : 0);
     return true;
 }
 }   // namespace f4m_140351fe0

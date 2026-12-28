@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1404b0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -141,21 +142,6 @@ public:
     BSTArrayBase base;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void ClearData();
-
-    char pad08[0x20 - 8];
-};
 
 class BGSListForm : public TESForm
 {
@@ -185,24 +171,6 @@ void BGSListForm::ClearData()
 
 // @f4 0x1404b0650
 namespace f4m_1404b0650 {
-// src: modding community (TESForm layout)
-class TESForm {
-public:
-    virtual void InitItemImpl();
-
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(unsigned int& formID, TESFile* file);
-    static TESForm* GetFormByNumericID(unsigned int formID);
-    void SetInitialized(bool initialized);
-    bool IsInitialized() { return (formFlags >> 3) & 1; }
-
-protected:
-    void* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 // src: PC_PDB_2019 (iterator type)
 template <class T>
@@ -464,10 +432,6 @@ namespace f4m_1404b0960 {
 // BGSListForm::ContainsOnlyType
 // src: PDB 1.10.155 0x1404b0960
 
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t formType;   // +0x1a
-};
 
 // The form list's array of TESForm*: the engine's heap allocator block followed by its element count.
 struct FormArray {
@@ -491,7 +455,7 @@ bool BGSListForm::ContainsOnlyType(uint32_t type) const
 {
     bool result = !forms.empty();
     for (TESForm* form : forms) {
-        result = form->formType == type;
+        result = form->cFormType == type;
         if (!result)
             break;
     }
@@ -515,33 +479,6 @@ int FUN_1404b09c0(Owner_1404b09c0* p) { return p->value; }
 namespace f4m_1404b0c70 {
 // src: PC_PDB_2019 0x1404b0c70 (BGSListForm::RemoveScriptAddedForm, Shared/TESForms/Gameplay/BGSListForm.cpp)
 
-// src: RTTI / CommonLibF4 (TESForm vtable: slot 13 AddChange)
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	virtual void VirtualSlot01();
-	virtual void VirtualSlot02();
-	virtual void VirtualSlot03();
-	virtual void VirtualSlot04();
-	virtual void VirtualSlot05();
-	virtual void VirtualSlot06();
-	virtual void VirtualSlot07();
-	virtual void VirtualSlot08();
-	virtual void VirtualSlot09();
-	virtual void VirtualSlot10();
-	virtual void VirtualSlot11();
-	virtual void VirtualSlot12();
-	virtual bool AddChange(uint32_t auiChangeFlags);
-
-	uint32_t GetFormID() const { return iFormID; }
-
-	void* pSourceFiles;      // 08
-	uint32_t iFormFlags;     // 10
-	uint32_t iFormID;        // 14
-	uint16_t sInGameFormFlags; // 18
-	uint8_t cFormType;       // 1A
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x141022060
 namespace f4m_141022060 {
@@ -850,18 +851,6 @@ bool FUN_141022cb0(void* context, ManagedObject* const& object)
 namespace f4m_141022d00 {
 // src: modding community
 class TESFile;
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    TESFile** sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    uint32_t loadOrder;
-};
 
 class BSHandleRefObject {
 public:

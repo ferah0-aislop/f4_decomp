@@ -1103,14 +1103,6 @@ bool FUN_140fbcc10(ManagedObject* const& object)
 
 // @f4 0x140fbcce0
 namespace f4m_140fbcce0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 class Hazard : public TESObjectREFR {};
 template<unsigned IndexBits, unsigned AgeBits>
 struct BSUntypedPointerHandle {

@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1405f03c0
 namespace f4m_1405f03c0 {
@@ -38,13 +39,6 @@ public:
 };
 
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };

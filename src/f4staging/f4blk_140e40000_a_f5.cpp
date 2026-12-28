@@ -4,20 +4,12 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "Setting.h"
+#include "TESForm.h"
 
 // @f4 0x140e4ac30
 namespace f4m_140e4ac30 {
 // Private stand-ins (Q5). Handle, smart pointer and GetSmartPointer body follow library claim L0582.
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class BSHandleRefObject {
 public:

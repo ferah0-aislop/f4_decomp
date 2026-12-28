@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1401d5040
 namespace f4m_1401d5040 {
@@ -67,12 +68,6 @@ UnknownData* FUN_1401d5090()
 
 // @f4 0x1401d50b0
 namespace f4m_1401d50b0 {
-// src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
 // src: RTTI (class key) (form type 6)
 class BGSAction;
@@ -86,7 +81,7 @@ namespace JetpackUtils {
 BGSAction* GetActionPostJetpack()
 {
     TESForm* form = DAT_1458d5628;
-    if (form && form->formType == 6) {
+    if (form && form->cFormType == 6) {
         return reinterpret_cast<BGSAction*>(form);
     }
     return 0;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140110000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x1401186f0
@@ -59,7 +60,6 @@ struct TESObjectCELL {
     unsigned short sCellFlags;      // 40  src: PDB 1.10.155
 };
 
-struct TESForm;
 
 struct TESDataHandler {
     char pad_0000[0x1012];
@@ -136,10 +136,6 @@ public:
     virtual const char* GetFormEditorID() { return ""; }  // 1D0, slot 3A  src: CommonLibF4
 };
 
-struct TESForm : TESFormVtbl60 {
-    char pad_08[0x12];
-    unsigned __int8 cFormType;      // 1A  src: PDB 1.10.155
-};
 
 // Globals.  src: PDB 1.10.155
 extern TESObjectCELL* DAT_1458d3070;             // pLastLoadedCell

@@ -84,13 +84,6 @@ void FUN_140e99540(PlayerCharacter* __restrict apThis, int aiHours)
 
 // @f4 0x140e996f0
 namespace f4m_140e996f0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formData[0x18];
-};
 
 class NiRefObject {
 public:

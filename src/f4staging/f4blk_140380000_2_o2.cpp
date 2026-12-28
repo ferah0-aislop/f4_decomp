@@ -552,14 +552,6 @@ void FUN_140382790(void* first, void* second, void* third, uint8_t flag)
 namespace f4m_1403827f0 {
 class TESFile;
 
-class TESForm
-{
-public:
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formId, TESFile* file);
-
-    virtual ~TESForm();
-};
 
 struct Lambda_1403827f0
 {

@@ -61,12 +61,6 @@ public:
     bool SetGraphVariable(const BSFixedString& arName, float afValue);
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

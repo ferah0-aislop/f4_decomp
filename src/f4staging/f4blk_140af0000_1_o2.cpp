@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140af1120
 namespace f4m_140af1120 {
@@ -372,11 +373,6 @@ void FUN_140af1700(void)
 
 // @f4 0x140af1aa0
 namespace f4m_140af1aa0 {
-class TESForm {
-public:
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 class TESObjectREFR;
 
@@ -398,7 +394,7 @@ bool FUN_140eb7620(void* player, TESForm* target, uint32_t count);
 
 // Resolves the activation target and records whether the player may activate it; returns 1 to keep notifying.
 inline TESForm* AsReference(TESForm* form) {
-    return form->formType == 0x41 ? form : 0;
+    return form->cFormType == 0x41 ? form : 0;
 }
 
 uint32_t FUN_140af1aa0(ActivateContext* context, ActivateEvent* event) {

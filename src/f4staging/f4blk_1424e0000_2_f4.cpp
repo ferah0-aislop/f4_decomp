@@ -7,19 +7,12 @@
 #include <xmmintrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1424e2080
 namespace f4m_1424e2080 {
 class BSNavmeshObstacleData;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* SourceFiles;
-    unsigned iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESChildCell {
 public:
     virtual void* GetChildCell() = 0;

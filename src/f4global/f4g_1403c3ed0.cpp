@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 typedef uint64_t vfunc_t(...);
 
 class BGSLoadedReferenceCollection;
@@ -11,7 +12,6 @@ class BSTreeNode;
 class ExtraDataList;
 class NiNode;
 class NiPoint3;
-class TESForm;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
@@ -38,10 +38,6 @@ class ExtraDataList {
 public:
     ::BGSPrimitive * GetPrimitive() const;
     ::TESWorldSpace * GetInteriorLODWorldSpace() const;
-};
-class TESForm {
-public:
-    void SetInGameFormFlags(unsigned short, bool);
 };
 class TESObjectREFR {
 public:

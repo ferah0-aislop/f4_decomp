@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x140df7020
 namespace f4m_140df7020 {
@@ -148,13 +149,6 @@ public:
     virtual float GetActorValue(const ActorValueInfo& value) const;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    unsigned char formData[0x18];
-};
 
 class BSHandleRefObject {
 public:

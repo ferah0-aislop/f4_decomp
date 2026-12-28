@@ -26,15 +26,6 @@ public:
     volatile long refCount;
 };
 
-class TESForm {
-public:
-    virtual void Unk00();
-    uint64_t unk08;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // A counted pointer to a reference.  src: modding community
 
@@ -802,15 +793,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

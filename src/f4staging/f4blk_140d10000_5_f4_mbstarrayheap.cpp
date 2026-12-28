@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x140d15db0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -36,18 +37,6 @@ public:
     TESCondition Conditions;
 };
 
-class TESForm
-{
-public:
-    bool IsCreated() const;
-
-    unsigned char unknown000[0x10];
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-    unsigned char unknown01b[0x5];
-};
 
 template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase

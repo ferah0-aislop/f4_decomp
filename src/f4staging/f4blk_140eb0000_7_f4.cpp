@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140eb76e0
 namespace f4m_140eb76e0 {
@@ -102,11 +103,6 @@ public:
     long m_uiRefCount;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t unk08[0x20 - 0x08];
-};
 
 class Actor;
 

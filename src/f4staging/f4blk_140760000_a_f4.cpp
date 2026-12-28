@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14076ab60
 namespace f4m_14076ab60 {
@@ -131,7 +132,6 @@ public:
     bool operator==(const BSPointerHandle& o) const { return handle == o.handle; }
 };
 
-class TESForm { public: virtual ~TESForm(); char record[0x18]; };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
 

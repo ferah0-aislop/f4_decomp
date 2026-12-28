@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -103,16 +104,6 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk008;
-    unsigned int uiFormFlags;               // +0x10
-    unsigned int uiFormID;                  // +0x14
-    uint64_t unk018;
-};
 
 // The attack data the weapon's data points at: the seconds its attack takes to reach the throw.
 class BGSAttackData
@@ -726,7 +717,7 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
         const BGSEquipIndex kOwnerIndex = EquipIndex;
         unsigned int uiOwnerID;
         if (Weapon.pObject != 0)
-            uiOwnerID = Weapon.pObject->uiFormID << 8;
+            uiOwnerID = Weapon.pObject->iFormID << 8;
         else
             uiOwnerID = 0;
         pAimOwner->uiOwnerID = uiOwnerID | kOwnerIndex.uiIndex;

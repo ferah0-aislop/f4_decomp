@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1413fdf10
 namespace f4m_1413fdf10 {
@@ -50,16 +51,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;           // +0x14
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class ExtraDataList;
 

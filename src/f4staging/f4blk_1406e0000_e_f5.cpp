@@ -8,6 +8,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1406ee810
 namespace f4m_1406ee810 {
@@ -146,15 +147,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases, member, GetAngleOnReference)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

@@ -247,19 +247,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members)
-class TESForm
-{
-public:
-    virtual ~TESForm();         // 00
-
-    void* sourceFiles;          // 08
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 class TESObjectREFR;
 
@@ -276,7 +263,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     // src: reasoned name (form flag bit 14: the reference is persistent)
-    bool IsPersistentRef() const { return ((formFlags >> 14) & 1) != 0; }
+    bool IsPersistentRef() const { return ((iFormFlags >> 14) & 1) != 0; }
 
     // src: PC_PDB_2019 0x140481020
     void SetLinkedRef(TESObjectREFR* apRef, BGSKeyword* apKeyword);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1405640f0
 namespace f4m_1405640f0 {
@@ -82,13 +83,6 @@ public:
 };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* files; };
-class TESForm : public BaseFormComponent {
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 
 class BGSEquipSlot : public TESForm {

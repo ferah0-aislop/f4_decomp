@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140409470
 namespace f4m_140409470 {
@@ -29,11 +30,6 @@ struct NiControllerSequence;
 struct NiControllerManager;
 struct ExtraDataList;
 
-// src: PDB 1.10.155
-struct TESForm {
-    char pad[0x1a];
-    unsigned char cFormType;
-};
 
 // src: PDB 1.10.155
 struct LOADED_REF_DATA {

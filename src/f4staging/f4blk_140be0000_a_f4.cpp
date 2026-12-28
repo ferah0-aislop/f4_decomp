@@ -7,6 +7,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140bea0e0
 namespace f4m_140bea0e0 {
@@ -875,16 +876,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& aHandle, NiPointer<T>& spSmartPointerOut);
 };
 
-// src: PDB 1.10.155 (the virtual destructor, cFormType; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x12];
-    unsigned char cFormType;  // 1A
-    uint8_t unknown01B[0x5];
-};
 
 // src: PDB 1.10.155 (the value this function uses)
 enum ENUM_FORM_ID

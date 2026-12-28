@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140768510
 namespace f4m_140768510 {
@@ -28,16 +29,6 @@ public:
     }
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint32_t GetFormID() const { return formID; }
-
-    char pad08[0x0C];
-    uint32_t formID;                // 0x14
-    char pad18[0x08];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

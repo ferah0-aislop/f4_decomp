@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x14128bf60
 namespace f4m_14128bf60 {
@@ -159,14 +160,6 @@ public:
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 class TESFileContainer { public: const TESFileArray* pArray; };
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags,iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class TESBoundObject;
 class BGSCreatedObjectManager { public: class BSTCreatedObjectSmartPointerPolicy; };
 template<class T,class Policy> class BSTSmartPointer { public: T* pPtr;T* operator->() const { return pPtr; } };

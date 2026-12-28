@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "TESForm.h"
 
 // @f4 0x140fd4e00
 namespace f4m_140fd4e00 {
@@ -34,13 +35,6 @@ struct BSHandleRefObject  // src: PDB 1.10.155
     }
 };
 
-struct TESForm  // src: PDB 1.10.155
-{
-    virtual void slot0();
-    unsigned char pad08[0x12];   // 0x08
-    unsigned char cFormType;     // 0x1a
-    unsigned char pad1b[5];      // 0x1b
-};
 
 struct TESObjectREFR : TESForm, BSHandleRefObject  // src: PDB 1.10.155
 {

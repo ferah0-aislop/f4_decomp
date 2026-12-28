@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140f50410
 namespace f4m_140f50410 {
@@ -436,14 +437,6 @@ bool Crime::FUN_140f507b0()
 
 // @f4 0x140f50a70
 namespace f4m_140f50a70 {
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *SourceFiles;
-  unsigned iFormFlags, iFormID;
-  unsigned short sInGameFormFlags;
-  unsigned char cFormType;
-};
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();

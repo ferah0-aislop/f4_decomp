@@ -776,16 +776,6 @@ class TESObjectCELL;
 
 enum IO_TASK_PRIORITY : int;
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-    const void* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 
 class TESObjectREFR : public TESForm {
 protected:
@@ -844,7 +834,7 @@ public:
     bool OutsideSkyCellRange() const;
 
 private:
-    Actor* AsActor() { return formType == 0x41 ? this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? this : 0; }
 };
 
 // src: PC_PDB_2019 0x140d74840
@@ -853,7 +843,7 @@ bool Actor::TryChangeSkyCellActorsProcessLevel()
     TESObjectCELL* cell = parentCell;
     if (Get3D() && (!cell || !DAT_145aa4288->IsCellLoaded(cell, true) || OutsideSkyCellRange())) {
         Set3D(0, true);
-        TESObjectREFR_Events::SendObjectLoaded(formID, false);
+        TESObjectREFR_Events::SendObjectLoaded(iFormID, false);
         DAT_1458cee98->AddActorToTempChangeList(AsActor());
         return true;
     }

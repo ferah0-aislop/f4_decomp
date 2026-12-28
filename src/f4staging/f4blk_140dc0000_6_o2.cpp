@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140dc6010
 namespace f4m_140dc6010 {
@@ -920,19 +921,6 @@ namespace MovementUtils
     bool CanStrafe(const Movement::MaxSpeeds& arSpeeds);
 }
 
-// The part of a form every form type starts with.
-class TESForm
-{
-public:
-    void* pVtable;
-    void* pSourceFiles;
-    uint32_t uiFormFlags;
-    uint32_t uiFormID;
-    uint16_t usInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t cPad;
-    uint32_t uiPad;
-};
 
 class BGSMovementType : public TESForm
 {

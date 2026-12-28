@@ -10,6 +10,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140fc91f0
 namespace f4m_140fc91f0 {
@@ -84,15 +85,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags; // +18
-    unsigned char cFormType;          // +1A
-};
 
 template <class Event>
 class BSTEventSink
@@ -188,7 +180,6 @@ public:
     unsigned char cState;  // +05 guess
 };
 
-class TESForm;
 class BGSObjectInstance
 {
 public:

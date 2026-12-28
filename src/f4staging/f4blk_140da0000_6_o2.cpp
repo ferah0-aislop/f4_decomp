@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include "NiRefObject.h"
 #include <xmmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x140da6090
 namespace f4m_140da6090 {
@@ -798,13 +799,6 @@ extern const __m128 DAT_142c49380; // XYZ lane mask.
 extern const float DAT_145ac66f4; // Scalar world-to-Havok scale.
 extern const float DAT_142c5b754; // Search radius in world units.
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    char formData[0x18];
-};
 
 class BSHandleRefObject : public NiRefObject {};
 

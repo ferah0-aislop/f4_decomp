@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140140000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <stdlib.h>
 #include "NiRefObject.h"
@@ -54,12 +55,6 @@ bool FUN_14014f040(KeyedList_14014f040* list, uint32_t key)
 
 // @f4 0x14014f090
 namespace f4m_14014f090 {
-struct TESForm {
-    bool IsDeleted() const { return ((flags >> 5) & 1) != 0; }
-
-    uint8_t unk00[0x10];
-    uint32_t flags;
-};
 
 float FUN_14016a290(TESForm* form, void* unused);
 

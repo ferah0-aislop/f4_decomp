@@ -8,6 +8,7 @@
 #include <atomic>
 #include "Setting.h"
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x140c73040
 namespace f4m_140c73040 {
@@ -723,10 +724,6 @@ struct hknpBody {
     uint32_t collisionFilterInfo; // +0x44, low 7 bits are the collision layer
 };
 
-struct TESForm {
-    char unknown00[0x1a];
-    uint8_t formType;           // +0x1a
-};
 
 struct TESObjectREFR {
     virtual void Unused000();
@@ -754,7 +751,7 @@ bool FUN_140c73930(TESObjectREFR* apRef)
         return DAT_145a6aa88;
     }
     if (apRef) {
-        if (apRef->data_objectReference->formType != 0x1f) {
+        if (apRef->data_objectReference->cFormType != 0x1f) {
             bhkNPCollisionObject* pCollision = FUN_141d8ce70(apRef->Get3D());
             hknpBodyId bodyId;
             if (pCollision && FUN_141d7f7c0(pCollision, &bodyId)->value != 0x7fffffff) {
@@ -1200,13 +1197,6 @@ extern "C" void* FUN_140c73c50(void* self)
 // @f4 0x140c73c90
 namespace f4m_140c73c90 {
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class TESForm:public BaseFormComponent {
-public:
-    void* SourceFiles;
-    unsigned int iFormFlags,iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class MagicItem:public TESForm {};
 class EffectItem;
 extern "C" void FUN_141b10fd0(BSTArrayHeapAllocator*);

@@ -291,13 +291,6 @@ void FUN_140654a10(Self* self)
 
 // @f4 0x140654a90
 namespace f4m_140654a90 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 class TESClimate : public TESForm
 {

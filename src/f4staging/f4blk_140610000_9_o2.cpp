@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <string.h>
 #include "MemoryManager.h"
+#include "TESForm.h"
 
 // @f4 0x1406191d0
 namespace f4m_1406191d0 {
@@ -382,16 +383,6 @@ struct FormTypeEntry
 
 extern FormTypeEntry DAT_1436d67e0[];   // the form type table
 
-// src: RTTI (TESForm); formID after CommonLibF4 TESForms.h
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0xC];
-    uint32_t formID;   // 014
-    unsigned char unknown018[0x8];
-};
 
 // src: RTTI (TESQuest)
 class TESQuest : public TESForm
@@ -420,7 +411,7 @@ void TESTopic::FUN_140619560(FORM* header, FORM_GROUP* group)
             {
                 header->form = DAT_1436d67e0[2].recordCode;
                 header->formID = 10;
-                header->flags = owner->formID;
+                header->flags = owner->iFormID;
                 header->length = 0;
                 header->versionControl = 0;
             }
@@ -981,7 +972,7 @@ namespace f4m_140619db0 {
 // src: PC_PDB_2019 0x140619db0
 // TESTopic layout and virtual slots (0-58) from PC_PDB_2019 (BaseFormComponent 0-6, TESForm 7-58).
 
-struct TESFile; struct TESForm; struct BGSSaveFormBuffer; struct BGSLoadFormBuffer; struct TBO_InstanceData;
+struct TESFile;  struct BGSSaveFormBuffer; struct BGSLoadFormBuffer; struct TBO_InstanceData;
 struct TESObjectREFR; struct BSFixedString; struct FORM; struct FORM_GROUP; struct CHUNK_ID;
 
 struct BaseFormComponent
@@ -995,67 +986,6 @@ struct BaseFormComponent
     virtual void CopyComponent(BaseFormComponent*, TESForm*) {}
 };
 
-struct TESForm : BaseFormComponent
-{
-    virtual void InitializeData() {}
-    virtual void ClearData() {}
-    virtual bool Load(TESFile*) { return false; }
-    virtual bool LoadPartial(TESFile*) { return false; }
-    virtual bool LoadEdit(TESFile*) { return false; }
-    virtual TESForm* CreateDuplicateForm(bool, void*) { return 0; }
-    virtual bool AddChange(int) { return false; }
-    virtual void RemoveChange(int) {}
-    virtual bool FindInFileFast(TESFile*) { return false; }
-    virtual bool CheckSaveGame(BGSSaveFormBuffer*) { return false; }
-    virtual void SaveGame(BGSSaveFormBuffer*) {}
-    virtual void LoadGame(BGSLoadFormBuffer*) {}
-    virtual void InitLoadGame(BGSLoadFormBuffer*) {}
-    virtual void FinishLoadGame(BGSLoadFormBuffer*) {}
-    virtual void Revert(BGSLoadFormBuffer*) {}
-    virtual void InitItemImpl() {}
-    virtual TESFile* GetRevertFile() { return 0; }
-    virtual TESFile* GetDescriptionOwnerFile() { return 0; }
-    virtual int GetSavedFormType() { return 0; }
-    virtual void GetFormDetailedString(char*, unsigned int) {}
-    virtual bool GetKnown() { return false; }
-    virtual bool GetRandomAnim() { return false; }
-    virtual bool GetPlayable(const TBO_InstanceData*) { return false; }
-    virtual bool IsHeadingMarker() { return false; }
-    virtual bool IsHeadtrackMarker() { return false; }
-    virtual bool GetDangerous() { return false; }
-    virtual bool QHasCurrents() { return false; }
-    virtual bool GetObstacle() { return false; }
-    virtual bool QIsLODLandObject() { return false; }
-    virtual bool GetOnLocalMap() { return false; }
-    virtual bool GetMustUpdate() { return false; }
-    virtual void SetOnLocalMap(bool) {}
-    virtual bool GetIgnoredBySandbox() { return false; }
-    virtual void SetDelete(bool) {}
-    virtual void SetAltered(bool) {}
-    virtual void SaveObjectBound() {}
-    virtual void LoadObjectBound(TESFile*) {}
-    virtual void SavePreviewTransform(unsigned int) {}
-    virtual void LoadPreviewTransform(TESFile*) {}
-    virtual bool IsBoundObject() { return false; }
-    virtual bool IsObject() { return false; }
-    virtual bool IsMagicItem() { return false; }
-    virtual bool IsWater() { return false; }
-    virtual TESObjectREFR* IsReference() { return 0; }
-    virtual const TESObjectREFR* IsReference() const { return 0; }
-    virtual unsigned int GetRefCount() { return 0; }
-    virtual const char* GetTextForParsedSubTag(const BSFixedString&) { return 0; }
-    virtual void Copy(TESForm*) {}
-    virtual bool BelongsInGroup(FORM*, bool, bool) { return false; }
-    virtual void CreateGroupData(FORM*, FORM_GROUP*) {}
-    virtual unsigned int GetFormEditorIDLength() { return 0; }
-    virtual const char* GetFormEditorID() { return 0; }
-
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 struct TESFullName : BaseFormComponent
 {

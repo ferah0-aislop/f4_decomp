@@ -437,11 +437,6 @@ public:
   bool operator==(const BSPointerHandle &o) const { return handle == o.handle; }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char data[0xd0 - 0x30];

@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140c39080
 namespace f4m_140c39080 {
@@ -103,14 +104,6 @@ public:
     if (!(remaining & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
 };
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -238,7 +231,7 @@ public:
         RefManager::GetSmartPointer(hMarker, spMarker);
         if (spMarker) {
           bFound = true;
-          uiFormID = spMarker->formID;
+          uiFormID = spMarker->iFormID;
           eResult = BSContainer::kStop;
         }
       }
@@ -279,14 +272,6 @@ public:
     if (!(remaining & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
 };
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -421,7 +406,7 @@ BSContainer::ForEachResult nsQuestMenuUtils::GetQuestTargetInfoFunctor::operator
       RefManager::GetSmartPointer(htrackingRef, sptrackingRef);
       if (sptrackingRef) {
         bFound = true;
-        iFormId = sptrackingRef->formID;
+        iFormId = sptrackingRef->iFormID;
         eResult = BSContainer::kStop;
       }
     }

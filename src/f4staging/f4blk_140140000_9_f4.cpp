@@ -127,7 +127,6 @@ struct MemoryContextScope {
     ~MemoryContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-class TESForm;
 class TESFile;
 template<class K, class V> class BSTHashMap;
 class BaseFormComponent {
@@ -139,18 +138,6 @@ public:
     virtual void InitComponent();
     virtual void CopyComponent(BaseFormComponent* a_copy);
     virtual void CopyComponent(BaseFormComponent* a_copy, TESForm* a_owner);
-};
-class TESForm : public BaseFormComponent {
-public:
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile* a_file);
-    virtual bool LoadPartial(TESFile* a_file);
-    virtual bool LoadEdit(TESFile* a_file);
-    virtual TESForm* CreateDuplicateForm(bool a_createEditorID, BSTHashMap<TESForm*, TESForm*>* a_copyMap);
-    virtual bool AddChange(uint32_t a_changeFlags);
-
-    char formState[24];
 };
 class TESBoundAnimObject : public TESForm {
 public:

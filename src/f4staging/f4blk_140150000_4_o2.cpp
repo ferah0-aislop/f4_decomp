@@ -5,26 +5,17 @@
 #include <stddef.h>
 #include <new>
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x140154000
 namespace f4m_140154000 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 void FUN_140154000(TESForm* form, bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x80000000u;
+        form->iFormFlags |= 0x80000000u;
     else
-        form->formFlags &= ~0x80000000u;
+        form->iFormFlags &= ~0x80000000u;
 }
 }   // namespace f4m_140154000
 
@@ -42,45 +33,25 @@ void SetDwordBitAt10Mask40(uint32_t* fields, bool enabled) {
 
 // @f4 0x140154040
 namespace f4m_140154040 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 void FUN_140154040(TESForm* form, bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x20000000u;
+        form->iFormFlags |= 0x20000000u;
     else
-        form->formFlags &= ~0x20000000u;
+        form->iFormFlags &= ~0x20000000u;
 }
 }   // namespace f4m_140154040
 
 // @f4 0x140154060
 namespace f4m_140154060 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 void FUN_140154060(TESForm* form, bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x400u;
+        form->iFormFlags |= 0x400u;
     else
-        form->formFlags &= ~0x400u;
+        form->iFormFlags &= ~0x400u;
 }
 }   // namespace f4m_140154060
 
@@ -139,45 +110,25 @@ void FUN_140154080(TESForm* form, bool enabled)
 
 // @f4 0x1401540d0
 namespace f4m_1401540d0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 void FUN_1401540d0(TESForm* form, bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x2000u;
+        form->iFormFlags |= 0x2000u;
     else
-        form->formFlags &= ~0x2000u;
+        form->iFormFlags &= ~0x2000u;
 }
 }   // namespace f4m_1401540d0
 
 // @f4 0x1401540f0
 namespace f4m_1401540f0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 void FUN_1401540f0(TESForm* form, bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x2000u;
+        form->iFormFlags |= 0x2000u;
     else
-        form->formFlags &= ~0x2000u;
+        form->iFormFlags &= ~0x2000u;
 }
 }   // namespace f4m_1401540f0
 
@@ -236,23 +187,13 @@ void FUN_140154110(TESForm* form, bool enabled)
 
 // @f4 0x140154160
 namespace f4m_140154160 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 void FUN_140154160(TESForm* form, bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x1000000u;
+        form->iFormFlags |= 0x1000000u;
     else
-        form->formFlags &= ~0x1000000u;
+        form->iFormFlags &= ~0x1000000u;
 }
 }   // namespace f4m_140154160
 
@@ -300,23 +241,13 @@ void FUN_140154180(FlagOwner* owner, bool state)
 
 // @f4 0x1401541d0
 namespace f4m_1401541d0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 void FUN_1401541d0(TESForm* form, bool enabled)
 {
     if (enabled)
-        form->formFlags |= 0x2000u;
+        form->iFormFlags |= 0x2000u;
     else
-        form->formFlags &= ~0x2000u;
+        form->iFormFlags &= ~0x2000u;
 }
 }   // namespace f4m_1401541d0
 
@@ -767,14 +698,6 @@ void FUN_140154a50()
 
 // @f4 0x140154b40
 namespace f4m_140154b40 {
-// src: RTTI
-struct TESForm {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 typedef void* (*FormComponentFactory)(TESForm* form, uint32_t signature, void* request);
 
@@ -787,8 +710,8 @@ static inline FormComponentFactory& GetFactory(uint32_t type)
 
 void* FUN_140154b40(TESForm* form, uint32_t signature, void* request)
 {
-    if (GetFactory(form->formType))
-        return GetFactory(form->formType)(form, signature, request);
+    if (GetFactory(form->cFormType))
+        return GetFactory(form->cFormType)(form, signature, request);
     return 0;
 }
 }   // namespace f4m_140154b40

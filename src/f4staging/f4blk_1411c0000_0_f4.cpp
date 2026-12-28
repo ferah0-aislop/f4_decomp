@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1411c0540
 namespace f4m_1411c0540 {
@@ -23,12 +24,6 @@ public:
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm
 {

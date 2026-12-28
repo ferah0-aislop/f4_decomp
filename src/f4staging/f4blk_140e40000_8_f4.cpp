@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140e48700
 namespace f4m_140e48700 {
@@ -41,13 +42,6 @@ public:
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char formIdentity[0x12];
-    unsigned char formType;
-    void SetTemporary() throw();
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

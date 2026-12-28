@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <type_traits>
+#include "TESForm.h"
 
 // @f4 0x140db01c0
 namespace f4m_140db01c0 {
@@ -466,11 +467,6 @@ class TESBoundObject;
 class ExtraDataList {
 public:
     TBO_InstanceData* GetInstanceData() const;
-};
-class TESForm {
-public:
-    virtual ~TESForm();
-    unsigned __int64 unk08, unk10, unk18;
 };
 class BSHandleRefObject {
 public:

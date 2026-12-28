@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1409fc040
 namespace f4m_1409fc040 {
@@ -548,15 +549,6 @@ struct BSFixedString
     bool operator==(const BSFixedString& other) const { return data == other.data; }
 };
 
-struct TESForm
-{
-    const void* const* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // Pooled heap used for small game objects.
 struct HeapManager;
@@ -625,7 +617,7 @@ Message* Request::FUN_1409fc840()
     {
         bool handled = false;
         TESForm* form = DAT_1458d4980->FUN_1401a3740(&unk28);
-        if (form && form->formType == 0x32)
+        if (form && form->cFormType == 0x32)
         {
             const BSFixedString& empty = FUN_140158810();
             if (FUN_14056ea90(form) == empty && !FUN_14056eb10(form))

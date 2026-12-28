@@ -43,13 +43,8 @@ void Flags::FUN_1403be470(bool on)
 // @f4 0x1403be490
 namespace f4m_1403be490 {
 class TESFile;
-class TESForm;
 class TESObjectCELL;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
-class TESForm {
-public:
-    TESFile * GetFile(int);
-};
 class TESObjectCELL {
 public:
     void GetVisibilityFilename(char * apOutBuffer, unsigned int auiBufferSize) const;

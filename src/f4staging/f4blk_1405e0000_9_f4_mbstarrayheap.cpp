@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x1405e9750
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -88,16 +89,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (member); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x8];
-    unsigned int iFormFlags;  // 10
-    uint8_t unknown014[0xC];
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class TESTopicInfo : public TESForm
@@ -405,16 +396,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (member); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x8];
-    unsigned int iFormFlags;  // 10
-    uint8_t unknown014[0xC];
-};
 
 // src: PDB 1.10.155 (base); a private stand-in until include/ has it
 class TESTopicInfo : public TESForm

@@ -148,15 +148,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -358,14 +349,6 @@ public:
     ExtraDismemberedLimbs* GetDismembermentExtra();
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad08[0x12];
-    uint8_t formType;       // 0x1a
-    char pad1b[5];
-};
 
 class Actor;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -374,7 +357,7 @@ public:
     char pad30[0x100 - 0x30];
     ExtraDataList* pExtraList;      // 0x100
 
-    Actor* AsActor() { return formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 };
 
 class Actor : public TESObjectREFR

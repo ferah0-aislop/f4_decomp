@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140fc2110
 namespace f4m_140fc2110 {
@@ -19,12 +20,6 @@ public:
     if (!_InterlockedDecrement(&refs))
       methods->destroy(this, 1);
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x12];
-  unsigned char formType;
 };
 class ActorValue {
 public:
@@ -110,7 +105,7 @@ struct lambda_86cde3556b99907f66e79f12c3ac3a61 {
 // src: PC_PDB_2019 0x140fc2110
 int lambda_86cde3556b99907f66e79f12c3ac3a61::operator()(TESForm *apForm,
                                                          unsigned auiValue) const {
-  if (apForm && auiValue && apForm->formType == 0xc) {
+  if (apForm && auiValue && apForm->cFormType == 0xc) {
     BGSDamageType *damageType = static_cast<BGSDamageType *>(apForm);
     if (!apTarget || !FUN_140e13fa0(apTarget, *damageType)) {
       float one = DAT_142c48d60;

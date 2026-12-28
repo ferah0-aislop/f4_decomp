@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401e0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x1401e20f0
@@ -724,12 +725,6 @@ char* FUN_1401e2bf0()
 
 // @f4 0x1401e2c10
 namespace f4m_1401e2c10 {
-// src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
 // src: RTTI (class key) (form type 17)
 class TESRace;
@@ -743,7 +738,7 @@ namespace PowerArmor {
 TESRace* GetPowerArmorRace()
 {
     TESForm* form = DAT_1458ded10;
-    if (form && form->formType == 17) {
+    if (form && form->cFormType == 17) {
         return reinterpret_cast<TESRace*>(form);
     }
     return 0;
@@ -753,12 +748,6 @@ TESRace* GetPowerArmorRace()
 
 // @f4 0x1401e2c30
 namespace f4m_1401e2c30 {
-// src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
 // src: RTTI (class key) (form type 34)
 class TESObjectLIGH;
@@ -772,7 +761,7 @@ namespace PowerArmor {
 TESObjectLIGH* GetPipboyLightOverride()
 {
     TESForm* form = DAT_1458dedf0;
-    if (form && form->formType == 34) {
+    if (form && form->cFormType == 34) {
         return reinterpret_cast<TESObjectLIGH*>(form);
     }
     return 0;
@@ -782,12 +771,6 @@ TESObjectLIGH* GetPipboyLightOverride()
 
 // @f4 0x1401e2c50
 namespace f4m_1401e2c50 {
-// src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
 // src: RTTI (class key) (form type 29)
 class TESObjectARMO;
@@ -801,7 +784,7 @@ namespace PowerArmor {
 TESObjectARMO* GetDefaultFrame()
 {
     TESForm* form = DAT_1458ded48;
-    if (form && form->formType == 29) {
+    if (form && form->cFormType == 29) {
         return reinterpret_cast<TESObjectARMO*>(form);
     }
     return 0;
@@ -811,12 +794,6 @@ TESObjectARMO* GetDefaultFrame()
 
 // @f4 0x1401e2c70
 namespace f4m_1401e2c70 {
-// src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
 // src: RTTI (class key) (form type 42)
 class TESFurniture;
@@ -830,7 +807,7 @@ namespace PowerArmor {
 TESFurniture* GetDefaultFrameFurniture()
 {
     TESForm* form = DAT_1458ded80;
-    if (form && form->formType == 42) {
+    if (form && form->cFormType == 42) {
         return reinterpret_cast<TESFurniture*>(form);
     }
     return 0;
@@ -840,12 +817,6 @@ TESFurniture* GetDefaultFrameFurniture()
 
 // @f4 0x1401e2c90
 namespace f4m_1401e2c90 {
-// src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
 // src: RTTI (class key) (form type 98)
 class ActorValueInfo;
@@ -859,7 +830,7 @@ namespace PowerArmor {
 ActorValueInfo* GetBatteryDamageRateValue()
 {
     TESForm* form = DAT_1458dedb8;
-    if (form && form->formType == 98) {
+    if (form && form->cFormType == 98) {
         return reinterpret_cast<ActorValueInfo*>(form);
     }
     return 0;
@@ -869,12 +840,6 @@ ActorValueInfo* GetBatteryDamageRateValue()
 
 // @f4 0x1401e2cb0
 namespace f4m_1401e2cb0 {
-// src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
 // src: RTTI (class key) (form type 83)
 class TESCombatStyle;
@@ -888,7 +853,7 @@ namespace PowerArmor {
 TESCombatStyle* GetCombatStyle()
 {
     TESForm* form = DAT_1458dee28;
-    if (form && form->formType == 83) {
+    if (form && form->cFormType == 83) {
         return reinterpret_cast<TESCombatStyle*>(form);
     }
     return 0;
@@ -898,12 +863,6 @@ TESCombatStyle* GetCombatStyle()
 
 // @f4 0x1401e2cd0
 namespace f4m_1401e2cd0 {
-// src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
 // src: RTTI (class key) (form type 44)
 class TESAmmo;
@@ -917,7 +876,7 @@ namespace PowerArmor {
 TESAmmo* GetDefaultBatteryObject()
 {
     TESForm* form = DAT_1458dee60;
-    if (form && form->formType == 44) {
+    if (form && form->cFormType == 44) {
         return reinterpret_cast<TESAmmo*>(form);
     }
     return 0;
@@ -927,12 +886,6 @@ TESAmmo* GetDefaultBatteryObject()
 
 // @f4 0x1401e2cf0
 namespace f4m_1401e2cf0 {
-// src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
 // src: RTTI (class key) (form type 152)
 class BGSSoundCategorySnapshot;
@@ -946,7 +899,7 @@ namespace PowerArmor {
 BGSSoundCategorySnapshot* GetInteriorSoundCategorySnapshot()
 {
     TESForm* form = DAT_1458dee98;
-    if (form && form->formType == 152) {
+    if (form && form->cFormType == 152) {
         return reinterpret_cast<BGSSoundCategorySnapshot*>(form);
     }
     return 0;
@@ -956,12 +909,6 @@ BGSSoundCategorySnapshot* GetInteriorSoundCategorySnapshot()
 
 // @f4 0x1401e2d10
 namespace f4m_1401e2d10 {
-// src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
 // src: RTTI (class key) (form type 95)
 class BGSPerk;
@@ -975,7 +922,7 @@ namespace PowerArmor {
 BGSPerk* GetFusionCoreLaunchPerk()
 {
     TESForm* form = DAT_1458deed0;
-    if (form && form->formType == 95) {
+    if (form && form->cFormType == 95) {
         return reinterpret_cast<BGSPerk*>(form);
     }
     return 0;
@@ -985,12 +932,6 @@ BGSPerk* GetFusionCoreLaunchPerk()
 
 // @f4 0x1401e2d30
 namespace f4m_1401e2d30 {
-// src: RTTI
-class TESForm {
-public:
-    uint8_t pad00[0x1A];
-    uint8_t formType;
-};
 
 // src: RTTI (class key) (form type 43)
 class TESObjectWEAP;
@@ -1004,7 +945,7 @@ namespace PowerArmor {
 TESObjectWEAP* GetFusionCoreLaunchWeapon()
 {
     TESForm* form = DAT_1458def08;
-    if (form && form->formType == 43) {
+    if (form && form->cFormType == 43) {
         return reinterpret_cast<TESObjectWEAP*>(form);
     }
     return 0;

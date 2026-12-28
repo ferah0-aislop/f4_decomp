@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 class HandleManager;
 class GameSettingCollection;
@@ -92,14 +93,6 @@ public:
     T* pObject;                         // 08
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char pad08[0x20 - 0x08];
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

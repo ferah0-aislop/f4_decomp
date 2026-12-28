@@ -6,16 +6,12 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x1409ed0d0
 namespace f4m_1409ed0d0 {
 class IdTarget;
 
-// src: modding community (TESForm: formID at +0x14)
-struct TESForm {
-    char unk00[0x14];
-    uint32_t formID;  // 14
-};
 
 void FUN_14024c670(IdTarget* target, uint32_t* key, uint32_t* value);  // records the id
 
@@ -30,7 +26,7 @@ struct RecordFormIdVisitor {
 uint32_t RecordFormIdVisitor::FUN_1409ed0d0(TESForm* const& form)
 {
     if (form) {
-        uint32_t id = form->formID;
+        uint32_t id = form->iFormID;
         FUN_14024c670(target, &id, &id);
     }
     return 1;
@@ -308,13 +304,6 @@ uint32_t FUN_1409ed920(HandlePartFunctor* functor, void* argument)
 // @f4 0x1409ed970
 namespace f4m_1409ed970 {
 
-class TESForm
-{
-public:
-    uint64_t unknown00, unknown08, unknown10;
-    uint16_t unknown18;
-    uint8_t formType;
-};
 
 class TESBoundObject : public TESForm {};
 
@@ -408,12 +397,12 @@ int RemoveBuildABotItem(const BuildABotRemoval* callback, TESForm* apObj)
     if (removeData) {
         const uint8_t leveledItemForm = 0x38;
         const uint8_t weaponForm = 0x2b;
-        if (removeData->formType == leveledItemForm) {
+        if (removeData->cFormType == leveledItemForm) {
             callback->workshop->RemoveAllFromLeveledItem(removeData);
             return 1;
         }
 
-        if (removeData->formType == weaponForm) {
+        if (removeData->cFormType == weaponForm) {
             const TESObjectWEAP* object = static_cast<const TESObjectWEAP*>(removeData);
             const BGSInventoryItem* item = callback->workshop->GetInventoryItem(object);
             TBO_InstanceData* instance = item ? item->GetInstanceData(0) : nullptr;
@@ -442,11 +431,6 @@ int RemoveBuildABotItem(const BuildABotRemoval* callback, TESForm* apObj)
 
 // @f4 0x1409eda90
 namespace f4m_1409eda90 {
-class TESForm {
-public:
-    char pad00[0x1A];
-    uint8_t formType;
-};
 
 class TESContainer {
 public:
@@ -497,7 +481,7 @@ struct BuildABotFormCollector {
     uint32_t operator()(TESForm* apObj) const {
         if (apObj && TESContainer::ContainerCanHoldForm(apObj)) {
             bool added = false;
-            if (apObj->formType == 0x2B) {
+            if (apObj->cFormType == 0x2B) {
                 InnerLambda inner = { &apObj, pArray, &added };
                 SetShim shim = { &inner };
                 FUN_1409f0190(DAT_143759af8, &shim);

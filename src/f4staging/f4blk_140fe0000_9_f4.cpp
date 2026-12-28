@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140fe9340
 namespace f4m_140fe9340 {
@@ -111,13 +112,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formState[18];
-  unsigned char formType;
-  char formTail[5];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xd0 - 0x30];
@@ -215,7 +209,7 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
         if (node) {
           NiPoint3 testLocFrom3rdP = node->translate;
           NiPoint3 collideeAnticipatedLoc = DAT_145c08da0;
-          Actor *actor = aspCollidedRef.pObject->formType == 65
+          Actor *actor = aspCollidedRef.pObject->cFormType == 65
                              ? static_cast<Actor *>(
                                    static_cast<TESObjectREFR *>(aspCollidedRef))
                              : 0;

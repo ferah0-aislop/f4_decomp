@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -13,6 +14,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x141264300
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -78,31 +80,6 @@ public:
   T *pPtr;
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  virtual void unresolved_vfunc_1(); virtual void unresolved_vfunc_2(); virtual void unresolved_vfunc_3(); virtual void unresolved_vfunc_4(); virtual void unresolved_vfunc_5(); virtual void unresolved_vfunc_6();
-  virtual void unresolved_vfunc_7(); virtual void unresolved_vfunc_8(); virtual void unresolved_vfunc_9(); virtual void unresolved_vfunc_10(); virtual void unresolved_vfunc_11(); virtual void unresolved_vfunc_12();
-  virtual void unresolved_vfunc_13(); virtual void unresolved_vfunc_14(); virtual void unresolved_vfunc_15(); virtual void unresolved_vfunc_16(); virtual void unresolved_vfunc_17(); virtual void unresolved_vfunc_18();
-  virtual void unresolved_vfunc_19(); virtual void unresolved_vfunc_20(); virtual void unresolved_vfunc_21(); virtual void unresolved_vfunc_22(); virtual void unresolved_vfunc_23(); virtual void unresolved_vfunc_24();
-  virtual void unresolved_vfunc_25(); virtual void unresolved_vfunc_26(); virtual void unresolved_vfunc_27(); virtual void unresolved_vfunc_28(); virtual void unresolved_vfunc_29(); virtual void unresolved_vfunc_30();
-  virtual void unresolved_vfunc_31(); virtual void unresolved_vfunc_32(); virtual void unresolved_vfunc_33(); virtual void unresolved_vfunc_34(); virtual void unresolved_vfunc_35(); virtual void unresolved_vfunc_36();
-  virtual void unresolved_vfunc_37(); virtual void unresolved_vfunc_38(); virtual void unresolved_vfunc_39(); virtual void unresolved_vfunc_40(); virtual void unresolved_vfunc_41(); virtual void unresolved_vfunc_42();
-  virtual void unresolved_vfunc_43(); virtual void unresolved_vfunc_44(); virtual void unresolved_vfunc_45(); virtual void unresolved_vfunc_46(); virtual void unresolved_vfunc_47(); virtual void unresolved_vfunc_48();
-  virtual void unresolved_vfunc_49(); virtual void unresolved_vfunc_50(); virtual void unresolved_vfunc_51(); virtual void unresolved_vfunc_52(); virtual void unresolved_vfunc_53(); virtual void unresolved_vfunc_54();
-  virtual void unresolved_vfunc_55(); virtual void unresolved_vfunc_56(); virtual void unresolved_vfunc_57(); virtual void unresolved_vfunc_58(); virtual void unresolved_vfunc_59(); virtual void unresolved_vfunc_60();
-  virtual void unresolved_vfunc_61(); virtual void unresolved_vfunc_62(); virtual void unresolved_vfunc_63(); virtual void unresolved_vfunc_64(); virtual void unresolved_vfunc_65(); virtual void unresolved_vfunc_66();
-  virtual void unresolved_vfunc_67(); virtual void unresolved_vfunc_68(); virtual void unresolved_vfunc_69(); virtual void unresolved_vfunc_70(); virtual void unresolved_vfunc_71(); virtual void unresolved_vfunc_72();
-  virtual void unresolved_vfunc_73();
-  bool IsDisabled() const { return (uiFormFlags >> 11) & 1; }
-  bool IsDeleted() const { return (uiFormFlags >> 5) & 1; }
-  void *pSourceFiles;
-  unsigned int uiFormFlags;
-  unsigned int iFormID;
-  unsigned short sInGameFormFlags;
-  unsigned char cFormType;
-  unsigned char pad1b[5];
-};
 class TESBoundObject : public TESForm {
 public:
   virtual void unresolved_vfunc_74(); virtual void unresolved_vfunc_75(); virtual void unresolved_vfunc_76(); virtual void unresolved_vfunc_77(); virtual void unresolved_vfunc_78(); virtual void unresolved_vfunc_79();

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140710000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESForm.h"
 
 
 // @f4 0x140718a60
@@ -27,7 +28,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 	return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class TESForm;
 class TESPackageData;
 class PackageLocation;
 
@@ -59,18 +59,6 @@ struct PACKAGE_DATA
 	uint32_t pad0C;
 };
 
-class TESForm
-{
-public:
-	const void* const* vtable;
-	void* pSourceFiles;
-	uint32_t iFormFlags;
-	uint32_t iFormID;
-	uint16_t sInGameFormFlags;
-	uint8_t cFormType;
-	uint8_t pad1B;
-	uint32_t pad1C;
-};
 
 class TESPackage : public TESForm
 {

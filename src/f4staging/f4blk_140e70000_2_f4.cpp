@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140e72e30
 namespace f4m_140e72e30 {
@@ -137,11 +138,6 @@ public:
     bool operator==(const BSPointerHandle& o) const { return handle == o.handle; }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char formData[0x18];
-};
 class NiAVObject {
 public:
     char properties[0x6c];

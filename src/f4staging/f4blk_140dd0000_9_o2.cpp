@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140dd9570
 #pragma push_macro("BGSListForm_140dd9570")
@@ -370,12 +371,7 @@ void Owner_140dd9930::FUN_140dd9930(EntryArray_140dd9930* entries)
 // @f4 0x140dd99f0
 namespace f4m_140dd99f0 {
 // BGSTypedFormValuePair::ForEachPair<<lambda_a2a3701dddf765035b85d4cc8f7f87d3> > (src: PC_PDB_2019 0x140ca8dd0)
-class TESForm
-{
-public:
-    char pad[0x1a];
-    unsigned char formType;   // +0x1a
-};
+
 
 class ActorValueOwner
 {
@@ -432,7 +428,7 @@ void FUN_140dd99f0(const Lambda_140ca8dd0& arFunc, const PairArray_140ca8dd0<Sha
         {
             TESForm* pForm = it->pForm;
             unsigned int uiValue = it->uiValue;
-            if (pForm && pForm->formType == 0x62 && uiValue)
+            if (pForm && pForm->cFormType == 0x62 && uiValue)
                 arFunc(pForm, uiValue);
         }
     }

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x14028b520
 namespace f4m_14028b520 {
@@ -87,16 +88,6 @@ namespace f4m_14028b620 {
 // flagged for it and the game is not shutting down), notifies every listener in the list at +0x20, then marks the
 // form. Deleted forms are skipped.
 
-class TESForm  // src: RTTI
-{
-public:
-	virtual void Unk00();
-
-	uint64_t unk08;     // 08
-	uint32_t flags;     // 10
-	uint32_t formID;    // 14
-	uint64_t unk18;     // 18
-};
 
 class TESWorldSpace : public TESForm  // src: RTTI
 {
@@ -649,8 +640,8 @@ public:
 	void* FUN_140153690(int32_t a_index);
 	void FUN_140153d70(bool a_arg);
 
-	bool IsDeleted() const { return ((flags >> 3) & 1) != 0; }
-	bool IsFlag6() const { return ((flags >> 6) & 1) != 0; }
+	bool IsDeleted() const { return ((iFormFlags >> 3) & 1) != 0; }
+	bool IsFlag6() const { return ((iFormFlags >> 6) & 1) != 0; }
 
 	ListenerNode* listeners;  // 20
 	uint64_t unk28;           // 28

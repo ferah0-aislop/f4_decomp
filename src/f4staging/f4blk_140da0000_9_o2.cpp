@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "TESForm.h"
 
 // @f4 0x140da9580
 namespace f4m_140da9580 {
@@ -96,87 +97,6 @@ namespace MagicSystem
 	enum CastingSource : int;
 }
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void CopyComponent(BaseFormComponent* source);
-	virtual void InitializeData();
-	virtual void ClearData();
-	virtual bool Load(TESFile* file);
-	virtual void Unk0A();
-	virtual bool LoadEdit(TESFile* file);
-	virtual void Unk0C();
-	virtual bool AddChange(int flags);
-	virtual void Unk0E();
-	virtual void Unk0F();
-	virtual bool CheckSaveGame(BGSSaveFormBuffer* buffer) const;
-	virtual void SaveGame(BGSSaveFormBuffer* buffer);
-	virtual void LoadGame(BGSLoadFormBuffer* buffer);
-	virtual void InitLoadGame(BGSLoadFormBuffer* buffer);
-	virtual void FinishLoadGame(BGSLoadFormBuffer* buffer);
-	virtual void Revert(BGSLoadFormBuffer* buffer);
-	virtual void Unk16();
-	virtual void Unk17();
-	virtual void Unk18();
-	virtual void Unk19();
-	virtual void GetFormDetailedString(char* buffer, unsigned int size) const;
-	virtual void Unk1B();
-	virtual void Unk1C();
-	virtual void Unk1D();
-	virtual void Unk1E();
-	virtual void Unk1F();
-	virtual void Unk20();
-	virtual void Unk21();
-	virtual bool GetObstacle() const;
-	virtual void Unk23();
-	virtual void Unk24();
-	virtual void Unk25();
-	virtual void Unk26();
-	virtual void Unk27();
-	virtual void Unk28();
-	virtual void SetAltered(bool altered);
-	virtual void Unk2A();
-	virtual void Unk2B();
-	virtual void Unk2C();
-	virtual void Unk2D();
-	virtual void Unk2E();
-	virtual void Unk2F();
-	virtual void Unk30();
-	virtual void Unk31();
-	virtual void Unk32();
-	virtual void Unk33();
-	virtual void Unk34();
-	virtual const char* GetTextForParsedSubTag(const BSFixedString& tag) const;
-	virtual void Copy(TESForm* source);
-	virtual bool BelongsInGroup(FORM* group, bool allowParent, bool allowCurrent);
-	virtual void Unk38();
-	virtual void Unk39();
-	virtual void Unk3A();
-	virtual void Unk3B();
-	virtual void Unk3C();
-	virtual void Unk3D();
-	virtual void Unk3E();
-	virtual void Unk3F();
-	virtual void Unk40();
-	virtual void SetFormID(unsigned int formID, bool updateFile);
-	virtual void Unk42();
-	virtual void Unk43();
-	virtual void Unk44();
-	virtual void Unk45();
-	virtual void Unk46();
-	virtual void Unk47();
-	virtual void Unk48();
-	virtual void Unk49();
-
-private:
-	unsigned char formData[0x18];
-};
 
 class TESObjectREFR : public TESForm
 {

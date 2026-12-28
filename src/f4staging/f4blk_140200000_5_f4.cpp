@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1402050f0
 namespace f4m_1402050f0 {
@@ -83,15 +84,6 @@ public:
     virtual void SetBaseActorValue(const ActorValueInfo& arInfo, float afValue);
 };
 
-class TESForm {
-public:
-    virtual void VFunc0();
-
-    uint64_t m_field08;
-    uint64_t m_field10;
-    uint16_t m_field18;
-    uint8_t cFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

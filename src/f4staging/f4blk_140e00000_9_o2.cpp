@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140e09040
 namespace f4m_140e09040 {
@@ -927,13 +929,6 @@ public:
 // The engine's dynamic array (only what this unit uses).
 
 
-class TESForm {
-public:
-    uint8_t GetFormType() const { return cFormType; }
-
-    uint8_t aUnknown[0x1a];
-    uint8_t cFormType;
-};
 
 // The slot index an item is equipped in.
 struct BGSEquipIndex {

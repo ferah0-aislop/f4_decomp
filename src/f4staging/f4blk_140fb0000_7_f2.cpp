@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <math.h>
+#include "TESForm.h"
 
 // @f4 0x140fb7850
 #pragma push_macro("g_vectorfConstants")
@@ -201,15 +202,6 @@ class IAnimationGraphManagerHolder {
 public:
     void* vtable;
 };
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned formFlags;
-    unsigned formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();
@@ -224,7 +216,7 @@ public:
 class Actor;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
-    Actor* AsActor() { return formType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
 };
 class Actor : public TESObjectREFR {
 public:

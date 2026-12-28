@@ -1000,20 +1000,6 @@ public:
 // BSAudioManager::QPlatformInstance
 BSAudioManager* FUN_141ac9a70();
 
-// The header every game object starts with: the virtual table, the form id, the
-// type and flags, and the file the form came from.
-class TESForm
-{
-public:
-	virtual void Reserved00();
-	virtual void Reserved01();
-	virtual void Reserved02();
-
-	uint32_t m_formID;        // +8
-	uint32_t m_formType;      // +0xc
-	uint32_t m_formFlags;     // +0x10
-	void*    m_pParentFile;   // +0x18
-};
 
 // A sound descriptor that is also a form: the descriptor interface sits after
 // the form header.

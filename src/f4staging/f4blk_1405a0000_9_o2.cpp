@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x1405a90d0
 namespace f4m_1405a90d0 {
@@ -306,16 +307,6 @@ struct IDLE_DATA
     uint32_t m_unk04;
 };
 
-class TESForm
-{
-public:
-    virtual void Unk00();
-
-private:
-    uint64_t m_unk08;
-    uint64_t m_unk10;
-    uint64_t m_unk18;
-};
 
 class TESIdleForm : public TESForm
 {
@@ -436,14 +427,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-};
 
 class NiFormArray {
 public:
@@ -508,12 +491,6 @@ void TESIdleForm::InsertChildAtIndex(unsigned int aiIndex, TESIdleForm* apNewChi
 
 // @f4 0x1405a9640
 namespace f4m_1405a9640 {
-class TESForm
-{
-public:
-    virtual void v0();
-    char pad08[0x20 - 8];
-};
 
 class NiFormArray
 {
@@ -1069,10 +1046,6 @@ public:
 	}
 };
 
-class TESForm {
-public:
-	char _pad[0x20];
-};
 
 class TESIdleForm : public TESForm {
 public:

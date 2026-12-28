@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "TESForm.h"
 
 // @f4 0x140cd76a0
 namespace f4m_140cd76a0 {
@@ -47,12 +48,6 @@ public:
 extern "C" TESDataHandler* DAT_1458cf080;
 bool ForwardObjectToGlobalManager_1403f4d40(void* form);
 
-struct TESForm {
-    uint8_t pad00[0x14];
-    uint32_t formID;  // +0x14
-    uint16_t pad18;
-    uint8_t formType; // +0x1A
-};
 
 struct ChangeFlags {
     volatile uint32_t bits;
@@ -62,7 +57,7 @@ struct ChangeFlags {
 };
 
 bool FUN_140cd76f0(ChangeFlags* flagsPtr, TESForm* form) {
-    int32_t ft = form->formType;
+    int32_t ft = form->cFormType;
     uint32_t newFlags = 0;
     bool keep = false;
     switch (ft) {
@@ -76,7 +71,7 @@ bool FUN_140cd76f0(ChangeFlags* flagsPtr, TESForm* form) {
     case 0x47:
     case 0x48:
     case 0x49:
-        if (DAT_1458cf080->IsFormIDCreated(form->formID)) {
+        if (DAT_1458cf080->IsFormIDCreated(form->iFormID)) {
             keep = true;
         }
         if (ForwardObjectToGlobalManager_1403f4d40(form)) {

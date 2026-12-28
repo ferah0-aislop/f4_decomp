@@ -7,6 +7,7 @@
 #include <xutility>
 #include <new>
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x14021b0a0
 namespace f4m_14021b0a0 {
@@ -58,15 +59,6 @@ struct NiAVObject {
     const char* name;
 };
 
-// src: modding community (form layout and actor reference type)
-struct TESForm {
-    const void* vtable;
-    const void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 enum { kActorReference = 0x41 };
 
@@ -99,7 +91,7 @@ uint32_t AccumulateSceneObjectMeasurements(SceneTotals* totals, NiAVObject* obje
     if (!form || !FUN_1401f4960(*totals->filter, form)) {
         return 0;
     }
-    TESForm* actor = form->formType == kActorReference ? form : nullptr;
+    TESForm* actor = form->cFormType == kActorReference ? form : nullptr;
     if (actor) {
         return 0;
     }
@@ -128,10 +120,6 @@ uint32_t AccumulateSceneObjectMeasurements(SceneTotals* totals, NiAVObject* obje
 namespace f4m_14021b3e0 {
 extern uint32_t DAT_1438cce04;
 
-struct TESForm {
-    uint8_t pad00[0x14];
-    uint32_t formID;
-};
 
 struct BSHandleRefObject {
     virtual ~BSHandleRefObject();
@@ -172,7 +160,7 @@ uint32_t RefCountFunctor::FUN_14021b3e0(uint32_t& handle) const {
         FUN_14000ab60(handle, resolvedRef);
         NiPointerHolder<TESObjectREFR> refHolder = { resolvedRef };
         if (refHolder.ptr) {
-            if (refHolder.ptr->baseObject->formID == targetForm->formID) {
+            if (refHolder.ptr->baseObject->iFormID == targetForm->iFormID) {
                 ++(*countOut);
             }
             refHolder.ptr->handleRef.DecRefCount();

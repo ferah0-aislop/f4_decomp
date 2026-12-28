@@ -409,13 +409,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    char unk00[0x1a];
-    unsigned char formType;         // 1a
-};
 
 // src: PC_PDB_2019 (MuzzleFlash)
 class MuzzleFlash
@@ -496,7 +489,7 @@ BSContainer::ForEachResult FUN_140ecf7d0(const AIProcess* apProcess, unsigned ch
         EquippedItem* pEnd = !pArray->size ? 0 : pArray->allocator.data + pArray->size;
         for (; pIter != pEnd; ++pIter)
         {
-            if (pIter->pItem->formType == aeFormType)
+            if (pIter->pItem->cFormType == aeFormType)
                 arFunctor(*pIter);
         }
     }
@@ -572,13 +565,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    char unk00[0x1a];
-    unsigned char formType;         // 1a
-};
 
 // src: PC_PDB_2019 (MuzzleFlash)
 class MuzzleFlash
@@ -651,7 +637,7 @@ BSContainer::ForEachResult FUN_140ecf980(const AIProcess* apProcess, unsigned ch
         EquippedItem* pEnd = !pArray->size ? 0 : static_cast<EquippedItem*>(pArray->data) + pArray->size;
         for (; pIter != pEnd; ++pIter)
         {
-            if (pIter->pItem->formType == aeFormType)
+            if (pIter->pItem->cFormType == aeFormType)
                 arFunctor(*pIter);
         }
     }

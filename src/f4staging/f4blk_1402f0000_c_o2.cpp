@@ -4,6 +4,7 @@
 #include <new>
 #include <stdlib.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1402fc160
 namespace f4m_1402fc160 {
@@ -62,13 +63,6 @@ void FUN_1402fc160(SavedState* state, LoadBuffer* buffer)
 namespace f4m_1402fc330 {
 class TESFile;
 
-class TESForm
-{
-public:
-    TESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(unsigned int& auiFormID, TESFile* apFile);
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-};
 
 namespace BGSMod
 {

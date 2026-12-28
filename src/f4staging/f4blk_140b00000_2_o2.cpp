@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140b02070
 namespace f4m_140b02070 {
@@ -439,11 +440,6 @@ public:
   bool operator==(const BSPointerHandle &rhs) const { return this->value == rhs.value; }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char formData[0x18];
-};
 class TESBoundObject;
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;

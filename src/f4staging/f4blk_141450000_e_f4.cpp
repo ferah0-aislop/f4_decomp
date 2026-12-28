@@ -461,11 +461,6 @@ public:
 };
 class BSFixedString;
 class GameVM;
-class TESForm {
-public:
-  char formData[0x1a];
-  unsigned char formType;
-};
 namespace Workshop {
 struct WorkshopModeEvent {
   TESForm *pWorkshop;
@@ -635,7 +630,7 @@ BSEventNotifyControl BasicEventHandler::ProcessEvent(const Workshop::WorkshopMod
                                                      BSTEventSource<Workshop::WorkshopModeEvent> *) {
   ScriptContext context;
   if (arEvt.pWorkshop) {
-    VMHandle handle = rHandlePolicy.GetHandle(arEvt.pWorkshop->formType, arEvt.pWorkshop);
+    VMHandle handle = rHandlePolicy.GetHandle(arEvt.pWorkshop->cFormType, arEvt.pWorkshop);
     {
       Filter filter;
       BoolArgument captures(arEvt.bStarting, pVM);

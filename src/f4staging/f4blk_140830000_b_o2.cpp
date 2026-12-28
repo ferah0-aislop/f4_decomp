@@ -312,14 +312,7 @@ namespace f4m_14083b210 {
 // per-shot state.
 
 // Private stand-ins until include/ has these types (Q5).
-class TESForm
-{
-public:
-    virtual void Unused00();
-    virtual void Unused08();
 
-    uint8_t aucUnk10[0x18];     // 0x10
-};
 
 // The engine's reference-counted base for references.
 class BSHandleRefObject

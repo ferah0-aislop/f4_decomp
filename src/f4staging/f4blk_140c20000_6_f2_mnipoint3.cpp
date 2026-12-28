@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140c26200
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -47,14 +48,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-// src: symbol map (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08[3];          // not identified yet
-};
 
 // src: symbol map (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

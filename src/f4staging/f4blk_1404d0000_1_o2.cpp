@@ -747,13 +747,6 @@ namespace f4m_1404d1940 {
 class BGSKeyword;
 class TBO_InstanceData;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 class BSHandleRefObject
 {
@@ -917,12 +910,6 @@ struct WornHasKeywordCheck {
     float* m_result;                    // 08
 };
 
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
-};
 
 void FUN_1404dca80(TESForm* list, WornHasKeywordCheck& check);  // checks the keywords of a form list
 
@@ -952,7 +939,7 @@ bool Cmd_WornHasKeyword_Eval(ConditionCheckParams& params, void* param1, void* p
     result = 0;
     TESForm* form = (TESForm*)param1;
     if (params.m_actionRef && form) {
-        if (form->m_formType == 0x5e) {
+        if (form->cFormType == 0x5e) {
             WornHasKeywordCheck check;
             check.m_params = &params;
             check.m_result = &result;
@@ -1019,13 +1006,6 @@ namespace f4m_1404d1be0 {
 class BGSKeyword;
 class TBO_InstanceData;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x18];
-};
 
 class TESFullName
 {

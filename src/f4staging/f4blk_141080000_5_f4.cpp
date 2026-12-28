@@ -218,11 +218,6 @@ namespace f4m_141085af0 {
 class HandleManager;
 class CombatBlackboard;
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char pad08[0x18];
-};
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();
@@ -972,11 +967,6 @@ public:
   unsigned int uiGroupNum;   // 0x04
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char pad08[0x18];
-};
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();

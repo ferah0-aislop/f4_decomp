@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x14003f040
 namespace f4m_14003f040 {
@@ -407,19 +408,6 @@ uint32_t FUN_Unknown(void** context, uint32_t* id)
 
 // @f4 0x14003f770
 namespace f4m_14003f770 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    static TESForm* GetFormByNumericID(unsigned int aiFormID);
-    unsigned int GetFormID() const { return iFormID; }
-
-    void* pSourceFiles;         // 0x08
-    unsigned int iFormFlags;    // 0x10
-    unsigned int iFormID;       // 0x14
-    unsigned short sInGameFormFlags;   // 0x18
-    unsigned char cFormType;    // 0x1a
-};
 
 namespace BSContainer
 {
@@ -459,12 +447,6 @@ BSContainer::ForEachResult lambda_5b40e9bd10bb74aa54bc2cb1dfd234a1::operator()(u
 
 // @f4 0x14003f7e0
 namespace f4m_14003f7e0 {
-// src: modding community (F4SE TESForm, formType at 0x1a)
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t formType;
-};
 
 struct SearchState
 {
@@ -484,7 +466,7 @@ void FUN_1400404c0(void* entries, void* target);
 int FUN_14003f7e0(FormVisitor* visitor, const uint32_t& formID)
 {
     TESForm* form = FUN_140152c90(formID);
-    if (form != NULL && form->formType == 0x90)
+    if (form != NULL && form->cFormType == 0x90)
     {
         SearchState* state = visitor->state;
         char* record = static_cast<char*>(FUN_140154b60(form, 'APPA'));

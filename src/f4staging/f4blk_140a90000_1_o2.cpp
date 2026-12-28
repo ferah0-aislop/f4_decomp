@@ -586,17 +586,6 @@ public:
     bool GetOwnedNoCrime() const;
 };
 
-class TESForm {
-public:
-    enum FormType : uint8_t { kActorReference = 0x41 };
-    virtual ~TESForm();
-
-    void* formData;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    FormType formType;
-};
 class TESBoundObject : public TESForm {};
 
 struct OBJ_REFR {

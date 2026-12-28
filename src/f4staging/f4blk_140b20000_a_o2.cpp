@@ -311,16 +311,6 @@ enum ENUM_FORM_ID {
     kMISC = 0x23,
 };
 
-// A record of the game's data.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[8];
-    uint32_t formFlags;       // +10
-    uint32_t formID;          // +14
-    uint8_t pad18[2];
-    uint8_t formType;         // +1A
-};
 class TESBoundObject : public TESForm {
 };
 // A miscellaneous item.  src: PC_PDB_2019 (class name)
@@ -333,7 +323,7 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSMod::Attachment::Mod* GetDefaultMod() const;
     // Whether the item is a loose mod.  src: reasoned
-    bool IsLooseMod() const { return (formFlags >> 7) & 1; }
+    bool IsLooseMod() const { return (iFormFlags >> 7) & 1; }
 };
 
 // The extra data of a reference or a stack.  src: PC_PDB_2019 (class name)
@@ -477,7 +467,7 @@ struct _lambda_18a51ba4d60e1b4678f8a22f326531a1_ {
         unsigned int rank = 0;
         GetRankFunctor getRank = { rank };
         item.ForEachStack(getRank);
-        return item.object->formType == kMISC && static_cast<TESObjectMISC*>(item.object)->IsLooseMod() &&
+        return item.object->cFormType == kMISC && static_cast<TESObjectMISC*>(item.object)->IsLooseMod() &&
                choice.mod == static_cast<TESObjectMISC*>(item.object)->GetDefaultMod() &&
                (menu->VirtualSlot65() || choice.rank == rank);
     }

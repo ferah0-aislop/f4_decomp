@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140c10000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140c11300
 namespace f4m_140c11300 {
@@ -15,18 +17,6 @@ public:
 
 class TESFileArray;
 
-class TESForm : public BaseFormComponent {
-public:
-    uint32_t GetFormID() const { return formID; }
-    uint8_t GetFormType() const { return formType; }
-
-private:
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESBoundObject : public TESForm {};
 

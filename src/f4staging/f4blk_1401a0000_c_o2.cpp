@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1401ac270
 namespace f4m_1401ac270 {
@@ -52,11 +53,6 @@ extern uint32_t DAT_1438cce04;
 void FUN_141b10930(void* lock);
 void FUN_141b10bf0(void* lock);
 
-struct TESForm
-{
-	char pad00[0x1A];
-	uint8_t formType;
-};
 
 struct StackDataCompareFunctor
 {
@@ -135,7 +131,7 @@ void BGSInventoryList::FUN_1401ac2d0(float a_timeLeft)
 
 
 	for (ItemArray::iterator it = data.begin(), last = data.end(); it != last; ++it) {
-		if (it->object && it->object->formType == 0x22 && it.ptr->FUN_1401a6c20(0)) {
+		if (it->object && it->object->cFormType == 0x22 && it.ptr->FUN_1401a6c20(0)) {
 			BGSInventoryItem::CheckStackIDFunctor compare(0);
 			SetTimeLeftFunctor write(a_timeLeft);
 			uint32_t handle = DAT_1438cce04;

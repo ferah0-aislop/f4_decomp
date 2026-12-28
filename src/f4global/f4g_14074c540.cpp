@@ -1,7 +1,9 @@
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "TESForm.h"
 
 class MemoryManager {
 public:
@@ -186,14 +188,6 @@ struct BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 };
 
 class TESObjectCELL;
-struct TESForm {
-  virtual ~TESForm();
-  void *pad08;
-  unsigned formFlags;
-  unsigned formID;
-  char pad18[8];
-  bool IsDeleted() const { return (formFlags >> 5) & 1; }
-};
 struct TESChildCell {
   virtual TESObjectCELL *GetSaveParentCell() const;
 };
@@ -279,7 +273,7 @@ public:
 };
 // src: PC_PDB_2019 0x14074c540
 void NavMeshInfo::CreateFromNavMesh(const NavMesh &arNavmesh) {
-  NavMeshID = arNavmesh.formID;
+  NavMeshID = arNavmesh.iFormID;
   Pathing *pathing = DAT_1458cd038;
   FUN_14076c130(pathing, FUN_14073dab0(&arNavmesh), &spCell);
   if (!spCell.ptr)

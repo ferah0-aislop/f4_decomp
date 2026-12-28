@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "TESForm.h"
 
 // @f4 0x14073f0e0
 namespace f4m_14073f0e0 {
@@ -32,59 +33,6 @@ class TESFile;
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 
-// src: RTTI and partial virtual interface inferred from form operations.
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(TESForm*);
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile*);
-    virtual bool LoadPartial(TESFile*);
-    virtual bool LoadEdit(TESFile*);
-    virtual TESForm* CreateDuplicateForm(bool, void*);
-    virtual bool AddChange(int);
-    virtual void RemoveChange(int);
-    virtual bool CheckSaveGame(void*);
-    virtual void SaveGame(BGSSaveFormBuffer*);
-    virtual void LoadGame(BGSLoadFormBuffer*);
-    virtual void InitLoadGame(BGSLoadFormBuffer*);
-    virtual void FinishLoadGame(BGSLoadFormBuffer*);
-    virtual void Revert(BGSLoadFormBuffer*);
-    virtual void InitItemImpl();
-    virtual void GetRevertBuffer() const;
-    virtual void GetGameType() const;
-    virtual void GetFormType() const;
-    virtual void GetFormDetailedString(char*, uint32_t) const;
-    virtual bool GetKnown() const;
-    virtual bool GetRandomAnim() const;
-    virtual bool GetPlayable() const;
-    virtual bool IsHeadingMarker() const;
-    virtual bool GetDangerous() const;
-    virtual bool GetObstacle() const;
-    virtual bool GetOnLocalMap() const;
-    virtual bool GetMustUpdate() const;
-    virtual void SetKnown(bool);
-    virtual void SetRandomAnim(bool);
-    virtual void SetPlayable(bool);
-    virtual void SetDangerous(bool);
-    virtual void SetObstacle(bool);
-    virtual void SetOnLocalMap(bool);
-    virtual void SetDelete(bool);
-    virtual bool GetAltered() const;
-    virtual bool GetDeleted() const;
-    virtual void UnidentifiedFormOperation();
-    virtual void SetAltered(bool);
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    uint32_t editorFormFlags;
-};
 
 // src: class layout in the symbols of the development build.
 class TESChildCell {
@@ -524,11 +472,6 @@ struct CopyPrecutsFunctor {
     int operator()(uint32_t key, void* pArray) const { return FUN_1407421b0(this, key, pArray); }
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 
 class TESChildCell {
 public:

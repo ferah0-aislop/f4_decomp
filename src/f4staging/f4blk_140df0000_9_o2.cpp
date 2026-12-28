@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140df9000
 namespace f4m_140df9000 {
@@ -48,22 +49,6 @@ struct TESFormFlagBits {
     unsigned int bit7 : 25;
 };
 
-// TESForm: the base of every plugin form.
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* pStatic;
-    union {
-        unsigned int flags;
-        TESFormFlagBits flagBits;
-    };
-    unsigned char formFlags;
-    unsigned char unk15;
-    unsigned char unk16;
-    unsigned char unk17;
-    unsigned int formID;
-    unsigned int referenceID;
-};
 
 // An actor value and its metadata.  src: PC_PDB_2019 0x140df9070
 class ActorValueInfo : public TESForm {

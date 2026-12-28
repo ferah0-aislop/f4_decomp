@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14100a060
 namespace f4m_14100a060 {
@@ -45,13 +46,6 @@ bool CombatCoverSearchData_14100a060::CheckSecondaryThreatDistance(const NiPoint
 
 // @f4 0x14100a310
 namespace f4m_14100a310 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
+#include "TESForm.h"
 
 // @f4 0x1409db000
 namespace f4m_1409db000 {
@@ -654,10 +655,7 @@ public:
 };
 
 // src: PDB 1.10.155 (bases); private stand-ins until include/ has them
-class TESForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x18];
-};
+
 
 class TESObject : public TESForm
 {
@@ -956,10 +954,7 @@ public:
 };
 
 // src: PDB 1.10.155 (bases); private stand-ins until include/ has them
-class TESForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x18];
-};
+
 
 class TESObject : public TESForm
 {

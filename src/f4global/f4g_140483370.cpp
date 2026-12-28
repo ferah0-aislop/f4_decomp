@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 void* operator new(size_t) throw();
 void operator delete(void*) throw();
@@ -41,12 +42,6 @@ public:
     T* ptr;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char pad08[0x12];
-    unsigned char formType;
-};
 
 class TESBoundObject : public TESForm {
 };
@@ -110,7 +105,7 @@ ExtraRefWeaponSounds* SetupWeaponSounds(TESObjectREFR& arRef) {
     TESBoundObject* obj = arRef.objectReference;
     ExtraRefWeaponSounds* result = 0;
     const BGSSoundKeywordMapping* soundKeywords = 0;
-    if (obj != 0 && obj->formType == 0x2b) {
+    if (obj != 0 && obj->cFormType == 0x2b) {
         TBO_InstanceData* instanceData = arRef.spExtraList.ptr->GetInstanceData();
         BSScrapArray<const BGSKeyword*> pmapping;
         static_cast<TESObjectWEAP*>(obj)->CollectSoundKeywords(pmapping, reinterpret_cast<const TESObjectWEAP::InstanceData*>(instanceData));

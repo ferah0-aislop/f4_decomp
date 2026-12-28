@@ -791,11 +791,6 @@ namespace f4m_1404ce460 {
 // src: string in the executable ("GetGhost >> %0.2f"): the GetGhost condition function.
 // Sets the result to 1 when the subject is an actor that is a ghost, and echoes it when condition output is on.
 
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t formType;      // 1a
-};
 
 class Actor;
 
@@ -812,7 +807,7 @@ bool GetGhost(TESForm** subject, void* param1, void* param2, float* result)
     if (*subject)
     {
         TESForm* form = *subject;
-        Actor* actor = form->formType == kFormType_ACHR ? (Actor*)form : NULL;
+        Actor* actor = form->cFormType == kFormType_ACHR ? (Actor*)form : NULL;
         if (actor && FUN_140d73f50(actor))
             *result = 1.0f;
     }

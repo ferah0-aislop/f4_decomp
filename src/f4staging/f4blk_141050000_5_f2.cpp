@@ -23,15 +23,6 @@ public:
     long refCount;  // 08
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

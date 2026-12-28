@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 
-class TESForm;
 class TESObjectWEAP;
 
 class TBO_InstanceData
@@ -77,14 +77,6 @@ class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-};
 
 // Only the bases up to ActorValueOwner (+58) are declared.
 class TESObjectREFR : public TESForm,

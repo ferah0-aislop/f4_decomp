@@ -11,6 +11,7 @@
 #include <xmmintrin.h>
 #include <DirectXMath.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 extern "C" { extern __declspec(align(16)) const int DAT_142d058b0[16*4]; }
 
 // @f4 0x14080e110
@@ -114,16 +115,6 @@ public:
 
 struct TESFileContainer { const TESFileArray* pSourceFiles; };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1410b9200
 namespace f4m_1410b9200 {
@@ -160,15 +161,6 @@ struct OBJ_REFR
     uint8_t unknown020[0x10];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases, member)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

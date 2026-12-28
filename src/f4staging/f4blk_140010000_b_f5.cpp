@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140010000_b_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14001bab0
 namespace f4m_14001bab0 {
@@ -49,25 +51,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members)
-class TESForm
-{
-public:
-    virtual ~TESForm();         // 00
-
-    // src: modding-community name (bit 11 of the form flags marks a disabled reference)
-    // Q14: the bit is shifted down and tested in a byte; testing the mask in place gives one test instruction.
-    bool IsDisabled() const { return (uint8_t)(formFlags >> 11) & 1; }
-    // src: modding-community name (bit 5 of the form flags marks a deleted form)
-    bool IsDeleted() const { return (uint8_t)(formFlags >> 5) & 1; }
-
-    void* sourceFiles;          // 08
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; none of its own members is used here)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1403b4610
 namespace f4m_1403b4610 {
@@ -255,13 +256,6 @@ public:
     int32_t iCellY;  // +0x04
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 class TESFullName {
 public:

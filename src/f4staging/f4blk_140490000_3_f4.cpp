@@ -115,15 +115,6 @@ public:
     BSFixedString name;  // 0x08
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;  // 0x08
-    uint64_t unk10;  // 0x10
-    uint64_t unk18;  // 0x18
-};
 
 struct WORLD_MAP_DATA
 {

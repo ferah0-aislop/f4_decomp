@@ -65,16 +65,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -325,12 +315,6 @@ bool BGSPackageDataObjectList::IsRefAtLocation(
 namespace f4m_1406af390 {
 class AITargetContext;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint8_t unk08[0x18];
-};
 
 
 bool FUN_14000ac90(const uint32_t& handle, NiPointer<TESObjectREFR>& out);

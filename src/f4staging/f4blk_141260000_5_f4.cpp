@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include <memory>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x141265010
 namespace f4m_141265010 {
@@ -1000,12 +1001,6 @@ public:
     }
 };
 
-// A record of the game's data.  src: PC_PDB_2019 (class name)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at
 // +20)

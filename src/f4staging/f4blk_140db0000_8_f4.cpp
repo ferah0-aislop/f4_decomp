@@ -369,16 +369,6 @@ struct IdleResultMovementData : IdleMovementData
     unsigned int idleFormID;
 };
 
-class TESForm
-{
-public:
-    unsigned int GetFormID() const { return formID; }
-
-private:
-    unsigned char baseFormFields[0x14];
-    unsigned int formID;
-    unsigned char formMetadata[0x8];
-};
 
 class TESIdleForm : public TESForm
 {

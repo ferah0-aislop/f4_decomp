@@ -5,18 +5,10 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "TESForm.h"
 
 // @f4 0x14119b7a0
 namespace f4m_14119b7a0 {
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *pSourceFiles;
-  unsigned iFormFlags;
-  unsigned iFormID;
-  unsigned short sInGameFormFlags;
-  unsigned char cFormType;
-};
 
 class BSHandleRefObject {
 public:
@@ -323,15 +315,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

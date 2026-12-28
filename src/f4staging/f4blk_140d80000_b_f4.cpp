@@ -4,17 +4,11 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <math.h>
+#include "TESForm.h"
 
 // @f4 0x140d8bdc0
 namespace f4m_140d8bdc0 {
 class ActorValueInfo;
-class TESForm {
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t formData[0x18];
-};
 
 class ActorValue {
 public:

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140c8f020
 namespace f4m_140c8f020 {
@@ -23,12 +24,6 @@ public:
     void* GetData() { return (capacity & 0x80000000) ? (void*)local : heap; }
 };
 
-class TESForm
-{
-public:
-    virtual void FormVfunc();
-    char pad[0x18];
-};
 
 class BSIMusicType
 {

@@ -86,16 +86,6 @@ extern Pathing* DAT_1458cd038;   // Pathing::pinstanceS
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // Actor::GetCurrentPathfindingGoal
 bool FUN_140db0410(Actor* apActor, BSPathingLocation& arGoal);

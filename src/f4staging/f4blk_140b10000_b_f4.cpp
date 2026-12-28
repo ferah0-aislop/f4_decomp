@@ -5,6 +5,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <limits.h>
+#include "TESForm.h"
 
 // @f4 0x140b1b280
 namespace f4m_140b1b280 {
@@ -576,12 +577,6 @@ public:
 }  // namespace Scaleform
 
 
-// A record of the game's data.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 
 // An object that can be placed in the world.  src: PC_PDB_2019 (class name)
 class TESBoundObject : public TESForm {

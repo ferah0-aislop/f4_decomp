@@ -15,15 +15,6 @@ struct SCRIPT_PARAMETER;
 class TESObjectREFR;
 class ScriptLocals;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint8_t pad8[0xc];
-    uint32_t formID;
-    uint8_t pad18[2];
-    uint8_t formType;
-};
 
 class Script : public TESForm
 {
@@ -125,11 +116,11 @@ bool Script::FindForm(const SCRIPT_PARAMETER* apParameters, const char* apCompil
                 form = it.cur->form;
             }
             if ((pstring2[0] == 0 && BSstristr(editorID.QString(), pstring1)) ||
-                (pstring2[0] != 0 && _stricmp(pstring1, DAT_1436d67d0[form->formType].name) == 0 && BSstristr(editorID.QString(), pstring2)))
+                (pstring2[0] != 0 && _stricmp(pstring1, DAT_1436d67d0[form->cFormType].name) == 0 && BSstristr(editorID.QString(), pstring2)))
             {
-                uint32_t id = form->formID;
+                uint32_t id = form->iFormID;
                 const char* s = editorID.QString();
-                DAT_1458e0ae0->PrintLine("%s %s(%08X)", DAT_1436d67d0[form->formType].name, s, id);
+                DAT_1458e0ae0->PrintLine("%s %s(%08X)", DAT_1436d67d0[form->cFormType].name, s, id);
             }
             ++it;
         }

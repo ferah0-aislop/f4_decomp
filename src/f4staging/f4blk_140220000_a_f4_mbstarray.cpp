@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x14022af40
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -75,19 +76,12 @@ public:
     }
 };
 
-struct TESForm
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t formID;
-};
 
 struct FindNodeLambda
 {
     BSContainer::ForEachResult operator()(unsigned int aNode) const
     {
-        *pbFound = (aNode == (*ppTargetForm)->formID);
+        *pbFound = (aNode == (*ppTargetForm)->iFormID);
         return (*pbFound == false) ? BSContainer::kContinue : BSContainer::kStop;
     }
 

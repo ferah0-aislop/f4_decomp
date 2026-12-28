@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140709070
 namespace f4m_140709070 {
@@ -1019,13 +1020,6 @@ int BGSProcedureUseIdleMarkerExecState::FUN_140709a70(Event_140709a70* ev, void*
 
 // @f4 0x140709b90
 namespace f4m_140709b90 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject
@@ -1562,16 +1556,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);   // slot 7
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(uint32_t formID);
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: RTTI (TESIdleForm)
 class TESIdleForm : public TESForm
@@ -1668,15 +1652,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
-class TESForm {
-public:
-    virtual ~TESForm() throw();
-    char formData[8];
-    unsigned formFlags, formID;
-    char formState[2];
-    unsigned char formType;
-    char formEnd[5];
-};
 class TESBoundObject : public TESForm {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -1781,7 +1756,7 @@ void BGSProcedureUseIdleMarkerExecState::ProcessHigh(BGSProcessContext& arContex
     }
     NiPointer<TESObjectREFR> sptarget;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
-    if (sptarget.m_pObject && sptarget.m_pObject->pObjectReference && sptarget.m_pObject->pObjectReference->formType == 0x31) {
+    if (sptarget.m_pObject && sptarget.m_pObject->pObjectReference && sptarget.m_pObject->pObjectReference->cFormType == 0x31) {
         pProcess->SetTarget(pActor, hTarget);
         BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spactorCurrentRequest;
         FUN_140dae8e0(pActor, spactorCurrentRequest);

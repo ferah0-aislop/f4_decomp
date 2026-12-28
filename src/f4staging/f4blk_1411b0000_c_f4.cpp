@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1411bc330
 namespace f4m_1411bc330 {
@@ -54,16 +55,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 enum ACTOR_STANCE : int;
@@ -507,19 +498,6 @@ public:
     long m_uiRefCount;                  // 08
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members)
-class TESForm
-{
-public:
-    virtual ~TESForm();                 // 00
-
-    void* sourceFiles;                  // 08  container of the files that define or change the form
-    uint32_t formFlags;                 // 10
-    uint32_t formID;                    // 14
-    uint16_t inGameFormFlags;           // 18
-    uint8_t formType;                   // 1a
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140560000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140566000
 namespace f4m_140566000 {
@@ -186,15 +188,6 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
 };
-class TESForm : public BaseFormComponent {
-public:
-    unsigned char formState[24];
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent*,TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void InitializeData();
-    virtual void ClearData();
-};
 namespace BSResource { struct ID; }
 class TESModel : public BaseFormComponent {
 public:
@@ -240,25 +233,6 @@ void BGSHeadPart::ClearData() {
 namespace f4m_1405668c0 {
 class TESFile;
 
-// TESForm (flag-only header): the members used here, names from the shared map and the PDB layout
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);             // 0x140152c90
-    TESFile* GetFile(int32_t aiIndex);                                   // 0x140153690
-    static void AddCompileIndex(uint32_t& auiFormID, TESFile* apFile);   // 0x1401549f0
-    void SetInitialized(bool abInitialized);                             // 0x140153d70
-
-    // src: reasoned name (form flag 0x8)
-    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
-
-    void* pSourceFiles;         // 0x08 (TESFileContainer)
-    uint32_t iFormFlags;        // 0x10
-    uint32_t iFormID;           // 0x14
-    uint8_t pad18[0x20 - 0x18];
-};
 
 
 class TESFullName : public BaseFormComponent

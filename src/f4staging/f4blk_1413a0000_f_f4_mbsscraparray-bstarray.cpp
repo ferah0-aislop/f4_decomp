@@ -11,6 +11,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1413af080
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,7 +20,6 @@ namespace f4m_1413af080 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESForm;
 class TESObjectREFR;
 class DynamicMemoryManagementPol;
 namespace BSStringPool { class Entry; }
@@ -81,10 +81,6 @@ struct MESSAGEBOX_BUTTON {
     TESCondition conditions;
 };
 
-class TESForm {
-public:
-    uint8_t unknown000[0x20];
-};
 
 class BGSMessage : public TESForm {
 public:

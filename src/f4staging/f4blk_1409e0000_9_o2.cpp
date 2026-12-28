@@ -13,6 +13,7 @@
 #include <math.h>
 #include <cstring>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1409e9110
 namespace f4m_1409e9110 {
@@ -527,22 +528,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-// TESForm, only the members these functions read.  src: modding community (layout)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    unsigned int GetFormID() const { return uiFormID; }
-
-    void* pSourceFiles;
-    unsigned int uiFormFlags;
-    unsigned int uiFormID;
-    unsigned short usInGameFormFlags;
-    unsigned char cFormType;
-};
 
 namespace BGSMod
 {

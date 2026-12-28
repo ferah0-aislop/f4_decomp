@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "TESForm.h"
 
 class Actor;
 class BGSLoadFormBuffer;
@@ -7,7 +8,6 @@ class BGSLoadGameBuffer;
 class EquippedItem;
 class EquippedWeaponData;
 class MemoryManager;
-class TESForm;
 class BGSLoadFormData {
 public:
     ::Actor * GetActor();
@@ -27,10 +27,6 @@ public:
     void * Allocate(unsigned __int64, unsigned int, bool);
 protected:
     static void UpdateInitState(char *, unsigned int *);
-};
-class TESForm {
-public:
-    static ::TESForm * GetFormByNumericID(unsigned int);
 };
 
 extern uint8_t DAT_1436cb140;

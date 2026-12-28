@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140efe5b0
 namespace f4m_140efe5b0 {
@@ -49,14 +50,6 @@ protected:
     virtual ~BaseFormVirtuals();
 };
 
-// src: RTTI
-class TESForm : public ReferenceVirtualSlots<73, BaseFormVirtuals> {
-    void* sourceFiles; // src: modding community
-    uint32_t formFlags; // src: modding community
-    uint32_t formID; // src: modding community
-    uint16_t inGameFlags; // src: modding community
-    uint8_t formType; // src: modding community
-};
 
 // src: RTTI
 class TESObjectREFR : public ReferenceVirtualSlots<66, TESForm>, public BSHandleRefObject {
@@ -125,7 +118,6 @@ class PickRefUpdateEvent;
 class PositionPlayerEvent;
 class TESClass;
 class TESFaction;
-class TESForm;
 class TESHitEvent;
 class TESObjectCELL;
 class TESQuestStageItem;

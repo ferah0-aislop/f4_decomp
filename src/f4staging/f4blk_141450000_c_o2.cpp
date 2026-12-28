@@ -6,6 +6,7 @@
 #include <functional>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x14145c2f0
 namespace f4m_14145c2f0 {
@@ -157,14 +158,6 @@ int EventHandler::FUN_14145c2f0(const ChangeEvent& event, EventSource* source)
 
 // @f4 0x14145c4c0
 namespace f4m_14145c4c0 {
-struct TESForm {
-  void *methods;
-  void *sourceFiles;
-  unsigned formFlags;
-  unsigned formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-};
 struct TESObjectREFRTranslationEvent {
   TESForm *reference;
   enum State { Failed, Complete, AlmostComplete } state;
@@ -283,7 +276,7 @@ FUN_14145c4c0(TranslationEventSink *sink,
               BSTEventSource<TESObjectREFRTranslationEvent> *) {
   MemoryContext context(18);
   const uint64_t handle = sink->handles->methods->getHandle(
-      sink->handles, event.reference->formType, event.reference);
+      sink->handles, event.reference->cFormType, event.reference);
   switch (event.state) {
   case TESObjectREFRTranslationEvent::Failed: {
     EventFilter filter;
@@ -311,14 +304,6 @@ FUN_14145c4c0(TranslationEventSink *sink,
 
 // @f4 0x14145cb30
 namespace f4m_14145cb30 {
-struct TESForm {
-  void *methods;
-  void *sourceFiles;
-  unsigned formFlags;
-  unsigned formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-};
 struct HandlePolicy;
 struct HandleMethods {
   void (*precedingMethods[7])();
@@ -495,7 +480,7 @@ BSEventNotifyControl GameScript::BasicEventHandler::ProcessEvent(
     TESQuestInitEvent const &arEvt, BSTEventSource<TESQuestInitEvent> *) {
   MemoryContext context(18);
   TESForm *form = FUN_140152c90(arEvt.questID);
-  if (form && form->formType == 80) {
+  if (form && form->cFormType == 80) {
     TESQuest *quest = static_cast<TESQuest *>(form);
     uint64_t handle =
         rHandlePolicy->methods->getHandle(rHandlePolicy, 80, quest);

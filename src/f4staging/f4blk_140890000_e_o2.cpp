@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14089e230
 namespace f4m_14089e230 {
@@ -99,14 +100,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-};
 class Actor : public TESForm, public BSHandleRefObject {};
 
 template <class T> class NiPointer {

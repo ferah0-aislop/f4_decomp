@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1408a07c0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -54,12 +55,6 @@ public:
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm
 {

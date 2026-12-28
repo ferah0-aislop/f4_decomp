@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1406d4220
 namespace f4m_1406d4220 {
@@ -922,13 +923,6 @@ void FUN_1406d4f10(void* object, Container* const& containerRef)
 
 // @f4 0x1406d4f50
 namespace f4m_1406d4f50 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

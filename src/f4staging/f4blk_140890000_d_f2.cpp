@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x14089d760
 namespace f4m_14089d760 {
@@ -16,14 +17,6 @@ public:
     if (!(_InterlockedDecrement(&refCount) & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
 };
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

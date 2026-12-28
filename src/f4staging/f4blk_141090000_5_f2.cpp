@@ -6,6 +6,7 @@
 #include <type_traits>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x141095da0
 namespace f4m_141095da0 {
@@ -59,13 +60,7 @@ public:
 };
 
 // src: PC_PDB_2019 TESObjectREFR base of Actor; form ID and aligned position.
-class TESForm
-{
-public:
-    std::aligned_storage<0x14, 4>::type formHeader;
-    unsigned int formID;
-    std::aligned_storage<0x8, 8>::type formMetadata;
-};
+
 
 class TESObjectREFR : public TESForm
 {
@@ -224,12 +219,12 @@ bool CombatTargetMapUtilities::ReserveCurrentLocation(Actor* apActor, Actor* apT
         heading = vec.GetZAngleFromVector();
 
     CombatTargetLocationAngle angle(heading, width);
-    if (DAT_145ad8390->CanReserveTarget(apTarget->formID, hactor, angle))
+    if (DAT_145ad8390->CanReserveTarget(apTarget->iFormID, hactor, angle))
     {
         BSPathingLocation targetPathingLocation = DAT_1458cd038->MakePathingLocation(apTarget);
         if (CombatUtilities::CheckNavmeshLineOfSight(targetPathingLocation, apActor->position))
         {
-            arspTargetLocation = DAT_145ad8390->ReserveTarget(apTarget->formID, hactor, angle, vec);
+            arspTargetLocation = DAT_145ad8390->ReserveTarget(apTarget->iFormID, hactor, angle, vec);
             reserved = arspTargetLocation != 0;
         }
         else if (!targetPathingLocation.HasNavMeshData())

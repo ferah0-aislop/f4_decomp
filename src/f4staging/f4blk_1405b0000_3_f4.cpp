@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1405b0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1405b3000
 namespace f4m_1405b3000 {
@@ -143,23 +145,6 @@ void PendingOwner::FUN_1405b3990(void* item) {
 namespace f4m_1405b3f00 {
 // src: modding community, TESForm layout and record flags
 class TESFile;
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    TESFile** sourceFiles;
-    enum RecordFlag : uint32_t {
-        kTemporary = 1u << 14
-    };
-
-    uint32_t formFlags;
-    uint32_t formID;
-
-    bool IsTemporary() const
-    {
-        return (formFlags & kTemporary) != 0;
-    }
-};
 
 // src: RTTI, lock type
 class BSReadWriteLock {
@@ -204,7 +189,7 @@ private:
 // src: reasoned name, removes a form's editor ID from the lookup table
 void RemoveFormEditorID(TESForm* form)
 {
-    if (!form || form->IsTemporary() || !form->formID) {
+    if (!form || form->IsTemporary() || !form->iFormID) {
         return;
     }
 

@@ -1433,13 +1433,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    const void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-};
 
 namespace BSStreamer
 {
@@ -1526,7 +1519,7 @@ void BGSMod::Property::Mod::Save(BSStreamer::ScrapStreamer& arStream) const
     TESForm* form = nullptr;
     if (property.eType == kForm) {
         form = Data.form;
-        Data.words.low = form ? form->formID : 0;
+        Data.words.low = form ? form->iFormID : 0;
     }
 
     const float step = static_cast<float>(sStep) * 0.01f;

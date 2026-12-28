@@ -12,6 +12,7 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140f10200
 namespace f4m_140f10200 {
@@ -507,15 +508,6 @@ public:
     TESFile** pFiles;   // name is a guess
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    TESFileContainer SourceFiles;     // +0x08
-    unsigned int iFormFlags;          // +0x10
-    unsigned int iFormID;             // +0x14
-    unsigned short sInGameFormFlags;  // +0x18
-    unsigned char cFormType;          // +0x1A
-};
 
 class IAnimationGraphManagerHolder
 {

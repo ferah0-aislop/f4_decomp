@@ -200,12 +200,6 @@ namespace BSAudioUtil
 unsigned short ClampFadeTimeSeconds(float afSeconds);
 }
 
-class TESForm
-{
-public:
-    char pad00[0x14];
-    uint32_t formID;            // 0x14
-};
 
 // region sound entry: first member is the sound form
 struct RegionSoundEntry_140c99620
@@ -238,7 +232,7 @@ BSContainer::ForEachResult NotInRegionFinder_140c99620::FUN_140c99620(unsigned i
     if (pSounds) {
         uint32_t uiFound = 0xffffffff;
         for (uint32_t i = 0; i < pSounds->size && uiFound == 0xffffffff; ++i) {
-            if ((*pSounds)[i]->pSound->formID == auiID)
+            if ((*pSounds)[i]->pSound->iFormID == auiID)
                 uiFound = i;
         }
         if (uiFound == 0xffffffff) {

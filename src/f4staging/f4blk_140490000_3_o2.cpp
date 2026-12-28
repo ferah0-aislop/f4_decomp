@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140493020
 namespace f4m_140493020 {
@@ -1212,12 +1213,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char cFormData[0x18];
-};
 class TESFullName
 {
 public:

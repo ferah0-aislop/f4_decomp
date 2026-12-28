@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1404d20a0
 namespace f4m_1404d20a0 {
@@ -897,13 +898,6 @@ bool Cmd_GetHighestRelationshipRank_Eval(ConditionCheckParams& params, void* par
 
 // @f4 0x1404d2dc0
 namespace f4m_1404d2dc0 {
-struct TESForm {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 struct Actor : TESForm {
 };
@@ -941,7 +935,7 @@ bool GetLowestRelationshipRank(ConditionSubject* subject, void* param1, void* pa
     result->bits = 0;
     TESForm* reference = subject->reference;
     if (reference) {
-        Actor* actor = reference->formType == 0x41 ? static_cast<Actor*>(reference) : 0;
+        Actor* actor = reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : 0;
         if (actor) {
             RelationshipHolder* holder = FUN_1405b3c40(FUN_140d702a0(actor));
             if (holder) {

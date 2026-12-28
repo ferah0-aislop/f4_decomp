@@ -930,16 +930,6 @@ public:
     uint32_t handle;
 };
 
-class TESForm
-{
-public:
-    const void* const* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -978,7 +968,7 @@ int HandleSearch::FUN_14021da80(const HandleEntry& entry)
     if (DAT_1459dd7b8 && item->owner == DAT_1459dd7b8)
     {
         TESForm* form = FUN_140152c90(item->formID);
-        if (form && form->formType == 0x40)
+        if (form && form->cFormType == 0x40)
         {
             **out = static_cast<TESObjectREFR*>(form)->FUN_140411410();
         }

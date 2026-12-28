@@ -258,14 +258,6 @@ public:
     }
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t m_unk08;
-    uint64_t m_unk10;
-    uint64_t m_unk18;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

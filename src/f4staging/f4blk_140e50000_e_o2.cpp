@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140e5e6f0
 namespace f4m_140e5e6f0 {
@@ -38,12 +39,6 @@ public:
   BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formIdentity[0x12];
-  unsigned char formType;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   Handle GetHandle() throw();
@@ -355,7 +350,7 @@ void AIProcess::ProcessWarning_High(Actor *apActor) throw() {
       return;
   }
   Actor *target =
-      sptarget.ptr->formType == 0x41 ? static_cast<Actor *>(sptarget.ptr) : 0;
+      sptarget.ptr->cFormType == 0x41 ? static_cast<Actor *>(sptarget.ptr) : 0;
   if (!target)
     return;
   if (package && package->type == 0x17) {

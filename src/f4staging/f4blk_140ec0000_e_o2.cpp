@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140ece000
 namespace f4m_140ece000 {
@@ -677,12 +678,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
-// src: PC_PDB_2019 (class and member names).  Reasoned field.
-class TESForm {
-public:
-    uint8_t unk00[0x14];
-    unsigned int uiFormID;
-};
 
 extern TESForm* DAT_145aa4388;                 // the player character
 extern const ObjectRefHandle DAT_145aa4390;    // the player's handle
@@ -735,7 +730,7 @@ public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
         InventoryInterface::Handle kHandle(DAT_145aa4390, arItem.pObject);
-        const unsigned int uiOwnerFormID = DAT_145aa4388->uiFormID;
+        const unsigned int uiOwnerFormID = DAT_145aa4388->iFormID;
         InventoryInterface::CountChangedEvent kEvent(uiOwnerFormID, kHandle.uiID, arItem.SumStackCounts(), 0);
         DAT_1458d4980->kCountChangedSource.Notify(kEvent);
         FUN_1401a3530(&kHandle);

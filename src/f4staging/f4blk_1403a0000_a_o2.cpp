@@ -9,6 +9,7 @@
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1403aa0d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -1509,20 +1510,6 @@ typedef BSSimpleList<TESGrass*> GrassList;
 
 void FUN_1403abf80(GrassList* list, void* a, void* b) throw();   // BSSimpleList<TESGrass*>::RemoveAll
 
-class TESForm
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void ClearData();
-    char pad08[0x20 - 0x08];
-};
 
 class TESLandTexture : public TESForm
 {

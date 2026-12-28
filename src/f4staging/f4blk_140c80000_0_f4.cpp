@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140c800b0
 namespace f4m_140c800b0 {
@@ -100,11 +101,6 @@ class TESObjectREFR;
 struct RefMethods {
   void *methods[139];
   NiAVObject *(*Get3D)(const TESObjectREFR *, bool);
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formData[0x20 - 8];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

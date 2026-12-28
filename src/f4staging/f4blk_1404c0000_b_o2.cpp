@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x1404cb040
 namespace f4m_1404cb040 {
@@ -395,12 +396,6 @@ class PlayerCharacter : public Actor {};
 
 extern PlayerCharacter* DAT_145aa4388;  // the player
 
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -424,7 +419,7 @@ bool Cmd_GetFactionRank_Eval(ConditionCheckParams& params, void* param1, void* p
         Actor* actor = params.m_actionRef->AsActor();
         if (actor) {
             TESForm* faction = (TESForm*)param1;
-            if (faction && faction->m_formType == 0xe)
+            if (faction && faction->cFormType == 0xe)
                 result = (float)actor->FUN_140da3a30((TESFaction*)faction, actor == DAT_145aa4388);
             if (DAT_146a8c830)
                 DAT_1458e0ae0->FUN_141262e90("GetFactionRank >> %0.2f", result);

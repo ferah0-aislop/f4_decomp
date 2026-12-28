@@ -99,15 +99,6 @@ public:
     float fTimeStamp;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-};
 
 class MagicTarget
 {

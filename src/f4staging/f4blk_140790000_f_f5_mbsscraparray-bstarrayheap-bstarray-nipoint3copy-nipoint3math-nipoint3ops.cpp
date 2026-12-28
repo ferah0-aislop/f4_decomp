@@ -18,6 +18,7 @@
 #include "OBJ_REFR.h"
 #include <math.h>
 #include <DirectXMath.h>
+#include "TESForm.h"
 
 // @f4 0x14079f880
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -141,18 +142,6 @@ template <uint32_t N> class BSTSmallArrayHeapAllocator
     } ExtendedBuffer;
 };
 
-// src: PC_PDB_2019 TESForm
-class TESForm
-{
-  public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 TESObjectREFR
 class TESObjectREFR : public TESForm, public BSHandleRefObject

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiExtraData.h"
+#include "TESForm.h"
 
 // @f4 0x1402f3290
 namespace f4m_1402f3290 {
@@ -659,11 +660,6 @@ namespace f4m_1402f3d70 {
 // the source file; when that form is type 0xb and the keyword passes the filter (or is in the owner's keyword list),
 // its float value at +0x30 is added to the total. The index advances on every call.
 
-struct TESForm
-{
-    char unk00[0x1a];
-    uint8_t formType;
-};
 
 struct ValueForm
 {
@@ -710,7 +706,7 @@ struct SumKeywordValuesFunctor
 
 int SumKeywordValuesFunctor::operator()(TESForm* form)
 {
-    if (form && form->formType == 4) {
+    if (form && form->cFormType == 4) {
         ValueForm* value = FUN_1404b0880(*source, *index);
         if (value && value->formType == 0xb) {
             if (*filter && (*filter)->filter.Matches(form, 0))

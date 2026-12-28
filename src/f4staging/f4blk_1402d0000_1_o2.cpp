@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1402d0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
@@ -608,22 +609,6 @@ void OLD_Data::LoadFrom(const BSStreamer::ScrapStreamer& arStreamer)
 namespace f4m_1402d1fa0 {
 class TESFile;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    bool IsInitialized() const { return ((flags >> 3) & 1) != 0; }
-
-    TESFile* GetFile(int32_t index);
-    static void AddCompileIndex(uint32_t& formID, TESFile* file);
-
-    uint64_t unk08;
-    uint32_t flags;
-    uint32_t formID;
-    uint8_t unk18[2];
-    uint8_t formType;
-    uint8_t unk1b[5];
-};
 
 TESForm* FUN_140152c90(uint32_t formID);
 
@@ -655,7 +640,7 @@ void FormReference::FUN_1402d1fa0() {
             return;
         }
     }
-    if (!target || target->formType != targetType) {
+    if (!target || target->cFormType != targetType) {
         target = 0;
     }
 }

@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x14037a500
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -54,11 +55,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arspObject);
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };

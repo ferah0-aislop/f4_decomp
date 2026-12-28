@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "Setting.h"
 #include <xmmintrin.h>
+#include "TESForm.h"
 
 // @f4 0x141254ff0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -115,14 +116,6 @@ public:
 
 class NiNode : public NiAVObject {};
 
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnk08;   // 0x8
-    uint64_t uiUnk10;   // 0x10
-    uint64_t uiUnk18;   // 0x18
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 

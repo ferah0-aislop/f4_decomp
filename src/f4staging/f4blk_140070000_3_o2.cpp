@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140073010
 namespace f4m_140073010 {
@@ -273,15 +274,6 @@ void Object::FUN_1400735e0(){if(IsDeleted())return;FUN_140077d70();EnchantmentIt
 
 // @f4 0x1400736c0
 namespace f4m_1400736c0 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unk08[0x1a - 0x08];
-    uint8_t formType;  // 1a
-    uint8_t unk1b[0x20 - 0x1b];
-};
 
 class TESObject : public TESForm
 {
@@ -318,7 +310,7 @@ bool FUN_1400736c0(const MagicItem* item, TESForm* form)
     bool result = false;
     if (object)
     {
-        int type = object->formType;
+        int type = object->cFormType;
         switch (type)
         {
         case 0x1d:

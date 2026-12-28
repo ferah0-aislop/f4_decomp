@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x14074e430
 namespace f4m_14074e430 {
@@ -334,11 +335,6 @@ struct Iterator {
       ++cur;
     } while (cur < end && !cur->next);
   }
-};
-class TESForm {
-protected:
-  virtual ~TESForm();
-  char formState[24];
 };
 class BSNavmeshInfoMap {
 public:

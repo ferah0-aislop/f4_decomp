@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x14131c310
 namespace f4m_14131c310 {
@@ -158,10 +159,6 @@ public:
     void Clear();
 };
 
-class TESForm {
-public:
-    bool IsCreated() const;
-};
 
 class BSScrapArrayAllocator {
 public:
@@ -526,11 +523,6 @@ public:
 };
 }
 
-class TESForm {
-public:
-    uint8_t pad00[0x14];
-    uint32_t formID;
-};
 
 namespace GameScript {
 class FragmentSystem {
@@ -564,7 +556,7 @@ void GameScript::ObjectBindPolicy::EnsureBaseDataLoaded(unsigned __int64 auiCObj
         TESForm* pForm = static_cast<TESForm*>(pHandlePolicy->GetObjectForHandle(0, auiCObjHandle));
         if (pForm) {
             BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> pfragmentBindInfo;
-            if (DAT_1458d3308->fragmentSystem.GetFragmentBoundInfo(pForm->formID, pfragmentBindInfo) && pfragmentBindInfo) {
+            if (DAT_1458d3308->fragmentSystem.GetFragmentBoundInfo(pForm->iFormID, pfragmentBindInfo) && pfragmentBindInfo) {
                 BSScrapArray<BSScript::MergedBoundScript> fragmentScriptA;
                 fragmentScriptA.reserve(1);
                 fragmentScriptA.push_back(BSScript::MergedBoundScript(pfragmentBindInfo));

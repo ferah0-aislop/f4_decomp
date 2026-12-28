@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14023d2f0
 namespace f4m_14023d2f0 {
@@ -51,21 +52,6 @@ public:
     }
 };
 
-// src: modding community (form layout)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    // src: PC_PDB_2019 0x140152c90
-    static TESForm* GetFormByNumericID(uint32_t formID);
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // src: RTTI (reference event sink bases)
 struct BSAnimationGraphEvent;

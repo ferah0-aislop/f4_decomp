@@ -9,6 +9,7 @@
 #include <new>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140300120
 namespace f4m_140300120 {
@@ -868,15 +869,6 @@ namespace f4m_140300e30 {
 #define BSModelDB_140300e30 BSModelDB
 #define TESModelDB_140300e30 TESModelDB
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm_140300e30
-{
-public:
-    virtual ~TESForm_140300e30();
-    unsigned char auc08[0x1a - 0x08];
-    unsigned char formType;
-    unsigned char auc1b[0x20 - 0x1b];
-};
 
 // src: PC_PDB_2019 (TESBoundObject, reduced)
 class TESBoundObject_140300e30 : public TESForm_140300e30
@@ -971,7 +963,7 @@ void FUN_140300e30(const Table_140300e30* apTable, const Functor_140300e30& arFu
     {
         TESBoundObject_140300e30* pObject = pEntry->pKey;
         TESModel_140300e30* pModel;
-        if (pObject->formType == 0x24)
+        if (pObject->cFormType == 0x24)
             pModel = static_cast<TESObjectSTAT_140300e30*>(pObject);
         else
             pModel = dynamic_cast<TESModel_140300e30*>(pObject);

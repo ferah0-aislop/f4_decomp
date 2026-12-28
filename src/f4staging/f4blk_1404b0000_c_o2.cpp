@@ -1031,14 +1031,7 @@ namespace f4m_1404bcb90 {
 
 
 // Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType
@@ -1086,14 +1079,7 @@ namespace f4m_1404bcbb0 {
 
 
 // Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType
@@ -1156,14 +1142,7 @@ namespace f4m_1404bcbe0 {
 
 
 // Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType
@@ -1227,14 +1206,7 @@ namespace f4m_1404bcc10 {
 
 
 // Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType
@@ -1282,14 +1254,7 @@ namespace f4m_1404bcc30 {
 
 
 // Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType
@@ -1337,14 +1302,7 @@ namespace f4m_1404bcc50 {
 
 
 // Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType
@@ -1392,14 +1350,7 @@ namespace f4m_1404bcc70 {
 
 
 // Private stand-ins until include/ has the types.
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
 
-    unsigned char unknown008[0x18];
-};
 
 // src: CommonLibF4 FormComponents.h (slots 00-0A)
 class BSIReverbType

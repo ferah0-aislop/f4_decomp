@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140c3ca20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -308,12 +309,6 @@ public:
     }
 };
 
-class TESForm
-{
-public:
-    char cPad00[0x1a];
-    unsigned char cFormType;    // 1a
-};
 
 class TESObjectWEAP;
 class TESAmmo;
@@ -901,12 +896,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-class TESForm
-{
-public:
-    char cPad00[0x1a];
-    unsigned char cFormType;    // 1a
-};
 
 class BGSInventoryItem
 {

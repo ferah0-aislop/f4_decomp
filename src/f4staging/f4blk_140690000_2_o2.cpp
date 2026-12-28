@@ -10,6 +10,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140692030
 namespace f4m_140692030 {
@@ -254,10 +255,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-    unsigned char formFields[0x18];
-};
 
 class TESFullName : public BaseFormComponent
 {

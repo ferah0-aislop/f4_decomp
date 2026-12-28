@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140715090
 namespace f4m_140715090 {
@@ -246,13 +247,6 @@ void Entry::FUN_140715210(Source* source, bool flag, float value)
 
 // @f4 0x140715310
 namespace f4m_140715310 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 
 // src: symbol map (BGSSaveGameBuffer)

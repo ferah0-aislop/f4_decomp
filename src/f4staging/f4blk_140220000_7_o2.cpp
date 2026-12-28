@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140227030
 namespace f4m_140227030 {
@@ -306,12 +307,6 @@ public:
 
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (TESForm::GetFormByNumericID)
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-};
 
 struct BSTObjectArenaScrapAlloc;
 

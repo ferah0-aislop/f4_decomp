@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c70000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
@@ -9,6 +10,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140c77730
 namespace f4m_140c77730 {
@@ -150,18 +152,10 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned int formFlags;
-  unsigned int formID;
-  char formState[8];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
-  bool GetFlag(unsigned int bit) const { return ((formFlags >> bit) & 1) != 0; }
+  bool GetFlag(unsigned int bit) const { return ((iFormFlags >> bit) & 1) != 0; }
 };
 
 template <class T> class NiPointer {
@@ -346,20 +340,6 @@ void NonActorMagicCaster::Manager::Update(float aDelta, BSJobs::JobList *apJobLi
 
 // @f4 0x140c77b50
 namespace f4m_140c77b50 {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // Form flag 0x20 marks a deleted form.
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -716,16 +696,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
-    void* SourceFiles;                // +08 TESFileContainer in the pdb
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 

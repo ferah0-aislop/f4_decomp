@@ -6,6 +6,7 @@
 #include <new>
 #include <type_traits>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140a645d0
 namespace f4m_140a645d0 {
@@ -103,14 +104,6 @@ public:
     BSFixedString fullName;  // 08
 };
 
-// src: PC_PDB_2019 (class key)
-class TESForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // src: PC_PDB_2019 (class key)
 class BGSStoryManagerTreeForm : public TESForm

@@ -231,15 +231,6 @@ void Workshop::DestroySharedWorkshopContainer()
 
 // @f4 0x14020e390
 namespace f4m_14020e390 {
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  uint32_t formFlags;
-  uint32_t formID;
-  uint16_t inGameFormFlags;
-  uint8_t formType;
-};
 
 class BSHandleRefObject {
 public:
@@ -559,14 +550,6 @@ public:
     if (!(remaining & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:

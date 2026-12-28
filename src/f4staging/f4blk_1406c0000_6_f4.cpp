@@ -490,11 +490,6 @@ public:
                               NiPointer<T> &spSmartPointerOut);
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char pad8[0x18];
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   float GetRadius() const;

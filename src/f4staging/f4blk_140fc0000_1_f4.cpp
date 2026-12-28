@@ -20,12 +20,6 @@ public:
       methods->destroy(this, 1);
   }
 };
-class TESForm {
-public:
-  virtual ~TESForm();
-  char identity[0x12];
-  unsigned char formType;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
@@ -256,7 +250,7 @@ void HitData::AdjustAttackDamage() {
   }
   if (!TestFlag(12) && !TestFlag(14) && !TestFlag(20) && aggressor &&
       aggressor == DAT_1459d6fd0 && target &&
-      (target->formType == 0x41 ? target : 0) && !target->IsDead(false) &&
+      (target->cFormType == 0x41 ? target : 0) && !target->IsDead(false) &&
       FUN_1400243e0(aggressor)) {
     CombatController *controller = target->combatController;
     CombatGroup *group = target->GetCombatGroup();

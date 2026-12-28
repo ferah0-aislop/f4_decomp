@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140e80000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140e8f300
 namespace f4m_140e8f300 {
@@ -462,15 +464,6 @@ typedef BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, 
 
 extern FixedStringSetTable DAT_143795270;   // the cached form names
 
-class TESForm
-{
-public:
-    bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
-
-    unsigned char cPad00[0x10];
-    unsigned int iFormFlags;        // 10
-    unsigned char cPad14[0x0c];
-};
 
 // The forms of one type, whose name string (+0x20) is cached.
 class NamedForm : public TESForm
@@ -610,20 +603,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
 };
 
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // src: f4decomp_symbols.json (TESForm::GetFormByNumericID)
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // The music interface of a music type.  src: PC_PDB_2019 BSIMusicType
 class BSIMusicType {
@@ -817,7 +796,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(const BGSActorCellEvent
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aEvt.hActor, spactor);
     if (aEvt.eType == BGSActorCellEvent::CELL_EVENT_TYPE_0 && pPlayer && pPlayer == spactor) {
         TESForm* pForm = TESForm::GetFormByNumericID(aEvt.uiCellID);
-        if (pForm && pForm->formType == 0x3f) {
+        if (pForm && pForm->cFormType == 0x3f) {
             BGSMusicType* pMusic = static_cast<TESObjectCELL*>(pForm)->GetMusicType();
             if (pMusic != pLastCellMusic) {
                 if (pLastCellMusic) {

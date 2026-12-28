@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle
@@ -29,18 +30,6 @@ class ExtraDataList;
 class BSExtraData;
 BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList* list);
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t formID;
-    uint16_t unk18;
-    uint8_t formType;
-    uint8_t unk1b[5];
-};
 
 class BSHandleRefObject
 {
@@ -69,7 +58,7 @@ public:
 class TESActorBase;
 class TESNPC;
 class Actor;
-inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->formType == 0x41 ? (Actor*)apRef : 0; }
+inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == 0x41 ? (Actor*)apRef : 0; }
 
 class Actor : public TESObjectREFR
 {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1407fd040
 namespace f4m_1407fd040 {
@@ -15,13 +16,6 @@ public:
 };
 struct TESFileContainer {
     const class TESFileArray* pSourceFiles;
-};
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
 };
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle

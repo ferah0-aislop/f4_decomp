@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140f1e0d0
 namespace f4m_140f1e0d0 {
@@ -568,15 +569,6 @@ namespace f4m_140f1e820 {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (TESForm); formType after CommonLibF4 TESForms.h
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0x12];
-    uint8_t formType;   // 1A (ENUM_FORM_ID: 0x41 is kACHR)
-};
 
 // src: RTTI (TESObjectREFR); its bases and members up to +0x110 as one block
 class TESObjectREFR : public TESForm
@@ -621,7 +613,7 @@ ActorState* TESActionData::FUN_140f1e820() const
     TESObjectREFR* reference = unknown008;
     Actor* actor = NULL;
     if (reference)
-        actor = reference->formType == 0x41 ? static_cast<Actor*>(reference) : NULL;
+        actor = reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : NULL;
     return actor;
 }
 }   // namespace f4m_140f1e820

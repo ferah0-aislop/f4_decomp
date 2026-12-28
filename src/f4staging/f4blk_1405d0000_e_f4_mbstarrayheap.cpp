@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1405de630
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -311,14 +312,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor and the size, 0x20); a private stand-in until include/ has it
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (base and the member; the size, 0x28)
 class BGSStoryManagerTreeForm : public TESForm

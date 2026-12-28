@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x14058c480
 namespace f4m_14058c480 {
@@ -222,16 +223,6 @@ struct FormTypeEntry
 
 extern FormTypeEntry DAT_1436d67e0[];   // the form type table
 
-// src: RTTI (TESForm); formID after CommonLibF4 TESForms.h
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    unsigned char unknown008[0xC];
-    uint32_t formID;   // 014
-    unsigned char unknown018[0x8];
-};
 
 // src: RTTI (TESQuest)
 class TESQuest : public TESForm
@@ -260,7 +251,7 @@ void BGSScene::FUN_14058c5b0(FORM* header, FORM_GROUP* group)
             {
                 header->form = DAT_1436d67e0[2].recordCode;
                 header->formID = 10;
-                header->flags = owner->formID;
+                header->flags = owner->iFormID;
                 header->length = 0;
                 header->versionControl = 0;
             }

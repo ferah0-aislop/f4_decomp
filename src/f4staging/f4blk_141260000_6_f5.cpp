@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1412668d0
 namespace f4m_1412668d0 {
@@ -9,12 +10,6 @@ class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData() throw();
   volatile long refCount;
-};
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char formData[0x12];
-  unsigned char formType;
 };
 class BSHandleRefObject {
 public:
@@ -189,11 +184,11 @@ bool ContainerMenu::ShouldPlantExplosiveWeapon(const BGSInventoryItem &arItem) c
       BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x92, DAT_145aa4388, &contRefInst, &fhasPerk);
       if (fhasPerk != 0.0f) {
         TESForm *pObject = arItem.object;
-        TESObjectWEAP *pWeapon = pObject->formType == 0x2b ? static_cast<TESObjectWEAP *>(pObject) : 0;
+        TESObjectWEAP *pWeapon = pObject->cFormType == 0x2b ? static_cast<TESObjectWEAP *>(pObject) : 0;
         if (pWeapon && (unsigned char)(pWeapon->type - 10) <= 1) {
           BGSProjectile *pProjectile = pWeapon->GetProjectile(pWeapon->ammo, 0);
           if (pProjectile && pProjectile->explosion) {
-            Actor *pActor = spcontainer.ptr->formType == 0x41 ? static_cast<Actor *>(spcontainer.ptr) : 0;
+            Actor *pActor = spcontainer.ptr->cFormType == 0x41 ? static_cast<Actor *>(spcontainer.ptr) : 0;
             if (pActor && !pActor->QInvulnerable() && !pActor->currentProcess->GetPlantedExplosive())
               bResult = true;
           }

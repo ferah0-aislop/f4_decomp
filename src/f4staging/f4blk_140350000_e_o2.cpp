@@ -5,6 +5,7 @@
 #include "BSTEventSink.h"
 #include "BSTSingletonSDM.h"
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x14035e010
 namespace f4m_14035e010 {
@@ -285,12 +286,6 @@ public:
     void QueueChildData(QueuedFile* apFile, unsigned int auiFlags) const;  // src: PC_PDB_2019 0x140160a20
 };
 
-// src: PC_PDB_2019 0x140152c90
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiID);  // src: PC_PDB_2019 0x140152c90
-};
 
 // src: PC_PDB_2019 0x140362930
 template <class T>

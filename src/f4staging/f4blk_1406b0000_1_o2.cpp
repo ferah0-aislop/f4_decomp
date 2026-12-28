@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x1406b1110
 namespace f4m_1406b1110 {
@@ -101,17 +102,6 @@ public:
 class ExtraDataList;
 class BGSPrimitive;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint32_t formFlags;
-    uint32_t formID;
-    uint64_t sourceFiles;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    uint8_t formPad;
-    uint32_t formExtra;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -203,7 +193,7 @@ const IAIWorldLocation* BGSPackageDataRef::AllocateLocation(AIWorldLocationConte
     float radius = DAT_14371b438;
     IAIWorldLocation* result;
     if (spRef) {
-        TESObjectREFR* ref = spRef.ptr->formType == 0x41 ? spRef.ptr : 0;
+        TESObjectREFR* ref = spRef.ptr->cFormType == 0x41 ? spRef.ptr : 0;
         if (ref) radius += FUN_14047e610(spRef.ptr);
     }
     if (spRef && FUN_140093a10(spRef.ptr->extraDataList)) {

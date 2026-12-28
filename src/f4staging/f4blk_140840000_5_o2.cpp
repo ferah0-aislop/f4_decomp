@@ -206,13 +206,7 @@ struct FormTypeRef {
 };
 
 // Form of an equipped object.  // src: PDB 1.10.155
-struct TESForm {
-    void* vftable;           // 0x00
-    void* unk08;             // 0x08
-    void* unk10;             // 0x10
-    unsigned short unk18;    // 0x18
-    unsigned char cFormType; // 0x1a
-};
+
 
 // Equipped weapon handed to the filter.  // src: PDB 1.10.155
 struct EquippedWeapon {

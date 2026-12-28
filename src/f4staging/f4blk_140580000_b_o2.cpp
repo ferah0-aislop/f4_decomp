@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESForm.h"
 
 // @f4 0x14058b0a0
 namespace f4m_14058b0a0 {
@@ -14,13 +15,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESForm : public BaseFormComponent {
-    const void* sourceFiles;
-    unsigned int flags;
-    unsigned int formID;
-    unsigned short inGameFlags;
-    unsigned char formType;
-};
 
 class IKeywordFormBase {
 public:

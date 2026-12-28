@@ -1214,21 +1214,6 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    unsigned int GetFormID() const { return iFormID; }
-
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-    unsigned char cPad1B;
-    unsigned int uiPad1C;
-};
 
 // src: PC_PDB_2019 (IKeywordFormBase)
 class IKeywordFormBase

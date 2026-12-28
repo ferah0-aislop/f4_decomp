@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140d02170
 namespace f4m_140d02170 {
@@ -587,9 +588,6 @@ void FormChangesTable::FUN_140d02980<BGSSaveLoadGameUtil::GatherUnloadedFormsFun
 namespace f4m_140d02a20 {
 // src: PC_PDB_2019 0x140d02a20
 
-struct TESForm {
-    unsigned char data[32];
-};
 
 enum BGSChangeFlags : unsigned int {
     kChangeNone = 0

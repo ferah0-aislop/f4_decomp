@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSTSingletonSDM.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1405ab520
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -16,22 +17,11 @@ namespace f4m_1405ab520 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class TESObjectREFR;
-class TESForm;
 class TESIdleForm;
 class BGSAction;
 struct ConditionCheckParams;
 struct TESConditionItem;
 
-class TESForm
-{
-public:
-    uint8_t unknown000[0x10];
-    uint32_t iFormFlags;		// 0x10
-    uint32_t iFormID;			// 0x14
-    uint16_t sInGameFormFlags;	// 0x18
-    uint8_t cFormType;			// 0x1a
-    uint8_t unknown01b[5];
-};
 
 struct ConditionCheckParams
 {

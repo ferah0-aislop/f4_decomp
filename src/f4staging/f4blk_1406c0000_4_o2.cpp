@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x1406c4020
 namespace f4m_1406c4020 {
@@ -32,13 +33,6 @@ void CopyObjectReference(const void *owner, CopiedReferencedObject **output) {
 
 // @f4 0x1406c4060
 namespace f4m_1406c4060 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 
 // src: symbol map (BGSSaveGameBuffer)
@@ -602,16 +596,6 @@ class BGSProcedureTravelExecState : public IProcedureTreeExecState
 {
 };
 
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* GetFormByNumericID(uint32_t formID);
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: RTTI (TESBoundObject)
 class TESBoundObject : public TESForm

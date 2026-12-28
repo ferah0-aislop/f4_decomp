@@ -4,6 +4,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x14059b000
 namespace f4m_14059b000 {
@@ -816,18 +817,6 @@ bool FUN_14059b9f0(void* unused, Record** recordSlot) {
 namespace f4m_14059bb30 {
 class TESFile;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFile* GetFile(int32_t index);
-    static void AddCompileIndex(uint32_t& formID, TESFile* file);
-
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;         // 1a
-    uint8_t pad1b[0x20 - 0x1b];
-};
 
 TESForm* FUN_140152c90(uint32_t formID);                          // looks a form up by its form ID
 
@@ -890,7 +879,7 @@ void BGSSceneActionPackage::InitItem(BGSScene* scene)
         TESForm::AddCompileIndex(formID, scene->GetFile(-1));
         if (formID) {
             TESForm* form = FUN_140152c90(formID);
-            if (form && form->m_formType == 0x52 && ((TESPackage*)form)->FUN_140718fa0() != 4)
+            if (form && form->cFormType == 0x52 && ((TESPackage*)form)->FUN_140718fa0() != 4)
                 m_packages.data_()[i] = (TESPackage*)form;
             else
                 formID = 0;

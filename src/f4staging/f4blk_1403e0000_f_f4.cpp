@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1403e0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1403ef8a0
 namespace f4m_1403ef8a0 {
@@ -94,21 +96,6 @@ public:
     void SetSceneExtra(BGSScene* apScene) throw();
 };
 
-// src: PC_PDB_2019 (TESForm: form flags at 0x10, form type at 0x1a)
-class TESForm
-{
-public:
-    virtual void InitLoadGame(BGSLoadFormBuffer* apBuffer);
-
-    bool IsDisabled() const { return ((iFormFlags >> 11) & 1) != 0; }
-    void SetDisabled(bool abDisabled) throw();
-
-    char cData08[8];
-    unsigned int iFormFlags;              // 0x10
-    char cData14[6];
-    unsigned char cFormType;              // 0x1a
-    char cData1b[5];
-};
 
 // src: PC_PDB_2019 (TESObjectREFR: its BSHandleRefObject at 0x20, the inventory at 0xf8 and the extra data at 0x100)
 class TESObjectREFR : public TESForm

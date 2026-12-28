@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1410d0650
 namespace f4m_1410d0650 {
@@ -479,13 +480,6 @@ void FUN_1410d0a40(Object* apThis)
 
 // @f4 0x1410d0a70
 namespace f4m_1410d0a70 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

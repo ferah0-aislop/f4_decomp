@@ -8,18 +8,12 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140eba170
 namespace f4m_140eba170 {
 class BGSEquipSlot;
 
-class TESForm {
-protected:
-    virtual ~TESForm();
-
-private:
-    unsigned char formData[0x18];
-};
 
 class TESBoundObject : public TESForm {};
 
@@ -358,12 +352,6 @@ public:
   BSReadWriteLock *lock;
 };
 
-class TESForm {
-public:
-  void *methods;
-  char data[0x1a - 8];
-  unsigned char formType;
-};
 class TESBoundObject : public TESForm {};
 class TESAmmo : public TESBoundObject {
 public:
@@ -489,7 +477,7 @@ struct LoadedAmmoCounter {
   const unsigned &evalidFormType;
   unsigned &uiammoCount;
   void operator()(const BGSInventoryItem &arItem) const {
-    if (arItem.object && arItem.object->formType == evalidFormType)
+    if (arItem.object && arItem.object->cFormType == evalidFormType)
       uiammoCount += arItem.SumStackCounts();
   }
 };

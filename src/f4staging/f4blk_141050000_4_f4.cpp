@@ -10,6 +10,7 @@
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1410546e0
 namespace f4m_1410546e0 {
@@ -242,16 +243,6 @@ public:
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
 
 template <class Event>
 class BSTEventSink
@@ -656,15 +647,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm() throw();
-  char pad08[0x8];
-  unsigned flags;
-  char pad14[6];
-  unsigned char formType;
-  char pad1b[5];
-};
 
 template <class T> class NiPointer {
 public:
@@ -892,7 +874,7 @@ bool CombatMagicCaster::FindAreaEffectTargets(const CombatController *apCombatCo
                                               BSScrapArray<ActorHandle> &arTargetArray) {
   bool bcheckLOS;
   ActorRef spattacker(apCombatController->Attacker());
-  bcheckLOS = apMagicItem->GetObjectInstance().pObject->formType == 0x19 &&
+  bcheckLOS = apMagicItem->GetObjectInstance().pObject->cFormType == 0x19 &&
               !(apMagicItem->GetMagicItem()->GetData()->iFlags & 0x80000);
   ForEachActor(AreaEffectTargetCheck(spattacker, arLocation, afRadius, apCombatController,
                                        apMagicItem, bcheckLOS, arTargetArray));

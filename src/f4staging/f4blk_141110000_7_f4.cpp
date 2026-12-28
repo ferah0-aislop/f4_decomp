@@ -38,13 +38,6 @@ public:
     unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-// src: PDB 1.10.155 (class, the virtual destructor, the size 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (class template, member, the constructor, the destructor, the assignment from a pointer, the
 // conversion and the dereference)
@@ -570,15 +563,6 @@ public:
     if (!(_InterlockedDecrement(&refCount) & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
 };
 class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

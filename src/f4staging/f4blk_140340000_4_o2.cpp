@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140344000
 namespace f4m_140344000 {
@@ -587,13 +588,6 @@ namespace f4m_140344c60 {
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* files; };
-class TESForm : public BaseFormComponent {
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class TESObjectMISC : public TESBoundObject {

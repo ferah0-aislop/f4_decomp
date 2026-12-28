@@ -5,11 +5,11 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140aec980
 namespace f4m_140aec980 {
 class HandleManager;
-class TESForm;
 
 // src: PC_PDB_2019 (EQUIP_TYPE)
 // src: reasoned name (the enumerators: 0 is not equipped, 1 is equipped)
@@ -51,19 +51,6 @@ public:
     long m_uiRefCount;          // 08
 };
 
-// src: PC_PDB_2019 (TESForm; 0x20 bytes)
-// src: modding-community layout (the members)
-class TESForm
-{
-public:
-    virtual ~TESForm();         // 00
-
-    void* sourceFiles;          // 08
-    uint32_t formFlags;         // 10
-    uint32_t formID;            // 14
-    uint16_t inGameFormFlags;   // 18
-    uint8_t formType;           // 1a
-};
 
 class Actor;
 
@@ -82,7 +69,7 @@ class Actor : public TESObjectREFR
 
 inline Actor* TESObjectREFR::AsActor()
 {
-    return formType == 0x41 ? static_cast<Actor*>(this) : 0;
+    return cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
 }
 
 // src: PC_PDB_2019 (TBO_InstanceData)

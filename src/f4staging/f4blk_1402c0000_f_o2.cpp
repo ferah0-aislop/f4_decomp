@@ -660,12 +660,6 @@ public:
 };
 
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char cFormData[0x18];
-};
 class BSISoundDescriptor
 {
 public:

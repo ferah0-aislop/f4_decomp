@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140eab920
 namespace f4m_140eab920 {
@@ -13,14 +14,6 @@ class BGSLoadFormBuffer;
 class ActorValueInfo;
 class Actor;
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    static TESForm* GetFormByNumericID(unsigned int formID);
-
-private:
-    unsigned char formData[0x20 - sizeof(void*)];
-};
 
 class TESPackage : public TESForm {};
 class DialoguePackage : public TESPackage {};

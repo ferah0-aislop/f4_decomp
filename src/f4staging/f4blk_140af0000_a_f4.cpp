@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140afa980
 #pragma push_macro("SF_INLINE")
@@ -271,12 +272,6 @@ public:
     }
 };
 
-class TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at
 // +20)

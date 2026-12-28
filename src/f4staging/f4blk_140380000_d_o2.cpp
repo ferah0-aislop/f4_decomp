@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x14038d330
 namespace f4m_14038d330 {
@@ -673,15 +674,6 @@ struct FormSourceFiles;
 struct BGSArtObject;
 struct TESEffectShader;
 
-struct TESForm
-{
-    void* vtable;
-    FormSourceFiles* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t inGameFlags;
-    uint8_t formType;
-};
 
 struct BGSReferenceEffect : TESForm
 {

@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140fac070
 namespace f4m_140fac070 {
@@ -540,14 +541,6 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
 class BSHandleRefObject

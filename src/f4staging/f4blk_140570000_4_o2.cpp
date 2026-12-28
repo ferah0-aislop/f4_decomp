@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140574190
 namespace f4m_140574190 {
@@ -388,30 +389,6 @@ BGSQuestInstanceText::BGSQuestInstanceText(uint32_t instanceID) : instanceID(ins
 namespace f4m_140574880 {
 class BGSSaveFormBuffer;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);    // slot 17
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer

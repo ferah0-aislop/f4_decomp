@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1404a0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSimpleList.h"
+#include "TESForm.h"
 
 // @f4 0x1404a0420
 namespace f4m_1404a0420 {
@@ -60,14 +62,6 @@ class TESObjectREFR;
 class TESCondition { void* head; };
 extern bool FUN_14072af80(TESCondition const*, TESObjectREFR*, TESObjectREFR*);
 extern unsigned FUN_141b12c80(unsigned);
-class TESForm {
-public:
-    virtual ~TESForm();
-    char header[8];
-    unsigned formFlags;
-    char rest[12];
-    bool IsDeleted() const { return static_cast<unsigned char>(formFlags >> 5) & 1; }
-};
 class NiFormArray {
 public:
     char header[0x14];

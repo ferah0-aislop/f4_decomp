@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <math.h>
+#include "TESForm.h"
 
 // @f4 0x140bf3410
 namespace f4m_140bf3410 {
@@ -63,11 +64,6 @@ public:
 } // namespace Scaleform
 using Scaleform::GFx::Value;
 
-class TESForm {
-public:
-  char pad00[0x14];
-  unsigned formID;
-};
 class TESBoundObject;
 class TESObjectREFR;
 
@@ -404,8 +400,8 @@ void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
     unsigned loadIndex = 0xffffffff;
     for (unsigned j = 0; loadIndex == 0xffffffff && j < spLoadTaskA.size();
          ++j) {
-      if (spLoadTaskA[j].first->pForm->formID ==
-              DisplayItemModelsA[uiIndex].first.pForm->formID &&
+      if (spLoadTaskA[j].first->pForm->iFormID ==
+              DisplayItemModelsA[uiIndex].first.pForm->iFormID &&
           spLoadTaskA[j].first->uniqueID ==
               DisplayItemModelsA[uiIndex].first.uiUniqueID) {
         loadIndex = j;

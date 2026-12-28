@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140405c60
 namespace f4m_140405c60 {
@@ -23,12 +24,6 @@ public:
   }
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-
-  char formData[0x18];
-};
 
 class BSHandleRefObject {
 public:

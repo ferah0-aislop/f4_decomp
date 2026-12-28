@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "TESForm.h"
 
 // @f4 0x140843130
 namespace f4m_140843130 {
@@ -459,13 +460,6 @@ public:
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cTESForm[0x1a];
-    unsigned char cFormType;
-};
 
 class TBO_InstanceData;
 class BGSEquipSlot;

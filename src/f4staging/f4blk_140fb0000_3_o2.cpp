@@ -582,14 +582,6 @@ int FUN_140fb3e50(Arr* arr, Key* key, uint32_t start)
 
 // @f4 0x140fb3ea0
 namespace f4m_140fb3ea0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
 class Explosion : public TESObjectREFR {};
 template<unsigned IndexBits, unsigned AgeBits>
 struct BSUntypedPointerHandle {

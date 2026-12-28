@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x1402c77e0
 namespace f4m_1402c77e0 {
@@ -31,16 +32,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
 class TESQuest {
 public:
   ObjectHandle GetAliasedRef(unsigned) const throw();
-};
-class TESForm {
-public:
-  bool TestFormFlag(unsigned bit) const { return (formFlags >> bit) & 1; }
-  virtual ~TESForm();
-  char formData[8];
-  unsigned formFlags, formID;
-  unsigned short inGameFlags;
-  unsigned char formType;
-  char tail[5];
 };
 class BSHandleRefObject {
 public:
@@ -210,9 +201,9 @@ void BGSSceneActionRadio::UpdateAction(BGSScene *apParentScene) throw() {
     if (!apParentScene->flag(7)) {
       BGSSoundDescriptorForm *sound = pSound ? pSound : pTopicSound;
       if (ref && sound && !bSoundDone &&
-          (!FUN_140cc2900(apParentScene->formID, *ref) ||
-           FUN_140cc2ce0(apParentScene->formID, *ref) != uiSoundID))
-        FUN_140cc1e00(apParentScene->formID, *ref, *sound, fSoundDuration);
+          (!FUN_140cc2900(apParentScene->iFormID, *ref) ||
+           FUN_140cc2ce0(apParentScene->iFormID, *ref) != uiSoundID))
+        FUN_140cc1e00(apParentScene->iFormID, *ref, *sound, fSoundDuration);
       else {
         bSoundDone = true;
         EndAction(apParentScene);
@@ -226,15 +217,15 @@ void BGSSceneActionRadio::UpdateAction(BGSScene *apParentScene) throw() {
       (!bSoundDone && (pSound || pTopicSound))) {
     if (fSoundDuration > 0.0f) {
       bool bplaying = false, bpaused = false;
-      FUN_140cc2b30(apParentScene->formID, *ref, bplaying, bpaused);
+      FUN_140cc2b30(apParentScene->iFormID, *ref, bplaying, bpaused);
       if (!bpaused)
         fSoundDuration -= DAT_145b5b6d0;
       if (apParentScene->flag(7) && !bplaying)
         fSoundDuration = 0.0f;
     } else if (fSoundDuration == -1.0f) {
-      if (FUN_140cc2900(apParentScene->formID, *ref))
+      if (FUN_140cc2900(apParentScene->iFormID, *ref))
         fSoundDuration =
-            float(FUN_140cc2f00(apParentScene->formID, *ref)) * 0.001f;
+            float(FUN_140cc2f00(apParentScene->iFormID, *ref)) * 0.001f;
       else if (fFailTimer > 1.0f && !static_cast<unsigned char>(FUN_141ac81f0(
                                         &DAT_145aa4388->dialogueSound)))
         fSoundDuration = 0.0f;

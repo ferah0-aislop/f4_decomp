@@ -727,11 +727,6 @@ int Owner_140eb7540::FUN_140eb7540(Form_140eb7540* form)
 namespace f4m_140eb7620 {
 struct TESNPC;
 
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    uint8_t formType;
-};
 
 struct PlayerCharacter
 {
@@ -759,7 +754,7 @@ bool PlayerCharacter::IsFriendAnOwner(TESForm* apOwner, int aiValue) const
         {
             result = true;
         }
-        else if (apOwner->formType == 14)
+        else if (apOwner->cFormType == 14)
         {
             int value = FUN_140eb7540(this, reinterpret_cast<TESFaction*>(apOwner));
             if (value > 1 && aiValue <= value)
@@ -862,14 +857,6 @@ public:
     if (!(_InterlockedDecrement(&refCount) & 0x3ff))
       DeleteThis();
   }
-};
-class TESForm {
-public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned flags;
-  unsigned formID;
-  char formState[8];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Projectile : public TESObjectREFR {

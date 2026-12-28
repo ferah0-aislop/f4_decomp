@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <atomic>
 #include <stdint.h>
+#include "TESForm.h"
 
 // @f4 0x14020b0a0
 namespace f4m_14020b0a0 {
@@ -185,16 +186,6 @@ struct BSHandleRefObject
     }
 };
 
-struct TESForm
-{
-    void** vtable;
-    unsigned int unk08;
-    unsigned int unk0C;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1C;
-};
 
 struct TESObjectREFR : TESForm
 {

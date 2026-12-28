@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x140499130
 namespace f4m_140499130 {
@@ -305,13 +306,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-    uint8_t pad1B[0x5];
-};
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {
@@ -342,7 +336,7 @@ namespace {
 struct PutWorldFullLODRefsInSkyFunc {
     BSContainer::ForEachResult operator()(TESForm* form)
     {
-        if (form->formType == kWRLD) {
+        if (form->cFormType == kWRLD) {
             TESWorldSpace* world = static_cast<TESWorldSpace*>(form);
             TESObjectCELL* persistent = world->persistentCell;
             if (persistent) {

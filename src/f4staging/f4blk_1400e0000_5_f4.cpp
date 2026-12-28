@@ -234,7 +234,6 @@ public:
     }
 };
 
-class TESForm {public: virtual ~TESForm(); char formData[0x18];};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {public:
   void Release() { DecRefCount(); }
 };
@@ -1278,19 +1277,6 @@ public:
 };
 
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint32_t uiUnknown10;   // meaning unknown
-    uint32_t uiUnknown14;   // meaning unknown
-    uint16_t usUnknown18;   // meaning unknown
-    uint8_t ucFormType;     // +0x1A, 0x41 is an actor
-    uint8_t ucUnknown1B;    // meaning unknown
-    uint32_t uiUnknown1C;   // meaning unknown
-};
 
 class Actor;
 
@@ -1583,7 +1569,7 @@ void QueuedActor::QueueModels()
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRefCopy, spref);
     Actor* pActor = 0;
     if (spref)
-        pActor = spref->ucFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+        pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
     if (pActor)
     {
         pActor->PreloadPermanentMagic();
@@ -1611,14 +1597,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    char m_pad08[0x20 - 0x08];
-};
 
 class NiAVObject;
 

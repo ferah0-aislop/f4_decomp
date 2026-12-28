@@ -4,19 +4,12 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x140220020
 namespace f4m_140220020 {
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* array; };
-class TESForm {
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned iFormFlags, iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x14141e070
 namespace f4m_14141e070 {
@@ -222,7 +223,7 @@ struct ArrayElementDeleter {
 
 
 // A form.  src: RTTI
-class TESForm;
+
 
 // A base object that can be placed in the world.  src: RTTI
 class TESBoundObject;
@@ -245,12 +246,6 @@ struct InventoryStackState {
     bool HaveEquivalentStackData(const InventoryStackState* other) const;
 };
 
-// A form, as far as this file reads it.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {
@@ -292,7 +287,7 @@ struct UniqueIDOwner0ec14f25 {
             TESForm*** slot = found;
             result = BSContainer::kStop;
             TESForm* owner = stack.extra->FUN_14008afa0();
-            if (owner && owner->formType == kNPC_) {
+            if (owner && owner->cFormType == kNPC_) {
                 **slot = owner;
             }
         }

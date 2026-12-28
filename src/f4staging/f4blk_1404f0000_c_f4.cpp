@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x1404fcc20
 namespace f4m_1404fcc20 {
@@ -22,13 +23,6 @@ public:
     long refCount;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* formFields[3];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

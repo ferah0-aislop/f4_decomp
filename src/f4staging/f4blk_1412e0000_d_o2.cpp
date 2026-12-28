@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <memory>
+#include "TESForm.h"
 
 // @f4 0x1412ed080
 namespace f4m_1412ed080 {
@@ -336,13 +337,7 @@ HandleHolder* HandleHolder::FUN_1412ed7d0()
 namespace f4m_1412ed870 {
 // GameScript::`anonymous namespace'::MagicEffectApplyFilter::PassesFilter
 // src: PC_PDB_2019 0x1412ed870
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-    char pad[0x1a];
-    unsigned char cFormType; // +0x1a
-};
+
 
 class TESObjectREFR;
 class EffectSetting;

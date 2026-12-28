@@ -230,11 +230,6 @@ public:
 };
 
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char pad08[0x20 - 0x08];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

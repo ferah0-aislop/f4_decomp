@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1403f0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "TESForm.h"
 
 // @f4 0x1403fd5a0
 namespace f4m_1403fd5a0 {
@@ -308,20 +310,6 @@ void TESObjectREFR::RemoveAllFromLeveledItem(TESForm* apLeveledItem)
 
 // @f4 0x1403fda00
 namespace f4m_1403fda00 {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    // Form flag 0x20 marks a deleted form.
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {

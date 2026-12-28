@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140770000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
@@ -497,18 +498,6 @@ private:
     void* Reserve();
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;  // 10
-    uint32_t formID;     // 14
-    char pad18[0x8];
-};
 
 class TESChildCell
 {

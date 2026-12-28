@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x141196db0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -27,12 +28,6 @@ public:
 	}
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x18];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

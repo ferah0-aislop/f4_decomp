@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x1406d0070
 namespace f4m_1406d0070 {
@@ -271,13 +272,6 @@ void BGSProcedureEscortExecState::ClearTarget()
 
 // @f4 0x1406d0320
 namespace f4m_1406d0320 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
 class BSHandleRefObject

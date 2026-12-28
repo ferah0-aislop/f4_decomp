@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
+#include "TESForm.h"
 
 // @f4 0x140bcf0a0
 namespace f4m_140bcf0a0 {
@@ -1134,9 +1135,6 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class TESForm:public BaseFormComponent {
-public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
-};
 class TESBoundObject:public TESForm {};
 class BGSNote:public TESBoundObject {};
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
@@ -1215,9 +1213,6 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class TESForm:public BaseFormComponent {
-public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;
-};
 class TESBoundObject:public TESForm {};
 class BGSTerminal:public TESBoundObject {};
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};

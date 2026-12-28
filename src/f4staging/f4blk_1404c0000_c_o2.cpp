@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1404c0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESObjectREFR.h"
@@ -486,30 +487,6 @@ char FUN_1404cc680(ConditionCheckParams* arData, void* apParam1, void* apParam2,
 namespace f4m_1404cc6e0 {
 extern __declspec(thread) bool DAT_146a8c830;  // condition logging enabled for this thread
 
-class TESForm
-{
-public:
-	enum FormType { kNone };
-	FormType GetFormType() const { return (FormType)formType; }
-	bool IsReferenceType() const
-	{
-		switch (GetFormType())
-		{
-		case 0x40: case 0x41: case 0x42: case 0x43: case 0x44:
-		case 0x45: case 0x46: case 0x47: case 0x48: case 0x49:
-			return true;
-		default:
-			return false;
-		}
-	}
-
-	uint64_t unk00;     // 00
-	uint64_t unk08;     // 08
-	uint32_t unk10;     // 10
-	uint32_t formID;    // 14
-	uint16_t unk18;     // 18
-	uint8_t  formType;  // 1A
-};
 
 class Actor : public TESForm {};
 
@@ -561,7 +538,7 @@ bool Script::GetCrimeConditionFunction(ConditionCheckParams& arData, void* apPar
 	TESForm* ref = arData.pActionRef;
 	if (ref)
 	{
-		Actor* actor = ref->formType == 0x41 ? static_cast<Actor*>(ref) : 0;
+		Actor* actor = ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
 		if (actor && criminal)
 		{
 			bool bFound;

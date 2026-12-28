@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x140b24ca0
 namespace f4m_140b24ca0 {
@@ -310,12 +311,7 @@ extern const char DAT_142d1ccd8[];
 struct Mod {};
 
 // The form being inspected.  src: PC_PDB_2019 0x140b24e70
-struct TESForm {
-    uint8_t pad00[0x10];     // 0x00
-    uint32_t flags;          // 0x10
-    uint8_t pad14[6];        // 0x14
-    uint8_t formType;        // 0x1a
-};
+
 
 // A link in the extra data chain.  src: PC_PDB_2019 0x140b24e70
 struct ChainNode {
@@ -427,7 +423,7 @@ uint32_t FUN_140b24e70(Capture* capture, Item* arItem)
     TESForm* form = arItem->form;
     if (!form)
         goto done;
-    if (form->formType != 0x23)
+    if (form->cFormType != 0x23)
         goto done;
 
     uint32_t rank = 0;
@@ -442,9 +438,9 @@ uint32_t FUN_140b24e70(Capture* capture, Item* arItem)
         break;
     }
 
-    if (form->formType != 0x23)
+    if (form->cFormType != 0x23)
         goto done;
-    if (!TestBit(form->flags, 7))
+    if (!TestBit(form->iFormFlags, 7))
         goto done;
     Mod* defaultMod = static_cast<Mod*>(FUN_140344dd0(form));
     if (capture->state->mod != defaultMod)

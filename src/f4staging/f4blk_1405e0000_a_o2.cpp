@@ -1185,15 +1185,6 @@ struct QUEST_DATA
     uint64_t uiUnknown00;   // meaning unknown
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
 
 class TESFullName
 {

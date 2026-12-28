@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESForm.h"
 
 // @f4 0x1405e40d0
 namespace f4m_1405e40d0 {
@@ -955,12 +956,6 @@ uint32_t FUN_1405e4e00(Node* object, void* context, void* visitor)
 
 // @f4 0x1405e4e60
 namespace f4m_1405e4e60 {
-class TESForm
-{
-public:
-    uint8_t pad[0x10];
-    uint32_t iFormFlags;   // 0x10
-};
 
 class BGSSaveLoadGame
 {
@@ -1031,12 +1026,6 @@ uint32_t FUN_1405e4f00(Node* object, void* context, void* visitor)
 
 // @f4 0x1405e4f60
 namespace f4m_1405e4f60 {
-class TESForm
-{
-public:
-    uint8_t pad[0x10];
-    uint32_t iFormFlags;   // 0x10
-};
 
 class BGSSaveLoadGame
 {

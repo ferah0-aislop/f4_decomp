@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140490000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESFORM_HELPERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14049b6c0
 namespace f4m_14049b6c0 {
@@ -48,22 +50,6 @@ public:
     }
 };
 
-// Base of every game object.  src: PC_PDB_2019 (class name)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    // src: reasoned name
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-    // src: reasoned name
-    bool IsDisabled() const { return (formFlags >> 11) & 1; }
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint64_t unk18;
-};
 
 class TESBoundObject;
 
@@ -272,16 +258,6 @@ public:
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 
 template <class Event>

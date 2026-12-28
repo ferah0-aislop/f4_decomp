@@ -9,16 +9,10 @@
 #include "Setting.h"
 #include <windows.h>
 #include "BSTArray_inst.h"
+#include "TESForm.h"
 
 // @f4 0x14011e020
 namespace f4m_14011e020 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint8_t pad8[0x12];
-    uint8_t formType; // +0x1A
-};
 
 class TESWorldSpace : public TESForm {};
 
@@ -109,7 +103,7 @@ namespace
                             if (_stricmp(pline, apCellID) == 0)
                             {
                                 TESForm* form = FUN_140152eb0(t1);
-                                if (form && form->formType == 0x4a)
+                                if (form && form->cFormType == 0x4a)
                                 {
                                     apOutWorldSpace = static_cast<TESWorldSpace*>(form);
                                     aiOutX = atoi(t2);

@@ -16,6 +16,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSFixedString.h"
 #include "AITimer.h"
+#include "TESForm.h"
 
 // @f4 0x1411665f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -36,15 +37,9 @@ class HandleManager;
 class CombatMeleeAimController;
 class ClipGeneratorData;
 class TBO_InstanceData;
-class TESForm;
 
 // src: PC_PDB_2019 (TESObjectREFR: the form part and the handle reference count; only what this function uses)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    uint64_t unk08[3];
-};
+
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:

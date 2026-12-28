@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "NiObject.h"
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140040010
 namespace f4m_140040010 {
@@ -177,14 +178,6 @@ namespace BGSMod
     }
 }
 
-class TESForm
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    char cPad00[0x1a];
-    unsigned char cFormType;    // 1a
-};
 
 class BGSBodyPart
 {
@@ -1518,16 +1511,6 @@ public:
     const TESFileArray* pArray;
 };
 
-class TESForm : public BaseFormComponent
-{
-public:
-    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 namespace BSContainer
 {

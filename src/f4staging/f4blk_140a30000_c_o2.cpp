@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x140a3c150
 namespace f4m_140a3c150 {
@@ -234,15 +235,6 @@ uint32_t FUN_140a3ca00(SlotSixObject* object)
 
 // @f4 0x140a3cd00
 namespace f4m_140a3cd00 {
-// A form.
-class TESForm {
-public:
-    virtual void Unk00() throw();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // The counted part of an object that handles can refer to; the low ten bits of the count are the holders.
 class BSHandleRefObject {

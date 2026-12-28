@@ -9,6 +9,7 @@
 #include <windows.h>
 #include "Setting.h"
 #include <string.h>
+#include "TESForm.h"
 
 // @f4 0x140132000
 namespace f4m_140132000 {
@@ -681,11 +682,6 @@ public:
     class PageCache;
 };
 
-// src: PC_PDB_2019 0x1401541f0
-class TESForm {
-public:
-    static bool IsDefaultForm(unsigned int formID);
-};
 
 // src: PC_PDB_2019. Field names describe the serialized record header.
 struct FORM {

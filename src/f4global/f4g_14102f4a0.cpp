@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <float.h>
+#include "TESForm.h"
 
 class BSTSmartPointerIntrusiveRefCount;
 class CombatCluster;
@@ -20,12 +21,6 @@ public:
   bool LoadFormID(unsigned &aiFormID);
 };
 
-class TESForm {
-public:
-  virtual ~TESForm();
-  char pad[0x18];
-  static TESForm *GetFormByNumericID(unsigned aiSearchID);
-};
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();

@@ -163,11 +163,6 @@ struct NiPoint2 {
     float x, y;
 };
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    char pad08[0x20 - 8];
-};
 class Actor : public TESObjectREFR {
 public:
     const NiPoint3& GetLocationOnActor() const;

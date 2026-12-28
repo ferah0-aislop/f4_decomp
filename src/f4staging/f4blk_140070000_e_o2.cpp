@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESForm.h"
 
 // @f4 0x14007e010
 namespace f4m_14007e010 {
@@ -840,16 +841,6 @@ namespace f4m_14007e9c0 {
 class TESFile;
 class TESGlobal;
 
-class TESForm
-{
-public:
-    TESFile* GetFile(int index);
-    static void AddCompileIndex(uint32_t& formId, TESFile* file);
-
-    virtual ~TESForm();
-    char pad08[0x1a - 0x8];
-    uint8_t formType;           // 0x1a
-};
 
 class TESGlobal : public TESForm
 {
@@ -882,7 +873,7 @@ void FormPair_14007e9c0::FUN_14007e9c0(TESForm* owner)
         first = FUN_140152c90(id);
         if (first)
         {
-            if (first->formType == 0x2d && second)
+            if (first->cFormType == 0x2d && second)
             {
                 id = secondId;
                 TESForm::AddCompileIndex(id, owner->GetFile(-1));
@@ -1081,15 +1072,6 @@ void FUN_14007ebf0(Obj* self, void* value)
 
 // @f4 0x14007ec20
 namespace f4m_14007ec20 {
-struct TESForm
-{
-    const void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t version;
-    uint8_t formType;
-};
 
 struct IndexedForm
 {
@@ -1099,7 +1081,7 @@ struct IndexedForm
 
 int32_t FUN_14007ec20(const IndexedForm* entry)
 {
-    if (entry->form && entry->form->formType == 0x0e)
+    if (entry->form && entry->form->cFormType == 0x0e)
         return entry->index;
     return -1;
 }

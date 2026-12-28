@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140f0b9b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -264,21 +265,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class, the virtual destructor, GetDeleted, the members; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    bool GetDeleted() const { return (iFormFlags >> 21) & 1; }
-
-    uint8_t unknown008[0x8];
-    unsigned int iFormFlags;         // 10
-    unsigned int iFormID;            // 14
-    unsigned short sInGameFormFlags; // 18
-    unsigned char cFormType;         // 1a
-    uint8_t unknown01b[0x5];
-};
 
 // src: PDB 1.10.155 (class, the lock members and LockForRead / UnlockRead; the size, 0x8)
 class BSReadWriteLock

@@ -116,13 +116,6 @@ enum ENUM_FORM_ID {
     kWEAP = 0x2b,
 };
 
-// A record of the game's data.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x12];
-    uint8_t formType;         // +1A
-};
 
 // An object that can be placed in the world.  src: PC_PDB_2019 (class name)
 class TESBoundObject : public TESForm {
@@ -328,7 +321,7 @@ void RobotModMenu::UpdateModSlotList()
     if (object) {
         ComponentFunctor.components.clear();
         SlotObjects.reset();
-        if (object->formType == kMISC) {
+        if (object->cFormType == kMISC) {
             FindMiscItemComponents(object);
         } else if (sprobot.object) {
             FindWeaponMods(object, ModSlotList);
@@ -442,12 +435,6 @@ namespace BSContainer {
     };
 }
 
-// A record of the game's data.  src: PC_PDB_2019 (class name); size src: modding community (CommonLibF4)
-class TESForm {
-public:
-    virtual ~TESForm();
-    uint8_t pad08[0x18];
-};
 class TESBoundObject;
 class NiAVObject;
 
@@ -1412,17 +1399,6 @@ void RobotModMenu::UpdateItemList(int aiIndex)
 
 // @f4 0x140bac980
 namespace f4m_140bac980 {
-// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
@@ -1459,7 +1435,7 @@ class Actor : public TESObjectREFR {
 // Form type 0x41 is an actor.
 inline Actor* TESObjectREFR::AsActor()
 {
-    return formType == 0x41 ? static_cast<Actor*>(this) : nullptr;
+    return cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
 }
 
 

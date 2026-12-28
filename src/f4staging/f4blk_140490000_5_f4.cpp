@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "TESForm.h"
 
 // @f4 0x140495050
 namespace f4m_140495050 {
@@ -483,12 +484,6 @@ public:
     long uiRefCount;
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char pad08[0x20 - 0x08];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
