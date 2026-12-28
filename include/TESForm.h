@@ -130,7 +130,7 @@ public:
     void RemoveFromDataStructures();   // 0x140153940, name only from private copies
     void SetInitialized(bool abInitialized);   // 0x140153d70
     void SetDisabled(bool abDisabled);   // 0x140154080, name only from private copies
-    void SetDestroyed(bool abDestroyed);   // 0x140154110
+    void SetDestroyed(bool abDestroyed);   // 0x140154110, name only from private copies
     void SetDestructible(bool abDestructible);   // 0x140154160, name only from private copies
     void SetHavokDeath(bool abHavokDeath);   // 0x140153b50, name only from private copies
     void SetNeedToChangeProcess(bool abChange);   // 0x140153ae0, name only from private copies
@@ -139,6 +139,12 @@ public:
     void SetTemporary();   // 0x140153f00
     void SetInGameFormFlags(unsigned short ausFlags, bool abSet);   // 0x1401547a0
     bool IsCreated() const;   // 0x140153cc0
+    static unsigned char GetFormTypeByNumericID(unsigned int auiFormID);   // 0x140152c60, name only from private copies
+    static void ChunkIDToString(CHUNK_ID aeID, char * apBuffer, unsigned int auiBufSize);   // 0x1401538c0, name from PDB 1.10.155, by the comment in f4blk_140150000_3_o2.cpp
+    void SetInPlaceableWater(bool abVal);   // 0x140153ba0, name only from private copies
+    bool IsDefaultForm() const;   // 0x140154210, name only from private copies
+    void CopyAllComponents(TESForm * apCopy);   // 0x140154610, name only from private copies
+    void SetResetDestruct(bool abVal);   // 0x1401540d0, name from PDB facts, by a comment in f4g_1403eff60.cpp
 
 #if defined(TESFORM_HELPERS)
     // Inline in the sources that use them. Each name here is a guess, kTypeID too: no symbol shows one.
@@ -150,6 +156,9 @@ public:
     enum { kTypeID = 0x00 };
 #endif
 
+    void ForceChange(int);   // 0x140152980
+    void SetFormRetainsID(bool);   // 0x140153c60
+    bool FormIDMatchesWithoutIndex(unsigned int auiFormID) const;   // 0x1401547e0
     TESFileContainer SourceFiles;   // 0x8
     unsigned int iFormFlags;   // 0x10
     unsigned int iFormID;   // 0x14

@@ -57,68 +57,7 @@ void FUN_140154060(TESForm* form, bool enabled)
 
 // @f4 0x140154080
 #pragma push_macro("F4_TESFORM_CHANGE_DECLARATIONS")
-namespace f4m_140154080 {
-#ifndef F4_TESFORM_CHANGE_DECLARATIONS
-#define F4_TESFORM_CHANGE_DECLARATIONS
-class TESForm;
-class TESFile;
-struct TESFileArray;
-struct FormCopyMap;
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
-
-class TESForm : public BaseFormComponent {
-public:
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile*);
-    virtual bool LoadPartial(TESFile*);
-    virtual bool LoadEdit(TESFile*);
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, FormCopyMap* copies);
-    virtual bool AddChange(uint32_t changes);
-
-    bool hasFlag(uint32_t mask) const { return (formFlags & mask) != 0; }
-
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-};
-#endif
-
-void FUN_140154080(TESForm* form, bool enabled)
-{
-    const uint32_t mask = 1u << 11;
-    if (form->hasFlag(mask) != enabled) {
-        if (enabled) {
-            form->formFlags |= mask;
-        } else {
-            form->formFlags &= ~mask;
-        }
-        form->AddChange(1);
-    }
-}
-}   // namespace f4m_140154080
 #pragma pop_macro("F4_TESFORM_CHANGE_DECLARATIONS")
-
-// @f4 0x1401540d0
-namespace f4m_1401540d0 {
-
-void FUN_1401540d0(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->iFormFlags |= 0x2000u;
-    else
-        form->iFormFlags &= ~0x2000u;
-}
-}   // namespace f4m_1401540d0
 
 // @f4 0x1401540f0
 namespace f4m_1401540f0 {
@@ -134,68 +73,7 @@ void FUN_1401540f0(TESForm* form, bool enabled)
 
 // @f4 0x140154110
 #pragma push_macro("F4_TESFORM_CHANGE_DECLARATIONS")
-namespace f4m_140154110 {
-#ifndef F4_TESFORM_CHANGE_DECLARATIONS
-#define F4_TESFORM_CHANGE_DECLARATIONS
-class TESForm;
-class TESFile;
-struct TESFileArray;
-struct FormCopyMap;
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
-
-class TESForm : public BaseFormComponent {
-public:
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile*);
-    virtual bool LoadPartial(TESFile*);
-    virtual bool LoadEdit(TESFile*);
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, FormCopyMap* copies);
-    virtual bool AddChange(uint32_t changes);
-
-    bool hasFlag(uint32_t mask) const { return (formFlags & mask) != 0; }
-
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-};
-#endif
-
-void FUN_140154110(TESForm* form, bool enabled)
-{
-    const uint32_t mask = 1u << 23;
-    if (form->hasFlag(mask) != enabled) {
-        if (enabled) {
-            form->formFlags |= mask;
-        } else {
-            form->formFlags &= ~mask;
-        }
-        form->AddChange(1);
-    }
-}
-}   // namespace f4m_140154110
 #pragma pop_macro("F4_TESFORM_CHANGE_DECLARATIONS")
-
-// @f4 0x140154160
-namespace f4m_140154160 {
-
-void FUN_140154160(TESForm* form, bool enabled)
-{
-    if (enabled)
-        form->iFormFlags |= 0x1000000u;
-    else
-        form->iFormFlags &= ~0x1000000u;
-}
-}   // namespace f4m_140154160
 
 // @f4 0x140154180
 namespace f4m_140154180 {
@@ -250,39 +128,6 @@ void FUN_1401541d0(TESForm* form, bool enabled)
         form->iFormFlags &= ~0x2000u;
 }
 }   // namespace f4m_1401541d0
-
-// @f4 0x1401541f0
-namespace f4m_1401541f0 {
-// Answers whether the value lies in the accepted window: one through 2047 inclusive.
-// Zero is not accepted, and neither is anything above the last accepted value, so the
-// window is written with both of its real bounds rather than as a pair of exclusions.
-bool FUN_1401541f0(unsigned int value)
-{
-    if (value >= 1 && value <= 2047)
-    {
-        return true;
-    }
-
-    return false;
-}
-}   // namespace f4m_1401541f0
-
-// @f4 0x140154210
-namespace f4m_140154210 {
-// Reasoned: whether the id at 0x14 is in 1..2047.
-struct FUN_140154210_Object
-{
-    bool FUN_140154210() const;
-
-    uint8_t  unk00[0x14];
-    uint32_t id; // 0x14
-};
-
-bool FUN_140154210_Object::FUN_140154210() const
-{
-    return id - 1 <= 0x7FE ? true : false;
-}
-}   // namespace f4m_140154210
 
 // @f4 0x1401544d0
 namespace f4m_1401544d0 {
@@ -378,50 +223,6 @@ void FUN_1401544d0(Object* apThis, unsigned __int64 auiArg1)
 	}
 }
 }   // namespace f4m_1401544d0
-
-// @f4 0x140154520
-namespace f4m_140154520 {
-// src: reasoned name
-
-void* FUN_140131cd0(void*, void*);
-
-void* FUN_140154520(char* rcx, char* rdx)
-{
-    return FUN_140131cd0(rdx, rcx);
-}
-}   // namespace f4m_140154520
-
-// @f4 0x140154540
-namespace f4m_140154540 {
-// Does nothing (an empty override or callback).
-void FUN_140154540()
-{
-}
-}   // namespace f4m_140154540
-
-// @f4 0x140154610
-namespace f4m_140154610 {
-void FUN_140147480(uint64_t);
-void FUN_1401474c0(uint64_t, uint64_t);
-void FUN_140147b40(uint64_t, uint64_t);
-void FUN_1401474b0(uint64_t);
-
-void FUN_140154610(uint64_t argument1,uint64_t argument2)
-
-{
-  uint8_t value1 [368];
-  uint8_t value2 [368];
-  
-  FUN_140147480((uint64_t)(value2));
-  FUN_140147480((uint64_t)(value1));
-  FUN_1401474c0((uint64_t)(value2),(uint64_t)(argument1));
-  FUN_1401474c0((uint64_t)(value1),(uint64_t)(argument2));
-  FUN_140147b40((uint64_t)(value2),(uint64_t)(value1));
-  FUN_1401474b0((uint64_t)(value1));
-  FUN_1401474b0((uint64_t)(value2));
-  return;
-}
-}   // namespace f4m_140154610
 
 // @f4 0x1401546a0
 namespace f4m_1401546a0 {
@@ -530,24 +331,6 @@ void TESForm::FUN_140154740(FORM* header, FORM_GROUP* group)
 }
 }   // namespace f4m_140154740
 
-// @f4 0x140154780
-namespace f4m_140154780 {
-// Always false (a trivial override).
-bool FUN_140154780()
-{
-    return false;
-}
-}   // namespace f4m_140154780
-
-// @f4 0x140154790
-namespace f4m_140154790 {
-// Always false (a trivial override).
-bool FUN_140154790()
-{
-    return false;
-}
-}   // namespace f4m_140154790
-
 // @f4 0x1401547a0
 namespace f4m_1401547a0 {
 // Sets or clears bits in a word of the object it is given, then hands the object to one of the
@@ -596,49 +379,6 @@ uint32_t MaskDwordAt14ByFFFFFF(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[5]) & 0xffffff;
 }
 }   // namespace f4m_1401547d0
-
-// @f4 0x1401547e0
-namespace f4m_1401547e0 {
-// Reasoned: whether the form id at 0x14 matches in its low 24 bits (the same object in any file).
-struct FUN_1401547e0_Form
-{
-    bool FUN_1401547e0(uint32_t formID) const;
-
-    uint8_t  unk00[0x14];
-    uint32_t formID; // 0x14
-};
-
-bool FUN_1401547e0_Form::FUN_1401547e0(uint32_t id) const
-{
-    return ((formID ^ id) & 0xFFFFFF) == 0;
-}
-}   // namespace f4m_1401547e0
-
-// @f4 0x1401549f0
-namespace f4m_1401549f0 {
-class TESFile;
-
-TESFile* FUN_14012f980(TESFile* file, uint32_t index);
-void FUN_140131fa0(TESFile* file, uint32_t& id);
-
-// A form.  src: modding community (CommonLibF4 TESForm)
-class TESForm {
-public:
-    static void AddCompileIndex(uint32_t& id, TESFile* file);
-};
-
-// Turns a file-relative form id into a load-order one (hard-coded ids 1-0x7ff stay as they are).  src: modding community (CommonLibF4 + Address Library)
-void TESForm::AddCompileIndex(uint32_t& id, TESFile* file)
-{
-    if (id - 1 > 0x7FE && file) {
-        TESFile* master = FUN_14012f980(file, (id >> 24) + 1);
-        if (!master) {
-            master = file;
-        }
-        FUN_140131fa0(master, id);
-    }
-}
-}   // namespace f4m_1401549f0
 
 // @f4 0x140154a50
 namespace f4m_140154a50 {
@@ -901,22 +641,6 @@ extern "C" uint32_t FUN_140154e40(Cls_140154e40* self)
     return result;
 }
 }   // namespace f4m_140154e40
-
-// @f4 0x140154e80
-namespace f4m_140154e80 {
-int FUN_140154e80()
-{
-    return -1;
-}
-}   // namespace f4m_140154e80
-
-// @f4 0x140154e90
-namespace f4m_140154e90 {
-float FUN_140154e90()
-{
-    return 0.0f;
-}
-}   // namespace f4m_140154e90
 
 // @f4 0x140154ea0
 namespace f4m_140154ea0 {
