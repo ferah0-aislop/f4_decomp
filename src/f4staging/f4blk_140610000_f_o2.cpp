@@ -5,6 +5,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x14061f040
 namespace f4m_14061f040 {
@@ -369,7 +370,6 @@ extern char DAT_1438cc980[];
 extern void FUN_141b0f450(char *, unsigned *);
 extern void FUN_141b0f2e0(MemoryManager *, void *, bool);
 
-class BGSLocalizedString : public BSFixedStringCS {};
 struct TOPIC_INFO_SCENEDATA { unsigned scene, phase; };
 struct TOPIC_INFO_QUESTSTAGEDATA { unsigned quest, stage; };
 enum CHARISMA_CHALLENGE_SUCCESS : unsigned;

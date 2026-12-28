@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <type_traits>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140f4a0c0
 namespace f4m_140f4a0c0 {
@@ -336,10 +337,6 @@ public:
     TBO_InstanceData* instanceData;
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
 
 class TESObjectWEAP {
 public:

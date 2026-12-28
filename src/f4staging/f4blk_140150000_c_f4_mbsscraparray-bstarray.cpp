@@ -13,6 +13,12 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <new>
+#include "BGSLocalizedString.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESObject.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14015c940
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -156,40 +162,9 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-public:
-};
 
-class TESObject : public TESForm
-{
-public:
-};
 
-class TESBoundObject : public TESObject
-{
-public:
-    struct BOUND_DATA
-    {
-        int16_t sMinX;
-        int16_t sMinY;
-        int16_t sMinZ;
-        int16_t sMaxX;
-        int16_t sMaxY;
-        int16_t sMaxZ;
-    };
-
-    BOUND_DATA BoundData;
-    BGSMod::Template::Items ObjectTemplate;
-    BGSPreviewTransform PreviewTransform;
-    BGSSoundTagComponent SoundTagComponent;
-};
 
 struct CALCED_OBJECT
 {
@@ -223,21 +198,12 @@ class TESLevItem : public TESBoundObject, public TESLeveledList
 public:
 };
 
-struct BGSLocalizedString
-{
-    BSFixedString cString;
-};
 
 struct BGSLocalizedStringDL
 {
     uint32_t uiID;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BGSLocalizedString FullName;
-};
 
 class TESModel : public BaseFormComponent
 {

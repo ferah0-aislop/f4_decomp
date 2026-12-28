@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 class Actor;
 class AIProcess;
@@ -29,10 +30,6 @@ public:
 };
 }
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {

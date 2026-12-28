@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSSimpleList.h"
+#include "TESFullName.h"
 
 // @f4 0x140da4150
 namespace f4m_140da4150 {
@@ -24,11 +25,6 @@ namespace PackageNS {
     };
 }
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString strFullName;   // 0x8
-};
 
 class TESReactionForm : public BaseFormComponent
 {

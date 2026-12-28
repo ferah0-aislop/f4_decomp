@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140e0f050
 namespace f4m_140e0f050 {
@@ -172,15 +173,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const;
-
-    void* pHead;
-    void* pTail;
-    void* pPresence;
-};
 
 class ExtraDataList
 {
@@ -371,14 +363,6 @@ struct BSAutoLockReadLockPolicy {
 
 class BSExtraData;
 
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    void* pFlags;
-};
 
 class ExtraDataList {
 public:

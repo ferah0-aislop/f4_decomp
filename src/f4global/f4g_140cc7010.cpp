@@ -13,6 +13,7 @@
 #include <math.h>
 #include <string.h>
 #include <new>
+#include "BaseExtraList.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -106,14 +107,6 @@ struct RADIO_DATA {
     bool unk0c;
 };
 
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char type) const;
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 class ExtraDataList {
 public:

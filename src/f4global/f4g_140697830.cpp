@@ -17,6 +17,13 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BOUND_DATA.h"
+#include "BGSLocalizedString.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESObject.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 class NiNode;
 class NiTimeController;
@@ -268,38 +275,9 @@ public:
 };
 } }
 
-// src: PC_PDB_2019 BGSPreviewTransform
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;
-};
 
-// src: PC_PDB_2019 BGSSoundTagComponent
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
-// src: PC_PDB_2019 TESObject
-class TESObject : public TESForm
-{
-};
 
-// src: PC_PDB_2019 TESBoundObject
-class TESBoundObject : public TESObject
-{
-public:
-    // src: PC_PDB_2019 TESBoundObject::BOUND_DATA
-    struct BOUND_DATA
-    {
-        NiNPShortPoint3 BoundMin;
-        NiNPShortPoint3 BoundMax;
-    };
-    BOUND_DATA BoundData;
-    BGSMod::Template::Items ObjectTemplate;
-    BGSPreviewTransform PreviewTransform;
-    BGSSoundTagComponent SoundTagComponent;
-};
 
 // src: PC_PDB_2019 TESModel
 class TESModel : public BaseFormComponent
@@ -325,19 +303,7 @@ public:
 };
 
 
-// src: PC_PDB_2019 BGSLocalizedString
-class BGSLocalizedString
-{
-public:
-    BSFixedStringCS StringData;
-};
 
-// src: PC_PDB_2019 TESFullName
-class TESFullName : public BaseFormComponent
-{
-public:
-    BGSLocalizedString strFullName;
-};
 
 // src: PC_PDB_2019 TESProduceForm
 class TESProduceForm : public BaseFormComponent

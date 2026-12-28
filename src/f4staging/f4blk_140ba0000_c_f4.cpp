@@ -11,6 +11,8 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140bac040
 namespace f4m_140bac040 {
@@ -117,9 +119,6 @@ enum ENUM_FORM_ID {
 };
 
 
-// An object that can be placed in the world.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-};
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -1584,12 +1583,6 @@ public:
     virtual void SetActorValue(const ActorValueInfo& akInfo, float afValue);   // src: PC_PDB_2019 0x14042e840
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void SetOverrideName(const char* apName);   // src: PC_PDB_2019 0x140089440
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

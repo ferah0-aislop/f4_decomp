@@ -15,6 +15,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -85,7 +86,6 @@ public:
     class Stack;
 };
 class BGSEquipSlot;
-class BGSEquipIndex;
 class MagicCaster;
 
 // src: PDB 1.10.155 (namespace, enumeration BSContainer::ForEachResult)
@@ -181,14 +181,6 @@ public:
     uint8_t unknown1e54[0x4];
 };
 
-// src: PDB 1.10.155 (class, the member)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(unsigned int auiIndex);
-
-    unsigned int uiIndex;  // 00
-};
 
 // src: PDB 1.10.155 (class, members; the size, 0x28)
 class EquippedItem

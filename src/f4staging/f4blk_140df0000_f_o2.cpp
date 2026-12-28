@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dff280
 namespace f4m_140dff280 {
@@ -221,9 +222,6 @@ extern "C" unsigned __int64 DAT_1459d6fd0;
 extern "C" unsigned __int64 DAT_145aa4388;
 extern "C" unsigned char DAT_145c08da0[];
 
-struct BGSEquipIndex {
-    unsigned int uiIndex;
-}; // src: PDB 1.10.155
 
 struct NiNode;
 
@@ -337,10 +335,6 @@ const NiPoint3 ActorWeaponPosition::GetWeaponPosition(BGSEquipIndex aEquipIndex)
 
 // @f4 0x140dffc20
 namespace f4m_140dffc20 {
-struct BGSEquipIndex
-{
-    uint32_t index;
-};
 
 struct NiPoint3
 {

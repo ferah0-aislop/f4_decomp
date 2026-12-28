@@ -4,6 +4,8 @@
 #include "BSSimpleList.h"
 
 #include "MemoryManager.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 class HandleManager;
 
@@ -108,16 +110,7 @@ public:
     }
 };
 
-class TESObject : public TESForm
-{
-};
 
-// src: PC_PDB_2019 (TESBoundObject, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    char cBoundObject[0x48];   // 0x20
-};
 
 // src: PC_PDB_2019 class layout (TESObjectWEAP: WeaponData at 0x198); only the fields read here are named
 class TESObjectWEAP : public TESBoundObject

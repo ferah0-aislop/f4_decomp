@@ -12,6 +12,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x140830340
 namespace f4m_140830340 {
@@ -346,12 +347,6 @@ int FUN_140830880(Entry* entry)
 // @f4 0x1408308c0
 namespace f4m_1408308c0 {
 
-// src: RTTI
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    const char* fullName;
-};
 
 // src: RTTI
 class BSISoundCategory {

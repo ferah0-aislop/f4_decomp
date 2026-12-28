@@ -8,6 +8,8 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140208430
 namespace f4m_140208430 {
@@ -75,11 +77,6 @@ class ActorValue {
 public:
   char entries[0x340];
   ActorValueInfo *powerGenerated, *powerRadiation, *powerRequired;
-};
-class TESBoundObject {
-public:
-  char header[0x1a];
-  unsigned char cFormType;
 };
 extern unsigned DAT_1438cce04;
 template <int I, int J> class BSUntypedPointerHandle {
@@ -678,13 +675,6 @@ public:
 };
 
 struct GridCell;
-struct TESObjectCELL
-{
-    char pad000[0x40];
-    uint16_t sCellFlags;        // 0x40
-    uint16_t sCellGameFlags;
-    uint8_t cCellState;         // 0x44
-};
 
 struct GridCell { TESObjectCELL* pCell; };
 

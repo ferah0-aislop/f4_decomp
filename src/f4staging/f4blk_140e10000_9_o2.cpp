@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140e19040
 namespace f4m_140e19040 {
@@ -1326,9 +1327,6 @@ BSContainer::ForEachResult StopStartEquipabilityFunctor::operator()(EffectItem* 
 // @f4 0x140e19f80
 namespace f4m_140e19f80 {
 class TBO_InstanceData;
-struct ExtraDataList {
-  TBO_InstanceData* GetInstanceData() const;
-};
 
 extern void FUN_140e18530(uint64_t, uint64_t, uint64_t, uint64_t);
 

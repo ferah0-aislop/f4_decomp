@@ -4,11 +4,11 @@
 #include "NiPoint3.h"
 #include <new>
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1409fa080
 namespace f4m_1409fa080 {
 
-class TESObjectCELL : public TESForm {};
 
 class TESWorldSpace : public TESForm {
 public:

@@ -6,6 +6,11 @@
 #include <new>
 #include <string.h>
 #include "TESForm.h"
+#include "BOUND_DATA.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1405c10b0
 namespace f4m_1405c10b0 {
@@ -241,33 +246,9 @@ public:
 
 class BGSTransform;
 
-class BGSPreviewTransform : public BaseFormComponent {
-public:
-    BGSTransform* transform;
-};
 
-class BGSSoundTagComponent : public BaseFormComponent {};
 
-class TESObject : public TESForm {};
 
-class TESBoundObject : public TESObject {
-public:
-    struct BOUND_POINT {
-        int16_t x;
-        int16_t y;
-        int16_t z;
-    };
-
-    struct BOUND_DATA {
-        BOUND_POINT minimum;
-        BOUND_POINT maximum;
-    };
-
-    BOUND_DATA BoundData;
-    BGSMod::Template::Items ObjectTemplate;
-    BGSPreviewTransform PreviewTransform;
-    BGSSoundTagComponent SoundTagComponent;
-};
 
 static_assert(sizeof(TESBoundObject) == 104, "TESBoundObject size");
 

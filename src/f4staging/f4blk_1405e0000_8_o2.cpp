@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
 
 // @f4 0x1405e8140
 namespace f4m_1405e8140 {
@@ -1170,12 +1171,6 @@ class BGSStoryManagerTreeForm : public TESForm {
     void* storyManagerData;
 };
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    const char* fullName;
-};
 
 struct AliasedLocationMap {
     void* allocator;
@@ -1573,13 +1568,6 @@ public:
     unsigned int unk20;
 };
 
-// TESFullName (not in include/ yet): BaseFormComponent with the name; its constructor 0x1400524a0 builds a
-// BGSLocalizedString (8 bytes) at 0x8
-class TESFullName : public BaseFormComponent
-{
-public:
-    void* unk08;
-};
 
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName
 {

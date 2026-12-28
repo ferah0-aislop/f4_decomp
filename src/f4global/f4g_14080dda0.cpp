@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
@@ -161,11 +162,6 @@ struct __declspec(align(16)) MoveData {
   NiPoint3A Angle, Displacement;
   float fTime, fCurrMoveSpeed;
   bool bVisible, bDeferMove, ForceAllowZTranslation;
-};
-class TESObjectCELL {
-public:
-  // The cell call targets the non-const GetHavokWorld overload.
-  bhkWorld *GetHavokWorld();
 };
 enum MOVE_RESULTS : int;
 class bhkCharacterController {

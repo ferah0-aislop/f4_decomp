@@ -6,6 +6,8 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include <float.h>
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > DoorHandle;
 template <class H> class BSPointerHandleManager {
@@ -41,10 +43,6 @@ static inline bool IsDeleted(const TESObjectREFR* ref) {
     return ((ref->iFormFlags >> 5) & 1) != 0;
 }
 
-class TESBoundObject : public TESForm {};
-class TESFullName : public BaseFormComponent {
-    const char* strFullName;
-};
 class DoorTeleportData {
 public:
     TESObjectCELL* pTransitionCell;

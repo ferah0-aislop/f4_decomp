@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESFullName.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140540040
 namespace f4m_140540040 {
@@ -27,10 +29,6 @@ public:
     ForEachResult FUN_14053f430(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -272,9 +270,6 @@ struct Actor;
 struct BGSEquipSlot;
 struct INSTANCE_FILTER;
 
-struct ExtraDataList {
-    uint32_t refCount;
-};
 
 struct SmartPtr {
     ExtraDataList* ptr;
@@ -349,14 +344,14 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const lambda_370534308
         ExtraDataList* extra = stack->extra;
         held = 0;
         if (extra != 0) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&extra->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&extra->uiRefCount));
             held = extra;
         }
         uint32_t count = stack->count;
         SmartPtr sp;
         sp.ptr = held;
         if (held != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&held->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
         FUN_1403fbb00(*lambda.refr, *lambda.object, &sp, count, 0, 0, 0);
         if ((stack->flags & 7) != 0 && *lambda.actor != 0) {
             Instance inst;
@@ -367,7 +362,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const lambda_370534308
                 pExtra->Release(1);
         }
         ++*lambda.count;
-        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             FUN_140080790(held);
             if (DAT_1438cce00 != 2)
                 FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);

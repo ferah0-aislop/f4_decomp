@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
 
 // @f4 0x14058ce60
 namespace f4m_14058ce60 {
@@ -83,10 +84,6 @@ public:
     virtual ~IKeywordFormBase();
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString cFullName;
-};
 
 class BGSStoryManagerTreeForm : public TESForm {
 public:

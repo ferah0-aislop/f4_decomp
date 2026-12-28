@@ -7,6 +7,8 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
 
 // @f4 0x1413878b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -144,15 +146,7 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
 class TESBoundObject : public TESObject
 {

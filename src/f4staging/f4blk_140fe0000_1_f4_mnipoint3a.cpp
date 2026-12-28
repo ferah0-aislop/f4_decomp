@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
 #include "BSIntrusiveRefCounted.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fe15b0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -137,10 +138,6 @@ public:
     }
 };
 
-class BGSEquipIndex {
-public:
-    unsigned uiIndex;
-};
 extern BGSEquipIndex DAT_1458e2998;
 
 class MagicItem;

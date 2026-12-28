@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
 
 // @f4 0x1403cf060
 namespace f4m_1403cf060 {
@@ -194,15 +195,6 @@ public:
     unsigned char unknown11d[0x3];
 };
 
-// src: PDB 1.10.155 (base, the size, 0x10)
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual ~TESFullName();
-
-private:
-    unsigned char unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases, the nested CELL_CULL_NODE enumeration with its enumerators, members sCellFlags,
 // pWorldSpace and pLoadedData; the size, 0xf0)
@@ -702,11 +694,6 @@ public:
     __forceinline const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
 };
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    void* pFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:

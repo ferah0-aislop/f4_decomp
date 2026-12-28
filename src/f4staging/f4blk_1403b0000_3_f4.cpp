@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "TESFullName.h"
 
 // @f4 0x1403b39a0
 namespace f4m_1403b39a0 {
@@ -83,12 +84,6 @@ struct TESFileContainer { TESFile** pFiles; };
 // Actor::GetCurrentPathfindingGoal
 bool FUN_140db0410(Actor* apActor, BSPathingLocation& arGoal);
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class EXTERIOR_DATA;
 class INTERIOR_DATA;

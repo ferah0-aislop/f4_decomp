@@ -10,6 +10,8 @@
 #include <new>
 #include <type_traits>
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140abc080
 namespace f4m_140abc080 {
@@ -1239,20 +1241,7 @@ public:
     uint8_t unknown00C[0x4];
 };
 
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(unsigned int auiIndex) : uiIndex(auiIndex) {}
-    unsigned int QIndex() const { return uiIndex; }
-private:
-    unsigned int uiIndex;
-};
 
 class BGSObjectInstance
 {

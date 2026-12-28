@@ -16,6 +16,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1403e30d0
 namespace f4m_1403e30d0 {
@@ -170,10 +172,6 @@ public:
     virtual ~ActorValueOwner();
 };
 
-// src: PC_PDB_2019 class key and base; modding community full name component
-class TESFullName : public BaseFormComponent {
-    BSFixedString fullName;
-};
 
 // src: PC_PDB_2019 class name; modding community aligned position type
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
@@ -523,13 +521,7 @@ enum ENUM_FORM_ID {
 
 
 
-class BGSLocalizedString {
-    BSFixedStringCS StringData;
-};
 
-class TESFullName : public BaseFormComponent {
-    BGSLocalizedString strFullName;
-};
 
 class ExtraDataList;
 class TESObjectLAND;

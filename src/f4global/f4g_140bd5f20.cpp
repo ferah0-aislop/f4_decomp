@@ -10,11 +10,11 @@
 #include <new>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 class BSInputEnableManager;
 class PlayerControls;
 class VATS;
-class BGSEquipIndex;
 class TESObjectWEAP;
 template<class T> class BGSObjectInstanceT;
 class PlayerCharacter : public Actor {};
@@ -256,7 +256,6 @@ public:
     }
 };
 
-class BGSEquipIndex { public: unsigned index; };
 class TESObjectWEAP {
 public:
     unsigned char formData[408];

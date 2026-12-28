@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 
 class hknpBSWorld
@@ -24,11 +25,6 @@ public:
     hknpBSWorld* spWorldNP;   // 0x60
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();   // 0x1403b49a0
-};
 
 class PlayerCharacter : public TESObjectREFR
 {

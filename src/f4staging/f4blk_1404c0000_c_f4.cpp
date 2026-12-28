@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1404cc190
 namespace f4m_1404cc190 {
@@ -64,10 +65,6 @@ private:
     int8_t weaponType;
 };
 
-class BGSEquipIndex
-{
-    uint32_t index;
-};
 
 class AIProcess;
 class Actor : public TESObjectREFR

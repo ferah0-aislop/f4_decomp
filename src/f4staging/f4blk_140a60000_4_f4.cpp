@@ -7,6 +7,7 @@
 #include <type_traits>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x140a645d0
 namespace f4m_140a645d0 {
@@ -92,17 +93,6 @@ public:
     virtual void CopyComponent(BaseFormComponent* copy);
 };
 
-// src: PC_PDB_2019 (class key)
-class TESFullName : public BaseFormComponent
-{
-public:
-    // src: PC_PDB_2019 0x140052990
-    virtual uint32_t GetFullNameLength() const;
-    // src: PC_PDB_2019 0x140052980
-    virtual const char* GetFullName() const;
-
-    BSFixedString fullName;  // 08
-};
 
 
 // src: PC_PDB_2019 (class key)

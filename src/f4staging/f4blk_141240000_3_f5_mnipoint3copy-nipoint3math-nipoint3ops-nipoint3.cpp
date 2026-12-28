@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x141243220
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -165,10 +166,6 @@ public:
     typename T::InstanceData* spInstanceData;     // 0x8
 };
 
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 // ---- actors ----
 class MagicItem;

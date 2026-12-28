@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 
 // @f4 0x1401186f0
@@ -55,10 +56,6 @@ struct TESFile {
 
 struct TESWorldSpace;
 
-struct TESObjectCELL {
-    char pad_00[0x40];
-    unsigned short sCellFlags;      // 40  src: PDB 1.10.155
-};
 
 
 struct TESDataHandler {

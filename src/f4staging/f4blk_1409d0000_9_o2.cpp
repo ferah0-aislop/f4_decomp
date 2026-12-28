@@ -8,6 +8,9 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1409d9010
 namespace f4m_1409d9010 {
@@ -560,26 +563,8 @@ public:
 };
 
 
-class TESObject : public TESForm {
-};
 
-class TESBoundObject : public TESObject {
-public:
-    uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
-    uint64_t uiUnknown30;  // meaning unknown
-    uint64_t uiUnknown38;  // meaning unknown
-    uint64_t uiUnknown40;  // meaning unknown
-    uint64_t uiUnknown48;  // meaning unknown
-    uint64_t uiUnknown50;  // meaning unknown
-    uint64_t uiUnknown58;  // meaning unknown
-    uint64_t uiUnknown60;  // meaning unknown
-};
 
-class TESFullName : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class TESRaceForm : public BaseFormComponent {
 public:
@@ -1239,26 +1224,8 @@ public:
 };
 
 
-class TESObject : public TESForm {
-};
 
-class TESBoundObject : public TESObject {
-public:
-    uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
-    uint64_t uiUnknown30;  // meaning unknown
-    uint64_t uiUnknown38;  // meaning unknown
-    uint64_t uiUnknown40;  // meaning unknown
-    uint64_t uiUnknown48;  // meaning unknown
-    uint64_t uiUnknown50;  // meaning unknown
-    uint64_t uiUnknown58;  // meaning unknown
-    uint64_t uiUnknown60;  // meaning unknown
-};
 
-class TESFullName : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class TESRaceForm : public BaseFormComponent {
 public:
@@ -1562,7 +1529,6 @@ uint32_t FUN_1409d99c0(RecordList* list, Holder* holder)
 namespace f4m_1409d9a50 {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class TESBoundObject:public TESForm {};
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Policy=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* get()const{return pPtr;}T* operator->()const{return pPtr;}};

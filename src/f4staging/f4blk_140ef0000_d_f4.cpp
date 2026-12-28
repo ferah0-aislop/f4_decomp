@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140efd1b0
 namespace f4m_140efd1b0 {
@@ -33,7 +34,6 @@ public:
 };
 class TESAmmo;
 class WeaponInstance;
-class BGSEquipIndex;
 class Actor : public TESObjectREFR {
 public:
   TESAmmo *GetCurrentAmmo(BGSEquipIndex) const;
@@ -120,10 +120,6 @@ class BGSProjectile;
 class TESObjectWEAP {
 public:
   BGSProjectile *FUN_14034c870(const TESAmmo *, const InstanceData *) const;
-};
-class BGSEquipIndex {
-public:
-  unsigned index;
 };
 extern BGSEquipIndex DAT_1458e2998;
 class WeaponInstance {

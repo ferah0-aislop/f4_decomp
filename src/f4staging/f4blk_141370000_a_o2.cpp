@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "TESFullName.h"
 
 // @f4 0x14137a010
 namespace f4m_14137a010 {
@@ -216,10 +217,6 @@ public:
     ForEachResult FUN_14137a050(const ForEachReferenceFunc<LoadedRefFunc>& func, TESObjectCELL* apStartCell);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:

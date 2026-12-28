@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x1405ed0e0
 namespace f4m_1405ed0e0 {
@@ -21,11 +22,6 @@ struct TESFileContainer
 
 
 
-struct __declspec(align(8)) TESFullName
-{
-    void* __vftable;                  // BaseFormComponent
-    BSFixedStringCS strFullName;
-};
 
 struct DIALOGUE_DATA
 {

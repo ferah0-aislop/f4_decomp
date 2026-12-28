@@ -7,6 +7,7 @@
 #include "NiAVObject.h"
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
+#include "TESObjectCELL.h"
 
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 class hknpCollisionFilter;
@@ -176,11 +177,6 @@ static inline NiAVObject *get3D(const TESObjectREFR &item) {
     return table->Get3D(&item);
 }
 
-// The call on the parent cell resolves to the non-const GetHavokWorld overload.
-class TESObjectCELL {
-  public:
-    bhkWorld *GetHavokWorld();
-};
 namespace Workshop {
 float GetRestrictedBuildRadius(TESObjectREFR &arItem);
 class CheckBuildRadiusCollector : public hknpClosestHitCollector {

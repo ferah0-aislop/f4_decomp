@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <new>
+#include "TESObjectCELL.h"
 
 // @f4 0x140750c90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -260,8 +261,6 @@ unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem)
     return index;
 }
 
-class TESObjectCELL : public TESForm {
-};
 
 class TESWorldSpace : public TESForm {
 };

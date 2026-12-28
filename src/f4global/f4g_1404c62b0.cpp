@@ -2,6 +2,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 class TESObjectREFR;
 
 
@@ -55,10 +56,6 @@ public:
 };
 class TESAmmo;
 struct ConditionCheckParams;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 class MagicItem {
 public:
   struct Methods {

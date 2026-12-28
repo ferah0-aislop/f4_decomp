@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140c7ded0
 namespace f4m_140c7ded0 {
@@ -16,11 +17,6 @@ namespace MagicSystem
     enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
 }
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 class TBO_InstanceData
 {

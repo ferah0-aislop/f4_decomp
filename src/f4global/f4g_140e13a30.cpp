@@ -17,6 +17,7 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESObject.h"
 
 class AIProcess;
 class Actor;
@@ -127,23 +128,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e13a30
-class TESObject : public TESForm
-{
-public:
-    virtual ~TESObject();
-    virtual bool IsBoundAnimObject();
-    virtual TESWaterForm* GetWaterType() const;
-    virtual bool IsAutoCalc() const;
-    virtual void SetAutoCalc(bool);
-    virtual void Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d, bool abClone3d);
-    virtual void UnClone3D(TESObjectREFR* apRequester);
-    virtual bool IsMarker();
-    virtual bool IsOcclusionMarker();
-    virtual bool ReplaceModel();
-    virtual unsigned int IncRef();
-    virtual unsigned int DecRef();
-    virtual NiAVObject* LoadGraphics(TESObjectREFR* apRef);
-};
+
 
 // src: PC_PDB_2019 0x140e13a30
 class TESBoundObject : public TESObject

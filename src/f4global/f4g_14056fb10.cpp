@@ -19,11 +19,12 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BaseExtraList.h"
+#include "TESBoundObject.h"
 
 inline void* operator new(size_t, void* where) { return where; }
 inline void operator delete(void*, void*) {}
 
-class TESBoundObject;
 class TESObjectREFR;
 class ExtraDataList;
 class TBO_InstanceData;
@@ -86,16 +87,6 @@ struct BSAutoLockWriteLockPolicy
     static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* AddExtra(BSExtraData* apExtra); // 0x140080410
-    void RemoveAll(bool abDelete);               // 0x140080160
-
-    BSExtraData* pHead;       // 0x0
-    BSExtraData** ppTail;     // 0x8
-    unsigned char* pFlags;    // 0x10
-};
 
 // src: PC_PDB_2019 (ExtraDataList, size 0x28)
 class ExtraDataList : public BSIntrusiveRefCounted
@@ -106,9 +97,6 @@ public:
 };
 
 
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (TESObjectREFR size 0x110; vtable slots 74-170, SetObjectReference at slot 170 (0x14040bd40))
 class TESObjectREFR : public TESForm, public BSHandleRefObject

@@ -8,6 +8,13 @@
 #include "IKeywordFormBase.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BOUND_DATA.h"
+#include "BGSLocalizedString.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14065f340
 namespace f4m_14065f340 {
@@ -41,36 +48,10 @@ class Items : public BaseFormComponent {
 }
 }
 
-class BGSPreviewTransform : public BaseFormComponent {
-    void* uiUnknown08; // meaning unknown
-};
 
-class BGSSoundTagComponent : public BaseFormComponent {};
-class TESObject : public TESForm {};
 
-// Layout from the PC_PDB_2019 class data for 0x14003cdc0.
-class TESBoundObject : public TESObject {
-    struct BOUND_DATA {
-        int16_t uiUnknown00; // meaning unknown
-        int16_t uiUnknown02; // meaning unknown
-        int16_t uiUnknown04; // meaning unknown
-        int16_t uiUnknown06; // meaning unknown
-        int16_t uiUnknown08; // meaning unknown
-        int16_t uiUnknown0A; // meaning unknown
-    };
-    BOUND_DATA BoundData;
-    BGSMod::Template::Items ObjectTemplate;
-    BGSPreviewTransform PreviewTransform;
-    BGSSoundTagComponent SoundTagComponent;
-};
 
-class BGSLocalizedString {
-    BSFixedString uiUnknown00; // meaning unknown
-};
 
-class TESFullName : public BaseFormComponent {
-    BGSLocalizedString uiUnknown08; // meaning unknown
-};
 
 class TESModel : public BaseFormComponent {
     BSFixedString cModel;

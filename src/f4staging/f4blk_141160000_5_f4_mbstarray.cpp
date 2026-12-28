@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1411654d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -27,11 +28,6 @@ public:
 };
 
 
-class BGSEquipIndex
-{
-public:
-	uint32_t uiIndex;
-};
 
 class ActionInput
 {

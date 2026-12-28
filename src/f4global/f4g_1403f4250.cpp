@@ -14,10 +14,11 @@
 #include "TESForm.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "Setting.h"
+#include "ExtraDataList.h"
+#include "TESObjectCELL.h"
 
 class bhkWorld;
 class BGSDecalGroup;
-class TESObjectCELL;
 
 class TESBoundObject : public TESForm
 {
@@ -63,20 +64,7 @@ public:
     NiPoint3 bounds;
 };
 
-class ExtraDataList
-{
-public:
-    BGSPrimitive* GetPrimitive() const;
-    float GetProjectedDecalWidthScale() const;
-    float GetProjectedDecalHeightScale() const;
-    void SetDecalGroup(BGSDecalGroup*);
-};
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 class TESObjectREFR : public TESForm
 {

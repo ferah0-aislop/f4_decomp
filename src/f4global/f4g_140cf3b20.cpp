@@ -12,6 +12,8 @@
 #include "BSScript_IVirtualMachine.h"
 #include <intrin.h>
 #include <new>
+#include "BaseExtraList.h"
+#include "ExtraDataList.h"
 
 class BGSKeyword;
 class TESContainer;
@@ -46,21 +48,7 @@ public:
     bool HasLinkedRef(BGSKeyword* apKeyword) const; // 0x1400b9ff0
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const; // 0x140080680
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
-class ExtraDataList {
-public:
-    uint64_t unk00;
-    BaseExtraList baseExtra; // 0x8 (size 0x18)
-    BSReadWriteLock lock;    // 0x20
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetContainerReferenceHandle() const; // 0x14008b660
-};
 
 struct InventoryEntry {
     uint64_t unk00;
@@ -377,8 +365,8 @@ void LoadGameCleanUp()
                             ExtraDataList* extra = ref->spExtraList.pPtr;
                             BSExtraData* linked = 0;
                             {
-                                BSAutoReadLock lock(extra->lock);
-                                linked = extra->baseExtra.GetExtraData(0x50);
+                                BSAutoReadLock lock(extra->ExtraRWLock);
+                                linked = extra->ExtraData.GetExtraData(0x50);
                             }
                             if (linked && FUN_1400b9ff0(linked, keyword)) {
                                 demoteRefsA.push_back(ref);

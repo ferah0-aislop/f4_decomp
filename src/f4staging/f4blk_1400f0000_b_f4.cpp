@@ -5,6 +5,8 @@
 #include "Setting.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "ExtraDataList.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1400fb360
 namespace f4m_1400fb360 {
@@ -169,22 +171,7 @@ public:
     BGSTerrainManager* GetTerrainManager(bool abCreate);
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    TESWorldSpace* GetInteriorLODWorldSpace() const;
-};
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    static void SkipVisibleDistantFadeForLoadedCells();
-
-    char pad00[0x48];
-    ExtraDataList* spExtraList;
-};
 
 // src: PC_PDB_2019 (NiPoint3A)
 __declspec(align(16)) class NiPoint3A : public NiPoint3

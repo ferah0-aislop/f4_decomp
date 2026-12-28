@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14039d030
 namespace f4m_14039d030 {
@@ -72,10 +73,6 @@ struct FORM_GROUP {
 class TESChildCell {
 public:
     virtual ~TESChildCell();
-};
-class TESObjectCELL : public TESForm {
-public:
-    unsigned GetGroupSubBlockKey();
 };
 class TESObjectLAND : public TESForm, public TESChildCell {
 public:

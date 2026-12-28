@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140d55030
 namespace f4m_140d55030 {
@@ -767,11 +768,6 @@ float FUN_140d55e40(SceneGraph* graph)
 
 // @f4 0x140d55e60
 namespace f4m_140d55e60 {
-class TESObjectCELL
-{
-public:
-    float GetDataClipDist();
-};
 
 class BGSTerrainManager
 {

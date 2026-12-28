@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dff330
 namespace f4m_140dff330 {
@@ -817,14 +818,6 @@ public:
     BGSEquipType* QEquipType() { return reinterpret_cast<BGSEquipType*>(reinterpret_cast<char*>(this) + 0xf0); }
 };
 
-// Which equipped item an attack uses.
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex() : uiIndex(0) {}
-
-    unsigned int uiIndex;
-};
 
 extern const BGSEquipIndex DAT_1436e000c; // no equip index
 

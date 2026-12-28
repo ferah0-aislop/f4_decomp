@@ -18,6 +18,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fc0980
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -52,11 +53,6 @@ namespace BGSBodyPartDefs
     };
 }
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;   // 0x0
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

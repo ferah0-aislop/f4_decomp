@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fd0850
 namespace f4m_140fd0850 {
@@ -376,12 +377,6 @@ public:
     virtual NiAVObject* GetMagicNode();     // 0f
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex, a 4-byte index of an equipped item)
-class BGSEquipIndex
-{
-public:
-    uint32_t iIndex;
-};
 
 // src: PC_PDB_2019 (TESObjectWEAP)
 class TESObjectWEAP

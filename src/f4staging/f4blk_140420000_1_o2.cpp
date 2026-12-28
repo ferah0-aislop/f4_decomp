@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x140421060
 namespace f4m_140421060 {
@@ -304,10 +305,6 @@ class TESBoundObject;
 // The instance data of a base object (its mods).  src: RTTI
 class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {

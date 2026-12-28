@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x140ceb4a0
 namespace f4m_140ceb4a0 {
@@ -147,7 +148,6 @@ public:
   static TESForm *GetFormByNumericID(unsigned aiSearchID);
   void SetInGameFormFlags(unsigned short ausFlags, bool abBool);
 };
-class TESBoundObject : public TESForm {};
 
 class TESWorldSpace : public TESForm {
 public:

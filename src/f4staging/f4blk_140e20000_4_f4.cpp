@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e24290
 namespace f4m_140e24290 {
@@ -58,10 +59,6 @@ template <class T> class BGSObjectInstanceT {
 public:
     T *pObject;
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
-};
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
 };
 class AIProcess {
 public:

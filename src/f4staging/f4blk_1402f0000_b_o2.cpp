@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1402fb090
 namespace f4m_1402fb090 {
@@ -24,11 +25,6 @@ public:
     int32_t SPrintF(const char* apFmt, ...);
 };
 
-class ExtraDataList
-{
-public:
-    int16_t GetCount() const;
-};
 
 class Projectile
 {

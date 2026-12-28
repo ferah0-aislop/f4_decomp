@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e003b0
 namespace f4m_140e003b0 {
@@ -64,11 +65,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

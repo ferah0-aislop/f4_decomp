@@ -7,13 +7,10 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1400e51a0
 namespace f4m_1400e51a0 {
-class TESObjectCELL {
-public:
-    int GetCriticalQueuedRefCount() const;
-};
 
 // Noncritical queued reference count.
 extern "C" int FUN_1403c2110(const TESObjectCELL* cell);

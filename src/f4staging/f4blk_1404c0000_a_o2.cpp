@@ -6,6 +6,7 @@
 #include <type_traits>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1404ca010
 namespace f4m_1404ca010 {
@@ -768,7 +769,6 @@ char FUN_1404ca7a0(ConditionCheckParams* arData, TESForm* apParam1, void* apPara
 namespace f4m_1404ca840 {
 class TESNPC;
 class TESClass;
-class TESObjectCELL;
 class TESObjectREFR;
 
 // stand-in: TESForm (only the form type is used here)
@@ -795,7 +795,6 @@ public:
 };
 
 class TESClass : public TESForm {};
-class TESObjectCELL : public TESForm {};
 
 // stand-in: TESObjectREFR (only the fields used here)
 class TESObjectREFR : public TESForm {
@@ -992,7 +991,6 @@ bool Cmd_GetInSameCell_Eval(ConditionCheckParams& params, TESForm* target, void*
 namespace f4m_1404caa60 {
 class TESNPC;
 class TESClass;
-class TESObjectCELL;
 class TESObjectREFR;
 
 // stand-in: TESForm (only the form type is used here)
@@ -1019,7 +1017,6 @@ public:
 };
 
 class TESClass : public TESForm {};
-class TESObjectCELL : public TESForm {};
 
 // stand-in: TESObjectREFR (only the fields used here)
 class TESObjectREFR : public TESForm {

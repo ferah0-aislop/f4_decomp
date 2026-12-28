@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x1405a5260
 namespace f4m_1405a5260 {
@@ -747,12 +748,6 @@ public:
     uint32_t unk44; // +0x44, bit 30 and bit 31 are read
 };
 
-class TESFullName
-{
-public:
-    uint64_t m_unk00; // +0x00
-    uint64_t m_unk08; // +0x08
-};
 
 class TESReactionForm
 {

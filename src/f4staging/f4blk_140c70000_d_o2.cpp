@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140c7d020
 namespace f4m_140c7d020 {
@@ -1786,7 +1787,6 @@ class NiAVObject;
 
 namespace MagicSystem { enum CastingSource { kCastingSource_Default = 0 }; }
 
-class BGSEquipIndex { public: unsigned int value; };
 
 class RefObj {
 public:

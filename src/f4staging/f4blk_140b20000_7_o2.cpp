@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <BSTArray.h>
 #include "NiPointer.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b272e0
 namespace f4m_140b272e0 {
@@ -249,8 +251,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-// The capture names and the item type are inferred from the form ID comparison.
-class TESBoundObject : public TESForm {};
 
 class BGSInventoryItem {
 public:
@@ -414,20 +414,6 @@ namespace f4m_140b27aa0 {
 extern "C" int strcmp(const char* left, const char* right);
 
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(void* apForm);
-    virtual void CopyComponent(void* apCopy);
-    virtual void CopyComponent(void* apCopy, TESForm* apForm);
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-    void* strFullName;
-};
 
 class TESBoundObject
 {

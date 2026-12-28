@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdlib.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1401d20a0
 namespace f4m_1401d20a0 {
@@ -864,10 +865,6 @@ void FUN_1401d2d70(Self* self, uint32_t x, uint32_t y, void* value)
 
 // @f4 0x1401d2db0
 namespace f4m_1401d2db0 {
-struct TESObjectCELL {
-    uint8_t pad00[0x44];
-    uint8_t cellState;
-};
 
 struct CellGrid {
     uint32_t length;
@@ -891,7 +888,7 @@ bool FUN_1401d2db0(GridCellArray* self, uint32_t x, uint32_t y)
 {
     TESObjectCELL* cell = *self->grid.GetSlot(x, y);
     if (cell != 0) {
-        return cell->cellState == 8;
+        return cell->cCellState == 8;
     }
     return false;
 }

@@ -3,14 +3,14 @@
 #include "ActorValue.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "TESBoundObject.h"
 
 class TBO_InstanceData;
 class BGSObjectInstance;
 class ActorValueInfo;
 
 // src: PC_PDB_2019 TESBoundObject (a TESForm; only the type is needed here)
-class TESBoundObject : public TESForm {
-};
+
 
 // Actor::IsKnockedOut and Actor::PickpocketAlarm are absent from the shared declaration.
 bool FUN_140d89d90(const Actor*);  // Actor::IsKnockedOut

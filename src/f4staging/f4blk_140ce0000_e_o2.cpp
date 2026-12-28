@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140cee250
 namespace f4m_140cee250 {
@@ -88,11 +89,6 @@ struct BGSSynchronizedAnimationManager;
 struct UI;
 struct UIMessageQueue;
 
-struct TESObjectCELL
-{
-    uint8_t pad00[0x10];
-    uint32_t iFormFlags; // src: PDB 1.10.155
-};
 
 struct ActorState
 {

@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
+#include "TESFullName.h"
 
 // @f4 0x14034a2c0
 namespace f4m_14034a2c0 {
@@ -224,11 +225,6 @@ public:
     uint64_t unk50, unk58, unk60;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {

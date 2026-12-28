@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x1402d4650
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -44,14 +45,6 @@ namespace BSContainer
 }
 
 
-// src: PDB 1.10.155 (class BGSLocalizedString: member, QString)
-class BGSLocalizedString
-{
-public:
-    const char* QString() const;
-
-    BSFixedStringCS StringData;
-};
 
 // src: PDB 1.10.155 (the keyword-form interface: the destructor, HasKeyword and CollectAllKeywords with their parameters;
 // the size, 0x8. The kit's IKeywordFormBase header leaves these slots unresolved, so this stand-in carries them.)

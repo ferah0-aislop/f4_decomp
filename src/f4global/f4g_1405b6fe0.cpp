@@ -15,6 +15,8 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <new>
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x1405b6fe0 (function name, parameter names and the locals)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout names of the stand-in types; template parameter
@@ -226,19 +228,7 @@ public:
 };
 
 class TESObjectREFR;
-class TESBoundObject;
-class ExtraDataList;
 
-// src: PDB 1.10.155 (members, GetDroppedWeapon with its parameters, GetDroppedShieldTorchStaff with its parameter;
-// the size, 0x28)
-class ExtraDataList
-{
-public:
-    void GetDroppedWeapon(NiPointer<TESObjectREFR>& aspDropped, const TESBoundObject* apForm);
-    void GetDroppedShieldTorchStaff(NiPointer<TESObjectREFR>& aspDropped);
-
-    uint8_t unknown000[0x28];
-};
 
 class BGSInventoryItem
 {
@@ -300,12 +290,6 @@ public:
     unsigned int Flags;
 };
 
-// src: PDB 1.10.155 (base, the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (base, the size, 0x68)
 class TESBoundAnimObject : public TESBoundObject

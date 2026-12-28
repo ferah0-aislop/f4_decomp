@@ -10,6 +10,12 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1409d7010
 namespace f4m_1409d7010 {
@@ -969,55 +975,16 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-public:
-};
 
-class TESObject : public TESForm
-{
-};
 
-class TESBoundObject : public TESObject
-{
-public:
-    struct BOUND_DATA
-    {
-        int16_t sMinX;
-        int16_t sMinY;
-        int16_t sMinZ;
-        int16_t sMaxX;
-        int16_t sMaxY;
-        int16_t sMaxZ;
-    };
 
-    BOUND_DATA BoundData;
-    BGSMod::Template::Items ObjectTemplate;
-    BGSPreviewTransform PreviewTransform;
-    BGSSoundTagComponent SoundTagComponent;
-};
-
-struct BGSLocalizedString
-{
-    BSFixedString cString;
-};
 
 struct BGSLocalizedStringDL
 {
     uint32_t uiID;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BGSLocalizedString FullName;
-};
 
 class TESRaceForm : public BaseFormComponent
 {

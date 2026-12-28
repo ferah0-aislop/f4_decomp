@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x14013c160
 namespace f4m_14013c160 {
@@ -244,10 +245,6 @@ class TESForm {
 class TESBoundObject : public TESForm {
 };
 
-class ExtraDataList {
-public:
-    float GetObjectHealth();
-};
 
 template <class T, class RefCount>
 class BSTSmartPointer {
@@ -388,7 +385,6 @@ bool fn_14013cb10(void* self) {
 namespace f4m_14013cb90 {
 class BGSDestructibleObjectForm;
 class BGSExplosion;
-class ExtraDataList;
 class TESForm;
 class TESObjectREFR;
 float FloatCeil(float);
@@ -397,10 +393,6 @@ public:
     static BGSDestructibleObjectForm * GetDestructionForm(TESForm *);
     static float CalculateDangerousExplosionDamage(TESObjectREFR * apRef, float afRequiredRadius, float afRequiredDamage, BGSExplosion ** apOutExplosion);
     float CalculateDangerousExplosionDamage(unsigned char, float, float, BGSExplosion **);
-};
-class ExtraDataList {
-public:
-    float GetObjectHealth();
 };
 
 inline bool bit_24(uint32_t f) { return (f >> 24) & 1; }

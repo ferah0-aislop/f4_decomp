@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1403baab0
 namespace f4m_1403baab0 {
@@ -90,15 +91,6 @@ struct BSAutoLockReadLockPolicy {
 };
 
 struct BSExtraData;
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char type) const;
-
-private:
-    BSExtraData* head;
-    BSExtraData** tail;
-    unsigned char* presence;
-};
 
 class ExtraDataList {
 public:

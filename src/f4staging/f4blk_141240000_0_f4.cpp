@@ -3,19 +3,17 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
+#include "TESObject.h"
 
 // @f4 0x141240f90
 namespace f4m_141240f90 {
 class Actor;           // src: PDB 1.10.155
 // src: PC_PDB_2019 (TESObjectWEAP : TESBoundObject : TESObject : TESForm; only the form type is read here)
-class TESObject : public TESForm {};
+
 class TESBoundObject : public TESObject {};
 class TESObjectWEAP : public TESBoundObject {};
 
-class BGSEquipIndex { // src: PDB 1.10.155
-public:
-    uint32_t index;
-};
 
 template <class T>
 class BGSObjectInstanceT { // src: PDB 1.10.155

@@ -11,6 +11,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fec3b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -19,10 +20,6 @@ namespace f4m_140fec3b0 {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedPtr;
-class BGSEquipIndex {
-  public:
-    unsigned uiIndex;
-};
 class NiAVObject {};
 class NiNode : public NiAVObject {};
 class BGSBodyPart {

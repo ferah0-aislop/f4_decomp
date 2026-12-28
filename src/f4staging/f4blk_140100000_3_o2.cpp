@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x140103b20
 namespace f4m_140103b20 {
@@ -32,10 +33,6 @@ public:
 };
 
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:

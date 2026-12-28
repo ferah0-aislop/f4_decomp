@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140f630c0
 namespace f4m_140f630c0 {
@@ -52,10 +53,6 @@ void FUN_140f630c0(uint32_t* target, Container* container)
 
 // @f4 0x140f63110
 namespace f4m_140f63110 {
-struct BGSEquipIndex
-{
-    uint32_t uiIndex;
-};
 
 struct TESObjectWEAP;
 

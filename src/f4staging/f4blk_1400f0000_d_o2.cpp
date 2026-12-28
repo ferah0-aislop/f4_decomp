@@ -5,14 +5,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1400fd050
 namespace f4m_1400fd050 {
-// src: PDB 1.10.155
-struct TESObjectCELL {
-    unsigned char pad0[0x44];
-    unsigned char cCellState;
-};
 
 // src: PDB 1.10.155
 struct GridCell {

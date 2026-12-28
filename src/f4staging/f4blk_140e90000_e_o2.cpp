@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e9e490
 namespace f4m_140e9e490 {
@@ -334,9 +335,6 @@ public:
     float x, y;
 };
 
-class BGSEquipIndex {
-    unsigned int index;
-};
 class AimModel {
 public:
     void ApplyAimAdjust(NiPoint2& adjustment);

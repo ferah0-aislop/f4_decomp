@@ -3,6 +3,7 @@
 #include "TESObjectREFR.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "TESObjectCELL.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -142,10 +143,6 @@ struct WorldReadLock {
     }
   }
 };
-class TESObjectCELL {
-public:
-  bhkWorld *GetbhkWorld() const;
-};
 class TESBoundObject : public TESForm {};
 class BGSProjectile : public TESBoundObject {
 public:
@@ -188,7 +185,7 @@ bool Projectile::TestProjectileInTriggerZone() {
   bool result = false;
   if (projectile->hasTriggerFlag() && projectile->cModel.QLength() &&
       pParentCell) {
-    bhkWorld *world = pParentCell->GetbhkWorld();
+    bhkWorld *world = pParentCell->GetHavokWorld();
     if (world) {
       const NiPoint3A lo = minCorner(data.Location, DAT_1438487d0);
       const NiPoint3A hi = maxCorner(data.Location, DAT_1438487d0);

@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fd55f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -410,7 +411,6 @@ struct BGSObjectInstanceT
 
 namespace MagicSystem { enum CastingSource { kLeftHand }; }
 namespace BGSBodyPartDefs { enum LIMB_ENUM { kTorso }; }
-struct BGSEquipIndex { unsigned int iIndex; };
 
 class BSMagicShaderParticles;
 

@@ -13,6 +13,7 @@
 #include "NiPoint2.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "BGSPreviewTransform.h"
 
 namespace DirectX {
 void XMScalarSinCos(float *pSin, float *pCos, float Value);
@@ -145,10 +146,6 @@ public:
   void ApplyTo3D(NiAVObject *ap3D);
 };
 
-struct BGSPreviewTransform {
-  void *methods;
-  BGSTransform *transform;
-};
 class TESBoundObject {
 public:
   struct Methods {
@@ -241,7 +238,7 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
         (LeftRightGlassAnimationInterpolator[uirow].end == 1 && uicolumn >= 2 &&
          uicolumn <= 10)) {
       BGSPreviewTransform *preview = pboundObj->methods->GetPreviewTransform(pboundObj);
-      BGSTransform *transform = preview ? preview->transform : 0;
+      BGSTransform *transform = preview ? preview->pTransform : 0;
       NiUpdateData updateData;
       if (transform) {
         transform->ApplyTo3D(pobj);

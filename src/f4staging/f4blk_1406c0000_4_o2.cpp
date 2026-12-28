@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1406c4020
 namespace f4m_1406c4020 {
@@ -204,9 +205,6 @@ public:
     void* pProcedureExecState;          // 20
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
@@ -597,10 +595,6 @@ class BGSProcedureTravelExecState : public IProcedureTreeExecState
 };
 
 
-// src: RTTI (TESBoundObject)
-class TESBoundObject : public TESForm
-{
-};
 
 // src: reasoned name (reads a form ID and looks the form up)
 template <class T>

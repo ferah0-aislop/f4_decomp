@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140daf160
 namespace f4m_140daf160 {
@@ -50,8 +51,6 @@ public:
 };
 
 
-class TESObjectCELL : public TESForm {
-};
 
 class TESWorldSpace : public TESForm {
 };

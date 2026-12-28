@@ -5,6 +5,8 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "IKeywordFormBase.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14033a020
 namespace f4m_14033a020 {
@@ -68,12 +70,6 @@ int FUN_14033a1f0(Target** slot)
 
 // @f4 0x14033a210
 namespace f4m_14033a210 {
-class TESBoundObject : public TESForm
-{
-public:
-    uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
-};
 
 class TESContainer : public BaseFormComponent
 {
@@ -81,11 +77,6 @@ public:
     uint64_t unk08, unk10;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {

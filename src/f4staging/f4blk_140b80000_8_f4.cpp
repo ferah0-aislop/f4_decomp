@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140b88120
 namespace f4m_140b88120 {
@@ -62,7 +63,6 @@ private:
 }
 
 
-class TESObjectCELL : public TESForm {};
 
 class TESWorldSpace : public TESForm {
 public:

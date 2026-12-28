@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1403f5060
 namespace f4m_1403f5060 {
@@ -272,11 +273,6 @@ struct BSExtraData {
     BSExtraData* pNext;
     unsigned short usFlags;
     unsigned char cEtype;
-};
-struct BaseExtraList {
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
 };
 struct PromotedOwners : BSTArrayHeapAllocator, BSTArrayBase {
 };

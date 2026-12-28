@@ -8,6 +8,7 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140480020
 namespace f4m_140480020 {
@@ -858,7 +859,6 @@ class ExtraDataList {
 public:
     bool HasLocationRefType(const BGSLocationRefType*) const;
 };
-class TESBoundObject : public TESForm {};
 class TESObjectREFR : public TESForm {
 public:
     TESBoundObject* BaseObject() const {

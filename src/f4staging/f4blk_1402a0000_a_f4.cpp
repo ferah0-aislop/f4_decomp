@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x1402aa110
 namespace f4m_1402aa110 {
@@ -17,9 +18,6 @@ extern MemoryManager DAT_1438cc980;
 extern unsigned int DAT_1438cce00;
 
 
-class BGSLocalizedString : public BSFixedStringCS
-{
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase

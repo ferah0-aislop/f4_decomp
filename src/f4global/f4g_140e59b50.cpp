@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "Actor.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -85,7 +86,6 @@ class TBO_InstanceData;
 class DoorTeleportData;
 class TESWorldSpace;
 class BSPathingAvoidNodeArray;
-class TESBoundObject : public TESForm {};
 class TESActorBase : public TESForm {};
 class TESNPC : public TESActorBase {};
 

@@ -17,6 +17,8 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <string.h>
 #include <new>
+#include "BaseExtraList.h"
+#include "ExtraDataList.h"
 
 // src: PDB 1.10.155 0x140204c10 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -251,22 +253,7 @@ public:
     unsigned char cEtype;  // 0x12
 };
 
-// src: PDB 1.10.155 (members)
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;    // 0x00
-    BSExtraData** ppTail;  // 0x08
-    unsigned char* pFlags; // 0x10
-};
 
-// src: PDB 1.10.155 (class, base, members)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    BaseExtraList ExtraData;    // 0x08
-    BSReadWriteLock ExtraRWLock; // 0x20
-};
 
 // src: PDB 1.10.155 (class, the bases up to 0xb8 in the PDB's order, the members; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,

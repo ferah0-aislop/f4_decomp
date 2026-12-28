@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
+#include "TESObjectCELL.h"
 
 class TESObjectREFR;
 
@@ -374,7 +375,6 @@ class TESContainer;
 class TESFaction;
 class TESForm;
 class TESModel;
-class TESObjectCELL;
 class TESObjectREFR;
 class TESObjectWEAP;
 class TESPackage;
@@ -1076,12 +1076,6 @@ public:
     hclBSWorld* pClothWorld;   // 148
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-    float GetExteriorWaterHeight();
-};
 
 // src: PC_PDB_2019 (CFilter: the collision filter word; layer in the low seven bits, system group in the high half)
 class CFilter

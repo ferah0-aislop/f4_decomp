@@ -6,11 +6,11 @@
 #include <intrin.h>
 #include <new>
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140d3a5a0
 namespace f4m_140d3a5a0 {
 class HandleManager;
-class TESBoundObject;
 class TESObjectREFR;
 
 
@@ -73,10 +73,6 @@ public:
     bool IsRunning() const;
 };
 
-class TESBoundObject {
-public:
-    float GetBoundSize() const;
-};
 
 namespace PowerArmor {
 bool QActorInPowerArmor(const Actor &arActor);

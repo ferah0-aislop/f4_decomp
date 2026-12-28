@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "NiPoint2.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140a24010
 namespace f4m_140a24010 {
@@ -15,11 +16,6 @@ struct BSSceneGraph
     float fCurrentFOV;                      // 0x15c
 };
 
-// src: PDB 1.10.155
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 0x140a24010
 

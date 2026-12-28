@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "BaseExtraList.h"
 
 // @f4 0x140086040
 namespace f4m_140086040 {
@@ -10,17 +11,12 @@ typedef uint64_t vfunc_t(...);
 class BSExtraData;
 class BSFixedString;
 class BSReadWriteLock;
-class BaseExtraList;
 class ExtraCulledBone;
 class ExtraDataList;
 class BSReadWriteLock {
 public:
     void LockForWrite();
     void UnlockWrite();
-};
-class BaseExtraList {
-public:
-    BSExtraData * UnlinkExtra(unsigned char);
 };
 class ExtraCulledBone {
 public:

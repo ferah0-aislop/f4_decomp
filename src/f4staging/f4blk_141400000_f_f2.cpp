@@ -5,6 +5,8 @@
 #include <functional>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x14140fdb0
 namespace f4m_14140fdb0 {
@@ -15,21 +17,7 @@ class TESFile;
 // src: PC_PDB_2019 (fixed string constructor and destructor)
 
 
-// src: modding community (localized string storage)
-class BGSLocalizedString
-{
-    BSFixedString text;
-};
 
-// src: PC_PDB_2019 (form components)
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-private:
-    BGSLocalizedString fullName;
-};
 
 class TESDescription
 {

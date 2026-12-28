@@ -4,13 +4,9 @@
 #include <intrin.h>
 #include <functional>
 #include <memory>
+#include "ExtraDataList.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-class ExtraDataList {
-public:
-  void GetUniqueID(unsigned short &, unsigned &) const throw();
-  RefHandle GetOriginalReferenceHandle() const throw();
-};
 class ScrapHeap {
 public:
   void *Allocate(uint64_t, uint64_t);

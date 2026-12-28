@@ -3,15 +3,10 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x140b250a0
 namespace f4m_140b250a0 {
-class ExtraDataList
-{
-public:
-    // src: PC_PDB_2019 0x140089600
-    uint32_t GetModRank() const;
-};
 
 namespace BGSMod
 {
@@ -433,10 +428,6 @@ namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 
 namespace BGSMod { namespace Attachment { class Mod; } }
 
-class ExtraDataList {
-public:
-    unsigned int GetModRank() const;
-};
 
 class TESForm {
 public:

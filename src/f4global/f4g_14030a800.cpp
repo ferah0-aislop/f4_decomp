@@ -2,28 +2,12 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "Setting.h"
+#include "TESBoundObject.h"
 
 class TESNPC;
 class TESFaction;
 class TESKey;
 
-// src: PC_PDB_2019 for the component; reasoned names for the bounds of a bound object.
-class TESBoundObject : public TESForm {
-public:
-    struct BoundPoint {
-        short x;
-        short y;
-        short z;
-    };
-
-    BoundPoint boundMin;
-    BoundPoint boundMax;
-    BaseFormComponent objectTemplate;
-    BSTArray<void*, BSTArrayHeapAllocator> objectTemplateItems;
-    BaseFormComponent previewTransform;
-    TESForm* pPreviewTransform;
-    BGSSoundTagComponent* pSoundTagComponent;
-};
 
 // src: PC_PDB_2019 for the component and GetFactionRank.
 class TESActorBaseData : public BaseFormComponent {

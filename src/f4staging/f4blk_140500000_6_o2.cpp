@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include <stdlib.h>
 #include "Actor.h"
+#include "TESFullName.h"
 
 // @f4 0x140506010
 namespace f4m_140506010 {
@@ -381,10 +382,6 @@ public:
     uint32_t uiLastVisitorID;
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString fullName;
-};
 
 struct QUEST_DATA {
     float fQuestDelayTime;

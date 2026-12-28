@@ -9,6 +9,7 @@
 #include <memory>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140b17220
 namespace f4m_140b17220 {
@@ -1025,14 +1026,11 @@ class BGSInventoryItem {
 public:
   ~BGSInventoryItem();
 };
-struct ExtraDataList {
-  long refCount;
-};
 struct ExtraListPtr {
   ExtraDataList *ptr;
   ~ExtraListPtr() {
     ExtraDataList *old = ptr;
-    if (old && !_InterlockedDecrement(&old->refCount)) {
+    if (old && !_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount))) {
       FUN_140080790(old);
       FreeMemory(old);
     }

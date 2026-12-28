@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14040da90
 namespace f4m_14040da90 {
@@ -98,13 +100,6 @@ template <class T> struct BSAutoLockReadLockPolicy {
     static void Unlock(T &lock) { lock.UnlockRead(); }
 };
 class BSExtraData;
-class BaseExtraList {
-  public:
-    bool HasExtra(unsigned char acType) const;
-    BSExtraData *pHead;
-    BSExtraData **ppTail;
-    unsigned char *pFlags;
-};
 class ExtraDataList {
   public:
     bool HasType(unsigned char acType) {
@@ -207,11 +202,6 @@ class TESNPC : public TESForm {
     int iActorBaseFlags;
     char pad74[0x2b0 - 0x74];
     BGSOutfit *pDefOutfit;
-};
-class TESObjectCELL {
-  public:
-    char pad00[0x44];
-    unsigned char cCellState;
 };
 struct __declspec(align(16)) OBJ_REFR {
     char Angle[0x10];

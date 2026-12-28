@@ -8,16 +8,13 @@
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dc9040
 namespace f4m_140dc9040 {
 class Actor;
 class BGSSoundDescriptorForm;
 
-class BGSEquipIndex {
-public:
-    uint32_t index;
-};
 
 class TESObjectWEAP {
 public:

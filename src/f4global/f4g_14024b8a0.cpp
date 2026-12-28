@@ -17,8 +17,8 @@
 #include <float.h>
 #include <stdlib.h>
 #include <new>
+#include "TESBoundObject.h"
 
-class TESBoundObject : public TESForm {};
 class BGSKeyword;
 class Projectile;
 class NiQuaternion {

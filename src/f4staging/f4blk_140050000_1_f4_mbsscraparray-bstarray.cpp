@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <new>
+#include "BaseExtraList.h"
 
 // @f4 0x1400517b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -159,17 +160,6 @@ struct INSTANCE_FILTER
     BSScrapArray<BSTTuple<BGSKeyword*, unsigned int> > KeywordChanceA;
 };
 
-// src: PDB 1.10.155 (HasExtra, AddExtra and the head, tail and flags members)
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char type) const;
-    BSExtraData* AddExtra(BSExtraData* extra);
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // src: PDB 1.10.155 (the extra list at 0x8, the lock and CreateInstanceData)
 class ExtraDataList

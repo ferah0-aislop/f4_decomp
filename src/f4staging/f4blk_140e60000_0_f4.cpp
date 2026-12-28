@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e60370
 namespace f4m_140e60370 {
@@ -27,11 +28,6 @@ public:
   BGSObjectInstanceT(T *object, TBO_InstanceData *data)
       : BGSObjectInstance(object, data) {}
   BGSObjectInstanceT() : BGSObjectInstance(0, 0) {}
-};
-class BGSEquipIndex {
-public:
-  unsigned index;
-  BGSEquipIndex();
 };
 class TESObjectWEAP : public TESForm {
 public:

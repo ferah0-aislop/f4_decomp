@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "TESBoundObject.h"
 
 // @f4 0x140dd2c20
 namespace f4m_140dd2c20 {
@@ -12,7 +13,6 @@ namespace f4m_140dd2c20 {
 extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
-class TESBoundObject : public TESForm {};
 
 // Instance data of an object, reference counted at 0x08.  src: PC_PDB_2019 (TBO_InstanceData)
 class TBO_InstanceData {

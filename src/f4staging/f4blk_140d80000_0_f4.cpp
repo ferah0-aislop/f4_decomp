@@ -8,6 +8,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140d80050
 namespace f4m_140d80050 {
@@ -536,7 +538,6 @@ namespace ActorValueEvents { class ActorValueChangedEvent; }
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 
-class TESBoundObject;
 
 struct OBJ_REFR
 {
@@ -592,20 +593,7 @@ public:
 };
 
 // Base form components of an actor base (only their sizes matter here).
-class TESObject : public TESForm {};
-class TESBoundObject : public TESObject
-{
-public:
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
-    uint64_t uiUnknown48;   // meaning unknown
-    uint64_t uiUnknown50;   // meaning unknown
-    uint64_t uiUnknown58;   // meaning unknown
-    uint64_t uiUnknown60;   // meaning unknown
-};
+
 class TESBoundAnimObject : public TESBoundObject {};
 
 class BaseFormComponent

@@ -15,6 +15,7 @@
 #include "Workshop_PlacementItemData.h"
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "TESObjectCELL.h"
 
 class NiAVObject;
 class hknpBSWorld;
@@ -1125,11 +1126,6 @@ static_assert(sizeof(Workshop::GroundInfo) == 0x60, "ground info extent");
 static_assert(offsetof(Workshop::GroundInfo, CeilingHeight) == 0x40, "ceiling height offset");
 static_assert(offsetof(Workshop::GroundInfo, Unsupported) == 0x5a, "unsupported offset");
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlacementHandle;
 bool FUN_14000ac90(const PlacementHandle&, TESObjectREFR*&);

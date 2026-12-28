@@ -16,6 +16,11 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BOUND_DATA.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x14014f040
 namespace f4m_14014f040 {
@@ -246,12 +251,6 @@ class Item;
 class Items : public BaseFormComponent { BSTArray<Item*> items; };
 } }
 class BGSTransform;
-class BGSPreviewTransform : public BaseFormComponent { BGSTransform* transform; };
-class BGSSoundTagComponent : public BaseFormComponent {};
-struct BOUND_DATA {
-    int16_t boundMin[3];
-    int16_t boundMax[3];
-};
 class TESBoundObject : public TESObject {
     BOUND_DATA boundData;
     BGSMod::Template::Items templateItems;
@@ -260,8 +259,6 @@ class TESBoundObject : public TESObject {
 };
 class TESBoundAnimObject : public TESBoundObject {};
 
-class BGSLocalizedString { BSFixedString string; };
-class TESFullName : public BaseFormComponent { BGSLocalizedString fullName; };
 namespace BSResource { struct ID; }
 class TESModel : public BaseFormComponent {
     BSFixedString model;

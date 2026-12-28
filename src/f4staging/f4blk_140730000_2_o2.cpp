@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <emmintrin.h>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140732200
 namespace f4m_140732200 {
@@ -297,7 +298,6 @@ void BSTempEffectGeometryDecal::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) {
 
 // @f4 0x140732c30
 namespace f4m_140732c30 {
-class TESObjectCELL : public TESForm {};
 class NiNode;
 class NiAVObject {
 public:

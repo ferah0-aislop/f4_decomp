@@ -4,6 +4,11 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
+#include "BaseExtraList.h"
+#include "BGSEquipIndex.h"
+#include "TESFullName.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 class TESObjectREFR;
 
@@ -118,20 +123,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {
 };
 
-// src: PDB 1.10.155 (the actor base form's components up to its actor value owner, at their offsets)
-class TESBoundObject : public TESForm
-{
-public:
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-};
 
 class TESBoundAnimObject : public TESBoundObject
 {
@@ -177,11 +168,6 @@ public:
     uint64_t unk20;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 // Q14: the health read is an inline member of the actor value owner part, so the call adjusts the
 // pointer to that part before the singleton lookup; the shared ActorValueOwner has no such member
@@ -199,12 +185,6 @@ class TESActorBase : public TESBoundAnimObject, public TESActorBaseData, public 
 {
 };
 
-// src: PDB 1.10.155 (the equip index, passed by value)
-class BGSEquipIndex
-{
-public:
-    unsigned int iIndex;
-};
 
 namespace BSContainer
 {
@@ -237,7 +217,6 @@ class BipedAnim;
 class MovementControllerNPC;
 class BSAnimationGraphManager;
 class CombatController;
-class ExtraDataList;
 class BSExtraData;
 class EquippedItemArray;
 
@@ -522,7 +501,6 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;
@@ -549,7 +527,6 @@ class CombatController;
 class CombatGroup;
 class DialogueResponse;
 class Explosion;
-class ExtraDataList;
 class HandleManager;
 class IMovementParameters;
 class INISettingCollection;
@@ -577,7 +554,6 @@ enum SIT_SLEEP_STATE;
 class SpellItem;
 class TBO_InstanceData;
 class TESActorBase;
-class TESBoundObject;
 class TESContainer;
 class TESFaction;
 class TESForm;
@@ -1239,23 +1215,7 @@ class EquippedItemArray : public BSTArray<EquippedItem, BSTArrayHeapAllocator>
 {
 };
 
-// src: PDB 1.10.155 (the base extra list and the lock of an extra data list)
-class BaseExtraList
-{
-public:
-    bool RemoveExtra(unsigned char aeType);
 
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy

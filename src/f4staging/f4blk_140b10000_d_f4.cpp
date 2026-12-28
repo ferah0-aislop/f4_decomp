@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b1d660
 namespace f4m_140b1d660 {
@@ -59,8 +60,6 @@ enum ENUM_FORM_ID {
     kAMMO = 0x2c,
 };
 
-class TESBoundObject : public TESForm {
-};
 
 // An item in an inventory.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSInventoryItem {

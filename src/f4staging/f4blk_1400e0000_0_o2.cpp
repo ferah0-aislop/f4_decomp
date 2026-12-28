@@ -11,6 +11,9 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
+#include "ExtraDataList.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1400e00d0
 namespace f4m_1400e00d0 {
@@ -591,7 +594,6 @@ void DoorTeleportData::Load(TESFile* apFile)
 
 // @f4 0x1400e03d0
 namespace f4m_1400e03d0 {
-class TESObjectCELL;
 
 // src: PC_PDB_2019 0x140411410
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -673,29 +675,8 @@ public:
     TESForm* baseObject;
 };
 
-// src: PC_PDB_2019 0x140043ea0
-class ExtraDataList
-{
-public:
-    bool RemoveExtra(unsigned char type);
-};
 
-// src: PC_PDB_2019 vtables and localized full name
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString fullName;
-};
 
-// src: RTTI and the transition cell's extra-data access
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    uint64_t unmapped30;
-    uint64_t unmapped38;
-    uint64_t unmapped40;
-    ExtraDataList* extraList;
-};
 
 // src: reasoned names for the form types, flags, and extra-data type used here
 enum
@@ -759,7 +740,7 @@ bool DoorTeleportData::InitItem(TESForm* apOwner)
         if (TESObjectCELL* transitionCell = pTransitionCell)
         {
             transitionCell->iFormFlags |= kPublicCellFlag;
-            pTransitionCell->extraList->RemoveExtra(kLockListExtra);
+            pTransitionCell->spExtraList->RemoveExtra(kLockListExtra);
         }
 
     validateTransform:

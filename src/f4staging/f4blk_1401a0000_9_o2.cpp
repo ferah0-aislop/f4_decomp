@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x1401a9060
 namespace f4m_1401a9060 {
@@ -841,9 +842,6 @@ bool FUN_1401a99a0(BSTEventSinkBGSInventoryItemEvent_EventPtrArray& array, BSTEv
 
 // @f4 0x1401a9a00
 namespace f4m_1401a9a00 {
-// src: RTTI
-class TESBoundObject : public TESForm {
-};
 
 struct Reader;
 bool FUN_140d06bc0(Reader* reader, uint32_t* formID);

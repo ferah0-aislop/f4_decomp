@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "TESObjectREFR.h"
+#include "ExtraDataList.h"
 
 class BGSExplosion
 {
@@ -9,11 +10,6 @@ public:
     float fDamage;
 };
 
-class ExtraDataList
-{
-public:
-    float GetObjectHealth();
-};
 
 template <class T1, class T2>
 struct BSTTuple

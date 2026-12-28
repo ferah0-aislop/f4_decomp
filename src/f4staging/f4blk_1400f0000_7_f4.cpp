@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1400f7d50
 namespace f4m_1400f7d50 {
@@ -42,11 +43,6 @@ public:
     void DetermineLevel();
 };
 
-class ExtraDataList
-{
-public:
-    TESWorldSpace* GetInteriorLODWorldSpace() const;
-};
 
 class TESObjectCELL
 {

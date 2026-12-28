@@ -9,6 +9,8 @@
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BaseExtraList.h"
+#include "TESBoundObject.h"
 
 
 template <class H> class BSPointerHandleManager {
@@ -62,21 +64,12 @@ template <class T> struct WritePolicy {
     static void Lock(T &lock) { lock.LockForWrite(); }
     static void Unlock(T &lock) { lock.UnlockWrite(); }
 };
-class TESBoundObject : public TESForm {};
 class ExtraTextDisplayData : public BSExtraData {
   public:
     char displayData[0x48 - 0x18];
     ExtraTextDisplayData();
     static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     const BSFixedStringCS &GetDisplayName(TESBoundObject *);
-};
-class BaseExtraList {
-  public:
-    BSExtraData *head;
-    void *tail;
-    void *presence;
-    bool HasExtra(unsigned char) const;
-    BSExtraData *AddExtra(BSExtraData *);
 };
 class ExtraDataList {
   public:

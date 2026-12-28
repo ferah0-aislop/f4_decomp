@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1401a6070
 namespace f4m_1401a6070 {
@@ -424,10 +426,6 @@ public:
 private:
     T* pointer;
 };
-class ExtraDataList {
-public:
-    bool HasQuestObjectAlias() const;
-};
 class BGSInventoryItem {
 public:
     class Stack {
@@ -675,9 +673,6 @@ const char* FUN_1401a6590(void** namePtr, const ExtraDataList* list)
 
 // @f4 0x1401a65e0
 namespace f4m_1401a65e0 {
-class TESBoundObject : public TESForm
-{
-};
 
 class BGSSaveFormBuffer;
 
@@ -802,7 +797,6 @@ void BGSInventoryItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 
 // @f4 0x1401a66e0
 namespace f4m_1401a66e0 {
-struct ExtraDataList;
 
 extern "C" {
 extern const unsigned char DAT_142c5cad8[];
@@ -820,9 +814,6 @@ ExtraDataList* FUN_140080750(ExtraDataList*);
 void FUN_1401a5aa0(void*, void*);
 }
 
-struct ExtraDataList {
-    volatile long refCount;
-};
 
 struct LoadBuffer {
     char pad[0x38];
@@ -872,7 +863,7 @@ void FUN_1401a66e0(InventoryItem* thisPtr, LoadBuffer* loadBuffer) {
         firstStack->next = nullptr;
         firstStack->extra = extra;
         if (extra != nullptr)
-            _InterlockedIncrement(&extra->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&extra->uiRefCount));
         firstStack->count = 1;
         firstStack->flags = 0;
     } else {
@@ -904,7 +895,7 @@ void FUN_1401a66e0(InventoryItem* thisPtr, LoadBuffer* loadBuffer) {
                 newStack->next = nullptr;
                 newStack->extra = extra;
                 if (extra != nullptr)
-                    _InterlockedIncrement(&extra->refCount);
+                    _InterlockedIncrement(reinterpret_cast<volatile long*>(&extra->uiRefCount));
                 newStack->count = 1;
                 newStack->flags = 0;
 

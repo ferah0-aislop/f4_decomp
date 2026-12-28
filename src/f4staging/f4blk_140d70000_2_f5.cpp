@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d70000_2_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseExtraList.h"
 
 
 // @f4 0x140d72380
@@ -14,13 +15,6 @@ public:
     void UnlockRead();
     uint32_t uiWriterThread;
     uint32_t uiLockCount;
-};
-class BaseExtraList {
-public:
-    bool HasExtra(uint8_t type) const;
-    void* pHead;
-    void* pTail;
-    void* pPresenceBitfield;
 };
 class BSAutoReadLock {
 public:

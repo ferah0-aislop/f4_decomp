@@ -10,6 +10,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 class ActorEquipManager;
 class BGSEquipSlot;
@@ -19,7 +20,6 @@ class ProcessLists;
 class TESBoundObject;
 class TESDataHandler;
 class TESNPC;
-class TESObjectCELL;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -70,11 +70,6 @@ public:
   PACKAGE_PROCEDURE_TYPE ePROCEDURE_TYPE;
 };
 
-class TESObjectCELL {
-public:
-  unsigned char pad_0000[0x40];
-  unsigned short sCellFlags;
-};
 
 class BGSListForm {
 public:

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1402fdd10
 namespace f4m_1402fdd10 {
@@ -242,11 +243,6 @@ public:
 	BSModelDB::HandleType hModel;   // 1c8
 };
 
-class TESBoundObject
-{
-public:
-	uint8_t pad00[0x68];
-};
 
 class BGSModelMaterialSwap
 {

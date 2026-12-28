@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "TESFullName.h"
 
 // @f4 0x1402ee060
 namespace f4m_1402ee060 {
@@ -711,11 +712,6 @@ struct TESFile
     uint32_t m_actualChunkSize; // +0x2b8
 };
 
-// src: PDB 1.10.155
-struct TESFullName
-{
-    char reserved00[0x10];
-};
 
 // src: PDB 1.10.155
 struct TESModel

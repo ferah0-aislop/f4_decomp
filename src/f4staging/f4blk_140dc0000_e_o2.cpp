@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESObjectREFR.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dce000
 namespace f4m_140dce000 {
@@ -999,10 +1000,6 @@ struct WeaponClassification
     unsigned weaponType;
 };
 
-struct BGSEquipIndex
-{
-    unsigned index;
-};
 
 struct EquippedWeapon
 {
@@ -1080,11 +1077,7 @@ class TESObjectWEAP;
 class TBO_InstanceData;
 
 // src: PC_PDB_2019 0x140d5b120
-class BGSEquipIndex
-{
-public:
-    uint32_t value;
-};
+
 
 // src: reasoned layout of an equipped weapon and its instance data
 class EquippedItem

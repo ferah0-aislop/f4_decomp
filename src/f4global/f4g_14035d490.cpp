@@ -4,6 +4,8 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "NiPointer.h"
 #include <intrin.h>
+#include "BaseExtraList.h"
+#include "ExtraDataList.h"
 
 enum IO_TASK_PRIORITY {};
 class QueuedFile {
@@ -21,12 +23,6 @@ class QueuedFile {
     void QueueMe();
 };
 
-class BaseExtraList {
-  public:
-    BSExtraData *pHead, **ppTail;
-    unsigned char *pFlags;
-    BSExtraData *GetExtraData(unsigned char acType) const;
-};
 struct ReadGuard {
     BSReadWriteLock *held;
     ReadGuard(BSReadWriteLock *lock) : held(lock) { held->LockForRead(); }
@@ -34,12 +30,6 @@ struct ReadGuard {
         if (held)
             held->UnlockRead();
     }
-};
-class ExtraDataList {
-  public:
-    uint64_t referenceData;
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
 };
 class ExtraCombinedRefs : public BSExtraData {
   public:

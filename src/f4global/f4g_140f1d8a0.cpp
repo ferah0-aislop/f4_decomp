@@ -1,5 +1,6 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "BaseExtraList.h"
 
 template<unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -28,13 +29,6 @@ public:
     void LockForRead() throw();
     void UnlockRead() throw();
     unsigned int threadID, lockValue;
-};
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char) const throw();
-    void* head;
-    void** tail;
-    unsigned char* flags;
 };
 class ExtraDataList {
 public:

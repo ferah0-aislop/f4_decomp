@@ -1,5 +1,6 @@
 #include "BSFixedString.h"
 #include "Actor.h"
+#include "BGSEquipIndex.h"
 extern void FUN_141b41ca0(BSFixedString *) throw();
 extern void FUN_141b41e60(BSFixedString *) throw();
 struct ActionEventName : BSFixedString {
@@ -10,7 +11,6 @@ class TESIdleForm;
 class BGSAction;
 class TESObjectREFR;
 
-class BGSEquipIndex { public: unsigned index; };
 class ActionInput {
 public:
   enum ACTIONPRIORITY { Immediate = 0, Queued = 1, Normal = 2 };
@@ -19,7 +19,7 @@ public:
       float f;
       unsigned u;
     };
-    Data(BGSEquipIndex index) : u(index.index) {}
+    Data(BGSEquipIndex index) : u(index.uiIndex) {}
     Data(float value) : f(value) {}
   };
 

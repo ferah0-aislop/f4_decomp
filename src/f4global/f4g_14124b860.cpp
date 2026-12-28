@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BaseExtraList.h"
 
 class BSInputEventReceiver {
 public:
@@ -167,11 +168,6 @@ private:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList {
-public:
-    bool HasExtra(uint8_t type) const;
-    uint64_t pad[3];
-};
 
 class ExtraDataList {
 public:

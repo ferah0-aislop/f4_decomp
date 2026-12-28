@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x1402d43f0
 namespace f4m_1402d43f0 {
@@ -97,11 +98,6 @@ extern "C" const unsigned char DAT_142c496c8[];
 struct TESFile;  // src: PDB 1.10.155
 
 
-// BGSLocalizedString  // src: PDB 1.10.155
-struct BGSLocalizedString
-{
-    BSFixedStringCS StringData;
-};
 
 // BaseFormComponent  // src: PDB 1.10.155
 struct BaseFormComponent
@@ -191,11 +187,6 @@ class BGSKeyword;
 // A string handle that is copied through the string pool.  // src: PDB 1.10.155
 
 
-// A localized string, as the rule text of a naming rule.  // src: PDB 1.10.155
-struct BGSLocalizedString
-{
-    BSFixedStringCS StringData;   // 0x00
-};
 
 // The keyword list a naming rule tests.  // src: PDB 1.10.155
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase

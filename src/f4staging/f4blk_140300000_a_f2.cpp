@@ -5,6 +5,7 @@
 #include "NiPointer_NiTexture.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14030a990
 namespace f4m_14030a990 {
@@ -12,23 +13,6 @@ class PlayerCharacter;
 class TESKey;
 class TESNPC;
 
-// src: reasoned names for the bounds and form components of a bound object.
-class TESBoundObject : public TESForm {
-public:
-    struct BoundPoint {
-        short x;
-        short y;
-        short z;
-    };
-
-    BoundPoint boundMin;
-    BoundPoint boundMax;
-    BaseFormComponent objectTemplate;
-    BSTArray<void*, BSTArrayHeapAllocator> objectTemplateItems;
-    BaseFormComponent previewTransform;
-    TESForm* pPreviewTransform;
-    BGSSoundTagComponent* pSoundTagComponent;
-};
 
 // src: PC_PDB_2019 for the component and GetFactionRank.
 class TESActorBaseData : public BaseFormComponent {

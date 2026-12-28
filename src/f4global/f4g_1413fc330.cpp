@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -185,11 +186,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 
 class TESObjectWEAP;
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 enum COMBAT_WEAPON_TYPE
 {

@@ -9,6 +9,8 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140bcbdd0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -46,18 +48,7 @@ struct OBJ_REFR
     unsigned char unknown000[0x30];
 };
 
-// src: PDB 1.10.155 (class TESObject: its base in TESForm)
-class TESObject : public TESForm
-{
-public:
-};
 
-// src: PDB 1.10.155 (class TESBoundObject: its base and the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    unsigned char unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (class TESObjectACTI: its base and the size, 0x148)
 class TESObjectACTI : public TESBoundObject

@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1412ab100
 namespace f4m_1412ab100 {
@@ -242,12 +243,6 @@ public:
     virtual bool doGetAllGameDataAvailable();
 };
 
-// src: PDB 1.10.155 (GetPowerArmorState)
-class ExtraDataList
-{
-public:
-    char GetPowerArmorState() const;
-};
 
 // src: PDB 1.10.155 (member, operator->)
 template <class T>

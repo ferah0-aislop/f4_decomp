@@ -27,6 +27,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -371,7 +372,6 @@ class TESBoundObject;
 class TESPackage;
 class TESTopicInfo;
 class TrapEntry;
-class BGSEquipIndex;
 struct BGSEquipSlot;
 enum BIPED_OBJECT
 {
@@ -621,14 +621,6 @@ class TESAmmo;
 class TESObjectWEAP;
 class TBO_InstanceData;
 
-// src: PDB 1.10.155 (class, members, the size, 0x4, and SaveGame with its parameter)
-class BGSEquipIndex
-{
-public:
-    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
-
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (class, members, the size, 0x18, GetActorCauseID and iActorCauseID)
 class ActorCause

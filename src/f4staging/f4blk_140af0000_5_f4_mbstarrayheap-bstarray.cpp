@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140af5590
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -136,15 +138,7 @@ struct BSTTuple
 };
 
 
-// src: PDB 1.10.155 (base); a private stand-in until include/ has it
-class TESObject : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (base); a private stand-in until include/ has it
-class TESBoundObject : public TESObject
-{
-};
 
 // src: PDB 1.10.155 (member, GetEquippedStackID, IsEquipped and its parameter); a private stand-in until include/ has
 // it

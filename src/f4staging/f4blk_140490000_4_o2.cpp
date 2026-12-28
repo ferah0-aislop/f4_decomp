@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1404940f0
 namespace f4m_1404940f0 {
@@ -138,10 +139,6 @@ uint64_t FUN_140494320(uint64_t arg1)
 namespace f4m_140494370 {
 class TESObjectREFR;
 
-class TESObjectCELL {
-public:
-    void GetDataXandY(int& aiX, int& aiY) const;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, unsigned int auiData, unsigned int auiSeed);

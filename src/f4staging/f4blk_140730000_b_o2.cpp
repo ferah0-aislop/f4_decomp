@@ -9,13 +9,13 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14073b2c0
 namespace f4m_14073b2c0 {
 // src: PC_PDB_2019 0x14073b2c0
 
 class TESObjectREFR;
-class TESObjectCELL;
 class NiMatrix3;
 class NiPoint3;
 class NiQuaternion;
@@ -73,8 +73,6 @@ public:
     NiMatrix3& GetOrientation(NiMatrix3& out) const throw();
 };
 
-class TESObjectCELL {
-};
 
 class TES {
 public:

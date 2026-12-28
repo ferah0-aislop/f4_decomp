@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140d77c50
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -41,10 +42,6 @@ public:
   void QueueActorSetPosition(Actor *apActor, TESObjectCELL *apCell,
                              NiPoint3 const &aLocation, float afHeading,
                              bool abUpdatePitchRoll, bool aUpdate3dPosition);
-};
-class ExtraDataList {
-public:
-  void AddBadPositionExtra();
 };
 
 class TESObjectCELL : public TESForm {

@@ -16,6 +16,7 @@
 #include "BSTArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -55,7 +56,6 @@ enum {
     FORM_TYPE_FORM_LIST = 0x5e
 };
 
-class TESBoundObject : public TESForm {};
 class BGSKeyword : public TESForm {};
 class BGSComponent : public TESForm {};
 class BGSListForm : public TESForm {};

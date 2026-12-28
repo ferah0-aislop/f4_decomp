@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140c800b0
 namespace f4m_140c800b0 {
@@ -1104,11 +1105,6 @@ public:
   char formState[8];
   bool IsDisabled() const { return ((formFlags >> 11) & 1) != 0; }
   bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
-};
-class TESObjectCELL {
-public:
-  void AttachReference3D(TESObjectREFR *apRef, bool abOnTop,
-                         bool abQueueAttach) throw();
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

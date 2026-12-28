@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140726010
 namespace f4m_140726010 {
@@ -1566,7 +1567,6 @@ bool PackageLocation::IsLocationGeneric()
 // @f4 0x140726f30
 namespace f4m_140726f30 {
 class TESObjectREFR;
-class TESObjectCELL;
 
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t DAT_1438cce04;
@@ -1622,9 +1622,6 @@ public:
     BSHandleRefObject handleRefObject;  // 20
 };
 
-class TESObjectCELL : public TESForm
-{
-};
 
 class TESFaction : public TESForm
 {

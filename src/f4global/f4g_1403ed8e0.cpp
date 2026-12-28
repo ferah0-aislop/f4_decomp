@@ -9,6 +9,7 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include <float.h>
+#include "TESBoundObject.h"
 
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
@@ -18,11 +19,6 @@ struct BSAnimationGraphEvent;
 struct LOADED_REF_DATA;
 class TESObjectCELL;
 
-class TESBoundObject : public TESForm
-{
-public:
-    float GetBoundSize() const;
-};
 
 // src: PC_PDB_2019 0x1403ed8e0 (TESObjectREFR layout, size 0x110)
 class TESObjectREFR : public TESForm,

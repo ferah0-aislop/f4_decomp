@@ -9,6 +9,7 @@
 #include "IKeywordFormBase.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1413aa0a0
 namespace f4m_1413aa0a0 {
@@ -223,7 +224,6 @@ class BGSLocation;
 class BSTArrayHeapAllocator;
 struct SpecialRefMetaData;
 class TBO_InstanceData;
-class TESFullName;
 class TESObjectREFR;
 template <class T0, class T1> class BSPointerHandle;
 template <class T0> class BSScrapArray;
@@ -643,19 +643,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (base, virtual slots 7 to 8 (overload groups in descending slot order), the overrides declared, static members, the size, 0x10, gaps named by their offset)
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    static const unsigned int uiComponentType;
-
-    unsigned char unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases, the destructor, the constructor, virtual slot 7, the overrides declared, static members, the size, 0x20, gaps named by their offset)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase

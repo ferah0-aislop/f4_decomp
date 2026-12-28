@@ -13,6 +13,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fbe300
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -128,12 +129,6 @@ public:
     BGSObjectInstanceT(TESForm* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
 };
 
-// src: PDB 1.10.155
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;   // 0x0
-};
 
 // src: PDB 1.10.155
 class VATSCommand : public BSIntrusiveRefCounted

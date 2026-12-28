@@ -3,6 +3,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 typedef NiPointer<TESObjectREFR> RefPointer;
@@ -142,11 +143,6 @@ public:
 class TrespassPackage {
 public:
   void ModWarning(int);
-};
-class ExtraDataList {
-public:
-  TrespassPackage *GetTrespassPackage();
-  TESPackage *GetPackageExtra() const;
 };
 
 // GetTargReference writes its handle to a result slot and returns that address.

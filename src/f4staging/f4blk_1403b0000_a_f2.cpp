@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1403ba850
 namespace f4m_1403ba850 {
@@ -46,14 +47,6 @@ inline void UnlockCell(BSSpinLock &spinLock) {
   } else
     _InterlockedDecrement(depth);
 }
-struct TESObjectCELL {
-  char formData[0x44];
-  unsigned char state;
-  char cellData[0x2b];
-  CellReferences references;
-  char objectLists[0x38];
-  BSSpinLock spinLock;
-};
 extern void FUN_1403c4720(TESObjectCELL *);
 typedef bool (*ReferenceVisitor)(TESObjectREFR *, void *);
 bool FUN_1403ba850(TESObjectCELL *cell, const NiPoint3 &first,
@@ -62,10 +55,10 @@ bool FUN_1403ba850(TESObjectCELL *cell, const NiPoint3 &first,
   if (!visit)
     return false;
   FUN_1403c4720(cell);
-  if (cell->state != 1 && cell->state != 2 && cell->state != 3) {
-    for (int i = int(cell->references.size) - 1; i >= 0; --i) {
+  if (cell->cCellState != 1 && cell->cCellState != 2 && cell->cCellState != 3) {
+    for (int i = int(cell->ReferencesA.size) - 1; i >= 0; --i) {
       TESObjectREFR *reference =
-          static_cast<RefPtr *>(cell->references.data)[i].ref;
+          static_cast<RefPtr *>(cell->ReferencesA.data)[i].ref;
       if (!reference)
         continue;
       reference->handle.retain();
@@ -76,14 +69,14 @@ bool FUN_1403ba850(TESObjectCELL *cell, const NiPoint3 &first,
            reference->position.squaredDistance(second) <
                secondRadius * secondRadius) &&
           visit(reference, context)) {
-        UnlockCell(cell->spinLock);
+        UnlockCell(cell->kSpinLock);
         reference->handle.release();
         return false;
       }
       reference->handle.release();
     }
   }
-  UnlockCell(cell->spinLock);
+  UnlockCell(cell->kSpinLock);
   return true;
 }
 }   // namespace f4m_1403ba850

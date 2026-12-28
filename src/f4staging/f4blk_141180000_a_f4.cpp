@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x14118a170
 namespace f4m_14118a170 {
@@ -54,10 +55,6 @@ public:
     T* m_pObject;
 };
 
-struct BGSEquipIndex
-{
-    uint32_t uiIndex;
-};
 
 template <class T>
 class CombatBehaviorContext

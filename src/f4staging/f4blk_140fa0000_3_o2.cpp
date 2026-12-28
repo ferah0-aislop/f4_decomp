@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x140fa3310
 namespace f4m_140fa3310 {
@@ -59,16 +60,6 @@ struct HavokExtraData
     uint32_t flags;
 };
 
-struct LOADED_REF_DATA
-{
-    void* handleListHead;
-    void* spData3D;
-    void* pCurrentWaterType;
-    float fRelevantWaterHeight;
-    float fCachedRadius;
-    uint16_t iFlags;
-    int16_t iUnderwaterCount;
-};
 
 struct InitHavokTagCreator
 {
@@ -282,7 +273,7 @@ void BarrierProjectile::InitHavok()
     }
 
     if (pLoadedData != 0)
-        pLoadedData->iFlags |= 1;
+        pLoadedData->usFlags |= 1;
 }
 }   // namespace f4m_140fa3310
 

@@ -6,6 +6,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140cf5880
 namespace f4m_140cf5880 {
@@ -83,9 +86,7 @@ namespace ActorValueEvents { class ActorValueChangedEvent; }
 
 class BGSInventoryList;
 class NiAVObject;
-class ExtraDataList;
 class TESObjectCELL;
-class TESBoundObject;
 class LOADED_REF_DATA;
 
 struct OBJ_REFR
@@ -248,9 +249,6 @@ public:
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;  // +100
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 class LOADED_REF_DATA
 {
@@ -264,20 +262,9 @@ public:
 
 class BGSPrimitive;
 
-class ExtraDataList
-{
-public:
-    BGSPrimitive* GetPrimitive() const;
-};
 
 
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    const char* pFullName;
-};
 
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };

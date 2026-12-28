@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1400900d0
 namespace f4m_1400900d0 {
@@ -87,12 +88,6 @@ public:
     uint32_t refCount;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* head;
-    void* flags;
-    void* tail;
-};
 
 class BSReadWriteLock {
 public:

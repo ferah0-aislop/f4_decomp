@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x14040c060
 namespace f4m_14040c060 {
@@ -31,10 +32,6 @@ struct TESObjectCELL {
     unsigned char cellFlags;
     unsigned char cellData[0x87];
     TESWorldSpace* worldSpace;
-};
-struct LOADED_REF_DATA {
-    unsigned char loadedObjects[0x20];
-    unsigned short flags;
 };
 struct OBJ_REFR {
     unsigned char rotation[16];
@@ -78,8 +75,8 @@ void TESObjectREFR::SetLocationOnReference(const NiPoint3& arPoint)
         data.location = arPoint;
         if (!pLoadedData) {
             methods->AddChange(this, 2);
-        } else if (!(static_cast<unsigned char>(pLoadedData->flags >> 4) & 1)) {
-            if (methods->AddChange(this, 2)) pLoadedData->flags |= 0x10;
+        } else if (!(static_cast<unsigned char>(pLoadedData->usFlags >> 4) & 1)) {
+            if (methods->AddChange(this, 2)) pLoadedData->usFlags |= 0x10;
         }
     }
     if (pworld) FUN_1404951e0(pworld, this);

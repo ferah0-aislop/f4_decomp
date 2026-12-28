@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14023cd40
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -90,7 +91,6 @@ public:
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESBoundObject : public TESForm {};
 class BGSConstructibleObject : public TESForm {
 public:
   char pickupPutdownSounds[0x18];

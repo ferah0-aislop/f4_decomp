@@ -11,6 +11,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiPoint3.h"
 #include <new>
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
 // src: PC_PDB_2019 0x140e9c1e0 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -87,12 +89,10 @@ enum RESET_3D_FLAGS;
 enum SIT_SLEEP_STATE;
 class TBO_InstanceData;
 class TESActorBase;
-class TESBoundObject;
 class TESContainer;
 class TESFaction;
 class TESForm;
 class TESModel;
-class TESObjectCELL;
 class TESObjectREFR;
 class TESObjectWEAP;
 class TESPackage;
@@ -465,15 +465,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class TESObjectCELL: the TESForm base, GetCantWaitHere, sCellFlags at its offset, the size, 0xf0)
-class TESObjectCELL : public TESForm
-{
-public:
-    bool GetCantWaitHere();
 
-    unsigned char unknown020[0x20];
-    unsigned short sCellFlags;  // 0x40
-    unsigned char unknown042[0xae];
-};
 
 // src: PDB 1.10.155 (class BGSLocation: the TESForm base, bCleared at its offset, the size, 0x140)
 class BGSLocation : public TESForm
@@ -485,11 +477,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class TESBoundObject: the TESForm base, the size, 0x68); furniture is a TESBoundObject
-class TESBoundObject : public TESForm
-{
-public:
-    unsigned char unknown020[0x48];
-};
+
 
 // src: PC_PDB_2019 0x1403150f0, 0x140315110; src: PDB 1.10.155 (class TESFurniture: the TESBoundObject base)
 class TESFurniture : public TESBoundObject

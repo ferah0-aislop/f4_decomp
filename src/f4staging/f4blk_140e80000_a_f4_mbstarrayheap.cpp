@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e8a690
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -62,12 +63,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-// src: PDB 1.10.155 (member)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 
 // src: PDB 1.10.155 (the class); a private stand-in until include/ has it

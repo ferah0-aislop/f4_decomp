@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "BaseExtraList.h"
 template <unsigned InvalidValue, unsigned AgeBits> class BSUntypedPointerHandle
 {
 public:
@@ -85,7 +86,6 @@ public:
 
 class BSIntrusiveRefCounted;
 
-class BaseExtraList;
 
 class BSReadWriteLock;
 
@@ -358,13 +358,6 @@ public:
 
 
 
-class BaseExtraList
-{
-public:
-    BSExtraData * pHead;
-    BSExtraData * * ppTail;
-    unsigned char * pFlags;
-};
 
 
 

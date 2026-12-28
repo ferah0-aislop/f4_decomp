@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140afc450
 namespace f4m_140afc450 {
@@ -223,12 +224,6 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-// src: PC_PDB_2019 0x14009bae0; src: PDB 1.10.155 (class, base)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    unsigned int GetExtraInvestedGold() const;
-};
 
 // src: PC_PDB_2019 0x140411410, 0x1403fa8d0 (GetHandle, GetGoldAmount); src: PDB 1.10.155 (class, the first two bases, the
 // destructor, QExtra, member)
@@ -396,13 +391,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> instanceData;
 };
 
-// The extra data of a reference.  src: PC_PDB_2019 (class name)
-class ExtraDataList {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TBO_InstanceData* GetInstanceData() const;
-    unsigned int GetExtraInvestedGold() const;
-};
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class TESObjectREFR : public TESForm {

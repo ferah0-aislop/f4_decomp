@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x141165e70
 namespace f4m_141165e70 {
@@ -318,11 +319,6 @@ public:
     TBO_InstanceData* pInstanceData;  // name inferred
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;  // name inferred
-};
 
 class CombatMeleeAimController;
 class CombatAttackData;

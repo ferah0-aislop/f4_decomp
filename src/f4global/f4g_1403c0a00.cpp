@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // src: PC_PDB_2019 0x1403c0a00 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, slots, bases, layouts, the save helpers'
@@ -94,23 +95,6 @@ private:
 };
 
 
-// src: PDB 1.10.155 (the virtual destructor and slots 1 to 8, GetFullName; the size, 0x10)
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual const char* GetFullName() const;
-
-private:
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (the virtual destructor, SaveGame in slot 1)
 class SeenData

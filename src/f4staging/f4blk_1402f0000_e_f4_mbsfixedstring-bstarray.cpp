@@ -18,6 +18,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1402fe090
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -487,19 +488,6 @@ public:
     uint64_t unk48;
 };
 
-class TESBoundObject : public TESForm
-{
-public:
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {

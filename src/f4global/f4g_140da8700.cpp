@@ -35,6 +35,9 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
+#include "TESObjectCELL.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -47,7 +50,6 @@ struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 class ExtraDataList;
 struct LOADED_REF_DATA;
-class TESObjectCELL;
 namespace BGSInventoryListEvent {
     struct Event;
 }
@@ -153,17 +155,7 @@ public:
 };
 
 
-// src: PC_PDB_2019 BGSLocalizedString (0x8)
-class BGSLocalizedString {
-public:
-    BSFixedStringCS StringData;   // 0x0
-};
 
-// src: PC_PDB_2019 TESFullName (0x10)
-class TESFullName : public BaseFormComponent {
-public:
-    BGSLocalizedString strFullName;   // 0x8
-};
 
 // src: PC_PDB_2019 BGSKeywordForm (0x20)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -218,11 +210,6 @@ public:
     ENCOUNTER_ZONE_DATA Data;   // 0x20
 };
 
-// src: PC_PDB_2019 TESObjectCELL (map name)
-class TESObjectCELL {
-public:
-    static bool CheckShouldReset(unsigned int auiLastSeen, unsigned int auiCurrent, bool abCleared);   // src: reasoned parameter names
-};
 
 // shared/tesforms/world/tesobjectrefr.h:367 (flag-only copy of TESObjectREFR.h)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>

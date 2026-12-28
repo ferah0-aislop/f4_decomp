@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "ExtraDataList.h"
 
 // @f4 0x140af9820
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -21,10 +22,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
-class ExtraDataList {
-public:
-  bool CompareListForUI(const ExtraDataList &) const;
-};
 class BGSInventoryItem {
 public:
   class Stack {

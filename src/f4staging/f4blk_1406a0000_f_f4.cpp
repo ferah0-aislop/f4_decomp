@@ -12,6 +12,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1406af1a0
 namespace f4m_1406af1a0 {
@@ -105,10 +106,6 @@ struct OBJ_REFR
 };
 
 class BGSPrimitive;
-class ExtraDataList {
-public:
-    BGSPrimitive* GetPrimitive() const;
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefManager = BSTSmartPointerIntrusiveRefCount>

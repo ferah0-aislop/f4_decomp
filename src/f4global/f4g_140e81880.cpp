@@ -10,6 +10,7 @@
 #include "AITimer.h"
 #include <intrin.h>
 #include <math.h>
+#include "TESBoundObject.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -117,9 +118,6 @@ public:
 
 class TESWorldSpace;
 
-class TESBoundObject : public TESForm
-{
-};
 
 class TESPackage : public TESForm
 {

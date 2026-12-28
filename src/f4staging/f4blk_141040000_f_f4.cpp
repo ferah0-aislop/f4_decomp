@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x14104f360
 namespace f4m_14104f360 {
@@ -597,11 +598,6 @@ struct ActorRefBody
 
 class BGSEquipSlot;
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 extern const BGSEquipIndex DAT_1458e2998;
 

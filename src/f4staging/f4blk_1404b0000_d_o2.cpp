@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <new>
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1404bd050
 namespace f4m_1404bd050 {
@@ -345,11 +347,6 @@ namespace f4m_1404bd420 {
 class TESFile;
 
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    uint8_t pad08[0x08];
-};
 
 class BSISoundCategory {
 public:
@@ -440,13 +437,6 @@ void BGSSoundCategory::FUN_1404bd4f0()
 // @f4 0x1404bd520
 namespace f4m_1404bd520 {
 
-class TESFullName
-{
-public:
-	virtual ~TESFullName();
-
-	unsigned char pad08[0x10 - 8];
-};
 
 class BSISoundCategory
 {
@@ -608,10 +598,6 @@ namespace f4m_1404bd670 {
 // Minimal private layouts, accepted while the shared headers lack them.
 
 
-struct TESFullName {
-	virtual ~TESFullName();
-	const char* name;
-};
 
 struct BSISoundCategoryUtils {
 	enum FadeType { kFadeIn, kFadeOut };
@@ -766,14 +752,6 @@ bool FUN_1404bd770(ChainOwner* self)
 
 // @f4 0x1404bd7b0
 namespace f4m_1404bd7b0 {
-class BGSLocalizedString {
-    const char* data;
-};
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;
-};
 class BSISoundCategory {
 public:
     virtual bool CategoryMute() const = 0;
@@ -809,11 +787,6 @@ bool BGSSoundCategory::CategoryMute() const
 // @f4 0x1404bd7f0
 namespace f4m_1404bd7f0 {
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    char nameData[8];
-};
 
 class BSISoundCategory {
 public:

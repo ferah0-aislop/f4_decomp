@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x1402e12c0
 namespace f4m_1402e12c0 {
@@ -318,11 +319,6 @@ public:
 class BGSModelMaterialSwap : public TESModel {
 public:
   char swapState[0x10];
-};
-class TESBoundObject {
-public:
-  virtual ~TESBoundObject();
-  char boundState[0x68 - 8];
 };
 class BGSSoundDescriptorForm;
 class TESObjectLIGH;

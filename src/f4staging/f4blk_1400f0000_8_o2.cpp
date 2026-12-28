@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1400f8810
 namespace f4m_1400f8810 {
@@ -213,20 +215,7 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent
-{
-    const char* fullName;  // src: modding community
-};
 
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    void GetDataXandY(int& x, int& y) const;  // src: PC_PDB_2019 0x1403b1080
-
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-};
 
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>,
             public BSTEventSink<PositionPlayerEvent>

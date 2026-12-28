@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140887fb0
 namespace f4m_140887fb0 {
@@ -29,12 +30,6 @@ public:
     uint64_t unk030;
 };
 
-// src: PC_PDB_2019 BGSEquipIndex  (game/extra/bgsobjectinstance.h)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 // src: PC_PDB_2019 0x140d89f00
 class Actor : public TESObjectREFR

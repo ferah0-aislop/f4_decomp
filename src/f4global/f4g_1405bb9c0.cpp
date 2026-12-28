@@ -9,6 +9,7 @@
 #include "BaseFormComponent.h"
 #include <new>
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 class TESNPC;
 class TESRace;
@@ -327,7 +328,6 @@ public:
     }
     bool QFlag(uint32_t auiBit) const { return (uiFlags & (1u << auiBit)) != 0; }
 };
-class TESBoundObject : public TESForm { unsigned char boundData[0x48]; };
 struct TESActorBaseMiddle { unsigned char data[8]; };
 class ActorComponents { unsigned char data[0x28]; };
 class TESActorBase : public TESBoundObject, public TESActorBaseData, public BGSAttackDataForm, public ActorComponents

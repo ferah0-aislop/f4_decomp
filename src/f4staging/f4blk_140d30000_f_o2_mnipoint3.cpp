@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x140d3f5c0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -27,13 +28,6 @@ class GridCellArray;
 
 
 
-// src: PC_PDB_2019
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    BSFixedString fullName;
-};
 
 
 // src: PC_PDB_2019

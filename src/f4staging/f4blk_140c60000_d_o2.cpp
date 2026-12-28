@@ -8,6 +8,10 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140c6d090
 namespace f4m_140c6d090 {
@@ -954,17 +958,7 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESObject : public TESForm {};
-class BGSPreviewTransform : public BaseFormComponent { const void* transform; };
-class BGSSoundTagComponent : public BaseFormComponent {};
 
-class TESBoundObject : public TESObject
-{
-    int16_t bounds[6];
-    struct TemplateItems : BaseFormComponent, BSTArrayHeapAllocator, BSTArrayBase {} templateItems;
-    BGSPreviewTransform previewTransform;
-    BGSSoundTagComponent soundTag;
-};
 
 class MagicItem : public TESBoundObject, public TESFullName {};
 

@@ -22,6 +22,7 @@
 #include <intrin.h>
 #include <memory>
 #include "NiPointer.h"
+#include "TESFullName.h"
 
 // src: PC_PDB_2019 0x1403df670 (function name); src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 // The kit ships TESObjectCELL's bases but no TESObjectCELL header: a private stand-in is used (flag-only debt;
@@ -33,7 +34,6 @@
 class BSNonReentrantSpinLock;
 class BSTArrayHeapAllocator;
 class GameSettingCollection;
-class TESFullName;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
@@ -48,19 +48,6 @@ struct OBJ_REFR;
 template <class T> class BSTArrayIterator;
 template <int I0, int I1> class BSUntypedPointerHandle;
 
-// src: PDB 1.10.155 (base, virtual slots 7 to 8 (overload groups in descending slot order), the overrides declared, static members, the size, 0x10, gaps named by their offset)
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    static const unsigned int uiComponentType;
-
-    unsigned char unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class template: the array iterator over NiPointer<TESObjectREFR>)
 template <class T>

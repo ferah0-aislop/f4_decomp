@@ -7,6 +7,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140f08030
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -55,17 +57,8 @@ public:
 };
 
 // src: PDB 1.10.155 (classes; the sizes, 0x20 and 0x68)
-class TESObject : public TESForm
-{
-public:
-    virtual ~TESObject();
-};
 
-class TESBoundObject : public TESObject
-{
-public:
-    uint8_t unknown020[0x48];
-};
+
 
 // src: PDB 1.10.155 (class, the base; the size, 0x68)
 class TESBoundAnimObject : public TESBoundObject

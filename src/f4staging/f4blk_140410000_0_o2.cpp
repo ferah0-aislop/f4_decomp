@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x140410140
 namespace f4m_140410140 {
@@ -1260,11 +1261,6 @@ public:
     unsigned char ucWaterFlags;   // 0x140
 };
 
-struct LOADED_REF_DATA
-{
-    char pad00[0x20];
-    unsigned short usFlags;   // 0x20
-};
 
 class TESObjectREFR
 {

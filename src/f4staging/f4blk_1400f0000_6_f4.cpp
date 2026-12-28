@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1400f6fc0
 namespace f4m_1400f6fc0 {
@@ -30,15 +31,6 @@ struct BSAutoLockWriteLockPolicy
     }
 };
 
-class BaseExtraList
-{
-public:
-    bool RemoveExtra(unsigned char aucType);
-
-    void* pHead;
-    void* pTail;
-    uint8_t* pPresenceBitfield;
-};
 
 class ExtraDataList
 {

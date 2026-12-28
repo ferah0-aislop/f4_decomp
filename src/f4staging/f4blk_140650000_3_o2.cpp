@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140650000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESObjectCELL.h"
 
 
 // @f4 0x140653280
@@ -407,19 +408,6 @@ public:
     float a;
 };
 
-class TESObjectCELL
-{
-public:
-    float GetDataFogNearPlane();
-    float GetDataFogFarPlane();
-    float GetDataFogHeightMid();
-    float GetDataFogHeightRange();
-    float GetDataFogFarHeightMid();
-    float GetDataFogFarHeightRange();
-    float GetDataFogPower();
-    float GetDataFogClamp();
-    float GetDataFogHighDensityScale();
-};
 
 class TES
 {

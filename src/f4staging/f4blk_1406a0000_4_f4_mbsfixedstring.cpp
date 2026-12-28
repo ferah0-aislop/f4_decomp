@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "MemoryManager.h"
+#include "TESFullName.h"
 
 // @f4 0x1406a4140
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -388,11 +389,6 @@ public:
     TESRace* pDefaultDataRace;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-};
 
 class TESDescription : public BaseFormComponent
 {

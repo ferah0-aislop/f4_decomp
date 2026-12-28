@@ -9,6 +9,7 @@
 #include "Actor.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140e7b990
 namespace f4m_140e7b990 {
@@ -59,7 +60,6 @@ static __forceinline bool ResolveActor(const ActorHandle& arHandle, NiPointer<Ac
 class TBO_InstanceData;
 class TESFaction;
 struct REFR_LOCK;
-class TESBoundObject : public TESForm {};
 class TESActorBase : public TESForm {};
 class TESNPC : public TESActorBase {};
 

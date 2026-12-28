@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x141446900
 namespace f4m_141446900 {
@@ -162,12 +163,6 @@ public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData = 0) : BGSObjectInstance(apObject, apInstanceData) {}
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-private:
-    unsigned int iIndex;
-};
 
 // src: PC_PDB_2019 (Actor)
 class Actor : public TESObjectREFR

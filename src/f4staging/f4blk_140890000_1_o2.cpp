@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140891030
 namespace f4m_140891030 {
@@ -199,10 +200,6 @@ void CombatBehaviorGunSuppressiveFire::Exit()
 // @f4 0x1408911b0
 namespace f4m_1408911b0 {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class HandleManager;
 
@@ -756,9 +753,6 @@ void CombatBehaviorGunSuppressiveFireCharge::Exit()
 // @f4 0x140891880
 namespace f4m_140891880 {
 class Actor;
-struct BGSEquipIndex {
-  unsigned int uiIndex;
-};
 
 class Actor {
 public:

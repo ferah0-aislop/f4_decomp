@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140af0630
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -43,10 +44,6 @@ public:
   } WeaponData;
 };
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 extern BGSEquipIndex DAT_1458e2998;
 class BGSInventoryItem {
 public:

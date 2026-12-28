@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140750930
 namespace f4m_140750930 {
@@ -331,13 +332,6 @@ class BSNavmeshInfo;
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray;
 
-class TESObjectCELL {
-public:
-    uint64_t vtable;
-    uint64_t formFlags;
-    uint32_t formTypePad;
-    uint32_t formID;
-};
 
 class BSReadWriteLock {
 public:
@@ -420,7 +414,7 @@ BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> const* NavMeshInfoMap::FindNavMe
 
     BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> const* result = 0;
     if (apCell) {
-        uint64_t key = apCell->formID;
+        uint64_t key = apCell->iFormID;
         unsigned int hash;
         BSCRC32::GenerateCRC(hash, key, 0);
         NavMeshInteriorCellEntry* found = CKNavMeshInfoMap.FindBucket(key, hash);

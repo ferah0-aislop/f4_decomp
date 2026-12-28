@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "BSPointerHandle.h"
 #include <float.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1400fa0a0
 namespace f4m_1400fa0a0 {
@@ -1166,22 +1167,6 @@ public:
     GridCell* Get(unsigned int auiX, unsigned int auiY) const;
 };
 
-class TESObjectCELL
-{
-public:
-    void AttachLights(bool abAttach);
-
-    uint64_t unk000;   // +0x00
-    uint64_t unk008;   // +0x08
-    uint64_t unk010;   // +0x10
-    uint64_t unk018;   // +0x18
-    uint64_t unk020;   // +0x20
-    uint64_t unk028;   // +0x28
-    uint64_t unk030;   // +0x30
-    uint64_t unk038;   // +0x38
-    uint32_t unk040;   // +0x40
-    uint8_t  unk044;   // +0x44
-};
 
 class TESWorldSpace
 {
@@ -1247,7 +1232,7 @@ void TES::UpdateGridLights()
         for (unsigned int y = 0; y < uGridsToLoad.uValue.u; ++y)
         {
             TESObjectCELL* pCell = pGridCellA->Get(x, y)->pCell;
-            if (pCell && pCell->unk044 == 8)
+            if (pCell && pCell->cCellState == 8)
                 pCell->AttachLights(true);
         }
     }
@@ -1255,7 +1240,7 @@ void TES::UpdateGridLights()
     if (pWorldSpace)
     {
         TESObjectCELL* pSkyCell = pWorldSpace->GetSkyCell();
-        if (pSkyCell && pSkyCell->unk044 == 8)
+        if (pSkyCell && pSkyCell->cCellState == 8)
             pSkyCell->AttachLights(true);
     }
 }
@@ -1265,14 +1250,6 @@ void TES::UpdateGridLights()
 namespace f4m_1400fae30 {
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    bool GetWaterHeight(const NiPoint3& arPos, float& afWaterHeight, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* apWaterRef);
-    float GetExteriorWaterHeight();
-    void GetDataXandY(int& aiX, int& aiY) const;
-};
 
 // src: PC_PDB_2019 (TESWorldSpace)
 class TESWorldSpace

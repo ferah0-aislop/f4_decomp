@@ -15,6 +15,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140ce0020
 namespace f4m_140ce0020 {
@@ -28,7 +29,6 @@ class BSFixedString;
 struct FORM;
 struct FORM_GROUP;
 class TBO_InstanceData;
-class TESBoundObject;
 class TESDataHandler;
 class TESFile;
 class TESObjectCELL;
@@ -128,8 +128,6 @@ public:
     unsigned char cFormType;
 };
 
-class TESBoundObject : public TESForm {
-};
 
 class BGSChangeFlags {
 public:

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1405703f0
 namespace f4m_1405703f0 {
@@ -19,14 +20,6 @@ public:
     uint8_t pad08[0x12];
     uint8_t formType;   // +1A
     uint8_t pad1B[5];
-};
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
 };
 // A form with bounds and animations.  src: PC_PDB_2019 (class name)
 class TESBoundAnimObject : public TESBoundObject {

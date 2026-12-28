@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x14100e1d0
 namespace f4m_14100e1d0 {
@@ -25,11 +26,6 @@ public:
   bool bMirrored;
 };
 
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-  BGSEquipIndex() : uiIndex(0) {}
-};
 
 class Actor {
 public:

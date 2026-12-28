@@ -9,14 +9,14 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1409d20a0
 namespace f4m_1409d20a0 {
 // src: PC_PDB_2019 0x1409d20a0
 
 class TESObjectREFR;
-class TESBoundObject;
-class ExtraDataList;
 class ActorValue;
 
 template <class T>
@@ -43,16 +43,10 @@ public:
     BGSInventoryList* pInventoryList;
 };
 
-class TESBoundObject {
-};
 
 extern float DAT_14372a848;
 extern const float DAT_142c4b1f0;
 
-class ExtraDataList {
-public:
-    float GetHealthPerc() const;
-};
 
 class TESForm {
 public:
@@ -178,11 +172,6 @@ public:
 
 class TBO_InstanceData;
 
-// src: PC_PDB_2019 (ExtraDataList::SetCanExitPowerArmor)
-class ExtraDataList {
-public:
-    void SetCanExitPowerArmor(bool abCanExit);
-};
 
 // The form part of a reference: the form type lies at 0x1a.  src: PC_PDB_2019 (TESForm)
 class Unknown1409d2910Form {

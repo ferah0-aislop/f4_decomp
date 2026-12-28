@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140f501a0
 namespace f4m_140f501a0 {
@@ -439,12 +440,6 @@ namespace f4m_140f50dd0 {
 // Loads a saved record from a save-game reader: plain fields, three forms, a counted list of form IDs, and two
 // fields that only exist in newer save versions.
 
-// src: RTTI TESBoundObject
-class TESBoundObject : public TESForm
-{
-public:
-    virtual ~TESBoundObject();
-};
 
 // src: RTTI TESFaction
 class TESFaction : public TESForm

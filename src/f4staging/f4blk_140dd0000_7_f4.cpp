@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dd7000
 namespace f4m_140dd7000 {
@@ -28,10 +29,6 @@ class Actor;
 class TESObjectWEAP : public TESForm {
 };
 
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 class TaskQueueInterface {
 public:
@@ -247,10 +244,6 @@ class Actor;
 class TESObjectWEAP : public TESForm {
 };
 
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 class TaskQueueInterface {
 public:

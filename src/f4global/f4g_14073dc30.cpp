@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include <string.h>
+#include "ExtraDataList.h"
 
 class NavMesh;
 struct NAVMESH_PORTAL {
@@ -15,10 +16,6 @@ struct NAVMESH_PORTAL {
 class ExtraNavMeshPortal : public BSExtraData {
 public:
     NAVMESH_PORTAL Portal;
-};
-class ExtraDataList {
-public:
-    ExtraNavMeshPortal* GetNavMeshPortal();
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > DoorHandle;

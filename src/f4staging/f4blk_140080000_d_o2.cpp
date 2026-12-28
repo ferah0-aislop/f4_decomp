@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BaseExtraList.h"
 
 // @f4 0x14008d110
 namespace f4m_14008d110 {
@@ -1198,13 +1199,6 @@ public:
     BSTArray<LinkedRefChild, BSTSmallArrayHeapAllocator<16> > LinkedChildren;   // 0x18
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;
-    void* pTail;
-    uint8_t* pFlags;
-};
 
 class ExtraDataList
 {

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x14089b500
 namespace f4m_14089b500 {
@@ -83,10 +84,6 @@ public:
     TBO_InstanceData* instanceData;
 };
 
-struct BGSEquipIndex
-{
-    uint32_t uiIndex;
-};
 
 struct AITimeStamp
 {

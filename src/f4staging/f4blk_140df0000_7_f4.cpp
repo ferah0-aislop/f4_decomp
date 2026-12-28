@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140df79c0
 namespace f4m_140df79c0 {
@@ -63,12 +64,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData;   // 08
 };
 
-// src: PC_PDB_2019
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 extern BGSEquipIndex DAT_1458e2998;   // the default (right hand) equip index
 

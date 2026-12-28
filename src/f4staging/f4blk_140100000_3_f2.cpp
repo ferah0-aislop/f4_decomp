@@ -7,6 +7,8 @@
 #include "BSSimpleList.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "TESFullName.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140103170
 namespace f4m_140103170 {
@@ -42,23 +44,7 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
 
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-
-    void GetWorldXandY(float& afX, float& afY) const;
-};
 
 struct GridCell
 {
@@ -292,23 +278,7 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
 
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-
-    void GetWorldXandY(float& afX, float& afY) const;
-};
 
 struct GridCell
 {
@@ -542,23 +512,7 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
 
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-
-    void GetWorldXandY(float& afX, float& afY) const;
-};
 
 struct GridCell
 {
@@ -792,23 +746,7 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
 
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-
-    void GetWorldXandY(float& afX, float& afY) const;
-};
 
 struct GridCell
 {
@@ -1042,23 +980,7 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
 
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-
-    void GetWorldXandY(float& afX, float& afY) const;
-};
 
 struct GridCell
 {

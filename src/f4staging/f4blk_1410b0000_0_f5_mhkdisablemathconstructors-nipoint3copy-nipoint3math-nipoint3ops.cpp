@@ -10,6 +10,7 @@
 #include "hkcdRay.h"
 #include "Setting.h"
 #include <math.h>
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x1410b0dc0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -54,11 +55,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1410b0dc0
-struct LOADED_REF_DATA
-{
-    uint8_t pad00[0x20];
-    uint16_t usFlags; // 0x20
-};
+
 
 // src: PC_PDB_2019 0x1410b0dc0
 class TESObjectREFR

@@ -13,8 +13,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
-class TESObjectCELL;
 // src: PC_PDB_2019 hkcdRay (fields)
 struct hkcdRay
 {
@@ -71,11 +72,6 @@ public:
 
 class NiNode : public NiAVObject {};
 
-class TESBoundObject
-{
-public:
-    float GetBoundSize() const;
-};
 
 class TESObjectLAND
 {
@@ -382,13 +378,6 @@ public:
     hknpWorld* world;
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-    NiNode* Get3D() const;
-    TESObjectLAND* GetLand();
-};
 
 namespace bhkUtilFunctions
 {

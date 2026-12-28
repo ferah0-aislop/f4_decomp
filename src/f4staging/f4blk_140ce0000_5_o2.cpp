@@ -4,6 +4,7 @@
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x140ce5130
 namespace f4m_140ce5130 {
@@ -631,7 +632,6 @@ public:
     char worldData[0x88 - sizeof(TESForm)];
     unsigned char worldFlags;
 };
-class TESObjectCELL : public TESForm {};
 class TESObjectREFR : public TESForm {
 public:
     char referenceData[0x28 - sizeof(TESForm)];

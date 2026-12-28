@@ -17,6 +17,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x14034a9d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -101,12 +102,6 @@ struct __declspec(align(16)) OBJ_REFR
     TESBoundObject* pObjectReference;   // 0x20
 };
 
-// src: PC_PDB_2019 class BGSEquipIndex (size 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 
 // src: PC_PDB_2019 class TESModel (BaseFormComponent@0, cModel@0x8, GetModel at slot 7 +0x38)

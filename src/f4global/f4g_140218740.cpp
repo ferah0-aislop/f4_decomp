@@ -10,6 +10,7 @@
 #include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BaseExtraList.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
@@ -88,12 +89,6 @@ struct BSAutoReadLock {
     }
 };
 
-class BaseExtraList {
-public:
-    void* head;
-    void* tail;
-    void* flags;
-};
 extern BSExtraData* FUN_140080680(const BaseExtraList* self, unsigned char acType);
 
 class ExtraDataList {

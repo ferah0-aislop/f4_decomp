@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x140b1b950 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -274,12 +275,6 @@ public:
 class BGSKeyword;
 class TESContainer;
 
-// src: PDB 1.10.155 (base, size)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 namespace BGSMod
 {

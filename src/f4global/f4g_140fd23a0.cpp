@@ -2,6 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "Setting.h"
 #include "TESObjectREFR.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x140fd23a0 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names of the stand-in types,
@@ -66,12 +67,6 @@ public:
     uint8_t unknown030[0x40 - 0x30];
 };
 
-// src: PDB 1.10.155 (class, the base, the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (struct, members at their offsets, the size, 0x90)
 struct BGSProjectileData

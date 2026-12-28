@@ -5,14 +5,10 @@
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <new>
+#include "ExtraDataList.h"
 
 class TESBoundObject;
 
-// src: PC_PDB_2019, CompareListForUI symbol
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& other) const;
-};
 
 inline ExtraDataList& operator*(
     const BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>& extra)

@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
+#include "TESObjectCELL.h"
 
 // Names and layouts: src: PC_PDB_2019
 
@@ -192,11 +193,6 @@ public:
     DialogueItem* GetGreetingInfo();
 };
 
-class TESObjectCELL : public TESForm
-{
-public:
-    bhkWorld* GetbhkWorld() const;
-};
 
 class BGSSynchronizedAnimationManager;
 
@@ -704,7 +700,7 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
                         TESObjectCELL* pCell = pPlayer2->pParentCell;
                         if (pCell)
                         {
-                            bhkWorld* pWorld = pCell->GetbhkWorld();
+                            bhkWorld* pWorld = pCell->GetHavokWorld();
                             if (pWorld)
                             {
                                 bhkCharacterController* pCharCtrl = FUN_140d73a00(DAT_145aa4388);

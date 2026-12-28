@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x141055760
 namespace f4m_141055760 {
@@ -257,10 +258,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
 class BGSAttackData : public NiRefObject {};
-class BGSEquipIndex {
-public:
-  unsigned int index;
-};
 class MagicItem;
 class CheckForHostileCasterFunctor {
 public:

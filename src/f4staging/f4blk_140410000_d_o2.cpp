@@ -9,6 +9,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
+#include "ExtraDataList.h"
 
 // @f4 0x14041d010
 namespace f4m_14041d010 {
@@ -572,10 +573,6 @@ enum ForEachResult { Stop, Continue };
 }
 
 class TESBoundObject;
-class ExtraDataList {
-public:
-    bool HasQuestObjectAlias() const;
-};
 
 class BGSInventoryItem {
 public:

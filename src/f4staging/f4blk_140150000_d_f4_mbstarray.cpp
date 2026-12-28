@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14015d6d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -37,11 +38,6 @@ public:
     float fValue;             // +0x30
 };
 
-// src: PC_PDB_2019 (TESBoundObject, size 0x68)
-class TESBoundObject : public TESForm {
-public:
-    unsigned char boundData[0x48]; // +0x20..0x68
-};
 
 // src: PC_PDB_2019
 template <class T0, class T1>

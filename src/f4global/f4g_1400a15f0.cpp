@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "BaseExtraList.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
@@ -56,11 +57,6 @@ class BGSLoadGameBuffer {
     unsigned iBufferSize, iBufferPosition;
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
-class BaseExtraList {
-  public:
-    BSExtraData *pHead, **ppTail;
-    unsigned char *pFlags;
-};
 class ExtraDataList : public BSIntrusiveRefCounted {
   public:
     BaseExtraList ExtraData;

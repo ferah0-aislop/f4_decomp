@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x1401a78d0
 namespace f4m_1401a78d0 {
@@ -106,12 +107,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arRHS) : Handle(arRHS) {}
 };
 
-// src: PC_PDB_2019 (ExtraDataList; only the member this code calls)
-class ExtraDataList
-{
-public:
-    bool IsFavorite() const;   // 0x14008a6d0
-};
 
 // src: PC_PDB_2019 (TaskQueueInterface; only the member this code calls)
 class TaskQueueInterface

@@ -11,6 +11,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x140c287e0 (function name and locals)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method, virtual function and template argument names, the layouts
@@ -89,9 +90,7 @@ public:
 // src: PDB 1.10.155 (class TESBoundObject: base TESForm)
 // The kit's TESObjectREFR.h pulls in headers this row does not need, so a private stand-in carries the PDB layout
 // the row touches: the data member at +0xc0.
-class TESBoundObject : public TESForm
-{
-};
+
 
 // src: PDB 1.10.155 (struct OBJ_REFR: pObjectReference at +0x20; size 0x30)
 struct OBJ_REFR

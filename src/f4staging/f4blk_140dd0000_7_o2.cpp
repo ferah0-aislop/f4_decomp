@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dd7100
 namespace f4m_140dd7100 {
@@ -276,12 +277,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;   // 00
-};
 
 struct RemoveTorchFunctor;
 

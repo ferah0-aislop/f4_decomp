@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x1405de630
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -328,12 +329,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-// src: PDB 1.10.155 (base and the member; the size, 0x10)
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (the member)
 

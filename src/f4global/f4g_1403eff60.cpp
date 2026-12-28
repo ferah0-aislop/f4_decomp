@@ -19,6 +19,11 @@
 #include "OBJ_REFR.h"
 #include "TESFileContainer.h"
 #include "NiPointer.h"
+#include "BOUND_DATA.h"
+#include "BGSLocalizedString.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESFullName.h"
 
 namespace BGSInventoryListEvent {
     struct Event;
@@ -41,9 +46,7 @@ class BGSInventoryItem;
 class BGSInventoryList;
 class BGSKeyword;
 class BGSLoadFormBuffer;
-class BGSPreviewTransform;
 class BGSSaveFormBuffer;
-class BGSSoundTagComponent;
 class BSFixedString;
 struct FORM;
 struct FORM_GROUP;
@@ -334,28 +337,14 @@ namespace BGSMod { namespace Template {
     };
 }}
 
-// src: PC_PDB_2019 BGSPreviewTransform (shared/formcomponents/bgspreviewtransform.h:26, size 0x10)
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;   // 0x8
-};
 
-// src: PC_PDB_2019 BGSSoundTagComponent (shared/formcomponents/bgssoundtagcomponent.h:25, size 0x8)
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
 // src: PC_PDB_2019 TESBoundObject (shared/tesforms/objects/tesobject.h:196, size 0x68)
 class TESBoundObject : public TESObject
 {
 public:
     // src: PC_PDB_2019 TESBoundObject::BOUND_DATA (shared/tesforms/objects/tesobject.h:327, size 0xc)
-    struct BOUND_DATA
-    {
-        NiNPShortPoint3 BoundMin;   // 0x0
-        NiNPShortPoint3 BoundMax;   // 0x6
-    };
+
     BOUND_DATA BoundData;   // 0x20
     BGSMod::Template::Items ObjectTemplate;   // 0x30
     BGSPreviewTransform PreviewTransform;   // 0x50
@@ -368,19 +357,7 @@ class TESBoundAnimObject : public TESBoundObject
 };
 
 
-// src: PC_PDB_2019 BGSLocalizedString (shared/misc/bgslocalizedstring.h:65, size 0x8)
-class BGSLocalizedString
-{
-public:
-    BSFixedStringCS StringData;   // 0x0
-};
 
-// src: PC_PDB_2019 TESFullName (shared/formcomponents/tesfullname.h:41, size 0x10)
-class TESFullName : public BaseFormComponent
-{
-public:
-    BGSLocalizedString strFullName;   // 0x8
-};
 
 // src: PC_PDB_2019 TESModel (shared/formcomponents/tesmodel.h:60, size 0x30)
 class TESModel : public BaseFormComponent

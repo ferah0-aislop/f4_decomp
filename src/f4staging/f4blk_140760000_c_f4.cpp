@@ -15,6 +15,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14076c3b0
 namespace f4m_14076c3b0 {
@@ -33,7 +35,6 @@ private:
     uint32_t uiPrevious;
 };
 
-class TESObjectCELL : public TESForm {};
 
 class TESWorldSpace : public TESForm {
 public:
@@ -426,7 +427,6 @@ public:
     }
 };
 
-class TESBoundObject : public TESForm {};
 class TESObjectCELL;
 class NiAVObject;
 struct OBJ_REFR {

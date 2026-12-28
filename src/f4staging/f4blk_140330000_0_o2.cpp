@@ -8,6 +8,7 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "IKeywordFormBase.h"
+#include "TESFullName.h"
 
 // @f4 0x140330020
 namespace f4m_140330020 {
@@ -858,11 +859,6 @@ public:
     uint64_t unk50, unk58, unk60;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class TESRaceForm : public BaseFormComponent
 {

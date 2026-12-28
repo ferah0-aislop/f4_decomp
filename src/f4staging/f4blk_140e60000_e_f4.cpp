@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e6e8c0
 namespace f4m_140e6e8c0 {
@@ -226,11 +227,6 @@ public:
     typename T::InstanceData* GetInstanceData() const { return (typename T::InstanceData*)pInstanceData; }
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM
 {

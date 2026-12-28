@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <type_traits>
+#include "TESFullName.h"
 
 // @f4 0x140bba210
 namespace f4m_140bba210 {
@@ -179,14 +180,6 @@ void SPECIALMenu::ConfirmReset()
 
 // @f4 0x140bba330
 namespace f4m_140bba330 {
-class TESFullName : public BaseFormComponent // src: RTTI and named virtual functions
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-
-    BSFixedString fullName;
-};
 
 class TESActorBaseComponents : public TESForm // src: RTTI, with the component offset recovered from the calls
 {

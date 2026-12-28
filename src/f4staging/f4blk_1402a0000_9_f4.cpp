@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x1402a9db0
 namespace f4m_1402a9db0 {
@@ -90,12 +91,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 };
 
 
-// src: PC_PDB_2019 (BGSLocalizedString)
-class BGSLocalizedString
-{
-public:
-    BSFixedStringCS kString;
-};
 
 // src: PC_PDB_2019 (BGSCharacterTint)
 class BGSCharacterTint

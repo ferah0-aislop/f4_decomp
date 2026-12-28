@@ -11,6 +11,13 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocalizedString.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESObject.h"
+#include "BGSEquipIndex.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 class AIProcess;
 class Actor;
@@ -214,44 +221,15 @@ namespace BGSMod {
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent {
-public:
-    BGSTransform* pTransform;
-};
 
-class BGSSoundTagComponent : public BaseFormComponent {};
 
-class TESObject : public TESForm {};
 
-class TESBoundObject : public TESObject {
-public:
-    struct BOUND_DATA {
-        int16_t sMinX;
-        int16_t sMinY;
-        int16_t sMinZ;
-        int16_t sMaxX;
-        int16_t sMaxY;
-        int16_t sMaxZ;
-    };
 
-    BOUND_DATA BoundData;
-    BGSMod::Template::Items ObjectTemplate;
-    BGSPreviewTransform PreviewTransform;
-    BGSSoundTagComponent SoundTagComponent;
-};
-
-struct BGSLocalizedString {
-    BSFixedString cString;
-};
 
 struct BGSLocalizedStringDL {
     uint32_t uiID;
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    BGSLocalizedString FullName;
-};
 
 class TESModel : public BaseFormComponent {
 public:
@@ -428,10 +406,6 @@ public:
         : BGSObjectInstance(apForm, apInstanceData) {}
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 
 class BGSAttackData : public NiRefObject {};
 

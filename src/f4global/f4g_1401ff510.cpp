@@ -13,6 +13,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 namespace BSStringPool
 {
@@ -21,7 +22,6 @@ namespace BSStringPool
 
 
 class NiAVObject;
-class TESObjectCELL;
 class BGSInventoryList;
 class bhkWorld;
 struct LOADED_REF_DATA;
@@ -196,11 +196,6 @@ public:
     bool bPredestroyed;                           // 0x10b
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetbhkWorld() const;
-};
 
 // src: PC_PDB_2019 (NiMatrix3: three rows of four floats)
 class NiMatrix3
@@ -314,7 +309,7 @@ bool WouldSnap(const TESObjectREFR& arTarget, const TESObjectREFR& arItem, const
     const BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount>& arspSnappedToPoint)
 {
     bool bresult = false;
-    bhkWorld* pphysicsWorld = arItem.pParentCell ? arItem.pParentCell->GetbhkWorld() : 0;
+    bhkWorld* pphysicsWorld = arItem.pParentCell ? arItem.pParentCell->GetHavokWorld() : 0;
     bool bfoundTargetPoint = false;
     unsigned int uiRejectedPoints = 0;
     unsigned int uiMatchingPoints = 0;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x1409ff0a0
 namespace f4m_1409ff0a0 {
@@ -106,16 +107,11 @@ bool FUN_1409ff8a0(void* context, Entry1409ff8a0** item)
 namespace f4m_1409ff8f0 {
 class Actor;
 enum COMMAND_TYPE {};
-class ExtraDataList;
 class PlayerCharacter;
 class TBO_InstanceData;
 class TESObjectREFR;
 namespace UIUtils { char const * GetHUDTextForCommandOnTarget(COMMAND_TYPE, TESObjectREFR *); }
 void FUN_1409ff8f0(uint8_t *self,uint8_t *a1);
-class ExtraDataList {
-public:
-    TBO_InstanceData * GetInstanceData() const;
-};
 class PlayerCharacter {
 public:
     Actor * GetActorDoingPlayerCommand();

@@ -7,15 +7,10 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x140322280
 namespace f4m_140322280 {
-class TESBoundObject : public TESForm
-{
-public:
-    uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {

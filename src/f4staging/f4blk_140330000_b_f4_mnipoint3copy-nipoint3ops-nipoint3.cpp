@@ -13,6 +13,8 @@
 #include "MagicTarget.h"
 #include <intrin.h>
 #include <new>
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14033b860
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -241,11 +243,6 @@ struct OBJ_REFR
     TESBoundObject* pObjectReference;   // 0x20
 };
 
-class TESBoundObject : public TESForm
-{
-public:
-    unsigned char boundData[0x48];
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -410,15 +407,6 @@ public:
     unsigned char cFlags;              // 0x24
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void unknown8(); virtual void unknown10(); virtual void unknown18(); virtual void unknown20(); virtual void unknown28(); virtual void unknown30();
-    virtual void unknown38();
-    virtual const char* GetFullName() const;   // slot 8
-    void* pName;
-};
 class TESKey : public TESBoundObject, public TESFullName {};
 struct REFR_LOCK
 {

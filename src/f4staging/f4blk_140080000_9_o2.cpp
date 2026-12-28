@@ -8,6 +8,8 @@
 #include <new>
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BaseExtraList.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140089110
 namespace f4m_140089110 {
@@ -181,12 +183,6 @@ struct BSExtraData {
     uint8_t pad13[5];     // +0x13
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* UnlinkExtra(uint8_t aeType) throw();
-    BSExtraData* pData;   // +0x08
-    char pad[0x10];       // +0x10
-};
 
 template <unsigned BITS, unsigned SHIFT>
 class BSUntypedPointerHandle {
@@ -303,7 +299,6 @@ class TESQuest;
 class BGSMessage;
 
 struct BSIntrusiveRefCounted { unsigned int refCount; };
-struct BaseExtraList { void* pData; char pad[0x10]; };
 struct BSReadWriteLock { char data[0x18]; };
 
 struct ExtraTextDisplayData {
@@ -586,7 +581,6 @@ void ExtraDataList::SetActivateText(BGSMessage* apText)
 
 // @f4 0x1400897f0
 namespace f4m_1400897f0 {
-class TESObjectCELL : public TESForm {};
 class ExtraDataList;
 
 struct BSExtraData

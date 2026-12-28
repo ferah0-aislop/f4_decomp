@@ -6,6 +6,7 @@
 #include <new>
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140b2a090
 namespace f4m_140b2a090 {
@@ -326,12 +327,6 @@ public:
     bool IsLooseMod() const { return (iFormFlags >> 7) & 1; }
 };
 
-// The extra data of a reference or a stack.  src: PC_PDB_2019 (class name)
-class ExtraDataList {
-public:
-    // src: PC_PDB_2019 (bound name)
-    unsigned int GetModRank() const;
-};
 
 // An item in an inventory.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSInventoryItem {

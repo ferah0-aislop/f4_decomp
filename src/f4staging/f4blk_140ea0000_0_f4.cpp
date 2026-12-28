@@ -12,6 +12,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140ea0240
 namespace f4m_140ea0240 {
@@ -386,11 +388,6 @@ public:
     TESWorldSpace* pWorldSpace;
 };
 
-class ExtraDataList
-{
-public:
-    void SetMultiBoundRef(TESObjectREFR* apRef);
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -823,12 +820,6 @@ class NiCamera;
 class NiObjectNET;
 class NiNode;
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {

@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1409d8120
 namespace f4m_1409d8120 {
@@ -148,9 +149,6 @@ struct Unknown1409d8a20Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// src: RTTI (TESBoundObject)
-class TESBoundObject : public TESForm {
-};
 
 // An object and its stacks.  src: PC_PDB_2019 (BGSInventoryItem)
 class BGSInventoryItem {

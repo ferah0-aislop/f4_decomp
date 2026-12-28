@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x140482090
 namespace f4m_140482090 {
@@ -293,16 +294,6 @@ struct OBJ_REFR
     uint64_t uiUnknown28;   // meaning unknown
 };
 
-class LOADED_REF_DATA
-{
-public:
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    float fUnknown18;       // meaning unknown
-    float fUnknown1C;       // meaning unknown
-    uint16_t usFlags;       // name is a guess
-};
 
 class TESObjectREFR;
 

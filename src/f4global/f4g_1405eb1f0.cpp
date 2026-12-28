@@ -2,6 +2,7 @@
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "TESFullName.h"
 
 class BGSBaseAlias;
 class BGSDialogueBranch;
@@ -30,13 +31,6 @@ public:
 // src: modding community
 
 
-// src: RTTI
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    BSFixedString fullName;
-};
 
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };  // src: reasoned from the traversal's stop condition

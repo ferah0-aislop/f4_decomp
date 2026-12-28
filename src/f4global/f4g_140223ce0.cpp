@@ -11,6 +11,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "BaseExtraList.h"
 
 class TESObjectCELL;
 class HandleManager;
@@ -192,14 +193,6 @@ public:
 
 extern const BSUntypedPointerHandle<21, 5> DAT_1438cce04;   // BSUntypedPointerHandle<21, 5>::hNull
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char) const;
-    BSExtraData* head;
-    BSExtraData** tail;
-    unsigned char* flags;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted
 {

@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
 
 // @f4 0x140dfa1f0
 namespace f4m_140dfa1f0 {
@@ -181,11 +182,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class TESDescription : public BaseFormComponent
 {

@@ -10,6 +10,7 @@
 #include "BSSimpleList.h"
 #include "MagicTarget.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1405997e0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -32,7 +33,6 @@ class BGSDialogueBranch;
 class TESFile;
 class BGSLoadFormBuffer;
 class TESPackage;
-class ExtraDataList;
 class ExtraSayToTopicInfo;
 class TESFurniture;
 class ModelLoader;
@@ -210,11 +210,6 @@ struct ActorMiddleGap
     uint8_t unknown138[0x198];
 };
 
-class ExtraDataList
-{
-public:
-    ExtraSayToTopicInfo* GetSayToExtra() const;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public TESObjectRefMiddleGap
 {

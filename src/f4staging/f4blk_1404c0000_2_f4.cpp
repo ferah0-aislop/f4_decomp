@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x1404c2d70
 namespace f4m_1404c2d70 {
@@ -39,20 +40,6 @@ public:
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
-};
-// A string from the string tables.  src: PC_PDB_2019 (class name)
-class BGSLocalizedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSLocalizedString();
-    ~BGSLocalizedString();
-    const char* data;
-};
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
 };
 // A form's model with material swaps.  src: PC_PDB_2019 (class name)
 class BGSModelMaterialSwap : public BaseFormComponent {

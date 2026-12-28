@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
 
 // @f4 0x1403ba0d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -149,11 +150,6 @@ public:
     void AddToSky(TESObjectREFR* apRef);
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* cFullName;
-};
 
 namespace BGSWaterCollisionManager
 {

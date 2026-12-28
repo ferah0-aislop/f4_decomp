@@ -1,5 +1,6 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
+#include "BGSEquipIndex.h"
 
 class NiAVObject : public NiRefObject {};
 class NiMatrix3 {
@@ -35,7 +36,6 @@ public:
     void* instanceData;
 };
 class BGSEquipSlot;
-class BGSEquipIndex { public: unsigned int index; };
 struct EquippedItem {
     BGSObjectInstance item;
     BGSEquipSlot* equipSlot;

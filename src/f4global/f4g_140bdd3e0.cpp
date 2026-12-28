@@ -25,6 +25,9 @@
 #include "NiPointer.h"
 #include <DirectXMath.h>
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
+#include "BGSEquipIndex.h"
+#include "TESBoundObject.h"
 
 extern const __m128 DAT_142c4a520;   // infinity in every lane
 
@@ -62,7 +65,6 @@ class ActorCause;
 class ActorValueInfo;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSLocation;
 class BGSObjectInstance;
@@ -77,7 +79,6 @@ class MagicCaster;
 class MagicTarget;
 class NiAVObject;
 class TESActorBase;
-class TESBoundObject;
 class TESPackage;
 class TESTopicInfo;
 class TargetEntry;
@@ -340,14 +341,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PC_PDB_2019 0x1401b2e10 (QString); src: PDB 1.10.155 (member)
-class BGSLocalizedString
-{
-public:
-    const char* QString() const;
-
-    BSFixedStringCS StringData;  // 00
-};
 
 // src: PDB 1.10.155 (the size, 0x18)
 struct UsesBSGFXFunctionHandler
@@ -936,12 +929,6 @@ public:
     uint8_t unknown128[0x28];
 };
 
-// src: PDB 1.10.155 (base, member; the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (base, cCellState; the size, 0x170)
 class TESObjectCELL : public TESForm
@@ -958,16 +945,6 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-// src: PDB 1.10.155 (class, member, the constructor, QIndex, QValid and the members)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(unsigned int auiIndex);
-    unsigned int QIndex() const;
-    bool QValid() const;
-
-    unsigned int uiIndex;  // 00
-};
 
 class TESAmmo;
 

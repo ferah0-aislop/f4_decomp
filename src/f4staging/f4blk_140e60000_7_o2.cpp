@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e67010
 namespace f4m_140e67010 {
@@ -283,10 +284,6 @@ public:
     unsigned char type;
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
 
 class Actor {
 public:

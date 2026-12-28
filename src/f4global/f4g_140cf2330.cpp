@@ -11,6 +11,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
+#include "ExtraDataList.h"
 
 class BGSLocation;
 class TESWorldSpace;
@@ -60,10 +61,6 @@ struct Block1000 {
 class PlayerCharacter : public Actor {
 };
 
-class ExtraDataList {
-public:
-    unsigned int GetTransCellCount() const;
-};
 
 class bhkWorld;
 

@@ -11,7 +11,7 @@
 #include "BSExtraData.h"
 #include "NiTransform.h"
 #include "OBJ_REFR.h"
-class TESBoundObject;
+#include "TESBoundObject.h"
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 class MemoryContextScope
 {
@@ -318,9 +318,6 @@ static __forceinline int Find(const BSTArray<T, A>& models, const Pred& match, u
 // Swap takes the array address before the two model indices.
 extern void FUN_1412963e0(BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>* self, unsigned int aiIndex1,
                           unsigned int aiIndex2);
-class TESBoundObject : public TESForm
-{
-};
 
 struct ModNameHasher
 {

@@ -9,6 +9,9 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "BSHandleRefObject.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESFullName.h"
 
 // @f4 0x1403280d0
 namespace f4m_1403280d0 {
@@ -815,15 +818,7 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;  // +08 guess
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
 class TESBoundObject : public TESObject
 {
@@ -848,11 +843,6 @@ class TESBoundAnimObject : public TESBoundObject
 {
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString strFullName;  // +08 guess
-};
 
 class TESModel : public BaseFormComponent
 {

@@ -14,6 +14,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14000b000
 namespace f4m_14000b000 {
@@ -616,9 +617,6 @@ public:
     virtual bool GetRandomAnim() const;
     virtual bool GetPlayable(const TBO_InstanceData* apData) const;
     virtual bool IsHeadingMarker() const;
-};
-// A form with a size in the world.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
 };
 
 // A handle (an index into the handle table) that finds an object while it exists.  src: PC_PDB_2019 (class names);

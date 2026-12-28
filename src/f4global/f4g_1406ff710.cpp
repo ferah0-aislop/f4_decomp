@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -39,11 +40,6 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 enum SEX { SEX_MALE, SEX_FEMALE };
 enum SIT_SLEEP_STATE { SS_SITTING = 3, SS_SLEEPING = 7 };
 
-class TESObjectCELL {
-public:
-    char cellData[0x44];
-    unsigned char cellState;
-};
 
 struct ReferenceMethods {
     void *inherited[140];
@@ -198,7 +194,7 @@ void BGSProcedureSleep::InitActorAnimPose(BGSProcessContext &arContext) const {
             TESObjectCELL *pCell = pFurniture->pParentCell;
             unsigned iMarker = (unsigned)-1;
             bool bOccupied = false;
-            if ((*reinterpret_cast<ReferenceMethods **>(pFurniture))->Get3D(pFurniture) || (pCell && pCell->cellState >= 2)) {
+            if ((*reinterpret_cast<ReferenceMethods **>(pFurniture))->Get3D(pFurniture) || (pCell && pCell->cCellState >= 2)) {
                 bOccupied = true;
                 ObjectRefHandle hCurrent;
                 ActorHandle actorHandle, user;

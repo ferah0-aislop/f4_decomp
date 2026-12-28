@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "BSPathingLocation.h"
 #include "BSSpinLock.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140009840
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -27,14 +28,6 @@ namespace f4m_140009840 {
 
 class IAIWorldLocation;
 class TESWorldSpace;
-class TESObjectCELL : public TESForm {
-public:
-    void* fullNameTable;
-    const void* strFullName;
-    BSSpinLock GrassCreateLock, GrassTaskLock;
-    unsigned short sCellFlags, sCellGameFlags;
-    unsigned char cCellState;
-};
 
 class BGSPrimitive {
 public:

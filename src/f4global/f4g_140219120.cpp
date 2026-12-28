@@ -12,9 +12,9 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BSPointerHandle.h"
 #include "hkPlanarPrelude.h"
+#include "TESObjectCELL.h"
 
 class NiAVObject;
-class TESObjectCELL;
 class bhkWorld;
 class hknpBSWorld;
 
@@ -32,11 +32,6 @@ public:
     hkRefPtr<hknpBSWorld> spWorldNP;
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 class ExtraDataList
 {

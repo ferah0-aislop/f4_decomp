@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x140bc87c0
 namespace f4m_140bc87c0 {
@@ -189,10 +190,6 @@ private:
 }
 }
 
-class BGSLocalizedString {
-public:
-    void SetString(const char* text);
-};
 
 class BGSNote {
 public:

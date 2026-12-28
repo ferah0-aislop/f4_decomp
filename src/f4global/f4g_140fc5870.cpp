@@ -6,6 +6,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "ExtraDataList.h"
 namespace TransformMath {
 static inline __m128 SplatX(__m128 v) { return _mm_shuffle_ps(v, v, _MM_SHUFFLE(0,0,0,0)); }
 static inline __m128 SplatY(__m128 v) { return _mm_shuffle_ps(v, v, _MM_SHUFFLE(1,1,1,1)); }
@@ -112,11 +113,6 @@ public:
     void QueueNodeAttach(NiAVObject* __restrict apObject, NiNode* __restrict apParent, bool abUpdate, bool abSkipTransform);
 };
 
-class ExtraDataList
-{
-public:
-    void AddAttachedArrow3D(NiPointer<NiAVObject>& arspArrow, BGSProjectile* apProjectile);
-};
 
 class BGSKeywordForm
 {

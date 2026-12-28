@@ -8,6 +8,10 @@
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "TESObject.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
 // src: PC_PDB_2019 0x140114ad0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -15,7 +19,6 @@
 // member names are gaps named by their offset)
 
 struct BSSpinLock;
-class TESObjectCELL;
 class TESWorldSpace;
 template <class T0, int I1, template <class, class> class T2> class BSStringT;
 template <class T0, class TArg1> class DynamicMemoryManagementPol;
@@ -31,18 +34,6 @@ inline int WorldToCellCoord(float afVal)
     return WorldToCellCoordInt(static_cast<int>(fDifference >= 0.0f ? fTruncated : fTruncated - 1.0f));
 }
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    static const unsigned int uiComponentType;
-
-    unsigned char unknown008[0x8];
-};
 
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 7 to 9 (overload groups in descending slot order), the overrides declared, static members, the size, 0x10, gaps named by their offset)
@@ -79,14 +70,6 @@ public:
     unsigned char unknown040[0x290];
 };
 
-// src: PDB 1.10.155 (class, the size, 0xf0, and the member at its offset)
-class TESObjectCELL : public TESForm
-{
-public:
-    unsigned char unknown020[0x20];
-    unsigned short sCellFlags;  // 40
-    unsigned char unknown042[0xae];
-};
 
 // src: PDB 1.10.155 (class, method GetWorldSpace, the size, 0x138)
 class TES
@@ -109,12 +92,10 @@ struct BGSHotloadCompletedEvent;
 class BSFixedString;
 class BSTArrayHeapAllocator;
 class NiPoint3;
-class TESBoundObject;
 class TESDataHandler;
 class TESFile;
 class TESFileCollection;
 class TESForm;
-class TESObjectCELL;
 class TESObjectList;   // no PDB type record: the class key is not known
 class TESObjectREFR;
 class TESRegionDataManager;
@@ -128,17 +109,7 @@ template <class T0> class NiTListItem;
 template <class T0> class NiTMallocInterface;
 
 
-// src: PDB 1.10.155 (class, base, the size, 0x20)
-class TESObject : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (class, bases, the size, 0x68, gaps named by their offset)
-class TESBoundObject : public TESObject
-{
-public:
-    unsigned char unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (class, base)
 class BGSExplosion : public TESBoundObject

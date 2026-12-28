@@ -14,6 +14,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x141265010
 namespace f4m_141265010 {
@@ -1240,7 +1241,6 @@ void ContainerMenu::DoItemTransfer(unsigned int auiItemIndex, unsigned int auiAm
 // @f4 0x141265f40
 namespace f4m_141265f40 {
 struct BSFixedString;
-struct TESBoundObject;
 struct PlayerCharacter;
 struct AIProcess;
 struct UIMessageQueue;
@@ -1291,9 +1291,6 @@ struct TESForm // src: PDB 1.10.155
     unsigned char cFormType; // 0x1a
 };
 
-struct TESBoundObject : TESForm // src: PDB 1.10.155
-{
-};
 
 struct TESObjectREFR : TESForm // src: PDB 1.10.155
 {

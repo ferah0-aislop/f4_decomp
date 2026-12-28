@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140df7080
 namespace f4m_140df7080 {
@@ -228,11 +229,6 @@ namespace f4m_140df76c0 {
 class TESRace;
 class Actor;
 
-// src: PC_PDB_2019 (class and member names)
-class ExtraDataList {
-public:
-    TESRace* GetPowerArmorRace() const;
-};
 
 // src: PC_PDB_2019 (class name)
 class ActorValueInfo;

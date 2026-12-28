@@ -8,6 +8,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
+#include "BaseExtraList.h"
+#include "ExtraDataList.h"
 
 class hknpBSWorld;
 class NiAVObject;
@@ -30,22 +32,7 @@ public:
     bool ComputeNextPosition(const NiPoint3&, float, NiPoint3&, NiPoint3&, bool&);
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char) const;
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
-class ExtraDataList : public BSIntrusiveRefCounted {
-public:
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-    bool RemoveExtra(unsigned char);
-    bhkWorld* GetbhkWorld() const;
-
-};
 
 class TESObjectCELL : public TESForm {
 public:

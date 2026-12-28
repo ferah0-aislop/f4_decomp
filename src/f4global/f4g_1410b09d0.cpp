@@ -5,6 +5,7 @@
 #include "hkcdRay.h"
 #include "Actor.h"
 #include "NiAVObject.h"
+#include "TESObjectCELL.h"
 
 static __forceinline void setDirection(const hkVector4f &direction, const hkSimdFloat32 &fraction,
                                        hkcdRay *ray) {
@@ -232,13 +233,6 @@ class bhkPickData {
     hkUlong CustomCollideLayers;
     hknpCollisionQueryCollector *pnpCollector;
     void SetHitFraction(float);
-};
-class TESObjectCELL {
-  public:
-    // The cell call uses the non-const GetHavokWorld overload.
-    bhkWorld *GetHavokWorld();
-    NiAVObject *Pick(bhkPickData &);
-    NiNode *Get3D() const;
 };
 struct BGSProjectileData {
     char settings[0x64];

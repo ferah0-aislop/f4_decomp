@@ -13,6 +13,7 @@
 #include <type_traits>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1412aa5e0
 namespace f4m_1412aa5e0 {
@@ -31,12 +32,6 @@ extern unsigned int DAT_145adc2d8;  // blockPipboy's guard bit
 extern BSFixedString DAT_145adc2d0;  // blockPipboy (src: PDB 1.10.155)
 void FUN_142bf5080();                // blockPipboy's destructor, run at exit
 
-// src: PC_PDB_2019 0x140099c90; src: PDB 1.10.155 (ExtraDataList::GetPowerArmorState)
-class ExtraDataList
-{
-public:
-    char GetPowerArmorState() const;
-};
 
 // src: PDB 1.10.155 (policy tag template parameter and BSTSmartPointer)
 template <class T>

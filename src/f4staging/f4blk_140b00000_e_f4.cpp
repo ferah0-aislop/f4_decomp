@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140b0e270
 namespace f4m_140b0e270 {
@@ -107,13 +108,7 @@ public:
 };
 
 
-class ExtraDataList;
 
-// The extra data of a stack of items.  src: f4decomp_symbols.json (ExtraDataList::CompareListForUI)
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 // A BSTSmartPointer<ExtraDataList>.  src: PC_PDB_2019 (BGSInventoryItem::Stack::spExtra)
 class Unknown140b0e270ExtraPtr {

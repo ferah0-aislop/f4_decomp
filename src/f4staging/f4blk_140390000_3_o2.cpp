@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140393110
 namespace f4m_140393110 {
@@ -30,14 +31,6 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class TESObjectCELL {
-public:
-    NiNode* Get3D() const;
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t flags;
-};
 
 struct GridCell {
     TESObjectCELL* pCell;
@@ -142,7 +135,7 @@ void ExteriorCellLoader::AttachLoadedCell(TESObjectCELL* apCell, bool abPreload)
     if (pGridCell && !pGridCell->pCell)
         pGridCell->pCell = apCell;
 
-    const bool bAttach = ((apCell->flags >> 4) & 1) != 0;
+    const bool bAttach = ((apCell->iFormFlags >> 4) & 1) != 0;
     if (bAttach) {
         CellAttachState* pState = DAT_1459d64c8;
         CellAttachLoader* pLoader = &pState->Loader;

@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "ExtraDataList.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140080160
 namespace f4m_140080160 {
@@ -421,11 +423,6 @@ public:
     uint8_t type;      // 12
 };
 
-class ExtraDataList
-{
-public:
-    void SetLeveledItem(uint32_t id);
-};
 
 class ExtraFromAlias : public BSExtraData
 {
@@ -551,9 +548,6 @@ public:
 };
 
 class TESWorldSpace : public TESForm
-{
-};
-class TESObjectCELL : public TESForm
 {
 };
 

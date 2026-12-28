@@ -15,6 +15,8 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140bc7460
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -323,17 +325,7 @@ private:
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount;
 
-// src: PDB 1.10.155 (class TESObject: base; the size, 0x20)
-class TESObject : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (class TESBoundObject: base; the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    unsigned char unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (class TESObjectMISC: the primary base; the size, 0x168; the other bases and the members are one gap)
 class TESObjectMISC : public TESBoundObject

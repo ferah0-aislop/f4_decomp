@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1409b4000
 namespace f4m_1409b4000 {
@@ -914,12 +915,6 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 // src: RTTI (Actor: its TESObjectREFR base is at 0)
 class Actor : public TESObjectREFR

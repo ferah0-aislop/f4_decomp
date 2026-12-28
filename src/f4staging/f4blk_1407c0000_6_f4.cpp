@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1407c6370
 namespace f4m_1407c6370 {
@@ -44,9 +45,6 @@ public:
     T& operator[](uint32_t auiIndex) { return ((T*)pBuffer)[auiIndex]; }
 };
 
-class TESObjectCELL : public TESForm
-{
-};
 
 class TES
 {

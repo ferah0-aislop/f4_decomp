@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESFullName.h"
 
 // @f4 0x1403b42e0
 namespace f4m_1403b42e0 {
@@ -273,11 +274,6 @@ struct LOADED_CELL_DATA
     uint32_t uiCombinedState;                           // +0x210
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t pName; // +0x08 (total 0x10)
-};
 
 class TESObjectCELL;
 

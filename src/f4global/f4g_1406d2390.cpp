@@ -7,6 +7,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "BSHandleRefObject.h"
 #include "OBJ_REFR.h"
+#include "ExtraDataList.h"
 
 class Actor;
 extern TESObjectREFR* DAT_1459d6fd0;
@@ -14,7 +15,6 @@ class BGSInventoryItem;
 class BGSInventoryList;
 class BGSPackageDataObjectList;
 class BGSKeyword;
-class ExtraDataList;
 class IAIWorldLocation;
 class ObjectListItem;
 class PackageTarget;
@@ -57,12 +57,6 @@ class TESFaction : public TESBoundObject
 {
 };
 
-class ExtraDataList
-{
-public:
-    TESActorBase* GetLevCreaOriginalBase() const;
-    short GetCount() const;
-};
 
 template<> class BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>
 {

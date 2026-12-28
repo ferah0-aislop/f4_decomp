@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x140c8e010
 namespace f4m_140c8e010 {
@@ -583,11 +584,6 @@ public:
     virtual void SetCategoryVolume(float afVolume);
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    void* pFullName;
-};
 
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory
 {

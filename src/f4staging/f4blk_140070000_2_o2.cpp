@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESFullName.h"
 
 // @f4 0x140072120
 namespace f4m_140072120 {
@@ -101,13 +102,6 @@ RecordList *FUN_140072120(const EffectFilter *filter, bool matchAny,
 
 // @f4 0x140072420
 namespace f4m_140072420 {
-class TESFullName : public BaseFormComponent {
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-
-    void* unk08;
-};
 
 class EffectSetting : public TESForm, public TESFullName {
 };

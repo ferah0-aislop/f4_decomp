@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1400ff970
 namespace f4m_1400ff970 {
@@ -42,7 +43,6 @@ public:
     }
 };
 
-class TESObjectCELL;
 
 template <class T, class Allocator, class U> bool RemoveFirstEqualFast(BSTArray<T, Allocator>& arArray, const U& arValue);
 
@@ -80,12 +80,6 @@ public:
     void EnableQueuedCellAttachDetach(bool abEnable);
 };
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    bool IsRefListLocked();
-};
 
 // src: PC_PDB_2019 (BGSTerrainManager)
 class BGSTerrainManager
@@ -283,12 +277,6 @@ void TES::ReloadGridCells(bool abFullreload)
 
 // @f4 0x1400ffca0
 namespace f4m_1400ffca0 {
-class TESObjectCELL {
-public:
-    char formAndComponents[64];
-    unsigned short cellFlags, gameFlags;
-    unsigned char cellState;
-};
 class TESWorldSpace {
 public:
     char formHeader[20];
@@ -400,7 +388,7 @@ void TES::GridArrayLoad()
             FUN_1400ff750(this, x, y, startX + x, startY + y);
             TESObjectCELL* cell = FUN_140113480(DAT_1458cf080, startX + x, startY + y, pWorldSpace, false);
             if (cell) {
-                bool interior = (cell->cellFlags & 1) != 0;
+                bool interior = (cell->sCellFlags & 1) != 0;
                 if (interior ? FUN_140100450(DAT_145aa4288, cell) : IsExteriorBuffered(cell)) {
                     if (interior) FUN_140100520(this, cell);
                     else FUN_1401007a0(this, cell);
@@ -427,7 +415,7 @@ void TES::GridArrayLoad()
             if (pWorldSpace) {
                 TESObjectCELL* cell = FUN_140113480(DAT_1458cf080, startX + x, startY + y, pWorldSpace, false);
                 if (cell) {
-                    if (cell->cellState == 7) {
+                    if (cell->cCellState == 7) {
                         FUN_1403b99d0(cell, !combined);
                         FUN_1403b3c20(cell);
                         NiNode* root = FUN_1403b2140(cell);
@@ -436,7 +424,7 @@ void TES::GridArrayLoad()
                             FUN_141ba3be0(root, UpdateData);
                         }
                     }
-                    if (cell->cellFlags & 1) FUN_140100520(this, cell);
+                    if (cell->sCellFlags & 1) FUN_140100520(this, cell);
                     else FUN_1401007a0(this, cell);
                 }
             }

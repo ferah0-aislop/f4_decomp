@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140f71b00
 namespace f4m_140f71b00 {
@@ -66,11 +68,9 @@ void FUN_140f71b00(Container* container, void* context)
 // @f4 0x140f71da0
 namespace f4m_140f71da0 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class TESBoundObject:public TESForm {};
 class TBO_InstanceData;
 struct BGSObjectInstance {TESBoundObject* object;TBO_InstanceData* instanceData;};
 class BGSEquipSlot;
-struct BGSEquipIndex {unsigned int value;};
 class EquippedItemData;
 class EquippedWeaponData {
 public:unsigned int AttackState()const{return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this)+56);}

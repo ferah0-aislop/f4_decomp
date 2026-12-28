@@ -4,13 +4,10 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <float.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x140497320
 namespace f4m_140497320 {
-class TESObjectCELL {
-public:
-    bool GetMaxHeightAtPoint(const NiPoint3& aPoint, float& afOutMaxHeight) const;
-};
 
 extern const float DAT_142c8692c;
 extern int DAT_1436eb140;

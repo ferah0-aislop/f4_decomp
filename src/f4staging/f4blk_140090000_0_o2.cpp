@@ -2,16 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140090080
 namespace f4m_140090080 {
 class BSExtraData;
-class ExtraDataList;
 uint8_t * FUN_140090080(uint8_t *self, uint8_t *a1);
-class ExtraDataList {
-public:
-    BSExtraData * GetExtraData(unsigned char) const;
-};
 
 extern uint32_t DAT_1438cce04;
 

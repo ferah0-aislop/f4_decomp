@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSFixedString.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1413fe7e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -152,16 +153,6 @@ public:
 
 class BSExtraData;
 
-// src: PC_PDB_2019 (BaseExtraList)
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pPresence;
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList

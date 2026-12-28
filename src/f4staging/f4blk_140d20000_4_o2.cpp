@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140d24080
 namespace f4m_140d24080 {
@@ -830,9 +831,6 @@ unsigned char FUN_140d24970()
 namespace f4m_140d249d0 {
 extern __declspec(thread) int32_t DAT_146a8c9c0;
 
-class TESBoundObject : public TESForm
-{
-};
 
 class TESDataHandler
 {

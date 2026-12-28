@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "LOADED_REF_DATA.h"
+#include "BaseExtraList.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14047e410
 namespace f4m_14047e410 {
@@ -30,10 +34,6 @@ float FUN_14047e410(ValueHost* self)
 
 // @f4 0x14047e460
 namespace f4m_14047e460 {
-class TESBoundObject : public TESForm {
-public:
-    virtual ~TESBoundObject();
-};
 
 class TESEnchantableForm {
 public:
@@ -49,9 +49,6 @@ struct BSExtraData {
     float fCharge;
 };
 
-struct BaseExtraList {
-    uint8_t pad0[0x18];
-};
 
 struct ExtraDataList;
 
@@ -121,11 +118,6 @@ void TESObjectREFR::SetCurrentCharge(float afVal) {
 namespace f4m_14047e610 {
 class TESObjectLIGH;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    float GetRadius() const;
-};
 
 // src: RTTI
 class TESForm {
@@ -164,11 +156,6 @@ public:
     TESObjectLIGH* light;
 };
 
-// src: PC_PDB_2019
-struct LOADED_REF_DATA {
-    uint8_t unk00[0x1c];
-    float fRadius;   // cached radius; negative until computed
-};
 
 // src: PC_PDB_2019
 struct OBJ_REFR {
@@ -210,8 +197,8 @@ public:
 // src: PC_PDB_2019 0x14047e610
 float TESObjectREFR::GetRadius() const
 {
-    if (pLoadedData && pLoadedData->fRadius >= 0.0f) {
-        return pLoadedData->fRadius;
+    if (pLoadedData && pLoadedData->fCachedRadius >= 0.0f) {
+        return pLoadedData->fCachedRadius;
     }
     float radius = 0.0f;
     if (IsMarker() && HasRadiusOverride()) {
@@ -244,7 +231,7 @@ float TESObjectREFR::GetRadius() const
     }
     }
     if (pLoadedData) {
-        pLoadedData->fRadius = radius;
+        pLoadedData->fCachedRadius = radius;
     }
     return radius;
 }
@@ -298,10 +285,6 @@ struct __declspec(align(16)) OBJ_REFR
     TESForm* pObjectReference;
 };
 
-struct ExtraDataList
-{
-    float GetLightEndDistanceCap() const;
-};
 
 // src: PDB 1.10.155
 struct TESObjectREFR

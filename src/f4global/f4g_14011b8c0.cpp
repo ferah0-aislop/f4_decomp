@@ -22,6 +22,7 @@
 #include "AIProcess.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
+#include "TESFullName.h"
 
 inline void* operator new(size_t auiSize)
 {
@@ -1025,10 +1026,7 @@ extern AllFormsMap* DAT_1458d36c8;
 // Game classes
 // ---------------------------------------------------------------------------
 // PC_PDB_2019 field layout. Our nested stand-ins describe only the stored data.
-struct TESFullName : BaseFormComponent
-{
-    struct BGSLocalizedString { BSFixedString StringData; } strFullName;
-};
+
 
 class TESObjectCELL : public TESForm, public TESFullName
 {

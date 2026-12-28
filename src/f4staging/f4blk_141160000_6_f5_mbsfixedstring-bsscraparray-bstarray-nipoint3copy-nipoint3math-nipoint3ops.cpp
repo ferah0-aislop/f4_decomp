@@ -17,6 +17,7 @@
 #include "BSFixedString.h"
 #include "AITimer.h"
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1411665f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -349,11 +350,6 @@ public:
 	TBO_InstanceData* pInstanceData;
 };
 
-class BGSEquipIndex
-{
-public:
-	uint32_t uiIndex;
-};
 
 static const float fCHARGE_ATTACK_MIN_DISTANCE = 192.0f;
 static const float fPOWER_ATTACK_TIME = 1.5f;

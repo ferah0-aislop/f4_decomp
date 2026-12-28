@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "TESObject.h"
 
 // @f4 0x14032f090
 namespace f4m_14032f090 {
@@ -79,10 +80,6 @@ struct BGSModelMaterialSwap
     char pad08[0x38];
 };
 
-struct TESObject
-{
-    char pad00[0x20];
-};
 
 struct TESRaceForm
 {

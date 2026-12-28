@@ -7,6 +7,8 @@
 #include "BSSimpleList.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "TESFullName.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140102f80
 namespace f4m_140102f80 {
@@ -42,23 +44,7 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
 
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-
-    void GetWorldXandY(float& afX, float& afY) const;
-};
 
 struct GridCell
 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1412b5160
 namespace f4m_1412b5160 {
@@ -361,21 +362,6 @@ class BSString : public BSStringT<char, -1, DynamicMemoryManagementPol> {
 
 class TESForm;
 
-// The part of a form that has a name.  src: PC_PDB_2019 (class name); the earlier virtual functions are not named here
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    // src: modding community (CommonLibF4 TESFullName::GetFullName)
-    virtual const char* GetFullName() const;
-    void* pad08;
-};
 
 // The part of a form that has a description.  src: PC_PDB_2019 (class name)
 class TESDescription {

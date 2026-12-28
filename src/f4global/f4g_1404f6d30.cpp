@@ -13,6 +13,8 @@
 #define HK_MASKTOCMP_F DAT_142c9a2c0
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
+#include "TESObject.h"
+#include "TESObjectCELL.h"
 
 // Stand-ins for types the shared headers do not carry yet (layouts from PC_PDB_2019, Havok 2014.1 and the code).
 
@@ -121,15 +123,7 @@ public:
     bool bPickFailed;                               // 0xde
 };
 
-class TESObjectCELL : public TESObjectREFR
-{
-public:
-    NiAVObject* Pick(bhkPickData& apickData);
-};
 
-class TESObject : public TESForm
-{
-};
 
 class Script : public TESForm
 {

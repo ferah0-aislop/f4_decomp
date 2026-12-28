@@ -4,6 +4,9 @@
 #include <math.h>
 #include "Setting.h"
 #include "TESForm.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1410afa50
 namespace f4m_1410afa50 {
@@ -93,29 +96,8 @@ public:
 };
 
 
-class TESObject : public TESForm
-{
-};
 
-class TESBoundObject : public TESObject
-{
-public:
-    uint64_t uiUnknown20;  // 0x20 BoundData, layout not needed here
-    uint64_t uiUnknown28;  // 0x28 BoundData, layout not needed here
-    uint64_t uiUnknown30;  // 0x30 ObjectTemplate, layout not needed here
-    uint64_t uiUnknown38;  // 0x38 ObjectTemplate, layout not needed here
-    uint64_t uiUnknown40;  // 0x40 ObjectTemplate, layout not needed here
-    uint64_t uiUnknown48;  // 0x48 ObjectTemplate, layout not needed here
-    uint64_t uiUnknown50;  // 0x50 PreviewTransform, layout not needed here
-    uint64_t uiUnknown58;  // 0x58 PreviewTransform, layout not needed here
-    uint64_t uiUnknown60;  // 0x60 SoundTagComponent, layout not needed here
-};
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;  // 0x08 a BSFixedString in the game; name is a guess
-};
 
 class TESModel : public BaseFormComponent
 {

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x141241030
 namespace f4m_141241030 {
@@ -21,10 +22,6 @@ enum ForEachResult {
 class Actor;
 class TESObjectWEAP;
 
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 class BGSObjectInstance {
 public:

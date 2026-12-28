@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x140e24460
 namespace f4m_140e24460 {
@@ -358,11 +359,6 @@ uint32_t FUN_140e24b80(CountCallback* self, CountArgs* args)
 
 // @f4 0x140e24da0
 namespace f4m_140e24da0 {
-// A list of extra data.  src: reasoned
-class ExtraDataList {
-public:
-    float GetHealthPerc() const;
-};
 
 // A stack entry that holds an extra data list.  src: reasoned
 struct StackEntry {

@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140a96590
 namespace f4m_140a96590 {
@@ -100,11 +101,6 @@ struct Unknown140a96590IndexArray {
 // BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8> >::BSTArray(const BSTArray&).  src: f4decomp_symbols.json
 Unknown140a96590IndexArray* FUN_140a9a000(Unknown140a96590IndexArray* array, const Unknown140a96590IndexArray& aCopy);
 
-// src: f4decomp_symbols.json
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& other) const;
-};
 
 // A BSTSmartPointer<ExtraDataList>.
 class Unknown140a96590ExtraPtr {

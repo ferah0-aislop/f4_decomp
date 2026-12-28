@@ -6,13 +6,13 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140f53c40
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_140f53c40 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESObjectCELL : public TESForm {};
 class PackageLocation {
 public:
     PackageLocation();

@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESBoundObject.h"
 
 // @f4 0x1409d4090
 namespace f4m_1409d4090 {
@@ -489,10 +490,6 @@ namespace f4m_1409d4e60 {
 // src: PC_PDB_2019 0x1409d4e60
 // Original source file: Game/AI/PowerArmor.cpp
 
-struct TESBoundObject {
-    unsigned char pad[0x1a];
-    unsigned char formType;
-};
 
 struct Item {
     TESBoundObject* pobj;
@@ -535,7 +532,7 @@ int FUN_1409d4e60(PowerArmorClosure* self, Item* arItem)
     if (!pobj)
         return true;
 
-    if (pobj->formType == 0x1d) {
+    if (pobj->cFormType == 0x1d) {
         void** nodeSlot = (void**)self->field0;
         if (!*nodeSlot)
             return true;

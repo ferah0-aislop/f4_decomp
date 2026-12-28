@@ -12,6 +12,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "TESFullName.h"
 
 // @f4 0x1410561c0
 namespace f4m_1410561c0 {
@@ -647,11 +648,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class BGSMenuDisplayObject : public BaseFormComponent
 {

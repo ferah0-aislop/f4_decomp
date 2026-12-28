@@ -6,6 +6,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 class BGSKeyword;
 class HandleManager;
@@ -427,11 +428,6 @@ namespace Workshop
     bool IsPowered(TESObjectREFR& arRef);
 }
 
-class TESObjectCELL
-{
-public:
-    float GetNorthRotation();
-};
 
 // The game keeps the player in a smart pointer; the object itself is reached through it.
 template <class T>

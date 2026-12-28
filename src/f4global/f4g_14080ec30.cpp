@@ -24,6 +24,7 @@
 #endif
 #include <DirectXMath.h>
 #include <xmmintrin.h>
+#include "TESObjectCELL.h"
 
 // A row of a matrix.
 // src: PDB 1.10.155 (NiPoint4, its members, constructor, Set and operator=)
@@ -184,12 +185,6 @@ public:
     const hkVector4f& GetGravity() const;
 };
 
-// src: PDB 1.10.155 (TESObjectCELL::GetbhkWorld)
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetbhkWorld() const;
-};
 
 // src: PDB 1.10.155 (bhkCharacterController::GetSupportBody)
 class bhkCharacterController
@@ -395,7 +390,7 @@ void BGSSynchronizedAnimationInstance::CalcDesiredWorldSpacePosition()
                     bhkCharacterController* pController = pActor->GetCharController();
                     if (pLeadController && pController && !pLeadController->GetSupportBody() && !pController->GetSupportBody())
                     {
-                        const hkVector4f& gravity = spleadRef->pParentCell->GetbhkWorld()->GetGravity();
+                        const hkVector4f& gravity = spleadRef->pParentCell->GetHavokWorld()->GetGravity();
                         fZDelta += gravity.getComponent(2).getReal() * DAT_14374bb64 * 0.5f * DAT_145b5b6c0.QDeltaSeconds() * DAT_145b5b6c0.QDeltaSeconds();
                     }
                 }

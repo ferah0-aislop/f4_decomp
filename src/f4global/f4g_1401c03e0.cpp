@@ -8,6 +8,8 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x1401c03e0 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -142,17 +144,7 @@ class NiAVObject;
 enum ITEM_REMOVE_REASON;
 enum RESET_3D_FLAGS;
 
-// src: PDB 1.10.155 (base; the size, 0x20)
-class TESObject : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    unsigned char pad_020[0x48];
-};
 
 // src: PDB 1.10.155 (bases, virtual slots 74 to 140 with their parameters (overload pairs in descending slot order),
 // GetObjectReference, the member it reads; the size, 0x110)

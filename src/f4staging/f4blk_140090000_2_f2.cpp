@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BaseExtraList.h"
 
 // @f4 0x140092240
 namespace f4m_140092240 {
@@ -93,13 +94,6 @@ public:
     float fVolumetricIntensity;
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;
-    void* pTail;
-    uint8_t* pFlags;
-};
 
 class ExtraDataList
 {
@@ -406,13 +400,6 @@ public:
     float fVolumetricIntensity;
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;
-    void* pTail;
-    uint8_t* pFlags;
-};
 
 class ExtraDataList
 {

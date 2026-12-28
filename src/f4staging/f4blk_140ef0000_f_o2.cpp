@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <type_traits>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140eff6c0
 namespace f4m_140eff6c0 {
@@ -271,10 +272,6 @@ struct BSTSmartPointer
     T* ptr;
 };
 
-struct BGSEquipIndex
-{
-    uint32_t index;
-};
 
 struct PlayerCharacterVTable;
 
@@ -566,7 +563,6 @@ class BGSProjectile;
 class TESAmmo;
 class TESFile;
 class Actor;
-class BGSEquipIndex;
 template <class T> class BGSObjectInstanceT;
 
 // src: PC_PDB_2019 0x140effe20
@@ -665,10 +661,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140dffd00
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
+
 
 class Actor : public TESObjectREFR {
 public:

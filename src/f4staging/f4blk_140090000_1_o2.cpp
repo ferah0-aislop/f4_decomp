@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140090000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ExtraDataList.h"
 
 
 // @f4 0x140091060
@@ -130,12 +131,7 @@ void FUN_1400917c0(ExtraDataList* list, void* target)
 // @f4 0x140091920
 namespace f4m_140091920 {
 class BSExtraData;
-class ExtraDataList;
 uint8_t FUN_140091920(uint8_t *self,int *a2);
-class ExtraDataList {
-public:
-    BSExtraData * GetExtraData(unsigned char) const;
-};
 
 uint8_t FUN_140091920(uint8_t *self,int *a2)
 {

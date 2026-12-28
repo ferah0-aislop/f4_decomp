@@ -3,6 +3,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140c13930
 namespace f4m_140c13930 {
@@ -55,17 +61,8 @@ public:
 };
 
 
-class BGSLocalizedString {
-    const char* pData;
-};
 
-class TESFullName : public BaseFormComponent {
-    BGSLocalizedString cFullName;
-};
 
-class TESObject : public TESForm
-{
-};
 
 class BGSTransform;
 class BGSKeyword;
@@ -84,34 +81,8 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;  // +08 guess
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
-class TESBoundObject : public TESObject
-{
-public:
-    struct BOUND_DATA
-    {
-        short sMinX;  // guess
-        short sMinY;  // guess
-        short sMinZ;  // guess
-        short sMaxX;  // guess
-        short sMaxY;  // guess
-        short sMaxZ;  // guess
-    };
-
-    BOUND_DATA BoundData;                       // +20
-    BGSMod::Template::Items ObjectTemplate;     // +30
-    BGSPreviewTransform PreviewTransform;       // +50
-    BGSSoundTagComponent SoundTagComponent;     // +60
-};
 
 class IKeywordFormBase
 {

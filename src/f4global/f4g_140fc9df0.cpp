@@ -16,6 +16,9 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -37,7 +40,6 @@ class BSFixedString;
 class BSMagicShaderParticles;
 class BSSoundHandle;
 class EffectSetting;
-class ExtraDataList;
 class MagicItem;
 class NiAVObject;
 class NiLight;
@@ -87,7 +89,6 @@ namespace ActorValueEvents
 class ShadowSceneNode;
 class TBO_InstanceData;
 class TESAmmo;
-class TESBoundObject;
 class TESCell;
 class TESFaction;
 class TESForm;
@@ -114,12 +115,6 @@ namespace BGSBodyPartDefs
     {
     };
 }
-// src: PDB 1.10.155 (class, member)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 struct LOADED_REF_DATA;
 class BGSInventoryList;
 
@@ -145,12 +140,6 @@ struct BSIntrusiveRefCounted
     unsigned int uiRefCount;
 };
 
-// src: PDB 1.10.155 (class, base; the size, 0x28)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    uint8_t unknown004[0x24];
-};
 
 // src: PDB 1.10.155 (class, base at its offset, virtual destructor; the size, 0x10)
 class TBO_InstanceData : public BSIntrusiveRefCounted
@@ -658,12 +647,6 @@ public:
     uint8_t unknown490[0xe10 - 0x490];
 };
 
-// src: PDB 1.10.155 (class, base, member)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (struct, members)
 struct BGSProjectileData

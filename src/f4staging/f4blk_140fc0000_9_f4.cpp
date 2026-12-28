@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fc91f0
 namespace f4m_140fc91f0 {
@@ -192,11 +193,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;  // guess
-};
 
 class Projectile : public TESObjectREFR
 {

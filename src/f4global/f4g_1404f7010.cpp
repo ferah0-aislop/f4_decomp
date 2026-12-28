@@ -6,6 +6,7 @@
 #include "NiPoint4.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "TESObject.h"
 
 class NiMatrix3
 {
@@ -73,9 +74,6 @@ public:
 #include "BSPointerHandle.h"
 
 class TESForm;
-class TESObject : public TESForm
-{
-};
 
 class Actor : public TESObjectREFR
 {

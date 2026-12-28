@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1411c0d30
 namespace f4m_1411c0d30 {
@@ -211,12 +212,6 @@ public:
     unsigned int bInSyncAnim : 1;
 };
 
-// src: PC_PDB_2019 BGSEquipIndex  (game/bgsequipindex.h)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // The equip index an attack from cover is started with.  Its address is not in the shared symbol
 // map, so it keeps its placeholder name.

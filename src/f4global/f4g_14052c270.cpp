@@ -12,6 +12,8 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "NiPointer.h"
+#include "BaseExtraList.h"
+#include "ExtraDataList.h"
 
 class NiAVObject;
 class TESActorBase;
@@ -41,22 +43,7 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: reasoned (BaseExtraList layout)
-struct BaseExtraList
-{
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    void* pPresence;
-};
 
-// src: reasoned (ExtraDataList layout)
-class ExtraDataList
-{
-public:
-    uint64_t uiRefCount;
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-};
 
 // src: reasoned (ExtraLeveledCreature, extra data type 0x2D)
 struct ExtraLeveledCreature : BSExtraData

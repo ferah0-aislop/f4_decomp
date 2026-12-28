@@ -2,6 +2,7 @@
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 struct MemoryContext {
@@ -127,12 +128,8 @@ struct EquipData {
             DeleteThis();
     }
 };
-class BGSEquipIndex {
-  public:
-    unsigned index;
-};
 struct BGSEquipIndexDefault : BGSEquipIndex {
-    BGSEquipIndexDefault() { index = ~0u; }
+    BGSEquipIndexDefault() { uiIndex = ~0u; }
 };
 class EquippedWeapon {
   public:

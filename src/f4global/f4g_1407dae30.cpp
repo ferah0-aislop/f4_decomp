@@ -2,6 +2,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 template <int I, int J> class BSUntypedPointerHandle {
 public:
@@ -59,7 +60,6 @@ public:
 };
 
 class TESWaterForm;
-class TESObjectCELL;
 struct LOADED_REF_DATA {
   char bounds[0x10];
   TESWaterForm *pCurrentWaterType;
@@ -153,10 +153,6 @@ class bhkWorld {
 public:
   char state[0x60];
   hknpBSWorld *world;
-};
-class TESObjectCELL {
-public:
-  bhkWorld *GetHavokWorld();
 };
 class hknpCharacterContext {};
 extern int FUN_1416a60d0(const hknpCharacterContext *);

@@ -8,6 +8,7 @@
 #include "BSExtraData.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
+#include "BaseExtraList.h"
 
 class BSGeometry;
 class BGSConstructibleObject;
@@ -49,11 +50,6 @@ public:
 }
 }
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char acType) const;
-    uint64_t pad00[3];
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted, public BaseExtraList {
 public:

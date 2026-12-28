@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140207eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,7 +20,6 @@ namespace f4m_140207eb0 {
 class ActorValueInfo;
 class BGSKeyword;
 class BSExtraData;
-class BaseExtraList;
 class NiAVObject;
 class TESObjectCELL;
 class hknpBSWorld;
@@ -42,10 +42,6 @@ struct ReadGuard {
     if (lock)
       FUN_141b10bf0(lock);
   }
-};
-class BaseExtraList {
-public:
-  void *entries[3];
 };
 class ExtraDataList {
 public:

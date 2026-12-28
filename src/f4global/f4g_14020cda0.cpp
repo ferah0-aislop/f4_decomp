@@ -12,6 +12,7 @@
 #include "Workshop_PlacementItemData.h"
 #include "Workshop_WorkshopMenuNode.h"
 #include <intrin.h>
+#include "BaseExtraList.h"
 
 class Actor;
 class ActorValueInfo;
@@ -171,12 +172,6 @@ struct BoundObjectMethods {
     const char *(*GetName)(TESBoundObject *);
 };
 
-class BaseExtraList {
-  public:
-    void *pHead;
-    void *pTail;
-    void *pFlags;
-};
 extern void FUN_141b10930(BSReadWriteLock *self);
 extern void FUN_141b10bf0(BSReadWriteLock *self);
 extern BSExtraData *FUN_140080680(BaseExtraList const *self, unsigned char acType);

@@ -12,21 +12,10 @@
 #include "PowerUtils_GridConnection.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "BaseExtraList.h"
+#include "ExtraDataList.h"
 extern void* DAT_1458df790;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > DAT_1458dfdbc;
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-};
 void FUN_141b10930(BSReadWriteLock* apLock);
 void FUN_141b10bf0(BSReadWriteLock* apLock);
 struct ExtraDataReadLock

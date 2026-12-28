@@ -11,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "BaseExtraList.h"
 
 // src: PDB 1.10.155 for every type, member and local name below unless tagged otherwise
 
@@ -217,15 +218,6 @@ public:
     unsigned char pad_0018[0x150];
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* AddExtra(BSExtraData* apExtra);
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 class BSIntrusiveRefCounted
 {

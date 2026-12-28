@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140f49510
 namespace f4m_140f49510 {
@@ -740,10 +741,6 @@ public:
   }
 };
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
-class BGSEquipIndex {
-public:
-  unsigned index;
-};
 
 class TESAmmo { public: static bool GetReloadsWithAmmoRef(const TESAmmo*) throw(); };
 class TESObjectWEAP : public TESForm {

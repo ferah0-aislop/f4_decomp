@@ -15,13 +15,13 @@
 #include "NiRefObject.h"
 #include "OBJ_REFR.h"
 #include "TESForm.h"
+#include "ExtraDataList.h"
 
 // Private stand-ins for types without complete shared headers (layouts from the PDB facts; unproven where noted).
 
 class Actor;
 class BGSKeyword;
 class BGSListForm;
-class ExtraDataList;
 struct ObjectstoAcquire;
 class PackageLocation;
 class PatrolActorPackageData;
@@ -185,12 +185,6 @@ public:
     static BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetInitialReferenceForSetup(Actor* apActor, TESPackage* apPackage);
 };
 
-// src: PDB 1.10.155 (the extra data list and its container reference)
-class ExtraDataList
-{
-public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetContainerReferenceHandle() const;
-};
 
 // src: PDB 1.10.155 (the form list and its indexed item)
 class BGSListForm : public TESForm

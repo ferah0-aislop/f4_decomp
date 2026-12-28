@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <math.h>
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x14048a400
 namespace f4m_14048a400 {
@@ -297,9 +298,6 @@ class TESForm : public BaseFormComponent {
     uint8_t cFormType;
 };
 
-class BGSLocalizedString {
-    const char* pData;
-};
 
 class TESFullName : public BaseFormComponent {
     BGSLocalizedString cFullName;

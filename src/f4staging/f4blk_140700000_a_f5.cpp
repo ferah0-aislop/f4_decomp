@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14070a300
 namespace f4m_14070a300 {
@@ -84,7 +85,6 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 
-class TESBoundObject {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceData[0xb8 - 0x30];

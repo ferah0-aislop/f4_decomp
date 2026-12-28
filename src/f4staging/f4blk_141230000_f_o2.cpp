@@ -9,6 +9,9 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESObject.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14123f090
 namespace f4m_14123f090 {
@@ -783,11 +786,6 @@ public:
     TESRace* pRace;                           // +0x418
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;  // meaning unknown
-};
 
 class TESDescription : public BaseFormComponent
 {
@@ -878,24 +876,7 @@ public:
     RACE_DATA Data;                      // +0x180
 };
 
-class TESObject : public TESForm
-{
-};
 
-// BoundData, ObjectTemplate, PreviewTransform and SoundTagComponent in the pdb; not used here.
-class TESBoundObject : public TESObject
-{
-public:
-    uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
-    uint64_t uiUnknown30;  // meaning unknown
-    uint64_t uiUnknown38;  // meaning unknown
-    uint64_t uiUnknown40;  // meaning unknown
-    uint64_t uiUnknown48;  // meaning unknown
-    uint64_t uiUnknown50;  // meaning unknown
-    uint64_t uiUnknown58;  // meaning unknown
-    uint64_t uiUnknown60;  // meaning unknown
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {

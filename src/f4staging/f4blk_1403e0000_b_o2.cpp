@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "TESForm.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x1403eb0c0
 namespace f4m_1403eb0c0 {
@@ -699,12 +700,6 @@ namespace f4m_1403ebd10 {
 extern void* DAT_145a73360;
 extern __declspec(thread) uint32_t DAT_146a8c8bc;
 
-struct LOADED_REF_DATA {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-    float unk18;
-};
 
 struct OBJ_REFR {
     uint64_t unk00;
@@ -738,8 +733,8 @@ void TESObjectREFR::InitializeData() {
     data.unk20 = saved;
     usRefScale = 100;
     if (pLoadedData) {
-        pLoadedData->unk10 = 0;
-        pLoadedData->unk18 = -3.4028234663852886e+38f;
+        pLoadedData->pCurrentWaterType = 0;
+        pLoadedData->fRelevantWaterHeight = -3.4028234663852886e+38f;
     }
     if (!DAT_145a73360 || ((static_cast<uint8_t>(DAT_146a8c8bc >> 2) & 1) == 0)) {
         FreeLoadedData();

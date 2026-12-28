@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140480070
 namespace f4m_140480070 {
@@ -391,9 +392,6 @@ enum ENUM_FORM_ID
 };
 
 
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (TESContainer, reduced)
 class TESContainer

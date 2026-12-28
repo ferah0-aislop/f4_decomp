@@ -31,6 +31,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "TESObjectCELL.h"
 template <class T>
 class BSTArrayConstIterator
 {
@@ -251,7 +252,6 @@ struct BSAnimationGraphEvent;
 class BSExtraData;
 class ExtraDataList;
 struct LOADED_REF_DATA;
-class TESObjectCELL;
 namespace BGSInventoryListEvent { struct Event; }
 
 class NiAVObject;
@@ -521,7 +521,6 @@ class NiAVObject;
 class NiCamera;
 class BSFadeNode;
 class PlayerCharacter;
-class TESObjectCELL;
 class hknpShape;
 class hknpBSWorld;
 class hknpWorld;
@@ -1323,11 +1322,6 @@ class ExtraDataList
 public:
   BSSimpleList<ObjectRefHandle>* GetAttachRefChildren() const;
   void SetBendableSplineInfo(const float* apThickness, const float* apSlack, const NiPoint3* apHalfExtents, const bool* apWindDetached);
-};
-class TESObjectCELL
-{
-public:
-  bhkWorld* GetHavokWorld();
 };
 class TaskQueueInterface
 {

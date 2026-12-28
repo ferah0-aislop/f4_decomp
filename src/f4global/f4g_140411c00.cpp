@@ -15,6 +15,8 @@
 #include "OBJ_REFR.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -100,15 +102,6 @@ enum WEAPON_TYPE
     WEAPON_BOW = 7
 };
 
-// src: PDB 1.10.155 (class, the member, the statics, the size, 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;  // 00
-
-    static const BGSEquipIndex DEFAULT;
-    static const BGSEquipIndex INVALID;
-};
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
@@ -227,12 +220,6 @@ public:
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;  // 08
 };
 
-// src: PDB 1.10.155 (base, the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    unsigned char unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (class, the nested class Stack and its members, the members, the size, 0x10)
 // src: PDB 1.10.155 (enum BSContainer::ForEachResult)

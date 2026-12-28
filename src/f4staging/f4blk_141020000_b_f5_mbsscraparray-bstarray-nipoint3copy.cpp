@@ -18,6 +18,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <math.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x14102b7f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -226,10 +227,6 @@ public:
     CombatFlagsT<unsigned int> Flags;
 };
 
-struct BGSEquipIndex {
-    BGSEquipIndex() {}
-    uint32_t index;
-};
 
 BGSEquipIndex* FUN_140dfff60(const Actor* actor, BGSEquipIndex* out);
 bool FUN_140e044d0(const Actor* actor, BGSEquipIndex equipIndex, NiPoint3* out);

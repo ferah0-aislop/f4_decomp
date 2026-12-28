@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "Setting.h"
+#include "ExtraDataList.h"
 
 // src: PC_PDB_2019 0x14064da60 (function name, parameters and locals; the Sky layout)
 
@@ -137,11 +138,6 @@ public:
     ImageSpaceBaseData Data;  // 20
 };
 
-class ExtraDataList
-{
-public:
-    TESImageSpace* GetRoomImageSpace() const;
-};
 
 class TESObjectCELL : public TESForm
 {

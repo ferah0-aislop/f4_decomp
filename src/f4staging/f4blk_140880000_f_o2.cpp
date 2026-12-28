@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x14088f360
 namespace f4m_14088f360 {
@@ -274,12 +275,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 (ATTACK_STATE_ENUM; the bow states assumed)
 enum ATTACK_STATE_ENUM
@@ -533,11 +528,6 @@ struct CombatBehaviorThread
 
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;   // the thread's current behavior-tree run
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 (ActionInput::Data)
 class ActionInput

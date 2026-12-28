@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 // AIProcess::PickPackageIdles (AIProcess_High.obj)  // src: PC_PDB_2019 0x140e4b420
 // Picks the idle the running package plays.  A package of idle type that the actor still has to
@@ -19,7 +20,6 @@
 // special idle procedure.
 
 class BGSIdleCollection;
-class ExtraDataList;
 class TESPackage;
 class TESIdleForm;
 
@@ -68,12 +68,6 @@ public:
     TESIdleForm* pBeginIdle;   // 0x78: OnBegin.pIdle
 };
 
-// src: PDB 1.10.155 (ExtraDataList; only the package lookup this step calls)
-class ExtraDataList
-{
-public:
-    TESPackage* GetPackageExtra() const;   // 0x14008b6a0
-};
 
 // src: PDB 1.10.155 (BSRandom)
 namespace BSRandom

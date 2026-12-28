@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140da5e20
 namespace f4m_140da5e20 {
@@ -20,9 +21,6 @@ struct Actor;
 struct NiAVObject;
 struct AIProcess;
 
-struct BGSEquipIndex {
-    unsigned int uiIndex;      // src: PDB 1.10.155
-};
 
 struct HitData {
     char pad0[0xc4];

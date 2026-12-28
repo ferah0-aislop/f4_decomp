@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140e12040
 namespace f4m_140e12040 {
@@ -731,7 +734,6 @@ void Object_140e12740::FUN_140e12740(Pair_140e12740* pair, void* value)
 // @f4 0x140e12790
 namespace f4m_140e12790 {
 class ActorValueInfo;
-class ExtraDataList;
 class BGSEquipSlot;
 class BGSInventoryItem;
 class EnchantmentItem;
@@ -752,11 +754,6 @@ public:
 };
 class EnchantmentItem : public MagicItem {};
 
-class ExtraDataList {
-public:
-  float GetCurrentCharge() const throw();
-  bool HasExtra(unsigned char) const throw();
-};
 
 class TBO_InstanceData {
 public:
@@ -776,10 +773,6 @@ public:
   }
 };
 
-class BGSEquipIndex {
-public:
-  unsigned index;
-};
 
 class BGSEquipType {
 public:
@@ -952,7 +945,6 @@ struct ActorVTable {
 struct MagicCaster {};
 struct MagicItem {};
 struct SpellItem : MagicItem {};
-struct TESBoundObject : TESForm {};
 struct ExtraAliasInstanceArray {};
 struct EnchantmentArray {};
 

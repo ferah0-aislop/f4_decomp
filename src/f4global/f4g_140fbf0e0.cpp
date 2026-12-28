@@ -11,6 +11,7 @@
 #include "IKeywordFormBase.h"
 #include "TESForm.h"
 #include <xmmintrin.h>
+#include "BGSEquipIndex.h"
 
 // src: PC_PDB_2019 class NiPoint3A (gamebryo/corelibs/nimain/nipoint3.h:191, 16 bytes). The aligned point: the game
 // subtracts a NiPoint3A temporary through an aligned subps memory operand, so the class is 16-byte aligned. The
@@ -192,11 +193,6 @@ namespace TESHavokUtilities
     const unsigned int GetNonSelfDamagingThrownObjectSource(bhkNPCollisionObject*);
 }
 
-// src: PC_PDB_2019 0x1401c12c0
-class BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 enum STAGGER_MAGNITUDE : int;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

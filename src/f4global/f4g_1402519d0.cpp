@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "ActorValue.h"
 #include "TESObjectREFR.h"
+#include "TESBoundObject.h"
 
 struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {
 };
@@ -35,7 +36,6 @@ class NiCamera;
 class BGSDefaultObject;
 class ActorValueInfo;
 
-class TESBoundObject : public TESForm {};
 
 class hknpThreadSafetyCheck {
 public:

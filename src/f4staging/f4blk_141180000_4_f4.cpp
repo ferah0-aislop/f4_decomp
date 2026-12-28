@@ -10,18 +10,13 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1411846b0
 namespace f4m_1411846b0 {
 class HandleManager;
 class TESObjectCELL;
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 class CombatController;
 

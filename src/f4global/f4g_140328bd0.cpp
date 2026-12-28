@@ -1,11 +1,11 @@
 #include "TESForm.h"
+#include "TESObject.h"
 
 class TESCondition {
 public:
     bool IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const;
 };
 
-class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class TESBoundAnimObject : public TESBoundObject {};
 

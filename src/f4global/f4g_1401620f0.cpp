@@ -10,6 +10,9 @@
 #include <intrin.h>
 #include <new>
 #include "BSHandleRefObject.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESObject.h"
 
 class Actor;
 class BGSSoundDescriptorForm;
@@ -354,7 +357,6 @@ public:
     static PlayerCharacter* GetSingleton();
 };
 
-class TESObject : public TESForm {};
 
 namespace BGSMod { namespace Template {
 class Items : public BaseFormComponent {
@@ -364,12 +366,7 @@ public:
 };
 }}
 
-class BGSPreviewTransform : public BaseFormComponent {
-public:
-    TESForm* pTransform;
-};
 
-class BGSSoundTagComponent : public BaseFormComponent {};
 
 class TESBoundObject : public TESObject {
 public:

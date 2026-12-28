@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b0f620
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -24,15 +26,7 @@ class TESObject
 {
 };
 
-class TESBoundObject : public TESObject
-{
-};
 
-class ExtraDataList
-{
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {

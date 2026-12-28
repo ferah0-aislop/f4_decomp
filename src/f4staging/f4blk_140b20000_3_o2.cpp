@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x140b230d0
 namespace f4m_140b230d0 {
@@ -174,13 +175,6 @@ public:
     }
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    virtual uint32_t GetFullNameLength() const;
-    virtual const char* GetFullName() const throw(); // Q14:
-
-    const char* nameData;
-};
 
 class BGSConstructibleObject : public TESForm {
 public:

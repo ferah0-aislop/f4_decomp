@@ -1,11 +1,8 @@
 #include "BaseFormComponent.h"
 #include "TESObjectREFR.h"
+#include "ExtraDataList.h"
 
 class NiAVObject;
-class ExtraDataList {
-public:
-  float GetObjectHealth();
-};
 class DestructibleObjectStage {
 public:
   unsigned char cModelDamageStage, cHealthPercentage, cFlags;

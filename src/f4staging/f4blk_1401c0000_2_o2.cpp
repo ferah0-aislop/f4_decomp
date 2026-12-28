@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "TESBoundObject.h"
 
 // @f4 0x1401c2420
 namespace f4m_1401c2420 {
@@ -33,12 +34,6 @@ public:
     NiLight* GenDynamic(TESObjectREFR* apRefr, NiAVObject* apNode, bool abA, bool abB, bool abC, NiPointer<BSLight>* apOut, float afFade, bool abD);
 };
 
-class TESBoundObject
-{
-public:
-    char pad00[0x1a];
-    uint8_t formType;               // 0x1a
-};
 
 struct BIPOBJECT
 {
@@ -248,7 +243,7 @@ void BipedAnim::AddAddonNodes(NiNode* apClonedFrom, NiNode* apNode, BIPED_OBJECT
             if (apBiped)
             {
                 TESBoundObject* parent = apBiped.pPtr->object[aeAttachmentType].pParent;
-                if (parent && parent->formType == 0x22)
+                if (parent && parent->cFormType == 0x22)
                     ((TESObjectLIGH*)parent)->GenDynamic(apRequester, (NiAVObject*)apNode, true, true, false, 0, 0.0f, false);
             }
         }

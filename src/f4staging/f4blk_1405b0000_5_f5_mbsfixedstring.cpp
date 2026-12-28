@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <math.h>
+#include "BGSLocalizedString.h"
 
 // @f4 0x1405b5dc0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -236,12 +237,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (class BGSLocalizedString, the size 8)
-class BGSLocalizedString
-{
-public:
-    unsigned char unknown000[0x8];
-};
 
 namespace BGSCharacterMorph
 {

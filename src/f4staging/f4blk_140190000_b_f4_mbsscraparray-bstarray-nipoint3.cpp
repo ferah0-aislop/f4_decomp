@@ -9,6 +9,10 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14019bb20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -54,15 +58,6 @@ namespace BGSMod { namespace Template {
 struct Item;
 class Items : public BaseFormComponent { BSTArray<Item*, BSTArrayHeapAllocator> ItemA; };
 }}
-class BGSPreviewTransform : public BaseFormComponent { class BGSTransform* pTransform; };
-class BGSSoundTagComponent : public BaseFormComponent {};
-class TESBoundObject : public TESForm {
-    struct { short BoundMin[3], BoundMax[3]; } BoundData;
-    BGSMod::Template::Items ObjectTemplate;
-    BGSPreviewTransform PreviewTransform;
-    BGSSoundTagComponent SoundTagComponent;
-};
-class TESFullName : public BaseFormComponent { BSFixedString strFullName; };
 class TESModel : public BaseFormComponent {
     BSFixedString cModel;
     void* pTexturesA;

@@ -24,6 +24,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140e9ac60
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -49,7 +50,6 @@ class BSAnimationGraphManager;
 class BSNavmeshInfo;
 class BSPathingCell;
 class DoorTeleportData;
-class ExtraDataList;
 class HandleManager;
 class IOManager;
 class Pathing;
@@ -692,11 +692,6 @@ public:
     bool bForceUpdateAll;
 };
 
-class ExtraDataList
-{
-public:
-    void RemoveTrespassPackage();
-};
 
 struct GlobalFlagsObject
 {

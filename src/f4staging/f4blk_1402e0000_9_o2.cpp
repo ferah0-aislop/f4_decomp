@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1402e9160
 namespace f4m_1402e9160 {
@@ -664,10 +665,6 @@ ConcreteFormFactory<BGSConstructibleObject, 143>::~ConcreteFormFactory()
 
 // @f4 0x1402e9d10
 namespace f4m_1402e9d10 {
-class TESBoundObject : public TESForm {
-public:
-  char boundObjectData[0x48];
-};
 class TESObjectMISC : public TESBoundObject {
 public:
   char miscComponents[0xf0];

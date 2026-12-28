@@ -6,12 +6,8 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 #include <float.h>
+#include "TESObjectCELL.h"
 
-class TESObjectCELL {
-public:
-    char cellHeader[0x40];
-    unsigned short sCellFlags;
-};
 class TESPackage {
 public:
     int GetEscortFollowDistance();

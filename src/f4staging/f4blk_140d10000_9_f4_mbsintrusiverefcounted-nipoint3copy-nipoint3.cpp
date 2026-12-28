@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiPoint3.h"
 #include "Actor.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140d19770
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -95,11 +96,6 @@ static inline BGSImpactDataSet* weaponImpact(const Weapon& weapon)
     return weapon.instanceData ? static_cast<WeaponInstanceData*>(weapon.instanceData)->impactDataSet
                                : static_cast<TESObjectWEAP*>(weapon.object)->impactDataSet;
 }
-class BGSEquipIndex
-{
-  public:
-    unsigned index;
-};
 // The shared Actor layout lacks these methods. Each returns an object through the second argument.
 class ImpactActor : public Actor
 {

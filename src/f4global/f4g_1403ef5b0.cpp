@@ -1,6 +1,6 @@
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
-class TESBoundObject : public TESForm {};
 class TESObjectREFR;
 class NiAVObject;
 class BGSLoadGameBuffer {

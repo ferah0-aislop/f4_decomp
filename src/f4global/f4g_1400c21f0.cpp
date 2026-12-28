@@ -4,6 +4,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 class NiTimeController;
 class NiExtraDataContainer;
 #include <math.h>
@@ -166,12 +168,6 @@ public:
 class TESModel : public BaseFormComponent {
 public:
   virtual const char *GetModel() const;
-};
-class TESBoundObject : public TESForm {
-  char boundObjectData[0x68 - sizeof(TESForm)];
-};
-class TESFullName : public BaseFormComponent {
-  void *fullName;
 };
 class BGSProjectile : public TESBoundObject,
                       public TESFullName,

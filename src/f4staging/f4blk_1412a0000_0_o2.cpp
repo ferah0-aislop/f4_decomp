@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x1412a05c0
 namespace f4m_1412a05c0 {
@@ -164,12 +165,6 @@ public:
 class BSISoundCategory {
 public:
     virtual ~BSISoundCategory();
-};
-// A form's name.  src: PC_PDB_2019 (class name); layout src: reasoned (0x10 bytes)
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    const char* fullName;
 };
 // A sound category form.  src: PC_PDB_2019 (class name); bases src: reasoned (the category at +30)
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory {

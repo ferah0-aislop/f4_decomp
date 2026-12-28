@@ -2,6 +2,8 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 class ActorValueInfo;
 class TESObjectBOOK;
@@ -27,20 +29,7 @@ public:
 
 __declspec(noalias) int FormatBSString(BSString* apString, const char* apFormat, ...);
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
 
-    void* sFullName;
-};
-
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unk020[0x68 - 0x20];
-};
 
 class SpellItem : public TESBoundObject, public TESFullName
 {

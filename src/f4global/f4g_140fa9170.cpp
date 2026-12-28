@@ -4,6 +4,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "TESObjectCELL.h"
 extern "C" __declspec(align(16)) const int DAT_142d53de0[16 * 4];
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
@@ -101,11 +102,6 @@ public:
     bool PickObject(bhkPickData& arPickData);
 };
 
-class TESObjectCELL {
-public:
-    bool GetWaterHeight(const NiPoint3& arPos, float& arHeight, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* aphOutWaterRef);
-    bhkWorld* GetHavokWorld();
-};
 
 class Actor : public TESObjectREFR {
 public:

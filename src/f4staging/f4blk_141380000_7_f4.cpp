@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1413870f0
 namespace f4m_1413870f0 {
@@ -556,20 +557,6 @@ bool FUN_141387600(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Act
 // @f4 0x1413876a0
 namespace f4m_1413876a0 {
 
-// src: PC_PDB_2019 (TESFullName)
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void Slot38();
-    virtual const char* GetFullName() const;
-};
 
 // src: PC_PDB_2019 (SpellItem)
 class SpellItem

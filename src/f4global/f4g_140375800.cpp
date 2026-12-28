@@ -1,6 +1,8 @@
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
+#include "ExtraDataList.h"
+#include "TESObjectCELL.h"
 
 class NiAVObject;
 // Set3D is the virtual call at slot 136, after the form and reference methods.
@@ -13,15 +15,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 // GetHandle receives the reference first and returns its caller-supplied handle buffer.
 extern RefHandle *FUN_140411410(TESObjectREFR *, RefHandle *);
 
-class TESObjectCELL : public TESForm {
-  public:
-    void GetDataXandY(int &, int &) const;
-    void RemoveReference(TESObjectREFR *);
-};
-class ExtraDataList {
-  public:
-    void RemoveLargeRefOwnerCell(TESObjectCELL *);
-};
 class IOTask;
 class IOManager {
   public:

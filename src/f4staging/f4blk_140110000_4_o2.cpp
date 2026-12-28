@@ -10,6 +10,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x140114ad0
 namespace f4m_140114ad0 {
@@ -125,14 +127,7 @@ template <class T>
 struct BSTSet : BSTHashMapTraits<T>, BSTScatterTableBase<T> {};
 
 
-class BGSLocalizedString { public: const char* pData; };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString cFullName;
-};
 
 class TESObjectREFR;
 

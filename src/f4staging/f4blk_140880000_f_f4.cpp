@@ -11,6 +11,12 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14088f6e0
 namespace f4m_14088f6e0 {
@@ -18,10 +24,6 @@ class HandleManager;
 
 
 
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;  // guess
-};
 
 class Actor : public TESForm, public BSHandleRefObject
 {
@@ -269,9 +271,6 @@ extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
-class TESObject : public TESForm
-{
-};
 
 class BGSTransform;
 class BGSMaterialSwap;
@@ -292,40 +291,9 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;  // +08 guess
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
-class TESBoundObject : public TESObject
-{
-public:
-    struct BOUND_DATA
-    {
-        short sMinX;  // guess
-        short sMinY;  // guess
-        short sMinZ;  // guess
-        short sMaxX;  // guess
-        short sMaxY;  // guess
-        short sMaxZ;  // guess
-    };
 
-    BOUND_DATA BoundData;                       // +20
-    BGSMod::Template::Items ObjectTemplate;     // +30
-    BGSPreviewTransform PreviewTransform;       // +50
-    BGSSoundTagComponent SoundTagComponent;     // +60
-};
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString strFullName;  // +08 guess
-};
 
 class TESModel : public BaseFormComponent
 {
@@ -759,10 +727,6 @@ public:
     void* pInstanceData;
 };
 
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 template <class T>
 class CombatBehaviorContext {

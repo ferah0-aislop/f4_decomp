@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1409cc610
 namespace f4m_1409cc610 {
@@ -143,11 +145,6 @@ struct BSAutoWriteLock {
       lock->UnlockWrite();
   }
 };
-class BaseExtraList {
-public:
-  void *entries[3];
-  bool RemoveExtra(unsigned char acType) throw();
-};
 class ExtraDataList {
 public:
   void *references;
@@ -223,11 +220,6 @@ public:
     bool GetHasBorderRegion() const;
 };
 
-class ExtraDataList
-{
-public:
-    bool GetCanExitPowerArmor() const;
-};
 
 template <class T>
 class BSTSmartPointer

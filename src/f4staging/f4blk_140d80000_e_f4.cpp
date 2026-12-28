@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140d8e290
 namespace f4m_140d8e290 {
@@ -590,13 +591,6 @@ public:
     BGSObjectInstanceT(T* object, TBO_InstanceData* data) : BGSObjectInstance(object, data) {}
 };
 
-class BGSEquipIndex {
-public:
-    explicit BGSEquipIndex(uint32_t index) : index(index) {}
-
-private:
-    uint32_t index;
-};
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
     uint32_t value;

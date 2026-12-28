@@ -21,6 +21,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 class BSFixedString;
 
@@ -201,11 +202,6 @@ struct PerkValueChangedEvent;
 struct PerkEntryUpdatedEvent;
 }
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PC_PDB_2019 (IKeywordFormBase; HasKeyword is slot 1, which the shared header leaves unnamed)
 class IKeywordFormBase

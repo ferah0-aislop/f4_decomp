@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <math.h>
 #include <new>
+#include "TESBoundObject.h"
 
 // @f4 0x140294790
 namespace f4m_140294790 {
@@ -13,7 +14,6 @@ extern float DAT_1458e2904;  // flastXDim
 extern float DAT_1458e2908;  // flastYDim
 extern float DAT_1458e290c;  // fLastDiagonalDim
 
-class TESBoundObject : public TESForm {};
 
 class TESRegionObjectBase
 {

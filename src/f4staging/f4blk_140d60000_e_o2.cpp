@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include "BSSimpleList.h"
+#include "BGSEquipIndex.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140d6e0c0
 namespace f4m_140d6e0c0 {
@@ -10,7 +12,6 @@ namespace f4m_140d6e0c0 {
 // src: PC_PDB_2019 0x140d6e0c0
 // src: public symbols
 
-class __declspec(novtable) BGSEquipIndex { uint32_t index; };
 class __declspec(novtable) BSSoundHandle
 {
 public:
@@ -95,11 +96,6 @@ void FUN_140d6e160(Object* apThis, unsigned char auiArg1)
 namespace f4m_140d6e1a0 {
 class BGSSoundDescriptorForm;
 
-class BGSEquipIndex
-{
-public:
-    uint32_t index;
-};
 
 class BSSoundHandle
 {
@@ -491,11 +487,6 @@ void FUN_140d6e6a0(uint8_t* a0)
 
 // @f4 0x140d6e720
 namespace f4m_140d6e720 {
-class ExtraDataList
-{
-public:
-    void EndCreatureAwakeSound();
-};
 
 namespace TESObjectACTIDefs {
 struct RadioReceiverData

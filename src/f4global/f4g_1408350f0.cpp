@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
+#include "TESObjectCELL.h"
 
 extern void *AllocateDefaultAlignedBytes(unsigned __int64);
 extern __declspec(thread) unsigned DAT_146a8c9c0;
@@ -106,11 +107,6 @@ struct Kernel {
   }
 };
 
-class TESObjectCELL {
-public:
-  char cellData[0x44];
-  unsigned char cCellState;
-};
 
 class NiAVObject;
 // Get3D is the virtual call at slot 140 on the target reference.

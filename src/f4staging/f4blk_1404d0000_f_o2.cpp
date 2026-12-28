@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1404df030
 namespace f4m_1404df030 {
@@ -1116,9 +1117,6 @@ public:
     unsigned char cFormType;          // 1a
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 class BGSTransform : public TESForm
 {

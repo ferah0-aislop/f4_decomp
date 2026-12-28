@@ -13,6 +13,8 @@
 #include <memory>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x140b1f9e0 (function name, parameter and the locals gfxMenuBase and itemLoc)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -298,15 +300,9 @@ namespace InterfaceStrings
 }
 
 
-// src: PDB 1.10.155 (base, size)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (the form components before the keyword form in TESObjectMISC: bases and sizes)
-class TESFullName : public BaseFormComponent { public: uint8_t unknown008[0x8]; };
+
 // src: PDB 1.10.155 (class, base, size)
 class BGSModelMaterialSwap : public BaseFormComponent { public: uint8_t unknown008[0x38]; };
 // src: PDB 1.10.155 (class, base, size)
@@ -585,7 +581,6 @@ public:
 enum EQUIP_TYPE
 {
 };
-class TESBoundObject;
 class BGSObjectInstanceExtra;
 class ExtraDataList;
 class NiAVObject;

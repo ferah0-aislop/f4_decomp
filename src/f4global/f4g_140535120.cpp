@@ -8,6 +8,8 @@
 #include "TESForm.h"
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
 class NiRTTI;
 class NiExtraData;
@@ -18,7 +20,6 @@ class NiTriStrips;
 class BSGeometry;
 class BSFadeNode;
 class GeometryData;
-class TESObjectCELL;
 struct LOADED_REF_DATA;
 
 template<class TFlagStorage, class TFlagTag> struct NiTFlags
@@ -73,9 +74,6 @@ class BSFadeNode : public NiAVObject
 
 extern const NiRTTI DAT_1467218f8;
 
-class TESBoundObject : public TESForm
-{
-};
 
 struct LOADED_REF_DATA
 {
@@ -123,11 +121,6 @@ public:
 const char* BSstristr(const char* apString, const char* apSubString);   // src: PDB 1.10.155 0x140053f30
 char* BSstristr(char* apString, const char* apSubString);   // src: PDB 1.10.155 0x140127220
 
-class TESObjectCELL
-{
-public:
-    static unsigned int QNonOccluderCombinedObjectBit();   // src: PDB 1.10.155 0x1403b7b20
-};
 
 namespace BSVisit
 {

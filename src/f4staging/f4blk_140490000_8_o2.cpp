@@ -7,6 +7,8 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1404980d0
 namespace f4m_1404980d0 {
@@ -803,8 +805,6 @@ public:
 
 struct TESFileContainer { class TESFileArray* pFiles; };
 
-class BGSLocalizedString { BSFixedString cString; };
-class TESFullName : public BaseFormComponent { BGSLocalizedString cFullName; };
 class TESTexture : public BaseFormComponent { BSFixedString strTextureName; };
 
 namespace BSContainer {

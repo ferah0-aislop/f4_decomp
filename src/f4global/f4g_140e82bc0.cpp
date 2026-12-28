@@ -4,6 +4,7 @@
 #include "AIProcess.h"
 #include "Actor.h"
 #include "BSTArray.h"
+#include "ExtraDataList.h"
 
 class DoorTeleportData;
 class TESWorldSpace;
@@ -36,11 +37,6 @@ bool FUN_14000ab60(ObjectHandle &aHandle, NiPointer<TESObjectREFR> &spSmartPoint
   return spSmartPointerOut != 0;
 }
 
-class ExtraDataList {
-public:
-  void GetUniqueID(unsigned short &ausOutUniqueID, unsigned int &auiOutBaseID) const;
-  TBO_InstanceData *GetInstanceData() const;
-};
 
 // The first argument points to the allocator base of the small array.
 extern void FUN_141b11be0(void *self);

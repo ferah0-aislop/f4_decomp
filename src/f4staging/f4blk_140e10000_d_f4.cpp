@@ -2,14 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x140e1d780
 namespace f4m_140e1d780 {
-struct TESBoundObject
-{
-    uint8_t unk00[0x1a];
-    uint8_t formType;  // 1A
-};
 
 class TBO_InstanceData
 {
@@ -82,7 +78,7 @@ void ActorEquipManager::FUN_140e1d780(Actor* equipper, BGSObjectInstance object,
     }
     else
         FUN_140dbf900(equipper, object.object, params);
-    if (object.object->formType == 0x1a && params.ammo)
+    if (object.object->cFormType == 0x1a && params.ammo)
         FUN_140e13c90(equipper, FUN_140e11730(equipper, params.ammo), 0);
     TESBoundObject* item = object.object;
     equipper->FUN_140411410().FUN_1412b9820(item);

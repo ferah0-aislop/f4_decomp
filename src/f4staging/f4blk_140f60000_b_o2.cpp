@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140f6b180
 namespace f4m_140f6b180 {
@@ -106,9 +107,6 @@ struct AIProcess; // src: PDB 1.10.155
 struct BSFixedString; // src: PDB 1.10.155
 struct AttackStopHandler; // src: PDB 1.10.155
 
-struct BGSEquipIndex { // src: PDB 1.10.155
-    unsigned int uiIndex;
-};
 
 /* Actor minimal declaration — pCurrentProcess at offset 0x300 */
 struct Actor { // src: PDB 1.10.155

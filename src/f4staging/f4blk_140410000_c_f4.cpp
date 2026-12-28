@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x14041c2b0
 namespace f4m_14041c2b0 {
@@ -41,7 +42,6 @@ public:
     TBO_InstanceData* spInstanceData;   // a BSTSmartPointer in the game; its release is written out in the destructor
 };
 
-class TESBoundObject : public TESForm {};
 class BGSInventoryItem {
 public:
     TESBoundObject* pObject;

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <stdlib.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x1401e6170
 namespace f4m_1401e6170 {
@@ -605,11 +606,6 @@ extern int __cdecl atexit(void (*func)());
 extern uint32_t FUN_141b42170(const void* str);
 extern uint32_t DAT_1458e2998;
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 class TESRace
 {

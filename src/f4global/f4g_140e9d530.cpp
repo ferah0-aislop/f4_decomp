@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include <float.h>
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 
@@ -190,10 +191,6 @@ public:
     }
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 
 class ActionInput {
 public:

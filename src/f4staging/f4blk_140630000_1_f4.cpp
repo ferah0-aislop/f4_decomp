@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140631f80
 namespace f4m_140631f80 {
@@ -51,13 +52,8 @@ public:
 
 
 class TESObjectREFR;
-class ExtraDataList;
 
 
-class ExtraDataList {
-public:
-    void GetAttachRef(NiPointer<TESObjectREFR>& arAttach) const;
-};
 
 class TESObjectREFR {
 public:

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESObjectREFR.h"
+#include "ExtraDataList.h"
 
 // @f4 0x14141c4d0
 namespace f4m_14141c4d0 {
@@ -497,14 +498,6 @@ class TESActorBase : public TESBoundObject
 {
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& arusUniqueID, unsigned int& aruiOwnerFormID) const;
-    TESActorBase* GetLevCreaOriginalBase() const;
-    bool HasOwnerRef() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's next stack at 0x10, its extra data list at 0x18)
 class BGSInventoryItem
@@ -729,13 +722,6 @@ class TESActorBase : public TESBoundObject
 {
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& arusUniqueID, unsigned int& aruiOwnerFormID) const;
-    TESActorBase* GetLevCreaOriginalBase() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's next stack at 0x10, its extra data list at 0x18)
 class BGSInventoryItem
@@ -953,14 +939,6 @@ class TESActorBase : public TESBoundObject
 {
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& arusUniqueID, unsigned int& aruiOwnerFormID) const;
-    TESActorBase* GetLevCreaOriginalBase() const;
-    bool HasQuestObjectAlias() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's next stack at 0x10, its extra data list at 0x18)
 class BGSInventoryItem

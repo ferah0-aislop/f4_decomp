@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x1402c4690 (function name, the parameter apParentScene and the locals spref,
 // spfurniture, sphead and spitem)
@@ -247,11 +248,7 @@ public:
 
 // src: PC_PDB_2019 0x140315130 (QMustExitToTalk)
 // src: PDB 1.10.155 (class, bases; the size, 0x1a0)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
+
 
 // src: PDB 1.10.155 (class, base, member)
 class TESFurniture : public TESBoundObject

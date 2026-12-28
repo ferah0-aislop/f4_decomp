@@ -15,6 +15,7 @@
 #include "BSFixedString.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "NiPointer.h"
+#include "TESFullName.h"
 
 // @f4 0x140f03a20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -181,12 +182,6 @@ namespace
     };
 }
 
-// src: PC_PDB_2019 (TESFullName, 0x10 bytes)
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString cFullName;
-};
 
 // src: PC_PDB_2019 (TESObjectCELL, 0xf0 bytes; ReferencesA at 0x70, kSpinLock at 0xc0)
 class TESObjectCELL : public TESForm, public TESFullName

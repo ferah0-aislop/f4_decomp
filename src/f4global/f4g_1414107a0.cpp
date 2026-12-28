@@ -9,6 +9,8 @@
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BaseExtraList.h"
+#include "TESObjectCELL.h"
 
 // src: PC_PDB_2019 0x140411410
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -24,16 +26,6 @@ ExtraRefrPath* FUN_1400c26e0(void*);
 void FUN_1400c2710(ExtraRefrPath*, const NiPoint3&, const NiPoint3&, const NiPoint3&,
                    const NiPoint3&, float, float);
 
-// src: reasoned name for the extra data chain and its presence information.
-class BaseExtraList
-{
-public:
-    BSExtraData* head;
-    BSExtraData** tail;
-    unsigned char* presence;
-
-    BSExtraData* GetExtraData(unsigned char type) const;
-};
 
 // src: PC_PDB_2019 0x140042fa0
 class ExtraDataList
@@ -75,12 +67,6 @@ public:
     static bool GetSmartPointer(ObjectRefHandle& handle, NiPointer<T>& object);
 };
 
-// src: PC_PDB_2019 0x1403e14d0
-class TESObjectCELL
-{
-public:
-    static void QueueMovingRefOperation(TESObjectREFR* object, bool add);
-};
 
 namespace TESObjectREFRTranslationEvent
 {

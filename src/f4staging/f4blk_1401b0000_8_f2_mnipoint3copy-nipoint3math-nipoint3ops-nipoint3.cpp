@@ -11,6 +11,7 @@
 #include "BSTSingletonImplicit.h"
 #include "BSPointerHandle.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1401b8c10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -75,7 +76,6 @@ public:
     NiPoint4 m_pEntry[3];
 };
 
-class TESBoundObject : public TESForm {};
 
 // Flag-only OBJ_REFR and TESObjectREFR needed so OBJ_REFR::Location uses 16-byte aligned NiPoint3A.
 struct OBJ_REFR

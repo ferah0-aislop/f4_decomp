@@ -10,6 +10,12 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
+#include "BGSLocalizedString.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 class TESAmmo;
 class BGSMaterialSwap;
@@ -65,8 +71,7 @@ class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
 // src: PC_PDB_2019 TESObject / TESBoundObject and nested types
-class TESObject : public TESForm {
-};
+
 struct NiNPShortPoint3 {
     short x;   // 0x0
     short y;   // 0x2
@@ -78,36 +83,10 @@ public:
     BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator> ItemA;   // 0x8
 };
 }}
-class BGSPreviewTransform : public BaseFormComponent {
-public:
-    BGSTransform* pTransform;   // 0x8
-};
-class BGSSoundTagComponent : public BaseFormComponent {
-};
-class TESBoundObject : public TESObject {
-public:
-    struct BOUND_DATA {
-        NiNPShortPoint3 BoundMin;   // 0x0
-        NiNPShortPoint3 BoundMax;   // 0x6
-    };
-    BOUND_DATA BoundData;   // 0x20
-    BGSMod::Template::Items ObjectTemplate;   // 0x30
-    BGSPreviewTransform PreviewTransform;   // 0x50
-    BGSSoundTagComponent SoundTagComponent;   // 0x60
-};
 
-// src: PC_PDB_2019 form components
-class BGSLocalizedString {
-public:
-    BSFixedString StringData;   // 0x0 (BSFixedStringCS, same layout)
-};
 class BGSLocalizedStringDL {
 public:
     unsigned int uiID;   // 0x0
-};
-class TESFullName : public BaseFormComponent {
-public:
-    BGSLocalizedString strFullName;   // 0x8
 };
 class TESModel : public BaseFormComponent {
 public:

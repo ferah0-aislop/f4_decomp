@@ -29,6 +29,8 @@
 #include "OBJ_REFR.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "TESObject.h"
+#include "ExtraDataList.h"
 
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
@@ -504,12 +506,6 @@ public:
     operator bool() const { return pPtr != 0; }
 };
 
-class ExtraDataList
-{
-public:
-    bool HasExtra(unsigned char aType) const;
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 namespace BSModelDB
 {
@@ -757,26 +753,6 @@ public:
     unsigned char pad_010c[0x4];
 };
 
-class TESObject : public TESForm
-{
-public:
-    virtual bool IsBoundAnimObject() const;
-    virtual TESWaterForm* GetWaterType() const;
-    virtual bool IsAutoCalc() const;
-    virtual void SetAutoCalc(bool);
-    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool);
-    virtual void UnClone3D(TESObjectREFR*);
-    virtual bool IsMarker() const;
-    virtual bool IsOcclusionMarker() const;
-    virtual bool ReplaceModel();
-    virtual unsigned int IncRef();
-    virtual unsigned int DecRef();
-    virtual NiAVObject* LoadGraphics(TESObjectREFR*);
-
-    const char* GetModelFileName(TESObjectREFR* apRequester);
-    void GetDirectionalMaterialFilename(TESObjectREFR* apRequester, char* apDest, bool abSinglePass);
-    void GetScaledDirectionalMaterialFilename(TESObjectREFR* apRequester, char* apDest, bool abSinglePass);
-};
 
 class TESBoundObject : public TESObject
 {

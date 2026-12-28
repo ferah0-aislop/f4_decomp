@@ -3,6 +3,7 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "BSFixedString.h"
+#include "TESObjectCELL.h"
 
 namespace BSContainer
 {
@@ -67,16 +68,6 @@ public:
     }
 };
 
-class TESObjectCELL : public TESForm
-{
-public:
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned int unk40;
-    unsigned char cCellState;   // 0x44
-};
 
 class BGSSceneAction
 {

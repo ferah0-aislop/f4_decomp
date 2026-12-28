@@ -12,6 +12,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1403a53c0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -26,13 +27,6 @@ namespace f4m_1403a53c0 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-// Partial declarations for the cell and land data referenced here.
-class TESObjectCELL
-{
-public:
-    int GetDataX() const;
-    int GetDataY() const;
-};
 
 class QueuedFile;
 

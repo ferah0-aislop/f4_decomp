@@ -9,6 +9,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140509040
 namespace f4m_140509040 {
@@ -518,10 +519,6 @@ class TESNPC : public TESActorBase {};
 
 class BSExtraData {
   char linksAndFlags[24];
-};
-class ExtraDataList {
-public:
-  void AddFactionChangesExtra() throw();
 };
 class ExtraFactionChanges : public BSExtraData {
 public:

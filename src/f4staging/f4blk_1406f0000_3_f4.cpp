@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1406f3170
 namespace f4m_1406f3170 {
@@ -410,9 +411,6 @@ void SandBoxTarget::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 namespace f4m_1406f3bb0 {
 
 
-// src: PC_PDB_2019 TESBoundObject
-class TESBoundObject : public TESForm {
-};
 class TESObjectCELL;
 class ExtraDataList;
 class BGSInventoryList;

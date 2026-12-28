@@ -9,6 +9,7 @@
 #include <new>
 #include <string.h>
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -633,10 +634,6 @@ public:
     uint8_t formType;
 };
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class BSTEventSink_BSActiveGraphIfInactiveEvent {
 public:

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
 
 // @f4 0x14033f040
 namespace f4m_14033f040 {
@@ -52,12 +53,6 @@ public:
     uint8_t cFormType;
 };
 
-// src: RTTI
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 // src: PC_PDB_2019 (layout)
 class TESObjectCELL : public TESForm, public TESFullName

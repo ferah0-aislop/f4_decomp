@@ -10,6 +10,10 @@
 #include "Actor.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BaseExtraList.h"
+#include "TESFullName.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
@@ -146,22 +150,7 @@ public:
     volatile long iRefCount;           // 0x08
 };
 
-class BaseExtraList
-{
-public:
-    void* pHead;
-    void* ppTail;
-    void* pFlags;
-};
 
-class ExtraDataList
-{
-public:
-    virtual ~ExtraDataList();
-    BaseExtraList BaseExtras;          // 0x08
-    BSReadWriteLock ExtraRWLock;       // 0x20
-    volatile long iRefCount;           // 0x28
-};
 
 class TESModel : public BaseFormComponent
 {
@@ -181,11 +170,6 @@ public:
     float fColorRemappingIndex;        // 0x38
 };
 
-class TESBoundObject : public TESForm
-{
-public:
-    unsigned char pad20[0x48];
-};
 
 class BGSBendableSpline : public TESBoundObject
 {
@@ -201,11 +185,6 @@ public:
     BSFixedString cGoboTexture;        // 0x198
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString cFullName;
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
@@ -490,7 +469,7 @@ void QueuedReference::QueueModels()
                     ExtraDataList* extraList = spref->spExtraList.pPtr;
                     {
                         BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(extraList->ExtraRWLock);
-                        FUN_1400804c0(&extraList->BaseExtras, 0xd4);
+                        FUN_1400804c0(&extraList->ExtraData, 0xd4);
                     }
                     const IKeywordFormBase* keywords;
                     if (inPowerArmor)

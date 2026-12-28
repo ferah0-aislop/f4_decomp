@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b10000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESBoundObject.h"
 
 
 // @f4 0x140b121b0
@@ -94,12 +95,6 @@ public:
     uint32_t lengths;                // 0x08
 };
 
-// src: RTTI TESBoundObject
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-};
 
 // src: RTTI TESDescription
 class TESDescription

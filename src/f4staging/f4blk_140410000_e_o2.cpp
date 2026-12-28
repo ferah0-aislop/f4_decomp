@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BaseFormComponent.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14041e040
 namespace f4m_14041e040 {
@@ -14,15 +15,6 @@ namespace BSContainer
     };
 }
 
-class TESBoundObject
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 struct ContainerObject
 {
@@ -77,7 +69,7 @@ struct ContainerVisitor
         }
         CountOwner* localOwner = owner;
         BGSInventoryItem* itemArg = item;
-        if (localOwner->ref->fieldF8 || itemArg->object->formType != 0x38)
+        if (localOwner->ref->fieldF8 || itemArg->object->cFormType != 0x38)
         {
             *localOwner->total += itemArg->SumStackCounts();
         }
@@ -775,7 +767,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class TESBoundObject {};
 class ExtraDataList;
 
 class BGSInventoryItem {
@@ -1105,9 +1096,6 @@ public:
     unsigned char cFormType;          // 1a
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (BipedAnim)
 class BipedAnim

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <string.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x14011e240
 namespace f4m_14011e240 {
@@ -726,13 +727,6 @@ struct TESForm {
     void* vtable;
 };
 
-struct TESObjectCELL {
-    void* vtable;
-    char pad_8[0x12];
-    unsigned char cFormType; // offset 0x1a
-    char pad_1b[0xd2];
-    unsigned short usPreCombineDate; // offset 0xee
-};
 
 struct TESObjectREFR {
     void* vtable;

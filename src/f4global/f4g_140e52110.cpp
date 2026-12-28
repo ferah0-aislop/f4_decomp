@@ -30,6 +30,8 @@
 #include <new>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "LOADED_REF_DATA.h"
+#include "BGSEquipIndex.h"
 
 void* AllocateDefaultAlignedBytes(uint64_t auiSize);
 
@@ -206,7 +208,6 @@ class BGSWorldLocation;
 enum COMBAT_WEAPON_TYPE;
 enum WEAPON_TYPE;
 enum DEFAULT_OBJECT;
-struct LOADED_REF_DATA;
 class BGSInventoryList;
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, T1, T2, T3) are ours; bytes no
@@ -244,7 +245,6 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;
@@ -571,13 +571,6 @@ enum ACTOR_STANCE
     STANCE_COUNT = 6
 };
 
-// src: PDB 1.10.155 (the equip slot index, a class with a constructor, so it is returned through an address)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex() : uiIndex(0) {}
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (stance, modifier and mirror flag)
 class ActorStance
@@ -598,15 +591,6 @@ public:
     unsigned int uiFilter;
 };
 
-// src: PDB 1.10.155 (the loaded data of a reference: its flags at 0x20)
-struct LOADED_REF_DATA
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    unsigned char ucFlags;
-};
 
 // src: PDB 1.10.155 (the instance data of a weapon, reference counted)
 class TBO_InstanceData : public BSIntrusiveRefCounted

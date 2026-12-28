@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1406ed110
 namespace f4m_1406ed110 {
@@ -40,9 +41,6 @@ struct BSTEventSource {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 };
 
-// A form with bounds.  src: PC_PDB_2019 TESBoundObject
-class TESBoundObject : public TESForm {
-};
 
 // The placement of a reference.  src: PC_PDB_2019 OBJ_REFR
 struct OBJ_REFR {
@@ -848,7 +846,6 @@ public:
 };
 
 
-class TESBoundObject : public TESForm {};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

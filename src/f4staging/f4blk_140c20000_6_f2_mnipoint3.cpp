@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140c26200
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -202,12 +203,6 @@ public:
     bool contains(const ObjectRefHandle& arKey) const { return QContainsKeyImpl(arKey); }
 };
 
-// src: symbol map (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    static int GetSeenValue(const NiPoint3& arLocation);
-};
 
 extern TESObjectREFR* DAT_145aa4388;
 extern BSFixedString DAT_145a696e0;

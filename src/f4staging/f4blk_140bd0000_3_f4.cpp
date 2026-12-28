@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140bd3a50
 namespace f4m_140bd3a50 {
@@ -383,11 +384,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> instanceData;
 };
 
-// Which hand's equipment.  src: PC_PDB_2019 (class name)
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
 // The default equip index.  src: reasoned
 extern BGSEquipIndex DAT_1458e2998;
 

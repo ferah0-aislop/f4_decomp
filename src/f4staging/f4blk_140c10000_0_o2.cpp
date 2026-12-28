@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BGSLocalizedString.h"
 
 
 // @f4 0x140c10370
@@ -289,7 +290,6 @@ struct TESBoundObject {
   char formHeader[0x1a];
   unsigned char formType;
 };
-struct BGSLocalizedString { const char* data; };
 struct TESAmmo : TESBoundObject {
   char formData[0x178 - sizeof(TESBoundObject)];
   BGSLocalizedString shortDesc;

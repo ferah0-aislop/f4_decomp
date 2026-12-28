@@ -4,6 +4,7 @@
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "BaseExtraList.h"
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
@@ -31,7 +32,6 @@ bool FUN_14000ac90(const RefHandle &aHandle, NiPointer<TESObjectREFR> &spSmartPo
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class BaseExtraList;
 class ExtraDataList;
 class Pathing;
 class PlayerCharacter;
@@ -68,9 +68,6 @@ extern bool FUN_14008c0f0(ExtraDataList *self);
 extern void FUN_14040da90(TESObjectREFR *self, bool aResetInventory);
 extern bool FUN_1400b3420(void *self);
 typedef BSSimpleList<RefHandle> RefList;
-class BaseExtraList {
-  void *head, *tail, *flags;
-};
 struct ReadGuard {
   BSReadWriteLock *lock;
   explicit ReadGuard(BSReadWriteLock *p) : lock(p) { p->LockForRead(); }

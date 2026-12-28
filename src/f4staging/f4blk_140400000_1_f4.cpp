@@ -10,6 +10,10 @@
 #include "TESForm.h"
 #include <new>
 #include "NiPointer.h"
+#include "TESObject.h"
+#include "LOADED_REF_DATA.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140401550
 namespace f4m_140401550 {
@@ -230,12 +234,6 @@ public:
     bool IsCellLoaded(TESObjectCELL* apCell, bool abIgnoreBuffered);
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    BSExtraData* GetByType(unsigned char aucType);
-};
 
 // src: PC_PDB_2019 (TESForm: the form flags at 0x10, the id at 0x14, the in-game flags at 0x18, the type at 0x1a)
 class TESForm
@@ -330,18 +328,6 @@ public:
     unsigned char ucFormType;       // 0x1a
 };
 
-// src: PC_PDB_2019 (LOADED_REF_DATA: its flags at 0x20)
-struct LOADED_REF_DATA
-{
-    char cData00[0x20];
-    unsigned short usFlags;   // 0x20
-
-    bool IsHidden() const
-    {
-        const bool bResult = (usFlags >> 13) & 1;
-        return bResult;
-    }
-};
 
 enum
 {
@@ -543,7 +529,7 @@ void TESObjectREFR::RegisterWithPrecomputedVisibility() const
         return;
     if (UsesStaticVisibility())
     {
-        if (pExtraList->GetByType(EXTRA_DOOR_STATE))
+        if (pExtraList->GetExtraData(EXTRA_DOOR_STATE))
             BSPrecomputedVisibility::DoorStateData::SetDoorIDOpen(uiFormID, false);
         return;
     }
@@ -808,16 +794,7 @@ public:
     unsigned char cFormType;          // 1a
 };
 
-// src: PC_PDB_2019 (TESObject)
-class TESObject : public TESForm
-{
-public:
-    virtual bool IsMarker();
-};
 
-class TESBoundObject : public TESObject
-{
-};
 
 // src: PC_PDB_2019 (TESObjectREFR, reduced)
 class TESObjectREFR : public TESForm

@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <memory>
+#include "ExtraDataList.h"
 
 // @f4 0x140b0f080
 namespace f4m_140b0f080 {
@@ -134,12 +135,6 @@ struct TESObjectMISC140b0f330 : TESBoundObject140b0f330
     ComponentArray140b0f330* componentData;  // 158
 };
 
-// src: symbol registry (0x1400989a0)
-class ExtraDataList
-{
-public:
-    bool HasQuestObjectAlias() const;
-};
 
 // BGSInventoryItem::Stack
 struct InventoryStack140b0f330
@@ -191,11 +186,6 @@ uint32_t InventoryItem140b0f330::FUN_140b0f330(FindScrappableStack140b0f330& fun
 
 // @f4 0x140b0f3b0
 namespace f4m_140b0f3b0 {
-// solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-2 (kylechoidev)
-class ExtraDataList {
-public:
-  bool CompareListForUI(const ExtraDataList &) const;
-};
 class TESBoundObject;
 struct Stack {
   ExtraDataList *GetExtra() const { return extra; }

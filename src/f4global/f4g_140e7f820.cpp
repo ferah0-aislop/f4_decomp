@@ -10,6 +10,7 @@
 #include "AIProcess.h"
 #include "Actor.h"
 #include "BSTArray.h"
+#include "TESBoundObject.h"
 
 class TESWorldSpace;
 
@@ -91,7 +92,6 @@ static inline int SitSleepState(ActorState *state) {
   };
   return (*reinterpret_cast<StateMethods **>(state))->GetSitSleepState(state);
 }
-class TESBoundObject : public TESForm {};
 class TESPackage : public TESForm {
 public:
   virtual bool IsActorAtLocation(Actor *apActor, bool abIgnoreDistance, float afExtraRadius, bool abInFurniture);

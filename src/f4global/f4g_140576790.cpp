@@ -8,6 +8,8 @@
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 class BGSMessage;
 class TESFile;
@@ -44,13 +46,8 @@ public:
 };
 
 // The base-object classes (members not used here).
-class TESObject : public TESForm
-{
-};
 
-class TESBoundObject : public TESObject
-{
-};
+
 
 // A reference (only the members used here; PDB_2019 offsets).
 class TESObjectREFR : public TESForm, public BSHandleRefObject

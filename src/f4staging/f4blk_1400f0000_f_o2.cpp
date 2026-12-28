@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1400ff050
 namespace f4m_1400ff050 {
@@ -497,7 +499,6 @@ class NiFogProperty;            // src: PDB 1.10.155
 class GridDistantArray;         // src: PDB 1.10.155
 class TESDataHandler;           // src: PDB 1.10.155
 class TESWorldSpace;            // src: PDB 1.10.155
-class TESObjectCELL;
 class GridCellArray;
 
 // One entry of the loaded grid block.
@@ -506,24 +507,7 @@ struct GridCell                       // src: PDB 1.10.155
     TESObjectCELL* pCell;             // 0x00
 };
 
-class ExtraDataList                   // src: PDB 1.10.155
-{
-public:
-    TESWorldSpace* GetInteriorLODWorldSpace() const;
-};
 
-class TESObjectCELL                   // src: PDB 1.10.155
-{
-public:
-    void Detach(bool abRemove, bool abUpdate);
-    void AttachModels(bool abAttach);
-    void RegisterCombinedObjectVisibility();
-
-    char pad00[0x44];
-    unsigned char cCellState;         // 0x44
-    char pad45[0x03];
-    ExtraDataList* spExtraList;       // 0x48
-};
 
 class GridCellArray                   // src: PDB 1.10.155
 {

@@ -6,6 +6,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -52,7 +53,6 @@ class PlayerCharacter : public Actor {
 public:
     ExtraDataList *GetExtraList() { return spExtraList.pPtr; }
 };
-class BGSEquipIndex { public: unsigned uiIndex; };
 class NiLight : public NiRefObject {};
 class BSLight : public NiRefObject {};
 struct REFR_LIGHT {

@@ -4,13 +4,10 @@
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "Scaleform_GFx_Value.h"
+#include "BGSLocalizedString.h"
 using Scaleform::GFx::Movie;
 using Scaleform::GFx::Value;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-class BGSLocalizedString {
-public:
-  BSFixedString text;
-};
 class BGSKeyword;
 class TESBoundObject : public TESForm {};
 class TESFurniture : public TESBoundObject {};

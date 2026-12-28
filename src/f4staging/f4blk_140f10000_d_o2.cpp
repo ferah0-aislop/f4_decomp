@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140f1d210
 namespace f4m_140f1d210 {
@@ -174,17 +175,12 @@ void FUN_140f1d230(ObjectReference* reference)
 // @f4 0x140f1d2d0
 namespace f4m_140f1d2d0 {
 class BSReadWriteLock;
-class BaseExtraList;
 class RefrInteraction;
 class TESObjectREFR;
 class BSReadWriteLock {
 public:
     void LockForRead();
     void UnlockRead();
-};
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char) const;
 };
 class RefrInteraction {
 public:

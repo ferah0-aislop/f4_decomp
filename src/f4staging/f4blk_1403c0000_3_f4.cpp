@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1403c33d0
 namespace f4m_1403c33d0 {
@@ -730,12 +731,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-    uint64_t unk00[3];
-};
 
 template <int A, int B>
 class BSUntypedPointerHandle

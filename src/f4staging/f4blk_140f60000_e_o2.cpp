@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140f6e060
 namespace f4m_140f6e060 {
@@ -1133,12 +1134,6 @@ namespace BSAnimationGraphEventUtils
     const BSFixedString& QStateExitPayload();
 }
 
-// Which equipped item an attack uses.
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 extern const BGSEquipIndex DAT_1436e000c; // no particular equip index
 

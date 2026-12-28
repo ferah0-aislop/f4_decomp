@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "TESFullName.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140556a50
 namespace f4m_140556a50 {
@@ -117,20 +119,7 @@ public:
     float value;
 };
 
-struct TESFullName {
-    void* vtable;
-    const char* fullName;
-};
 
-class TESObjectCELL : public TESForm {
-public:
-    TESFullName fullName;
-    BSSpinLock grassCreateLock;
-    BSSpinLock grassTaskLock;
-    uint16_t cellFlags;
-    uint16_t cellGameFlags;
-    uint8_t cellState;
-};
 
 class TESObjectREFR : public TESForm {
 public:
@@ -359,7 +348,7 @@ bool FUN_140556a50(ScriptRunner* runner, Script* apScript, SCRIPT_OUTPUT aeExp, 
                                 changedReference = apFunctionOwner;
                             if (changedReference && !changedReference->IsTemporary()) {
                                 TESObjectCELL* cell = changedReference->parentCell;
-                                if (!cell || cell->cellState != kCellStateAttached)
+                                if (!cell || cell->cCellState != kCellStateAttached)
                                     changedReference->AddChange(kChangeScriptVariables);
                             }
                         }

@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "TESFullName.h"
 
 // @f4 0x140491910
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -184,11 +185,6 @@ struct CellMapData
         return i;
     }
     Entry* end() const { return entries ? entries + capacity : 0; }
-};
-class TESFullName : public BaseFormComponent
-{
-  public:
-    BSFixedString strFullName;
 };
 class TESTexture : public BaseFormComponent
 {

@@ -14,6 +14,8 @@
 #include "IKeywordFormBase.h"
 #include "OBJ_REFR.h"
 #include "TESForm.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140d8a290
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -68,14 +70,8 @@ public:
 };
 
 // src: PC_PDB_2019 TESBoundObject (a TESForm)
-class TESBoundObject : public TESForm {
-};
 
-// src: PC_PDB_2019 ExtraDataList (only the member called here)
-class ExtraDataList {
-public:
-    float GetHealthPerc() const;   // src: PC_PDB_2019 (map 0x14008b320)
-};
+
 
 // src: PC_PDB_2019 BSIntrusiveRefCounted (size 0x4)
 class BSIntrusiveRefCounted {

@@ -15,6 +15,8 @@
 #include <DirectXMath.h>
 
 #include "NiPoint3A.h"
+#include "BGSEquipIndex.h"
+#include "TESObjectCELL.h"
 
 // Q14: the game moves these point locals and temporaries with aligned 16-byte moves; the kit NiPoint3A declares no alignment
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -77,7 +79,6 @@ inline NiMatrix3 NiMatrix3::operator*(const NiMatrix3& mat) const
 #include <math.h>
 
 class Actor;
-class TESObjectCELL;
 class TESRace;
 class BGSTextureSet;
 class BGSImpactDataSet;
@@ -88,12 +89,6 @@ class hknpShape;
 namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1, LIMB_WEAPON = 19 }; }
 enum PLAYER_ACTION { PLAYER_ACTION_DESTROY_OBJECT = 9 };
 
-// src: PC_PDB_2019 (class BGSEquipIndex, 4 bytes)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;   // 0x0
-};
 
 // src: PC_PDB_2019 (NiAVObject: the reference count only)
 // The handle manager, as the game's handle look-ups use it.
@@ -772,12 +767,6 @@ public:
     static float GetFormWeight(const TESForm* apForm, const TBO_InstanceData* apInstanceData);
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-    void AddDecal(class DECAL_CREATION_DATA& arDecalData, bool abForceAdd);
-};
 
 class TES
 {

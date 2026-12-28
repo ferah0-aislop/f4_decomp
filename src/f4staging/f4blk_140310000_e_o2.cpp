@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSSimpleList.h"
 #include "BaseFormComponent.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14031e050
 namespace f4m_14031e050 {
@@ -214,12 +215,6 @@ public:
     unsigned char cMaxUseAllCount;
 };
 
-class TESBoundObject : public TESForm
-{
-public:
-    virtual ~TESBoundObject();
-    char padBoundObject[0x48];
-};
 
 namespace MagicSystem
 {
@@ -625,9 +620,6 @@ void FUN_14031edc0(void* apArg1, void* apArg2)
 // @f4 0x14031ee00
 namespace f4m_14031ee00 {
 class ActorValueInfo;
-class TESBoundObject : public TESForm {
-  char objectState[0x68 - sizeof(TESForm)];
-};
 namespace MagicSystem {
 enum School : int;
 }

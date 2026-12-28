@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140337140
 namespace f4m_140337140 {
@@ -89,18 +91,7 @@ void __fastcall TESObjectBOOK::FUN_1403371b0(BGSLoadFormBuffer *buffer)
 
 // @f4 0x140337210
 namespace f4m_140337210 {
-class TESBoundObject : public TESForm
-{
-public:
-    uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
-};
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {

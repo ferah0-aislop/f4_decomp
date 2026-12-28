@@ -7,6 +7,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1401d3230
 namespace f4m_1401d3230 {
@@ -109,12 +110,6 @@ void GridCellArray::AttachAllLand3D()
 
 // @f4 0x1401d3430
 namespace f4m_1401d3430 {
-class TESObjectCELL {
-  char cellData[0x44];
-
-public:
-  unsigned char cCellState;
-};
 extern unsigned int FUN_141b10d80(BSTArrayBase *self, void *arFunctor,
                                   unsigned int auiAllocSize,
                                   unsigned int auiElemSize);

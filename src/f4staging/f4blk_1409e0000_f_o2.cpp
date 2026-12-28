@@ -14,6 +14,8 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1409ef090
 namespace f4m_1409ef090 {
@@ -1485,8 +1487,6 @@ public:
     static BGSConstructibleObject* FindRecipe(const TESForm* form);
 };
 
-class BGSLocalizedString { BSFixedStringCS StringData; };
-class TESFullName : public BaseFormComponent { BGSLocalizedString strFullName; };
 class BGSLocalizedStringDL { unsigned uiID; };
 class TESDescription : public BaseFormComponent {
     unsigned uiFileOffset;

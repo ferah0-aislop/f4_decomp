@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocalizedString.h"
 
 class ActorValueInfo;
 class BGSAction;
@@ -238,10 +239,7 @@ namespace BGSBodyPartDefs
 }
 
 // src: PC_PDB_2019 BGSBodyPart member layout
-class BGSLocalizedString
-{
-    BSStringPool::Entry* pData;
-};
+
 
 class TESModel : public BaseFormComponent
 {

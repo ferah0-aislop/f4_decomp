@@ -3,12 +3,8 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "ExtraDataList.h"
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class TBO_InstanceData
 {

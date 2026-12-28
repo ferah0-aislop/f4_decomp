@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <string.h>
 #include <stdint.h>
+#include "BGSLocalizedString.h"
 
 // @f4 0x1403395d0
 namespace f4m_1403395d0 {
@@ -143,7 +144,6 @@ bool FUN_140339720(void* owner, void* target, TESForm* form, bool checkPlayerFac
 // @f4 0x140339c60
 namespace f4m_140339c60 {
 class Actor;
-class BGSLocalizedString;
 class ExtraLock;
 class PlayerCharacter;
 class TESForm;
@@ -164,9 +164,6 @@ extern char const *FUN_1401599b0(class TESForm const *apObj);
 extern bool FUN_1403fb1a0(TESObjectREFR const *self, unsigned int aId,
                           bool abSkipRefHandleCheck);
 extern char const *FUN_1401b2e10(BGSLocalizedString const *self);
-class BGSLocalizedString {
-  const char *data;
-};
 class TESForm {
 public:
   char record[20];

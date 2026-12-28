@@ -14,6 +14,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140fe55d0
 namespace f4m_140fe55d0 {
@@ -95,11 +97,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;   // name is a guess
-};
 
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -120,9 +117,6 @@ class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
 
-class TESBoundObject : public TESForm
-{
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -480,9 +474,6 @@ public:
   char formData[0x16c];
   unsigned char cFlags;
   bool IsPlayable() const { return ((cFlags >> 1) & 1) == 0; }
-};
-struct BGSEquipIndex {
-  unsigned int uiIndex;
 };
 class Actor : public TESObjectREFR {};
 extern Actor *DAT_145aa4388;

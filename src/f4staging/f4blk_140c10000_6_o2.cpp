@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <new>
+#include "ExtraDataList.h"
 
 // @f4 0x140c16040
 namespace f4m_140c16040 {
@@ -349,11 +350,6 @@ template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {publ
 template<class T,class Handle>class BSPointerHandle:public Handle {
 public:BSPointerHandle(){}BSPointerHandle(const BSPointerHandle& other){value=other.value;}
  BSPointerHandle& operator=(const BSPointerHandle& other){value=other.value;return *this;}
-};
-class ExtraDataList {
-public:
- void GetUniqueID(unsigned short&,unsigned int&)const;
- BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetOriginalReference()const;
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
@@ -963,10 +959,6 @@ class TESBoundObject;
 // The instance data of a base object (its mods).  src: RTTI
 class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -1176,10 +1168,6 @@ class TESBoundObject;
 // The instance data of a base object (its mods).  src: RTTI
 class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {

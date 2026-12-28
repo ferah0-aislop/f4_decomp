@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BaseExtraList.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e0c3d0
 namespace f4m_140e0c3d0 {
@@ -37,13 +39,6 @@ struct UnkAutoReadLock
     }
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-
-    unsigned char ucData[0x18];  // 0x00
-};
 
 // The health extra: a 0..1 condition fraction.
 class ExtraHealth
@@ -503,9 +498,6 @@ public:
     BGSObjectInstanceT(T* object, TBO_InstanceData* instanceData) : BGSObjectInstance(object, instanceData) {}
 };
 
-class BGSEquipIndex {
-    uint32_t index;
-};
 
 class Actor {
 public:

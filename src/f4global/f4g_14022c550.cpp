@@ -7,6 +7,9 @@
 #include "Workshop_ContextData.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
 // src: PDB 1.10.155 (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > constructors)
 template <class ObjectType, class HandleBaseType> class BSPointerHandle : public HandleBaseType
@@ -54,8 +57,6 @@ extern const float DAT_1436dba9c;
 extern const NiPoint3 DAT_145c08da0;
 class BGSKeyword;
 class BGSPrimitive;
-class ExtraDataList;
-class TESBoundObject;
 struct hknpBodyId;
 
 namespace TESHavokUtilities
@@ -147,12 +148,6 @@ public:
     hkRefPtr<hknpBSWorld> spWorldNP;
 };
 
-// src: PDB 1.10.155 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetbhkWorld() const;
-};
 
 class hknpWorld;
 struct hknpBodyIdPair;
@@ -567,14 +562,6 @@ public:
     hkVector4f Center;
 };
 
-// src: PDB 1.10.155 (TESBoundObject)
-class TESBoundObject
-{
-public:
-    void* pVTable;
-    unsigned char unknown008[0x12];
-    unsigned char cFormType;
-};
 
 // src: PDB 1.10.155 (OBJ_REFR)
 struct OBJ_REFR
@@ -584,12 +571,6 @@ struct OBJ_REFR
     unsigned char unknown028[0x8];
 };
 
-// src: PDB 1.10.155 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    BGSPrimitive* GetPrimitive() const;
-};
 
 // src: PDB 1.10.155 (TESObjectREFR)
 class TESObjectREFR
@@ -650,7 +631,7 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
         return;
     }
 
-    bhkWorld* pWorld = arContext.pParentCell->GetbhkWorld(); // the physics world, held across the calls below
+    bhkWorld* pWorld = arContext.pParentCell->GetHavokWorld(); // the physics world, held across the calls below
     if (!pWorld || !pWorld->spWorldNP.val())
     {
         return;

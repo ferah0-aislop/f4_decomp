@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <atomic>
 #include "BSFixedString.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1400c0110
 namespace f4m_1400c0110 {
@@ -706,7 +707,6 @@ struct BSExtraData {  // src: PDB 1.10.155
 };
 struct BGSMessage {};  // src: PDB 1.10.155
 struct TESQuest {};  // src: PDB 1.10.155
-struct TESBoundObject {};  // src: PDB 1.10.155
 
 struct __declspec(align(8)) ExtraTextDisplayData : BSExtraData {  // src: PDB 1.10.155
     BSFixedStringCS DisplayName;       // offset 0x18

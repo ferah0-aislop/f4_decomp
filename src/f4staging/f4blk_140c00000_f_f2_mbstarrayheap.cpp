@@ -12,6 +12,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140c0fef0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -407,12 +408,6 @@ public:
     uint8_t unknown030[0x50];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (class TESObjectWEAP: base, WeaponData and its Data::eType; size 0x300)
 class TESObjectWEAP : public TESBoundObject

@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "ExtraDataList.h"
 
 // @f4 0x1401082e0
 namespace f4m_1401082e0 {
@@ -281,10 +282,6 @@ struct SceneObject;
 struct WorldReference;
 struct LinkedReference;
 
-struct ExtraDataList
-{
-    LinkedReference* FUN_140093a10();
-};
 
 struct SceneVTable
 {
@@ -371,7 +368,7 @@ uint32_t VisibilityVisitor::FUN_140108650(const ReferencePtr& target)
     if (target.Get() && target.Get()->GetSceneObject())
     {
         if (FUN_14040ee40(target.Get()) ||
-            (target.Get()->GetExtraData()->FUN_140093a10() && target.Get()->baseForm &&
+            (target.Get()->GetExtraData()->GetPrimitive() && target.Get()->baseForm &&
              target.Get()->baseForm->type == 0x1b))
         {
             SceneObject* scene = target.Get()->GetSceneObject();

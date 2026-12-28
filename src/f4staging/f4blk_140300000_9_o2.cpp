@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "BGSLocalizedString.h"
 
 // @f4 0x140309070
 namespace f4m_140309070 {
@@ -427,9 +428,6 @@ void FUN_1403095c0(int64_t *argument1,char argument2)
 
 // @f4 0x140309660
 namespace f4m_140309660 {
-class BGSLocalizedString {
-    const char* data;
-};
 struct TESConditionItem;
 class TESCondition {
     TESConditionItem* head;

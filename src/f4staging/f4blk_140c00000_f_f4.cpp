@@ -5,6 +5,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140c0f690
 namespace f4m_140c0f690 {
@@ -270,17 +271,6 @@ public:
 enum ENUM_FORM_ID {
 };
 
-// A form that has bounds; the TESForm header is all this function reads.  src: RTTI
-class TESBoundObject {
-public:
-    virtual ~TESBoundObject();
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-};
 
 
 // One item of an inventory and its stacks.  src: PC_PDB_2019 BGSInventoryItem
@@ -419,7 +409,7 @@ private:
 struct Unknown140c0fd40Func {
     void operator()(const BGSInventoryItem& item) const
     {
-        if (item.pObject->formType == *itemTypeID && HasIndexedStackActivity(&item, 0)) {
+        if (item.pObject->cFormType == *itemTypeID && HasIndexedStackActivity(&item, 0)) {
             PipboyInventoryData::StackEntry* entry = owner->GetMergeableStackEntry(&item, item.GetStackAt(item.GetEquippedStackID()));
             if (entry) {
                 comparisonItems->Add(entry);

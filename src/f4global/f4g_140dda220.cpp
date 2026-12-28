@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include "BSTEventSink.h"
 #include "BSReadWriteLock.h"
+#include "BaseExtraList.h"
 
 // src: PC_PDB_2019 (NiPointer<Actor>, the one member); the special members are the engine's usual intrusive
 // reference counting, written out here.
@@ -116,14 +117,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (name); three pointers wide, members unresolved.
-class BaseExtraList
-{
-public:
-    void* pHead;
-    void* pTail;
-    void* pFlags;
-};
 
 // src: PC_PDB_2019 0x140080710
 bool FUN_140080710(const BaseExtraList* apList, unsigned char aucType);   // BaseExtraList::HasExtra

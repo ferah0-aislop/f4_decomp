@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fedea0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -134,10 +135,6 @@ public:
   float fTimeMultiplier; // 0x78
 };
 
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-};
 extern BGSEquipIndex DAT_1458e2998;
 
 class TESObjectWEAP {

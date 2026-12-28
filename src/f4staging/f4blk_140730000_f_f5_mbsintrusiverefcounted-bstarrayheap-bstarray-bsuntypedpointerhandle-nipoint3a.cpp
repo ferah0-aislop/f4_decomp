@@ -22,6 +22,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <utility>
+#include "TESFullName.h"
 
 // @f4 0x14073f830
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -234,10 +235,6 @@ public:
     virtual ~TESChildCell();
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString strFullName;
-};
 
 class TESWorldSpace;
 class TESObjectCELL : public TESForm, public TESFullName {

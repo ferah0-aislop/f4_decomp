@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140c11300
 namespace f4m_140c11300 {
@@ -18,7 +19,6 @@ public:
 class TESFileArray;
 
 
-class TESBoundObject : public TESForm {};
 
 class BGSInventoryItem {
 public:

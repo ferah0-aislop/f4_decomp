@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1403fa2b0
 namespace f4m_1403fa2b0 {
@@ -58,7 +59,6 @@ public:
     char pad08[0x12];
     unsigned char formType;
 };
-class TESBoundObject : public TESForm {};
 class TESNPC : public TESForm {};
 class TESFaction : public TESForm {};
 
@@ -1188,7 +1188,6 @@ public:
   char pad08[0xc];
   unsigned formID;
 };
-class TESBoundObject : public TESForm {};
 class BGSOutfit : public TESForm {};
 
 class BaseExtraList {

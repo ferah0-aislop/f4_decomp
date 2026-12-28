@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include <stdint.h>
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x1403af3f0
 namespace f4m_1403af3f0 {
@@ -741,12 +742,6 @@ uint64_t FUN_1403afeb0(uint64_t arg1)
 // @f4 0x1403afed0
 namespace f4m_1403afed0 {
 class TESFileArray;
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    const char* fullName;
-};
 
 struct CellSpinLock
 {
@@ -806,12 +801,6 @@ void* FUN_1403afef0_Object::FUN_1403afef0() const
 // @f4 0x1403aff10
 namespace f4m_1403aff10 {
 class TESFileArray;
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    const char* fullName;
-};
 
 struct CellSpinLock
 {

@@ -2,6 +2,12 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "hkPlanarPrelude.h"
+#include "BGSLocalizedString.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "LOADED_REF_DATA.h"
+#include "BaseExtraList.h"
+#include "TESBoundObject.h"
 extern const float DAT_142c66a48;
 extern const float DAT_142c66a4c;
 extern const float DAT_142c66a5c;
@@ -46,14 +52,11 @@ struct BGSEncounterZone;
 class BGSInventoryList;
 class BGSKeyword;
 struct BGSLightingTemplate;
-struct BGSLocalizedString;
 class BGSLocation;
 struct BGSLocationRefType;
 struct BGSMod__Template__Items;
 struct BGSMusicType;
 struct BGSNavmeshableObject;
-class BGSPreviewTransform;
-class BGSSoundTagComponent;
 struct BGSTransform;
 struct BGSWaterCollisionManager__AutoWater;
 struct BSConnectPoint__Parent;
@@ -138,7 +141,6 @@ struct BSTSmartPointer_MovementControllerNPC_BSTSmartPointerIntrusiveRefCount_;
 struct BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_;
 struct BSTaskJobber;
 struct BSTaskJobber__Task;
-struct BaseExtraList;
 class BipedAnim;
 struct CastPowerItem;
 class CombatController;
@@ -146,7 +148,6 @@ struct DynamicNavmesh;
 struct DynamicNavmesh__BuildThread;
 class ExtraDataList;
 struct LOADED_CELL_DATA;
-struct LOADED_REF_DATA;
 class MagicItem;
 struct MagicTarget__SpellDispelData;
 class MovementControllerNPC;
@@ -173,7 +174,6 @@ class Perks;
 struct PowerUtils__PowerGrid;
 struct QueuedPromoteLocationReferencesTask;
 struct ScrapHeap;
-class TESBoundObject;
 struct TESBoundObject__BOUND_DATA;
 class TESFaction;
 class TESFileArray;
@@ -380,9 +380,6 @@ public:
 static_assert(sizeof(BGSKeyword) == 40, "size of BGSKeyword");
 static_assert(offsetof(BGSKeyword, iFormID) == 20, "iFormID offset");
 static_assert(offsetof(BGSKeyword, cFormType) == 26, "cFormType offset");
-struct BGSLocalizedString {
-    BSFixedStringCS StringData;
-};
 struct BSTArray_SpecialRefData_BSTArrayHeapAllocator_ {
     BSTArrayHeapAllocator base_BSTArrayHeapAllocator;
     BSTArrayBase base_BSTArrayBase;
@@ -487,15 +484,6 @@ struct BGSNavmeshableObject {
     BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_ spEmbeddedNavmesh;
 };
 static_assert(sizeof(BGSNavmeshableObject) == 8, "size of BGSNavmeshableObject");
-class BGSPreviewTransform {
-public:
-    uint8_t pad_0[8];
-    BGSTransform *pTransform;
-};
-class BGSSoundTagComponent {
-public:
-    uint8_t pad_0[8];
-};
 struct BSModelDB__HandleListHead {
     BSModelDB__HandleListHead__HandleList *pHead;
 };
@@ -735,11 +723,6 @@ struct BSTaskJobber {
     bool bSharedSlots;
     uint8_t pad_51[7];
 };
-struct BaseExtraList {
-    BSExtraData *pHead;
-    BSExtraData **ppTail;
-    uint8_t *pFlags;
-};
 static_assert(sizeof(BaseExtraList) == 24, "size of BaseExtraList");
 struct DynamicNavmesh {
     uint8_t pad_0[8];
@@ -776,16 +759,6 @@ static_assert(offsetof(ExtraDataList, ExtraData) == 8, "ExtraData offset");
 static_assert(offsetof(ExtraDataList, ExtraRWLock) == 32, "ExtraRWLock offset");
 struct NiPointer_NiAVObject_ {
     NiAVObject *m_pObject;
-};
-struct LOADED_REF_DATA {
-    BSModelDB__HandleListHead HandleList;
-    NiPointer_NiAVObject_ m_spData3D;
-    TESWaterForm *pCurrentWaterType;
-    float fRelevantWaterHeight;
-    float fCachedRadius;
-    uint16_t iFlags;
-    int16_t iUnderwaterCount;
-    uint8_t pad_24[4];
 };
 static_assert(sizeof(LOADED_REF_DATA) == 40, "size of LOADED_REF_DATA");
 struct NavMeshObstacleManager {
@@ -877,21 +850,6 @@ static_assert(sizeof(PowerUtils__PowerGrid) == 112, "size of PowerUtils__PowerGr
 struct TESBoundObject__BOUND_DATA {
     NiNPShortPoint3 BoundMin;
     NiNPShortPoint3 BoundMax;
-};
-class TESBoundObject {
-public:
-    uint8_t pad_0[8];
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t pad_1b[5];
-    TESBoundObject__BOUND_DATA BoundData;
-    uint8_t pad_2c[4];
-    BGSMod__Template__Items ObjectTemplate;
-    BGSPreviewTransform PreviewTransform;
-    BGSSoundTagComponent SoundTagComponent;
 };
 static_assert(sizeof(TESBoundObject) == 104, "size of TESBoundObject");
 static_assert(offsetof(TESBoundObject, iFormID) == 20, "iFormID offset");
@@ -1966,7 +1924,7 @@ struct TESObjectREFRBoundsVtbl {
 static inline ExtraDataList &workshopQExtra(TESObjectREFR *apRef) { return *(apRef->spExtraList).pPtr; }
 static inline TESObjectCELL *workshopGetParentCell(TESObjectREFR *apRef) { return apRef->pParentCell; }
 static inline bool workshopIs3DLoaded(const TESObjectREFR *apRef) {
-    if (apRef->pLoadedData) return (apRef->pLoadedData->iFlags & 1) != 0;
+    if (apRef->pLoadedData) return (apRef->pLoadedData->usFlags & 1) != 0;
     return false;
 }
 

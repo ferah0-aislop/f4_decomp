@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dc74e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -164,12 +165,6 @@ public:
     unsigned char eWeaponType;          // 2cf
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int iIndex;
-};
 
 // src: PC_PDB_2019 (BGSObjectInstance: the object and its instance data)
 class BGSObjectInstance

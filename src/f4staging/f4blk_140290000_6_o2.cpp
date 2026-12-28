@@ -6,10 +6,10 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <new>
+#include "TESBoundObject.h"
 
 // @f4 0x1402960c0
 namespace f4m_1402960c0 {
-class TESBoundObject : public TESForm {};
 
 struct RegionObjectList;
 

@@ -6,6 +6,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140388460
 namespace f4m_140388460 {
@@ -300,10 +301,6 @@ public:
     bool ShouldReset(unsigned int auiHours, bool abForce) const;
 };
 
-class TESObjectCELL {
-public:
-    static bool CheckShouldReset(unsigned int auiHours, unsigned int auiLastSeen, bool abForce);
-};
 
 class Calendar {
 public:

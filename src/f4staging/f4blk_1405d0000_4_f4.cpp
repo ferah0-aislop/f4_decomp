@@ -8,6 +8,7 @@
 #include <string.h>
 #include <new>
 #include "BSFixedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1405d4500
 namespace f4m_1405d4500 {
@@ -206,7 +207,6 @@ class MemoryManager;
 class TESCondition;
 class TESFile;
 class TESForm;
-class TESFullName;
 class TESQuest;
 class TESQuestStage;
 class TESQuestStageItem;
@@ -346,11 +346,6 @@ public:
 };
 
 class TESQuest;
-class TESFullName {
-public:
-  void *methods;
-  void *localizedName;
-};
 class BGSStoryManagerTreeForm : public TESForm {
   char treeState[8];
 };

@@ -10,6 +10,9 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // src: PDB 1.10.155 0x1409d0c00 (the target)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, template and parameter names, the captured
@@ -146,17 +149,7 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-// src: PDB 1.10.155 (base)
-class TESObject : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (class TESObjectARMO: the first base; struct TESObjectARMO::InstanceData: the base)
 class TESObjectARMO : public TESBoundObject
@@ -185,17 +178,6 @@ public:
     static unsigned int GetFormHealth(const TESForm* apForm, const TBO_InstanceData* apData);
 };
 
-// src: PDB 1.10.155 (class; GetInstanceData, GetHealth and IsBroken)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    // src: PC_PDB_2019 0x14008a430
-    TBO_InstanceData* GetInstanceData() const;
-    // src: PC_PDB_2019 0x14008b2b0
-    float GetHealth(const TESBoundObject* apObj) const;
-    // src: PC_PDB_2019 0x14008b240
-    bool IsBroken() const;
-};
 
 // src: PDB 1.10.155 (class, the nested class Stack: its virtual destructor, base, members, flag enumeration, QExtra and
 // IsEquipped; the nested functor classes: their virtual slots, bases, members and constructors); the bodies of QExtra,

@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x1402a8140
 namespace f4m_1402a8140 {
@@ -580,9 +581,6 @@ enum EntrySlot {
 };
 }
 
-struct BGSLocalizedString {
-    BSFixedString StringData;
-};
 
 struct TESCondition {
     void* pHead;

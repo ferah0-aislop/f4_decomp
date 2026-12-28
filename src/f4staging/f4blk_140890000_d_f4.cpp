@@ -18,6 +18,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 // @f4 0x14089d3b0
 namespace f4m_14089d3b0 {
@@ -309,11 +310,6 @@ void CombatController::Update()
 
 // @f4 0x14089d540
 namespace f4m_14089d540 {
-class ExtraDataList
-{
-public:
-    void AddBadPositionExtra();
-};
 
 
 class Actor

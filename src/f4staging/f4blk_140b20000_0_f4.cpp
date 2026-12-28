@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b20110
 namespace f4m_140b20110 {
@@ -109,9 +110,6 @@ enum ENUM_FORM_ID {
 };
 
 
-// An object that can be placed in the world.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-};
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T>

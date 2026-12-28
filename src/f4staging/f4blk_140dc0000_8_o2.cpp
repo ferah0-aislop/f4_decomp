@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dc81e0
 namespace f4m_140dc81e0 {
@@ -246,7 +247,6 @@ uint32_t FUN_140dc8e80(char* arg0, char* arg1)
 namespace f4m_140dc8fe0 {
 class Actor;
 class TESObjectWEAP;
-class BGSEquipIndex { public: uint32_t value; };
 class TaskQueueInterface
 {
 public:

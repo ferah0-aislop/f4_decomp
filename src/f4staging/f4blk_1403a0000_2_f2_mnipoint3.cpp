@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403a2390
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -16,11 +17,6 @@ namespace f4m_1403a2390 {
 // TESChildCell; pdb_function 0x1403a2390 (params cdata, coord, auiFlags; locals iy, ix, point); shared TESForm.h, NiPoint3.h.
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class TESObjectCELL
-{
-public:
-    void GetDataXandY(int& riX, int& riY) const;
-};
 
 class NiNode;
 class BSTriShape;

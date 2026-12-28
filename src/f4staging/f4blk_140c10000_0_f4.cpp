@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140c10240
 namespace f4m_140c10240 {
@@ -15,7 +16,6 @@ public:
 class TESFileArray;
 
 
-class TESBoundObject : public TESForm {};
 
 class BGSInventoryItem {
 public:

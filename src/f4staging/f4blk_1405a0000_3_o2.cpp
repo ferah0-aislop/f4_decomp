@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "TESFullName.h"
 
 // @f4 0x1405a3000
 namespace f4m_1405a3000 {
@@ -340,7 +341,7 @@ struct CLASS_DATA {
 };
 
 // src: PC_PDB_2019 (TESFullName 0x20, TESDescription 0x30, TESTexture 0x48: stand-ins for their sizes)
-class TESFullName { public: virtual ~TESFullName(); void* pName; };
+
 class TESDescription { public: virtual ~TESDescription(); uint64_t uiData[2]; };
 class TESTexture { public: virtual ~TESTexture(); void* pTexture; };
 

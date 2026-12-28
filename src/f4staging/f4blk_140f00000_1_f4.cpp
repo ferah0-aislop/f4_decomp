@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140f01910
 namespace f4m_140f01910 {
@@ -188,9 +189,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 };
 
 
-// A cell.  src: RTTI (TESObjectCELL); form type 0x3f
-class TESObjectCELL : public TESForm {
-};
 
 
 // A BSTArray of pointers on the heap allocator.

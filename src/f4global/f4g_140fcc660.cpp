@@ -27,6 +27,8 @@
 #include "IKeywordFormBase.h"
 #include "OBJ_REFR.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "BaseExtraList.h"
+#include "BGSEquipIndex.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -374,11 +376,6 @@ template<class T> class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int iIndex;
-};
 
 // src: PC_PDB_2019 (TESBoundObject: the base instance data slot)
 class TESBoundObject : public TESForm
@@ -610,16 +607,6 @@ public:
     TESObjectREFR* pTarget;     // 0x18
 };
 
-// src: PC_PDB_2019 (BaseExtraList: GetExtraData)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
-};
 
 // src: PC_PDB_2019 (ExtraDataList: the extra list and its lock)
 class ExtraDataList

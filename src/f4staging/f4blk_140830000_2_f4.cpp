@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140832600
 namespace f4m_140832600 {
@@ -113,8 +114,6 @@ enum ENUM_FORM_ID {
 };
 
 
-class TESBoundObject : public TESForm {
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

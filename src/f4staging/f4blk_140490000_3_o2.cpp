@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x140493020
 namespace f4m_140493020 {
@@ -201,10 +202,7 @@ struct TESWeather;
 
 // TESFullName and TESTexture: the base classes of TESWorldSpace between offsets 32 and 64.
 // Their contents are not touched by this unit, so only their sizes are modelled.
-struct TESFullName {
-    void* unk00;
-    void* unk08;
-};
+
 
 struct TESTexture {
     void* unk00;
@@ -1213,12 +1211,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    const char* pName;
-};
 class TESTexture
 {
 public:

@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140ba6040
 namespace f4m_140ba6040 {
@@ -46,7 +48,6 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-struct TESBoundObject {};
 struct BGSInventoryItem {
     TESBoundObject* object;
     void* stackData;
@@ -1185,11 +1186,6 @@ namespace f4m_140ba6f50 {
 // BGSInventoryItem::ForEachStack<<lambda_8a9ad0e58934075848bbf27337d2ca79> > (src: PC_PDB_2019 0x140ba6f50)
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class ExtraDataList
-{
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 struct IndexArray_140ba6f50
 {

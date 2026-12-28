@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x140a64330
 namespace f4m_140a64330 {
@@ -231,10 +232,6 @@ struct BSStringT {
     unsigned short sMaxLen;    // 0x0a
 };
 
-class BGSLocalizedString {
-public:
-    BSStringPoolEntry* pData;  // 0x00
-};
 
 class TESQuestTarget;
 

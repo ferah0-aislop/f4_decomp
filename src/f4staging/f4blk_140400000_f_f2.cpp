@@ -9,6 +9,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14040f560
 namespace f4m_14040f560 {
@@ -264,11 +265,6 @@ struct LOADED_REF_DATA {
     bool TestFlag(uint32_t bit) const { return (usFlags >> bit) & 1; }
 };
 
-class TESBoundObject {
-public:
-    char pad00[0x1a];
-    uint8_t cFormType;
-};
 
 #define VPAD4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define VPAD16(n) VPAD4(n##a) VPAD4(n##b) VPAD4(n##c) VPAD4(n##d)

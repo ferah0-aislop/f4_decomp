@@ -13,6 +13,7 @@
 #include "Setting.h"
 #include <DirectXMath.h>
 #include <math.h>
+#include "TESObjectCELL.h"
 
 // Kit NiMatrix3.h declares MakeZRotation / MakeYRotation / operator* out of line;
 // the game inlines these DirectXMath bodies here (Win8 SDK <DirectXMath.h>).
@@ -195,11 +196,6 @@ public:
 
 class BSShaderAccumulator : public NiObject {};
 
-class TESObjectCELL {
-public:
-    unsigned int GetDataDirectionalXY();
-    unsigned int GetDataDirectionalZ();
-};
 
 class BGSLightingTemplate {
 public:

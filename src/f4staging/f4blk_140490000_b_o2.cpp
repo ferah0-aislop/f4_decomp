@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14049b0d0
 namespace f4m_14049b0d0 {
@@ -652,8 +653,6 @@ public:
     unsigned int iFormID;       // 0x14
 };
 
-class TESObjectCELL : public TESForm {
-};
 
 class TESWorldSpace : public TESForm {
 public:

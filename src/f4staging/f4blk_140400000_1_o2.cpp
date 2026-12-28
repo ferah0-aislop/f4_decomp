@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x140401050
 namespace f4m_140401050 {
@@ -347,12 +348,6 @@ enum ENUM_FORM_ID
     kFormType_SCOL = 0x25
 };
 
-class ExtraDataList
-{
-public:
-    BSExtraData* GetByType(uint8_t aucType);
-    bool HasExtra(uint8_t aucType) const;
-};
 
 class IAnimationGraphManagerHolder
 {
@@ -467,7 +462,7 @@ bool TESObjectREFR::CanCollectObject() const
         if (Get3D() && !IsDisabled() && !AnimGraphHolder.HasAnimationGraphManager() && !IsSkyStaticRef() && !IsMarker())
         {
             bcollectable = (!IsNonOccluderOrCollected() && !pBaseObject->IsNonOccluderOrCollected());
-            bcollectable = bcollectable && (spExtraList->GetByType(0x6d) == nullptr);
+            bcollectable = bcollectable && (spExtraList->GetExtraData(0x6d) == nullptr);
             bcollectable = bcollectable && (!spExtraList->HasExtra(0x8b) && !GetBaseLocationRefType());
             bcollectable = bcollectable && FUN_140418290(*spExtraList);
             bcollectable = bcollectable && !spExtraList->HasExtra(0x36);
@@ -522,11 +517,10 @@ bool FUN_140401940_Form::FUN_140401940(FUN_140401940_Form* other)
 namespace f4m_140401b90 {
 class TESBoundObject;
 class TESForm;
-class ExtraDataList { public: long references; };
 struct ExtraPointer {
     ExtraDataList* ptr;
     ExtraPointer(const ExtraPointer& other) : ptr(other.ptr) {
-        if (ptr) _InterlockedIncrement(&ptr->references);
+        if (ptr) _InterlockedIncrement(reinterpret_cast<long*>(&ptr->uiRefCount));
     }
     void Release();
 };
@@ -657,7 +651,7 @@ extern void FUN_141b0f2e0(char*, void*, bool);
 
 inline void ExtraPointer::Release() {
     ExtraDataList* released = ptr;
-    if (released && !_InterlockedDecrement(&released->references)) {
+    if (released && !_InterlockedDecrement(reinterpret_cast<long*>(&released->uiRefCount))) {
         FUN_140080790(released);
         if (DAT_1438cce00 != 2) FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
         FUN_141b0f2e0(&DAT_1438cc980, released, false);

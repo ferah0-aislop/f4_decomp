@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <new>
+#include "BGSLocalizedString.h"
 
 // @f4 0x140cb1d90
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -17,10 +18,6 @@ namespace f4m_140cb1d90 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 class BGSTextureSet;
-class BGSLocalizedString {
-public:
-  BSFixedStringCS StringData;
-};
 
 namespace BGSCharacterMorph {
 struct Preset {

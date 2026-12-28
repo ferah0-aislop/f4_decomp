@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESBoundObject.h"
 
 
 // @f4 0x14018f8e0
@@ -334,13 +335,6 @@ public:
     unsigned char cFlags;
 };
 
-class TESBoundObject
-{
-public:
-    virtual void Unk000();
-
-    unsigned long long unk008[12];
-};
 
 class TESGrass : public TESBoundObject, public TESModel
 {

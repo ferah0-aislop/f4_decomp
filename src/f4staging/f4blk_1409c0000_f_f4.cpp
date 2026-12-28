@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1409cf570
 namespace f4m_1409cf570 {
@@ -14,7 +16,6 @@ class BGSInventoryItem;
 class BSExtraData;
 class BSReadWriteLock;
 class BSScrapArrayAllocator;
-class BaseExtraList;
 class MemoryManager;
 class NiAVObject;
 class NiUpdateData;
@@ -46,7 +47,6 @@ struct WriteGuard {
     explicit WriteGuard(BSReadWriteLock& r) : lock(&r) { FUN_141b109b0(lock); }
     ~WriteGuard() { if (lock) FUN_141b10c00(lock); }
 };
-class BaseExtraList { public: void* entries[3]; };
 struct ExtraDataList {
     void* references;
     BaseExtraList ExtraData;
@@ -91,10 +91,6 @@ public:
     void *parent, *camera;
     unsigned flags;
     NiUpdateData() : time(0), parent(0), camera(0), flags(0) {}
-};
-struct TESBoundObject {
-    char formInfo[0x1a];
-    unsigned char formType;
 };
 class BGSInventoryItem {
 public:
@@ -195,7 +191,7 @@ struct Preview {
     BGSInventoryItem*& item;
     BGSInventoryItem::Stack*& stack;
     int operator()(BGSInventoryItem& entry) const {
-        if (entry.pObject && entry.pObject->formType == 0x1d) {
+        if (entry.pObject && entry.pObject->cFormType == 0x1d) {
             BGSInventoryItem*& found = item;
             BGSInventoryItem::Stack*& selected = stack;
             const auto checkStack = [&](BGSInventoryItem::Stack& s) -> bool {
@@ -364,10 +360,6 @@ extern const RefHandle DAT_1438cce04;
 class BSReadWriteLock {
 public:
   unsigned state[2];
-};
-class BaseExtraList {
-public:
-  void *entries[3];
 };
 extern void FUN_141b109b0(BSReadWriteLock *self) throw();
 extern void FUN_141b10c00(BSReadWriteLock *self) throw();

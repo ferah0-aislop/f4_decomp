@@ -10,6 +10,8 @@
 #include <xmmintrin.h>
 #include <new>
 #include "TESForm.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1402fd4c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -31,7 +33,6 @@ public:
     unsigned char pad_000c[0x4];
 };
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
-class TESBoundObject;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
@@ -54,7 +55,6 @@ public:
 };
 
 
-class TESBoundObject;
 
 namespace BSCRC32
 {
@@ -282,43 +282,7 @@ private:
 	TTableType<TKeyType, TValueType> scatterTable;
 };
 
-// src: PC_PDB_2019 base layout and bound-object component names
-class TESObject : public TESForm
-{
-};
 
-class TESBoundObject : public TESObject
-{
-    struct Bounds
-    {
-        int16_t minX, minY, minZ;
-        int16_t maxX, maxY, maxZ;
-    };
-
-    struct ObjectTemplateItems
-    {
-        void* items;
-        void* properties;
-        unsigned int itemCount;
-    };
-
-    struct PreviewTransform
-    {
-        void* component;
-        void* transform;
-    };
-
-    struct SoundTagComponent
-    {
-        void* component;
-        void* tags;
-    };
-
-    Bounds boundData;
-    ObjectTemplateItems objectTemplate;
-    PreviewTransform previewTransform;
-    SoundTagComponent soundTagComponent;
-};
 
 // src: PC_PDB_2019 base layout and model component names
 class TESModel : public BaseFormComponent

@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 class TESFileArray {
 public:
@@ -16,7 +17,6 @@ struct UnloadedRefData {
 
 class TESDataHandler;
 class ProcessLists;
-class TESObjectCELL : public TESForm {};
 class TESWorldSpace : public TESForm {};
 extern TESDataHandler *DAT_1458cf080;
 extern TESForm *FUN_140152c90(unsigned);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x140e5b540
 namespace f4m_140e5b540 {
@@ -63,10 +64,6 @@ public:
 };
 class TESWorldSpace;
 class TESObjectCELL;
-class ExtraDataList {
-public:
-  char GetPowerArmorState() const throw();
-};
 class TESObjectREFR {
 public:
   char referenceData[0xb8];

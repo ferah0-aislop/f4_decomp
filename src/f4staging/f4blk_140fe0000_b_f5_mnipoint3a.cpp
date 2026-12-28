@@ -13,6 +13,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140febdd0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -22,10 +23,6 @@ namespace f4m_140febdd0 {
 extern const __m128 DAT_142c4a520;  // Infinity mask for the vector length.
 extern BSFixedString DAT_1458d53c8; // Clip event name.
 
-class BGSEquipIndex {
-  public:
-    unsigned int uiIndex;
-};
 extern BGSEquipIndex DAT_1458e2998;
 
 // VATS camera timing settings.

@@ -7,6 +7,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x140566000
 namespace f4m_140566000 {
@@ -235,11 +236,6 @@ class TESFile;
 
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString strFullName;   // 0x08
-};
 
 class TESModel : public BaseFormComponent
 {

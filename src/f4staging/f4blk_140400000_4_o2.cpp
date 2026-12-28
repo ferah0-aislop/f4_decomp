@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140404320
 namespace f4m_140404320 {
@@ -575,11 +577,6 @@ public:
     PortalNode* pPortalHead;
 };
 
-class TESObjectCELL {
-public:
-    char pad00[0x44];
-    unsigned char cCellState;
-};
 
 
 class BSPortalView {
@@ -589,109 +586,6 @@ public:
     void* pLink1;
 };
 
-class TESBoundObject {
-public:
-    virtual void vf000();
-    virtual void vf001();
-    virtual void vf002();
-    virtual void vf003();
-    virtual void vf004();
-    virtual void vf005();
-    virtual void vf006();
-    virtual void vf007();
-    virtual void vf008();
-    virtual void vf009();
-    virtual void vf010();
-    virtual void vf011();
-    virtual void vf012();
-    virtual void vf013();
-    virtual void vf014();
-    virtual void vf015();
-    virtual void vf016();
-    virtual void vf017();
-    virtual void vf018();
-    virtual void vf019();
-    virtual void vf020();
-    virtual void vf021();
-    virtual void vf022();
-    virtual void vf023();
-    virtual void vf024();
-    virtual void vf025();
-    virtual void vf026();
-    virtual void vf027();
-    virtual void vf028();
-    virtual void vf029();
-    virtual void vf030();
-    virtual void vf031();
-    virtual void vf032();
-    virtual void vf033();
-    virtual void vf034();
-    virtual void vf035();
-    virtual void vf036();
-    virtual void vf037();
-    virtual void vf038();
-    virtual void vf039();
-    virtual void vf040();
-    virtual void vf041();
-    virtual void vf042();
-    virtual void vf043();
-    virtual void vf044();
-    virtual void vf045();
-    virtual void vf046();
-    virtual void vf047();
-    virtual void vf048();
-    virtual void vf049();
-    virtual void vf050();
-    virtual void vf051();
-    virtual void vf052();
-    virtual void vf053();
-    virtual void vf054();
-    virtual void vf055();
-    virtual void vf056();
-    virtual void vf057();
-    virtual void vf058();
-    virtual void vf059();
-    virtual void vf060();
-    virtual void vf061();
-    virtual void vf062();
-    virtual void vf063();
-    virtual void vf064();
-    virtual void vf065();
-    virtual void vf066();
-    virtual void vf067();
-    virtual void vf068();
-    virtual void vf069();
-    virtual void vf070();
-    virtual void vf071();
-    virtual void vf072();
-    virtual void vf073();
-    virtual void vf074();
-    virtual void vf075();
-    virtual void vf076();
-    virtual void vf077();
-    virtual void vf078();
-    virtual void vf079();
-    virtual void vf080();
-    virtual void vf081();
-    virtual void vf082();
-    virtual void vf083();
-    virtual void vf084();
-    virtual void vf085();
-    virtual void vf086();
-    virtual void vf087();
-    virtual void vf088();
-    virtual void vf089();
-    virtual void vf090();
-    virtual void vf091();
-    virtual void vf092();
-    virtual void vf093();
-    virtual void vf094();
-    virtual void vf095();
-    virtual void vf096();
-    virtual void vf097();
-    virtual void vf098();
-    virtual void Unk318(void* ap3D);
-};
 struct BaseVT {
     char pad[0x318];
     void (*pUnk318)(TESBoundObject*, void*);

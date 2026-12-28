@@ -13,6 +13,7 @@
 #include <nmmintrin.h>
 #include <cstddef>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 extern NiPoint3 DAT_145c08da0;
 extern float DAT_1438052f8;
@@ -76,10 +77,6 @@ public:
     uint8_t ucPreviousMeshLODLevel;
 };
 
-class TESObjectCELL {
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 class PlayerCamera {
 public:

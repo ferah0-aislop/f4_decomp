@@ -2,6 +2,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 class Actor;
 class TESPackage;
@@ -125,7 +126,6 @@ public:
     TESForm *pBaseObject;
     ObjectHandle FUN_140411410();
 };
-struct BGSEquipIndex { unsigned index; };
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();

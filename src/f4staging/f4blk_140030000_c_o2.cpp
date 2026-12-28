@@ -5,6 +5,9 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14003c3b0
 namespace f4m_14003c3b0 {
@@ -334,7 +337,6 @@ char BGSObjectInstanceExtra_14003cd00::FUN_14003cd00(const BSFadeNode_14003cd00&
 // @f4 0x14003cdc0
 namespace f4m_14003cdc0 {
 class TBO_InstanceData;
-class TESObject;
 
 template <class CharT, int MaxSize, template <class> class AllocPolicy>
 class BSStringT;
@@ -354,19 +356,8 @@ public:
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-class TESObject : public TESForm {
-};
 
-class TESBoundObject : public TESObject {
-};
 
-class TESFullName : public BaseFormComponent {
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-
-    BSFixedString fullName;
-};
 
 namespace BGSMod {
 namespace Template {

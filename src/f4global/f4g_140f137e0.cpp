@@ -10,8 +10,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include <new>
+#include "TESObjectCELL.h"
 
-class TESObjectCELL : public TESForm {}; // src: PC_PDB_2019
 
 // Q4: the cell load state byte; its field is not in the shared headers yet.
 inline unsigned char GetCellState(const TESObjectCELL* cell)

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1400f52e0
 namespace f4m_1400f52e0 {
@@ -354,12 +355,6 @@ class NiNode;
 class NiDirectionalLight;
 class NiFogProperty;
 class GridCellArray;
-class TESObjectCELL
-{
-  public:
-    void GetDataXandY(int&, int&) const;
-    bool IsRefListLocked();
-};
 class LoadedAreaBound
 {
   public:

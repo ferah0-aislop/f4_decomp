@@ -6,6 +6,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140e25010
 namespace f4m_140e25010 {
@@ -485,12 +486,6 @@ class TESBoundObject;
 // The instance data of a base object (its mods).  src: RTTI
 class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetHealthPerc  // src: modding community (Buffout 4 PDB)
-    float FUN_14008b320();
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -524,7 +519,7 @@ struct BGSInventoryItem {
 struct BestHealth81e8e7cb {
     BSContainer::ForEachResult operator()(BGSInventoryItem::Stack& stack)
     {
-        float health = stack.extra->FUN_14008b320();
+        float health = stack.extra->GetHealthPerc();
         if (!(health >= 0.0f)) {
             health = 1.0f;
         }

@@ -22,6 +22,12 @@
 #include <intrin.h>
 #include <math.h>
 #include <stddef.h>
+#include "BGSLocalizedString.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESObject.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 class TESRace;
 
@@ -43,22 +49,6 @@ public:
 };
 }}
 class BGSTransform;
-class BGSPreviewTransform : public BaseFormComponent {
-public:
-  BGSTransform *pTransform;
-};
-class BGSSoundTagComponent : public BaseFormComponent {};
-class TESObject : public TESForm {};
-class TESBoundObject : public TESObject {
-public:
-  typedef TBO_InstanceData InstanceData;
-  struct BOUND_DATA {
-    NiNPShortPoint3 BoundMin, BoundMax;
-  } BoundData;
-  BGSMod::Template::Items ObjectTemplate;
-  BGSPreviewTransform PreviewTransform;
-  BGSSoundTagComponent SoundTagComponent;
-};
 class TESIdleForm;
 class TESQuest;
 
@@ -115,14 +105,6 @@ class TESAmmo;
 class TESLevItem;
 // src: PC_PDB_2019 TESObjectWEAP base classes through WeaponData
 
-class BGSLocalizedString {
-public:
-  BSFixedStringCS StringData;
-};
-class TESFullName : public BaseFormComponent {
-public:
-  BGSLocalizedString strFullName;
-};
 namespace BSResource { class ID; }
 class TESModel : public BaseFormComponent {
 public:

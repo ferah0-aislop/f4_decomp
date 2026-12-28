@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140c25940
 namespace f4m_140c25940 {
@@ -32,10 +33,6 @@ public:
     T* GetMember(const BSFixedString& key);
 };
 
-class TESObjectCELL {
-public:
-    float GetNorthRotation();
-};
 
 struct PlayerCamera {
     char reserved[0x194];

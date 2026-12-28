@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140162040
 namespace f4m_140162040 {
@@ -17,9 +18,6 @@ public:
     static void AddCompileIndex(uint32_t& formId, TESFile* file);
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 void* FUN_14082f6b0(uint32_t formId);
 TESForm* FUN_140152c90(uint32_t formId);

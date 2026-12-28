@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
+#include "TESFullName.h"
 
 // @f4 0x140492160
 namespace f4m_140492160 {
@@ -278,17 +279,6 @@ public:
     unsigned char unknown010[0x10];
 };
 
-// src: PDB 1.10.155 (base, virtual slots 7 to 8, the size, 0x10)
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    unsigned char unknown008[0x8];
-};
 
 template <class TStringElem, int TStringSize, template <class, class> class TStringPolicy> class BSStringT;
 template <class TMemPolicyElem, class TMemPolicySize> class DynamicMemoryManagementPol;

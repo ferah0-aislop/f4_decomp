@@ -1,14 +1,9 @@
 #include "f4_common.h"
+#include "ExtraDataList.h"
 
 class BSExtraData;
-class ExtraDataList;
 class MemoryManager;
 uint8_t * FUN_1400860e0(uint8_t *self,uint8_t *a1);
-class ExtraDataList {
-public:
-    ::BSExtraData * AddExtra(::BSExtraData *);
-    ::BSExtraData * GetExtraData(unsigned char) const;
-};
 class MemoryManager {
     friend uint8_t * ::FUN_1400860e0(uint8_t *self,uint8_t *a1);
 public:

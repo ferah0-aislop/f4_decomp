@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x140c6d4f0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -13,7 +14,6 @@ namespace f4m_140c6d4f0 {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
 class Actor;
-class TESBoundObject;
 class EffectItem;
 class EffectSetting;
 class MagicItem;
@@ -297,25 +297,6 @@ public:
 class AlchemyItem : public MagicItem {
 };
 
-class TESBoundObject {
-public:
-    unsigned __int64 unknown000;
-    unsigned __int64 unknown008;
-    unsigned __int64 unknown010;
-    unsigned short unknown018;
-    unsigned char unknown01a;
-    unsigned char unknown01b;
-    unsigned int unknown01c;
-    unsigned __int64 unknown020;
-    unsigned __int64 unknown028;
-    unsigned __int64 unknown030;
-    unsigned __int64 unknown038;
-    unsigned __int64 unknown040;
-    unsigned __int64 unknown048;
-    unsigned __int64 unknown050;
-    unsigned __int64 unknown058;
-    unsigned __int64 unknown060;
-};
 
 class TESObjectREFR {
 public:
@@ -689,7 +670,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
     bool bDispel = arData.pEffectItem ? !EffectArchetypes::IsFlagSet(arData.pEffectItem->pEffectSetting->unknown0d0, 0x10) : false;
 
     bool bWorn;
-    if (arData.pSource && arData.pEffectItem && eSpellType == (MagicSystem::SpellType)6 && arData.pEffectItem->Check0f0() && arData.pEffectItem->Check0f4() && (arData.pSource->unknown01a == 0x2d || GetTargetStatsObject()->WearingObject(arData.pSource, 0)))
+    if (arData.pSource && arData.pEffectItem && eSpellType == (MagicSystem::SpellType)6 && arData.pEffectItem->Check0f0() && arData.pEffectItem->Check0f4() && (arData.pSource->cFormType == 0x2d || GetTargetStatsObject()->WearingObject(arData.pSource, 0)))
         bWorn = true;
     else
         bWorn = false;

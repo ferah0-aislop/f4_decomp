@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140aef450
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -167,12 +168,6 @@ public:
     BGSKeywordForm keywords;          // 0x210
 };
 
-// src: PC_PDB_2019 (ExtraDataList::GetInstanceData)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem and its stacks)
 class BGSInventoryItem

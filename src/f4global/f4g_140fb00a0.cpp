@@ -7,6 +7,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -181,11 +182,6 @@ static inline hkVector4f physicsPoint(const NiPoint3 &p) {
 }
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;
-class TESObjectCELL : public TESForm {
-public:
-    bool GetWaterHeight(const NiPoint3&, float&, ObjectRefHandle*);
-    bhkWorld* GetbhkWorld() const;
-};
 struct BGSExplosion { char explosionData[0x134]; unsigned flags; };
 class NiAVObject;
 // FindReferenceFor3D takes only the scene object and returns a raw reference.
@@ -216,7 +212,7 @@ bool Explosion::TestExplosionUnderWater() {
                 !(data.Location.z + heightFraction * fOuterRadius >= fwaterHeight))
             underWater = true;
         else {
-            bhkWorld *world = cell->GetbhkWorld();
+            bhkWorld *world = cell->GetHavokWorld();
             const NiPoint3A lo = minCorner(data.Location, DAT_1438487d0);
             const NiPoint3A hi = maxCorner(data.Location, DAT_1438487d0);
             hkAabb aabb;

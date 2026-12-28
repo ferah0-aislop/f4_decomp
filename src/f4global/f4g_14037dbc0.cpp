@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include <new>
+#include "TESFullName.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 
@@ -23,10 +24,6 @@ public:
     unsigned uiChunkSize;  // 0x2b8
     unsigned uiChunkHeaderOffset;
     unsigned uiCurrentFileOffset;  // 0x2c0
-};
-class TESFullName : public BaseFormComponent {
-public:
-    void* strFullName;
 };
 class BGSKeywordForm : public BaseFormComponent {
 public:

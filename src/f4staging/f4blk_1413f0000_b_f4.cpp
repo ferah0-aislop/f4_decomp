@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1413fb0b0
 namespace f4m_1413fb0b0 {
@@ -1032,7 +1033,6 @@ public:
     T* m_pObject;
 };
 
-class TESBoundObject;
 class TESContainer;
 
 
@@ -1124,10 +1124,6 @@ public:
 // TESObjectREFR::HasContainer  src: PC_PDB_2019 0x1404011f0
 TESContainer* FUN_1404011f0(const TESObjectREFR* apRef);
 
-// src: PC_PDB_2019 (TESBoundObject)
-class TESBoundObject : public TESForm
-{
-};
 
 // Points the smart pointer at the handle's object; clears a stale handle and the pointer.
 // src: PC_PDB_2019 0x14000ab60

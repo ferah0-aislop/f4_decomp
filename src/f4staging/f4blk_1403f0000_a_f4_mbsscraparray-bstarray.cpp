@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1403fac60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -112,10 +113,6 @@ public:
 
 class ExtraDataList;
 
-// src: PC_PDB_2019 (TESBoundObject, a TESForm)
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
 class BGSInventoryItem

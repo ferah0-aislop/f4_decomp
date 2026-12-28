@@ -13,6 +13,7 @@
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 class TESWorldSpace;
 class TESObjectCELL;
@@ -125,7 +126,6 @@ struct SmartPtr_14000ac90;
 bool ResolveHandle_14000ac90(const unsigned int*, SmartPtr_14000ac90&);
 struct Owner_140e33e70;
 
-class TESBoundObject : public TESForm {};
 class PackageLocation;
 struct Owner_140e33e70;
 Owner_140e33e70* ReleaseOwner(Owner_140e33e70*, unsigned int);

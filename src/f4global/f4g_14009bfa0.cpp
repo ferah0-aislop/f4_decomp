@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // src: PC_PDB_2019 0x14009bfa0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, layouts, virtual slots; the save
@@ -1416,14 +1417,6 @@ public:
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 };
 
-// src: PDB 1.10.155 (member)
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // src: PDB 1.10.155 (base range, members, GetExtraData, SaveGame)
 class ExtraDataList

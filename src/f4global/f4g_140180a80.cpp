@@ -18,6 +18,7 @@
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include <xmmintrin.h>
+#include "TESBoundObject.h"
 
 struct _RTL_CRITICAL_SECTION;
 typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
@@ -200,11 +201,6 @@ public:
     const NiTransform &GetWorldTransform() const { return m_kWorld; }
 };
 
-class TESBoundObject {
-public:
-    virtual ~TESBoundObject();
-    char pad_0008[0x60];
-};
 
 class BSTextureSet {
 public:

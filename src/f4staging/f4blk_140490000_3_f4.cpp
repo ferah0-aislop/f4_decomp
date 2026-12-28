@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "TESFullName.h"
 
 // @f4 0x140493070
 namespace f4m_140493070 {
@@ -103,11 +104,6 @@ private:
     uint32_t m_uiPrevious;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString name;  // 0x08
-};
 
 class TESTexture : public BaseFormComponent
 {

@@ -8,6 +8,8 @@
 #include "BSTSingletonSDM.h"
 #include "BSTEventSource.h"
 #include <new>
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x141270000
 namespace f4m_141270000 {
@@ -16,10 +18,6 @@ namespace InventoryInterface { class Handle; }
 class FavoritesManager;
 class PipboyObject;
 
-class ExtraDataList {
-public:
-    char GetQuickkeyIndex() const;
-};
 
 class BGSInventoryItem {
 public:
@@ -569,9 +567,6 @@ bool Owner::FUN_141270670(const void* key) {
 namespace f4m_141270710 {
 extern "C" void FUN_141b10830(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct TESBoundObject {
-    uint8_t pad0[104];
-};
 
 struct FavoriteComponentEntry {
     TESBoundObject const* key;
@@ -739,10 +734,6 @@ bool FavoritesManager::DoesItemProvideComponentForFavoritedItem(const TESBoundOb
 
 // @f4 0x141270960
 namespace f4m_141270960 {
-// src: PC_PDB_2019
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019
 class BGSConstructibleObject : public TESForm

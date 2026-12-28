@@ -11,6 +11,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <new>
+#include "TESFullName.h"
 
 class TESWorldSpace;
 class BSNavmeshInfo;
@@ -162,11 +163,6 @@ public:
     bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
 };
 
-// src: PC_PDB_2019 (class key)
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString strFullName;
-};
 
 // The lock policy of a scoped read lock: BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy>.  src: PC_PDB_2019 (class key, Unlock)
 template <class T>

@@ -2,6 +2,7 @@
 #include "TESForm.h"
 #include <new>
 #include <string.h>
+#include "TESFullName.h"
 
 class TESFile;
 class TESObjectCELL;
@@ -38,11 +39,6 @@ class Items;
 }
 }
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    void *strFullName;
-};
 
 class TESTexture {
 public:

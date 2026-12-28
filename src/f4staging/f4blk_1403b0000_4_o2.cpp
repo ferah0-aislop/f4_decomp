@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x1403b4610
 namespace f4m_1403b4610 {
@@ -257,11 +258,6 @@ public:
 };
 
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    uint64_t sFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:

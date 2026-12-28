@@ -8,6 +8,7 @@
 #include <type_traits>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140db01c0
 namespace f4m_140db01c0 {
@@ -465,10 +466,6 @@ namespace f4m_140db0a90 {
 class BGSKeyword;
 class TBO_InstanceData;
 class TESBoundObject;
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 class IKeywordFormBase {

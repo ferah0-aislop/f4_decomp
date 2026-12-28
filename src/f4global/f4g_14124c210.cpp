@@ -5,17 +5,13 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Actor.h"
+#include "TESObjectCELL.h"
 
 // src: PC_PDB_2019 0x14124c210
 
 class bhkWorld;
 class HandleManager;
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 template <class T>
 class NiPointer {

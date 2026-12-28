@@ -12,6 +12,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "Setting.h"
+#include "BGSEquipIndex.h"
 
 class Actor;
 class ActorValueInfo;
@@ -41,16 +42,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BGSEquipIndex, 4 bytes)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(unsigned int auiIndex) : uiIndex(auiIndex)
-    {
-    }
-
-    unsigned int uiIndex;   // 0x0
-};
 
 // src: PC_PDB_2019 (IAnimationGraphManagerHolder, the setter used here)
 class IAnimationGraphManagerHolder

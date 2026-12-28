@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140d79810
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -74,11 +75,6 @@ class BSFurnitureMarker {
 class TESFurniture {
   public:
     const BSFurnitureMarker *GetMarker(unsigned) throw();
-};
-class TESObjectCELL : public TESForm {
-  public:
-    char cellData[0x24];
-    unsigned char cCellState;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
   public:

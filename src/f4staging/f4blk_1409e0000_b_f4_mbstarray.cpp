@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1409ebba0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -58,14 +59,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-
-    void* pHead;
-    void* pTail;
-    void* pPresence;
-};
 
 class ExtraDataList {
 public:

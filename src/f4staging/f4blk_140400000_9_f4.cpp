@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140409cf0
 namespace f4m_140409cf0 {
@@ -82,11 +83,6 @@ public:
 class TESObjectLIGH;
 class NiAVObject;
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 class BipedAnim : public BSIntrusiveRefCounted
 {
@@ -455,9 +451,6 @@ class NiAVObject;
 class NiNode;
 class Actor;
 class TESObjectREFR;
-class BGSEquipIndex {
-  unsigned uiIndex;
-};
 namespace TESAudio {
 void LockAcousticSpace(bool);
 }

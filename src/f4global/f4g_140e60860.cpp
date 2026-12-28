@@ -11,6 +11,10 @@
 #include "NiTransform.h"
 #include "Setting.h"
 #include <type_traits>
+#include "BaseExtraList.h"
+#include "BGSEquipIndex.h"
+#include "ExtraDataList.h"
+#include "TESObjectCELL.h"
 
 // src: PC_PDB_2019 0x140e60860
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -102,11 +106,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e60860
-class TESObjectCELL
-{
-public:
-    void AttachReference3D(TESObjectREFR*, bool, bool);
-};
+
 
 class PlayerCamera
 {
@@ -126,11 +126,6 @@ public:
     static bool SetFlagRecurse(NiAVObject*, EShaderPropertyFlag, bool, bool, EShaderPropertyFlag);
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int index;
-};
 extern BGSEquipIndex DAT_1458e2998;
 extern BSFixedString DAT_1458d5338;
 
@@ -201,14 +196,6 @@ public:
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandles;
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char) const;
-    BSExtraData* head;
-    BSExtraData** tail;
-    void* presence;
-};
 
 class ExtraRefractionProperty : public BSExtraData
 {
@@ -244,16 +231,6 @@ struct BSAutoReadLock
     }
 };
 
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    BaseExtraList list;
-    BSReadWriteLock lock;
-
-    ExtraRefractionProperty* GetRefractionPropertyExtra();
-    ExtraDismemberedLimbs* GetDismembermentExtra();
-    bool RemoveExtra(unsigned char);
-};
 
 // src: reasoned typed dispatch for virtual members missing from the shared declarations
 template<class Method, class T> inline Method& Virtual(T* object, unsigned int slot)
@@ -379,8 +356,8 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
             ExtraDataList* extras = apActor->spExtraList.pPtr;
             ExtraAnimGraphPreload* preload;
             {
-                BSAutoReadLock locker(&extras->lock);
-                preload = static_cast<ExtraAnimGraphPreload*>(extras->list.GetExtraData(0xCE));
+                BSAutoReadLock locker(&extras->ExtraRWLock);
+                preload = static_cast<ExtraAnimGraphPreload*>(extras->ExtraData.GetExtraData(0xCE));
             }
             if (preload && preload->ready)
             {

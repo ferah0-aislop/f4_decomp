@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140ecdaa0
 namespace f4m_140ecdaa0 {
@@ -30,23 +31,6 @@ public:
 };
 
 
-// src: RTTI (TESBoundObject: TESForm at 0; 0x68 bytes)
-// src: modding-community layout (the members)
-class TESBoundObject : public TESForm
-{
-public:
-    int16_t boundMin[3];        // 20  object bounds
-    int16_t boundMax[3];        // 26
-    uint32_t unk2C;             // 2c
-    void* unk30;                // 30
-    float unk38;                // 38
-    uint32_t unk3C;             // 3c
-    void* unk40;                // 40
-    void* unk48;                // 48
-    void* unk50;                // 50
-    void* unk58;                // 58
-    void* unk60;                // 60
-};
 
 // src: RTTI (TESActorBaseData, the actor base data component of TESNPC)
 // src: modding-community layout (the actor base flags at 08)

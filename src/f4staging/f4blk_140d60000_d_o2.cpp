@@ -8,6 +8,7 @@
 #include <new>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140d6d020
 namespace f4m_140d6d020 {
@@ -969,11 +970,6 @@ public:
     NiPoint3 worldTranslate;
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 class BSSoundHandle
 {

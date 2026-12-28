@@ -5,6 +5,7 @@
 #include "AIProcess.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 class BGSLocation;
 class BGSScene;
@@ -50,12 +51,7 @@ struct HighProcessData
 };
 
 // src: PDB 1.10.155 (only sCellFlags)
-class TESObjectCELL
-{
-public:
-    unsigned char pad_0000[0x40];
-    unsigned short sCellFlags;   // 0x40
-};
+
 
 // src: PDB 1.10.155 (the Actor virtual table slot the walk calls)
 struct ActorVTbl

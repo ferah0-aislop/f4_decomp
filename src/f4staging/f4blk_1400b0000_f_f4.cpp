@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1400bf040
 namespace f4m_1400bf040 {
@@ -745,14 +746,6 @@ public:
     uint8_t cEtype;
 };
 
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char aeType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
-};
 
 class BSIntrusiveRefCounted {
 public:

@@ -7,6 +7,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1406ef2c0
 namespace f4m_1406ef2c0 {
@@ -143,7 +144,6 @@ template <class Handle>
 inline NiPointer<T>::NiPointer(const Handle &h) throw() : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
-class TESBoundObject : public TESForm {};
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 struct OBJ_REFR {
   NiPoint3A Angle, Location;

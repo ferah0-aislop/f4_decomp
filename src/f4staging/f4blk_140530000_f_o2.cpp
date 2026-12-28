@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "TESFullName.h"
 
 // @f4 0x14053f000
 namespace f4m_14053f000 {
@@ -1554,10 +1555,6 @@ public:
     ForEachResult FUN_14053f2d0(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -1639,10 +1636,6 @@ public:
     ForEachResult FUN_14053f380(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:

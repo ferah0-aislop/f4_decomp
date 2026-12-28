@@ -5,6 +5,7 @@
 #include "BSPointerHandle.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 class BGSExplosion;
 class EffectItem;
@@ -45,17 +46,6 @@ public:
     }
 };
 
-// src: reasoned (cell flag bit 0 = interior)
-class TESObjectCELL : public TESForm
-{
-public:
-    unsigned int uiUnknown20;
-    unsigned int uiUnknown24;
-    uint64_t uiUnknown28;
-    uint64_t uiUnknown30;
-    uint64_t uiUnknown38;
-    unsigned short sCellFlags;   // 0x40
-};
 
 // src: reasoned (BGSProjectile DATA, laid out as in the Fallout 3 / New Vegas projectile data)
 struct BGSProjectileData

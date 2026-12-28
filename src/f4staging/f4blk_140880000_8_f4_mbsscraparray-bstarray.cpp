@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1408881d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -21,10 +22,6 @@ public:
   NiPoint3A(const NiPoint3 &p) { x = p.x; y = p.y; z = p.z; }
 };
 
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class HandleManager;
 

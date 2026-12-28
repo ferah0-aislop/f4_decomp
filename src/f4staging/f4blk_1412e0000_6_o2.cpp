@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x1412e6000
 namespace f4m_1412e6000 {
@@ -59,12 +60,6 @@ class TESBoundObject;
 // The instance data of a base object (its mods).  src: RTTI
 class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::GetUniqueID  // src: modding community (Buffout 4 PDB)
-    void FUN_140097c20(uint16_t& uniqueID, uint32_t& baseID);
-};
 
 namespace GameScript {
 namespace {
@@ -101,7 +96,7 @@ struct FindBaseObjVisitor {
     {
         uint16_t id = 0;
         uint32_t baseID = 0;
-        extra->FUN_140097c20(id, baseID);
+        extra->GetUniqueID(id, baseID);
         if (id == uniqueID) {
             found = candidate;
         }

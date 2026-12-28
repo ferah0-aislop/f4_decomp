@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "TESForm.h"
+#include "ExtraDataList.h"
 
 // @f4 0x141419010
 namespace f4m_141419010 {
@@ -599,13 +600,6 @@ enum ForEachResult
 class TESActorBase;
 
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& ausUniqueID, unsigned int& auiContainerID) const;
-    TESActorBase* GetLevCreaOriginalBase() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem::Stack)
 class InventoryStack

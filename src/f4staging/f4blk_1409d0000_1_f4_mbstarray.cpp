@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1409d1200
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -214,11 +215,6 @@ template <class L> struct WritePolicy {
 template <class L> struct ReadPolicy {
   static void Lock(L &lock) { lock.LockForRead(); }
   static void Unlock(L &lock) { lock.UnlockRead(); }
-};
-class BaseExtraList {
-public:
-  void *entries[3];
-  bool RemoveExtra(unsigned char);
 };
 class ExtraDataList {
 public:

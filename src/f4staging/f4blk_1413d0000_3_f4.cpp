@@ -333,7 +333,6 @@ class TESFurniture { public: enum { kTypeID = 0x2A }; };
 class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };

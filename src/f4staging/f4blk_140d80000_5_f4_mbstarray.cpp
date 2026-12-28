@@ -11,6 +11,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140d85b20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -186,13 +187,6 @@ public:
     BSTArray<FollowerInfo> FollowersA;   // name is a guess
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted
 {

@@ -8,6 +8,7 @@
 #include <type_traits>
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "TESFullName.h"
 
 // @f4 0x140332610
 namespace f4m_140332610 {
@@ -140,11 +141,6 @@ public:
     uint64_t unk60;                         // 60
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t unk08;  // 08
-};
 
 class TESRaceForm : public BaseFormComponent
 {

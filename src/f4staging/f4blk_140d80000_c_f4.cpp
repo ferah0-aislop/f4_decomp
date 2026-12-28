@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
 
 // @f4 0x140d8c020
 namespace f4m_140d8c020 {
@@ -176,9 +177,6 @@ public:
     unsigned char cFormType;
 };
 
-class TESFullName : public BaseFormComponent {
-    const char* strFullName;
-};
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     BSSpinLock GrassCreateLock, GrassTaskLock;

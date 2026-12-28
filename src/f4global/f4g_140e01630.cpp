@@ -19,6 +19,8 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "BGSEquipIndex.h"
+#include "ExtraDataList.h"
 
 class Actor;
 class ActorValueInfo;
@@ -160,11 +162,6 @@ public:
     virtual void RestoreActorValue(const ActorValueInfo& value, float amount);
 };
 class TESActorBase : public TESForm {};
-class ExtraDataList {
-public:
-    TESActorBase* GetLevCreaOriginalBase() const;
-    TESRace* GetPowerArmorRace() const;
-};
 
 class IAnimationGraphManagerHolder {
 public:
@@ -368,10 +365,6 @@ public:
     T* GetObject() const { return static_cast<T*>(object); }
 };
 
-class BGSEquipIndex {
-public:
-    unsigned index;
-};
 
 namespace BGSBodyPartDefs {
     enum LIMB_ENUM { NoLimb = -1, Torso, Head, LimbCount = 26 };

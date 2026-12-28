@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x140e86090
 namespace f4m_140e86090 {
@@ -24,10 +25,6 @@ public:
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 };
 
-class TESBoundObject : public TESForm {
-public:
-    virtual ~TESBoundObject();
-};
 
 struct ObjectEquipParams {
     uint32_t m_field00;

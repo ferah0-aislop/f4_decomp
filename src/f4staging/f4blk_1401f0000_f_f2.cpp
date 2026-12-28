@@ -3,13 +3,13 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <math.h>
+#include "TESBoundObject.h"
 
 // @f4 0x1401ffdb0
 namespace f4m_1401ffdb0 {
 extern "C" float DAT_142c48d60;
 extern "C" float DAT_1436dbbe8;
 
-class TESBoundObject : public TESForm {};
 class BGSComponent : public TESForm {};
 
 class TESObjectREFR

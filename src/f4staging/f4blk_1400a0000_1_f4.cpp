@@ -8,6 +8,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1400a1cb0
 namespace f4m_1400a1cb0 {
@@ -189,13 +190,6 @@ public:
     BSTArray<float, BSTArrayHeapAllocator> OffsetsA;
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;    // name is a guess
-    BSExtraData** ppTail;  // name is a guess
-    void* pPresence;       // name is a guess
-};
 
 // src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes; the field names are reasoned).
 class BSReadWriteLock

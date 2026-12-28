@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140409470
 namespace f4m_140409470 {
@@ -865,10 +866,6 @@ struct ObjectVTable
     BipedHolder* (*slot162)(TESForm* self);
 };
 
-struct BGSEquipIndex
-{
-    unsigned int value;
-};
 
 struct WeaponInstance
 {

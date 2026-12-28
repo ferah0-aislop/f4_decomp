@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <emmintrin.h>
 #include <new>
+#include "TESBoundObject.h"
 
 // @f4 0x140d33020
 namespace f4m_140d33020 {
@@ -142,9 +143,6 @@ uint32_t FUN_140d331a0(char* arg0)
 namespace f4m_140d33390 {
 extern __declspec(thread) int DAT_146a8c9c0;
 
-struct TESBoundObject : TESForm
-{
-};
 
 struct QueueWithOverflowTESBoundObject64
 {

@@ -7,6 +7,8 @@
 #include "IKeywordFormBase.h"
 #include <stdint.h>
 #include <string.h>
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14006a180
 namespace f4m_14006a180 {
@@ -103,18 +105,7 @@ void AlchemyData_14006a1d0::LoadFrom(LoadBuf_14006a1d0* buf) {
 
 // @f4 0x14006a330
 namespace f4m_14006a330 {
-class TESBoundObject : public TESForm
-{
-public:
-    uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
-};
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
@@ -617,11 +608,6 @@ public:
     } soundTag;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* fullName;
-};
 
 // src: RTTI AlchemyItem, slot zero represented by its deleting destructor signature
 class AlchemyItem;

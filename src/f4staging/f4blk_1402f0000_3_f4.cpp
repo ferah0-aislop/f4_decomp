@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "TESFullName.h"
 
 // @f4 0x1402f3360
 namespace f4m_1402f3360 {
@@ -120,11 +121,6 @@ public:
     NiPoint3 Scale;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString cFullName;
-};
 
 class TESDescription : public BaseFormComponent
 {

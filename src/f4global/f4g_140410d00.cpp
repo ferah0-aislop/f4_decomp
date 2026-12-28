@@ -14,6 +14,9 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BaseFormComponent.h"
 #include <new>
+#include "TESObject.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x140410d00 (function name and parameter name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -101,50 +104,17 @@ inline int WorldToCellCoord(float afVal)
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
 class NiAVObject;
-class TESBoundObject;
-class TESObject;
 class TESObjectREFR;
 class TESWaterForm;
 template <class T0> class NiPointer;
 
-// src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 74 to 85 (overload groups in descending slot order), the size, 0x20)
-class TESObject : public TESForm
-{
-public:
-    TESObject();
 
-    virtual ~TESObject();
-    virtual bool IsBoundAnimObject();
-    virtual TESWaterForm* GetWaterType() const;
-    virtual bool IsAutoCalc() const;
-    virtual void SetAutoCalc(bool);
-    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool);
-    virtual void UnClone3D(TESObjectREFR* apRequester);
-    virtual bool IsMarker();
-    virtual bool IsOcclusionMarker();
-    virtual bool ReplaceModel();
-    virtual unsigned int IncRef();
-    virtual unsigned int DecRef();
-    virtual NiAVObject* LoadGraphics(TESObjectREFR* apRef);
-};
-
-// src: PDB 1.10.155 (base, the constructor, methods GetBoundSize, the size, 0x68, gaps named by their offset)
-class TESBoundObject : public TESObject
-{
-public:
-    TESBoundObject();
-
-    float GetBoundSize() const;
-
-    unsigned char unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
 class BSNonReentrantSpinLock;
 class GameSettingCollection;
-class TESFullName;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
@@ -153,19 +123,6 @@ template <class T0> class BSSimpleList;
 template <int I0, int I1> class BSUntypedPointerHandle;
 template <class T0> class SettingT;
 
-// src: PDB 1.10.155 (base, virtual slots 7 to 8 (overload groups in descending slot order), the overrides declared, static members, the size, 0x10, gaps named by their offset)
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    static const unsigned int uiComponentType;
-
-    unsigned char unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases, the constructor, the members used, at their offsets, static members, the size, 0xf0, gaps named by their offset)
 class TESObjectCELL : public TESForm, public TESFullName
@@ -205,7 +162,6 @@ public:
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
 struct BSSpinLock;
-class TESFullName;
 class TESObjectCELL;
 class TESTexture;
 class TESWorldSpace;
@@ -306,7 +262,6 @@ class Projectile;
 enum RESET_3D_FLAGS;
 class TBO_InstanceData;
 class TESActorBase;
-class TESBoundObject;
 class TESContainer;
 class TESFile;
 class TESForm;

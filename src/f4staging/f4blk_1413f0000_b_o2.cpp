@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include <type_traits>
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1413fb050
 namespace f4m_1413fb050 {
@@ -751,11 +752,6 @@ bool FindInventoryObj(const TESObjectREFR& arContainer, unsigned short ausUnique
 
 // @f4 0x1413fb990
 namespace f4m_1413fb990 {
-class ExtraDataList
-{
-public:
-    void GetUniqueID(uint16_t& id, uint32_t& flags) const;
-};
 
 struct UniqueId { uint16_t id; uint32_t flags; };
 

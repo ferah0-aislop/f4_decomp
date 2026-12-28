@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1411c1780
 namespace f4m_1411c1780 {
@@ -17,11 +18,6 @@ enum ATTACK_STATE_ENUM
 	ATTACK_STATE_15 = 15
 };
 
-class BGSEquipIndex
-{
-public:
-	uint32_t uiIndex;
-};
 
 class Actor : public TESForm, public BSHandleRefObject
 {

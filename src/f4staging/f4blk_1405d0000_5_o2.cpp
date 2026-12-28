@@ -6,6 +6,7 @@
 #include <new>
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
 
 // @f4 0x1405d5560
 namespace f4m_1405d5560 {
@@ -591,13 +592,7 @@ class BGSStoryManagerTreeForm : public TESForm {
 };
 
 // src: PC_PDB_2019 0x1405d5e60
-class TESFullName {
-public:
-    virtual ~TESFullName();
 
-private:
-    const char* fullName;
-};
 
 // src: PC_PDB_2019 0x1405d5e60
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
@@ -700,12 +695,6 @@ class BGSStoryManagerTreeForm : public TESForm {
     BGSStoryManagerBranchNode* parent;
 };
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    const char* fullName;
-};
 
 
 template <class First, class Second>

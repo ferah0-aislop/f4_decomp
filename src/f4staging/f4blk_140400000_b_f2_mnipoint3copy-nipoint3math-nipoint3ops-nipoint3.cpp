@@ -7,6 +7,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "ExtraDataList.h"
 
 // @f4 0x14040b230
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -41,10 +42,6 @@ struct SplineGenerationParams {
     uint16_t usNumTiles;        // 0x44
 };
 
-class ExtraDataList {
-public:
-    bool GetBendableSplineInfo(float* apThickness, float* apSlack, NiPoint3* apHalfExtent, bool* apDetached) const;
-};
 
 class TESBoundObject {
 public:

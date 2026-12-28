@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "TESFullName.h"
 
 // @f4 0x14060d070
 namespace f4m_14060d070 {
@@ -387,11 +388,7 @@ template void InstantiateVtable_14060d7d4<TESRace>();
 // @f4 0x14060d7e0
 namespace f4m_14060d7e0 {
 // src: RTTI, TESRace base classes in vtable order
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString fullName;
-};
+
 
 class TESDescription : public BaseFormComponent
 {

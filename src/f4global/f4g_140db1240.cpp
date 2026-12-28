@@ -20,6 +20,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x140db1240 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and
@@ -243,7 +244,6 @@ public:
 };
 
 class Actor;
-class TESBoundObject;
 class TESObjectCELL;
 class TESWorldSpace;
 class AIProcess;
@@ -269,12 +269,6 @@ enum DEFAULT_OBJECT
 };
 
 
-// src: PDB 1.10.155 (base, the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (class, bases up to 0xb8 in the PDB's order, the members used and their methods; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,

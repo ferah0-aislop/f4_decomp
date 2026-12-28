@@ -3,6 +3,9 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSSimpleList.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 class BGSAttackDataMap;
 class BGSAimModel;
@@ -68,10 +71,6 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-// src: RTTI (form component names and bases); reasoned names for their data
-class TESObject : public TESForm
-{
-};
 
 namespace BGSMod
 {
@@ -86,23 +85,11 @@ class Items : public BaseFormComponent
 }
 }
 
-class TESBoundObject : public TESObject
-{
-    NiPoint3 boundMin;
-    NiPoint3 boundMax;
-    BGSMod::Template::Items objectTemplate;
-    BGSPreviewTransform* previewTransform;
-    BGSSoundTagComponent* soundTagComponent;
-};
 
 class TESBoundAnimObject : public TESBoundObject
 {
 };
 
-class TESFullName : public BaseFormComponent
-{
-    BSFixedString fullName;
-};
 
 class TESModel : public BaseFormComponent
 {

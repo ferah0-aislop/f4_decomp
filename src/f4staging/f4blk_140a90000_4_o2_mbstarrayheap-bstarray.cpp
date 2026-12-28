@@ -17,6 +17,8 @@
 #include <type_traits>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESBoundObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140a946c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -104,21 +106,9 @@ public:
     REFR_LOCK* pLock;               // 18
 };
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 class TBO_InstanceData;
 
-// src: PDB 1.10.155 (class, GetInstanceData)
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // src: PDB 1.10.155 (member, the dereference): a private stand-in because the shared header for this type is not used here
 template <class T> struct BSTSmartPointerIntrusiveRefCount;

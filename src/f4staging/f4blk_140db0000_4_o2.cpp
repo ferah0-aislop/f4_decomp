@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140db47e0
 namespace f4m_140db47e0 {
@@ -18,10 +19,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140db47e0
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
+
 
 // src: PC_PDB_2019 0x140db47e0
 class Actor {
@@ -716,10 +714,6 @@ bool Object_140db4e50::FUN_140db4e50()
 
 // @f4 0x140db4ea0
 namespace f4m_140db4ea0 {
-// Which hand or slot an item is equipped in.  src: modding community (Buffout 4 PDB)
-struct BGSEquipIndex {
-    uint32_t index;
-};
 
 class TESAmmo;
 class BGSAimModel;

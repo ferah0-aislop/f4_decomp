@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b10ce0
 namespace f4m_140b10ce0 {
@@ -65,7 +66,6 @@ class TBO_InstanceData;
 class BGSKeyword;
 class BGSSoundDescriptorForm;
 class TESFurniture : public TESForm {};
-class TESBoundObject : public TESForm {};
 class BGSConstructibleObject : public TESForm {
 public:
     char recipeComponents[0x40];

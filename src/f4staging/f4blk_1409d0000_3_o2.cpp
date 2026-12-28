@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "ExtraDataList.h"
 
 // @f4 0x1409d3070
 namespace f4m_1409d3070 {
@@ -613,11 +614,6 @@ BSContainer::ForEachResult FUN_1409d3e50(const ModAttachPointLambdaCaptures* apC
 
 // @f4 0x1409d3f70
 namespace f4m_1409d3f70 {
-class ExtraDataList
-{
-public:
-    bool CompareListForContainer(const ExtraDataList& arOther) const;
-};
 
 class BGSInventoryItem
 {

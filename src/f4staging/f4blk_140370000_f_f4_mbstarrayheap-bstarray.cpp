@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "BSPointerHandle.h"
 #include <new>
+#include "TESFullName.h"
 
 // @f4 0x14037f3d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -27,10 +28,6 @@ class TESFile {
   public:
     char fileState[0x2b8];
     unsigned uiChunkSize;
-};
-class TESFullName : public BaseFormComponent {
-  public:
-    void *strFullName;
 };
 class BGSKeywordForm : public BaseFormComponent {
   public:

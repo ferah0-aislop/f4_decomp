@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140499130
 namespace f4m_140499130 {
@@ -1081,11 +1082,6 @@ inline MemoryManager& MemoryManager::Instance()
     return DAT_1438cc980;
 }
 
-// src: PC_PDB_2019
-class TESObjectCELL {
-public:
-    virtual ~TESObjectCELL();
-};
 
 // src: PC_PDB_2019
 struct BSTScatterTableDefaultKVStorage {

@@ -7,14 +7,10 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x1401151e0
 namespace f4m_1401151e0 {
-class TESBoundObject {
-public:
-    char formData[0x1a];
-    unsigned char formType;
-};
 class BGSHazard;
 class TESWorldSpace;
 class ActorCause;
@@ -73,7 +69,7 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateHazardAtLocation(TESBoundOb
                                                                       TESObjectCELL *apInterior,
                                                                       TESWorldSpace *apWorld, bool abForcePersist) {
     Hazard *pHazard = 0;
-    if (apObject && apObject->formType == 0x34) {
+    if (apObject && apObject->cFormType == 0x34) {
         TESObjectCELL *pCell;
         if (apWorld) {
             short x = static_cast<short>(static_cast<int>(FloorToFloat(aLocation.x)) >> 12);

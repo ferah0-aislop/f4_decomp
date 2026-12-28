@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include <stdlib.h>
 #include "TESForm.h"
+#include "TESObject.h"
 
 // @f4 0x1404e7180
 #pragma push_macro("MemoryManager_1404e7180")
@@ -789,9 +790,6 @@ class SpellItem : public MagicItem
 {
 };
 
-class TESObject : public TESForm
-{
-};
 
 class TESObjectBOOK : public TESObject
 {

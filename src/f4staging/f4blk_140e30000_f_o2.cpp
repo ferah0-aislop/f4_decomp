@@ -6,6 +6,7 @@
 #include <new>
 #include <float.h>
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140e3f8b0
 namespace f4m_140e3f8b0 {
@@ -499,7 +500,6 @@ extern void FUN_140e21e90(void*, SaveReader*);
 extern void FUN_140d06e20(SaveReader*, void*, uint32_t, uint32_t);
 extern float DAT_14372baa8;
 
-class TESBoundObject : public TESForm {};
 class BGSListForm : public TESForm {};
 class TESObjectREFR : public TESForm, public RefObject {};
 class Actor : public TESObjectREFR {};

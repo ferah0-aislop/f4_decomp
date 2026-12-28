@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140db71e0
 namespace f4m_140db71e0 {
@@ -568,7 +569,6 @@ class BipedAnim;
 struct BSTSmartPointerIntrusiveRefCount {};
 class Actor;
 struct AIProcess;
-class BGSEquipIndex;
 class NiNode;
 
 template <class T, class U>
@@ -589,12 +589,6 @@ public:
     NiMatrix3 rotation;
 };
 
-class BGSEquipIndex
-{
-public:
-    int m_index;
-    BGSEquipIndex() : m_index(0) {}
-};
 
 class Actor
 {
@@ -661,7 +655,7 @@ float Actor::GetActualAimLooking() const
     float angle1 = 0.0f;
     float angle0 = 0.0f;
     BGSEquipIndex equipIndex = GetRangedWeaponEquipIndex();
-    if (equipIndex.m_index != -1)
+    if (equipIndex.uiIndex != -1)
     {
         AIProcess* aiProcess = m_aiProcess;
         BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>* biped = GetBiped();

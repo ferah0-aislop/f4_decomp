@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140b02070
 namespace f4m_140b02070 {
@@ -452,10 +453,6 @@ static inline PlayerCharacter *GetPlayer() { return DAT_145aa4388; }
 
 extern bool FUN_14000ac90(const ObjectRefHandle &aHandle, NiPointer<TESObjectREFR> &spSmartPointerOut) throw();
 
-class ExtraDataList {
-public:
-  TESForm *GetOwner() const throw();
-};
 
 class BGSInventoryItem {
 public:

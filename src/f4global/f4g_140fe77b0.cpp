@@ -2,6 +2,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 
 class TESObjectWEAP;
@@ -36,11 +37,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 
 template <class Event>

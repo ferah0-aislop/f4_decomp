@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140bae2e0
 namespace f4m_140bae2e0 {
@@ -328,7 +329,6 @@ ForEachResult Lambda140bae940::operator()(BGSMod::Attachment::Mod* apForm) const
 // @f4 0x140baecd0
 namespace f4m_140baecd0 {
 class BGSKeyword;
-class TESBoundObject : public TESForm {};
 namespace BGSMod { namespace Attachment {
 class Mod : public TESForm {
 public:

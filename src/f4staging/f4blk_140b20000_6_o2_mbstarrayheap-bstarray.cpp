@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b26a80
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -35,11 +36,6 @@ namespace BGSTypedFormValuePair
     unsigned int GetFormValue(BSTArray<BSTTuple<TESForm*, SharedVal>, BSTArrayHeapAllocator>* apPairs, const TESForm* apForm);
 }
 
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unk20[0x48];
-};
 
 class TESObjectMISC : public TESBoundObject
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x14040a190
 namespace f4m_14040a190 {
@@ -80,9 +81,6 @@ private:
     T* pointer;
 };
 
-class BGSEquipIndex {
-    uint32_t index;
-};
 
 struct LOADED_REF_DATA {
     void* loadedState;

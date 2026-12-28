@@ -5,6 +5,7 @@
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e79140
 namespace f4m_140e79140 {
@@ -71,10 +72,7 @@ void FUN_140e79190(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 // @f4 0x140e791e0
 namespace f4m_140e791e0 {
 // src: PC_PDB_2019 0x140e791e0
-struct BGSEquipIndex
-{
-    uint32_t uiIndex;
-};
+
 
 struct BSSoundHandle
 {
@@ -185,7 +183,6 @@ public:
     virtual ~TBO_InstanceData() throw();
     volatile long refCount;
 };
-class BGSEquipIndex { public: uint32_t index; };
 class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm* form, TBO_InstanceData* data) throw();

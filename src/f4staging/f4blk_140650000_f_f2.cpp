@@ -5,6 +5,7 @@
 #include "ActorValueOwner.h"
 #include <math.h>
 #include <cmath>
+#include "BGSEquipIndex.h"
 
 // @f4 0x14065fa90
 namespace f4m_14065fa90 {
@@ -153,11 +154,6 @@ template <class T> class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipIndex
-{
-  public:
-    unsigned int uiIndex;
-};
 
 class VATS
 {

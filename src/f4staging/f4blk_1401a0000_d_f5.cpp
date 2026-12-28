@@ -9,6 +9,8 @@
 #include <new>
 #include <windows.h>
 #include "BSTArray_inst.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1401ad640
 namespace f4m_1401ad640 {
@@ -17,8 +19,6 @@ extern uint32_t DAT_145aa4390;
 extern float DAT_1458d4a60;
 
 class TESObjectREFR;
-class TESBoundObject;
-class ExtraDataList;
 
 template <unsigned int T_BITS, unsigned int T_AGE_BITS>
 class BSUntypedPointerHandle {
@@ -66,30 +66,12 @@ public:
     T* pObj;
 };
 
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-    void SetFavorite(char acIndex);
-    char GetQuickkeyIndex() const;
-};
 
 class BSIntrusiveRefCounted {
 public:
     int32_t iRefCount;
 };
 
-class TESBoundObject : public TESForm {
-public:
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-};
 
 class BGSInventoryItem {
 public:

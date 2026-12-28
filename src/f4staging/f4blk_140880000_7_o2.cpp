@@ -8,6 +8,7 @@
 #include <float.h>
 #include "Actor.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1408874f0
 namespace f4m_1408874f0 {
@@ -154,9 +155,6 @@ class BGSObjectInstanceT {
     void* instanceData;
 };
 
-struct BGSEquipIndex {
-    uint32_t index;
-};
 
 template <class T>
 class CombatBehaviorContext {};
@@ -443,11 +441,6 @@ template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
-// An equip slot index.  src: PC_PDB_2019 BGSEquipIndex
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 // A time on the combat AI clock.  src: PC_PDB_2019 AITimeStamp
 class AITimeStamp {
@@ -520,11 +513,6 @@ void CombatBehaviorContextGrenade::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140887e30
 namespace f4m_140887e30 {
-// The weapon slot an attack state belongs to.  // src: PDB 1.10.155
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155
 enum ATTACK_STATE_ENUM

@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSTEventSink.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b0fab0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -15,15 +17,7 @@ namespace f4m_140b0fab0 {
 // src: PC_PDB_2019 0x140b0fab0 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-class TESObject : public TESForm
-{
-};
 
-class TESBoundObject : public TESObject
-{
-public:
-    unsigned char unknown020[0x48];
-};
 
 template <class T>
 class BSTArrayConstIterator

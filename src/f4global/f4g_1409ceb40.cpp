@@ -3,6 +3,7 @@
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 class ActorValueInfo;
 class AIProcess;
@@ -110,16 +111,6 @@ enum PROCESS_TYPE
     PROCESS_TYPE_NONE = 4
 };
 
-// src: PC_PDB_2019 (BaseExtraList)
-class BaseExtraList
-{
-public:
-    bool RemoveExtra(unsigned char aeType);
-
-    void* pHead;
-    void* pTail;
-    void* pPresence;
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList

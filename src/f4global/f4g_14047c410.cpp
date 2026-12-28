@@ -8,6 +8,7 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "BaseExtraList.h"
 
 class BSAutoReadLock {
 public:
@@ -26,14 +27,6 @@ enum EXTRA_DATA_TYPE {
     EXTRA_RESERVED_MARKERS = 0x7e
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:

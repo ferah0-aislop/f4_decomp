@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dfc260
 namespace f4m_140dfc260 {
@@ -973,10 +974,6 @@ void FUN_140dfcbb0(char* arg0)
 
 // @f4 0x140dfcd80
 namespace f4m_140dfcd80 {
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-};
 
 
 class NiObject {
@@ -1113,10 +1110,6 @@ void Actor::AttachArrow(const BSTSmartPointer<BipedAnim> &aspBiped, BGSEquipInde
 
 // @f4 0x140dfcf70
 namespace f4m_140dfcf70 {
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-};
 
 
 class NiObject {

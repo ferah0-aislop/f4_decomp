@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fe85b0
 namespace f4m_140fe85b0 {
@@ -143,11 +144,6 @@ public:
     T* GetObject() const { return reinterpret_cast<T*>(pObject); }
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 class NiAVObject;
 
@@ -1112,11 +1108,6 @@ template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
-// src: PC_PDB_2019 (class key)
-class BGSEquipIndex {
-public:
-    uint32_t index;
-};
 
 // src: PC_PDB_2019 (class key)
 class ProjectileLaunchData {

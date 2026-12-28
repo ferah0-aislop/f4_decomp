@@ -10,6 +10,7 @@
 #include <string.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESFullName.h"
 
 // @f4 0x1406901a0
 namespace f4m_1406901a0 {
@@ -19,11 +20,6 @@ struct ID;
 
 class BGSMaterialSwap;
 
-// src: RTTI and modding community
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString fullName;
-};
 
 // src: RTTI and modding community
 class TESModel : public BaseFormComponent {

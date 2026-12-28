@@ -9,6 +9,7 @@
 #include "Workshop_ContextData.h"
 #include "Workshop_ExtraData.h"
 #include "Workshop_WorkshopMenuNode.h"
+#include "TESBoundObject.h"
 
 class HandleManager;
 class NiAVObject;
@@ -52,7 +53,6 @@ inline Actor* AsActor(TESObjectREFR* reference) {
     return reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : nullptr;
 }
 
-class TESBoundObject : public TESForm {};
 
 class BGSListForm : public TESForm {
 public:

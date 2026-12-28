@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x141401420
 #pragma push_macro("VSLOT")
@@ -497,11 +498,6 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-struct LOADED_REF_DATA
-{
-    uint8_t pad00[0x20];
-    uint16_t usFlags;   // 20
-};
 
 
 

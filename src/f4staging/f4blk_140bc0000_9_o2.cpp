@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x140bc93e0
 namespace f4m_140bc93e0 {
@@ -446,7 +447,6 @@ class TESCondition {
 public:
     bool IsTrue(TESObjectREFR*, TESObjectREFR*) const;
 };
-struct BGSLocalizedString : BSFixedString {};
 extern const char* FUN_1401b2e10(const BGSLocalizedString*);
 struct BGSTerminal {
     struct BodyTextItem {

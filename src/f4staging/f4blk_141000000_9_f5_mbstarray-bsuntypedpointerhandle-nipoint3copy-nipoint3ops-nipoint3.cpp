@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x1410090e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -55,10 +56,6 @@ bool FUN_140023870(const ActorHandle &aHandle, NiPointer<Actor> &spSmartPointerO
 }
 
 extern const ActorHandle DAT_1438cce04;
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-};
 class ActorStance {
 public:
   unsigned char eStance;

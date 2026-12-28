@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x140b0c110
 namespace f4m_140b0c110 {
@@ -113,12 +114,6 @@ public:
     ComponentList* pComponents;
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    bool HasQuestObjectAlias() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's next stack at 0x10, its extra data list at 0x18)
 class BGSInventoryItem

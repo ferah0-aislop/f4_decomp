@@ -5,6 +5,7 @@
 #include "ActorValueOwner.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 class Actor;
 class ActorValueInfo;
@@ -86,12 +87,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arOther);
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex, 4 bytes)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 (ObjectEquipParams, 32 bytes)
 struct ObjectEquipParams

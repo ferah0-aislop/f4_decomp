@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "TESObjectCELL.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -349,10 +350,6 @@ public:
     bool GetFlag(unsigned int auiBit) const { return ((Data.iFlags >> auiBit) & 1) != 0; }
     unsigned char pad_0000[0xc0];
     BGSProjectileData Data;
-};
-class TESObjectCELL {
-public:
-    bhkWorld* GetHavokWorld();
 };
 class MagicItem;
 class ProjectileLaunchData {

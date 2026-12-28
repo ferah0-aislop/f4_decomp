@@ -23,6 +23,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x140fcd580 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -258,7 +259,6 @@ class TESBoundObject;
 class TESPackage;
 class TESTopicInfo;
 class TrapEntry;
-class BGSEquipIndex;
 struct BGSEquipSlot;
 enum BIPED_OBJECT
 {
@@ -497,14 +497,6 @@ class TESAmmo;
 class TESObjectWEAP;
 class TBO_InstanceData;
 
-// src: PDB 1.10.155 (class, members, the size, 0x4, and SaveGame with its parameter)
-class BGSEquipIndex
-{
-public:
-    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
-
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (class, members, the size, 0x18, GetActorCauseID and iActorCauseID)
 class ActorCause

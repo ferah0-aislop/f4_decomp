@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1403f33f0
 namespace f4m_1403f33f0 {
@@ -1229,45 +1230,6 @@ void Object_1403f3c90::FUN_1403f3c90()
 
 // @f4 0x1403f3cb0
 namespace f4m_1403f3cb0 {
-// The base object a reference places; only the obstacle query is used here.
-class TESBoundObject {
-public:
-    virtual void FormSlot00();
-    virtual void FormSlot01();
-    virtual void FormSlot02();
-    virtual void FormSlot03();
-    virtual void FormSlot04();
-    virtual void FormSlot05();
-    virtual void FormSlot06();
-    virtual void FormSlot07();
-    virtual void FormSlot08();
-    virtual void FormSlot09();
-    virtual void FormSlot10();
-    virtual void FormSlot11();
-    virtual void FormSlot12();
-    virtual void FormSlot13();
-    virtual void FormSlot14();
-    virtual void FormSlot15();
-    virtual void FormSlot16();
-    virtual void FormSlot17();
-    virtual void FormSlot18();
-    virtual void FormSlot19();
-    virtual void FormSlot20();
-    virtual void FormSlot21();
-    virtual void FormSlot22();
-    virtual void FormSlot23();
-    virtual void FormSlot24();
-    virtual void FormSlot25();
-    virtual void FormSlot26();
-    virtual void FormSlot27();
-    virtual void FormSlot28();
-    virtual void FormSlot29();
-    virtual void FormSlot30();
-    virtual void FormSlot31();
-    virtual void FormSlot32();
-    virtual void FormSlot33();
-    virtual bool GetObstacle() const;
-};
 
 // A placed reference.
 class TESObjectREFR {

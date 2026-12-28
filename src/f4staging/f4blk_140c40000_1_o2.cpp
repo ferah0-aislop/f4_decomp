@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140c410b0
 namespace f4m_140c410b0 {
@@ -48,13 +49,6 @@ namespace PlayerActiveEffectChanged { struct Event; }
 struct ConditionBoyEvent;
 namespace ActorItemEquipped { struct Event; }
 
-class TESBoundObject {
-public:
-    uint64_t vtable;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t formID;
-};
 
 class BGSInventoryItem {
 public:
@@ -146,8 +140,8 @@ BSEventNotifyControl PipboyStatsData::ProcessEvent(const BGSInventoryItemEvent::
     if (arEvent.hOwner == DAT_145aa4390) {
         const BGSInventoryItem* item = DAT_1458d4980->RequestInventoryItem(arEvent.hItem);
         if (item) {
-            uint32_t formID = item->object->formID;
-            if (formID == DAT_1459dcbb0->formID) {
+            uint32_t formID = item->object->iFormID;
+            if (formID == DAT_1459dcbb0->iFormID) {
                 unsigned int count = DAT_145aa4388->GetInventoryObjectCount(DAT_1459dcbb0);
                 CRITICAL_SECTION* lock = &dataLock;
                 EnterCriticalSection(lock);
@@ -159,7 +153,7 @@ BSEventNotifyControl PipboyStatsData::ProcessEvent(const BGSInventoryItemEvent::
                 if (lock) {
                     LeaveCriticalSection(lock);
                 }
-            } else if (formID == DAT_1459dcc20->formID) {
+            } else if (formID == DAT_1459dcc20->iFormID) {
                 unsigned int count = DAT_145aa4388->GetInventoryObjectCount(DAT_1459dcc20);
                 CRITICAL_SECTION* lock = &dataLock;
                 EnterCriticalSection(lock);

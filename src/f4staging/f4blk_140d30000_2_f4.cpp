@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140d32060
 namespace f4m_140d32060 {
@@ -804,14 +805,6 @@ enum EXTRA_DATA_TYPE
     EXTRA_REFR_INTERACTION = 0xa9,
 };
 
-// src: PC_PDB_2019 (BaseExtraList)
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const;
-
-    char cData[0x18];
-};
 
 // src: PC_PDB_2019 (ExtraDataList: its list at 0x08, its lock at 0x20)
 class ExtraDataList

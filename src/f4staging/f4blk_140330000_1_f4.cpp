@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESFullName.h"
 
 // @f4 0x140331710
 namespace f4m_140331710 {
@@ -284,7 +285,6 @@ class BGSModelMaterialSwap;
 class TESDescription;
 class TESFile;
 class TESForm;
-class TESFullName;
 class TESModel;
 class TESTexture;
 extern __declspec(thread) unsigned DAT_146a8c9c0;
@@ -426,11 +426,6 @@ class BGSMaterialType;
 class BGSInstanceNamingRules;
 class TESBoundObject : public TESForm {
   char boundState[0x68 - 0x20];
-};
-class TESFullName {
-public:
-  void *methods;
-  void *strFullName;
 };
 class TESRaceForm {
 public:

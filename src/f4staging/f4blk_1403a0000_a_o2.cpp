@@ -1713,22 +1713,6 @@ public:
     BSFixedString m_textureName;    // 08
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void fn07();
-    virtual const char* GetFullName();                           // slot 8
-    void FUN_140159870(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 
 void FUN_141b0f450(MemoryManager* instance, uint32_t* state);     // creates the singleton

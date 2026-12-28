@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "TESFullName.h"
 
 // @f4 0x1405a26e0
 namespace f4m_1405a26e0 {
@@ -44,12 +45,6 @@ public:
     void FUN_14014cc90(uint8_t aucMorality, bool abSet);     // SetMorality
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    const char* pFullName;
-};
 
 class ActorValueOwner
 {

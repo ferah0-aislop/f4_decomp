@@ -8,6 +8,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e700a0
 namespace f4m_140e700a0 {
@@ -334,10 +335,6 @@ namespace f4m_140e70530 {
 class AIProcess;
 class TESAmmo;
 
-// Which hand an equipped item is in.  src: modding community (CommonLibF4 BGSEquipIndex)
-struct BGSEquipIndex {
-    uint32_t index;
-};
 
 
 // A smart pointer to a reference-counted object.  src: Gamebryo NiPointer
@@ -384,10 +381,6 @@ TESAmmo* AIProcess::GetCurrentAmmo(BGSEquipIndex index, void* unused) const
 
 // @f4 0x140e70580
 namespace f4m_140e70580 {
-class BGSEquipIndex {
-public:
-	unsigned int uiIndex;
-};
 
 // Reference-counted weapon data; the count is at +8 and the ammo count at +0x18.
 class EquippedWeaponData {

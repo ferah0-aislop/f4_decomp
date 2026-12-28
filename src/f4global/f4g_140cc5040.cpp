@@ -3,6 +3,7 @@
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESFullName.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class HandleManager;
@@ -111,9 +112,6 @@ public:
 };
 
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel {};
-class TESFullName : public BaseFormComponent {
-    BSFixedString fullName;
-};
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory {};
 
 class BSSoundHandle {

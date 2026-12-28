@@ -26,11 +26,11 @@
 #include "BSTArray.h"
 #include "OBJ_REFR.h"
 #include "BSTArray_inst.h"
+#include "TESObjectCELL.h"
 
 // src: PC_PDB_2019 0x140eaea50 (function name, parameters and locals)
 
 class NiNode;
-class TESObjectCELL;
 class HandleManager;
 class bhkCharacterController;
 class hknpBSWorld;
@@ -615,11 +615,6 @@ public:
     hknpBSWorld* spWorldNP;  // 60
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 class BSXFlags
 {

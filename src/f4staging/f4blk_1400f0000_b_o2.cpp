@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <cstdint>
 #include "BSFixedString.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1400fb020
 namespace f4m_1400fb020 {
@@ -193,7 +194,6 @@ void TES::ShowLoadingMenu(BGSLocation* apLoadLocation, bool aLoadingToInterior, 
 // @f4 0x1400fb770
 namespace f4m_1400fb770 {
 class TES;
-class TESObjectCELL;
 class TESWorldSpace;
 class NiNode;
 class NiAVObject;
@@ -207,19 +207,6 @@ public:
     GridCell* Get(unsigned int x, unsigned int y) const;
 };
 
-class TESObjectCELL {
-public:
-    void* unk00;      // 0x00
-    void* unk08;      // 0x08
-    void* unk10;      // 0x10
-    void* unk18;      // 0x18
-    void* unk20;      // 0x20
-    void* unk28;      // 0x28
-    void* unk30;      // 0x30
-    void* unk38;      // 0x38
-    uint32_t unk40;   // 0x40
-    uint8_t unk44;    // 0x44
-};
 
 class TESWorldSpace {
 public:
@@ -318,7 +305,7 @@ void TES::CullMarkers(bool abDohide)
     for (unsigned int i = 0; i < DAT_1436d9b50; ++i) {
         for (unsigned int j = 0; j < DAT_1436d9b50; ++j) {
             TESObjectCELL* pCell = pGridCellA->Get(i, j)->pCell;
-            if (pCell && pCell->unk44 == 8)
+            if (pCell && pCell->cCellState == 8)
                 FUN_140101000(pCell, abDohide);
         }
     }
@@ -348,7 +335,6 @@ namespace f4m_1400fb880 {
 // src: PC_PDB_2019 0x1400fb880
 
 class TES;
-class TESObjectCELL;
 class TESWorldSpace;
 class NiNode;
 class NiAVObject;
@@ -362,19 +348,6 @@ public:
     GridCell* Get(unsigned int x, unsigned int y) const;
 };
 
-class TESObjectCELL {
-public:
-    void* unk00;      // 0x00
-    void* unk08;      // 0x08
-    void* unk10;      // 0x10
-    void* unk18;      // 0x18
-    void* unk20;      // 0x20
-    void* unk28;      // 0x28
-    void* unk30;      // 0x30
-    void* unk38;      // 0x38
-    uint32_t unk40;   // 0x40
-    uint8_t unk44;    // 0x44
-};
 
 class TESWorldSpace {
 public:
@@ -472,7 +445,7 @@ void TES::CullMultibounds(bool abDohide)
     for (unsigned int i = 0; i < DAT_1436d9b50; ++i) {
         for (unsigned int j = 0; j < DAT_1436d9b50; ++j) {
             TESObjectCELL* pCell = pGridCellA->Get(i, j)->pCell;
-            if (pCell && pCell->unk44 == 8) {
+            if (pCell && pCell->cCellState == 8) {
                 SetCullMarkersMultiBoundFunctor kFunctor;
                 kFunctor.pCell = DAT_1459d6ef0;
                 kFunctor.abDohide = abDohide;
@@ -514,10 +487,6 @@ namespace f4m_1400fb9d0 {
 // src: PC_PDB_2019 0x1400fb9d0
 // TES::SortExteriorBuffer: compacts the exterior cell buffer around the queued grid centre.
 
-class TESObjectCELL {
-public:
-    void GetDataXandY(int& aiX, int& aiY) const;
-};
 extern "C" void FUN_1403b1080(TESObjectCELL* apCell, int& aiX, int& aiY);
 
 extern "C" int DAT_1436d4888;
@@ -572,12 +541,6 @@ void TES::SortExteriorBuffer()
 namespace f4m_1400fbb00 {
 extern int32_t DAT_1436d4888;
 
-class TESObjectCELL
-{
-public:
-    uint8_t unk00[0x44];
-    uint8_t cCellState; // 0x44
-};
 
 class TES
 {

@@ -11,6 +11,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESObject.h"
+#include "TESFullName.h"
 
 // @f4 0x140344000
 namespace f4m_140344000 {
@@ -589,7 +591,6 @@ namespace f4m_140344c60 {
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* files; };
-class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class TESObjectMISC : public TESBoundObject {
 public:
@@ -963,13 +964,6 @@ public:
     unsigned char unknown020[0x48];
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    unsigned char unknown008[0x8];
-};
 
 class BGSModelMaterialSwap
 {

@@ -16,6 +16,7 @@
 #include "NiTransform.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1401becb0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -82,11 +83,6 @@ enum SEX
     SEX_FEMALE = 1
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 class NiCloningProcess;
 

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dd2080
 namespace f4m_140dd2080 {
@@ -1541,10 +1542,6 @@ struct NiAVObject;  // src: PDB 1.10.155
 class Actor;        // src: PDB 1.10.155
 
 
-// The equip slot an item sits in.  src: PDB 1.10.155
-struct BGSEquipIndex {
-    unsigned int uiIndex;
-};
 
 // A form together with its instance data.  src: PDB 1.10.155
 struct BGSObjectInstance {

@@ -8,6 +8,7 @@
 
 #include "Actor.h"
 #include "NiTransform.h"
+#include "TESObjectCELL.h"
 
 // The primary table calls Get3D at slot 140, beyond the declared form virtuals.
 struct ReferenceDispatch {
@@ -89,10 +90,6 @@ extern const NiMatrix3 DAT_143848810;
 class bhkWorld {
 public:
   bool PickObject(bhkPickData &arPickData);
-};
-class TESObjectCELL {
-public:
-  bhkWorld *GetHavokWorld();
 };
 class Explosion {
 public:

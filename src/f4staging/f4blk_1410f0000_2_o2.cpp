@@ -86,11 +86,6 @@ class CombatBehaviorTreeNode;
 class HandleManager;
 template <int A, int B> class BSUntypedPointerHandle;
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 template <class T, class H>
 class BSPointerHandle

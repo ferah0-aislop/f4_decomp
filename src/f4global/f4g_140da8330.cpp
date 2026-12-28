@@ -7,6 +7,8 @@
 #include "Actor.h"
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "BGSEquipIndex.h"
+#include "TESObjectCELL.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -156,10 +158,6 @@ class bhkNPCollisionObject {
 
 class AIProcess;
 class bhkWorld;
-class TESObjectCELL {
-  public:
-    bhkWorld *GetbhkWorld() const;
-};
 class bhkWorld {
   public:
     bool PickObject(bhkPickData &);
@@ -177,10 +175,6 @@ class VATSCommand {
     NiAVObject *GetAimAtObject() const { return spAimAtObj; }
     char commandData[16];
     NiAVObject *spAimAtObj;
-};
-class BGSEquipIndex {
-  public:
-    unsigned iIndex;
 };
 extern BGSEquipIndex DAT_1458e2998;
 extern VATS *DAT_1458e2a30;
@@ -249,7 +243,7 @@ bool GetVATSTargetLimbVisible(Actor *self, TESObjectREFR *apTarget) {
             bhkPickData pd = FUN_140de2bc0(CFilter((group << 16) | 39), fromPos, toPos);
             hknpAllHitsCollector collector;
             pd.SetCollector(&collector);
-            GetParentCell(DAT_145aa4388)->GetbhkWorld()->PickObject(pd);
+            GetParentCell(DAT_145aa4388)->GetHavokWorld()->PickObject(pd);
             NiAVObject *hit =
                 collector.m_hits.getSize()
                     ? FUN_141d72d40(&pd, static_cast<const hknpRayCastQueryResult &>(collector.m_hits[0]))

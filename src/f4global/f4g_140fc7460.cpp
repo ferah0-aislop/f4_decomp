@@ -2,6 +2,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
+#include "TESObjectCELL.h"
 
 extern __declspec(align(16)) const float DAT_142c48f50[4];
 extern const __m128 DAT_142c48f60;
@@ -94,10 +95,6 @@ class NiAVObject {
     NiTransform local, world;
 };
 class NiNode : public NiAVObject {};
-class TESObjectCELL {
-  public:
-    NiNode *DynamicNode() const;
-};
 // The primary table holds the two view queries and the visibility test.
 struct ReferenceMethods {
     void *base[139];

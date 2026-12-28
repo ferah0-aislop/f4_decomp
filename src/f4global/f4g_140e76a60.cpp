@@ -6,6 +6,7 @@
 #include "Actor.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 class NiLight : public NiRefObject {};
 class NiAVObject;
@@ -14,11 +15,6 @@ struct REFR_LIGHT {
   NiPointer<NiLight> spLight;
   NiPointer<BSLight> spBSLight;
   float fWantDimmer;
-};
-class TESObjectCELL {
-public:
-  char formData[0x40];
-  unsigned short sCellFlags;
 };
 // The location query dispatches through the primary actor table.
 struct ActorMethods {

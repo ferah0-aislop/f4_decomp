@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1406cb840
 namespace f4m_1406cb840 {
@@ -93,9 +94,7 @@ class BSPointerHandle : public H
 
 
 // src: PC_PDB_2019 (TESBoundObject: a TESForm at 0; its members are not used here)
-class TESBoundObject : public TESForm
-{
-};
+
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 // src: PC_PDB_2019 (OBJ_REFR data at c0: the angle, the location, then the base object at e0)

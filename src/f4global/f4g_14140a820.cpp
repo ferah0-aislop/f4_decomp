@@ -8,6 +8,7 @@
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BaseExtraList.h"
 
 class TESWorldSpace;
 class TESBoundObject : public TESForm {};
@@ -59,10 +60,6 @@ bool FUN_14000ac90(const RefHandle &handle, NiPointer<TESObjectREFR> &out) {
 }
 
 class BSExtraData;
-struct BaseExtraList {
-    BSExtraData *pHead, **ppTail;
-    unsigned char *pFlags;
-};
 extern void FUN_140080790(ExtraDataList *);
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:

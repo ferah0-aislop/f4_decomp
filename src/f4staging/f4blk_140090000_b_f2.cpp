@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "BaseExtraList.h"
 
 // @f4 0x14009b080
 namespace f4m_14009b080 {
@@ -40,10 +41,6 @@ struct BSReadWriteLock {
     volatile unsigned int lockCount;
 };
 
-struct BaseExtraList {
-    void* FUN_140080530(unsigned char type);
-    unsigned char pad[0x18];
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -75,7 +72,7 @@ void ExtraDataList::SetProjectedDecalHeightScale(float afScale)
             return;
         LockHolder holder(&ExtraRWLock);
         holder.Lock();
-        void* removed = ExtraData.FUN_140080530(existing->type);
+        void* removed = ExtraData.UnlinkExtra(existing->type);
         if (removed)
             delete static_cast<Deletable*>(removed);
         holder.Unlock();

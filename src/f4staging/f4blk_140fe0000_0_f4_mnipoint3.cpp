@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fe0780
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -30,7 +31,6 @@ public:
   char orientation[16];
   NiPoint3 Location;
 };
-class BGSEquipIndex;
 class TESObjectWEAP;
 class TBO_InstanceData {
 public:
@@ -59,10 +59,6 @@ public:
     void (*StopCombat)(Actor *);
   };
   Methods &GetMethods() { return **reinterpret_cast<Methods **>(this); }
-};
-class BGSEquipIndex {
-public:
-  unsigned index;
 };
 class NiAVObject : public NiRefObject {};
 template <int I, int J> class BSUntypedPointerHandle {

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <utility>
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1413f90a0
 namespace f4m_1413f90a0 {
@@ -74,7 +75,6 @@ class TESFurniture { public: enum { kTypeID = 0x2A }; };
 class TESObjectWEAP { public: enum { kTypeID = 0x2B }; };
 class TESLevItem { public: enum { kTypeID = 0x38 }; };
 class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };

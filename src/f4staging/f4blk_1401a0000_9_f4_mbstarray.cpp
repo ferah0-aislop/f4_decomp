@@ -7,6 +7,8 @@
 #include <new>
 #include <utility>
 #include "TESForm.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1401a9550
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -117,15 +119,7 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base); a private stand-in until include/ has it
-class TESObject : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (base); a private stand-in until include/ has it
-class TESBoundObject : public TESObject
-{
-};
 
 // src: PDB 1.10.155 (members, the constructor from an object and its instance data; the destructor is the compiler's);
 // a private stand-in until include/ has it

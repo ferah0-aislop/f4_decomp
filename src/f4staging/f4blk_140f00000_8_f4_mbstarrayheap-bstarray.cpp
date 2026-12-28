@@ -16,6 +16,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140f08340
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -45,7 +47,6 @@ class HandleManager;
 class NiAVObject;
 class PlayerCharacter;
 class TESActorBase;
-class TESBoundObject;
 class TESObjectCELL;
 class TESFaction;
 class TESObjectCELL;
@@ -341,19 +342,7 @@ private:
     uint8_t unknown01b[0x5];
 };
 
-// src: PDB 1.10.155 (class; the size, 0x20)
-class TESObject : public TESForm
-{
-public:
-    virtual ~TESObject();
-};
 
-// src: PDB 1.10.155 (class, the first base; the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x68)
 class TESBoundAnimObject : public TESBoundObject

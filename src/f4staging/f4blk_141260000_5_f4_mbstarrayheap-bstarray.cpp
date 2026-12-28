@@ -15,6 +15,8 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1412652a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -449,48 +451,8 @@ public:
     BSTSmallArray() {}
 };
 
-class TESObject;
-class TESBoundObject;
 
-// src: PDB 1.10.155 (class, base)
-class TESObject : public TESForm
-{
-public:
-    virtual bool IsBoundAnimObject();
-    virtual TESWaterForm* GetWaterType() const;
-    virtual bool IsAutoCalc() const;
-    virtual void SetAutoCalc(bool);
-    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool);
-    virtual void UnClone3D(TESObjectREFR*);
-    virtual bool IsMarker();
-    virtual bool IsOcclusionMarker();
-    virtual bool ReplaceModel();
-    virtual unsigned int IncRef();
-    virtual unsigned int DecRef();
-    virtual NiAVObject* LoadGraphics(TESObjectREFR*);
-};
 
-// src: PDB 1.10.155 (class, base, the destructor; its members are one gap)
-class TESBoundObject : public TESObject
-{
-public:
-    virtual TBO_InstanceData* CreateInstanceData(const TBO_InstanceData*) const;
-    virtual const TBO_InstanceData* GetBaseInstanceData() const;
-    virtual bool GetAttachedMarkersVisible(NiAVObject*) const;
-    virtual void SetAttachedMarkersVisible(NiAVObject*, bool);
-    virtual bool QSupportsCountPerInstance() const;
-    virtual void SetObjectVoiceType(BGSVoiceType*);
-    virtual BGSVoiceType* GetObjectVoiceType() const;
-    virtual BGSSoundDescriptorForm* GetSoundForTag(const BSFixedString&) const;
-    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&);
-    virtual bool ReplaceModel(const char*);
-    virtual bool GetActivateText(TESObjectREFR*, BSStringT<char, -1, DynamicMemoryManagementPol>&);
-    virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor*, bool, TESObjectREFR*, float) const;
-    virtual void HandleRemoveItemFromContainer(TESObjectREFR*);
-    virtual void OnRemove3D(NiAVObject*);
-
-    uint8_t unknown020[0x48];
-};
 
 class BGSInventoryItem;
 class ContainerItemExtra;

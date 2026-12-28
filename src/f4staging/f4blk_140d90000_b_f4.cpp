@@ -4,12 +4,13 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BaseExtraList.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140d9b2c0
 namespace f4m_140d9b2c0 {
 class Actor;
 class ActiveEffectList;
-class BaseExtraList;
 class BGSEncounterZone;
 class BGSLoadFormBuffer;
 class BGSLocationRefType;
@@ -92,12 +93,6 @@ struct ReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class BaseExtraList {
-public:
-    bool HasExtra(unsigned char extraType) const;
-
-    unsigned char listStorage[0x18];
-};
 
 class ExtraDataList {
 public:
@@ -633,10 +628,6 @@ public:
     void CancelAllLoadingIdlesForGraphManager(const AnimationGraphPtr& graph);
 };
 
-class ExtraDataList {
-public:
-    bool HasExtra(unsigned char type) const;
-};
 
 class TESObjectCELL {
 public:

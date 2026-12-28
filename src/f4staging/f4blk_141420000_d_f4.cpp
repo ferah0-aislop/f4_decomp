@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x14142d160
 #pragma push_macro("VSLOT")
@@ -208,11 +209,6 @@ namespace bhkUtilFunctions
     bhkNPCollisionObject* FindFirstCollisionObject(NiAVObject* apObject);
 }
 
-struct LOADED_REF_DATA
-{
-    uint8_t pad00[0x20];
-    uint16_t usFlags;   // 20
-};
 
 
 template <class T>

@@ -16,6 +16,7 @@
 #include "hkMultiMap.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
 
 // @f4 0x140ed0030
 namespace f4m_140ed0030 {
@@ -944,10 +945,6 @@ public:
     ForEachResult FUN_140ecee30();
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:

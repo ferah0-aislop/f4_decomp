@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14034e150
 namespace f4m_14034e150 {
@@ -41,19 +43,9 @@ public:
     unsigned int pad_001c;        // 0x1c
 };
 
-// src: PC_PDB_2019 class TESBoundObject (size 0x68)
-class TESBoundObject {
-public:
-    virtual ~TESBoundObject();
-    uint8_t pad_008[0x68 - 0x8];
-};
 
 // src: PC_PDB_2019 TESObjectWEAP bases before BGSKeywordForm (sizes from their PDB offsets)
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    uint8_t pad_008[0x10 - 0x8];
-};
+
 class BGSModelMaterialSwap {
 public:
     virtual ~BGSModelMaterialSwap();

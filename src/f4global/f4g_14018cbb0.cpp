@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 namespace BGSMod { namespace Template {
     class Items;
@@ -71,12 +72,6 @@ public:
 };
 
 
-class TESObjectCELL : public TESForm
-{
-public:
-    unsigned int GetTempDataOffset(TESFile * apFile);   // 0x1403bb8f0
-    static bool FindReferenceInFile(TESFile * apFile, unsigned int auiFormID);   // 0x1403bd030
-};
 
 class TESWorldSpace : public TESForm
 {

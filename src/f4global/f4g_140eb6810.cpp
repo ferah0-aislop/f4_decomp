@@ -1,3 +1,5 @@
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
@@ -89,10 +91,6 @@ public:
 class NiCamera : public NiAVObject {};
 
 class TESWorldSpace;
-class TESObjectCELL {
-public:
-  NiAVObject *FUN_1403b4aa0(bhkPickData &arResult);
-};
 class TESWorldSpace {
 public:
   TESObjectCELL *FUN_140493df0(const NiPoint3 &aCoord) const;
@@ -358,7 +356,6 @@ public:
 };
 extern TESDataHandler *DAT_1458cf080;
 
-class TESBoundObject : public TESForm {};
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
 public:
   enum { kCommandMarker = 249 };
@@ -434,7 +431,7 @@ ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
     bhkPickData pickData(CFilter((DAT_145aa4388->FUN_140d961b0().GetGroup() << 16) | 0x29), origin, dir,
                          5000.0f);
     TESObjectCELL *pParent = DAT_145aa4388->pParentCell;
-    NiAVObject *pHit = pParent->FUN_1403b4aa0(pickData);
+    NiAVObject *pHit = pParent->Pick(pickData);
     if (pHit) {
       NiPoint3 targetLocation(DAT_145c08da0);
       TESObjectREFR *pRef = FUN_140408580(pHit);

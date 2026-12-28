@@ -15,6 +15,7 @@
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
 #include "BSTArray_inst.h"
+#include "TESBoundObject.h"
 // src: PC_PDB_2019 0x1406f72b0 (function name, parameter names and locals)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 namespace BGSSandbox
@@ -60,12 +61,6 @@ inline float SqrLength(const NiPoint3A& kPoint)
 {
     return DirectX::XMVectorGetX(DirectX::XMVector3LengthSq(_mm_load_ps(&kPoint.x)));
 }
-// src: PDB 1.10.155 (base, the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;

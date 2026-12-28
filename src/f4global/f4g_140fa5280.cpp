@@ -8,16 +8,12 @@
 #define NDEBUG
 #include <DirectXMath.h>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 class bhkWorld;
 class HandleManager;
 class BGSProjectile;
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 
 class CFilter

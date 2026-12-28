@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "LOADED_REF_DATA.h"
 
 class AIProcess;
 class BGSBodyPart;
@@ -271,10 +272,6 @@ extern ExtraDismemberedLimbs *FUN_1400971c0(ExtraDataList *self);
 // The component query always requests the container and passes it directly to the visitor.
 extern TESContainer *FUN_140154b60(TESForm *self, unsigned int auiComponentType);
 
-struct LOADED_REF_DATA {
-  void *pHandleList;
-  NiPointer<NiAVObject> m_spData3D;
-};
 
 class TESObjectREFR;
 extern __declspec(thread) TESObjectREFR *DAT_146a8c720;

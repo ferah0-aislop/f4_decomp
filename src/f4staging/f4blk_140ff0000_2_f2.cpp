@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <float.h>
 #include <math.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140ff29f0
 namespace f4m_140ff29f0 {
@@ -220,10 +221,6 @@ public:
     float z;
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 
 class ActorStance {
 public:

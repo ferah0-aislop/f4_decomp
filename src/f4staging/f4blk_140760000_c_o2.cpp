@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14076c070
 namespace f4m_14076c070 {
@@ -49,12 +50,6 @@ public:
     uint32_t formID;
 };
 
-class TESObjectCELL
-{
-public:
-    char pad0[0x14];
-    uint32_t formID;
-};
 
 class TESObjectREFR
 {
@@ -105,7 +100,7 @@ bool Pathing::GetPathingCell(const TESObjectREFR* apRef, BSTSmartPointer<BSPathi
         kInfo.iCellKey = TESWorldSpace::GetKeyForWorldCoord(const_cast<TESObjectREFR*>(apRef)->kPosition);
         bResult = GetPathingCell(kInfo, aspRetCell);
     } else if (const_cast<TESObjectREFR*>(apRef)->parentCell) {
-        kInfo.iCellKey = const_cast<TESObjectREFR*>(apRef)->parentCell->formID;
+        kInfo.iCellKey = const_cast<TESObjectREFR*>(apRef)->parentCell->iFormID;
         bResult = GetPathingCell(kInfo, aspRetCell);
     }
     return bResult;

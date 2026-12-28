@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140eb5440
 namespace f4m_140eb5440 {
@@ -1310,11 +1311,6 @@ class Actor;
 class TESObjectREFR;
 class TESObjectWEAP;
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 struct BSIntrusiveRefCounted
 {

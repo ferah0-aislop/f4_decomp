@@ -10,6 +10,8 @@
 #include <float.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1410b8170
 namespace f4m_1410b8170 {
@@ -24,27 +26,7 @@ enum ENUM_FORM_ID : int {
 };
 
 
-// src: modding community
-class TESFullName {
-public:
-    virtual ~TESFullName();
 
-    const char* fullName;
-};
-
-// src: modding community
-class TESBoundObject : public TESForm {
-    int16_t boundMinX, boundMinY, boundMinZ;
-    int16_t boundMaxX, boundMaxY, boundMaxZ;
-    uint32_t : 32;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-    uint64_t : 64;
-};
 
 // src: modding community
 class BGSKeywordForm {

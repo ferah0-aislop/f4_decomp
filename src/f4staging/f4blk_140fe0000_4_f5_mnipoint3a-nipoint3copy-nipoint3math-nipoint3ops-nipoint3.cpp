@@ -22,6 +22,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include <float.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fe4140
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -190,11 +191,6 @@ public:
     bhkNPCollisionObject* GetPoseBound() const;
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 class Actor;
 class PlayerCamera

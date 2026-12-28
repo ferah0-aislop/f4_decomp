@@ -8,6 +8,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x140c8f5b0
 namespace f4m_140c8f5b0 {
@@ -227,19 +229,7 @@ public:
 // src: PDB 1.10.155 (class BGSLocalizedString: its string member)
 
 
-// src: PDB 1.10.155 (class BGSLocalizedString: its string member)
-class BGSLocalizedString
-{
-public:
-    BSFixedStringCS StringData;
-};
 
-// src: PDB 1.10.155 (the full-name component: its base and its member)
-class TESFullName : public BaseFormComponent
-{
-public:
-    BGSLocalizedString strFullName;
-};
 
 // src: PDB 1.10.155 (bases; the size, 0x78)
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory

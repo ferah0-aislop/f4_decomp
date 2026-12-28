@@ -6,6 +6,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include <cstdint>
+#include "BaseExtraList.h"
 
 // @f4 0x14009b1a0
 namespace f4m_14009b1a0 {
@@ -117,11 +118,6 @@ struct BSExtraData {
     uint32_t uiUnk14;                               // 0x14
 };
 
-struct BaseExtraList {
-    BSExtraData* pExtraData;                        // 0x00
-    uint32_t uiUnk08;                               // 0x08
-    uint64_t uiUnk10;                               // 0x10
-};
 
 struct BSReadWriteLock {
     uint32_t uiUnk00;                               // 0x00

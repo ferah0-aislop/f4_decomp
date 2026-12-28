@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BaseExtraList.h"
 
 // @f4 0x14009b670
 namespace f4m_14009b670 {
@@ -35,9 +36,6 @@ struct ExtraIgnoredAttractionKeywords : BSExtraData {
     uint32_t size;
 };
 
-struct BaseExtraList {
-    uint64_t pad00[3];
-};
 
 struct ExtraDataList {
     BSExtraData* GetByType(uint8_t type);

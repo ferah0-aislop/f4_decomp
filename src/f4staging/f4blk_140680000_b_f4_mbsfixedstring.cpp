@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "TESFullName.h"
 
 // @f4 0x14068b6e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -36,10 +37,6 @@ public:
     BSFixedString cMaterialName;
     char texturesAndFiles[0xf0];
     BSShaderData MaterialData;
-};
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString cFullName;
 };
 class BGSModelMaterialSwap : public TESModel {
 public:

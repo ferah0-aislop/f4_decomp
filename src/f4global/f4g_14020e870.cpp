@@ -2,6 +2,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 template<class T, class U> struct BSTTuple;
 template<class T, class A> class BSTArray;
 
@@ -20,7 +21,6 @@ template<class Interface> class BSPointerHandleSmartPointer;
 class ActorValueInfo;
 class Projectile;
 class BGSKeyword;
-class TESBoundObject : public TESForm {};
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();

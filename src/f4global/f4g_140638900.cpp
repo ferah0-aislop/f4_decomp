@@ -10,23 +10,10 @@
 #include "BSSpinLock.h"
 #include "BSPathingLocation.h"
 #include <float.h>
+#include "TESObjectCELL.h"
 
 class TES;
 class TESWorldSpace;
-class TESObjectCELL : public TESForm {
-public:
-    char fullName[0x10];
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-    bool bAutoWaterLoaded;
-    bool bCellDetached;
-    char cellData[0x79];
-    BSSpinLock kSpinLock;
-    TESWorldSpace* pWorldSpace;
-};
 
 // The primary reference table continues after the form methods.
 struct ReferenceLocationTable {

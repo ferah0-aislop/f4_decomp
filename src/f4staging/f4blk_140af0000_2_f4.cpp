@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x140af2dd0
 namespace f4m_140af2dd0 {
@@ -49,10 +50,6 @@ public:
   BGSObjectInstanceT(TESForm *apObject, TBO_InstanceData *apInstanceData) throw() : BGSObjectInstance(apObject, apInstanceData) {}
 };
 
-class ExtraDataList {
-public:
-  float GetHealthPerc() const throw();
-};
 
 class BGSInventoryItem {
 public:

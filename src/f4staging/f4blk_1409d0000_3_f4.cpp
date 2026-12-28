@@ -6,6 +6,7 @@
 #include "NiAVObject.h"
 #include <new>
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1409d3700
 namespace f4m_1409d3700 {
@@ -28,7 +29,6 @@ public:
 };
 
 
-struct TESBoundObject : TESForm {};
 
 namespace BGSMod {
 namespace Attachment {

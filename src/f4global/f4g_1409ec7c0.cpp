@@ -12,6 +12,7 @@
 #include "Actor.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BaseExtraList.h"
 
 class ActorValueInfo;
 class BSExtraData;
@@ -48,14 +49,6 @@ public:
     ActorValueInfo* pCarryWeight;   // 0xd8
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aeType) const;
-    void* pHead;
-    void* pTail;
-    unsigned char* pFlags;
-};
 
 // Read lock held for a scope.
 class BSAutoReadLock

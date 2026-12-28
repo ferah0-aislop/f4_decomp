@@ -16,6 +16,7 @@
 #include "BSPointerHandle.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x14089e060
 namespace f4m_14089e060 {
@@ -400,11 +401,6 @@ void CombatController::SetTarget(Actor *apTarget) {
 
 // @f4 0x14089e680
 namespace f4m_14089e680 {
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 extern BGSEquipIndex DAT_1436e000c;
 

@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140484af0
 namespace f4m_140484af0 {
@@ -175,19 +176,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (TESObjectCELL; the members up to the cell state)
-// src: modding-community layout (the members)
-class TESObjectCELL : public TESForm
-{
-public:
-    void* fullNameComponent;    // 20  TESFullName (its virtual table pointer)
-    void* fullName;             // 28  TESFullName (its string)
-    uint64_t unk30;             // 30
-    uint64_t unk38;             // 38
-    uint16_t cellFlags;         // 40
-    uint16_t cellGameFlags;     // 42
-    uint8_t cellState;          // 44
-};
 
 class Actor;
 
@@ -293,7 +281,7 @@ struct lambda_d6da41d18ea15e21aaa3a3bc7ee7b18a
         if (spactor) {
             // An actor in a cell of state 4 or 8 is told to stop interacting at once.
             TESObjectCELL* pCell = spactor->parentCell;
-            if (pCell && (pCell->cellState == 4 || pCell->cellState == 8))
+            if (pCell && (pCell->cCellState == 4 || pCell->cCellState == 8))
                 DAT_145ac64f0->QueueStopInteractingQuick(hUser, true, false);
         }
         return BSContainer::kContinue;

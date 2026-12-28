@@ -5,6 +5,9 @@
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "TESObject.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1409db000
 namespace f4m_1409db000 {
@@ -657,19 +660,8 @@ public:
 // src: PDB 1.10.155 (bases); private stand-ins until include/ has them
 
 
-class TESObject : public TESForm
-{
-};
 
-class TESBoundObject : public TESObject
-{
-    uint8_t unknown020[0x48];
-};
 
-class TESFullName : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 class TESRaceForm : public BaseFormComponent
 {
@@ -956,19 +948,8 @@ public:
 // src: PDB 1.10.155 (bases); private stand-ins until include/ has them
 
 
-class TESObject : public TESForm
-{
-};
 
-class TESBoundObject : public TESObject
-{
-    uint8_t unknown020[0x48];
-};
 
-class TESFullName : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 class TESRaceForm : public BaseFormComponent
 {

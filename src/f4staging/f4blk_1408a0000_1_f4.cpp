@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1408a1210
 namespace f4m_1408a1210 {
@@ -299,12 +300,6 @@ class MagicItem : public TESForm
 {
 };
 
-// src: PDB 1.10.155 (the equip index: its index)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 namespace MagicSystem
 {

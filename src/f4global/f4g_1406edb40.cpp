@@ -9,6 +9,9 @@
 #include <math.h>
 #include "Setting.h"
 #include "NiPointer.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 extern SettingT<GameSettingCollection> fAIPatrolHysteresisWidth;
 
 // src: PC_PDB_2019 0x1406edb40 (the function name, its parameters and the local)
@@ -84,31 +87,11 @@ public:
     BGSPackageFlagOverrides* pFlagOverrides;    // 0x30
 };
 
-// src: PDB 1.10.155 (size 0x20)
-class TESBoundObject : public TESForm
-{
-public:
-    unsigned __int64 BoundData;   // 0x20
-};
 
 // src: PDB 1.10.155 (the static X marker)
 extern TESBoundObject* DAT_1459d6f18;
 
-// src: PDB 1.10.155 (size 0x10)
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString strFullName;   // 0x8
-};
 
-// src: PDB 1.10.155 (size 0x48; the cell flags at 0x40)
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    BSSpinLock GrassCreateLock;      // 0x30
-    BSSpinLock GrassTaskLock;        // 0x38
-    unsigned __int16 sCellFlags;     // 0x40
-};
 
 // src: PDB 1.10.155 (size 0x18; the idle count at 0x9)
 class BGSIdleCollection : public BaseFormComponent

@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fe0090
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -68,10 +69,6 @@ template<class T> struct BGSObjectInstanceT : BGSObjectInstance
 {
 };
 
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;   // 0x0
-};
 
 class TESObjectWEAP
 {

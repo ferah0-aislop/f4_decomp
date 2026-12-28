@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "TESBoundObject.h"
 
 // Scene graph
 
@@ -225,10 +226,6 @@ class BSMeshCombiner;
 extern unsigned FUN_14283b650(BSMeshCombiner *self, NiAVObject *apObject,
                               bool abPreserveMarkers);
 
-class TESBoundObject {
-public:
-  virtual ~TESBoundObject();
-};
 class BGSModelMaterialSwap {
 public:
   virtual ~BGSModelMaterialSwap();

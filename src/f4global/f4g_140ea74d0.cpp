@@ -1,15 +1,11 @@
 #include "f4_common.h"
 #include "Setting.h"
+#include "ExtraDataList.h"
 
 class BSFixedString;
 class GameSettingCollection;
 class INISettingCollection;
 
-class ExtraDataList
-{
-public:
-    char GetPowerArmorState() const;
-};
 
 class TESDataHandler
 {

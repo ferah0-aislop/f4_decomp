@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <type_traits>
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x1411c4630
 namespace f4m_1411c4630 {
@@ -521,8 +522,6 @@ uint32_t FUN_1411c4d20(Functor_1411c4d20* self, Form_1411c4d20** form)
 
 // @f4 0x1411c4e20
 namespace f4m_1411c4e20 {
-// src: reasoned
-class BGSEquipIndex { public: uint32_t index; };
 class Actor { public: float GetAmmoClipPercentage(BGSEquipIndex aIndex) const; };
 struct ActorHolder { void* pad; Actor* pActor; };
 struct ItemData { uint8_t pad[0x1a]; uint8_t type; };

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <new>
+#include "TESBoundObject.h"
 
 // @f4 0x140b8e200
 namespace f4m_140b8e200 {
@@ -774,17 +775,6 @@ extern Unknown140b8e5e0DataManager* DAT_1458d0af0;
 extern BSFixedString DAT_145a69378;
 extern BSFixedString DAT_145a69380;
 
-// src: PC_PDB_2019 TESForm
-class TESBoundObject {
-public:
-    virtual ~TESBoundObject();
-
-    uint64_t unk08;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t unk18;
-    uint8_t formType;
-};
 
 // src: PC_PDB_2019 BGSInventoryItem
 class BGSInventoryItem {
@@ -850,7 +840,7 @@ void PipboyInventoryMenu::DropCurrentItem(int aiSelectedIndex, uint32_t auiCount
     }
     FUN_140b8f370(handleID, stackIDs, auiCount);
     uint32_t uiRemaining = uiTotal - auiCount;
-    if (uiRemaining == 0 || (pInvItem->pObject && pInvItem->pObject->formType == 0x2c && uiRemaining == 1)) {
+    if (uiRemaining == 0 || (pInvItem->pObject && pInvItem->pObject->cFormType == 0x2c && uiRemaining == 1)) {
         UpdateItem3D(aiSelectedIndex);
     }
 }

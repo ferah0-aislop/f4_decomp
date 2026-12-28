@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fe0300
 namespace f4m_140fe0300 {
@@ -408,11 +409,6 @@ struct SmartPointerCommand_140fe04d0
 	VATSCommand_140fe04d0* object;
 };
 
-class BGSEquipIndex
-{
-public:
-	unsigned int index;
-};
 
 class TESObjectWEAP;
 
@@ -535,11 +531,6 @@ public:
 
 struct BSTSmartPointerIntrusiveRefCount;
 
-class BGSEquipIndex
-{
-public:
-	uint32_t uiIndex;
-};
 
 class Actor
 {

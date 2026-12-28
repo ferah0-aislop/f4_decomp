@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1404c30a0
 namespace f4m_1404c30a0 {
@@ -182,22 +183,6 @@ public:
     BSFixedString m_textureName;    // 08
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void fn01();
-    virtual void fn02();
-    virtual void fn03();
-    virtual void fn04();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void fn07();
-    virtual const char* GetFullName();                           // slot 8
-    void FUN_140159870(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 // Decal data of a texture set (DODT).  src: symbol map (LoadDecalData takes a DecalData&)
 class DecalData
@@ -587,14 +572,6 @@ public:
     void* textureName;   // 08
 };
 
-// src: PC_PDB_2019 (TESBoundObject, reduced)
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-
-    char pad08[0x68 - 0x08];
-};
 
 // src: PC_PDB_2019 (BSTextureSet, reduced)
 class BSTextureSet

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "TESObjectCELL.h"
 typedef uint64_t vfunc_t(...);
 
 class Actor;
@@ -11,7 +12,6 @@ class Main;
 class PlayerCharacter;
 class ProcessLists;
 class TES;
-class TESObjectCELL;
 class bhkWorld;
 namespace BSJobs {
 class JobList;
@@ -76,10 +76,6 @@ class TES {
 public:
     void UpdateCellAnimations(::BSJobs::JobList *);
 };
-class TESObjectCELL {
-public:
-    ::bhkWorld * GetbhkWorld() const;
-};
 
 extern char DAT_14378e4e0;
 extern uint8_t * DAT_1458ceb20;
@@ -137,7 +133,7 @@ void FUN_140cbe2c0(uint8_t *a1)
     ((::TES *)(DAT_145aa4288))->UpdateCellAnimations((::BSJobs::JobList *)(self));
     ((::Main *)(DAT_145aa4278))->OnIdle_PollControls();
     ((::Main *)(DAT_145aa4278))->OnIdle_UpdatePlayer();
-    if ((*(uint8_t **)(DAT_145aa4388 + 0xb8) != (uint8_t *)0x0) && (this_01 = ((uint8_t *)(((::TESObjectCELL *)(*(uint8_t **)(DAT_145aa4388 + 0xb8)))->GetbhkWorld())), this_01 != (uint8_t *)0x0)) {
+    if ((*(uint8_t **)(DAT_145aa4388 + 0xb8) != (uint8_t *)0x0) && (this_01 = ((uint8_t *)(((::TESObjectCELL *)(*(uint8_t **)(DAT_145aa4388 + 0xb8)))->GetHavokWorld())), this_01 != (uint8_t *)0x0)) {
         if ((DAT_145a6bd84 & 1) == 0) {
             DAT_145a6bd84 = DAT_145a6bd84 | 1;
             DAT_145a6bd80 = 6;

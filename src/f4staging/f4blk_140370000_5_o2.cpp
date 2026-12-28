@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140375030
 namespace f4m_140375030 {
@@ -154,11 +155,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& crc, unsigned int data, unsigned int seed);
 }
 
-class TESObjectCELL
-{
-public:
-    void GetDataXandY(int& x, int& y) const;
-};
 
 class QueuedPromoteLargeReferencesTask;
 

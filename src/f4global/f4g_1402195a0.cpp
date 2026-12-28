@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 
 #include "havok_base.h"
+#include "ExtraDataList.h"
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant>
     hknpMaterialId;
 class hknpCollisionFilter;
@@ -227,11 +228,6 @@ extern const XMVECTORI32 g_XMMask3;
 extern const XMVECTORF32 g_XMIdentityR3;
 } // namespace DirectX
 
-class ExtraDataList {
-public:
-  bool IsPowerLink(unsigned formID) const;
-  void AddPowerLink(TESObjectREFR &child, unsigned linkType);
-};
 namespace TESHavokUtilities {
 TESObjectREFR *FindBodyIdRef(const hknpBSWorld &world, hknpBodyId body);
 }

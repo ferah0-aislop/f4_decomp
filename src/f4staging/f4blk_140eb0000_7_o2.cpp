@@ -11,6 +11,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "TESObject.h"
 
 // @f4 0x140eb7140
 namespace f4m_140eb7140 {
@@ -1242,10 +1243,6 @@ public:
     virtual ~MagicItem();
 };
 
-class TESObject {
-public:
-    virtual ~TESObject();
-};
 
 class TESObjectREFR;
 

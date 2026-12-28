@@ -22,6 +22,8 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
+#include "ExtraDataList.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -75,7 +77,6 @@ class BGSInventoryList;
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 class ActorValueInfo;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class TESFile;
 class TESNPC;
@@ -303,7 +304,6 @@ public:
     virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arKeywords, const TBO_InstanceData* apData) const = 0;
 };
 
-class ExtraDataList;
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
@@ -485,22 +485,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class, the destructor, members, the constructor, the methods used and their parameter names; the
-// size, 0x28)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    ExtraDataList();
-    ~ExtraDataList();
-
-    TBO_InstanceData* GetInstanceData() const;
-    bool GetOwnedNoCrime() const;
-    void RemoveOwnership();
-    void SetOwnership(TESForm* apOwner, bool abNoCrime);
-    bool GetExtraFlag(EXTRA_FLAGS_ENUM aeFlag) const;
-
-    uint8_t unknown004[0x24];
-};
 
 // src: PDB 1.10.155 (class; the size, 0x20)
 class TESObject : public TESForm
@@ -859,12 +843,6 @@ public:
     uint8_t unknown000[0xb8];
 };
 
-// src: PDB 1.10.155 (class; the size, 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 0x140f069f0 (GetActorTargetinganObject and its parameters), 0x140f0d2d0 (FindOwnerSellsObject and
 // its parameter); src: PDB 1.10.155 (class)

@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1406ae000
 namespace f4m_1406ae000 {
@@ -1032,7 +1033,6 @@ private:
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class TESBoundObject : public TESForm {};
 
 
 template <class T, class Manager>
@@ -1154,9 +1154,6 @@ void ObjectListItem::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 
 // @f4 0x1406aec90
 namespace f4m_1406aec90 {
-// src: RTTI
-class TESBoundObject : public TESForm {
-};
 
 struct SaveStream;
 void FUN_140009f10(SaveStream* stream, void* header);

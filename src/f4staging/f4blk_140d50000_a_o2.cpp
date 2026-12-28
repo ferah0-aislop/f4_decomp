@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x140d5a190
 namespace f4m_140d5a190 {
@@ -449,14 +450,6 @@ public:
     long m_uiRefCount;
 };
 
-struct LOADED_REF_DATA {
-    const void* HandleList;
-    NiAVObject* m_spData3D;
-    TESWaterForm* pCurrentWaterType;
-    float fRelevantWaterHeight;
-    float fCachedRadius;
-    uint16_t iFlags;
-};
 
 enum LOADED_DATA_FLAGS {
     LOADED_DATA_HAVOK_INITED = 1
@@ -560,7 +553,7 @@ void TaskQueueInterface::QueueHavokDetach(TESObjectREFR* apRef)
     }
 
     const bool havokInitialized = apRef->pLoadedData
-        ? (apRef->pLoadedData->iFlags & LOADED_DATA_HAVOK_INITED) != 0
+        ? (apRef->pLoadedData->usFlags & LOADED_DATA_HAVOK_INITED) != 0
         : false;
     if (!havokInitialized) {
         return;

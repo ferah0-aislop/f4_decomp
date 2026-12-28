@@ -11,6 +11,8 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BGSPreviewTransform.h"
+#include "TESBoundObject.h"
 
 class Inventory3DManager;
 class NiNode;
@@ -46,13 +48,7 @@ public:
   NiTransform m_kLocal;
 };
 
-class TESBoundObject : public TESForm {};
 class BGSTransform;
-class BGSPreviewTransform {
-public:
-  void *vptr;
-  BGSTransform *pTransform;
-};
 class BGSTransform : public TESForm {
 public:
   void ApplyTo3D(NiAVObject *ap3D);

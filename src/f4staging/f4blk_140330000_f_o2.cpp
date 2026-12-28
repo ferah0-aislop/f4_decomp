@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x14033f100
 namespace f4m_14033f100 {
@@ -744,7 +745,6 @@ namespace f4m_14033fff0 {
 
 class TESObject {};
 
-class TESObjectCELL;
 
 class DoorTeleportData {
 public:
@@ -754,9 +754,6 @@ public:
     TESObjectCELL* cell;
 };
 
-class TESObjectCELL : public TESObject {
-public:
-};
 
 // the real callee, called by address (free form: same registers as the member call)
 TESObject* FUN_1403e3300(TESObjectCELL* self, TESObject* filter, bool skipDisabled);

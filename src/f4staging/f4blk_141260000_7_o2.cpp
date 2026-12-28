@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "TESObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x141267110
 namespace f4m_141267110 {
@@ -125,9 +127,6 @@ enum ForEachResult
 };
 }
 
-class TESObject : public TESForm
-{
-};
 
 class TESBoundObject : public TESObject
 {
@@ -170,11 +169,6 @@ struct ComponentArrayHeader
     unsigned int uiSize;
 };
 
-class ExtraDataList
-{
-public:
-    bool HasQuestObjectAlias() const;
-};
 
 template <class T>
 class BSTSmartPointer
@@ -377,12 +371,6 @@ public:
     bool bFlag43d;
 };
 
-class ExtraDataList
-{
-public:
-    uint8_t pad00[0x18];
-    void* pData;
-};
 
 class BSExtraData;
 

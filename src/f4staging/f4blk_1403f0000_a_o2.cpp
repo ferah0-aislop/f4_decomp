@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x1403fa4a0
 namespace f4m_1403fa4a0 {
@@ -319,11 +320,6 @@ inline void FreeMemory(void* memory)
     FUN_141b0f2e0(&DAT_1438cc980, memory, false);
 }
 
-// Reference-counted extra data attached to an inventory stack.
-struct ExtraDataList
-{
-    volatile long refCount;
-};
 
 void FUN_140080790(ExtraDataList* extra);
 
@@ -335,12 +331,12 @@ struct ExtraDataPointer
     ExtraDataPointer(const ExtraDataPointer& other) : list(other.list)
     {
         if (list)
-            _InterlockedIncrement(&list->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&list->uiRefCount));
     }
     void Release()
     {
         ExtraDataList* current = list;
-        if (current && _InterlockedExchangeAdd(&current->refCount, -1) - 1 == 0)
+        if (current && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&current->uiRefCount), -1) - 1 == 0)
         {
             FUN_140080790(current);
             FreeMemory(current);

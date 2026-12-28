@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 class HandleManager;
 
@@ -70,11 +71,6 @@ public:
 
 enum ATTACK_STATE_ENUM : int;
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 class Actor : public TESObjectREFR
 {

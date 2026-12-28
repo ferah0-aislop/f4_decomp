@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x140314270
 namespace f4m_140314270 {
@@ -32,14 +33,6 @@ public:
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
-};
-// A string from the string tables.  src: PC_PDB_2019 (class name)
-class BGSLocalizedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSLocalizedString();
-    ~BGSLocalizedString();
-    const char* data;
 };
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {

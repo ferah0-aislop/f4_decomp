@@ -9,11 +9,12 @@
 #include "BSFixedString.h"
 #include <new>
 #include <intrin.h>
+#include "BaseExtraList.h"
+#include "TESBoundObject.h"
 
 class BGSKeyword;
 class BGSLocation;
 class BGSQuestInstanceText;
-class TESBoundObject : public TESForm {};
 class TESContainer;
 class TESObjectCELL;
 class TESWorldSpace;
@@ -111,12 +112,6 @@ static inline bool IsTemporary(const TESForm* apForm) { return (apForm->iFormFla
 class ExtraTextDisplayData : public BSExtraData {};
 extern void FUN_1400c0b90(ExtraTextDisplayData* self, ExtraTextDisplayData& arDisplayData); // SetCustomName
 
-class BaseExtraList {
-public:
-    void* pHead;
-    void* pTail;
-    void* pFlags;
-};
 extern bool FUN_140080710(const BaseExtraList* self, unsigned char acType);       // HasExtra
 extern BSExtraData* FUN_140080530(BaseExtraList* self, unsigned char acType);     // UnlinkExtra
 extern BSExtraData* FUN_140080410(BaseExtraList* self, BSExtraData* apExtra);     // AddExtra

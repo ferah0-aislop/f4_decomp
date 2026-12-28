@@ -8,6 +8,11 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14047d4e0
 namespace f4m_14047d4e0 {
@@ -234,7 +239,6 @@ void TESObjectREFR::MakeReceiver(float aFreq, float aVolume, BGSSoundOutput* apO
 
 // @f4 0x14047d740
 namespace f4m_14047d740 {
-class TESBoundObject;
 class TESWaterForm;
 class BGSSoundDescriptorForm;
 class BGSSoundOutput;
@@ -386,9 +390,6 @@ public:
     BGSInventoryList* pInventoryList;            // +F8
     BSTSmartPointer<ExtraDataList> spExtraList;  // +100
 };
-class TESObject : public TESForm
-{
-};
 
 class BGSTransform;
 class BGSMaterialSwap;
@@ -411,44 +412,13 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* pTransform;  // +08 guess
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
-class TESBoundObject : public TESObject
-{
-public:
-    struct BOUND_DATA
-    {
-        short sMinX;  // guess
-        short sMinY;  // guess
-        short sMinZ;  // guess
-        short sMaxX;  // guess
-        short sMaxY;  // guess
-        short sMaxZ;  // guess
-    };
-
-    BOUND_DATA BoundData;                       // +20
-    BGSMod::Template::Items ObjectTemplate;     // +30
-    BGSPreviewTransform PreviewTransform;       // +50
-    BGSSoundTagComponent SoundTagComponent;     // +60
-};
 
 class TESBoundAnimObject : public TESBoundObject
 {
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString strFullName;  // +08 guess
-};
 
 class TESModel : public BaseFormComponent
 {

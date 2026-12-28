@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140887340
 namespace f4m_140887340 {
@@ -394,12 +395,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
 
-// src: PC_PDB_2019 BGSEquipIndex
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 class TESObjectWEAP;
 template <class T>
@@ -530,10 +525,6 @@ public:
 
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 class Actor : public TESObjectREFR {
 public:
   bool CanThrow(BGSEquipIndex) const;
@@ -722,10 +713,6 @@ void CombatBehaviorContextGrenade::ProcessEvent(
 // @f4 0x140887ca0
 namespace f4m_140887ca0 {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class BSFixedString;
 

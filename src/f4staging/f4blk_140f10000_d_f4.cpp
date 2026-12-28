@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140f1d0d0
 namespace f4m_140f1d0d0 {
@@ -36,15 +37,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const;
-
-    void* pHead;     // 0x00
-    void* pTail;     // 0x08
-    void* pFlags;    // 0x10
-};
 
 class ExtraDataList
 {

@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <float.h>
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
 class NiCamera;
 class NiUpdateData {
@@ -71,7 +73,6 @@ public:
   NiControllerSequence *GetSequenceByName(const BSFixedString &);
   void DeactivateAll(float);
 };
-class TESBoundObject : public TESForm {};
 class BGSChangeFlags {
 public:
   int iFlags;
@@ -113,10 +114,6 @@ struct LOADED_REF_DATA {
   float fCachedRadius;
   unsigned short iFlags;
   bool Animated() const { return ((iFlags >> 6) & 1) != 0; }
-};
-class TESObjectCELL {
-public:
-  static void QueueAnimatedRefOperation(TESObjectREFR *, bool);
 };
 // Both calls take the reference as their sole argument. Its shared layout
 // omits GetOriginalOpenByDefaultState and StoreRefAttachNodeInitialPosition.

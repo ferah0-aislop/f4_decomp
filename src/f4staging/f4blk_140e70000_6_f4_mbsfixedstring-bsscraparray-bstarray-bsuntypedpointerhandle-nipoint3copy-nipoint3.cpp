@@ -21,6 +21,8 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140e76110
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -40,7 +42,6 @@ namespace f4m_140e76110 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class TESPackage;
-class TESObjectCELL;
 class TESWorldSpace;
 class Actor;
 class AIProcess;
@@ -155,12 +156,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base, the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    unsigned char unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (the class, the size, 0xe8)
 class TESObjectSTAT : public TESBoundObject
@@ -495,14 +490,6 @@ public:
     TESRace* pRace;
 };
 
-// src: PDB 1.10.155 (class, base, member, the size, 0xf0)
-class TESObjectCELL : public TESForm
-{
-public:
-    unsigned char unknown020[0x20];
-    unsigned short sCellFlags;
-    unsigned char unknown042[0xae];
-};
 
 // src: PDB 1.10.155 (members, the size, 0xc)
 struct PACKAGE_DATA

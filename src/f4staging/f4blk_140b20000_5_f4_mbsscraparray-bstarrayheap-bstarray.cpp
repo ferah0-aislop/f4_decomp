@@ -16,6 +16,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b25290
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -40,7 +41,6 @@ namespace BSContainer
     };
 }
 
-class TESBoundObject;
 class BGSInventoryItem;
 class TESObjectREFR;
 
@@ -206,12 +206,6 @@ namespace Scaleform
     };
 }
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PC_PDB_2019 0x1401599b0 (GetFullName); src: PDB 1.10.155 (class)
 class TESFullName
@@ -562,7 +556,6 @@ namespace BSContainer
     };
 }
 
-class TESBoundObject;
 class TESObjectMISC;
 struct GiveSpareInnerVisit;
 
@@ -647,12 +640,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
 template <class T>

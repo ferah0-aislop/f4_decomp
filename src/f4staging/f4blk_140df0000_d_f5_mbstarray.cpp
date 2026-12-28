@@ -12,6 +12,9 @@
 #include "BSTArray.h"
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140dfd890
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -24,10 +27,8 @@ class BGSInventoryList;
 class BGSEquipSlot;
 class BipedAnim;
 class BSTSmartPointerIntrusiveRefCountDummy;
-class ExtraDataList;
 class HandleManager;
 class NiPoint3;
-class TESBoundObject;
 class TESObjectCELL;
 class TESObjectWEAP;
 class TESAmmo;
@@ -54,12 +55,6 @@ struct BSContainer
     };
 };
 
-// src: PDB 1.10.155 (BGSEquipIndex layout)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;   // 0x0
-};
 
 // src: PDB 1.10.155 (NiPointer member)
 // src: PDB 1.10.155 (BSUntypedPointerHandle<21,5> layout)
@@ -222,12 +217,6 @@ private:
     uint8_t unknown008[0x1e50];
 };
 
-// src: PDB 1.10.155 (TESBoundObject layout, cut to this function)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];   // 0x20..0x68
-};
 
 // src: PDB 1.10.155 (TESObjectWEAP layout, cut to this function)
 class TESObjectWEAP : public TESBoundObject
@@ -668,14 +657,6 @@ public:
     static bool CanUseForCombat(const TESObjectREFR& furniture);
 };
 
-// src: PDB 1.10.155 (ExtraDataList member used here)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    float GetHealthPerc() const;
-
-    uint8_t unknown008[0x20];
-};
 
 // src: PDB 1.10.155 (BGSEntryPoint member used here)
 class BGSEntryPoint

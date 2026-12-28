@@ -1,3 +1,4 @@
+#include "TESObjectCELL.h"
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIPOINT2_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
@@ -76,10 +77,6 @@ class bhkWorld {
 public:
   char worldData[0x60];
   hknpBSWorld *spWorldNP; // 0x60
-};
-class TESObjectCELL {
-public:
-  bhkWorld *GetbhkWorld() const;
 };
 
 class CFilter {
@@ -369,7 +366,7 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
   }
   if (!TargetCollector.Targets.QEmpty()) {
     TESObjectCELL *pcell = DAT_145aa4388->pParentCell;
-    bhkWorld *pworld = pcell ? pcell->GetbhkWorld() : 0;
+    bhkWorld *pworld = pcell ? pcell->GetHavokWorld() : 0;
     for (unsigned i = 0; i < TargetCollector.Targets.QSize(); ++i) {
       ActorTargetCollector::Target &target = TargetCollector.Targets[i];
       if (target.hRaycast.ullData != ~0ULL) {

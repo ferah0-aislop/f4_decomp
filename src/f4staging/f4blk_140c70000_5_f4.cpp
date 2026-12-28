@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x140c75940
 namespace f4m_140c75940 {
@@ -261,10 +262,6 @@ public:
     };
 };
 
-struct LOADED_REF_DATA {
-    unsigned char pad_0000[0x20];
-    uint16_t usFlags;                       // +0x20
-};
 
 class TESObjectREFR {
 public:

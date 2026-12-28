@@ -11,6 +11,7 @@
 #include "MagicTarget.h"
 #include "IMovementState.h"
 #include "WEAPON_STATE.h"
+#include "BGSEquipIndex.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -29,12 +30,6 @@ class BGSAction;
 
 enum GUN_STATE { };   // enumerator names are not in the PDB facts: values below are the game's numbers
 
-// src: PC_PDB_2019 BGSEquipIndex (shared/tesforms/character/bgsequipindex.h:22)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 BSTSingletonImplicit<BGSDefaultObjectManager> (bscore/bstsingleton.h:390)
 template<class T> class BSTSingletonImplicit

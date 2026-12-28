@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dfdf90
 namespace f4m_140dfdf90 {
@@ -11,10 +12,6 @@ class BGSInventoryItem;
 class BGSEquipSlot;
 class BGSProjectile;
 
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
-};
 
 class TBO_InstanceData {
 public:

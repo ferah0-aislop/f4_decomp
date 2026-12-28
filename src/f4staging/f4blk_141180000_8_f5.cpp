@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x141188850
 namespace f4m_141188850 {
@@ -116,7 +117,6 @@ extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 extern const BSPointerHandle<Actor> DAT_1438cce04;
 extern const BSFixedString DAT_1458d5148;
 
-struct BGSEquipIndex { int32_t iIndex; };
 
 class ActionInput
 {
@@ -124,7 +124,7 @@ public:
     struct Data
     {
         BGSEquipIndex EquipIndex;
-        Data(BGSEquipIndex aIdx) { EquipIndex.iIndex = aIdx.iIndex; }
+        Data(BGSEquipIndex aIdx) { EquipIndex.uiIndex = aIdx.uiIndex; }
     };
 };
 

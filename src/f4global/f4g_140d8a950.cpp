@@ -24,6 +24,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -1431,16 +1432,6 @@ public:
     unsigned int LoadAndAttach3D(NiNode* apNode, const BSModelDB::DBTraits::ArgsType& arArgs, TESObjectREFR* apRef, BSModelDB::HandleListHead* apHead, bool abFlag1, const TBO_InstanceData* apInstanceData, bool abFlag2) const;
 };
 
-// src: PDB 1.10.155 (class, members pHead, ppTail and pFlags, GetExtraData with its parameter; the size, 0x18)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-
-    BSExtraData* pHead;   // 00
-    BSExtraData** ppTail;   // 08
-    unsigned char* pFlags;   // 10
-};
 
 // src: PDB 1.10.155 (class, base BSIntrusiveRefCounted, members ExtraData and ExtraRWLock; the size, 0x28)
 class ExtraDataList : public BSIntrusiveRefCounted

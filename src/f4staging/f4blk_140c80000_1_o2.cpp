@@ -13,12 +13,13 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140c81140
 namespace f4m_140c81140 {
 // src: checked FO4 Buffer serialization reference; target fields, calls and TESForm downcasts reconstructed from assembly and RTTI.
 struct Buffer{void FUN_140d06e20(void*,unsigned,unsigned);void FUN_140d06bc0(unsigned*);};
-class TESBoundObject:public TESForm{};class TESEffectShader:public TESForm{};TESForm* FUN_140152c90(unsigned);
+class TESEffectShader:public TESForm{};TESForm* FUN_140152c90(unsigned);
 struct Object{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* unk68;void* unk70;void* unk78;void* unk80;void* unk88;void* unk90;void* unk98;void* unka0;void* unka8;void* unkb0;void* unkb8;void* unkc0;void* unkc8;void* unkd0;void* unkd8;void* unke0;TESBoundObject* fieldE8;TESEffectShader* fieldF0;void* unkF8;void* unk100;unsigned field108,field10c,field110,field114,field118,field11c;void FUN_140c81710();void FUN_140c7c390(Buffer*);void FUN_140c81140(Buffer*);};
 void Object::FUN_140c81140(Buffer* buffer){FUN_140c81710();FUN_140c7c390(buffer);buffer->FUN_140d06e20(&field108,4,4);buffer->FUN_140d06e20(&field10c,4,4);buffer->FUN_140d06e20(&field110,4,4);buffer->FUN_140d06e20(&field114,4,4);buffer->FUN_140d06e20(&field118,4,4);field118&=~0x18u;{unsigned id=0;buffer->FUN_140d06bc0(&id);fieldE8=dynamic_cast<TESBoundObject*>(FUN_140152c90(id));id=0;buffer->FUN_140d06bc0(&id);fieldF0=dynamic_cast<TESEffectShader*>(FUN_140152c90(id));}buffer->FUN_140d06e20(&field11c,4,4);}
 }   // namespace f4m_140c81140

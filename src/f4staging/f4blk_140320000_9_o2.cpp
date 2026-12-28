@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <string.h>
+#include "BGSLocalizedString.h"
 
 // @f4 0x1403291d0
 namespace f4m_1403291d0 {
@@ -667,10 +668,6 @@ unsigned __int64 FUN_1403296b0(Object* apThis)
 
 // @f4 0x140329740
 namespace f4m_140329740 {
-class BGSLocalizedString {
-public:
-    BSFixedStringCS StringData;
-};
 class BGSKeyword;
 class TESCondition;
 namespace TESObjectACTIDefs { struct RadioReceiverData; }

@@ -10,6 +10,9 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140fe6300
 namespace f4m_140fe6300 {
@@ -43,30 +46,7 @@ public:
 };
 
 
-// src: PC_PDB_2019 (TESBoundObject; 0x68 bytes)
-class TESBoundObject : public TESForm
-{
-public:
-    // src: PC_PDB_2019 (the bounds and the rest of TESBoundObject, 20 to 68)
-    uint64_t unk20;                 // 20
-    uint64_t unk28;                 // 28
-    uint64_t unk30;                 // 30
-    uint64_t unk38;                 // 38
-    uint64_t unk40;                 // 40
-    uint64_t unk48;                 // 48
-    uint64_t unk50;                 // 50
-    uint64_t unk58;                 // 58
-    uint64_t unk60;                 // 60
-};
 
-// src: PC_PDB_2019 (TESFullName; 0x10 bytes)
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    void* fullName;             // 08  BSFixedString
-};
 
 // src: PC_PDB_2019 (TESModel)
 class TESModel
@@ -212,12 +192,6 @@ public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;           // 00
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -770,10 +744,6 @@ public:
 
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
 
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
 extern BGSEquipIndex DAT_1458e2998;
 
 class Actor {
@@ -892,7 +862,6 @@ extern float DAT_143726c90;
 
 template <class T> class BGSObjectInstanceT;
 class TESObjectWEAP;
-class BGSEquipIndex;
 class Actor {
 public:
   BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex) const;
@@ -926,10 +895,6 @@ public:
     return instanceData ? instanceData->TestFlag(bit)
                         : object->WeaponData.TestFlag(bit);
   }
-};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
 };
 extern const BGSEquipIndex DAT_1458e2998;
 

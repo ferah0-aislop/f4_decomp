@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
 
 
 // @f4 0x1403444d0
@@ -11,7 +12,6 @@ class BaseFormComponent {
 public:
   virtual ~BaseFormComponent() {}
 };
-class BGSLocalizedString : public BSFixedStringCS {};
 class TESBoundObject {
   char boundState[0x60];
 

@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140ec9100
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -12,13 +13,6 @@ namespace f4m_140ec9100 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019
-class TESObjectCELL
-{
-public:
-    int GetDataX() const; // src: PC_PDB_2019 0x1403b1040
-    int GetDataY() const; // src: PC_PDB_2019 0x1403b1060
-};
 
 struct CellCoord_140ec9100
 {

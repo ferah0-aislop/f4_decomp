@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fcada0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -50,10 +51,6 @@ public:
   PointA translate;
 };
 class NiNode : public NiAVObject {};
-class BGSEquipIndex {
-public:
-  unsigned index;
-};
 class AIProcess;
 class CombatController;
 class TESObjectREFR;
@@ -366,7 +363,7 @@ bool Projectile::SetOriginAndDirection(ProjectileLaunchData &arLaunchData) {
             NiPoint3 targetedPoint;
             // Q14: Declaring id before eq sorts eq | id and loads equipIndex into edx before weapon test
             unsigned id = 0;
-            unsigned eq = arLaunchData.equipIndex.index;
+            unsigned eq = arLaunchData.equipIndex.uiIndex;
             if (arLaunchData.fromWeapon)
               id = arLaunchData.fromWeapon->formID << 8;
             if (!FUN_1408a0240(actor->combatController, eq | id, targetedPoint))

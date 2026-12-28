@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140295140
 namespace f4m_140295140 {
@@ -90,11 +91,6 @@ public:
     uint8_t cFormType;      // 0x1a
 };
 
-class TESBoundObject : public TESForm
-{
-public:
-    char pad20[0x10];
-};
 
 class TESRegionObject
 {

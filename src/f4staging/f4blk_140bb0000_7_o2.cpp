@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140bb7160
 namespace f4m_140bb7160 {
@@ -146,7 +147,6 @@ public:
 } // namespace Scaleform
 using Scaleform::GFx::Value;
 
-class BGSEquipIndex;
 class BSInputDeviceManager;
 class BSKeyboardDevice;
 class HUDModeType;
@@ -211,10 +211,6 @@ public:
   virtual ScopeMessageData *GetData() throw();
   BSFixedString menu;
   UI_MESSAGE_TYPE type;
-};
-class BGSEquipIndex {
-public:
-  unsigned index;
 };
 struct ZoomData {
   char cameraData[0x24];

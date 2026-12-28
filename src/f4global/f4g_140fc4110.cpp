@@ -15,6 +15,7 @@
 #include "ActorValueOwner.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x140fc4110 (function name and the local hdesiredTarget)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, virtual slots
@@ -27,7 +28,6 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
-class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;
@@ -302,12 +302,6 @@ enum ImpactResult
     IR_COUNT = 5
 };
 
-// src: PDB 1.10.155 (class, member, the size, 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (class, members, the size, 0x10)
 class NiPoint4

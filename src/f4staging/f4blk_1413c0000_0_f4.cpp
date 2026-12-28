@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1413c00e0
 namespace f4m_1413c00e0 {
@@ -136,9 +137,6 @@ public:
 
 
 
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -371,9 +369,6 @@ public:
 
 
 
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -585,9 +580,6 @@ public:
 
 
 
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -820,9 +812,6 @@ public:
 
 
 
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

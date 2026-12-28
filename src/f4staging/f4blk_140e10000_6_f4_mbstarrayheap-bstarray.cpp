@@ -162,12 +162,6 @@ public:
     uint8_t unknown020[0x48];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, the virtual destructor and the first virtual functions in the PDB's order)
 class ActorValueOwner

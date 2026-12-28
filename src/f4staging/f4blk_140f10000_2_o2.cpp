@@ -9,6 +9,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140f12200
 namespace f4m_140f12200 {
@@ -578,10 +579,6 @@ public:
     uint32_t refCount;
 };
 
-struct TESObjectCELL {
-    uint8_t unk00[0x44];
-    uint8_t cellState;
-};
 
 struct ProcessData {
     uint8_t unk00[0x28];
@@ -855,7 +852,7 @@ __forceinline void ActorCollector::Collect(Actor* actor)
 uint32_t FUN_140f128f0(ActorCollector* collector, TESForm* form)
 {
     Actor* actor = form->formType == 0x41 ? static_cast<Actor*>(form) : 0;
-    if (actor->parentCell && actor->parentCell->cellState == 8 && !actor->IsDeleted() &&
+    if (actor->parentCell && actor->parentCell->cCellState == 8 && !actor->IsDeleted() &&
         !actor->IsDisabled() && actor != DAT_1459d6fd0 && FUN_140e6e3d0(actor) &&
         actor->GetProcessData() && actor->GetProcessData()->target) {
         collector->Collect(actor);
@@ -941,7 +938,6 @@ namespace f4m_140f12f70 {
 namespace {
 
 class TESObjectREFR;
-class TESObjectCELL;
 class AIProcess;
 class NiAVObject;
 class Actor;
@@ -1004,12 +1000,6 @@ public:
 };
 
 
-class TESObjectCELL
-{
-public:
-	unsigned char gap_000[0x44];
-	unsigned char cCellState;
-};
 
 class TESObjectREFR
 {

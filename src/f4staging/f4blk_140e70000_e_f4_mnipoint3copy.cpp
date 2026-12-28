@@ -13,6 +13,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140e7ec20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -75,7 +76,6 @@ enum SIT_SLEEP_STATE
 };
 
 class Actor;
-class TESObjectCELL;
 class TESObjectREFR;
 class TESBoundObject;
 class TESWorldSpace;
@@ -620,12 +620,6 @@ public:
     uint8_t unknown0dfe[0x112];
 };
 
-// src: PDB 1.10.155 (class, GetOffLimits)
-class TESObjectCELL
-{
-public:
-    bool GetOffLimits();
-};
 
 // src: PDB 1.10.155 (class)
 class TESWorldSpace

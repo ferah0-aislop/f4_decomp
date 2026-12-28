@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "Setting.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x140fb8760
 namespace f4m_140fb8760 {
@@ -363,11 +364,6 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
-struct LOADED_REF_DATA
-{
-    hkUint8 pad00[0x20];
-    hkUint16 usFlags;   // 20
-};
 
 extern SettingT<GameSettingCollection> fGrenadeInitialLinearDamping;    // src: PC_PDB_2019 0x143727708
 extern SettingT<GameSettingCollection> fGrenadeInitialAngularDamping;   // src: PC_PDB_2019 0x143727720

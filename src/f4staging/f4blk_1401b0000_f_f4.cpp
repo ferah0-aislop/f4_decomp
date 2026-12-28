@@ -6,6 +6,9 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1401bfa40
 namespace f4m_1401bfa40 {
@@ -497,30 +500,7 @@ public:
 };
 
 
-// src: PC_PDB_2019 (TESBoundObject; 0x68 bytes)
-class TESBoundObject : public TESForm
-{
-public:
-    // src: PC_PDB_2019 (the bounds and the rest of TESBoundObject, 20 to 68)
-    uint64_t unk20;                 // 20
-    uint64_t unk28;                 // 28
-    uint64_t unk30;                 // 30
-    uint64_t unk38;                 // 38
-    uint64_t unk40;                 // 40
-    uint64_t unk48;                 // 48
-    uint64_t unk50;                 // 50
-    uint64_t unk58;                 // 58
-    uint64_t unk60;                 // 60
-};
 
-// src: PC_PDB_2019 (TESFullName; 0x10 bytes)
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    void* fullName;             // 08  BSFixedString
-};
 
 // src: PC_PDB_2019 (TESModel)
 class TESModel
@@ -716,12 +696,6 @@ struct BIPOBJECT
     uint64_t unk50;                         // 50
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;                       // 00
-};
 
 // src: PC_PDB_2019 (BIPED_OBJECT)
 enum BIPED_OBJECT

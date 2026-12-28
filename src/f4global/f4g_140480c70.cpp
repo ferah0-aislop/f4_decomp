@@ -15,6 +15,7 @@
 #include "IKeywordFormBase.h"
 #include "OBJ_REFR.h"
 #include "TESForm.h"
+#include "BaseExtraList.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -71,14 +72,6 @@ public:
     BSTArray<BGSLocationRefType*, BSTArrayHeapAllocator> LocRefTypeA;   // 0x18
 };
 
-// src: PC_PDB_2019 BaseExtraList (size 0x18)
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;   // src: PC_PDB_2019 (map 0x140080680)   // src: reasoned (local/parameter name)
-    BSExtraData* pHead;   // 0x0
-    BSExtraData** ppTail;   // 0x8
-    unsigned char* pFlags;   // 0x10
-};
 
 // src: PC_PDB_2019 ExtraDataList (size 0x28)
 class ExtraDataList : public BSIntrusiveRefCounted {

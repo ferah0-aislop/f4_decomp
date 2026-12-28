@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "NiTransform.h"
 #include <intrin.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1401ddc10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -13,7 +14,6 @@ namespace f4m_1401ddc10 {
 
 struct NiNode;
 struct TES;
-struct TESObjectCELL;
 struct GridCellArray;
 
 struct NiNode
@@ -28,11 +28,6 @@ struct NiNode
     uint64_t m_uiFlags;      // +0x108
 };
 
-struct TESObjectCELL
-{
-    uint8_t pad0[0x44];
-    uint8_t flags;           // +0x44
-};
 
 struct GridCellArray
 {
@@ -134,14 +129,14 @@ void FUN_1401ddc10(LocalMapRenderer* apThis)
                 if (keep != 1)
                     break;
                 TESObjectCELL* gridCell = *(TESObjectCELL**)FUN_1401d2d00(grid, y, x);
-                if (gridCell != 0 && gridCell->flags == 8)
+                if (gridCell != 0 && gridCell->cCellState == 8)
                     keep = FUN_1401dfa20(&builder, gridCell);
             }
         }
         if (keep == 1)
         {
             TESObjectCELL* sky = (TESObjectCELL*)FUN_1400f5350(tes);
-            if (sky != 0 && sky->flags == 8)
+            if (sky != 0 && sky->cCellState == 8)
                 FUN_1401dfa20(&builder, sky);
         }
     }

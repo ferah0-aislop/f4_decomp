@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14050e120
 namespace f4m_14050e120 {
@@ -13,15 +14,10 @@ class ConsoleLog;
 class NiPoint3A;
 class Script;
 class ScriptLocals;
-class TESObjectCELL;
 class TESObjectREFR;
 class bhkWorld;
 struct SCRIPT_PARAMETER;
 
-class TESObjectCELL {
-public:
-  bhkWorld *GetHavokWorld();
-};
 class BGSImpactManager {
 public:
   bool PlayImpactEffect(class TESObjectREFR *apRefObject, char const *apString,

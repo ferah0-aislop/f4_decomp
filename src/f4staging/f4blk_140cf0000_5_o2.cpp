@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
 
 // @f4 0x140cf5120
 namespace f4m_140cf5120 {
@@ -582,10 +583,6 @@ public:
     ForEachResult FUN_140cf5450(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:

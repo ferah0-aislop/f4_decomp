@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140bcf0a0
 namespace f4m_140bcf0a0 {
@@ -1126,11 +1127,6 @@ template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {publ
 template<class T,class Handle>class BSPointerHandle:public Handle {
 public:BSPointerHandle(){}BSPointerHandle(const BSPointerHandle& other){value=other.value;}
  BSPointerHandle& operator=(const BSPointerHandle& other){value=other.value;return *this;}
-};
-class ExtraDataList {
-public:
- void GetUniqueID(unsigned short&,unsigned int&)const;
- BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetOriginalReference()const;
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};

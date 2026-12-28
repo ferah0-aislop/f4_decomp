@@ -16,6 +16,7 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 // src: PC_PDB_2019 SetTarget 0x140e2a2a0 passes a separate handle copy to SetTarget_MiddleHigh.
 // The shared layout lacks the nontrivial copy operation.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
@@ -54,7 +55,6 @@ class PackageTarget;
 class TESPackage;
 class TESFurniture;
 class TESObjectCELL;
-class TESBoundObject;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
@@ -290,12 +290,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base; the size, 0x68); bytes no member here names are a gap named by their offset
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (class, the member at its offset and the size, 0x18)
 class MagicTarget

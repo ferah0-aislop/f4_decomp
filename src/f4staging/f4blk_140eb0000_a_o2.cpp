@@ -12,13 +12,14 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140eba170
 namespace f4m_140eba170 {
 class BGSEquipSlot;
 
 
-class TESBoundObject : public TESForm {};
 
 
 
@@ -438,10 +439,6 @@ public:
   }
 };
 
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 extern BGSEquipIndex DAT_1458e2998;
 extern TESAmmo *DAT_1458e3258;
 

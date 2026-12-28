@@ -12,6 +12,8 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include <DirectXMath.h>
+#include "TESFullName.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140734770
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -26,21 +28,8 @@ class BGSDecalEmitter;
 class ProcessLists;
 
 // src: PC_PDB_2019 0x140734770
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString fullName;
-};
 
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-    unsigned short sCellGameFlags;
-    unsigned char cCellState;
-};
+
 
 namespace BSModelDB
 {

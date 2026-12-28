@@ -14,6 +14,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "TESObject.h"
 
 // src: PC_PDB_2019 0x141266530 (function name and the locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
@@ -437,26 +438,8 @@ public:
     BSTSmallArray() {}
 };
 
-class TESObject;
 class TESBoundObject;
 
-// src: PDB 1.10.155 (class, base)
-class TESObject : public TESForm
-{
-public:
-    virtual bool IsBoundAnimObject();
-    virtual TESWaterForm* GetWaterType() const;
-    virtual bool IsAutoCalc();
-    virtual void SetAutoCalc(bool);
-    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool);
-    virtual void UnClone3D(TESObjectREFR*);
-    virtual bool IsMarker();
-    virtual bool IsOcclusionMarker();
-    virtual bool ReplaceModel();
-    virtual unsigned int IncRef();
-    virtual unsigned int DecRef();
-    virtual NiAVObject* LoadGraphics(TESObjectREFR*);
-};
 
 // src: PDB 1.10.155 (class, base, the destructor; its members are one gap)
 class TESBoundObject : public TESObject

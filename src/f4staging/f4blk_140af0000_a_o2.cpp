@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140afa220
 namespace f4m_140afa220 {
@@ -352,10 +353,6 @@ public:
   unsigned id() const { return this->handle; }
 };
 typedef BSPointerHandle<TESObjectREFR> ObjectHandle;
-class ExtraDataList {
-public:
-  void AddExtraInvestedGold(unsigned) throw();
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

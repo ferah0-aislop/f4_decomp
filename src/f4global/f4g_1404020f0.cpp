@@ -11,6 +11,7 @@
 #include "MagicTarget.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BaseExtraList.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -81,14 +82,6 @@ public:
     unsigned char ucType;   // 0x10
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-    BSExtraData* AddExtra(BSExtraData* apExtra);
-    BSExtraData* pHead;   // 0x0
-    BSExtraData** ppTail;   // 0x8
-    unsigned char* pPresence;   // 0x10
-};
 
 class ExtraDataList {
 public:

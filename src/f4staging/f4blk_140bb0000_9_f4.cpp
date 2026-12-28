@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "TESFullName.h"
 
 // @f4 0x140bb9260
 namespace f4m_140bb9260 {
@@ -81,20 +82,6 @@ public:
 }   // namespace GFx
 }   // namespace Scaleform
 
-// src: PC_PDB_2019 (TESFullName)
-class TESFullName
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual const char* GetFullName() const;   // slot 8
-};
 
 // src: PC_PDB_2019 (TESNPC, reduced to its TESFullName part)
 class TESNPC

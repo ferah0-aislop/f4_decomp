@@ -9,6 +9,8 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <new>
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1404ef090
 namespace f4m_1404ef090 {
@@ -17,11 +19,6 @@ class ScriptLocals;
 class TESObjectREFR : public TESForm {
 public:
   bool HasFormFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
-};
-class BGSLocalizedString {
-public:
-  BSFixedString StringData;
-  const char *QString() const;
 };
 class TESCondition {
 public:
@@ -47,10 +44,6 @@ public:
     return usLength == 0xffff ? static_cast<unsigned>(strlen(pString))
                               : usLength;
   }
-};
-class TESFullName : public BaseFormComponent {
-public:
-  BGSLocalizedString strFullName;
 };
 class TESDescription : public BaseFormComponent {
 public:

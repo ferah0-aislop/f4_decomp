@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "Actor.h"
 #include "Setting.h"
+#include "ExtraDataList.h"
 
 class BGSKeyword;
 class HandleManager;
@@ -53,12 +54,6 @@ public:
 };
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>, TESObjectREFR> ObjectRefSmartPointer;
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetContainerReferenceHandle() const;   // 0x14008b660
-};
 
 TESObjectREFR* FUN_140481000(TESObjectREFR* apRef, BGSKeyword* apKeyword);   // TESObjectREFR::GetLinkedRef
 bool FUN_140d97480(Actor* apActor);                                         // Actor::IsFollowing

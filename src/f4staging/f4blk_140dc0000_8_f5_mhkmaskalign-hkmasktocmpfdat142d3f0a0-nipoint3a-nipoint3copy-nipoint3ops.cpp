@@ -13,6 +13,8 @@
 #include <intrin.h>
 #include <float.h>
 #include <DirectXMath.h>
+#include "LOADED_REF_DATA.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140dc85a0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -74,7 +76,6 @@ public:
 
 class NiCamera;
 class BSFadeNode;
-class TESObjectCELL;
 class TES;
 class Actor;
 class hknpBSWorld;
@@ -144,14 +145,6 @@ public:
     bool ShouldUpdate(NiCamera* apCamera, float afDistanceRatio);
 };
 
-// Q14: the per-reference loaded data, only the cached water height is used here
-struct LOADED_REF_DATA
-{
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    float fRelevantWaterHeight;   // 0x18
-};
 
 class TESRace
 {
@@ -214,11 +207,6 @@ public:
     bool GetFlagBit(unsigned int uiBit) const { return (uiDataFlags & (1 << uiBit)) != 0; }
 };
 
-class TESObjectCELL
-{
-public:
-    bool GetWaterHeight(const NiPoint3& arPos, float& arWaterHeight, BSPointerHandle<class TESObjectREFR, BSUntypedPointerHandle<21, 5> >* apWaterRef);
-};
 
 class TES
 {

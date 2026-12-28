@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x140513040
 namespace f4m_140513040 {
@@ -861,14 +862,6 @@ uint32_t WideEntryArray::FUN_140513f20(RejectKeyVisitor& visitor)
 
 // @f4 0x140513fb0
 namespace f4m_140513fb0 {
-// src: PC_PDB_2019 (localized string accessor)
-class BGSLocalizedString {
-public:
-    const char* QString() const;
-
-private:
-    BSFixedString text;
-};
 
 class TESQuest;
 struct TESQuestTarget;

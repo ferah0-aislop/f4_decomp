@@ -14,6 +14,8 @@
 #include <intrin.h>
 #include <math.h>
 #include <windows.h>
+#include "ExtraDataList.h"
+#include "TESObjectCELL.h"
 
 extern uint8_t DAT_1458df5f2;
 extern uint8_t DAT_1458df5f1;
@@ -173,10 +175,6 @@ public:
     hknpBSWorld* spWorldNP;
 };
 
-class TESObjectCELL {
-public:
-    bhkWorld* GetbhkWorld() const;
-};
 extern "C" TESObjectREFR* FUN_140481000(const TESObjectREFR*, BGSKeyword*);
 
 namespace Workshop {
@@ -261,10 +259,6 @@ NiPoint3A* FUN_14000a540(const NiTransform* transform, NiPoint3A* result, const 
 uint32_t FUN_14021eaa0(RefArray_140219d00* array, WorkshopRefSmartPointer aItem);
 void FUN_140229450(ScrapSetNode_140219d00* node, QueryWrapper_140219d00** wrapper);
 namespace TESHavokUtilities { TESObjectREFR* FindBodyIdRef(const hknpBSWorld& world, hknpBodyId bodyId); }
-class ExtraDataList {
-public:
-    TESObjectREFR* GetLinkedRef(BGSKeyword* keyword, bool flag) const;
-};
 bool FUN_1403f4070(TESObjectREFR* refr);
 bool FUN_140da75a0(const Actor* refr);
 void FUN_140065150(ScrapArena_140219d00* arena);
@@ -466,7 +460,7 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
             FUN_140229450(foundExpansionRefrSet.root, &wrapperPtr);
 
         TESObjectCELL* cell = arContext.pParentCell;
-        bhkWorld* wrapperWorld = cell ? cell->GetbhkWorld() : nullptr;
+        bhkWorld* wrapperWorld = cell ? cell->GetHavokWorld() : nullptr;
         hknpBSWorld* world = wrapperWorld ? wrapperWorld->spWorldNP : nullptr;
         if (world) {
             const uint8_t actorReferenceForm = 0x41;

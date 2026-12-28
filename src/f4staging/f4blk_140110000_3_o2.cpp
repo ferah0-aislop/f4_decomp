@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140113420
 namespace f4m_140113420 {
@@ -58,13 +59,6 @@ int64_t FUN_140113480(uint64_t argument1,int argument2,uint32_t argument3,int64_
 namespace f4m_140113930 {
 class TESWorldSpace;
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    bool GetPersistentCell() const;
-    void GetDataXandY(int& arX, int& arY) const;
-};
 
 // src: PC_PDB_2019 (TESWorldSpace)
 class TESWorldSpace

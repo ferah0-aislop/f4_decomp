@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140fdb710
 namespace f4m_140fdb710 {
@@ -524,8 +525,6 @@ extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
 
-class TESBoundObject : public TESForm {
-};
 
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
 struct Unknown140fdbeb0Allocator {

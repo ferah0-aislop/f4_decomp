@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 
 // @f4 0x140bc44b0
@@ -198,13 +199,6 @@ public:
 };
 
 
-// A form's name.  src: PC_PDB_2019 (class name); virtual functions src: modding community (CommonLibF4)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual const char* GetFullName() const;
-    virtual unsigned int GetFullNameLength() const;
-    uint8_t pad08[0x8];
-};
 
 // The audio side of a sound category.  src: PC_PDB_2019 (class name)
 class BSISoundCategory {

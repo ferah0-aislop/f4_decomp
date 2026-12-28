@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140890760
 namespace f4m_140890760 {
@@ -32,12 +33,6 @@ public:
     uint64_t unk030;
 };
 
-// The index of an equipped item: which hand or slot a weapon is held in.
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 0x140d89f00
 class Actor : public TESObjectREFR
@@ -446,10 +441,6 @@ void CombatBehaviorGunBurstFire::Update()
 namespace f4m_140890da0 {
 class TESObjectCELL;
 enum ATTACK_STATE_ENUM {};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class BSFixedString;
 

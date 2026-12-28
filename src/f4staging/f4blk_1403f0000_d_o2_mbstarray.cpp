@@ -7,13 +7,13 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x1403fdc80
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_1403fdc80 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESBoundObject : public TESForm {};
 class ContainerItemExtra;
 struct ContainerObject {
     int i_count;

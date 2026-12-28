@@ -11,11 +11,11 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include <intrin.h>
+#include "TESObjectCELL.h"
 
 class NiAVObject;
 class BGSKeyword;
 class TBO_InstanceData;
-class TESObjectCELL;
 class hknpBSWorld;
 
 
@@ -88,11 +88,6 @@ public:
     hknpBSWorld* pWorld;
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 class ExteriorCellSingleton
 {

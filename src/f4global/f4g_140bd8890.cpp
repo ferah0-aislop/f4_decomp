@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include <intrin.h>
 #include <new>
+#include "BGSEquipIndex.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -263,12 +264,6 @@ inline bool QAmmoNotFlag1(const TESAmmo* apAmmo)
 	return (((unsigned char)~(unsigned char)(apAmmo->data.cFlags >> 1)) & 1) != 0;
 }
 
-// src: PDB 1.10.155 (class BGSEquipIndex: the member)
-class BGSEquipIndex
-{
-public:
-	unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (class Actor: the members this function calls; the bases are the kit's TESObjectREFR)
 class Actor : public TESObjectREFR

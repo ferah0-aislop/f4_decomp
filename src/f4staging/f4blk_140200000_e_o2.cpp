@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14020e120
 namespace f4m_14020e120 {
@@ -469,10 +470,7 @@ void QueueResourceRecalculation(TESObjectREFR& arWorkshop)
 // @f4 0x14020e4d0
 namespace f4m_14020e4d0 {
 // Minimal game layouts used by this function.  src: PDB 1.10.155
-struct TESBoundObject {
-    char pad[0x14];
-    unsigned int formID; // 0x14
-};
+
 
 struct OBJ_REFR {
     char pad[0x20];
@@ -560,7 +558,7 @@ bool ItemCanBeMoved(TESObjectREFR& arItem) // src: PC_PDB_2019 0x14020e4d0
     TESBoundObject* original = ref ? static_cast<TESBoundObject*>(ResolveExtraOrBaseReferenceData(&arItem))
                                    : arItem.data.pObjectReference;
 
-    unsigned int formID = original->formID;
+    unsigned int formID = original->iFormID;
 
     return InScrappableMap(formID) || InBuildableMap(formID) || ItemHasScrapComponents(arItem);
 }

@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
 
 // @f4 0x14033e510
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -369,10 +370,6 @@ struct LOADED_CELL_DATA {
     BSTArray<NiPointer<NiAVObject> > CombinedGeometry;   // 0xc0: the cell's precombined objects (reasoned name)
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString strFullName;
-};
 
 // A hash set (BSTScatterTable).  src: PC_PDB_2019 (class key); its fields are not used here.
 template <class T>

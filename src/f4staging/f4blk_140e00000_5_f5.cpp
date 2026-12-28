@@ -8,6 +8,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e05a30
 #pragma push_macro("SLOT")
@@ -33,10 +34,6 @@ public:
     T *end() { return size ? static_cast<T *>(this->data) + size : 0; }
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 
 class TBO_InstanceData {
 public:

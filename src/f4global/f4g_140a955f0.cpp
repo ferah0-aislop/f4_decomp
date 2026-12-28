@@ -2,6 +2,7 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include <new>
+#include "ExtraDataList.h"
 
 class TBO_InstanceData;
 class BGSKeyword;
@@ -9,11 +10,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-class ExtraDataList
-{
-public:
-	TBO_InstanceData* GetInstanceData() const;
-};
 
 struct REFR_LOCK
 {

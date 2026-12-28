@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "TESFullName.h"
 
 // @f4 0x140bf9040
 namespace f4m_140bf9040 {
@@ -104,13 +105,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 };
 }
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;   // slot 7
-    virtual const char* GetFullName() const;          // slot 8
-    BSFixedString strFullName;
-};
 
 class TESDescription : public BaseFormComponent
 {

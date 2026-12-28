@@ -9,6 +9,8 @@
 #include "BSExtraData.h"
 #include "BSTSmartPointer_BSConnectPoint_Parent_BSTSmartPointerIntrusiveRefCount.h"
 #include "BSTArray_inst.h"
+#include "BaseExtraList.h"
+#include "ExtraDataList.h"
 
 namespace BSContainer
 {
@@ -21,21 +23,7 @@ namespace BSContainer
 
 class RefrInteraction;
 
-class BaseExtraList
-{
-public:
-    void* pHead;
-    void* pTail;
-    void* pFlags;
-};
 
-class ExtraDataList
-{
-public:
-    uint32_t uiRefCount;
-    BaseExtraList ExtraData;
-    BSReadWriteLock ExtraRWLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy;

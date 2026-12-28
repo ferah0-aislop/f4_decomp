@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
 
 // @f4 0x140561be0
 namespace f4m_140561be0 {
@@ -182,15 +184,7 @@ namespace BGSMod {
     }
 }
 
-// src: PDB layout (size 0x10)
-class BGSPreviewTransform : public BaseFormComponent {
-public:
-    void* pTransform;
-};
 
-// src: PDB layout (size 0x8)
-class BGSSoundTagComponent : public BaseFormComponent {
-};
 
 // src: PDB layout (size 0x68)
 class TESBoundObject : public TESForm {

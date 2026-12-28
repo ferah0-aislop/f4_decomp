@@ -1,9 +1,9 @@
 #include "f4_common.h"
+#include "BaseExtraList.h"
 typedef uint64_t vfunc_t(...);
 
 class BSExtraData;
 class BSReadWriteLock;
-class BaseExtraList;
 class ExtraDataList;
 class ExtraPromotedRef;
 class TESForm;
@@ -11,10 +11,6 @@ class BSReadWriteLock {
 public:
     void LockForWrite();
     void UnlockWrite();
-};
-class BaseExtraList {
-public:
-    ::BSExtraData * UnlinkExtra(unsigned char);
 };
 class ExtraDataList {
 public:

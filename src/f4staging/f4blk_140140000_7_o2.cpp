@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <stddef.h>
+#include "TESFullName.h"
 
 // @f4 0x140147050
 namespace f4m_140147050 {
@@ -457,7 +458,6 @@ class TESBipedModelForm {};
 class BGSBipedObjectForm {};
 class TESDescription {};
 class TESEnchantableForm {};
-class TESFullName {};
 class TESHealthForm {};
 class TESTexture {};
 class TESLeveledList {};

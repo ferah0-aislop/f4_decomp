@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiPoint2.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e045e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -27,7 +28,6 @@ enum ACTOR_STANCE { ACTOR_STANCE_DEFAULT };
 enum ACTOR_STANCE_MODIFIER { ACTOR_STANCE_MODIFIER_DEFAULT };
 enum ACTOR_STANCE_LOCATION { ACTOR_STANCE_LOCATION_DEFAULT };
 
-class BGSEquipIndex { public: unsigned int uiIndex; };
 class ActorStance { public: unsigned char ucStance; unsigned char ucStanceModifier; bool bMirrored; };
 
 class TBO_InstanceData { public: virtual void DeleteThis(unsigned int); volatile long uiRefCount; };

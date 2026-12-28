@@ -13,6 +13,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
 
 // @f4 0x140cea030
 namespace f4m_140cea030 {
@@ -548,11 +549,6 @@ public:
 
 
 
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BSFixedString fullName;
-};
 
 struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};

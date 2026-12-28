@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1401ab030
 namespace f4m_1401ab030 {
@@ -393,11 +394,6 @@ struct BSAutoLockReadLockPolicy
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-class ExtraDataList
-{
-public:
-	bool HasQuestObjectAlias() const;
-};
 
 
 template <class Event> class BSTEventSink;

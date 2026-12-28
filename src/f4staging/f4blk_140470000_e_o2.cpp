@@ -6,6 +6,9 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "LOADED_REF_DATA.h"
+#include "ExtraDataList.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14047e1e0
 namespace f4m_14047e1e0 {
@@ -482,16 +485,7 @@ struct TESForm_14047e770
     unsigned int  cellRadiusValue;
 };
 
-struct LOADED_REF_DATA_14047e770
-{
-    char  padding0[0x1c];
-    float radius;
-};
 
-struct ExtraDataList_14047e770
-{
-    void SetRadius(float afVal);
-};
 
 extern TESForm_14047e770* DAT_1459d6f30;
 extern int      DAT_143730328;
@@ -552,7 +546,7 @@ void FUN_14047e770(TESObjectREFR_14047e770* self, float afVal)
 
     self->extraList->SetRadius(radius);
     if (self->loadedData)
-        self->loadedData->radius = radius;
+        self->loadedData->fCachedRadius = radius;
 }
 }   // namespace f4m_14047e770
 #pragma pop_macro("ExtraDataList_14047e770")
@@ -1062,7 +1056,6 @@ public:
 class DoorTeleportData;
 class HandleManager;
 class TESObjectREFR;
-class TESObjectCELL;
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList
@@ -1101,12 +1094,6 @@ public:
 
 extern BGSEncounterZone* DAT_1459d6470;   // the default encounter zone
 
-// src: PC_PDB_2019 (TESObjectCELL::GetOwnershipRank)
-class TESObjectCELL
-{
-public:
-    int GetOwnershipRank() throw();
-};
 
 // src: PC_PDB_2019 (TESObjectREFR, 272 bytes: its BSHandleRefObject at 0x20, spExtraList at 0x100)
 class TESObjectREFR

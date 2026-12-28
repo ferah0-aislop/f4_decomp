@@ -8,6 +8,7 @@
 #include <functional>
 #include <new>
 #include "NiPointer.h"
+#include "BGSPreviewTransform.h"
 
 // @f4 0x14128db30
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -20,12 +21,6 @@ struct BSExtraData;
 class TESObjectREFR;
 class QueuedFile;
 
-class BGSPreviewTransform
-{
-public:
-    void* pTransform;
-    void* pTransformData;
-};
 
 class BGSModelMaterialSwap;
 
@@ -450,7 +445,7 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
             TESObjectSTAT* pStat = pMemory ? new (pMemory) TESObjectSTAT : 0;
             pStat->SetTemporary();
             pStat->SetFormID(0x5c, true);
-            pStat->pPreviewTransformData = pOrigBound->GetPreviewTransform()->pTransformData;
+            pStat->pPreviewTransformData = pOrigBound->GetPreviewTransform()->pTransform;
             pBound = pStat;
             pTempRef->SetObjectReference(pStat);
             TESObjectARMO* pArmor = static_cast<TESObjectARMO*>(pOrigBound);

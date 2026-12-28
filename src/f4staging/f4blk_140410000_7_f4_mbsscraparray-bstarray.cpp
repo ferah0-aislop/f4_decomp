@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "TESObject.h"
 
 // @f4 0x140417000
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -14,7 +15,6 @@
 namespace f4m_140417000 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class ExtraDataList {
 public:

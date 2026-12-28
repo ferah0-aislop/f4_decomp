@@ -2,6 +2,7 @@
 // explodes, or a destructible whose current damage stage leads to a dangerous explosion.
 #include "f4_common.h"
 #include "TESForm.h"
+#include "ExtraDataList.h"
 
 class BGSExplosion;
 class TESBoundObject;
@@ -20,11 +21,6 @@ public:
     float GetExplosionSpeed() const { return !GetProjectileBase()->QExplosion() ? 0.0f : QSpeed(); }
 };
 
-class ExtraDataList
-{
-public:
-    float GetObjectHealth();
-};
 
 class BGSDestructibleObjectForm
 {

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "ExtraDataList.h"
 
 
 // @f4 0x14141a060
@@ -18,13 +19,6 @@ enum ForEachResult
 } // namespace BSContainer
 
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& ausUniqueID, unsigned int& auiContainerID) const;
-    TESForm* GetOwner() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem::Stack)
 class InventoryStack

@@ -3,11 +3,12 @@
 #include "BSScrapArray.h"
 #include "Actor.h"
 #include <intrin.h>
+#include "TESObject.h"
+#include "BGSEquipIndex.h"
 class ExtraDataList;
 class BGSKeyword;
 class TESObjectCELL;
 class TESNPC : public TESForm {};
-class TESObject : public TESForm {};
 class TESBoundObject : public TESObject {};
 class TBO_InstanceData {
 public:
@@ -177,10 +178,6 @@ public:
     TESForm *object;
     AQUIRE_TYPE acquireType;
     unsigned value;
-};
-class BGSEquipIndex {
-public:
-    unsigned index;
 };
 class TaskQueueInterface;
 extern void FUN_140d593a0(TaskQueueInterface *, TESObjectREFR *, bool);

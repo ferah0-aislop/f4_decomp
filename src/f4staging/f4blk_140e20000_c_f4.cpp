@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e2c100
 namespace f4m_140e2c100 {
@@ -199,10 +200,6 @@ public:
 };
 
 
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 extern "C" const BGSEquipIndex DAT_1458e2998;
 

@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include <stdint.h>
+#include "TESFullName.h"
 
 // @f4 0x1405a6080
 namespace f4m_1405a6080 {
@@ -423,14 +424,6 @@ struct GROUP_REACTION
     int iFightReaction;      // 0c
 };
 
-// src: PC_PDB_2019 (TESFullName component)
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    void* sFullName;   // 08
-};
 
 // src: PC_PDB_2019 (TESReactionForm component)
 class TESReactionForm

@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include <float.h>
 #include <string.h>
+#include "LOADED_REF_DATA.h"
 
 // A Havok body handle uses 0x7FFFFFFF as its invalid ID.
 struct hknpBodyIdBaseDiscriminant;
@@ -21,14 +22,6 @@ public:
     void SetUnderwaterVariables(bool underwater, float height);
 };
 
-// The cached data of a loaded reference.
-struct LOADED_REF_DATA
-{
-    void* pVtbl;                     // 0x0
-    void* pData3D;                   // 0x8
-    void* pCurrentWaterType;         // 0x10
-    float fRelevantWaterHeight;      // 0x18
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "BSTArray.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1400f6590
 namespace f4m_1400f6590 {
@@ -462,12 +463,6 @@ bool TES::ClearOldestBufferedCell()
 
 // @f4 0x1400f6d40
 namespace f4m_1400f6d40 {
-class TESObjectCELL
-{
-public:
-    char pad00[0x44];
-    uint8_t state;
-};
 
 class TES
 {
@@ -518,7 +513,7 @@ void FUN_1400f6d40(CellLoader_1400f6d40* self, bool includeBorder)
         TESObjectCELL* candidate = self->cells[i];
         if (candidate)
         {
-            int state = candidate->state;
+            int state = candidate->cCellState;
             if (state < 6 || state > 8)
             {
                 cell = candidate;

@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1406795c0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -123,9 +124,6 @@ struct BSTextureSet {
   const BSFixedString &GetTextureFilename(int slot) const {
     return vtable->GetTextureFilename(this, slot);
   }
-};
-class TESBoundObject : public TESForm {
-  char boundObject[0x48];
 };
 struct BGSTextureSet : TESBoundObject, BSTextureSet {};
 struct BGSHeadPart : TESForm {

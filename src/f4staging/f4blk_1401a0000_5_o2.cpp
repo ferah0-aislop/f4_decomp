@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BaseExtraList.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1401a5350
 namespace f4m_1401a5350 {
@@ -826,15 +828,6 @@ public:
     uint32_t m_uiReaderCount;
 };
 
-// The list of extra data attached to an item.
-class BaseExtraList
-{
-public:
-    virtual void Unk_00();
-
-    void* m_pExtra;      // +0x08
-    void* m_pUnk10;      // +0x10
-};
 
 // The reference-counting policy of the engine's smart pointer.
 struct BSTSmartPointerIntrusiveRefCount
@@ -962,11 +955,6 @@ inline void* Allocate(size_t size)
     return FUN_141b0efd0(&DAT_1438cc980, size, 0, false);
 }
 
-// Extra data shared between stacks; the reference count is its first member.
-struct ExtraDataList
-{
-    volatile long refCount;
-};
 
 struct ExtraDataPointer
 {
@@ -975,7 +963,7 @@ struct ExtraDataPointer
     ExtraDataPointer(const ExtraDataPointer& other) : list(other.list)
     {
         if (other.list)
-            _InterlockedIncrement(&other.list->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&other.list->uiRefCount));
     }
 };
 

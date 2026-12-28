@@ -2,8 +2,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
-class TESBoundObject : public TESForm {};
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
   unsigned bits;

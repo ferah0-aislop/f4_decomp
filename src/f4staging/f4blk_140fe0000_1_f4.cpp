@@ -12,6 +12,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fe10d0
 #pragma push_macro("VPAD8")
@@ -136,9 +137,6 @@ public:
     }
 };
 
-struct BGSEquipIndex {
-    unsigned index;
-};
 extern BGSEquipIndex DAT_1458e2998;
 
 class MagicItem;

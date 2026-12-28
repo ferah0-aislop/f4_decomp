@@ -14,6 +14,9 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x1401c0040 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -36,7 +39,6 @@ inline void operator delete(void* apPtr)
 
 class TESObjectREFR;
 class HandleManager;
-class TESBoundObject;
 class TESFile;
 class TBO_InstanceData;
 class BGSSaveFormBuffer;
@@ -167,7 +169,6 @@ class ActorCause;
 struct TargetEntry;
 struct TrapData;
 struct TrapEntry;
-class BGSEquipIndex;
 namespace BGSInventoryItem
 {
     struct Stack;
@@ -183,17 +184,7 @@ enum ITEM_REMOVE_REASON;
 enum RESET_3D_FLAGS;
 
 
-// src: PDB 1.10.155 (base; the size, 0x20)
-class TESObject : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    unsigned char pad_020[0x48];
-};
 
 // src: PDB 1.10.155 (bases, virtual slots 74 to 140 with their parameters (overload pairs in descending slot order),
 // GetObjectReference, the member it reads; the size, 0x110)
@@ -612,12 +603,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOwner;
 };
 
-// src: PDB 1.10.155 (member; the size, 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (base, members, the destructor, SetBipedWeapon, AttachBipedWeapon, LoadAndAttachAddOn, GetBipedObject
 // and CreateAnimationGraphManagerHolder (private) with their parameters)

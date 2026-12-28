@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140e0b430
 namespace f4m_140e0b430 {
@@ -323,7 +324,6 @@ uint32_t AIProcess::FUN_140e0ba90(uint8_t a_kind, const Functor_140e0ba90& a_fun
 
 // @f4 0x140e0bc30
 namespace f4m_140e0bc30 {
-class TESBoundObject;
 class TESObjectREFR;
 class TESObjectCELL;
 class ExtraDataList;
@@ -355,8 +355,6 @@ public:
     BSContainer::ForEachResult eResult;
 };
 
-class TESBoundObject : public TESForm {
-};
 
 class BGSInventoryItem {
 public:

@@ -17,6 +17,8 @@
 #include "NiPointer_NiTexture.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 using namespace DirectX;
 
@@ -155,14 +157,7 @@ namespace BSRandom {
     float FloatTwoPi();
 }
 
-class TESObject : public TESForm {
-public:
-};
 
-class TESBoundObject : public TESObject {
-public:
-    unsigned char pad_0020[0x48];
-};
 
 class BSTextureSet : public NiObject {
 public:

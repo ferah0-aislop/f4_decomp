@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <stdint.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x141240070
 namespace f4m_141240070 {
@@ -483,10 +484,6 @@ float FUN_141240640(Actor_141240640* actor)
 // @f4 0x1412406a0
 namespace f4m_1412406a0 {
 class Actor;
-class BGSEquipIndex {
-public:
-  unsigned iIndex;
-};
 extern const float DAT_142c7f024;
 class TESObjectWEAP {
 public:

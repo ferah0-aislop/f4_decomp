@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1413fd9f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -155,9 +156,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 // TESForm::GetFormByNumericID (static; the shared TESForm.h does not declare it)
 TESForm* FUN_140152c90(unsigned int auiFormID);

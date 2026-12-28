@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x1413af080
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -63,11 +64,6 @@ public:
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-class BGSLocalizedString {
-public:
-    const char* QString() const;
-    uint8_t unknown000[8];
-};
 
 class TESConditionItem;
 class TESCondition {

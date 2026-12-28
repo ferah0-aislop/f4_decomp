@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x140d570c0
 namespace f4m_140d570c0 {
@@ -833,10 +834,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;
-};
 
 class BGSMenuDisplayObject : public BaseFormComponent {
 public:

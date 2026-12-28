@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140ea1400
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -124,11 +125,6 @@ public:
 
 class BGSEquipSlot;
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 class EquippedItem
 {

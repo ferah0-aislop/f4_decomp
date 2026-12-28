@@ -16,6 +16,7 @@
 #include <intrin.h>
 #include "Actor.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140702c70
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -260,9 +261,6 @@ class BGSEquipSlot;
 struct BGSObjectInstance {
   TESForm *pObject;
   BSTSmartPointer<TBO_InstanceData> spInstanceData;
-};
-struct BGSEquipIndex {
-  unsigned int uiIndex;
 };
 struct EquippedItem {
   BGSObjectInstance Item;

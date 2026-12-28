@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x141324010
 namespace f4m_141324010 {
@@ -1049,11 +1050,6 @@ void Container_141324da0::FUN_141324da0()
 
 // @f4 0x141324eb0
 namespace f4m_141324eb0 {
-// The extra-data list of an inventory stack.
-class ExtraDataList {
-public:
-    void FUN_140097c20(uint16_t& uniqueID, uint32_t& baseID) const;
-};
 
 // One stack of an inventory item.
 struct InventoryStack {
@@ -1077,7 +1073,7 @@ bool UniqueIDCompareFunctor::FUN_141324eb0(const InventoryStack& stack) const
 {
     uint16_t stackID = 0;
     uint32_t baseID = 0;
-    stack.extra->FUN_140097c20(stackID, baseID);
+    stack.extra->GetUniqueID(stackID, baseID);
     return stackID == uniqueID;
 }
 }   // namespace f4m_141324eb0

@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1407c1800
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -26,11 +27,6 @@ struct NiPoint4 {
     }
 };
 struct NiMatrix3 { NiPoint4 m_pEntry[3]; };
-class TESObjectCELL { public:
-    uint8_t pad_00[0x48];
-    void* extra;
-    bool GetMaxHeightAtPoint(const NiPoint3& pt, float& outHeight) const;
-};
 class TESWorldSpace { public:
     uint8_t pad_00[0x88];
     uint8_t flags;
@@ -155,7 +151,7 @@ class BGSTerrainManager { public:
     NiPoint3 GetActiveOffset() {
         NiPoint3 result;
         TES* const& tes = DAT_145aa4288;
-        if (tes->interiorCell) FUN_14009b830(tes->interiorCell->extra, &result);
+        if (tes->interiorCell) FUN_14009b830(tes->interiorCell->spExtraList, &result);
         else { TESWorldSpace* ws = tes->GetWorldSpace(); result = -NiPoint3(ws->offX,ws->offY,ws->offZ); }
         return result;
     }

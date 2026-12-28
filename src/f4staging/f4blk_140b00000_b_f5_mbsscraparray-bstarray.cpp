@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "TESObject.h"
 
 // @f4 0x140b0b070
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -21,21 +22,6 @@ public:
 class NiAVObject;
 class TESWaterForm;
 template <class T> class NiPointer;
-class TESObject : public TESForm {
-public:
-  virtual bool IsBoundAnimObject();
-  virtual TESWaterForm *GetWaterType() const;
-  virtual bool IsAutoCalc() const;
-  virtual void SetAutoCalc(bool);
-  virtual void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &, bool);
-  virtual void UnClone3D(TESObjectREFR *);
-  virtual bool IsMarker();
-  virtual bool IsOcclusionMarker();
-  virtual bool ReplaceModel();
-  virtual unsigned int IncRef();
-  virtual unsigned int DecRef();
-  virtual NiAVObject *LoadGraphics(TESObjectREFR *);
-};
 class TESBoundObject : public TESObject {
 public:
   virtual TBO_InstanceData *CreateInstanceData(const TBO_InstanceData *) const;

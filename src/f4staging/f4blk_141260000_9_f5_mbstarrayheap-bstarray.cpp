@@ -15,6 +15,9 @@
 #include <new>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "TESObject.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1412692b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -455,48 +458,8 @@ public:
     BSTSmallArray() {}
 };
 
-class TESObject;
-class TESBoundObject;
 
-// src: PDB 1.10.155 (class, base)
-class TESObject : public TESForm
-{
-public:
-    virtual bool IsBoundAnimObject();
-    virtual TESWaterForm* GetWaterType() const;
-    virtual bool IsAutoCalc();
-    virtual void SetAutoCalc(bool);
-    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool);
-    virtual void UnClone3D(TESObjectREFR*);
-    virtual bool IsMarker();
-    virtual bool IsOcclusionMarker();
-    virtual bool ReplaceModel();
-    virtual unsigned int IncRef();
-    virtual unsigned int DecRef();
-    virtual NiAVObject* LoadGraphics(TESObjectREFR*);
-};
 
-// src: PDB 1.10.155 (class, base, the destructor; its members are one gap)
-class TESBoundObject : public TESObject
-{
-public:
-    virtual TBO_InstanceData* CreateInstanceData(const TBO_InstanceData*) const;
-    virtual const TBO_InstanceData* GetBaseInstanceData() const;
-    virtual bool GetAttachedMarkersVisible() const;
-    virtual void SetAttachedMarkersVisible(NiAVObject*);
-    virtual bool QSupportsCountPerInstance() const;
-    virtual void SetObjectVoiceType(BGSVoiceType*);
-    virtual BGSVoiceType* GetObjectVoiceType() const;
-    virtual BGSSoundTagComponent* GetSoundForTag(const BSFixedString&);
-    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&);
-    virtual bool ReplaceModel(const char*);
-    virtual bool GetActivateText(TESObjectREFR*, BSStringT<char, -1, DynamicMemoryManagementPol>&);
-    virtual int CalculateDoFavor(Actor*, bool, TESObjectREFR*, float) const;
-    virtual void HandleRemoveItemFromContainer(TESObjectREFR*);
-    virtual void OnRemove3D(NiAVObject*);
-
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (the virtual destructor and HasKeyword in their slots); a private stand-in, because the shared
 // header's IKeywordFormBase leaves HasKeyword unresolved
@@ -508,10 +471,7 @@ public:
 };
 
 // src: PDB 1.10.155 (bases); private stand-ins until include/ has them
-class TESFullName : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
+
 
 // src: PDB 1.10.155 (class, base)
 class TESRaceForm : public BaseFormComponent

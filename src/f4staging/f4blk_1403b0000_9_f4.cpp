@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
 
 // @f4 0x1403b9210
 namespace f4m_1403b9210 {
@@ -389,10 +390,6 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent {
-public:
-    const char* cFullName;
-};
 
 
 class NiUpdateData {
@@ -821,12 +818,6 @@ public:
     void UpdateCullState();
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    void* pUnknown08;
-};
 
 namespace BGSWaterCollisionManager { class AutoWater; class BGSWaterUpdateI; }
 
@@ -1170,10 +1161,6 @@ void TESObjectCELL::UpdateActivateParents()
 namespace f4m_1403b9f60 {
 
 
-class TESFullName : public BaseFormComponent {
-public:
-    const char* cFullName;
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

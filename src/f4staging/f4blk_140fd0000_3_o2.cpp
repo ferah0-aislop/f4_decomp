@@ -7,6 +7,7 @@
 #include <type_traits>
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fd33e0
 namespace f4m_140fd33e0 {
@@ -20,11 +21,6 @@ void FUN_140fd33e0(BarrierProjectile* object)
 
 // @f4 0x140fd33f0
 namespace f4m_140fd33f0 {
-// src: PC_PDB_2019
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 
 class TESObjectREFR;
 

@@ -9,13 +9,12 @@
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "BGSPreviewTransform.h"
+#include "BGSEquipIndex.h"
+#include "TESFullName.h"
 
 // src: PC_PDB_2019 0x140e705d0
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
+
 
 class BGSProjectile;
 class QueuedFile;
@@ -151,11 +150,6 @@ public:
 }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    BGSTransform* transform;
-};
 
 class BGSSoundTagComponent : public BaseFormComponent
 {
@@ -179,11 +173,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e705d0 and the component types in RTTI
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString fullName;
-};
+
 
 class TESModel : public BaseFormComponent
 {

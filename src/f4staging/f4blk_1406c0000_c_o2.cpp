@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1406cc010
 namespace f4m_1406cc010 {
@@ -58,9 +59,6 @@ extern "C" void FUN_1406cc010(Cls_1406cc010* self, Buf_1406cc010* buf)
 namespace f4m_1406cc0c0 {
 class BGSLoadFormBuffer;
 
-class TESBoundObject : public TESForm
-{
-};
 
 struct BGSProcedureEatExecState {
     void* vtable;

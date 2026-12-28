@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x141117180
 namespace f4m_141117180 {
@@ -463,12 +464,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
-class BGSEquipIndex
-{
-public:
-	BGSEquipIndex& operator=(const BGSEquipIndex& a) { uiIndex = a.uiIndex; return *this; }
-	uint32_t uiIndex;
-};
 
 class ActionInput
 {
@@ -704,12 +699,6 @@ class TESObjectREFR : public TESForm
 {
 };
 
-class BGSEquipIndex
-{
-public:
-	BGSEquipIndex& operator=(const BGSEquipIndex& a) { uiIndex = a.uiIndex; return *this; }
-	uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM
 {

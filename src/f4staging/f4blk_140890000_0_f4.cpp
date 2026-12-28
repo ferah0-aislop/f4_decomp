@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1408900d0
 namespace f4m_1408900d0 {
@@ -170,7 +171,6 @@ public:
 	void* pInstanceData;
 };
 
-struct BGSEquipIndex { uint32_t uiIndex; };
 
 struct AITimer { float fStart; float fEnd; };
 class CombatProjectileAimController;
@@ -369,7 +369,6 @@ public:
 	void* pInstanceData;
 };
 
-struct BGSEquipIndex { uint32_t uiIndex; };
 
 struct AITimer { float fStart; float fEnd; };
 class CombatProjectileAimController;
@@ -608,7 +607,6 @@ public:
 	void* pInstanceData;
 };
 
-struct BGSEquipIndex { uint32_t uiIndex; };
 
 struct AITimer { float fStart; float fEnd; };
 class CombatProjectileAimController;

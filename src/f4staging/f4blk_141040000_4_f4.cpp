@@ -10,6 +10,7 @@
 #include "Actor.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BaseExtraList.h"
 
 // @f4 0x141044c00
 namespace f4m_141044c00 {
@@ -39,13 +40,6 @@ class BSReadWriteLock {
 public:
     void LockForRead();
     void UnlockRead();
-};
-class BaseExtraList {
-    void* pHead;
-    void** ppTail;
-    unsigned char* pFlags;
-public:
-    bool HasExtra(unsigned char) const;
 };
 template<class Mutex> struct BSAutoLockReadLockPolicy {
     static void Lock(Mutex& mutex) { mutex.LockForRead(); }

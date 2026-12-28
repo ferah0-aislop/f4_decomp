@@ -8,13 +8,13 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x140f6ce20 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
 class HandleManager;
 class BSFurnitureMarker;
-class TESBoundObject;
 class AIProcess;
 class Actor;
 
@@ -143,12 +143,6 @@ public:
     uint8_t unknown308[0x188];
 };
 
-// src: PDB 1.10.155 (base TESForm; the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (base TESObjectACTI; members iFurnFlags at +0x17c and MarkersArray at +0x188, QPlayAnimWhenFull
 // and QNumMarkers; the size, 0x1a0)

@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include <string.h>
+#include "TESBoundObject.h"
 
 // @f4 0x140b27840
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -23,8 +24,6 @@ namespace BSContainer {
     };
 }
 
-class TESBoundObject : public TESForm {
-};
 
 struct TESFullName {
     static const char* GetFullName(const TESForm* apForm);

@@ -13,13 +13,13 @@
 #include "BSExtraData.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 class NiNode;
 class BSFadeNode;
 class BGSInventoryList;
 class ExtraDataList;
 class PlayerCharacter;
-class TESObjectCELL;
 class TESObjectREFR;
 struct LOADED_REF_DATA;
 template <class T, template <class> class T1> class BSTSmartPointer;
@@ -126,11 +126,6 @@ public:
 
 extern NiPointer<PlayerCharacter> pPlayer;
 
-class TESObjectCELL
-{
-public:
-    void AttachObjectToMultibounds(TESObjectREFR* apObject, bool abUnk1, bool abUnk2);   // 0x1403c2470
-};
 
 BSExtraData* GetDismemberedLimbsExtraData(const ExtraDataList* apExtraList);   // 0x1400971c0
 

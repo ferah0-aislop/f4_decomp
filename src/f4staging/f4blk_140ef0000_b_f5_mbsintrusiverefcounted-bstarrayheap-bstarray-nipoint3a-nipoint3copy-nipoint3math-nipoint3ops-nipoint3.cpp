@@ -28,6 +28,7 @@
 #include <float.h>
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140efb120
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -308,11 +309,6 @@ public:
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int iIndex;
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {

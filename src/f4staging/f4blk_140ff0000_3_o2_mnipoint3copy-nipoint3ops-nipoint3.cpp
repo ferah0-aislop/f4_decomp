@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140ff3070
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -19,10 +20,6 @@ namespace f4m_140ff3070 {
 class Actor;
 class ActorStance;
 
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 bool FUN_140e045e0(const Actor *apActor, BGSEquipIndex aEquipIndex, const ActorStance &arStance,
                    const NiPoint2 &arAimAngles, NiPoint3 &arFireLocationOffset); // Actor::GetFireLocationOffset

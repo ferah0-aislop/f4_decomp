@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x140cc4250
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -54,12 +55,6 @@ public:
     BGSSoundDescriptor* pImpl;  // 28
 };
 
-// src: PDB 1.10.155 (class TESFullName: the form component base, the size, 0x10; the name string is one gap)
-class TESFullName : public BaseFormComponent
-{
-public:
-    unsigned char unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class BGSSoundCategory: the bases and the members; the size, 0x78)
 class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCategory

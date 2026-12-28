@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <cstdint>
+#include "TESBoundObject.h"
 
 // @f4 0x140e17040
 namespace f4m_140e17040 {
@@ -1633,11 +1634,6 @@ public:
     void** vtable;
 };
 
-class TESBoundObject
-{
-public:
-    void* data;
-};
 
 typedef MagicCaster* (*MagicCasterVFunc)(MagicCaster*, int);
 

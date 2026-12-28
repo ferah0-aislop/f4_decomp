@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x141166150
 namespace f4m_141166150 {
@@ -306,11 +307,6 @@ public:
     TBO_InstanceData* pInstanceData;
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 class CombatBehaviorContextBase
 {

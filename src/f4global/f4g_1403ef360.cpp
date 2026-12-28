@@ -11,10 +11,10 @@
 #include "ActorValueOwner.h"
 #include "OBJ_REFR.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "ExtraDataList.h"
 
 class BGSInventoryList;
 class BGSLoadGameSubBuffer;
-class ExtraDataList;
 class NiAVObject;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
@@ -86,12 +86,6 @@ public:
 	TESForm* pForm;   // 0x28
 };
 
-// src: PDB 1.10.155 (GetSavedAnimation)
-class ExtraDataList
-{
-public:
-	BGSLoadGameSubBuffer* GetSavedAnimation() const;
-};
 
 // The save/load manager: bit 2 of its global flags (0x360) says that a save game is being written.
 class BGSSaveLoadGame

@@ -11,6 +11,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1403e1000
 namespace f4m_1403e1000 {
@@ -916,13 +917,6 @@ class HandleManager;
 class NiNode;
 class TESForm;
 
-// src: PC_PDB_2019 (TESBoundObject: its form type at 0x1a)
-class TESBoundObject
-{
-public:
-    char cFormData[0x1a];
-    unsigned char cFormType;   // 0x1a
-};
 
 // src: PC_PDB_2019 (TESObjectREFR, 272 bytes: its BSHandleRefObject at 0x20, the base object at 0xe0)
 class TESObjectREFR

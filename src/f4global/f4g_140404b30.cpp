@@ -11,6 +11,9 @@
 #include <intrin.h>
 #include <math.h>
 #include "BSFixedString.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 #define VPAD10(t) VPAD(t##0) VPAD(t##1) VPAD(t##2) VPAD(t##3) VPAD(t##4) VPAD(t##5) VPAD(t##6) VPAD(t##7) VPAD(t##8) VPAD(t##9)
@@ -156,13 +159,6 @@ class BSPortalGraph {
 public:
     void DetachQAlwaysRenderChild(NiAVObject* pkChild);
 };
-class TESObjectCELL {
-public:
-    BSPortalGraph* GetPortalGraph() const;
-    void SetLowestProcessToMiddleLow(bool abFlag);
-    char pad_0000[0x44];
-    unsigned char cCellState;  // 0x44
-};
 class TES {
 public:
     bool IsCellLoaded(TESObjectCELL* apCell, bool abIgnorebuffered);
@@ -205,18 +201,6 @@ public:
 class BGSPrimitive {
 public:
     void ClearGeometryData();
-};
-class ExtraDataList {
-public:
-    BGSPrimitive* GetPrimitive() const;
-    float GetObjectHealth();
-    void SetSavedAnimation(const BGSLoadGameSubBuffer& arBuffer);
-    long uiRefCount;
-};
-class TESBoundObject : public TESForm {
-public:
-    VPAD(74) VPAD(75) VPAD(76) VPAD(77) VPAD(78)
-    virtual void UnClone3D(TESObjectREFR* apRequester);  // slot 79 (+0x278)
 };
 class BGSDestructibleObjectForm {
 public:

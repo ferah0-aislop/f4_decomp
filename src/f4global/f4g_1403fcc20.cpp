@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "OBJ_REFR.h"
 #include <intrin.h>
+#include "BaseExtraList.h"
 
 namespace BSContainer
 {
@@ -40,15 +41,6 @@ struct BSAutoLockReadLockPolicy
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aeType) const;
-
-    BSExtraData* pHead;      // 00
-    BSExtraData** ppTail;    // 08
-    unsigned char* pFlags;   // 10
-};
 
 class ExtraOutfitItem : public BSExtraData
 {

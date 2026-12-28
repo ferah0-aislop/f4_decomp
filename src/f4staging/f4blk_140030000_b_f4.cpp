@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <string.h>
+#include "TESFullName.h"
 
 // @f4 0x14003b5c0
 namespace f4m_14003b5c0 {
@@ -105,13 +106,6 @@ public:
     uint8_t cEtype;
 };
 
-// A form's name.  src: PC_PDB_2019 TESFullName
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    void* sFullName;
-};
 
 namespace BGSMod {
 

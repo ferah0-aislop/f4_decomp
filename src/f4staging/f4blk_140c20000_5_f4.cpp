@@ -15,6 +15,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x140c254c0
 namespace f4m_140c254c0 {
@@ -737,10 +738,6 @@ void PipboyMapData::PopulateDoors(PipboyArray& markers) {
 
 // @f4 0x140c25e90
 namespace f4m_140c25e90 {
-class BGSLocalizedString : public BSFixedStringCS {
-  public:
-    bool QEmpty() const throw();
-};
 class DoorTeleportData {
   public:
     const BGSLocalizedString &GetTeleportCellMapName() const throw();

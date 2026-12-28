@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e0a080
 namespace f4m_140e0a080 {
@@ -168,14 +169,6 @@ public:
 class TBO_InstanceData;
 class BGSEquipSlot;
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(const BGSEquipIndex& arIndex) : uiIndex(arIndex.uiIndex) {}
-
-    unsigned int uiIndex;
-};
 
 extern BGSEquipIndex DAT_1436e000c;   // the invalid equip index
 
@@ -509,14 +502,6 @@ public:
 class TBO_InstanceData;
 class BGSEquipSlot;
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(const BGSEquipIndex& arIndex) : uiIndex(arIndex.uiIndex) {}
-
-    unsigned int uiIndex;
-};
 
 extern BGSEquipIndex DAT_1436e000c;   // the invalid equip index
 
@@ -902,14 +887,6 @@ public:
 class TBO_InstanceData;
 class BGSEquipSlot;
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex(const BGSEquipIndex& arIndex) : uiIndex(arIndex.uiIndex) {}
-
-    unsigned int uiIndex;
-};
 
 extern BGSEquipIndex DAT_1436e000c;   // the invalid equip index
 

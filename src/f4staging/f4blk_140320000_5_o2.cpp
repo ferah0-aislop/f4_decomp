@@ -9,6 +9,8 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "BSHandleRefObject.h"
+#include "TESObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1403250f0
 namespace f4m_1403250f0 {
@@ -816,7 +818,6 @@ namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
 
 struct OBJ_REFR
 {
@@ -846,15 +847,7 @@ public:
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;  // +100
 };
 
-class TESObject : public TESForm
-{
-};
 
-class ExtraDataList
-{
-public:
-    short GetCount() const;
-};
 
 class DynamicMemoryManagementPol;
 template <class T, int N, class Policy>

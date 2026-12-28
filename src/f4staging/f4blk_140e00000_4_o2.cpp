@@ -6,6 +6,7 @@
 #include "AIProcess.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e04000
 namespace f4m_140e04000 {
@@ -238,11 +239,6 @@ public:
     uint8_t m_bWeaponDrawn;  // 0x02
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex; // 0x00
-};
 
 // The shared zero point and zero aim angles the game keeps for defaults.
 extern NiPoint2 DAT_145c08fd8;

@@ -8,6 +8,7 @@
 #include <string.h>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1400e20c0
 namespace f4m_1400e20c0 {
@@ -272,10 +273,6 @@ namespace f4m_1400e2410 {
 class TESObjectCELL;
 class NiAVObject;
 class BGSPrimitive;
-class ExtraDataList {
-public:
-  BGSPrimitive *GetPrimitive() const;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   virtual NiAVObject *Get3D() const;

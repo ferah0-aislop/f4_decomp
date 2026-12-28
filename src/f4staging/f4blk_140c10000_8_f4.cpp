@@ -3,17 +3,12 @@
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "TESBoundObject.h"
 
 
 // @f4 0x140c18df0
 namespace f4m_140c18df0 {
 
-struct TESBoundObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t formID;
-};
 
 class BGSInventoryItem {
 public:
@@ -100,8 +95,8 @@ inline int ComparePtrPresence(const void* a, const void* b) {
 
 inline int CompareFormID(const BGSInventoryItem* item0, const BGSInventoryItem* item1) {
     int res = 0;
-    uint32_t formId0 = item0->object->formID;
-    uint32_t formId1 = item1->object->formID;
+    uint32_t formId0 = item0->object->iFormID;
+    uint32_t formId1 = item1->object->iFormID;
     if (formId0 < formId1) {
         res = -1;
     } else if (formId0 > formId1) {

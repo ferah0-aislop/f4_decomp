@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dd3030
 namespace f4m_140dd3030 {
@@ -277,10 +278,6 @@ public:
     unsigned char type;
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
 
 class EquippedWeaponData {};
 
@@ -1208,10 +1205,6 @@ class Actor;
 
 class TESObjectWEAP : public TESForm {};
 
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
 
 class TaskQueueInterface {
 public:
@@ -1292,7 +1285,7 @@ class TESBoundObject:public TESForm{};
 class BGSEquipSlot;
 template<class T>class BSTArrayConstIterator{const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T* p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T* end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
 template<class T,class A>class BSTArray:public A,public BSTArrayBase{public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}template<class F>BSContainer::ForEachResult ForEach(const F& functor)const{BSTArrayConstIterator<T> current=begin();const T* finish=end();BSContainer::ForEachResult result=BSContainer::Continue;for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}return result;}};
-class BGSObjectInstance{public:TESBoundObject* object;TBO_InstanceData* data;};class BGSEquipIndex{public:unsigned int value;};
+class BGSObjectInstance{public:TESBoundObject* object;TBO_InstanceData* data;};
 class EquippedItem{public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;};
 class TESObjectWEAP:public TESBoundObject{public:class InstanceData{public:unsigned char precedingInstanceData[48];BGSSoundDescriptorForm* pIdleSound;};BGSSoundDescriptorForm* GetIdleSound()const{return *reinterpret_cast<BGSSoundDescriptorForm*const*>(reinterpret_cast<const char*>(this)+456);}};
 template<class T>class BGSObjectInstanceT:public BGSObjectInstance{};

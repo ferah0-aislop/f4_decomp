@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14015bb10
 namespace f4m_14015bb10 {
@@ -105,7 +106,6 @@ LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short level,
 namespace f4m_14015bdb0 {
 class Actor;
 class TESGlobal;
-class TESBoundObject;
 class BGSKeyword;
 class TESLeveledList;
 struct INSTANCE_FILTER;
@@ -236,10 +236,6 @@ struct KeywordChanceApplier {
 };
 extern void FUN_14015e4d0(KeywordChanceApplier *self, void *apKeywordChances);
 
-class TESBoundObject : public TESForm {
-public:
-    char boundObjectData[0x48];
-};
 
 class TESLeveledList : public BaseFormComponent {
 public:

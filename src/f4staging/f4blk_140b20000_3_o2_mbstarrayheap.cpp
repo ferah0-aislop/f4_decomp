@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b23b60
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -77,19 +79,7 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (base; the size, 0x28)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    uint8_t unknown004[0x24];
-};
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 class TESObjectMISC : public TESBoundObject
 {
@@ -265,19 +255,7 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (base; the size, 0x28)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    uint8_t unknown004[0x24];
-};
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (class)
 class TESObjectMISC : public TESBoundObject

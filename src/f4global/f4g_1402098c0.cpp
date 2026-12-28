@@ -6,6 +6,7 @@
 #include "Workshop_ContextData.h"
 #include "hkPlanarPrelude.h"
 #include <float.h>
+#include "TESObjectCELL.h"
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant>
     hknpMaterialId;
 class hknpCollisionFilter;
@@ -98,10 +99,6 @@ public:
   hkInplaceArray<hknpCollisionResult, 10> m_hits;
   hknpBSWorld *spLatentWorld;
 };
-class TESObjectCELL {
-public:
-  bhkWorld *GetbhkWorld() const;
-};
 class NiAVObject;
 struct RefrMethods {
   void *beforeGet3D[140];
@@ -158,7 +155,7 @@ TESObjectREFR *FindMagRefr(TESObjectREFR &arWorkshopItem,
   transformedAABB.m_max.add(margin);
   transformedAABB.m_min.sub(margin);
   bhkWorld *world =
-      arContext.pParentCell ? arContext.pParentCell->GetbhkWorld() : 0;
+      arContext.pParentCell ? arContext.pParentCell->GetHavokWorld() : 0;
   hknpBSWorld *physics = world ? world->spWorldNP : 0;
   if (physics && FUN_141655110(&transformedAABB)) {
     hknpAabbQuery query(transformedAABB);

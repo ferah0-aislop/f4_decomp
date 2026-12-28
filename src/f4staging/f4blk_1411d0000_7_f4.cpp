@@ -12,6 +12,9 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1411d72b0
 namespace f4m_1411d72b0 {
@@ -81,30 +84,8 @@ public:
 };
 
 
-class TESObject : public TESForm
-{
-};
 
-// Only the size matters here: the fields are not used.
-class TESBoundObject : public TESObject
-{
-public:
-    uint64_t uiUnknown20;  // meaning unknown (BoundData)
-    uint64_t uiUnknown28;  // meaning unknown (BoundData)
-    uint64_t uiUnknown30;  // meaning unknown (ObjectTemplate)
-    uint64_t uiUnknown38;  // meaning unknown
-    uint64_t uiUnknown40;  // meaning unknown
-    uint64_t uiUnknown48;  // meaning unknown
-    uint64_t uiUnknown50;  // meaning unknown (PreviewTransform)
-    uint64_t uiUnknown58;  // meaning unknown
-    uint64_t uiUnknown60;  // meaning unknown (SoundTagComponent)
-};
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;  // meaning unknown (the name string)
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {

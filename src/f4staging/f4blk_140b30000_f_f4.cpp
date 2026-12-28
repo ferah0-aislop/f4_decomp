@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESFullName.h"
 
 // @f4 0x140b3f2c0
 namespace f4m_140b3f2c0 {
@@ -283,11 +284,6 @@ public:
     virtual float GetWeight();
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    virtual const char* GetFullName() const;
-    void* strFullName;
-};
 
 class TESForm : public BaseFormComponent {
 public:

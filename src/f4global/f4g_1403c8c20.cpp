@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "TESObjectCELL.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -95,11 +96,6 @@ public:
     BSMultiBound* pMultiBound; // +0x140
 };
 
-class TESObjectCELL {
-public:
-    BSPortalGraph* GetPortalGraph() const;
-    bool AttachObjectToRoom(TESObjectREFR* apRef, NiAVObject* apObj, TESObjectREFR* apRoomRef, bool& arOut, bool abFlag);
-};
 
 extern "C" {
 bool FUN_1404805d0(const TESObjectREFR* apRef, const BSMultiBound* apMultiBound);

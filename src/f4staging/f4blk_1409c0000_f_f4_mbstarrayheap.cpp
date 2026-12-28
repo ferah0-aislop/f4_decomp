@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSPointerHandle.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1409cf3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -144,12 +145,6 @@ public:
     unsigned char cEtype;      // 12
 };
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (members, GetScratchItem and SetBaseObject; the nested class Stack: its virtual slot, the base, the
 // members and SetCount; the sizes, 0x10 and 0x28); the bodies of SetBaseObject and SetCount as the game's own copies

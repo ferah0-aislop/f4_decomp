@@ -8,11 +8,11 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140e9d2c0
 namespace f4m_140e9d2c0 {
 struct TESWorldSpace;
-struct TESObjectCELL;
 struct DoorTeleportData;
 struct TESObjectREFR;
 struct PlayerCharacter;
@@ -45,10 +45,6 @@ struct TESObjectREFR {
     OBJ_REFR data;
 };
 
-struct TESObjectCELL {
-    char m_pad00[0x40];
-    unsigned short sCellFlags;
-};
 
 struct TES {
     char m_pad00[0xc5];

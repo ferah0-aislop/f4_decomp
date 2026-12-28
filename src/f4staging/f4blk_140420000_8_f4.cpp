@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1404283a0
 namespace f4m_1404283a0 {
@@ -41,16 +42,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (BaseExtraList, 24 bytes)
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const;
-
-    void* pHead;
-    void* pTail;
-    unsigned char* pFlags;
-};
 
 // src: PC_PDB_2019 (ExtraOutfitItem: the outfit's form id at 0x18)
 class ExtraOutfitItem

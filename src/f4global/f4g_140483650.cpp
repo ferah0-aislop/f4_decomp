@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "LOADED_REF_DATA.h"
 
 class BSDynamicTriShape;
 class BSFadeNode;
@@ -84,10 +85,6 @@ public:
 class BSFadeNode : public NiNode {
 public:
     static BSFadeNode* FindParentFadeNode(NiAVObject*);
-};
-struct LOADED_REF_DATA {
-    char loadedState[0x20];
-    unsigned short iFlags;
 };
 
 class BGSLocation;
@@ -222,7 +219,7 @@ static inline NiMatrix3 MultiplyRotation(const NiMatrix3 &world, const NiMatrix3
 static inline bool HasLoaded3D(const TESObjectREFR& ref) {
     if (!ref.pLoadedData)
         return false;
-    return (ref.pLoadedData->iFlags & 1) != 0;
+    return (ref.pLoadedData->usFlags & 1) != 0;
 }
 
 static inline void Scale3(NiPoint4& axis, float scale) {

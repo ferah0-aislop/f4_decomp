@@ -8,6 +8,9 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140da3190
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -19,12 +22,6 @@ enum FIGHT_REACTION {
   FIGHT_REACTION_ENEMY,
   FIGHT_REACTION_ALLY,
   FIGHT_REACTION_FRIEND
-};
-class BGSLocalizedString {
-  BSFixedStringCS StringData;
-};
-class TESFullName : public BaseFormComponent {
-  BGSLocalizedString strFullName;
 };
 class TESReactionForm : public BaseFormComponent {
 public:
@@ -52,9 +49,6 @@ class ExtraFactionChanges : public BSExtraData {
 public:
   bool bRemoveCrimeFaction;
   FactionRanks FactionChangesA;
-};
-class TESBoundObject : public TESForm {
-  char boundObjectComponents[0x68 - sizeof(TESForm)];
 };
 class TESNPC : public TESBoundObject {
 public:

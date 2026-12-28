@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x14129d3f0
 namespace f4m_14129d3f0 {
@@ -120,9 +121,6 @@ public:
     uint8_t formType;  // 1A
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 class TESObjectWEAP;
 struct INSTANCE_FILTER;

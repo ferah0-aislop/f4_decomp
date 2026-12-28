@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <emmintrin.h>
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
 
 // @f4 0x140dfb070
 namespace f4m_140dfb070 {
@@ -532,10 +533,7 @@ public:
 };
 
 // src: RTTI (base classes) and reasoned member layout
-class TESFullName : public BaseFormComponent
-{
-    BSFixedString fullName;
-};
+
 
 class TESDescription : public BaseFormComponent
 {

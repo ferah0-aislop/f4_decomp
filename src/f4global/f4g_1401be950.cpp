@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "MemoryManager.h"
 #include <stddef.h>
+#include "TESObject.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -88,7 +89,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1401be950. Only the prefix through the priority data is used here.
-class TESObject : public TESForm {};
+
 
 class TESObjectARMA : public TESObject, public TESRaceForm, public BGSBipedObjectForm {
 public:

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include "BSSimpleList.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140faf910
 namespace f4m_140faf910 {
@@ -668,10 +669,6 @@ struct ContextSave {
 
 class bhkWorld;
 
-class TESObjectCELL {
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 struct Counted {
     virtual void Unk00();

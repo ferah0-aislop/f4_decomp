@@ -1,16 +1,11 @@
 #include "f4_common.h"
+#include "TESObjectCELL.h"
 
 class AddCellGrassTask;
-class TESObjectCELL;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 class AddCellGrassTask {
 public:
     virtual bool GetDescription(char * apDescription, unsigned int aiSize) const;
-};
-class TESObjectCELL {
-public:
-    int GetDataX() const;
-    int GetDataY() const;
 };
 
 // src: PC_PDB_2019 0x1400f45c0

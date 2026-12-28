@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1409ea780
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -13,7 +14,6 @@ namespace f4m_1409ea780 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESBoundObject : public TESForm {};
 void FUN_141b109b0(void*);
 void FUN_141b10c00(void*);
 bool FUN_1400804c0(void*, uint8_t);

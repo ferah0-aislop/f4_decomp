@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140e9f180
 namespace f4m_140e9f180 {
@@ -489,12 +490,6 @@ struct MiscSettings
 	uint32_t uiFlags;
 };
 
-class TESObjectCELL
-{
-public:
-	uint8_t unk00[0x44];
-	uint8_t cCellState;
-};
 
 namespace BSPrecomputedVisibility {
 class MultiCellVisibilityData

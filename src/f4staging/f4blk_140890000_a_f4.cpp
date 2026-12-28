@@ -10,14 +10,11 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x14089a000
 namespace f4m_14089a000 {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class BSFixedString;
 
@@ -248,7 +245,6 @@ class HandleManager;
 class TESObjectWEAP;
 
 
-class BGSEquipIndex;
 
 enum ATTACK_STATE_ENUM
 {
@@ -445,11 +441,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
-class BGSEquipIndex
-{
-public:
-	uint32_t uiIndex;
-};
 
 class CombatBehaviorContextThrow
 {

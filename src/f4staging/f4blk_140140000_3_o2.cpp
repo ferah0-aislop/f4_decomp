@@ -14,6 +14,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140143020
 namespace f4m_140143020 {
@@ -788,7 +789,6 @@ public:
     NiControllerSequence* GetSequenceByName(const BSFixedString& arName);
 };
 
-class TESBoundObject : public TESForm {};
 
 
 template <class T>

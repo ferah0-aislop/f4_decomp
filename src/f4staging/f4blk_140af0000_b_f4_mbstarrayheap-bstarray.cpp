@@ -19,6 +19,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140afb3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -36,7 +37,6 @@ class ExtraDataList;
 class HandleManager;
 class InventoryUserUIInterfaceEntry;
 class NiAVObject;
-class TESBoundObject;
 class TESObjectREFR;
 class UIMessage;
 struct BSActiveGraphIfInactiveEvent;
@@ -281,7 +281,6 @@ public:
 struct BSIntrusiveRefCounted { unsigned int uiRefCount; };
 template <class T> struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, template <class> class RefCountPolicy> class BSTSmartPointer { public: T* pPtr; };
-class TESBoundObject : public TESForm { public: uint8_t unknown020[0x48]; };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
     public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,

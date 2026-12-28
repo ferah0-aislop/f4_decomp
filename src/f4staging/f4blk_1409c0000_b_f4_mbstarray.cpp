@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BaseExtraList.h"
 
 // @f4 0x1409cb8b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -117,15 +118,6 @@ public:
     T* pPtr;
 };
 
-class BaseExtraList
-{
-public:
-    bool RemoveExtra(unsigned char aeType);
-
-    BSExtraData* pHead;      // 0x00
-    BSExtraData** ppTail;    // 0x08
-    unsigned char* pFlags;   // 0x10
-};
 
 class ExtraDataList
 {

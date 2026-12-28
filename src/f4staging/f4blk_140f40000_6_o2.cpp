@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140f461b0
 namespace f4m_140f461b0 {
@@ -360,9 +361,6 @@ __int64 FUN_140f46a00(EquippedItem* arEquippedItem, const EquippedWeapon* a2)
 namespace f4m_140f46a30 {
 extern "C" unsigned __int64 DAT_145aa4388;
 
-struct BGSEquipIndex {
-    unsigned int uiIndex;
-};
 
 extern "C" bool FUN_140e00a20(void* apActor, BGSEquipIndex aEquipIndex);  // Actor::IsAttacking  // src: PDB 1.10.155
 

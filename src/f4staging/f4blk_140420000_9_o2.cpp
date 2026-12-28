@@ -10,6 +10,9 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "BSHandleRefObject.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140429000
 namespace f4m_140429000 {
@@ -795,14 +798,7 @@ class Items : public BaseFormComponent {
 }
 }
 
-// src: RTTI
-class BGSPreviewTransform : public BaseFormComponent {
-    BGSPreviewTransformData* transform;
-};
 
-// The tag set is indexed separately from the form component.
-// src: PC_PDB_2019 0x140055080
-class BGSSoundTagComponent : public BaseFormComponent {};
 
 // src: PC_PDB_2019 0x1404298a0
 class TESBoundObject : public TESObject {
@@ -971,12 +967,6 @@ struct BSIntrusiveRefCounted {
     long refCount;
 };
 
-// src: PC_PDB_2019 0x140080410
-class BaseExtraList {
-    BSExtraData* head;
-    BSExtraData** tail;
-    void* presence;
-};
 
 // src: PC_PDB_2019 0x141b10910
 class BSReadWriteLock {

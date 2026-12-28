@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include "ActorValueOwner.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140dba9e0
 namespace f4m_140dba9e0 {
@@ -94,12 +96,6 @@ public:
     T* pObject;
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex, 4 bytes)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 (BGSChangeFlags, 4 bytes)
 struct BGSChangeFlags
@@ -154,12 +150,6 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-// src: PC_PDB_2019 (TESBoundObject, 0x68 bytes)
-class TESBoundObject : public TESForm
-{
-public:
-    char cBoundData[0x48];
-};
 
 // The lambda the function hands to the instance data's object list: it equips each object (its body is the ForEach
 // instance below).

@@ -1140,9 +1140,6 @@ public:
     void* pProcedureExecState;          // 20
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState

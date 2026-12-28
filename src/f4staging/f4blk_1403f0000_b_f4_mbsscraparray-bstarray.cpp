@@ -12,6 +12,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BaseExtraList.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1403fbb00
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -67,13 +69,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 extern ObjectRefHandle DAT_1438cce04; // the null handle
 extern ObjectRefHandle DAT_145aa4390; // the player's handle
 
-class BaseExtraList {
-public:
-    bool RemoveExtra(unsigned char acType);
-    void* pHead;
-    void* pTail;
-    void* pFlags;
-};
 
 class TBO_InstanceData {
 public:
@@ -363,10 +358,6 @@ public:
     void AddItem(TESBoundObject* apObj, const BGSInventoryItem::Stack& arStack, unsigned int* apuiOldCount, unsigned int* apuiNewCount);
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 extern BGSEquipIndex DAT_1458e2998;
 class BGSObjectInstance {
 public:

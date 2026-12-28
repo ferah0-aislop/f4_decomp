@@ -2,6 +2,7 @@
 #include "BSPointerHandle.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 
 struct HandleEntry
@@ -65,11 +66,6 @@ template <class CharT, int N, class Pol> class BSStringT
 class DynamicMemoryManagementPol;
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-class ExtraDataList
-{
-  public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // Slot one of the keyword interface takes the reference's instance data.
 struct KeywordVirtuals

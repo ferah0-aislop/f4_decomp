@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x141418750
 namespace f4m_141418750 {
@@ -226,11 +227,6 @@ namespace f4m_141418b30 {
 // FUN_141418b30: walks a linked list of extra-data holders and stops at the
 // first entry whose unique ID matches the captured one.
 
-class ExtraDataList
-{
-public:
-    void GetUniqueID(uint16_t& a_id, uint32_t& a_value) const;
-};
 
 struct ExtraDataNode
 {

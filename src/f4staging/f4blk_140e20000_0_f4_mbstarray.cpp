@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e20060
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -122,11 +123,6 @@ public:
     unsigned int uiFlags;
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 class BGSObjectInstance
 {

@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include <math.h>
 #include <float.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x14088f050
 namespace f4m_14088f050 {
@@ -27,11 +28,6 @@ enum GUN_STATE
     GUN_STATE_8 = 8
 };
 
-// The weapon slot a weapon is equipped in.  // src: PC_PDB_2019 BGSEquipIndex
-struct BGSEquipIndex
-{
-    unsigned int uiIndex;
-};
 
 class BGSAimModel;
 class CombatProjectileAimController;

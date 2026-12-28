@@ -6,6 +6,7 @@
 #include <cstring>
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "TESFullName.h"
 
 // @f4 0x1404d1050
 namespace f4m_1404d1050 {
@@ -1000,13 +1001,6 @@ class BGSKeyword;
 class TBO_InstanceData;
 
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    unsigned char unknown008[0x8];
-};
 
 class BaseFormComponent
 {

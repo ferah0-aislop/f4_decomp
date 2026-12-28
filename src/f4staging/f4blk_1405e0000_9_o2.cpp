@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1405e9070
 namespace f4m_1405e9070 {
@@ -583,10 +584,7 @@ class TESQuest;
 class TESTopicInfo : public TESForm {};
 
 // src: RTTI for the component and base classes, reasoned name for the localized text.
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString fullName;
-};
+
 
 // src: RTTI for the form and its bases, reasoned names for the dialogue fields.
 class TESTopic : public TESForm, public TESFullName {
@@ -1133,13 +1131,6 @@ void BSTScatterTableBase<BranchTopicTableTraits>::ForEachImpl<TESQuest::ForEachT
 namespace f4m_1405e9df0 {
 class BGSDialogueBranch;  // src: RTTI
 
-// src: RTTI
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    const char* fullName;  // src: reasoned name
-};
 
 // src: RTTI. Field names describe dialogue topic data.
 class TESTopic : public TESForm, public TESFullName {

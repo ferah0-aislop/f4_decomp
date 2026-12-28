@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <string.h>
+#include "TESObject.h"
 
 // @f4 0x1403df000
 namespace f4m_1403df000 {
@@ -668,11 +669,6 @@ struct HandleRefObject_1403df5a0
     }
 };
 
-struct TESObject
-{
-    char pad00[0x1a];
-    uint8_t formType;               // 0x1a
-};
 
 class TESObjectREFR
 {
@@ -718,7 +714,7 @@ void TESObjectCELL::CollectRefCounts(bool abCountDeleted, unsigned int& aiOutAll
             if (!ref->IsDeleted() || abCountDeleted)
             {
                 ++aiOutAll;
-                ++apOutCounts[ref->pBaseObject->formType];
+                ++apOutCounts[ref->pBaseObject->cFormType];
             }
             ref->DecRef();
         }

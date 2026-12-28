@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140432170
 namespace f4m_140432170 {
@@ -100,11 +101,6 @@ namespace ActorValueEvents
 struct ActorValueChangedEvent;
 }
 
-class ExtraDataList
-{
-public:
-    const char* GetLastFinishedSequence() const;  // src: PC_PDB_2019 0x14008b890
-};
 
 class DoorTeleportData
 {

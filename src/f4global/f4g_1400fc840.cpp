@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include <intrin.h>
 #include <new>
+#include "TESObjectCELL.h"
 
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
@@ -21,7 +22,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 class BGSLoadGameBuffer;
 class GridDistantArray;
 class PositionPlayerEvent;
-class TESObjectCELL;
 class TESWorldSpace;
 namespace BSResource { namespace Archive2 {
     struct StreamOpenedEvent;
@@ -115,17 +115,6 @@ static inline void SpinLockAcquire(BSSpinLock& lock) {
     }
 }
 
-// src: PC_PDB_2019 TESObjectCELL (0xf0 bytes)
-class TESObjectCELL {
-public:
-    void ResetSounds(); // 0x1403b88d0
-    uint8_t pad_00[0x44];
-    uint8_t cCellState; // 0x44
-    uint8_t pad_45[0x2b];
-    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA; // 0x70
-    uint8_t pad_88[0x38];
-    BSSpinLock kSpinLock; // 0xc0
-};
 
 // src: PC_PDB_2019 GridCell (0x8 bytes)
 struct GridCell {

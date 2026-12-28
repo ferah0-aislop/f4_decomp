@@ -14,6 +14,7 @@
 #include "BSSimpleList.h"
 #include <new>
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14011a350
 namespace f4m_14011a350 {
@@ -271,7 +272,6 @@ public:
     TESObjectREFR* pMerchantContainer;   // 0xd0
 };
 
-class TESBoundObject : public TESForm {};
 
 class TESObjectREFR : public TESForm {
 public:

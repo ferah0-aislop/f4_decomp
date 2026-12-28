@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x141167020
 namespace f4m_141167020 {
@@ -24,12 +25,6 @@ class TESObjectREFR : public TESForm
 {
 };
 
-class BGSEquipIndex
-{
-public:
-	BGSEquipIndex& operator=(const BGSEquipIndex& a) { uiIndex = a.uiIndex; return *this; }
-	uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM
 {

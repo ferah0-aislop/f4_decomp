@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fcdaa0
 namespace f4m_140fcdaa0 {
@@ -227,9 +228,6 @@ class NiNode;
 class BSMagicShaderParticles;
 class NiAVObject;
 class TESAmmo : public TESForm {};
-struct BGSEquipIndex {
-  unsigned index;
-};
 class Projectile : public TESObjectREFR {
   class ImpactData {
   public:

@@ -4,15 +4,13 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x1402d47d0
 namespace f4m_1402d47d0 {
 class TESFile;
 class BGSKeyword;
 
-struct BGSLocalizedString {
-    const char* StringData;
-};
 
 struct BGSKeywordForm {
     void* formComponentVtable;
@@ -72,9 +70,6 @@ void BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::Construc
 namespace f4m_1402d4860 {
 class BGSKeyword;
 
-struct BGSLocalizedString {
-    const char* StringData;
-};
 
 class TESForm;
 class __declspec(novtable) BaseFormComponent {

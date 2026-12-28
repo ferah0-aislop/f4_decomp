@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <string.h>
+#include "TESObjectCELL.h"
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
@@ -141,11 +142,6 @@ public:
   }
 };
 extern CommandArray<QueuedCommand> DAT_145adb4b0;
-class TESObjectCELL : public TESForm {
-public:
-  char cellData[0x24];
-  unsigned char cCellState;
-};
 struct GridCell {
   TESObjectCELL *pCell;
 };

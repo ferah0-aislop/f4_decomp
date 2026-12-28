@@ -12,6 +12,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x140102000
 namespace f4m_140102000 {
@@ -934,10 +935,6 @@ public:
 };
 
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:

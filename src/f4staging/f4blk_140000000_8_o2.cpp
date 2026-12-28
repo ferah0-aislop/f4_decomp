@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x1400080c0
 namespace f4m_1400080c0 {
@@ -173,11 +174,6 @@ void FUN_140008180(BGSAIWorldLocationPointRadius* location, Writer* writer)
 
 // @f4 0x1400082d0
 namespace f4m_1400082d0 {
-class TESObjectCELL : public TESForm
-{
-public:
-    virtual ~TESObjectCELL();
-};
 
 class TESWorldSpace : public TESForm
 {

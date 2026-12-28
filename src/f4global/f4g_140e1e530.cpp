@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "Actor.h"
 #include "AIProcess.h"
+#include "BGSEquipIndex.h"
 
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
@@ -40,10 +41,6 @@ class BGSEquipType : public BaseFormComponent {
 public:
   static BGSEquipType *GetFormAsEquipType(TESForm *apForm);
   virtual BGSEquipSlot *GetEquipSlot(const TBO_InstanceData *apData) const;
-};
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
 };
 
 class TESRace {

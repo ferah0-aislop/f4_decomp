@@ -11,6 +11,7 @@
 #include "BSSimpleList.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1401fb040
 namespace f4m_1401fb040 {
@@ -122,10 +123,6 @@ struct OBJ_REFR {
 };
 struct LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList {
-public:
-    bool HasAlias() const;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
 public:

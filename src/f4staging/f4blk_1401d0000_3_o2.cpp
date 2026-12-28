@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1401d30c0
 namespace f4m_1401d30c0 {
@@ -556,7 +557,6 @@ void GridCellArray::ReleaseCell(TESObjectCELL* apCell)
 
 // @f4 0x1401d3cf0
 namespace f4m_1401d3cf0 {
-class TESObjectCELL { public: void UpdateManagedNodes(float); };
 extern const float DAT_1458d08b4;
 
 void FUN_1401d3cf0(TESObjectCELL* cell)

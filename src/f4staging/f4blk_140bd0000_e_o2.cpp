@@ -10,6 +10,7 @@
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140bde3c0
 namespace f4m_140bde3c0 {
@@ -794,11 +795,6 @@ public:
     BGSObjectInstanceT() { FUN_1402f7b50(this, 0, 0); }
 };
 
-class BGSEquipIndex {
-public:
-    BGSEquipIndex() : index(0xffffffff) {}
-    unsigned index;
-};
 
 class Actor : public TESObjectREFR {
 public:
@@ -827,7 +823,7 @@ bool lambda_eef387d645cbda73c6cac67e00eaf5b4::operator()(const BGSBodyPart& arPa
         if ((arPart.pTarget && arPart.pTarget->kind == 5) || *pbFlag) {
             if (!FUN_1404099d0(*ppActor, arPart.eLimb)) {
                 bool bOk = arPart.eLimb == 0x11
-                    ? (*ppActor)->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>()).index != 0xffffffff
+                    ? (*ppActor)->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>()).uiIndex != 0xffffffff
                     : true;
                 if (bOk) {
                     unsigned idx;

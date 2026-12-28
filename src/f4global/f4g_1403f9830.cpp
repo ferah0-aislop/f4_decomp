@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "OBJ_REFR.h"
 #include <intrin.h>
+#include "BaseExtraList.h"
 
 class Actor;
 class ActorEquipManager;
@@ -157,12 +158,6 @@ public:
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(data)[auiIndex]; }
 };
 
-class BaseExtraList {
-public:
-    class BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 extern bool FUN_1400804c0(BaseExtraList* self, unsigned char acType);   // BaseExtraList::RemoveExtra
 
 class ExtraDataList : public BSIntrusiveRefCounted {

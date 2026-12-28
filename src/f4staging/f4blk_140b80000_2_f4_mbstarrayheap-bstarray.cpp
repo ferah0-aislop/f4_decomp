@@ -12,6 +12,8 @@
 #include <new>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b828a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -286,12 +288,6 @@ namespace BGSAudio
     const BGSSoundOutput* FUN_14082ff20();
 }
 
-// src: PDB 1.10.155 (base, size)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (base)
 class BGSNote : public TESBoundObject
@@ -326,10 +322,6 @@ public:
 
 class HandleManager;
 
-// src: PDB 1.10.155 (class, referenced only by the stack data)
-class ExtraDataList
-{
-};
 
 // src: PDB 1.10.155 (member, the dereference)
 template <class T>

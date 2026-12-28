@@ -12,6 +12,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1411b9eb0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -92,12 +93,6 @@ public:
     bool bMirrored;
 };
 
-// src: PC_PDB_2019 BGSEquipIndex  (shared/tesforms/character/bgsequipindex.h)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // The stances an actor can be in. The cover code only names the two it tests for a range.
 enum ACTOR_STANCE

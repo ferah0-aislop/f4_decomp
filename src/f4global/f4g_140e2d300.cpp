@@ -13,6 +13,7 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "Setting.h"
+#include "TESFullName.h"
 
 // src: modding community, package object categories
 enum PACKAGE_OBJECT_TYPE
@@ -125,11 +126,7 @@ public:
 };
 
 // src: RTTI, TESObjectCELL has a TESFullName base
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString fullName;
-};
+
 
 // src: RTTI and modding community
 class TESObjectCELL : public TESForm, public TESFullName

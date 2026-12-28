@@ -8,6 +8,7 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include <float.h>
+#include "LOADED_REF_DATA.h"
 
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 class hknpCollisionFilter;
@@ -96,10 +97,6 @@ public:
   BGSMaterialType *pMaterialType;
 };
 
-struct LOADED_REF_DATA {
-  char sceneData[16];
-  TESWaterForm *pCurrentWaterType;
-};
 
 class TESObjectCELL;
 class TESObjectLAND;

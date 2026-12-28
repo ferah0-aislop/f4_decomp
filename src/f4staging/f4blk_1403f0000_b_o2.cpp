@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "TESBoundObject.h"
 
 // @f4 0x1403fb0e0
 namespace f4m_1403fb0e0 {
@@ -557,9 +558,6 @@ struct TESForm
 	unsigned int iFormID; // 0x14
 };
 
-struct TESBoundObject : TESForm
-{
-};
 
 // Sends the container-change event to the game's event sinks.
 extern void FUN_140435500(unsigned int oldContainerFormID, unsigned int newContainerFormID,

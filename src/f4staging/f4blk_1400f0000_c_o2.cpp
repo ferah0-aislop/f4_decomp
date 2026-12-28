@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "TESFullName.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1400fc030
 namespace f4m_1400fc030 {
@@ -52,7 +54,6 @@ class NiFogProperty;
 class NiNode;
 class Sky;
 class TESClimate;
-class TESObjectCELL;
 class TESRegion;
 struct PositionPlayerEvent;
 
@@ -81,9 +82,6 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent {
-    const char* fullName;
-};
 
 class TESTexture : public BaseFormComponent {
     const char* textureName;
@@ -147,12 +145,6 @@ public:
     void EnableQueuedCellAttachDetach(bool enable);
 };
 
-// src: PC_PDB_2019 (member declarations)
-class TESObjectCELL {
-public:
-    bool IsRefListLocked();
-    void QueueReferences(bool immediate);
-};
 
 class TESDataHandler {
 public:

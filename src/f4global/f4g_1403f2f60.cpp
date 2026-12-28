@@ -18,6 +18,7 @@
 #include <stdlib.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "LOADED_REF_DATA.h"
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -219,13 +220,6 @@ public:
     unsigned char unknown028[0xf8];
 };
 
-// src: PDB 1.10.155 (the struct, the member at its offset, the size, 0x28)
-struct LOADED_REF_DATA
-{
-    unsigned char unknown000[0x8];
-    NiPointer<NiAVObject> m_spData3D;  // 08
-    unsigned char unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (enum OBJECT_ACTION: the enumerators used)
 enum OBJECT_ACTION

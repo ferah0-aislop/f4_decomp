@@ -8,6 +8,9 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocalizedString.h"
+#include "BaseExtraList.h"
+#include "TESFullName.h"
 
 // @f4 0x1403add60
 namespace f4m_1403add60 {
@@ -97,12 +100,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList {
-public:
-    void* pHead;
-    void* pTail;
-    void* pFlags;
-};
 
 extern BSExtraData* FUN_140080680(const BaseExtraList* self, unsigned char acType);
 extern void FUN_140084700(class ExtraDataList* self, TESForm* apOwner);
@@ -122,10 +119,6 @@ public:
     }
 };
 
-class BGSLocalizedString {
-public:
-    const char* pData;
-};
 
 extern void FUN_1401b2e60(BGSLocalizedString* self, const char* apData);
 
@@ -142,20 +135,6 @@ public:
     virtual ~BGSLightingTemplate();
 };
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual uint32_t GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-
-    BGSLocalizedString cFullName;
-};
 
 
 class TESBoundObject;
@@ -414,7 +393,7 @@ void TESObjectCELL::InitItem(BGSLoadFormBuffer& arBuffer)
         FUN_140084700(spExtraList, this);
         if (!IsInterior()) {
             MemoryContext kNameContext(0x62);
-            FUN_1401b2e60(&cFullName, 0);
+            FUN_1401b2e60(&fullName, 0);
         }
         FUN_140153d70(this, true);
         if (GetFullName())

@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140ec4a10
 namespace f4m_140ec4a10 {
@@ -174,12 +175,6 @@ public:
     uint8_t unknown030[0x10];
 };
 
-// src: PDB 1.10.155 (base, the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (bases, the size, 0xe8)
 class TESObjectSTAT : public TESBoundObject, public BGSModelMaterialSwap

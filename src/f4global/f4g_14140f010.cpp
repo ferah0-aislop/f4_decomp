@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "ExtraDataList.h"
 
 // src: PC_PDB_2019 (class ScrapHeap; Allocate 0x141b13f70)
 class ScrapHeap
@@ -133,12 +134,6 @@ private:
 
 enum EXTRA_FLAGS_ENUM { EXTRA_FLAGS_NONE = 0 };
 
-class ExtraDataList
-{
-public:
-	void SetOwnership(TESForm* apOwner, bool abValue);
-	void SetExtraFlag(EXTRA_FLAGS_ENUM aeFlag, bool abValue);
-};
 
 namespace BGSInventoryItem
 {

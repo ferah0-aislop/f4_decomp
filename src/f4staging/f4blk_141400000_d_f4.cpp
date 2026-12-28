@@ -12,6 +12,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14140d0d0
 namespace f4m_14140d0d0 {
@@ -436,7 +437,6 @@ struct BSAutoReadLockPolicy {
     static void Unlock(T& a_lock) { a_lock.UnlockRead(); }
 };
 
-class TESBoundObject {};
 class TBO_InstanceData {};
 class BSExtraData {};
 

@@ -14,6 +14,8 @@
 #include "NiPointer.h"
 #include <new>
 #include <string.h>
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -75,16 +77,9 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 void FUN_140153f00(TESForm* apForm);   // TESForm::SetTemporary
 TESForm* FUN_140152c90(unsigned int auiFormID);   // TESForm::GetFormByNumericID
 
-class TESBoundObject : public TESForm {};
 class BGSLocation : public TESForm {};
 class BGSLocationRefType : public TESForm {};
 
-class ExtraDataList
-{
-public:
-	void SetLocation(BGSLocation* apLocation);
-	void AddLocationRefType(BGSLocationRefType* apLocRefType);
-};
 
 // Stand-in: TESObjectREFR with the vtable slots and fields used here.
 class TESObjectREFR : public TESForm, public BSHandleRefObject

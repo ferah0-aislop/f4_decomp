@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include <stddef.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e6ee50
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -254,10 +255,6 @@ public:
 
 class TESRace;
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 
 namespace ActorUtils {
     const BSFixedString& GetWeaponBoneName(const TESRace& arRace, BGSEquipIndex aEquipIndex);

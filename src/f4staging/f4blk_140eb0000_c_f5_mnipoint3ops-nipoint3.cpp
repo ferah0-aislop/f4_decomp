@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140ebc6c0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -182,9 +183,6 @@ struct NiUpdateData {
     unsigned int uiRenderObjects; // 0x18
 };
 
-struct BGSEquipIndex {
-    unsigned int uiIndex;
-};
 
 struct CameraOwner {
     char pad00[0x140];

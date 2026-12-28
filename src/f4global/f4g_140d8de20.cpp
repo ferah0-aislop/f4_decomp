@@ -3,6 +3,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "TESBoundObject.h"
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 typedef NiPointer<TESObjectREFR> RefPointer;
 struct HandleEntry {
@@ -19,7 +20,6 @@ struct ReadGuard {
       pLock->UnlockRead();
   }
 };
-class TESBoundObject : public TESForm {};
 class BGSInventoryItem {
 public:
   static BGSInventoryItem &GetScratchItem();

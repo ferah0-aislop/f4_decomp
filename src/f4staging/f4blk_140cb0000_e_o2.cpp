@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140cbe130
 namespace f4m_140cbe130 {
@@ -83,11 +84,6 @@ public:
 	unsigned char uiFlags88;   // 0x88
 };
 
-class TESObjectCELL
-{
-public:
-	char pad_0000[8];
-};
 
 class TES
 {

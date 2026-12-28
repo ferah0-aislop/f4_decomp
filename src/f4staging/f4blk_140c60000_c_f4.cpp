@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "TESObjectCELL.h"
 
 // @f4 0x140c6c7d0
 namespace f4m_140c6c7d0 {
@@ -351,11 +352,6 @@ public:
     uint8_t ucIterating;
 };
 
-// src: PC_PDB_2019 TESObjectCELL
-class TESObjectCELL {
-public:
-    NiNode* Get3D() const;
-};
 
 // src: PC_PDB_2019 TESObjectREFR (formType at 0x1a, parentCell at 0xb8; Actor currentProcess at 0x300)
 class Unknown140c6c9c0Ref {

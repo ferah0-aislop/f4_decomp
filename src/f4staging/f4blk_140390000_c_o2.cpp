@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14039c020
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -851,10 +852,6 @@ public:
     unsigned char unknown01B[0x5];
 };
 
-// src: RTTI (TESObjectCELL)
-class TESObjectCELL : public TESForm
-{
-};
 
 // src: RTTI (TESChildCell)
 class TESChildCell

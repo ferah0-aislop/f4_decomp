@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140e80ba0
 namespace f4m_140e80ba0 {
@@ -21,7 +22,6 @@ class TESWorldSpace;
 enum SIT_SLEEP_STATE {};
 enum PROCESS_TYPE {};
 
-class TESBoundObject : public TESForm {};
 
 
 template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {

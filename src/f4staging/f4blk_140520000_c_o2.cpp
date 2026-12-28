@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14052c020
 namespace f4m_14052c020 {
@@ -281,16 +282,10 @@ bool ForceKillSound(void* apParameters, void* apCompiledParams, void* apRefObjec
 // @f4 0x14052c650
 namespace f4m_14052c650 {
 struct TESObjectREFR;
-struct TESObjectCELL;
 struct GridCellArray;
 struct TES;
 struct DisableContext;
 
-struct TESObjectCELL
-{
-    uint8_t pad0[0x44];
-    uint8_t flags;
-};
 
 struct GridCellArray
 {
@@ -345,14 +340,14 @@ bool FUN_14052c650(void* apParameters, void* apCompiledParams, TESObjectREFR* ap
                 if (keep != 1)
                     break;
                 TESObjectCELL* cell = *(TESObjectCELL**)FUN_1401d2d00(grid, y, x);
-                if (cell != 0 && cell->flags == 8)
+                if (cell != 0 && cell->cCellState == 8)
                     keep = FUN_140540230(cell, &ctx);
             }
         }
         if (keep == 1)
         {
             TESObjectCELL* skyCell = (TESObjectCELL*)FUN_1400f5350(tes);
-            if (skyCell != 0 && skyCell->flags == 8)
+            if (skyCell != 0 && skyCell->cCellState == 8)
                 FUN_140540230(skyCell, &ctx);
         }
         return true;

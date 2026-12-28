@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
 #include "Actor.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e0c680
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -92,11 +93,6 @@ inline const T& ArrayAt(const BSTArray<T, Allocator>& arArray, uint32_t auiIndex
     return pData[auiIndex];
 }
 
-// The equip slot of an attack.
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;   // 0x0
-};
 
 void FUN_140e05a30(Actor* apAttacker, Actor* apTarget, BGSEquipIndex aEquipIndex, Projectile* apProjectile);   // Actor::CombatHit
 float FUN_1410aea20(const Actor* apAttacker, const Actor* apTarget);   // CombatUtilities::GetAttackerTargetExtents

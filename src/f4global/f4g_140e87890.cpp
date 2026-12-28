@@ -3,6 +3,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "Actor.h"
+#include "BGSEquipIndex.h"
 
 namespace BSContainer
 {
@@ -106,12 +107,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PDB 1.10.155 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int index;
-};
 
 template <class T>
 class BGSObjectInstanceT   // src: PDB 1.10.155

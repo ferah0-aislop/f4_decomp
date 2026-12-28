@@ -7,6 +7,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESFullName.h"
 
 // @f4 0x14126f220
 namespace f4m_14126f220 {
@@ -647,12 +648,6 @@ public:
     char pad1b[0x68 - 0x1b];
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    void* fullName;
-};
 
 class BaseFormComponent
 {

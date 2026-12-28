@@ -28,6 +28,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "TESObjectCELL.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -49,7 +50,6 @@ class TBO_InstanceData : public BSIntrusiveRefCounted
 public:
     virtual ~TBO_InstanceData();
 };
-class TESObjectCELL;
 class TESWorldSpace;
 
 // NiPoint3A is in the kit; the transform's player adjust point is named in the PDB.
@@ -508,12 +508,6 @@ public:
 // src: PDB 1.10.155 (the Havok conversion, HK2NI)
 NiPoint3& FUN_140243ab0(NiPoint3& arNiP, const hkVector4f& arhkV);
 
-// src: PDB 1.10.155 (class TESObjectCELL, Pick)
-class TESObjectCELL
-{
-public:
-    NiAVObject* Pick(bhkPickData& arPickData);
-};
 
 // src: PDB 1.10.155 (class TESWorldSpace, GetCellFromWorldCoord)
 class TESWorldSpace

@@ -9,6 +9,7 @@
 #include "BSPointerHandle.h"
 #include "Workshop_ExtraData.h"
 #include "NiPointer.h"
+#include "BaseExtraList.h"
 
 class BGSKeyword;
 
@@ -19,13 +20,6 @@ public:
     BSReadWriteLock *pLock;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData *GetExtraData(unsigned char acType) const;
-    BSExtraData *head;
-    BSExtraData **tail;
-    unsigned char *flags;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:

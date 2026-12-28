@@ -10,6 +10,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -98,7 +99,6 @@ public:
     }
 };
 
-class TESBoundObject : public TESForm {};
 class TESContainer;
 enum ITEM_REMOVE_REASON { ITEM_REMOVE_REASON_REMOVE = 0 };
 

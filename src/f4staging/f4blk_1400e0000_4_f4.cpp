@@ -5,6 +5,7 @@
 #include <new>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1400e4240
 namespace f4m_1400e4240 {
@@ -26,9 +27,6 @@ public:
 
 
 
-class TESObjectCELL {
-public:
-};
 uint32_t FUN_1403c2110(TESObjectCELL*);
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

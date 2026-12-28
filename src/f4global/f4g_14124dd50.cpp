@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "BaseExtraList.h"
 
 class TESCameraState;
 class NiNode;
@@ -132,11 +133,6 @@ private:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList {
-public:
-    bool HasExtra(uint8_t type) const;
-    uint64_t pad[3];
-};
 
 class ExtraDataList {
 public:

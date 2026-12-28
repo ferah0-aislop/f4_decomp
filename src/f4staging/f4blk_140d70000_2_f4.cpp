@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140d72ae0
 namespace f4m_140d72ae0 {
@@ -95,9 +96,6 @@ TESObjectREFR* FindBodyIdRef(const hknpBSWorld& arWorld, hknpBodyId aBodyId);
 }
 
 
-class TESBoundObject : public TESForm
-{
-};
 
 // Only the members this function reads (TESObjectREFR.h is flag-only): the base object at 0xe0 (data.pObjectReference)
 class TESObjectREFR

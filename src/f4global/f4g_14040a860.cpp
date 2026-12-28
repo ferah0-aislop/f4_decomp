@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTransform.h"
+#include "TESObjectCELL.h"
 extern float DAT_145c08da0;
 extern float DAT_145c08da4;
 extern float DAT_145c08da8;
@@ -259,11 +260,6 @@ public:
         reinterpret_cast<Add*>(vftable)[46](this,world);
     }
     uint8_t pad_08[0x28];
-};
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
 };
 class TESBoundObject
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1404de3d0
 namespace f4m_1404de3d0 {
@@ -16,7 +17,6 @@ struct BSReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
-class BaseExtraList { public: bool HasExtra(unsigned char aeType) const; uint64_t unk00, unk08, unk10; };
 class ExtraDataList {
 public:
     bool HasType(unsigned char aeType) const {

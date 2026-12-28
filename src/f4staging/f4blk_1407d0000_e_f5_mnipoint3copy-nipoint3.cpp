@@ -18,6 +18,8 @@
 #include <float.h>
 #include <math.h>
 #include <new>
+#include "ExtraDataList.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1407de5a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -482,26 +484,7 @@ public:
     NiAVObject* CloneWaterRipples();
 };
 
-class ExtraDataList
-{
-public:
-    const char* GetWaterEnvMapName();
-};
 
-class TESObjectCELL
-{
-public:
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    ExtraDataList* pExtraList;
-};
 
 class TESWorldSpace
 {
@@ -900,7 +883,7 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
             if (bUseCubeMap)
             {
                 if (pInterior)
-                    pCubeMapName = pInterior->pExtraList->GetWaterEnvMapName();
+                    pCubeMapName = pInterior->spExtraList->GetWaterEnvMapName();
                 else if (pWorldSpace)
                     pCubeMapName = pWorldSpace->WaterEnvMap.QString();
                 if (pCubeMapName)

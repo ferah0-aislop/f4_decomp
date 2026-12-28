@@ -9,6 +9,7 @@
 #include <math.h>
 #include <new>
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
@@ -22,10 +23,6 @@ struct __declspec(align(16)) NiMatrix3 {
     float entry[3][4];
 };
 
-class ExtraDataList {
-public:
-    volatile long refCount;
-};
 
 
 class HandleManager {};
@@ -80,7 +77,7 @@ struct ExtraDataPtr {
     ExtraDataPtr() : p(0) {}
     ~ExtraDataPtr() {
         ExtraDataList* e = p;
-        if (e && _InterlockedDecrement(&e->refCount) == 0) {
+        if (e && _InterlockedDecrement(reinterpret_cast<volatile long*>(&e->uiRefCount)) == 0) {
             ClearEmbeddedList(reinterpret_cast<Record_140080790*>(e));
             MemoryManager::Instance().Deallocate(e, false);
         }

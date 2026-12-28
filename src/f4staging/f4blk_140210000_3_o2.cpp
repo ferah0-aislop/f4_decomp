@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1402130f0
 namespace f4m_1402130f0 {
@@ -32,11 +33,6 @@ namespace f4m_140213720 {
 class BGSKeyword;
 class TESForm;
 
-class TESBoundObject {
-public:
-  char header[0x14];
-  unsigned formID;
-};
 
 class TESObjectREFR {
 public:
@@ -139,13 +135,13 @@ bool CanStoreRef(TESObjectREFR &arRef);
 // src: PC_PDB_2019 0x140213720
 bool Workshop::CanStoreRef(TESObjectREFR &arRef) {
   bool bExplosive = IsActiveExplosive(arRef);
-  BGSConstructibleObject *pRecipe = GetRecipe(GetObjectReference(arRef)->formID);
+  BGSConstructibleObject *pRecipe = GetRecipe(GetObjectReference(arRef)->iFormID);
   ConditionCheckParams params(DAT_145aa4388, DAT_145aa4388, 0);
   bool bScrappable = !pRecipe || pRecipe->conditions.IsTrueForAllButFunction(params, 0x12b3) ||
                      pRecipe->keywords.HasKeyword(DAT_1458df7c8);
   bool bDead = arRef.IsDestroyed() || arRef.IsDead(false);
   return !bExplosive && !bDead && bScrappable &&
-         (IsInventoryItem(arRef) || DAT_1436dbda8.Contains(GetObjectReference(arRef)->formID) ||
+         (IsInventoryItem(arRef) || DAT_1436dbda8.Contains(GetObjectReference(arRef)->iFormID) ||
           (arRef.IsSpline() && IsWorkshopItem(arRef)));
 }
 }   // namespace f4m_140213720

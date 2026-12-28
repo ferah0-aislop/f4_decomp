@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "TESObjectCELL.h"
 struct hknpBodyId {
   int value;
 };
@@ -51,10 +52,6 @@ class bhkWorld {
 public:
   char state[0x60];
   hkRefPtr<hknpBSWorld> spWorldNP;
-};
-class TESObjectCELL {
-public:
-  bhkWorld *GetbhkWorld() const;
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
@@ -185,7 +182,7 @@ void PlayerCharacter::ThrowGrabObject(float aStrength) {
   if (!grab || !DAT_1437960d8)
     return;
   TESObjectCELL *cell = grab->pParentCell;
-  bhkWorld *pphysicsWorld = cell ? cell->GetbhkWorld() : 0;
+  bhkWorld *pphysicsWorld = cell ? cell->GetHavokWorld() : 0;
   WorldAccess access(pphysicsWorld);
   if (!pphysicsWorld)
     return;

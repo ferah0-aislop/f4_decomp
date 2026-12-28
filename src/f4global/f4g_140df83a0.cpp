@@ -4,11 +4,12 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BaseExtraList.h"
+#include "TESBoundObject.h"
 
 class BGSBodyPart;
 class BGSBodyPartData;
 class BGSObjectInstanceExtra;
-class BaseExtraList;
 class IFormFactory;
 class NiAVObject;
 class TBO_InstanceData;
@@ -64,12 +65,6 @@ template <class T> struct WritePolicy {
   static void Unlock(T &l) { l.UnlockWrite(); }
 };
 
-class BaseExtraList {
-public:
-  BSExtraData *pHead;
-  BSExtraData **ppTail;
-  unsigned char *pFlags;
-};
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
   BaseExtraList ExtraData;
@@ -102,7 +97,6 @@ struct ActorVTable {
   void *beforeDead[0xc0 - 0x92];
   bool (*IsDead)(const Actor *, bool);
 };
-class TESBoundObject : public TESForm {};
 static inline const ActorVTable &ActorMethods(const Actor *actor) {
   return **reinterpret_cast<const ActorVTable *const *>(actor);
 }

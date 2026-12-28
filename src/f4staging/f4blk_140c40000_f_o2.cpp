@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x140c4f010
 namespace f4m_140c4f010 {
@@ -796,13 +797,6 @@ extern "C" bool FUN_140c4fcb0(void* self, void* other)
 
 // @f4 0x140c4fd20
 namespace f4m_140c4fd20 {
-class BGSLocalizedString
-{
-public:
-	const char*	QString() const;	// 00
-private:
-	const char*	pString;		// 00
-};
 
 // Effect setting flags used for sorting: bit 9 flags an effect without a duration,
 // bit 10 one without a magnitude. Both sort as if they held the largest value.

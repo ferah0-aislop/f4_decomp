@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "BSHandleRefObject.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x1407d7ee0
 namespace f4m_1407d7ee0 {
@@ -16,7 +17,6 @@ class TESObjectCELL;
 class TESBoundObject;
 class ExtraDataList;
 class BGSInventoryList;
-struct LOADED_REF_DATA;
 
 // A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
@@ -206,16 +206,6 @@ public:
 class TESWaterForm;
 class NiAVObject;
 
-// What a loaded reference keeps of its 3D.  src: PC_PDB_2019 LOADED_REF_DATA
-struct LOADED_REF_DATA {
-    void* HandleList;
-    NiPointer<NiAVObject> m_spData3D;
-    TESWaterForm* pCurrentWaterType;
-    float fRelevantWaterHeight;
-    float fCachedRadius;
-    unsigned short iFlags;
-    short iUnderwaterCount;
-};
 
 // A count of references kept inside the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
 class BSIntrusiveRefCounted {

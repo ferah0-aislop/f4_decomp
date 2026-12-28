@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140dc6010
 namespace f4m_140dc6010 {
@@ -687,11 +688,6 @@ inline void MemoryManagerFree(void* memory) {
     FUN_141b0f2e0(&DAT_1438cc980, memory, false);
 }
 
-class ExtraDataList {
-public:
-    long refCount;  // 00
-    uint8_t unknown04[0x24];
-};
 
 ExtraDataList* FUN_140080750(ExtraDataList* list);  // ExtraDataList::ExtraDataList
 void FUN_140080790(ExtraDataList* list);            // ExtraDataList::~ExtraDataList
@@ -702,12 +698,12 @@ public:
 
     ExtraListPointer(const ExtraListPointer& other) : list(other.list) {
         if (list) {
-            _InterlockedIncrement(&list->refCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&list->uiRefCount));
         }
     }
 
     void Release() {
-        if (list && _InterlockedExchangeAdd(&list->refCount, -1) - 1 == 0) {
+        if (list && _InterlockedExchangeAdd(reinterpret_cast<long*>(&list->uiRefCount), -1) - 1 == 0) {
             FUN_140080790(list);
             MemoryManagerFree(list);
         }
@@ -858,7 +854,7 @@ bool FUN_140dc6770(TESLevItem* apItem, Actor& arActor) {
                         if (memory) {
                             ExtraDataList* list = FUN_140080750(static_cast<ExtraDataList*>(memory));
                             if (list) {
-                                _InterlockedIncrement(&list->refCount);
+                                _InterlockedIncrement(reinterpret_cast<long*>(&list->uiRefCount));
                                 extraList.list = list;
                             }
                         }

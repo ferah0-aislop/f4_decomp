@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BaseFormComponent.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1412e52f0
 namespace f4m_1412e52f0 {
@@ -531,12 +532,6 @@ namespace BSContainer
 
 class TESBoundObject;
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& arusID, unsigned int& aruiFormID) const;
-};
 
 enum EXTRA_DATA_TYPE
 {
@@ -858,12 +853,6 @@ namespace BSContainer
 
 class TESBoundObject;
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& arusID, unsigned int& aruiFormID) const;
-};
 
 enum EXTRA_DATA_TYPE
 {

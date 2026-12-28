@@ -5,6 +5,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
 
 // @f4 0x1405e2ab0
 namespace f4m_1405e2ab0 {
@@ -215,12 +216,6 @@ protected:
 };
 
 
-class TESFullName {
-protected:
-    virtual ~TESFullName();
-
-    BSFixedString fullName;
-};
 
 // src: PC_PDB_2019 0x1405e2c50
 class BGSBaseAlias {

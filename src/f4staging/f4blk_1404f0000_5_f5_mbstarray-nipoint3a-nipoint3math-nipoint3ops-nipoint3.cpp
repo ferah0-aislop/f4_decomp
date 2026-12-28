@@ -20,6 +20,7 @@
 #include "ScriptLocals.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1404f56d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -41,7 +42,6 @@ public:
     ~BSPointerHandle() {}
 };
 
-class TESObjectCELL;
 class TESWorldSpace;
 class DoorTeleportData;
 struct REFR_LOCK;
@@ -98,9 +98,6 @@ class TESWorldSpace : public TESForm
 {
 };
 
-class TESObjectCELL : public TESForm
-{
-};
 
 class Actor : public TESObjectREFR
 {

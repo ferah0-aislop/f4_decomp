@@ -12,6 +12,7 @@
 
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 // Gamebryo math
 extern const __m128 DAT_142c4a520;   // infinity in every lane
@@ -323,10 +324,6 @@ bool IsRaycastResultBackfaceHit(const hknpRayCastQueryResult& arResult, const bh
 class BGSTextureSet;
 class BGSDecalGroup;
 class NiNode;
-class TESObjectCELL {
-public:
-    bhkWorld* GetHavokWorld();
-};
 struct LOADED_REF_DATA {
     unsigned char pad_0000[0x20];
     unsigned short iFlags;

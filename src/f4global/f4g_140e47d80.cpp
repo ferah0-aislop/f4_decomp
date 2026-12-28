@@ -8,11 +8,11 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 class Actor;
 class ActorPackageData;
 class DetectionState;
-class ExtraDataList;
 class GuardActorPackageData;
 class HandleManager;
 class IAIWorldLocation;
@@ -147,13 +147,6 @@ public:
     uint8_t unknown078[0x50];
 };
 
-// src: PDB 1.10.155 (class, members)
-class ExtraDataList
-{
-public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetContainerReferenceHandle() const;
-    void AddGuard(Actor* apActor, unsigned __int64 auiGuardData, bool abAdd);
-};
 
 // src: PDB 1.10.155 (class, virtual slots)
 class ActorPackageData

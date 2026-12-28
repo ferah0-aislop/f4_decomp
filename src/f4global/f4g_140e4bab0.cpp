@@ -8,6 +8,7 @@
 #include <float.h>
 #include <math.h>
 #include <intrin.h>
+#include "TESObjectCELL.h"
 
 class BGSEquipSlot;
 class BGSScene;
@@ -37,11 +38,6 @@ class TESFurniture : public TESBoundObject {
 public:
     char pad020[0x15c];
     unsigned int iFurnFlags; // 0x17c
-};
-class TESObjectCELL : public TESForm {
-public:
-    char pad020[0x24];
-    unsigned char cCellState; // 0x44
 };
 class BSFaceGenNiNode {
 public:

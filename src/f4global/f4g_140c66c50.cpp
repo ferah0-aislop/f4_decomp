@@ -2,6 +2,7 @@
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "havok_base.h"
+#include "TESObjectCELL.h"
 
 class bhkWorld;
 class bhkCharacterController;
@@ -39,11 +40,6 @@ class bhkCharacterController : public bhkNPCollisionObject
 {
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 class hknpBSWorld : public hkReferencedObject
 {

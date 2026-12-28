@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e01000
 namespace f4m_140e01000 {
@@ -169,11 +170,6 @@ bool FUN_140e01130(FlagQueryOwner* owner)
 // @f4 0x140e01170
 namespace f4m_140e01170 {
 class Actor;
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM : uint32_t
 {
@@ -213,9 +209,6 @@ void Actor::StopAttack(BGSEquipIndex aEquipIndex)
 
 // @f4 0x140e012e0
 namespace f4m_140e012e0 {
-struct BGSEquipIndex {
-    uint32_t uiIndex;
-};
 
 struct BGSAttackData {
     uint8_t pad00[0x28];
@@ -268,10 +261,6 @@ void Actor::StartMeleeAttack(BGSEquipIndex aEquipIndex, NiPointer<BGSAttackData>
 
 // @f4 0x140e01370
 namespace f4m_140e01370 {
-struct BGSEquipIndex
-{
-    uint32_t uiIndex;
-};
 
 struct TESObjectWEAP;
 
@@ -331,10 +320,6 @@ void Actor::AnticipateMeleeAttack(BGSEquipIndex aEquipIndex)
 
 // @f4 0x140e01410
 namespace f4m_140e01410 {
-// Which hand or slot an item is equipped in.  src: modding community (Buffout 4 PDB)
-struct BGSEquipIndex {
-    uint32_t index;
-};
 
 class Actor;
 
@@ -659,10 +644,6 @@ void FUN_140e015c0(Object* apThis)
 
 // @f4 0x140e01600
 namespace f4m_140e01600 {
-// Which hand or slot an item is equipped in.  src: modding community (Buffout 4 PDB)
-struct BGSEquipIndex {
-    uint32_t index;
-};
 
 class TESAmmo;
 class BGSAimModel;

@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1401c0640
 namespace f4m_1401c0640 {
@@ -610,10 +611,6 @@ public:
   TESForm *object;
   TBO_InstanceData *instanceData;
 };
-class BGSEquipIndex {
-public:
-  unsigned index;
-};
 struct BIPOBJECT {
   BGSObjectInstance parent;
   void *modExtra;
@@ -645,9 +642,9 @@ void BipedAnim::SetBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipIndex)
     return;
   int slot;
   if (apTorch->cFormType != 43)
-    slot = aEquipIndex.index > 0 ? FUN_1403f5f00(spactorRef) : 32;
+    slot = aEquipIndex.uiIndex > 0 ? FUN_1403f5f00(spactorRef) : 32;
   else
-    slot = aEquipIndex.index > 0 ? FUN_1403f5f00(spactorRef) : DAT_1436e5538[apTorch->animationType];
+    slot = aEquipIndex.uiIndex > 0 ? FUN_1403f5f00(spactorRef) : DAT_1436e5538[apTorch->animationType];
   if (slot == -1)
     return;
   if (!DAT_1459d6ee1)

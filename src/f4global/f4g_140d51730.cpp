@@ -5,6 +5,7 @@
 #include "BSTEventSink.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "TESObject.h"
 
 template <class T0> class BSTEventSource;
 
@@ -20,10 +21,6 @@ enum BSEventNotifyControl
 // The form type of a door (the DOOR record).  src: modding community
 const unsigned char FORM_ID_DOOR = 32;
 
-// A base object is a form; nothing more of it is needed here.
-class TESObject : public TESForm
-{
-};
 
 class TESBoundObject : public TESObject
 {

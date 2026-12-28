@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x141106320
 namespace f4m_141106320 {
@@ -55,12 +56,6 @@ public:
 	unsigned int GetInventoryItemStack(const BGSObjectInstance& arInstance) const;
 };
 
-class BGSEquipIndex
-{
-public:
-	BGSEquipIndex& operator=(const BGSEquipIndex& a) { uiIndex = a.uiIndex; return *this; }
-	uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM
 {
@@ -958,10 +953,6 @@ void CombatBehaviorEquipObject::Update()
 // @f4 0x1411067d0
 namespace f4m_1411067d0 {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class BSFixedString;
 

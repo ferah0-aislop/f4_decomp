@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include <new>
+#include "TESFullName.h"
 
 // @f4 0x140159080
 namespace f4m_140159080 {
@@ -534,17 +535,6 @@ void FUN_141b42850(BSFixedStringCS* name, const BSFixedStringCS* other);
 void FUN_141b427e0(BSFixedStringCS* name);
 void FUN_141b10830(uint32_t* hash, const void* key, uint32_t seed);
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual void Function1();
-    virtual void Function2();
-    virtual void Function3();
-    virtual void Function4();
-    virtual void Function5();
-    virtual void Function6();
-    virtual uint32_t GetFullNameLength();
-};
 
 // One entry of the form-to-name scatter table.
 struct FormNameEntry {

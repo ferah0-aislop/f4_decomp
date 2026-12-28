@@ -12,6 +12,9 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140fbe050
 namespace f4m_140fbe050 {
@@ -43,7 +46,6 @@ public:
     void* pObject;
     TBOInstanceData* spInstanceData;
 };
-class BGSEquipIndex { public: uint32_t index; };
 class TESObjectREFR {
 public:
     uint8_t pad0[0x1a];
@@ -345,16 +347,8 @@ struct __declspec(align(16)) DamageImpactData
 };
 
 // src: PDB 1.10.155 (class, base over the shared TESForm, the size, 0x20)
-class TESObject : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (class, base, the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    unsigned char unknown020[0x68 - 0x20];
-};
+
 
 // src: PDB 1.10.155 (class, the size, 0x10)
 class TBO_InstanceData
@@ -448,12 +442,6 @@ public:
     unsigned char unknown2d0[0x300 - 0x2d0];
 };
 
-// src: PDB 1.10.155 (class, the member, the size, 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (class, members, the assignment, the size, 0x10)
 class BGSObjectInstance

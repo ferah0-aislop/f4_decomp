@@ -6,14 +6,11 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x14088f7e0
 namespace f4m_14088f7e0 {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class BSFixedString;
 
@@ -264,10 +261,6 @@ bool CombatBehaviorContextGun::CheckDetection() const {
 // @f4 0x14088fb00
 namespace f4m_14088fb00 {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class BSFixedString;
 

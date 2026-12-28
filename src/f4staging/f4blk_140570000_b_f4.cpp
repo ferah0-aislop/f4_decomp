@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x14057b100
 namespace f4m_14057b100 {
@@ -81,12 +82,6 @@ public:
 };
 
 
-struct BaseExtraList {
-    bool HasExtra(unsigned char type) const;
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 class BSReadWriteLock {
 public:
@@ -407,11 +402,6 @@ struct BSReadLockGuard {
     if (pLock)
       pLock->UnlockRead();
   }
-};
-class BaseExtraList {
-public:
-  bool HasExtra(unsigned char) const;
-  char entries[24];
 };
 class ExtraDataList {
 public:

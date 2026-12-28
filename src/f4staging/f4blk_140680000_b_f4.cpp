@@ -12,6 +12,10 @@
 #include "BSSimpleList.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14068b3b0
 namespace f4m_14068b3b0 {
@@ -183,19 +187,6 @@ public:
     ACTOR_BASE_DATA actorData;
 };
 
-class TESBoundObject : public TESForm
-{
-public:
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
-    uint64_t uiUnknown48;   // meaning unknown
-    uint64_t uiUnknown50;   // meaning unknown
-    uint64_t uiUnknown58;   // meaning unknown
-    uint64_t uiUnknown60;   // meaning unknown
-};
 
 class TESNPC : public TESBoundObject, public TESActorBaseData
 {
@@ -996,10 +987,6 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent {
-public:
-    const void* strFullName;
-};
 
 class TESModel : public BaseFormComponent {
 public:
@@ -1104,22 +1091,8 @@ public:
 }
 }
 
-class BGSPreviewTransform : public BaseFormComponent {
-public:
-    BGSTransform* pTransform;
-};
 
-class BGSSoundTagComponent : public BaseFormComponent {};
 
-class TESBoundObject : public TESForm {
-public:
-    struct BOUND_DATA {
-        NiNPShortPoint3 BoundMin, BoundMax;
-    } BoundData;
-    BGSMod::Template::Items ObjectTemplate;
-    BGSPreviewTransform PreviewTransform;
-    BGSSoundTagComponent SoundTagComponent;
-};
 
 struct ACTOR_BASE_DATA {
     int iActorBaseFlags;

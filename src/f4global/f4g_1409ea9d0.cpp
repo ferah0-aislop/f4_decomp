@@ -4,6 +4,9 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "TESObject.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x1409ea9d0 (function name and parameter)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and parameter names and the layouts of
@@ -124,30 +127,10 @@ public:
     };
 };
 
-// src: PDB 1.10.155 (class ExtraDataList: base, the destructor, the constructor, GetInstanceData, the size, 0x28)
-class ExtraDataList : public BSIntrusiveRefCounted
-{
-public:
-    ExtraDataList();
-    ~ExtraDataList();
-
-    // src: PC_PDB_2019 0x14008a430
-    TBO_InstanceData* GetInstanceData() const;
-
-    unsigned char unknown004[0x24];
-};
 
 // src: PDB 1.10.155 (class TESObject: base TESForm)
-class TESObject : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (class TESBoundObject: base TESObject, the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    uint8_t unknown020[0x48];
-};
+
 
 // src: PDB 1.10.155 (class MagicItem: base TESBoundObject)
 class MagicItem : public TESBoundObject

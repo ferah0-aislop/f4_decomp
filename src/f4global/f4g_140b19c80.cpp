@@ -2,6 +2,7 @@
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
+#include "ExtraDataList.h"
 
 class Actor;
 class ActorEquipManager;
@@ -15,7 +16,6 @@ class TBO_InstanceData;
 class TESContainer;
 class TESFurniture;
 class TESObjectMISC;
-class ExtraDataList;
 namespace BGSMod { namespace Attachment { class Mod; } }
 
 namespace Scaleform {
@@ -89,10 +89,6 @@ public:
 };
 class TESFurniture : public TESBoundObject {};
 
-class ExtraDataList {
-public:
-  unsigned int GetModRank() const;
-};
 
 class BGSInventoryItem {
 public:

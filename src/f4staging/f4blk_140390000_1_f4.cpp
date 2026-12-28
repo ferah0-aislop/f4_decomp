@@ -7,6 +7,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140391390
 namespace f4m_140391390 {
@@ -188,13 +189,6 @@ public:
     QueuedCellEntry* pTable;
 };
 
-class TESObjectCELL {
-public:
-    void* pUnknown00;
-    void* pUnknown08;
-    unsigned int uiUnknown10;
-    unsigned int uiFormID;
-};
 
 class ExteriorCellLoader {
 public:
@@ -208,7 +202,7 @@ public:
 bool ExteriorCellLoader::CellIsQueued(TESObjectCELL* apInterior) const {
     if (apInterior) {
         BSAutoReadLock kLock(&MapLock);
-        return QueuedCellMap.Find(apInterior->uiFormID) != nullptr;
+        return QueuedCellMap.Find(apInterior->iFormID) != nullptr;
     }
     return false;
 }
@@ -538,7 +532,6 @@ void ExteriorCellLoader::GetQueuedCell(short aiCellX, short aiCellY, NiPointer<C
 // @f4 0x140391db0
 namespace f4m_140391db0 {
 class ExteriorCellLoader;
-class TESObjectCELL;
 class TESWorldSpace;
 class QueuedFile;
 class TESFileArray;
@@ -552,8 +545,6 @@ enum MEM_CONTEXT : int {};
 class TESFileContainer { public: const TESFileArray *pArray; };
 // src: PC_PDB_2019 BaseFormComponent
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
-// src: PC_PDB_2019 TESObjectCELL
-class TESObjectCELL : public TESForm {};
 
 class TESWorldSpace
 {

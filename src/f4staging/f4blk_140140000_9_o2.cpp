@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
 
 // @f4 0x140149410
 #pragma push_macro("DAT_1458d35f8")
@@ -547,10 +548,6 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent {
-public:
-    void* sFullName;
-};
 
 class TESReactionForm : public BaseFormComponent {
 public:

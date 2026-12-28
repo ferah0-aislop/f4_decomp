@@ -3,15 +3,11 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BaseExtraList.h"
 
 // @f4 0x1400436a0
 namespace f4m_1400436a0 {
 struct BSExtraData;
-struct BaseExtraList {
-    BSExtraData* head;
-    BSExtraData* tail;
-    uint8_t* presence;
-};
 struct BSReadWriteLock {
     uint32_t writeThread;
     uint32_t lockState;
@@ -155,15 +151,7 @@ inline void UnlockWord(uint32_t& word) {
 #endif
 
 // ExtraDataList (2019 PC symbols): BSIntrusiveRefCounted at +0, BaseExtraList at +8, BSReadWriteLock at +0x20.
-class BaseExtraList {
-public:
-    bool HasExtra(uint8_t type) const;      // 0x140080710
-    bool RemoveExtra(uint8_t type);         // 0x1400804c0
 
-    void* head;
-    void* tail;
-    uint8_t* presence;
-};
 
 class ExtraDataList {
 public:

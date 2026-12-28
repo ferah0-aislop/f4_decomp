@@ -7,6 +7,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140371070
 namespace f4m_140371070 {
@@ -298,11 +299,6 @@ bool FUN_1403716a0(LockVal_1403716a0* lockVal, uint32_t* spinCount) {
 
 // @f4 0x140371740
 namespace f4m_140371740 {
-class TESObjectCELL
-{
-public:
-    void AttachCombinedObjectArt();
-};
 
 
 class TES

@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include "BSTArray.h"
 #include "BSSimpleList.h"
+#include "TESFullName.h"
 
 // @f4 0x14006e150
 namespace f4m_14006e150 {
@@ -482,12 +483,6 @@ public:
     uint64_t unk18;
 };
 
-class TESFullName
-{
-public:
-    virtual void Unk00();
-    uint64_t name;
-};
 
 class EffectSetting;
 

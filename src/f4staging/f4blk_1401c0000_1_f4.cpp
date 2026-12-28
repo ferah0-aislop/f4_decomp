@@ -10,6 +10,7 @@
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1401c12c0
 namespace f4m_1401c12c0 {
@@ -56,11 +57,6 @@ protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 class NiNode;
 class NiLight;

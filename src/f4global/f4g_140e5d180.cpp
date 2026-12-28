@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <math.h>
+#include "TESBoundObject.h"
 
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -19,7 +20,6 @@ public:
     NiPoint3 location;
     TESBoundObject *pObjectReference;
 };
-class TESBoundObject : public TESForm {};
 struct ActorState;
 struct ActorStateMethods {
     void (*stateQueries[36])();

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140ec7bc0
 namespace f4m_140ec7bc0 {
@@ -144,12 +145,6 @@ public:
     typename T::InstanceData* instanceData;
 };
 
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex() : index(0) {}
-    uint32_t index;
-};
 
 class HandleManager;
 
@@ -220,7 +215,7 @@ void PerkUtilities::CreateGrenadeTrajectory(const BGSObjectInstanceT<TESObjectWE
         DAT_145aa4388->parentCell->AddReference(ref, false);
         DAT_145ac7c1c = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(ref).handle;
         DAT_145ac7bb8 = arWeapon.object->GetProjectile(0, arWeapon.instanceData);
-        DAT_145ac7c38 = DAT_145aa4388->GetWeaponEquipIndex(arWeapon).index;
+        DAT_145ac7c38 = DAT_145aa4388->GetWeaponEquipIndex(arWeapon).uiIndex;
         ref->refHandle.DecRefCount();
     }
 }

@@ -5,6 +5,11 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BOUND_DATA.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1403a2be0
 namespace f4m_1403a2be0 {
@@ -129,9 +134,6 @@ struct TESFileContainer {
 };
 
 
-// src: PC_PDB_2019 TESObject
-class TESObject : public TESForm {
-};
 
 // src: PC_PDB_2019 NiNPShortPoint3
 struct NiNPShortPoint3 {
@@ -153,30 +155,8 @@ public:
 }
 }
 
-// src: PC_PDB_2019 BGSPreviewTransform (layout)
-class BGSPreviewTransform : public BaseFormComponent {
-public:
-    BGSTransform* pTransform;
-};
 
-// src: PC_PDB_2019 BGSSoundTagComponent
-class BGSSoundTagComponent : public BaseFormComponent {
-};
 
-// src: PC_PDB_2019 TESBoundObject (layout)
-class TESBoundObject : public TESObject {
-public:
-    // src: PC_PDB_2019 TESBoundObject::BOUND_DATA
-    struct BOUND_DATA {
-        NiNPShortPoint3 BoundMin;
-        NiNPShortPoint3 BoundMax;
-    };
-
-    BOUND_DATA BoundData;
-    BGSMod::Template::Items ObjectTemplate;
-    BGSPreviewTransform PreviewTransform;
-    BGSSoundTagComponent SoundTagComponent;
-};
 
 class QueuedFile;
 

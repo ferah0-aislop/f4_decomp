@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x140228490
 namespace f4m_140228490 {
@@ -52,14 +54,6 @@ struct SpecialRefData {
 
 template<class T, class U> struct BSTTuple;
 
-class BGSLocalizedString {
-public:
-    BSFixedStringCS StringData;
-};
-class TESFullName : public BaseFormComponent {
-public:
-    BGSLocalizedString strFullName;
-};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();

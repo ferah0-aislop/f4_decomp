@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e03700
 namespace f4m_140e03700 {
@@ -76,9 +77,6 @@ struct Actor : TESObjectREFR {
     unsigned int combatTargetHandle;      // 0x380 src: reasoned
 };
 
-struct BGSEquipIndex {
-    unsigned int index;
-};
 
 struct BGSAttackData {
     char pad00[0x20];

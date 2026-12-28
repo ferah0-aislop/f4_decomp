@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e2c3e0
 namespace f4m_140e2c3e0 {
@@ -18,10 +19,6 @@ struct MemoryContextScope {
     ~MemoryContextScope() { DAT_146a8c9c0 = previous; }
 };
 class BGSEquipSlot;
-class BGSEquipIndex {
-public:
-    unsigned uiIndex;
-};
 class TESObjectREFR {
 public:
     BGSEquipIndex GetEquipIndex(const BGSEquipSlot*) const;
@@ -153,7 +150,6 @@ class TESAmmo;
 class TESBoundObject : public TESForm {};
 class TBO_InstanceData { public: virtual ~TBO_InstanceData(); };
 
-class BGSEquipIndex { public: unsigned int uiIndex; };
 
 class TESObjectWEAP : public TESBoundObject {
 public:

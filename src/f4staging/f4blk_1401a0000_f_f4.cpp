@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BaseExtraList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1401afbd0
 namespace f4m_1401afbd0 {
@@ -110,7 +112,6 @@ class TESFileContainer {
     void* pFiles;
 };
 
-class TESBoundObject : public TESForm {};
 // TESForm::GetFormComponent, mutable overload.
 BaseFormComponent* FUN_140154b60(TESForm*, unsigned);
 
@@ -122,11 +123,6 @@ public:
 
 class TBO_InstanceData;
 class BSExtraData;
-class BaseExtraList {
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
-};
 class BSReadWriteLock {
     unsigned uiWriterThread;
     volatile unsigned uiLockCount;

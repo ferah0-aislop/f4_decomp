@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140d6f440
 namespace f4m_140d6f440 {
@@ -79,14 +80,6 @@ struct BSAutoLockDefaultPolicy<BSReadWriteLock> {
     static void Unlock(BSReadWriteLock& lock) { lock.UnlockWrite(); }
 };
 
-class BaseExtraList {
-public:
-    bool RemoveExtra(unsigned char type);
-
-    class BSExtraData* head; // src: reasoned name based on the list.
-    class BSExtraData** tail;
-    unsigned char* presence;
-};
 
 class ExtraDataList {
 public:

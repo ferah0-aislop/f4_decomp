@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x1403c7be0
 namespace f4m_1403c7be0 {
@@ -257,10 +258,6 @@ public:
     BSSimpleList<RefHandle>* GetAttachRefChildren() const;
 };
 
-struct LOADED_REF_DATA {
-    char pad00[0x20];
-    unsigned short ucFlags;          // 0x20
-};
 
 
 class TESForm {
@@ -522,7 +519,7 @@ int QueueRef(RefHandle aHandle, const RunAnimationsParams& arParams)
             if (iDelay > iMaxAnimatedRefDelayFrames.uValue.i || iDelay < iMinAnimatedRefDelayFrames.uValue.i)
                 iDelay = iDelay > iMaxAnimatedRefDelayFrames.uValue.i ? iMaxAnimatedRefDelayFrames.uValue.i : iMinAnimatedRefDelayFrames.uValue.i;
         }
-        bool bAnimated = spref->pLoadedData ? ((spref->pLoadedData->ucFlags >> 7) & 1) != 0 : false;
+        bool bAnimated = spref->pLoadedData ? ((spref->pLoadedData->usFlags >> 7) & 1) != 0 : false;
         if (bAnimated || FUN_1403de740(*spref, *pFadeNode)) {
             NiAVObject* p3D = spref->Get3D();
             if (iDelay > iMaxAnimatedRefPhysicsDelayFrames.uValue.i && p3D) {

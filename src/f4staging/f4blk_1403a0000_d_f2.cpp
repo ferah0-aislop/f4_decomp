@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403a0000_d_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESFullName.h"
 
 
 // @f4 0x1403ad0e0
@@ -96,12 +97,6 @@ public:
     uint64_t unk08[3];
 };
 
-class TESFullName
-{
-public:
-    virtual void Unk00();
-    uint64_t name;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {

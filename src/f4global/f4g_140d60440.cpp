@@ -4,6 +4,7 @@
 #include "NiAVObject.h"
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
+#include "BGSEquipIndex.h"
 // src: PC_PDB_2019 bsmain/bspointerhandle.h: the handle constructors and the handle smart pointer.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21,5> > : public BSUntypedPointerHandle<21,5>
 {
@@ -195,7 +196,6 @@ bool FUN_140d79eb0(Obj, float, Obj);  // DoDamage@Actor
 void FUN_140e45f40(Obj, float);  // SetDeathForce@AIProcess
 void FUN_140e45fb0(Obj, const NiPoint3&);  // SetDeathForceDirection@AIProcess
 bool FUN_140d787c0(Obj);  // GetRagdollInstant@Actor
-class BGSEquipIndex;
 void FUN_140e03700(Obj, BGSEquipIndex, bool);  // DoMeleeAttack@Actor
 void FUN_140e83a60(Obj, Obj, const NiPoint3&, float);  // DoKnockExplosion@AIProcess
 bool FUN_140d89dd0(Obj, bool);  // CanKnockDown@Actor
@@ -220,7 +220,6 @@ void FUN_1404f3d70(Obj, char, float);  // SetAngleBase@Script
 void FUN_1404f3ec0(Obj, float);  // SetRigidBodyMassBase@Script
 void FUN_1404f3f10(Obj, float);  // DamageObjectBase@Script
 Obj FUN_14008a430(Obj);  // GetInstanceData@ExtraDataList
-class BGSEquipIndex { public: U32 value; };
 void FUN_14034d490(const WeaponInstance&, Obj, BGSEquipIndex, Obj, Obj);  // Fire@TESObjectWEAP
 void FUN_140d720c0(Obj, float);  // SetHeading@Actor
 void FUN_140d77fd0(Obj);  // ForceUpdateCCPitchAndRollUsingNavmesh@Actor

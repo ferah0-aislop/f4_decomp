@@ -4,6 +4,7 @@
 #include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "ExtraDataList.h"
 extern const char DAT_142c49db8[], DAT_142c496c8[];
 class PlayerCharacter : public Actor {
 public:
@@ -11,11 +12,6 @@ public:
 };
 extern PlayerCharacter *DAT_145aa4388;
 struct ExtraFollower;
-class ExtraDataList {
-public:
-  char extraData[32];
-  BSReadWriteLock lock;
-};
 #include "BSPointerHandle.h"
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct Follower {
@@ -207,7 +203,7 @@ st_Game_GetPlayerFollowers(BSScript::IVirtualMachine *apVM, unsigned auiStackID,
                            void *) throw() {
   BSScript::ArrayWrapper<Actor *> result(*apVM);
   ActorArray temparray;
-  ReadLock lock(DAT_145aa4388->GetExtraList()->lock);
+  ReadLock lock(DAT_145aa4388->GetExtraList()->ExtraRWLock);
   ExtraFollower *followers = FUN_1400891b0(DAT_145aa4388->GetExtraList());
   if (followers) {
     ExtraFollower::Iterator it(followers->beginPtr());

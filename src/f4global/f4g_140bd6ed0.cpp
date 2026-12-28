@@ -15,6 +15,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 class BGSBodyPart;
 class BGSKeyword;
@@ -92,10 +93,6 @@ public:
     }
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 extern BGSEquipIndex DAT_1458e2998;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

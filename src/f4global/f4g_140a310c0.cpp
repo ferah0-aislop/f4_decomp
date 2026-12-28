@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "Setting.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "ExtraDataList.h"
 
 namespace BSContainer
 {
@@ -69,11 +70,6 @@ class TESBoundObject : public TESForm
 
 class TESObjectREFR;
 
-class ExtraDataList
-{
-public:
-    float GetObjectHealth();
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent
 {

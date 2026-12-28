@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "ExtraDataList.h"
 
 // @f4 0x140b0d000
 namespace f4m_140b0d000 {
@@ -493,10 +494,6 @@ uint32_t CaptureContext::operator()(const uint32_t& iter, bool& abRemove) const
 
 // @f4 0x140b0dff0
 namespace f4m_140b0dff0 {
-class ExtraDataList {
-public:
-  bool CompareListForUI(const ExtraDataList &) const;
-};
 class TESBoundObject;
 struct Stack {
   ExtraDataList *GetExtra() const { return extra; }

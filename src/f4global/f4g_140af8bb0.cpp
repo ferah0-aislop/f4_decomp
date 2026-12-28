@@ -18,6 +18,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "TESObjectCELL.h"
 
 
 // The engine's handle wrapper: its copy constructor is user-written, so a handle passed by value goes through a copy.
@@ -41,7 +42,6 @@ struct LOADED_REF_DATA;
 namespace BGSInventoryListEvent {
     struct Event;
 }
-class TESObjectCELL;
 class TESWorldSpace;
 class TESObjectREFR;
 class Actor;
@@ -340,11 +340,6 @@ public:
     NiPoint3 unk8b8;
 };
 
-class TESObjectCELL
-{
-public:
-    BGSLocation* GetLocation();
-};
 
 struct WORLD_MAP_DATA
 {

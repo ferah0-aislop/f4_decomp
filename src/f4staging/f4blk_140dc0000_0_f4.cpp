@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dc0050
 namespace f4m_140dc0050 {
@@ -446,10 +447,6 @@ template <class T> class BGSObjectInstanceT {
 public:
   T *pObject;
   BSTSmartPointer<TBO_InstanceData> spInstanceData;
-};
-class BGSEquipIndex {
-public:
-  unsigned int uiIndex;
 };
 enum BIPED_OBJECT {};
 enum ENUM_FORM_ID {};

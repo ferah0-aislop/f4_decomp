@@ -5,27 +5,15 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140c6cd10
 #pragma push_macro("GetFormByNumericID")
 namespace f4m_140c6cd10 {
 class Actor;
 class EffectItem;
-class BGSLocalizedString {
-public:
-  BSFixedString text;
-  const char *QString() const;
-};
-class TESFullName : public BaseFormComponent {
-public:
-  virtual unsigned GetFullNameLength() const;
-  virtual const char *GetFullName() const;
-  BGSLocalizedString strFullName;
-};
-class TESBoundObject : public TESForm {
-public:
-  char boundsAndModel[0x48];
-};
 class MagicItem : public TESBoundObject, public TESFullName {
 public:
   EffectItem *GetUsageMonitorEffect();

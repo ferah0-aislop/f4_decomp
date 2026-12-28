@@ -13,6 +13,7 @@
 #include "MagicTarget.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e00030
 namespace f4m_140e00030 {
@@ -605,10 +606,6 @@ struct EquippedWeapon
     WeaponData* weapon;
 };
 
-struct BGSEquipIndex
-{
-    int index;
-};
 
 struct Actor
 {
@@ -629,7 +626,7 @@ int Actor::FUN_140e007c0(BGSEquipIndex aEquipIndex) const
     weapon.unk18 = 0xffffffff;
     weapon.weapon = 0;
     int state;
-    if (process != 0 && FUN_140713bf0(process, aEquipIndex.index, weapon))
+    if (process != 0 && FUN_140713bf0(process, aEquipIndex.uiIndex, weapon))
     {
         WeaponData* w = weapon.weapon;
         state = w->attackState;
@@ -809,10 +806,7 @@ namespace PerkValueEvents {
 }
 
 // src: PC_PDB_2019 0x140e00a20
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
+
 
 // src: PC_PDB_2019 0x140e007c0
 enum ATTACK_STATE_ENUM {
@@ -924,11 +918,6 @@ bool Actor::IsAttacking(BGSEquipIndex aEquipIndex) const
 
 // @f4 0x140e00ae0
 namespace f4m_140e00ae0 {
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM : uint32_t
 {
@@ -984,11 +973,6 @@ bool Actor::IsMidAttack(BGSEquipIndex slot) const
 
 // @f4 0x140e00b50
 namespace f4m_140e00b50 {
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 enum ATTACK_STATE_ENUM : uint32_t { kBash = 6, kRangedAttackEnter = 15 };
 namespace BSContainer
@@ -1133,11 +1117,6 @@ bool FUN_140e00c50(const Object* obj)
 
 // @f4 0x140e00c70
 namespace f4m_140e00c70 {
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 enum ATTACK_STATE_ENUM : uint32_t
 {
@@ -1193,11 +1172,6 @@ enum ATTACK_STATE_ENUM
     kAttackState16 = 16
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t index;
-};
 
 struct AttackStatePredicate
 {
@@ -1215,7 +1189,7 @@ extern int FUN_140e0b050(const Actor* actor, const void* functor);
 
 bool Actor::IsMidRangedAttack(BGSEquipIndex equipIndex) const
 {
-    if (equipIndex.index != 0xFFFFFFFF) {
+    if (equipIndex.uiIndex != 0xFFFFFFFF) {
         ATTACK_STATE_ENUM state = GetAttackState(equipIndex);
         bool midRanged = false;
         if (state >= kAttackState8 && state <= kAttackState12) {
@@ -1296,10 +1270,6 @@ enum ATTACK_STATE_ENUM {
     kAttackState_Fire = 15
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int index;
-};
 
 extern "C" BGSEquipIndex DAT_1436e000c;
 
@@ -1379,7 +1349,7 @@ public:
     }
 
     bool IsStartingAttack(BGSEquipIndex index) const {
-        if (index.index != (unsigned int)-1)
+        if (index.uiIndex != (unsigned int)-1)
             return CheckState(GetAttackState(index));
         bool found;
         memset(&found, 0, sizeof(found));
@@ -1451,12 +1421,6 @@ uint8_t Target::FUN_140e00e60()
 
 // @f4 0x140e00ee0
 namespace f4m_140e00ee0 {
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 extern const BGSEquipIndex DAT_1436e000c;   // the default (right hand) equip index
 
@@ -1513,11 +1477,6 @@ inline const T& FieldAt(const void* object, size_t offset)
     return *reinterpret_cast<const T*>(static_cast<const char*>(object) + offset);
 }
 
-class BGSEquipIndex
-{
-public:
-    uint32_t index;
-};
 
 enum ATTACK_STATE_ENUM { kNoAttack = 0, kAttackState13 = 13, kAttackState17 = 17 };
 
@@ -1549,11 +1508,6 @@ bool Actor::CanRangedAttack(BGSEquipIndex slot) const
 
 // @f4 0x140e00fb0
 namespace f4m_140e00fb0 {
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;                   // +0x00
-};
 
 class Actor
 {

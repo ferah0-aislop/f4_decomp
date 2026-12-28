@@ -16,6 +16,7 @@
 #include "BSSpinLock.h"
 #include "AITimer.h"
 #include "MemoryManager.h"
+#include "TESObjectCELL.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager
 inline void operator delete(void* apPtr)
@@ -27,7 +28,6 @@ class HandleManager;
 class Actor;
 class PlayerCharacter;
 class TESBoundObject;
-class TESObjectCELL;
 class TESWorldSpace;
 class TESContainer;
 class TESObjectSTAT;
@@ -358,13 +358,6 @@ class PlayerCharacter : public Actor
 {
 };
 
-// src: PDB 1.10.155 (cell flags at their offset)
-class TESObjectCELL : public TESForm
-{
-public:
-    uint64_t unk020, unk028, unk030, unk038;
-    unsigned short sCellFlags;   // 0x40
-};
 
 // src: PDB 1.10.155 (class, the methods with their parameters)
 class PackageLocation

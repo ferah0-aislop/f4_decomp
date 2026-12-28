@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140d8e180
 namespace f4m_140d8e180 {
@@ -302,10 +303,6 @@ float Actor::AdjustItemWeight(TESBoundObject& arObject, const BGSInventoryItem::
 
 // @f4 0x140d8ea40
 namespace f4m_140d8ea40 {
-// Which hand or slot an item is equipped in.  src: modding community (Buffout 4 PDB)
-struct BGSEquipIndex {
-    uint32_t index;
-};
 
 class TESAmmo;
 class BGSAimModel;
@@ -346,12 +343,6 @@ namespace f4m_140d8ea70 {
 // The percentage reported when no loaded weapon is equipped there.
 extern const float DAT_142c48d60;
 
-// src: PC_PDB_2019
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019
 class TESObjectWEAP
@@ -434,10 +425,6 @@ float Actor::GetAmmoClipPercentage(BGSEquipIndex aEquipIndex) const
 
 // @f4 0x140d8eb40
 namespace f4m_140d8eb40 {
-// Which hand or slot an item is equipped in.  src: modding community (Buffout 4 PDB)
-struct BGSEquipIndex {
-    uint32_t index;
-};
 
 class TESAmmo;
 class BGSAimModel;

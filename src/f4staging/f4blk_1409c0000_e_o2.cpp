@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1409ce320
 namespace f4m_1409ce320 {
@@ -121,10 +122,6 @@ struct RemoveItemData {
 class BSReadWriteLock {
 public:
   unsigned state[2];
-};
-class BaseExtraList {
-public:
-  void *entries[3];
 };
 extern void FUN_141b109b0(BSReadWriteLock *self) throw();
 extern void FUN_141b10c00(BSReadWriteLock *self) throw();

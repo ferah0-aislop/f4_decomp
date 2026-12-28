@@ -10,6 +10,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1401ab1c0
 namespace f4m_1401ab1c0 {
@@ -396,9 +398,6 @@ public:
     uint8_t formType;
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 
 class BGSInventoryItem
@@ -501,12 +500,6 @@ public:
     uint32_t uiLock;            // 04
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex; 4 bytes)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;           // 00
-};
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)

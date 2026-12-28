@@ -4,6 +4,7 @@
 #include <cstdint>
 #include "TESForm.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x1401aa030
 namespace f4m_1401aa030 {
@@ -57,9 +58,6 @@ uint32_t fn_1401aa030(Arg1* a1, Arg2* a2) {
 
 // @f4 0x1401aa0b0
 namespace f4m_1401aa0b0 {
-class TESBoundObject : public TESForm
-{
-};
 
 class BGSEquipSlot;
 class TBO_InstanceData;

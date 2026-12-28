@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1401ae0a0
 namespace f4m_1401ae0a0 {
@@ -16,11 +17,6 @@ extern const unsigned char DAT_142c5ccd8[];  // BGSInventoryItem::HasExtraDataFu
 extern const unsigned char DAT_142c5cd28[];  // ModTimeLeftFunctor vtable
 extern unsigned DAT_1438cce04;                // BSUntypedPointerHandle<21,5>::hNull
 
-struct TESBoundObject
-{
-    unsigned char pad[0x1A];
-    unsigned char cFormType;  // src: PDB 1.10.155
-};
 
 struct BGSInventoryItem
 {

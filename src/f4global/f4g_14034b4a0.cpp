@@ -4,6 +4,8 @@
 #include "IKeywordFormBase.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 struct FORM {
   unsigned int form;
@@ -84,17 +86,6 @@ enum STAGGER_MAGNITUDE {};
 enum WEAPONHITBEHAVIOR {};
 enum WEAPON_RUMBLE_PATTERN {};
 
-// Only the size matters here: bound data, template, preview transform and
-// sound tag component are not touched.
-class TESBoundObject : public TESForm {
-public:
-  char objectData[0x48];
-};
-class TESFullName : public BaseFormComponent {
-public:
-  BSFixedString strFullName; // a localized string: one pooled-string pointer
-  static void LoadFullNameChunk(TESFullName *apFullName, TESFile *apFile);
-};
 class BGSModelMaterialSwap;
 class TESModel : public BaseFormComponent {
 public:

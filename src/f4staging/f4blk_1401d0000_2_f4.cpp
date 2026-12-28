@@ -4,10 +4,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "TESObjectCELL.h"
 
 // @f4 0x1401d2f40
 namespace f4m_1401d2f40 {
-class TESObjectCELL { char cellData[0x44]; public: unsigned char cCellState; };
 extern void FUN_1400244d0(BSSpinLock *self, char const * __formal);
 extern unsigned int FUN_141b10d80(BSTArrayBase *self, void * arFunctor, unsigned int auiAllocSize, unsigned int auiElemSize);
 extern bool FUN_1401d4370(void * arArray, class TESObjectCELL * const & arValue);

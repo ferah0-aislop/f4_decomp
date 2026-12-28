@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BGSLocalizedString.h"
 
 // @f4 0x140621210
 namespace f4m_140621210 {
@@ -1397,11 +1398,6 @@ extern "C" unsigned char DAT_1459db510[];
 void __fastcall FUN_141b109b0(void* lock);
 void __fastcall FUN_141b10c00(void* lock);
 
-// BGSLocalizedString construction and fixed-string destruction.
-struct BGSLocalizedString
-{
-    const void* StringData;
-};
 BGSLocalizedString* __fastcall FUN_1401b2d50(BGSLocalizedString* dst, const char* src);
 void __fastcall FUN_141b427e0(const void* str);
 
@@ -1443,7 +1439,7 @@ void __fastcall FUN_140621ff0(void* thisPtr, const char* apPrompt)
             FUN_14062cb10(DAT_143717aa0);
         }
 
-        FUN_141b427e0(&value.StringData);
+        FUN_141b427e0(&value.data);
     }
     else
     {

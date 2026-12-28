@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
 
 // @f4 0x1400521e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -49,15 +50,6 @@ struct INSTANCE_FILTER
     uint8_t unknown008[0x20];          // 08
 };
 
-// src: PDB 1.10.155 (base, virtual slots 7 and 8, member; the size, 0x10)
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-
-    uint8_t unknown008[0x8];  // 08
-};
 
 class lambda_00bed3d4bc4d503c5df92f8c14dfc872;
 

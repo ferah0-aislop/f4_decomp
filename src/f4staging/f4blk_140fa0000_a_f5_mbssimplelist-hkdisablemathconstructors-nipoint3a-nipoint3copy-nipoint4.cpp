@@ -18,6 +18,10 @@
 #include <DirectXMath.h>
 #include <intrin.h>
 #include <new>
+#include "BOUND_DATA.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESFullName.h"
 
 // @f4 0x140faa9c0
 #pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
@@ -530,10 +534,6 @@ class __declspec(novtable) BaseFormComponent
 class TESObject : public TESForm
 {
 };
-struct BOUND_DATA
-{
-    short min[3], max[3];
-};
 namespace BGSMod
 {
 namespace Template
@@ -545,14 +545,6 @@ class Items : public BaseFormComponent
 };
 } // namespace Template
 } // namespace BGSMod
-class BGSPreviewTransform : public BaseFormComponent
-{
-  public:
-    void *transform;
-};
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 class TESBoundObject : public TESObject
 {
   public:
@@ -563,11 +555,6 @@ class TESBoundObject : public TESObject
 };
 class TESObjectWEAP : public TESBoundObject
 {
-};
-class TESFullName : public BaseFormComponent
-{
-  public:
-    const char *fullName;
 };
 class TESModel : public BaseFormComponent
 {

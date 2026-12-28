@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140f42fe0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -105,10 +106,6 @@ public:
   TESActionData(ACTIONPRIORITY priority, TESObjectREFR *actor, BGSAction *action,
                 TESObjectREFR *target, Data data)
       : BGSActionData(priority, actor, action, target, data) {}
-};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
 };
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:

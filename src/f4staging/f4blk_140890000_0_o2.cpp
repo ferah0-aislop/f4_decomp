@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1408902a0
 namespace f4m_1408902a0 {
@@ -133,11 +134,6 @@ template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
-// An equip slot index.  src: PC_PDB_2019 BGSEquipIndex
-class BGSEquipIndex {
-public:
-    uint32_t uiIndex;
-};
 
 // A timer on the combat AI clock.  src: PC_PDB_2019 AITimer
 class AITimer {
@@ -208,10 +204,6 @@ void CombatBehaviorContextGun::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x1408905c0
 namespace f4m_1408905c0 {
 class TESObjectCELL;
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 
 class HandleManager;
 
@@ -672,11 +664,6 @@ class CombatBehaviorTreeNode;
 class HandleManager;
 template <int A, int B> class BSUntypedPointerHandle;
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 template <class T, class H>
 class BSPointerHandle

@@ -16,6 +16,7 @@
 #include "ActorState.h"
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 namespace BGSInventoryListEvent {
     struct Event;
@@ -81,11 +82,6 @@ public:
     bool GetChange(TESForm* apForm, BGSChangeFlags aFlags);
 };
 
-class ExtraDataList {
-public:
-    const BGSLoadGameSubBuffer& GetSavedHavokData() const;
-    void SetSavedHavokData(const BGSLoadGameSubBuffer& arBuffer);
-};
 
 // src: PC_PDB_2019 class BSExtraData (24 bytes, vftable pointer)
 class BSExtraData {

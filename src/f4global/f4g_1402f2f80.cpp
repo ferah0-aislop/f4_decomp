@@ -8,16 +8,12 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <new>
+#include "TESFullName.h"
 
 class NiNode : public NiObject
 {
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString strFullName;
-};
 
 class TESDescription : public BaseFormComponent
 {

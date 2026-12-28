@@ -6,6 +6,9 @@
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14034d040
 namespace f4m_14034d040 {
@@ -904,9 +907,6 @@ public:
     IO_TASK_PRIORITY ePriority;
 };
 
-class TESObject : public TESForm
-{
-};
 
 class TES
 {
@@ -914,25 +914,7 @@ public:
     static ENUM_LOD_MULT GetLODMult(TESObject* apObject);
 };
 
-class TESBoundObject : public TESObject
-{
-public:
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-};
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class TESModel : public BaseFormComponent
 {

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "ExtraDataList.h"
 typedef uint64_t vfunc_t(...);
 
 class BGSLoadedReferenceCollection;
@@ -9,7 +10,6 @@ class BGSPrimitive;
 class BGSTerrainManager;
 class BSMultiBoundNode;
 class BSTreeNode;
-class ExtraDataList;
 class NiNode;
 class NiPoint3;
 class TESObjectCELL;
@@ -33,11 +33,6 @@ public:
 class BSTreeNode {
 public:
     ::BSMultiBoundNode * GetMultiBoundNode();
-};
-class ExtraDataList {
-public:
-    ::BGSPrimitive * GetPrimitive() const;
-    ::TESWorldSpace * GetInteriorLODWorldSpace() const;
 };
 class TESObjectREFR {
 public:

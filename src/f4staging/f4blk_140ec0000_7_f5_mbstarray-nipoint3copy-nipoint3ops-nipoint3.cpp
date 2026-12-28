@@ -16,6 +16,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140ec7e60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -31,10 +32,6 @@ namespace f4m_140ec7e60 {
 extern const NiPoint3 DAT_1438487a0;
 extern const __m128 DAT_142c5af30, DAT_142c5aed0;
 
-class BGSEquipIndex {
-public:
-    unsigned index;
-};
 class NiNode : public NiRefObject {
 public:
     char pad[0x70 - 0x10];

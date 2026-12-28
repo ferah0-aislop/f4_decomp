@@ -12,6 +12,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140f58640
 namespace f4m_140f58640 {
@@ -530,7 +531,6 @@ public:
     struct InstanceData : TBO_InstanceData {};
     COMBAT_WEAPON_TYPE GetCombatWeaponType(const InstanceData *) const throw(); // Q14: nonthrowing call during reference cleanup.
 };
-class BGSEquipIndex { public: unsigned index; BGSEquipIndex(); };
 class Actor : public TESForm, public BSHandleRefObject {
 public:
     char referenceState[0xd0 - 0x30];

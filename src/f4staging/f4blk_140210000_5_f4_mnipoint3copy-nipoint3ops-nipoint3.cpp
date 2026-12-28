@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x140215050
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -18,7 +19,6 @@ namespace f4m_140215050 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class TESBoundObject;
 class TESObjectCELL;
 class TESWorldSpace;
 class TESObjectREFR;
@@ -110,11 +110,6 @@ struct NEW_REFR_DATA {
     bool bUnk6D;                    // 0x6d
 };
 
-// src: PC_PDB_2019 (class and member names).
-class TESBoundObject {
-public:
-    float GetBoundXYSize() const;
-};
 
 // src: PC_PDB_2019 (class and member names).
 class TESDataHandler {

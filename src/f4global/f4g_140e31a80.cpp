@@ -1,5 +1,6 @@
 #include "Actor.h"
 #include "BSScrapArray.h"
+#include "TESBoundObject.h"
 class Actor;
 class BGSInventoryItem;
 class BSReadWriteLock;
@@ -24,7 +25,6 @@ struct ReferenceQueries {
     return **reinterpret_cast<const ReferenceQueries *const *>(ref);
   }
 };
-class TESBoundObject : public TESForm {};
 class BGSInventoryItem {
 public:
   TESBoundObject *pObject;

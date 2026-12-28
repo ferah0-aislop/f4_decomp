@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <stdlib.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140f6c060
 namespace f4m_140f6c060 {
@@ -954,9 +955,6 @@ const char* FUN_141b41fe0(void* aPayload);               // BSFixedString::QStri
 __declspec(dllimport) int atoi(const char* aString);     // msvcr110.dll!atoi
 }
 
-struct BGSEquipIndex {
-    unsigned int uiIndex;
-};
 
 struct TBO_InstanceData;
 

@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140fa2030
 namespace f4m_140fa2030 {
@@ -69,11 +70,6 @@ public:
     void* pPoison;          // 0x78
 };
 
-class TESBoundObject {
-public:
-    char pad0[0x1a];        // 0x00
-    unsigned char formType; // 0x1a
-};
 
 class AlchemyItem;
 class MissileProjectile;
@@ -145,7 +141,7 @@ ArrowProjectile::ArrowProjectile(const ProjectileLaunchData& arLaunchData)
         void* ammo = arLaunchData.pFromAmmo;
         if (ammo && ammo == DAT_1458e32c8) {
             TESBoundObject* obj = FUN_140fd3680(this, arLaunchData);
-            pPoison = (obj && obj->formType == 0x30) ? (AlchemyItem*)obj : nullptr;
+            pPoison = (obj && obj->cFormType == 0x30) ? (AlchemyItem*)obj : nullptr;
         } else {
             pPoison = (AlchemyItem*)arLaunchData.pPoison;
         }

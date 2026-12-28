@@ -15,6 +15,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "ExtraDataList.h"
 
 // @f4 0x141264300
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -41,10 +42,6 @@ class UIMessageQueue;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 
-class ExtraDataList {
-public:
-  volatile long uiRefCount;
-};
 extern void FUN_140080790(ExtraDataList *);
 extern bool FUN_14008b240(const ExtraDataList *);
 extern void *FUN_1400436a0(const ExtraDataList *, unsigned char);
@@ -54,7 +51,7 @@ public:
   BSTSmartPointer() : pPtr(0) {}
   BSTSmartPointer(const BSTSmartPointer &arOther) : pPtr(arOther.pPtr) {
     if (pPtr)
-      _InterlockedIncrement(&pPtr->uiRefCount);
+      _InterlockedIncrement(reinterpret_cast<volatile long*>(&pPtr->uiRefCount));
   }
   ~BSTSmartPointer() { Release(pPtr); }
   // __forceinline: the listing has this assignment expanded in place; with plain inline this compiler keeps a call
@@ -63,7 +60,7 @@ public:
     T *pnew = arOther.pPtr;
     if (pPtr != pnew) {
       if (pnew)
-        _InterlockedIncrement(&pnew->uiRefCount);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&pnew->uiRefCount));
       T *pold = pPtr;
       pPtr = pnew;
       Release(pold);
@@ -72,7 +69,7 @@ public:
   }
   T *operator->() const { return pPtr; }
   static void Release(T *apObject) {
-    if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0) {
+    if (apObject && _InterlockedDecrement(reinterpret_cast<volatile long*>(&apObject->uiRefCount)) == 0) {
       FUN_140080790(apObject);
       MemoryManager::Instance().Deallocate(apObject, false);
     }

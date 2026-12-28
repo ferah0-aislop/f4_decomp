@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESFullName.h"
 
 // @f4 0x1403cc5c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -492,15 +493,6 @@ struct LOADED_CELL_DATA
     unsigned char unknown1c0[0x58];
 };
 
-// src: PDB 1.10.155 (base, the size, 0x10)
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual ~TESFullName();
-
-private:
-    unsigned char unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases, members sCellFlags, pWorldSpace and pLoadedData; the size, 0xf0)
 class TESObjectCELL : public TESForm, public TESFullName

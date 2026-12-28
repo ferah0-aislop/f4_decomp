@@ -14,6 +14,7 @@
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "BGSEquipIndex.h"
 class NiAVObject;
 class NiNode;
 class TESForm;
@@ -132,11 +133,6 @@ public:
     static NiAVObject* GetObjectByName(NiAVObject* apRoot, const BSFixedString& arName, bool abTestScenegraph, bool abNoFade);
 };
 extern BSFixedString ConnectPointParentsExtraNameC;   // 0x146542bc0
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;   // 0x0
-};
 class TBO_InstanceData
 {
 public:

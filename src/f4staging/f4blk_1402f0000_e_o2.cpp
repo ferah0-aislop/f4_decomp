@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include <string.h>
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x1402fe850
 namespace f4m_1402fe850 {
@@ -334,18 +335,6 @@ namespace f4m_1402fead0 {
 struct ModelCache;
 struct ModelCacheOwner;
 
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    uint64_t reserved20[9];
-};
 
 class TESModel
 {
@@ -378,7 +367,7 @@ struct ModelVisitor
 uint32_t ModelVisitor::FUN_1402fead0(TESBoundObject* object)
 {
     TESModel* model;
-    if (object->formType == 0x24)
+    if (object->cFormType == 0x24)
     {
         model = &static_cast<ModelledObject*>(object)->model;
     }

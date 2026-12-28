@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140d904b0
 namespace f4m_140d904b0 {
@@ -158,14 +159,6 @@ public:
 	volatile uint32_t uiRefCount;
 };
 
-// src: PC_PDB_2019 (class BaseExtraList, 0x18 bytes)
-class BaseExtraList
-{
-public:
-	BSExtraData* pHead;
-	BSExtraData** ppTail;
-	uint8_t* pPresence;
-};
 
 // src: PC_PDB_2019 (class ExtraDataList, 0x28 bytes: ExtraData at 8, ExtraRWLock at 0x20)
 class ExtraDataList : public BSIntrusiveRefCounted

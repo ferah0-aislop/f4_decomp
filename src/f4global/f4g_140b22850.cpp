@@ -5,11 +5,11 @@
 #include "BSTArray_inst.h"
 #include "BSReadWriteLock.h"
 #include <string.h>
+#include "TESBoundObject.h"
 namespace Scaleform { namespace GFx { class Movie; class Value; } }
 using Scaleform::GFx::Movie;
 using Scaleform::GFx::Value;
 class TESContainer;
-class TESBoundObject : public TESForm {};
 struct BGSInventoryItem;
 class FavoritesManager;
 extern FavoritesManager* DAT_145a5fc90;

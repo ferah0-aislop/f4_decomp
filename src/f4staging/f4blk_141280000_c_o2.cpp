@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 
 // @f4 0x14128c6e0
@@ -66,10 +67,6 @@ class BSString {
 };
 
 
-class TESBoundObject {
- public:
-  virtual ~TESBoundObject();
-};
 
 struct TESDescription {
   void Get(BSString* apOut, TESForm* apParent);

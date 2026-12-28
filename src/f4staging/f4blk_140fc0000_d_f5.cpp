@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fcd350
 namespace f4m_140fcd350 {
@@ -311,11 +312,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;   // name is a guess
-};
 
 class Projectile;
 

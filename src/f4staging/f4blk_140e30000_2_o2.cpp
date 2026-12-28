@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e32010
 namespace f4m_140e32010 {
@@ -458,11 +459,10 @@ namespace f4m_140e32840 {
 class BGSEquipSlot;
 class EquippedItemData;
 struct BGSObjectInstance { void* pObject; void* spInstanceData; };
-struct BGSEquipIndex { unsigned int iIndex; };
 class EquippedItem
 {
 public:
-    bool operator>(const EquippedItem& arOther) const { return EquipIndex.iIndex > arOther.EquipIndex.iIndex; }
+    bool operator>(const EquippedItem& arOther) const { return EquipIndex.uiIndex > arOther.EquipIndex.uiIndex; }
     BGSObjectInstance Item;
     const BGSEquipSlot* pEquipSlot;
     BGSEquipIndex EquipIndex;
@@ -570,14 +570,13 @@ class BGSInstanceData;
 class BGSEquipSlot;
 class EquippedItemData;
 struct BGSObjectInstance { TESBoundObject* object; BGSInstanceData* instanceData; };
-class BGSEquipIndex { public: unsigned index; };
 class EquippedItem {
 public:
     BGSObjectInstance Item;
     const BGSEquipSlot* pEquipSlot;
     BGSEquipIndex EquipIndex;
     NiPointer<EquippedItemData> spData;
-    bool operator>(const EquippedItem& other) const { return EquipIndex.index > other.EquipIndex.index; }
+    bool operator>(const EquippedItem& other) const { return EquipIndex.uiIndex > other.EquipIndex.uiIndex; }
 };
 typedef EquippedItem SearchKey;
 typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;

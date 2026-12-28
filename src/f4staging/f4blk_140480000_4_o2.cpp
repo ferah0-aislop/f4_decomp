@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x140484360
 namespace f4m_140484360 {
@@ -84,10 +85,6 @@ public:
     uint64_t flags : 32;
 };
 
-struct LOADED_REF_DATA {
-    char pad[0x20];
-    uint16_t flags;
-};
 
 class NiExtraData {
 public:
@@ -262,7 +259,7 @@ void RemoveAttachedRefController(TESObjectREFR& arRef) throw()
     node->RemoveController(controller);
     node->m_kLocal = node->m_kWorld;
     if (arRef.pLoadedData)
-        arRef.pLoadedData->flags &= 0xdfff;
+        arRef.pLoadedData->usFlags &= 0xdfff;
     NiExtraData* extra = node->GetExtraData(DAT_145fff0f8);
     if (extra)
         extra->flags &= 0xfffffeff;

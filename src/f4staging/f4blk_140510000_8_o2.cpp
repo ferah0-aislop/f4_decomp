@@ -13,6 +13,8 @@
 #include <type_traits>
 #include <stdlib.h>
 #include <string.h>
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x140518080
 namespace f4m_140518080 {
@@ -25,15 +27,7 @@ bool FUN_140518080()
 
 // @f4 0x140518090
 namespace f4m_140518090 {
-class BGSLocalizedString {
-    const char* pData;
-};
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:

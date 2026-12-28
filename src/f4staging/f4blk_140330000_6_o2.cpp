@@ -9,6 +9,8 @@
 #include <xmmintrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
 
 // @f4 0x140336050
 namespace f4m_140336050 {
@@ -26,9 +28,7 @@ struct BGSMod__Template__Items;
 struct BGSModelMaterialSwap;
 struct BGSPerk;
 struct BGSPickupPutdownSounds;
-struct BGSPreviewTransform;
 struct BGSSoundDescriptorForm;
-struct BGSSoundTagComponent;
 struct BGSTransform;
 struct BSResource__ID;
 struct BSStringPool__Entry;
@@ -146,15 +146,8 @@ struct BGSPickupPutdownSounds {
 static_assert(sizeof(BGSPickupPutdownSounds) == 24, "size of BGSPickupPutdownSounds");
 static_assert(offsetof(BGSPickupPutdownSounds, pPickupSound) == 8, "pPickupSound offset");
 static_assert(offsetof(BGSPickupPutdownSounds, pPutdownSound) == 16, "pPutdownSound offset");
-struct BGSPreviewTransform {
-    uint8_t pad_0[8];
-    BGSTransform *pTransform;
-};
 static_assert(sizeof(BGSPreviewTransform) == 16, "size of BGSPreviewTransform");
 static_assert(offsetof(BGSPreviewTransform, pTransform) == 8, "pTransform offset");
-struct BGSSoundTagComponent {
-    uint8_t pad_0[8];
-};
 static_assert(sizeof(BGSSoundTagComponent) == 8, "size of BGSSoundTagComponent");
 struct NiNPShortPoint3 {
     int16_t x;

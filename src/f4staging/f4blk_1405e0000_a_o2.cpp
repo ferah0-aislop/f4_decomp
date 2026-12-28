@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
 
 // @f4 0x1405ea0e0
 namespace f4m_1405ea0e0 {
@@ -537,10 +538,6 @@ public:
     ForEachResult FUN_1405e9070(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -1186,13 +1183,6 @@ struct QUEST_DATA
 };
 
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    BSFixedString cFullName;   // meaning inferred
-};
 
 class BGSStoryManagerTreeForm : public TESForm
 {

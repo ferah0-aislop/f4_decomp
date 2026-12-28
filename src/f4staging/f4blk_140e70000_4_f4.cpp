@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140e743e0
 #pragma push_macro("VSLOT")
@@ -559,7 +560,6 @@ namespace f4m_140e749c0 {
 class Actor;
 class BGSKeyword;
 class BSAnimationGraphManager;
-class ExtraDataList;
 class NiAVObject;
 class RefrInteraction;
 class SpellItem;
@@ -732,12 +732,6 @@ public:
     virtual ~ActorValueOwner();
 };
 
-class ExtraDataList {
-public:
-    float GetCached3DScale();
-    float GetCachedRefScale();
-    void SetCachedScale(float, float);
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,

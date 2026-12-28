@@ -15,6 +15,7 @@
 #include "ActorValueOwner.h"
 #include "OBJ_REFR.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "BaseExtraList.h"
 
 class ActorCause;
 class BGSAnimationSequencer;
@@ -228,15 +229,6 @@ public:
     TESLeveledList leveledList;   // 068
 };
 
-class BaseExtraList
-{
-public:
-    bool RemoveExtra(unsigned char aeType);
-
-    void* pHead;
-    void* pTail;
-    void* pFlags;
-};
 
 // Q14: stand-in for the scoped write lock
 class BSAutoWriteLock

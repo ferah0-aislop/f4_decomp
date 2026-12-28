@@ -19,6 +19,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140e0eaa0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -274,16 +275,6 @@ struct BSAutoLockReadLockPolicy
     static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-// src: PC_PDB_2019 0x140080710 (HasExtra); src: PDB 1.10.155 (class, members)
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char acType) const;
-
-    BSExtraData* pHead;       // 00
-    BSExtraData** ppTail;     // 08
-    unsigned char* pFlags;    // 10
-};
 
 // src: PC_PDB_2019 0x140043ea0 (RemoveExtra), 0x140099c90 (GetPowerArmorState); src: PDB 1.10.155 (base, members,
 // HasExtra with its parameter)

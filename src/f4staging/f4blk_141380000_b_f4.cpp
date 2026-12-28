@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "ExtraDataList.h"
 
 // @f4 0x14138b150
 namespace f4m_14138b150 {
@@ -1223,11 +1224,6 @@ public:
     virtual bool HasKeyword(const TESForm* apKeyword, const void* apData) const;
 };
 
-class ExtraDataList
-{
-public:
-    char GetPowerArmorState() const;
-};
 
 // src: PC_PDB_2019 (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

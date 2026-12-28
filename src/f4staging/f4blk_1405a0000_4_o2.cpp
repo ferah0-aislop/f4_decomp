@@ -9,6 +9,7 @@
 #include <string.h>
 #include "TESObjectREFR.h"
 #include <stddef.h>
+#include "TESFullName.h"
 
 // @f4 0x1405a4050
 namespace f4m_1405a4050 {
@@ -537,11 +538,6 @@ struct AITimeStamp {
 };
 
 
-class TESFullName {
-public:
-    virtual ~TESFullName() {}
-    uint64_t pad08;
-};
 
 class TESReactionForm {
 public:

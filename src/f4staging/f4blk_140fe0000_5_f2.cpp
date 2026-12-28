@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fe5930
 #pragma push_macro("GetActorValues")
@@ -40,10 +41,6 @@ class TESObjectWEAP;
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {
 public:
   ~BGSObjectInstanceT() throw() {}
-};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
 };
 class ActorValueInfo;
 class ActorValueOwner {

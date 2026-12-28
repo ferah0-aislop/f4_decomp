@@ -1,5 +1,6 @@
 #include "Actor.h"
 #include "ActorPackage.h"
+#include "ExtraDataList.h"
 template <class T> class NiPointer {
 public:
     T *m_pObject;
@@ -106,11 +107,6 @@ public:
     int ePROCEDURE_TYPE;
     bool TestFlag(unsigned bit) const { return ((PackData.iPackageSpecificFlags >> bit) & 1) != 0; }
     bool UseLocation() const { return !TestFlag(2); }
-};
-class ExtraDataList {
-public:
-    TESPackage *GetPackageExtra() const;
-    int GetPackageExtraIndex();
 };
 // GetPackageExtraTarget writes a handle to a result buffer after the receiver and returns that buffer.
 extern ReferenceHandle *FUN_14008b790(ExtraDataList *self, ReferenceHandle *result);

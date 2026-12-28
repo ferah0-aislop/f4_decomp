@@ -2,15 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1401ddeb0
 namespace f4m_1401ddeb0 {
-// The cell.  src: PC_PDB_2019
-class TESObjectCELL
-{
-public:
-    float GetDistanceFromPoint(const NiPoint3& point);
-};
 
 // The reference point holder.  src: reasoned
 struct PointHolder

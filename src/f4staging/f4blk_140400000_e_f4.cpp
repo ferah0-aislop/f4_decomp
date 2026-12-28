@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x14040ecd0
 namespace f4m_14040ecd0 {
@@ -77,14 +78,6 @@ private:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList {
-public:
-    bool RemoveExtra(unsigned char aeType);
-
-    void* pHead;
-    void* pTail;
-    void* pFlags;
-};
 
 class TESObjectREFR;
 class NiAVObject;

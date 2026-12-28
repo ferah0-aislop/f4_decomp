@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140da4260
 namespace f4m_140da4260 {
@@ -201,7 +202,6 @@ bool Actor_140da4360::FUN_140da4360(TESBoundObject_140da4360* apObject) const
 // @f4 0x140da4430
 namespace f4m_140da4430 {
 struct Actor;
-struct TESBoundObject;
 struct ObjectEquipParams;
 struct BGSAction;
 struct AnimInfo;
@@ -218,11 +218,6 @@ struct Actor
     void FUN_140da4430(TESBoundObject* object, ObjectEquipParams& params) throw();
 };
 
-struct TESBoundObject
-{
-    uint8_t pad0[0x1a];
-    uint8_t formType;
-};
 
 struct BGSAction
 {
@@ -268,7 +263,7 @@ void Actor::FUN_140da4430(TESBoundObject* object, ObjectEquipParams& params) thr
     if (aiProcess != nullptr && FUN_140da4360(this, object))
     {
         FUN_140e70bc0(aiProcess, this, true, object, params);
-        if (this == DAT_1459d6fd0 && object->formType == 0x2b)
+        if (this == DAT_1459d6fd0 && object->cFormType == 0x2b)
         {
             int32_t keyType = (flags >> 1) & 7u;
             if (keyType >= 3)

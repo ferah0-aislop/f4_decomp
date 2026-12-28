@@ -12,13 +12,15 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "TESFullName.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x14125c670
 namespace f4m_14125c670 {
 class AIProcess;
 class NiColorA;
 class PlayerCharacter;
-class TESObjectCELL;
 class TESKey;
 struct DoorTeleportData;
 struct REFR_LOCK;
@@ -85,11 +87,6 @@ struct ReadExtraDataLock {
     }
 };
 
-struct BaseExtraList {
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 struct ExtraDataList {
     short GetCount() const;
 
@@ -161,13 +158,6 @@ public:
     AIProcess* pCurrentProcess;
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-    void* fullName;
-};
-class TESObjectCELL : public TESForm, public TESFullName {};
 class TESKey : public TESForm {
 public:
     unsigned char boundObjectData[0x48];

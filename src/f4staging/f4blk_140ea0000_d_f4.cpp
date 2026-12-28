@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140ead060
 namespace f4m_140ead060 {
@@ -666,7 +667,6 @@ bool PlayerCharacter::ActivateReference(BSPointerHandleSmartPointer<BSPointerHan
 
 // @f4 0x140ead610
 namespace f4m_140ead610 {
-class TESBoundObject : public TESForm {};
 class ActorValueInfo;
 class ActorValueOwner {
 public:

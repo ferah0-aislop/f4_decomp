@@ -9,6 +9,9 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "LOADED_REF_DATA.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 // src: PC_PDB_2019 0x140e2a2a0. The shared layout lacks the by-value handle copy constructor.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
 {
@@ -170,7 +173,6 @@ class TESRace;
 class TESWaterForm;
 class HandleManager;
 class TBO_InstanceData;
-class ExtraDataList;
 class BSISoundDescriptor;
 
 
@@ -417,10 +419,6 @@ class BSAudioManager
 {
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-};
 
 // src: PC_PDB_2019 (CFilter: a collision filter word, its system group in the high half)
 class CFilter
@@ -578,10 +576,6 @@ public:
     RefPointer<TBO_InstanceData> spInstanceData;
 };
 
-// src: PC_PDB_2019 (TESBoundObject)
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (TESWaterForm: its contact spell at 0x1c8)
 class TESWaterForm : public TESForm
@@ -609,13 +603,6 @@ class TES
 {
 };
 
-// src: PC_PDB_2019 (LOADED_REF_DATA)
-struct LOADED_REF_DATA
-{
-    char cHandles[0x10];
-    TESWaterForm* pCurrentWaterType;   // 0x10
-    float fRelevantWaterHeight;        // 0x18
-};
 
 // src: PC_PDB_2019 (NiAVObject: its world bound radius at 0xbc)
 class NiAVObject

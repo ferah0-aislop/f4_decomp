@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x14020a3a0
 namespace f4m_14020a3a0 {
@@ -54,12 +55,6 @@ private:
 
 class BSExtraData;
 
-struct BaseExtraList
-{
-    void* head;    // 00
-    void* tail;    // 08
-    void* presence; // 10
-};
 
 bool FUN_140080710(BaseExtraList* list, uint8_t type);
 BSExtraData* FUN_140080410(BaseExtraList* list, BSExtraData* extra);

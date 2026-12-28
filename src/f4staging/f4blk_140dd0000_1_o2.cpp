@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dd1010
 namespace f4m_140dd1010 {
@@ -1020,7 +1021,6 @@ namespace BSContainer {
 class BipedAnim {};
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer {};
-class BGSEquipIndex { unsigned int index; };
 class NiNode {};
 
 struct TESObjectWEAP {

@@ -3,6 +3,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "hkPlanarPrelude.h"
+#include "TESObjectCELL.h"
 class TESWaterForm : public TESForm {};
 class CFilter {
 public:
@@ -38,12 +39,6 @@ public:
 class bhkWorld {
 public:
   bool PickObject(bhkPickData &);
-};
-class TESObjectCELL {
-public:
-  bool GetWaterHeight(const NiPoint3 &, float &,
-                      BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> *);
-  TESWaterForm *GetWaterType() const;
 };
 extern bhkWorld *FUN_1403b49a0(const TESObjectCELL *self);
 extern float FUN_140d866a0(const Actor *self);

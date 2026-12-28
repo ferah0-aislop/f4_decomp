@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "Actor.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140508090
 namespace f4m_140508090 {
@@ -84,12 +85,6 @@ public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(reinterpret_cast<TESForm*>(apObject), apInstanceData) {}
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 (TESObjectREFR: its form type at 0x1a)
 class TESObjectREFR : public TESForm

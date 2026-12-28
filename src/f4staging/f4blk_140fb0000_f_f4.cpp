@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fbf390
 namespace f4m_140fbf390 {
@@ -528,11 +529,6 @@ public:
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {
 public:
   BGSObjectInstanceT() : BGSObjectInstance(0, 0) {}
-};
-class BGSEquipIndex {
-public:
-  unsigned index;
-  BGSEquipIndex();
 };
 class ActorValueOwner {
 public:

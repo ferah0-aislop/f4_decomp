@@ -2,14 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140750ee0
 namespace f4m_140750ee0 {
-class TESObjectCELL {
-public:
-  char form[0x14];
-  unsigned formID;
-};
 class TESWorldSpace {
 public:
   char form[0x14];
@@ -66,7 +62,7 @@ class NavMeshInfoMap {
 void NavMeshInfoMap::RemoveInfoFromCellKeyMap(BSNavmeshInfo *apNavMeshInfo) {
   MemoryContext context;
   TESObjectCELL *interior = FUN_140776490(apNavMeshInfo->spCell);
-  unsigned cell = interior ? interior->formID : apNavMeshInfo->spCell->cellKey;
+  unsigned cell = interior ? interior->iFormID : apNavMeshInfo->spCell->cellKey;
   PathingCell *p = apNavMeshInfo->spCell;
   if (!p)
     return;

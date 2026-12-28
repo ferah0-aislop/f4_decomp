@@ -8,6 +8,7 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "TESBoundObject.h"
 
 static inline size_t BSstrlen(const char* apString)
 {
@@ -40,9 +41,6 @@ enum PROCESS_TYPE
     PROCESS_TYPE_COUNT = 4
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 class TESObjectREFR : public TESForm
 {

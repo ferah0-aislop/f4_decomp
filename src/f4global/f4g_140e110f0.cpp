@@ -7,6 +7,8 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include <new>
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 PACKAGE_OBJECT_TYPE, MagicSystem and MEM_CONTEXT
 enum PACKAGE_OBJECT_TYPE {
@@ -54,45 +56,8 @@ enum COMMAND_REFUSAL_TYPE : int;
 
 // src: PC_PDB_2019 TESObject and TESBoundObject; primary slots 74-102
 // in CommonLibF4 TESBoundObjects.h:41-52,84-100.
-class TESObject : public TESForm {
-public:
-    virtual bool IsBoundAnimObject();
-    virtual TESWaterForm* GetWaterType() const;
-    virtual bool IsAutoCalc() const;
-    virtual void SetAutoCalc(bool);
-    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&, bool);
-    virtual void UnClone3D(TESObjectREFR*);
-    virtual bool IsMarker();
-    virtual bool IsOcclusionMarker();
-    virtual bool ReplaceModel();
-    virtual unsigned int IncRef();
-    virtual unsigned int DecRef();
-    virtual NiAVObject* LoadGraphics(TESObjectREFR*);
-};
 
-class TESBoundObject : public TESObject {
-public:
-    virtual TBO_InstanceData* CreateInstanceData(const TBO_InstanceData*) const;
-    virtual const TBO_InstanceData* GetBaseInstanceData() const;
-    virtual bool GetAttachedMarkersVisible(NiAVObject*) const;
-    virtual void SetAttachedMarkersVisible(NiAVObject*, bool);
-    virtual bool QSupportsCountPerInstance() const;
-    virtual void SetObjectVoiceType(BGSVoiceType*);
-    virtual BGSVoiceType* GetObjectVoiceType() const;
-    virtual BGSSoundDescriptorForm* GetSoundForTag(const BSFixedString&) const;
-    virtual void Clone3D(TESObjectREFR*, NiPointer<NiAVObject>&);
-    virtual bool ReplaceModel(const char*);
-    virtual bool GetActivateText(TESObjectREFR*, BSStringT<char, -1, DynamicMemoryManagementPol>&);
-    virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor*, bool, TESObjectREFR*, float) const;
-    virtual void HandleRemoveItemFromContainer(TESObjectREFR*);
-    virtual void OnRemove3D(NiAVObject*);
-    virtual void OnCheckModels();
-    virtual void OnCopyReference();
-    virtual void OnFinishScale();
 
-private:
-    uint8_t boundObjectData[0x68 - 0x20];
-};
 
 // src: PC_PDB_2019 SpellItem::GetSpellType 0x14007e850 and GetDelivery 0x14007d150
 // Primary table 0x142c512e8, slots 103 and 107.

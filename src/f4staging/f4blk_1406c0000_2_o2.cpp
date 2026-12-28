@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "TESBoundObject.h"
 
 // @f4 0x1406c2340
 namespace f4m_1406c2340 {
@@ -675,10 +676,6 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);   // slot 6
 };
 
-// src: RTTI (TESBoundObject)
-class TESBoundObject : public TESForm
-{
-};
 
 // src: RTTI (BGSProcedureActivateExecState)
 class BGSProcedureActivateExecState : public IProcedureTreeExecState
@@ -727,8 +724,7 @@ namespace f4m_1406c2b90 {
 class L2B90Loader;
 
 // src: RTTI .?AVTESBoundObject@@ (a TESForm)
-class TESBoundObject : public TESForm {
-};
+
 
 // An object made by a factory: slot 7 (vtable offset 0x38) loads it.
 class L2B90Object {

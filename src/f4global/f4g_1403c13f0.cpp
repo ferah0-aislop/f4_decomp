@@ -5,14 +5,9 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "ExtraDataList.h"
 
 class SeenData;
-class ExtraDataList {
-public:
-  float GetNorthRotation();
-  SeenData* GetSeenData() const;
-  void SetSeenData(SeenData* apData);
-};
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 extern float DAT_1436e9b28;

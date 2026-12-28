@@ -15,6 +15,7 @@
 #include "Scaleform_GFx_Value.h"
 #include <new>
 #include <string.h>
+#include "ExtraDataList.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -146,13 +147,6 @@ public:
     TBO_InstanceData* pPtr;
 };
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-    float GetHealthPerc() const;
-    EnchantmentItem* GetEnchantment() const;
-};
 
 void* FindEntryInType35Collection(void* apExtraList);
 float GetScaledCount(void* apExtraList, void* apObject);

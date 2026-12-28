@@ -22,6 +22,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <type_traits>
 #include <new>
+#include "BaseExtraList.h"
 
 // src: PC_PDB_2019 0x140ebf4a0 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration, parameter and layout of the stand-in types; template
@@ -291,14 +292,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class, members)
-class BaseExtraList
-{
-public:
-    BSExtraData* pHead;    // 0x00
-    BSExtraData** ppTail;  // 0x08
-    unsigned char* pFlags; // 0x10
-};
 
 // src: PDB 1.10.155 (class, base, GetFollowerExtra, members; the size, 0x28)
 class ExtraDataList : public BSIntrusiveRefCounted

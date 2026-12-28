@@ -19,15 +19,12 @@
 #include <DirectXMath.h>
 #include "NiPointer.h"
 #include "Setting.h"
+#include "TESBoundObject.h"
+#include "TESObjectCELL.h"
 
 extern "C" float asinf(float);
 
 
-class TESBoundObject
-{
-public:
-    float GetBoundSize() const;
-};
 
 class bhkCharacterController
 {
@@ -230,11 +227,6 @@ public:
 };
 
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 class bhkPickData
 {

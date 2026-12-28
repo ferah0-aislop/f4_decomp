@@ -7,6 +7,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 
@@ -257,12 +258,7 @@ public:
 void* AllocateDefaultAlignedBytes(size_t size);
 
 class TESObjectCELL;
-class ExtraDataList;
 
-class ExtraDataList {
-public:
-    void AddLargeRefOwnerCell(TESObjectCELL* apCell);
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

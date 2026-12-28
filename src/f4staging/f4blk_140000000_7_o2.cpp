@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <float.h>
+#include "TESObjectCELL.h"
 
 // @f4 0x140007070
 namespace f4m_140007070 {
@@ -361,7 +362,6 @@ bool FUN_1400073a0(SA* self, SB* other) {
 
 // @f4 0x1400073c0
 namespace f4m_1400073c0 {
-class TESObjectCELL : public TESForm {};
 
 class NiPoint3
 {
@@ -459,7 +459,6 @@ void FUN_140007420(const void* self, void* buffer)
 
 // @f4 0x1400074b0
 namespace f4m_1400074b0 {
-class TESObjectCELL : public TESForm { };
 
 TESForm* FUN_140152c90(uint32_t id);
 void FUN_140d06bc0(void* stream, uint32_t* out);

@@ -5,6 +5,7 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140290b10
 namespace f4m_140290b10 {
@@ -73,11 +74,6 @@ class TESWorldSpace;
 class TESDataHandler;
 class TESObjectLAND;
 class TESLandTexture : public TESForm {};
-class TESObjectCELL : public TESForm {
-public:
-    char cellLocks[0x20];
-    unsigned short sCellFlags;
-};
 class TESRegionPoint {
 public:
     struct { float x, y; } Point;

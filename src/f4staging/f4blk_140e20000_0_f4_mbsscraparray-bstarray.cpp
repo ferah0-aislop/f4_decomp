@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e203a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -147,12 +148,6 @@ public:
     unsigned int uiFlags;                                         // 0x38: bit 2 is read here (an item slot)
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PC_PDB_2019 (BGSEquipType); the virtual functions before the one used here are numbered
 class BGSEquipType

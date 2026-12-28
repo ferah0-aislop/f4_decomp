@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14071d430
 namespace f4m_14071d430 {
@@ -67,7 +68,6 @@ uint32_t TESPackage::FUN_14071d430() const
 
 // @f4 0x14071d450
 namespace f4m_14071d450 {
-class TESBoundObject;
 
 class TESForm
 {
@@ -131,9 +131,6 @@ public:
     uint8_t pad1b[0x20 - 0x1b];
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 class TESObjectREFR : public TESForm
 {

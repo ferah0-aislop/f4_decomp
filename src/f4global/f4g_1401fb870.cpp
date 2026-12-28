@@ -4,9 +4,9 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
+#include "TESObjectCELL.h"
 
 class TESObjectREFR;
-class TESObjectCELL;
 class TESWorldSpace;
 class NiAVObject;
 class bhkNPCollisionObject;
@@ -319,10 +319,6 @@ public:
     const hknpBSWorld* world;
 };
 
-class TESObjectCELL {
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 void FUN_141d8ce50(NiAVObject* root, BodyArena* bodies);
 extern const unsigned DAT_142e3ec9c;

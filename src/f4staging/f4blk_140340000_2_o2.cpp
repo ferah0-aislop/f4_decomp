@@ -9,6 +9,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BGSPreviewTransform.h"
 
 // @f4 0x1403420b0
 namespace f4m_1403420b0 {
@@ -353,12 +354,6 @@ template void InstantiateVtable_1403425bc<TESObjectDOOR>();
 
 // @f4 0x1403425c8
 namespace f4m_1403425c8 {
-// src: modding community, bound object components
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    TESForm* transform;
-};
 
 class BGSSoundTagComponent : public BaseFormComponent
 {

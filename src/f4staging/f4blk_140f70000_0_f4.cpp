@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140f70350
 namespace f4m_140f70350 {
@@ -838,12 +839,6 @@ public:
     uint32_t uiFlags0C;         // 0c
 };
 
-// src: PC_PDB_2019 (BGSEquipIndex)
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;           // 00
-};
 
 // src: PC_PDB_2019 (TBO_InstanceData, the counted instance data of an object)
 // src: modding-community layout (a virtual destructor, then the reference count at 08)

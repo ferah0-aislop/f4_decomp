@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e09040
 namespace f4m_140e09040 {
@@ -458,7 +459,6 @@ public:TESAmmo* pAmmo;unsigned int uiAmmoCount;AimModel* pAimModel;MuzzleFlash* 
     static bool StopsTraversal(unsigned int state){return state>=8 && state<=17;}
 };
 class BGSObjectInstance {public:TESBoundObject* object;TBO_InstanceData* data;};
-class BGSEquipIndex {public:unsigned int value;};
 class EquippedItem {
 public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;
 };
@@ -820,12 +820,7 @@ BSContainer::ForEachResult_140e09e90 EquippedItemArray_140e09e90::FUN_140e09e90(
 // @f4 0x140e09f20
 namespace f4m_140e09f20 {
 // Index of an equip slot (0xFFFFFFFF = none).
-struct BGSEquipIndex
-{
-    uint32_t index;
-    BGSEquipIndex(const BGSEquipIndex& other) : index(other.index) {}
-    BGSEquipIndex(uint32_t value) : index(value) {}
-};
+
 
 extern const BGSEquipIndex DAT_1436e000c;
 
@@ -882,7 +877,7 @@ struct FindEquipIndex
         {
             IndexCapture* target = *capture;
             *target->index = static_cast<uint8_t>(item.object->GetEquipKind() - 7) <= 2 ? BGSEquipIndex(item.equipIndex) : BGSEquipIndex(DAT_1436e000c);
-            return target->index->index == 0xFFFFFFFF ? 1 : 0;
+            return target->index->uiIndex == 0xFFFFFFFF ? 1 : 0;
         }
         return 1;
     }

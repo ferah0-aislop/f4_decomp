@@ -9,6 +9,7 @@
 #include "NiPoint4.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BGSEquipIndex.h"
 
 class BSFixedString {
 public:
@@ -274,10 +275,6 @@ struct BipedAnimData {
     uint8_t flag_e78;
 };
 
-class BGSEquipIndex {
-public:
-    uint32_t index;
-};
 
 extern BGSEquipIndex DAT_1458e2998;
 

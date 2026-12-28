@@ -5,6 +5,8 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1402d37f0
 namespace f4m_1402d37f0 {
@@ -14,7 +16,6 @@ namespace f4m_1402d37f0 {
 
 class BGSKeyword;
 template <class T> class BSScrapArray;
-class TESBoundObject;
 class TBO_InstanceData;
 class BGSObjectInstanceExtra;
 class GameSettingCollection;
@@ -32,13 +33,6 @@ namespace BSContainer
 // src: PDB 1.10.155 (class BGSLocalizedString: member and QString; size 0x8)
 
 
-class BGSLocalizedString
-{
-public:
-    const char* QString() const;
-
-    BSFixedStringCS StringData;    // 00
-};
 
 // src: PDB 1.10.155 (keyword-form interface: destructor, HasKeyword and CollectAllKeywords slots; size 0x8)
 class IKeywordFormBase
@@ -79,12 +73,6 @@ public:
     unsigned int uiNumKeywords;    // 18
 };
 
-// src: PDB 1.10.155 (class TESBoundObject: base; size 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 namespace BGSMod
 {

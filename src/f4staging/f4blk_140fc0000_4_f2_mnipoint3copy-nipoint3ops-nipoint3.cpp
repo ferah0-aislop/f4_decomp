@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x140fc4b80
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -152,11 +153,6 @@ public:
     bhkWorld* GetbhkWorld() const;
 };
 
-struct LOADED_REF_DATA  // src: PDB 1.10.155
-{
-    unsigned char pad00[0x20];
-    unsigned short iFlags;   // +0x20
-};
 
 class BGSProjectile  // src: PDB 1.10.155
 {
@@ -338,7 +334,7 @@ bool MissileProjectile::ProcessBounce()
             }
 
             if (pLoadedData != nullptr)
-                pLoadedData->iFlags |= 1;
+                pLoadedData->usFlags |= 1;
         }
         else
         {

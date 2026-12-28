@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BaseExtraList.h"
 
 // @f4 0x1401a6dc0
 namespace f4m_1401a6dc0 {
@@ -33,16 +34,6 @@ public:
     BSReadWriteLock* lock;
 };
 
-// src: modding community (BaseExtraList)
-class BaseExtraList
-{
-public:
-    bool FUN_140080710(uint8_t type) const;   // HasType
-
-    void* head;      // 00
-    void* tail;      // 08
-    void* flags;     // 10
-};
 
 // src: modding community (ExtraDataList)
 class ExtraDataList
@@ -51,7 +42,7 @@ public:
     bool HasType(EXTRA_DATA_TYPE type) const
     {
         BSAutoReadLock locker(&extraRWLock);
-        return baseExtras.FUN_140080710((uint8_t)type);
+        return baseExtras.HasExtra((uint8_t)type);
     }
 
     void* vtable;                           // 00

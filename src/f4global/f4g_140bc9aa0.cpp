@@ -5,6 +5,8 @@
 #include <new>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "BaseExtraList.h"
+#include "ExtraDataList.h"
 
 
 namespace Scaleform { namespace GFx {
@@ -102,20 +104,7 @@ public:
     unsigned char extraData[0x18];
 };
 
-class BaseExtraList {
-public:
-    BSExtraData *pHead;
-    BSExtraData **ppTail;
-    unsigned char *pFlags;
-    BSExtraData *GetExtraData(unsigned char acType) const;
-};
 
-class ExtraDataList {
-public:
-    long iRefCount;
-    BaseExtraList ExtraData;        // 0x8
-    BSReadWriteLock ExtraRWLock;    // 0x20
-};
 
 struct ExtraLinkedRef : BSExtraData {
     unsigned char linkedRefA[0x18];     // 0x18: BSTSmallArray<ExtraLinkedRef::LinkedRef, 1>

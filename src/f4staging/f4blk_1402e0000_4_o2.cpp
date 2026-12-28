@@ -10,6 +10,8 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "TESForm.h"
+#include "BGSLocalizedString.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1402e4030
 namespace f4m_1402e4030 {
@@ -728,14 +730,6 @@ public:
     uint8_t formType;   // +1A
     uint8_t pad1B[5];
 };
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
-};
 // A form with bounds and animations.  src: PC_PDB_2019 (class name)
 class TESBoundAnimObject : public TESBoundObject {
 public:
@@ -747,20 +741,6 @@ public:
 class BaseFormComponent {
 public:
     virtual ~BaseFormComponent();
-};
-// A string from the string tables.  src: PC_PDB_2019 (class name)
-class BGSLocalizedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSLocalizedString();
-    ~BGSLocalizedString();
-    const char* data;
-};
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
 };
 // A form's model with material swaps.  src: PC_PDB_2019 (class name)
 class BGSModelMaterialSwap : public BaseFormComponent {

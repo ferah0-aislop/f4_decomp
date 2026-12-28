@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "ExtraDataList.h"
 
 // @f4 0x141264f40
 namespace f4m_141264f40 {
@@ -23,12 +24,6 @@ enum ENUM_FORM_ID {
     kACHR = 0x41,
 };
 
-// The extra data of a reference or a stack.  src: PC_PDB_2019 (class name)
-class ExtraDataList {
-public:
-    // src: PC_PDB_2019 (bound name)
-    bool GetOwnedNoCrime() const;
-};
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class TESObjectREFR {

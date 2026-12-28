@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1407c65a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -13,12 +14,6 @@ namespace f4m_1407c65a0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESObjectCELL : public TESForm {
-public:
-  char cellComponents[0x24];
-  unsigned char cCellState;
-  bool QReadyToHideLOD();
-};
 class BSGeometrySegmentData {
 public:
   char segmentStorage[0x2c];

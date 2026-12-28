@@ -13,6 +13,7 @@
 #include "BaseFormComponent.h"
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140d8a6d0
 namespace f4m_140d8a6d0 {
@@ -130,10 +131,6 @@ public:
 
 enum ITEM_REMOVE_REASON { ITEM_REMOVE_DROPPING = 3 };
 
-class TESObjectCELL {
-public:
-    TESForm* GetOwner() const;
-};
 
 class TESForm {
 public:

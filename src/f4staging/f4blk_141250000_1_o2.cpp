@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x141251cc0
 namespace f4m_141251cc0 {
@@ -91,7 +92,6 @@ void FUN_141251d90(char* arg0, uint8_t arg1)
 
 // @f4 0x141251de0
 namespace f4m_141251de0 {
-class BGSEquipIndex { public: uint32_t index; };
 struct TBO_InstanceData { virtual ~TBO_InstanceData(); volatile long refCount; };
 class TESObjectWEAP { public: uint8_t pad00[0x2cf]; uint8_t animType; };
 

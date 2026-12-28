@@ -4,12 +4,10 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b9f8c0
 namespace f4m_140b9f8c0 {
-class TESBoundObject : public TESForm
-{
-};
 
 class TESObjectREFR : public TESForm
 {

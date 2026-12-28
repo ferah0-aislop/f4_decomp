@@ -9,6 +9,11 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include "BSTArray_inst.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14033b140
 namespace f4m_14033b140 {
@@ -20,28 +25,11 @@ public:
     BSFixedStringCS StringData;
 };
 
-class TESObject : public TESForm {};
 namespace BGSMod { namespace Template {
     class Items : public BaseFormComponent { BSTArray<void*> uiUnknown08; /* meaning unknown */ };
 }}
 class BGSTransform;
-class BGSPreviewTransform : public BaseFormComponent { BGSTransform* uiUnknown08; /* meaning unknown */ };
-class BGSSoundTagComponent : public BaseFormComponent {};
-class TESBoundObject : public TESObject {
-    struct BOUND_DATA {
-        short uiUnknown00;  // meaning unknown
-        short uiUnknown02;  // meaning unknown
-        short uiUnknown04;  // meaning unknown
-        short uiUnknown06;  // meaning unknown
-        short uiUnknown08;  // meaning unknown
-        short uiUnknown0A;  // meaning unknown
-    } BoundData;
-    BGSMod::Template::Items ObjectTemplate;
-    BGSPreviewTransform PreviewTransform;
-    BGSSoundTagComponent SoundTagComponent;
-};
 
-class TESFullName : public BaseFormComponent { BGSLocalizedString uiUnknown08; /* meaning unknown */ };
 namespace BSResource { struct ID; }
 class TESModel : public BaseFormComponent {
     BSFixedString cModel;

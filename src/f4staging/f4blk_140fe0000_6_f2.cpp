@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <immintrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140fe6840
 namespace f4m_140fe6840 {
@@ -39,10 +40,6 @@ class TESObjectWEAP {
 public:
   char weaponData[0x2cf];
   signed char eType;
-};
-class BGSEquipIndex {
-public:
-  unsigned index;
 };
 extern BGSEquipIndex DAT_1436e000c;
 extern float DAT_1437b3378, DAT_1437b3300, DAT_1437b3318, DAT_1437b3330,

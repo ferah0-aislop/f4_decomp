@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <new>
 #include "NiPointer.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140163020
 namespace f4m_140163020 {
@@ -829,9 +830,6 @@ void EventSource140163a20::FUN_140163a20()
 
 // @f4 0x140163b10
 namespace f4m_140163b10 {
-// src: RTTI
-class TESBoundObject : public TESForm {
-};
 
 struct Context;
 TESForm* FUN_140152c90(uint32_t formID);

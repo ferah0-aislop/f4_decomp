@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSSimpleList.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1403f81c0
 namespace f4m_1403f81c0 {
@@ -713,12 +714,6 @@ namespace bhkUtilFunctions {
     bhkNPCollisionObject* FindFirstCollisionObject(NiAVObject* object);
 }
 
-// src: PC_PDB_2019 (class name)
-class ExtraDataList {
-public:
-    // src: PC_PDB_2019 0x140093a10
-    BGSPrimitive* GetPrimitive() const;
-};
 
 // src: PC_PDB_2019 (class name)
 class TESForm {
@@ -1059,9 +1054,6 @@ struct REFR_LIGHT {
     float              fDimmer;
 };
 
-struct ExtraDataList {
-    ExtraLight* SetLight(const REFR_LIGHT&) throw();
-};
 
 class TESObjectREFR {
 public:

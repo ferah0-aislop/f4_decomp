@@ -3,13 +3,13 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <math.h>
+#include "TESBoundObject.h"
 
 // @f4 0x1401a8830
 namespace f4m_1401a8830 {
 class Actor;
 class ExtraDataList;
 class TBO_InstanceData;
-class TESBoundObject : public TESForm {};
 
 class MagicItem {
 public:

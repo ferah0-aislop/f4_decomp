@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x141404520
 namespace f4m_141404520 {
@@ -539,9 +540,6 @@ public:
     uint64_t uFlags;   // 108
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 struct OBJ_REFR
 {

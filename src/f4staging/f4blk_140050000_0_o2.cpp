@@ -8,6 +8,8 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BaseFormComponent.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1400501b0
 namespace f4m_1400501b0 {
@@ -135,11 +137,6 @@ public:
     bool IsRestricted() const { return ((iFormFlags >> 15) & 1) != 0; }
 };
 
-// src: PC_PDB_2019 base component and full name layout.
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString fullName;
-};
 
 // src: Modding community tuple layout.
 template <class First, class Second>
@@ -473,9 +470,7 @@ namespace f4m_140050ae0 {
 class BGSKeyword;
 
 // src: RTTI; BSFixedString stores the display name.
-class TESFullName : public BaseFormComponent {
-    BSFixedString fullName;
-};
+
 
 namespace BGSMod {
 
@@ -726,12 +721,6 @@ public:
 };
 } // namespace BGSMod
 
-class TESFullName
-{
-public:
-    void* pUnk00;                   // 0x00
-    const char* pName;              // 0x08
-};
 
 struct FORM
 {
@@ -958,17 +947,7 @@ class BGSKeyword : public TESForm
 {
 };
 
-class BGSLocalizedString
-{
-public:
-    const char* pData;  // meaning guessed
-};
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    BGSLocalizedString cFullName;
-};
 
 class BSDataBufferHeapAllocator;
 

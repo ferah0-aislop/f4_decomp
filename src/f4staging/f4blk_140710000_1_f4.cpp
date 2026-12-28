@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140711700
 namespace f4m_140711700 {
@@ -192,10 +193,6 @@ public:
     char attributes[0x137];
     unsigned char eType;
   } WeaponData;
-};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
 };
 class Actor;
 class AIProcess {

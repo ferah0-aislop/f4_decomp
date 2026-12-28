@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1403f9030
 namespace f4m_1403f9030 {
@@ -374,7 +375,6 @@ namespace f4m_1403f9380 {
 // and the item is added; an NPC body also brings its outfit item.
 
 struct MemoryManager;
-class ExtraDataList;
 struct ContainerComponent;
 
 extern MemoryManager DAT_1438cc980;
@@ -392,14 +392,6 @@ inline void FreeMemory(void* memory)
     FUN_141b0f2e0(&DAT_1438cc980, memory, false);
 }
 
-// Reference-counted extra data attached to a reference or an inventory stack.
-class ExtraDataList
-{
-public:
-    volatile long refCount;
-    uint32_t unk04;
-    void* head;  // 08: first extra data record
-};
 
 void FUN_140080790(ExtraDataList* extra);
 ExtraDataList* FUN_140080750(void* memory);
@@ -412,16 +404,16 @@ struct ExtraDataPointer
     ExtraDataPointer(ExtraDataList* pointer = 0) : list(pointer)
     {
         if (list)
-            _InterlockedIncrement(&list->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&list->uiRefCount));
     }
     ExtraDataPointer(const ExtraDataPointer& other) : list(other.list)
     {
         if (list)
-            _InterlockedIncrement(&list->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&list->uiRefCount));
     }
     static void Release(ExtraDataList* current)
     {
-        if (current && _InterlockedDecrement(&current->refCount) == 0)
+        if (current && _InterlockedDecrement(reinterpret_cast<volatile long*>(&current->uiRefCount)) == 0)
         {
             FUN_140080790(current);
             FreeMemory(current);
@@ -433,7 +425,7 @@ struct ExtraDataPointer
         {
             ExtraDataList* previous = list;
             if (other.list)
-                _InterlockedIncrement(&other.list->refCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&other.list->uiRefCount));
             list = other.list;
             Release(previous);
         }
@@ -445,7 +437,7 @@ struct ExtraDataPointer
         {
             ExtraDataList* previous = list;
             if (pointer)
-                _InterlockedIncrement(&pointer->refCount);
+                _InterlockedIncrement(reinterpret_cast<volatile long*>(&pointer->uiRefCount));
             list = pointer;
             Release(previous);
         }
@@ -562,7 +554,7 @@ void ObjectReference::FUN_1403f9380(ObjectReference* reference, int32_t count)
     RemoveCountExtraData(extra.list);
     bool persistent = reference->IsPersistent();
     TESNPC* npc = reference->baseObject->cFormType == 0x2b ? static_cast<TESNPC*>(reference->baseObject) : 0;
-    if (extra.list->head)
+    if (extra.list->ExtraData.pHead)
     {
         if (!persistent)
         {

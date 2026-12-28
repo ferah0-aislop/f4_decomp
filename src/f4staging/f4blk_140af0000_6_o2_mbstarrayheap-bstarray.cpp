@@ -9,6 +9,9 @@
 #include "TESForm.h"
 #include <new>
 #include <type_traits>
+#include "ExtraDataList.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140af68f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -22,15 +25,7 @@ namespace BSContainer {
     enum ForEachResult { Stop, Continue };
 }
 
-// src: modding community
-class TESObject : public TESForm {};
-class TESBoundObject : public TESObject {};
 
-class ExtraDataList {
-public:
-    // src: PC_PDB_2019 0x1400828d0
-    bool CompareListForUI(const ExtraDataList& other) const;
-};
 
 // src: reasoned layout for the intrusive stack references
 template <class T, template <class> class RefCountPolicy>

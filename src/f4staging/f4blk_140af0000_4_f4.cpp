@@ -10,6 +10,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140af4380
 namespace f4m_140af4380 {
@@ -19,11 +21,6 @@ extern const void* DAT_142c4b9d0[];
 extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
-// The extra data of an inventory stack.  src: f4decomp_symbols.json (ExtraDataList::CompareListForUI)
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& other) const;
-};
 
 // A BSTSmartPointer<ExtraDataList>.
 class Unknown140af4380ExtraPtr {
@@ -795,11 +792,6 @@ void InventoryUserUIInterface::AddEntries(
 
 // @f4 0x140af4d80
 namespace f4m_140af4d80 {
-class TESBoundObject {
-public:
-  char formHeader[0x1a];
-  unsigned char formType;
-};
 class BGSInventoryInterface;
 extern BGSInventoryInterface *DAT_1458d4980;
 extern TESBoundObject *FUN_1401a3740(const BGSInventoryInterface *,
@@ -916,8 +908,8 @@ void InventoryArray::ConditionalRemove<RemoveInventoryEntries>(
            skipWeapons = *filter.excludeWeapons;
       TESBoundObject *object =
           FUN_1401a3740(DAT_1458d4980, entry.hInvHandle.uiID);
-      bool valid = object && (!skipWeapons || object->formType != 0x2B) &&
-                   (!skipArmor || object->formType != 0x1D) &&
+      bool valid = object && (!skipWeapons || object->cFormType != 0x2B) &&
+                   (!skipArmor || object->cFormType != 0x1D) &&
                    list.contains(object);
       (void)valid;
       remove = list.contains(object);

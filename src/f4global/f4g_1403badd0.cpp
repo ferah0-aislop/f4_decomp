@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESFullName.h"
 
 
 class ScrapHeap
@@ -193,12 +194,6 @@ public:
 
 extern TESObjectDOOR* DAT_1459d6f48;   // a door the local map skips; real symbol name unknown
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    uint64_t uiUnknown08;    // meaning unknown
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {

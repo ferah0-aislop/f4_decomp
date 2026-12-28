@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b1f7c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -110,17 +112,7 @@ namespace BSResource
     }
 }
 
-// src: PDB 1.10.155 (base, the size, 0x20)
-class TESObject : public TESForm
-{
-};
 
-// src: PDB 1.10.155 (base, the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (members, QObject; the size, 0x10)
 class BGSInventoryItem

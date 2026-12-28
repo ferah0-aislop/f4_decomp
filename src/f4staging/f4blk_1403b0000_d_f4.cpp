@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1403bd370
 namespace f4m_1403bd370 {
@@ -123,7 +124,6 @@ class BGSEncounterZone;
 class BGSLargeRefData;
 class BGSLocation;
 class BSReadWriteLock;
-class BaseExtraList;
 class ExtraDataList;
 class IOManager;
 class TESFile;
@@ -173,9 +173,6 @@ extern IOManager *DAT_145fff088;
 extern bool DAT_1436e9c18;
 class BSReadWriteLock {
   unsigned state[2];
-};
-class BaseExtraList {
-  char nodes[0x18];
 };
 class ExtraDataList {
 public:

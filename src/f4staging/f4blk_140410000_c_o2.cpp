@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14041c010
 namespace f4m_14041c010 {
@@ -12,7 +14,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class TESBoundObject : public TESForm {};
 class BGSKeyword;
 class BGSKeywordForm {
 public:
@@ -151,10 +152,6 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class ExtraDataList {
-public:
-    bool CompareListForUI(const ExtraDataList& arOther) const;
-};
 
 template <class T>
 class BSTSmartPointer {
@@ -1228,7 +1225,6 @@ public:
 };
 
 class TESBoundObject;
-class ExtraDataList;
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout of a stack.
 class BGSInventoryItem {
@@ -1254,11 +1250,6 @@ public:
     Stack* pStackData;
 };
 
-// src: PC_PDB_2019 (class and member names)
-class ExtraDataList {
-public:
-    unsigned int GetExtraLevelItemFormID() const;
-};
 
 class TESObjectREFR {
 public:

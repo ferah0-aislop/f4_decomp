@@ -16,6 +16,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts,
 // virtual slots and template arguments of the stand-in types; template parameter names are ours as
@@ -73,12 +74,6 @@ enum REMOVE_TYPE
     REMOVE_TYPE_COUNT = 7
 };
 
-// src: PDB 1.10.155 (class, the constructor, members, static members; the size, 0x4)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // a .data global with no name in the shared map: the default equip index (DAT_1458e2998, src: PDB 1.10.155)
 extern const BGSEquipIndex DAT_1458e2998;

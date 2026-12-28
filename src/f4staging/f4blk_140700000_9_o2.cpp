@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140709070
 namespace f4m_140709070 {
@@ -1621,7 +1622,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
-class TESBoundObject : public TESForm {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char referenceData[0xe0 - 0x30];

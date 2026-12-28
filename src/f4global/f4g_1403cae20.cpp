@@ -27,6 +27,7 @@
 #include <string.h>
 #include <emmintrin.h>
 #include <DirectXMath.h>
+#include "TESFullName.h"
 
 class ScrapHeap {
 public:
@@ -699,10 +700,6 @@ struct LOADED_CELL_DATA {
     uint64_t unk1A0;
     BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > WaterRefs;   // 1A8
     BSPortalGraph* pPortalGraph;                                            // 1B8
-};
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString sFullName;
 };
 class TESObjectCELL : public TESForm, public TESFullName {
 public:

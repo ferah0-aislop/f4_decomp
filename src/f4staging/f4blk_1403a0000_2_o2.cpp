@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403a2230
 namespace f4m_1403a2230 {
@@ -194,10 +195,6 @@ struct COORD_DATA {
     int vertexIndex;
 };
 
-class TESObjectCELL {
-public:
-    void GetDataXandY(int& x, int& y) const;
-};
 
 struct LAND_LOADED_DATA {
     char geometryData[0x6560];
@@ -279,11 +276,6 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* coords, int quadrant, int vertex, i
 namespace f4m_1403a2ac0 {
 // src: PC_PDB_2019 0x1403a2ac0
 
-class TESObjectCELL {
-public:
-    int GetDataX() const;
-    int GetDataY() const;
-};
 
 struct LoadedLandData {
     uint64_t f00[0x6560 / 8];

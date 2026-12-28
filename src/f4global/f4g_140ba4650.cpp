@@ -16,6 +16,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "TESBoundObject.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -386,12 +387,6 @@ public:
     uint8_t unknown004[0x24];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PC_PDB_2019 0x1401a6e50, 0x1401a5f80; src: PDB 1.10.155 (members, the nested class Stack)
 class BGSInventoryItem

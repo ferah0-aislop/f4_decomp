@@ -25,6 +25,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESObjectCELL.h"
 
 // src: PC_PDB_2019 0x140d83530 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -71,7 +72,6 @@ class TESActorBase;
 class TESBoundObject;
 class TESContainer;
 class TESModel;
-class TESObjectCELL;
 class TESObjectWEAP;
 class TESPackage;
 class TESRace;
@@ -566,14 +566,6 @@ class BSFadeNode : public NiAVObject
 {
 };
 
-// src: PDB 1.10.155 (AttachObjectToMultibounds with its parameters, the size, 0xf0)
-class TESObjectCELL
-{
-public:
-    void AttachObjectToMultibounds(TESObjectREFR* apObject, bool abDismembered, bool abAttach);
-
-    uint8_t unknown000[0xf0];
-};
 
 // src: PDB 1.10.155 (class BSReadWriteLock, LockForRead and UnlockRead, members, the size, 0x8)
 class BSReadWriteLock

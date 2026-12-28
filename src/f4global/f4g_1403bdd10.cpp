@@ -9,10 +9,10 @@
 #include "f4_common.h"
 #include <new>
 #include <utility>
+#include "BaseExtraList.h"
 class BGSLocation;
 class BGSSaveLoadGame;
 
-class BaseExtraList;
 class NavMeshArray;
 class TESObjectCELL;
 class TESObjectLAND;
@@ -192,11 +192,6 @@ public:
     void *allocatorBase;
     ReferenceSet table;
   } CombinedRefSet;
-};
-class BaseExtraList {
-public:
-  BSExtraData *pHead, **ppTail;
-  unsigned char *pFlags;
 };
 struct ReadLock {
   BSReadWriteLock *lock;

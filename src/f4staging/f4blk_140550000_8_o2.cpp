@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x140558030
 namespace f4m_140558030 {
@@ -679,10 +681,6 @@ public:
     enum { FORM_TYPE = 0x7A };
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    const char* pFullName;
-};
 
 class BGSMenuDisplayObject : public BaseFormComponent {
 public:
@@ -911,14 +909,6 @@ bool GetKnown(TESShoutView* self)
 
 // @f4 0x140558a80
 namespace f4m_140558a80 {
-class BGSLocalizedString
-{
-public:
-    // src: PC_PDB_2019 0x1401b2e10
-    const char* QString() const;
-
-    uint64_t data;
-};
 
 class TESForm
 {

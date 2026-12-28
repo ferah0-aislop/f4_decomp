@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140d9a9f0
 namespace f4m_140d9a9f0 {
@@ -194,13 +195,6 @@ template <class T> struct BSAutoLockReadLockPolicy {
 };
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
-class BaseExtraList {
-public:
-  bool HasExtra(unsigned char acType) const;
-  void *pHead;
-  void **ppTail;
-  void *pFlags;
-};
 class ExtraDataList {
 public:
   void *vtable;

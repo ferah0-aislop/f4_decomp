@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x14104e660
 namespace f4m_14104e660 {
@@ -652,11 +653,6 @@ namespace f4m_14104ef00 {
 
 class BGSEquipSlot;
 
-// An index into the equip slots.  src: PC_PDB_2019 BGSEquipIndex
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

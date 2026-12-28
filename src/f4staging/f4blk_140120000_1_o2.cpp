@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
 
 // @f4 0x140121000
 namespace f4m_140121000 {
@@ -629,10 +630,6 @@ public:
     ForEachResult FUN_1401208c0(LoadedRefFunc const& arFunc);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:

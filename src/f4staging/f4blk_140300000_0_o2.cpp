@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140300120
 namespace f4m_140300120 {
@@ -870,12 +871,6 @@ namespace f4m_140300e30 {
 #define TESModelDB_140300e30 TESModelDB
 
 
-// src: PC_PDB_2019 (TESBoundObject, reduced)
-class TESBoundObject_140300e30 : public TESForm_140300e30
-{
-public:
-    unsigned char auc20[0x68 - 0x20];
-};
 
 // src: PC_PDB_2019 (TESModel, reduced)
 class TESModel_140300e30

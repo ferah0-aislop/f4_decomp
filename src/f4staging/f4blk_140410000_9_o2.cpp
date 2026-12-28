@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140410000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESBoundObject.h"
 
 
 // @f4 0x140419010
@@ -667,11 +668,6 @@ int FUN_140419760(Args_140419760* args, Elem_140419760* e)
 
 // @f4 0x140419810
 namespace f4m_140419810 {
-// src: PDB 1.10.155
-struct TESBoundObject {
-    char pad0[0x1a];
-    unsigned char cFormType;
-};
 
 struct ContainerItemExtra;
 

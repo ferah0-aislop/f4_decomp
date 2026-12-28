@@ -7,6 +7,8 @@
 #include <new>
 #include "Setting.h"
 #include "TESForm.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140e07830
 namespace f4m_140e07830 {
@@ -977,169 +979,8 @@ class BGSTransform;
 class BGSSoundTagSet;
 
 // src: RTTI and the known form and bound object layouts
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-    virtual void ReservedVirtual001();
-    virtual void ReservedVirtual002();
-    virtual void ReservedVirtual003();
-    virtual void ReservedVirtual004();
-    virtual void ReservedVirtual005();
-    virtual void ReservedVirtual006();
-    virtual void ReservedVirtual007();
-    virtual void ReservedVirtual008();
-    virtual void ReservedVirtual009();
-    virtual void ReservedVirtual010();
-    virtual void ReservedVirtual011();
-    virtual void ReservedVirtual012();
-    virtual void ReservedVirtual013();
-    virtual void ReservedVirtual014();
-    virtual void ReservedVirtual015();
-    virtual void ReservedVirtual016();
-    virtual void ReservedVirtual017();
-    virtual void ReservedVirtual018();
-    virtual void ReservedVirtual019();
-    virtual void ReservedVirtual020();
-    virtual void ReservedVirtual021();
-    virtual void ReservedVirtual022();
-    virtual void ReservedVirtual023();
-    virtual void ReservedVirtual024();
-    virtual void ReservedVirtual025();
-    virtual void ReservedVirtual026();
-    virtual void ReservedVirtual027();
-    virtual void ReservedVirtual028();
-    virtual void ReservedVirtual029();
-    virtual void ReservedVirtual030();
-    virtual void ReservedVirtual031();
-    virtual void ReservedVirtual032();
-    virtual void ReservedVirtual033();
-    virtual void ReservedVirtual034();
-    virtual void ReservedVirtual035();
-    virtual void ReservedVirtual036();
-    virtual void ReservedVirtual037();
-    virtual void ReservedVirtual038();
-    virtual void ReservedVirtual039();
-    virtual void ReservedVirtual040();
-    virtual void ReservedVirtual041();
-    virtual void ReservedVirtual042();
-    virtual void ReservedVirtual043();
-    virtual void ReservedVirtual044();
-    virtual void ReservedVirtual045();
-    virtual void ReservedVirtual046();
-    virtual void ReservedVirtual047();
-    virtual void ReservedVirtual048();
-    virtual void ReservedVirtual049();
-    virtual void ReservedVirtual050();
-    virtual void ReservedVirtual051();
-    virtual void ReservedVirtual052();
-    virtual void ReservedVirtual053();
-    virtual void ReservedVirtual054();
-    virtual void ReservedVirtual055();
-    virtual void ReservedVirtual056();
-    virtual void ReservedVirtual057();
-    virtual void ReservedVirtual058();
-    virtual void ReservedVirtual059();
-    virtual void ReservedVirtual060();
-    virtual void ReservedVirtual061();
-    virtual void ReservedVirtual062();
-    virtual void ReservedVirtual063();
-    virtual void ReservedVirtual064();
-    virtual void ReservedVirtual065();
-    virtual void ReservedVirtual066();
-    virtual void ReservedVirtual067();
-    virtual void ReservedVirtual068();
-    virtual void ReservedVirtual069();
-    virtual void ReservedVirtual070();
-    virtual void ReservedVirtual071();
-    virtual void ReservedVirtual072();
-    virtual void ReservedVirtual073();
-    virtual void ReservedVirtual074();
-    virtual void ReservedVirtual075();
-    virtual void ReservedVirtual076();
-    virtual void ReservedVirtual077();
-    virtual void ReservedVirtual078();
-    virtual void ReservedVirtual079();
-    virtual void ReservedVirtual080();
-    virtual void ReservedVirtual081();
-    virtual void ReservedVirtual082();
-    virtual void ReservedVirtual083();
-    virtual void ReservedVirtual084();
-    virtual void ReservedVirtual085();
-    virtual void ReservedVirtual086();
-    virtual void ReservedVirtual087();
-    virtual void ReservedVirtual088();
-    virtual void ReservedVirtual089();
-    virtual void ReservedVirtual090();
-    virtual void ReservedVirtual091();
-    virtual void ReservedVirtual092();
-    virtual void ReservedVirtual093();
-    virtual void ReservedVirtual094();
-    virtual void ReservedVirtual095();
-    virtual void ReservedVirtual096();
-    virtual void ReservedVirtual097();
-    virtual void ReservedVirtual098();
-    virtual void ReservedVirtual099();
-    virtual void ReservedVirtual100();
-    virtual void ReservedVirtual101();
-    virtual void ReservedVirtual102();
 
-private:
-    struct BoundPoint
-    {
-        int16_t x;
-        int16_t y;
-        int16_t z;
-    };
 
-    struct ObjectTemplateItems
-    {
-        void* componentTable;
-        void* items;
-        void* combinations;
-    };
-
-    struct PreviewTransform
-    {
-        void* componentTable;
-        BGSTransform* transform;
-    };
-
-    struct SoundTags
-    {
-        void* componentTable;
-        BGSSoundTagSet* tagSet;
-    };
-
-    TESFile** sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    __declspec(align(8)) BoundPoint boundMin;
-    BoundPoint boundMax;
-    ObjectTemplateItems objectTemplate;
-    PreviewTransform previewTransform;
-    SoundTags soundTags;
-};
-
-// src: RTTI and the full-name accessor symbols
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void ReservedVirtual1();
-    virtual void ReservedVirtual2();
-    virtual void ReservedVirtual3();
-    virtual void ReservedVirtual4();
-    virtual void ReservedVirtual5();
-    virtual void ReservedVirtual6();
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-
-private:
-    const char* fullName;
-};
 
 // src: PC_PDB_2019 base layout and the disease spell type check
 class MagicItem : public TESBoundObject, public TESFullName

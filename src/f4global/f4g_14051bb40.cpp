@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
+#include "TESObjectCELL.h"
 
 __forceinline void* operator new(size_t size)
 {
@@ -53,13 +54,6 @@ struct FormSortFunc {
     }
 };
 
-class TESObjectCELL : public TESForm {
-public:
-    char fullName[0x10];
-    BSSpinLock GrassCreateLock;
-    BSSpinLock GrassTaskLock;
-    unsigned short sCellFlags;
-};
 
 class Script : public TESForm {
 public:

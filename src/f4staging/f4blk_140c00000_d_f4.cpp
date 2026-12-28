@@ -9,6 +9,7 @@
 #include <windows.h>
 #include <new>
 #include "BSFixedString.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140c0d460
 namespace f4m_140c0d460 {
@@ -37,10 +38,6 @@ inline bool operator==(const BSFixedString& arLeft, const BSFixedString& arRight
     return arLeft.pData == arRight.pData;
 }
 
-// A bound object of the game
-class TESBoundObject : public TESForm
-{
-};
 
 template <class T>
 class BSTEventSource;

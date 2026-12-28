@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e23000
 namespace f4m_140e23000 {
@@ -625,7 +626,6 @@ void FUN_140e23a10(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x140e23a90
 namespace f4m_140e23a90 {
-struct BGSEquipIndex { unsigned int index; };
 
 struct TESAmmo {
     char ammoData[0x16c];

@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140427070
 namespace f4m_140427070 {
@@ -556,7 +557,6 @@ unsigned int FUN_140427990(Object* apThis, Arg1* apArg1)
 
 // @f4 0x140427d40
 namespace f4m_140427d40 {
-class TESBoundObject : public TESForm {};
 class TBO_InstanceData;
 
 template <class T>

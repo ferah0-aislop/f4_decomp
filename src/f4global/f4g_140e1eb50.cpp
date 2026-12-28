@@ -9,6 +9,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include "Actor.h"
+#include "BGSEquipIndex.h"
 
 class AIProcess;
 class TESBoundObject;
@@ -141,12 +142,6 @@ public:
     unsigned int uiFlags;   // 0x38
 };
 
-// src: PDB 1.10.155 (struct and the member)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (class and the members)
 class EquippedItem

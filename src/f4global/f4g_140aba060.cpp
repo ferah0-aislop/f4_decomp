@@ -8,6 +8,7 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include <new>
+#include "ExtraDataList.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -23,11 +24,6 @@ namespace BGSInventoryListEvent {
     struct Event;
 }
 
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 // Stand-in for IKeywordFormBase: IKeywordFormBase.h leaves slot 1 as unresolved_vfunc_1.
 class RolloverKeywordFormBase

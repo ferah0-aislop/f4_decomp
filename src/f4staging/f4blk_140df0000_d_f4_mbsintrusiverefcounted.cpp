@@ -7,16 +7,13 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dfd310
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 namespace f4m_140dfd310 {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
-class BGSEquipIndex {
-public:
-    unsigned int value;
-};
 
 class BGSEquipSlot;
 class AIProcess;

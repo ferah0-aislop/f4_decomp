@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
+#include "TESFullName.h"
 
 // @f4 0x140c7a120
 namespace f4m_140c7a120 {
@@ -345,12 +346,6 @@ enum ArchetypeID {
 };
 }
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    const char* fullName;
-};
 
 class BGSMenuDisplayObject {
 public:

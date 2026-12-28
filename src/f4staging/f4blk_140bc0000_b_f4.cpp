@@ -6,6 +6,7 @@
 #include <new>
 #include <string.h>
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140bcb060
 namespace f4m_140bcb060 {
@@ -247,8 +248,6 @@ namespace BSContainer {
     };
 }
 
-class TESBoundObject : public TESForm {
-};
 
 // An item in an inventory.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 // The handle bits of a reference.  src: PC_PDB_2019 (class name)

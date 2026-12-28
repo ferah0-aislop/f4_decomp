@@ -5,10 +5,10 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1403eb950
 namespace f4m_1403eb950 {
-class TESObjectCELL;
 class TESActorBase;
 class TESBoundObject : public TESForm {};
 class TESActorBase : public TESBoundObject {};
@@ -61,10 +61,6 @@ public:
   char handlerState[0x100d];
   bool bClearingData;
   bool IsFormIDCreated(unsigned);
-};
-class TESObjectCELL {
-public:
-  void ClearPortalGraph();
 };
 class TES {
 public:

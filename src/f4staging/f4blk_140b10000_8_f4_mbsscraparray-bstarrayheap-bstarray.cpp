@@ -16,6 +16,8 @@
 #include <memory>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140b181b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -361,15 +363,9 @@ namespace InterfaceStrings
 }
 
 
-// src: PDB 1.10.155 (base, size)
-class TESBoundObject : public TESForm
-{
-public:
-    uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060;
-};
 
 // src: PDB 1.10.155 (the form components before the keyword form in TESObjectMISC: bases and sizes)
-class TESFullName : public BaseFormComponent { public: uint64_t unk008; };
+
 // src: PDB 1.10.155 (class, base, size)
 class BGSModelMaterialSwap : public BaseFormComponent { public: uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; };
 // src: PDB 1.10.155 (class, base, size)
@@ -818,7 +814,6 @@ enum EQUIP_TYPE
     ET_BOTH_HAND_EQUIP = 4,
     ET_WILL_EQUIP_AGAIN = 5
 };
-class TESBoundObject;
 class BGSObjectInstanceExtra;
 class ExtraDataList;
 class NiAVObject;

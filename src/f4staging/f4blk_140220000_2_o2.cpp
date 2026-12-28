@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BaseFormComponent.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140222060
 namespace f4m_140222060 {
@@ -481,15 +482,6 @@ struct BSAutoReadLock {
     ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
 };
 
-class TESBoundObject {
-public:
-    void* vfptr;
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BGSInventoryItem {
 public:
@@ -1056,7 +1048,6 @@ enum ForEachResult
 
 class BGSKeyword;
 class TBO_InstanceData;
-class TESBoundObject;
 
 // src: PC_PDB_2019 (ExtraDataList::GetInstanceData 0x14008a430)
 class ExtraDataList
@@ -1131,9 +1122,6 @@ public:
     BSTSmartPointer<Stack> spStackData; // 0x08
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 // A position in an array.
 template <class T>

@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "BaseExtraList.h"
 
 extern const __m128 DAT_142c49380;
 extern const __m128 DAT_142c49390;
@@ -91,13 +92,6 @@ public:
   BGSLoadGameSubBuffer Buffer;
 };
 
-class BaseExtraList {
-public:
-  BSExtraData *GetExtraData(unsigned char acType) const;
-  void *pHead;
-  void *pTail;
-  void *pFlags;
-};
 class ExtraDataList {
 public:
   void SetSavedHavokData(const BGSLoadGameSubBuffer &arBuffer);

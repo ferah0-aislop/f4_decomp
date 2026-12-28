@@ -8,6 +8,11 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "Setting.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESObject.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1402f2030
 namespace f4m_1402f2030 {
@@ -25,10 +30,6 @@ struct BaseFormComponent
 };
 
 
-struct TESFullName : BaseFormComponent
-{
-    char pad08[0x08];
-};
 
 struct TESDescription : BaseFormComponent
 {
@@ -146,10 +147,6 @@ struct BaseFormComponent
 };
 
 
-struct TESFullName : BaseFormComponent
-{
-    char pad08[0x08];
-};
 
 struct TESDescription : BaseFormComponent
 {
@@ -845,8 +842,6 @@ public:
     T* end() const { return (size == 0) ? NULL : static_cast<T*>(data) + size; }
 };
 
-class TESObject : public TESForm {
-};
 
 namespace BGSMod {
     namespace Template {
@@ -867,27 +862,8 @@ namespace BGSMod {
     }
 }
 
-class BGSPreviewTransform {
-public:
-    void* pTransform;
-    void* pPad;
-};
 
-class BGSSoundTagComponent : public BaseFormComponent {
-};
 
-class TESBoundObject : public TESObject {
-public:
-    struct BOUND_DATA {
-        short sBoundMin[3];
-        short sBoundMax[3];
-    };
-
-    BOUND_DATA BoundData;
-    BGSMod::Template::Items ObjectTemplate;
-    BGSPreviewTransform PreviewTransform;
-    BGSSoundTagComponent SoundTagComponent;
-};
 
 class IKeywordFormBase {
 public:
@@ -943,10 +919,6 @@ public:
     unsigned int uiSize;
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    const char* cFullName;
-};
 
 class TESDescription : public BaseFormComponent {
 public:
@@ -1090,10 +1062,7 @@ struct INSTANCE_FILTER
 };
 
 // src: reasoned, form components and sizes from the Mod layout.
-class TESFullName : public BaseFormComponent
-{
-    BSFixedString cFullName;
-};
+
 
 class TESDescription : public BaseFormComponent
 {
@@ -1460,12 +1429,6 @@ public:
     unsigned int ePriority;
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    BSFixedString cFullName;
-};
 
 class TESDescription
 {

@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "ExtraDataList.h"
 
 // @f4 0x1403f7040
 namespace f4m_1403f7040 {
@@ -404,7 +405,6 @@ namespace f4m_1403f7520 {
 // src: PC_PDB_2019 0x1403f7520
 
 class BSInputEnableLayer { public: unsigned int m_uiUserEvent; };
-class ExtraDataList {};
 class BSInputEnableManager {};
 
 struct DisableLambda { char const** reason; void* self; };

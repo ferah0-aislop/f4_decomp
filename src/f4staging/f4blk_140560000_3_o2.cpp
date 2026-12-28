@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <stddef.h>
 #include "TESForm.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x1405630f0
 namespace f4m_1405630f0 {
@@ -61,11 +62,6 @@ extern const unsigned char DAT_142cb4498[];
 struct BGSPerk;    // src: PDB 1.10.155
 struct SpellItem;  // src: PDB 1.10.155
 
-// BGSLocalizedString  // src: PDB 1.10.155
-struct BGSLocalizedString
-{
-    const void* StringData;
-};
 
 // BGSEntryPointFunctionDataActivateChoice : BGSEntryPointFunctionData  // src: PDB 1.10.155
 struct BGSEntryPointFunctionDataActivateChoice

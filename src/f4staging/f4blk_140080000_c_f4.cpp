@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x14008c230
 namespace f4m_14008c230 {
@@ -123,17 +124,12 @@ typedef uint64_t vfunc_t(...);
 
 class BSExtraData;
 class BSReadWriteLock;
-class BaseExtraList;
 class ExtraDataList;
 void FUN_14008c390(uint8_t *self,uint8_t *a2);
 class BSReadWriteLock {
 public:
     void LockForWrite();
     void UnlockWrite();
-};
-class BaseExtraList {
-public:
-    BSExtraData * UnlinkExtra(unsigned char);
 };
 class ExtraDataList {
 public:

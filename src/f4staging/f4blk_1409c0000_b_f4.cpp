@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1409cb1f0
 namespace f4m_1409cb1f0 {
@@ -97,11 +98,6 @@ public:
     {}
 };
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;
-};
 
 class ActorValueOwner
 {

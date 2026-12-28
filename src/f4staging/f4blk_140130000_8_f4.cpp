@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "TESFullName.h"
 
 // @f4 0x140138260
 namespace f4m_140138260 {
@@ -92,11 +93,7 @@ public:
 };
 
 // TESRace bases before BGSAttackDataForm (pdb offsets 0x20..0x98); their fields are not used here
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
+
 
 class TESDescription : public BaseFormComponent
 {

@@ -13,6 +13,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1424dfe70
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -129,7 +131,6 @@ struct BSNavmeshEdgeExtraInfo;
 struct BSNavmeshClosedDoorInfo;
 struct BSNavmeshTriangleDoorPortal;
 struct BSNavmeshWaypoint;
-class TESObjectCELL;
 
 // src: PDB 1.10.155 (the constructor, members at their offsets, the size, 0x30)
 struct BSNavmeshGrid
@@ -228,20 +229,6 @@ public:
     TESObjectCELL* FUN_14073dab0() const;
 };
 
-// src: PDB 1.10.155 (base class TESFullName: base, virtual slots 7 to 8 in descending slot order, the overrides
-// declared, static members, the size, 0x10, the gap named by its offset)
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    static const unsigned int uiComponentType;
-
-    unsigned char unknown008[0x8];
-};
 
 class BSNonReentrantSpinLock;
 class GameSettingCollection;
@@ -252,41 +239,6 @@ template <int I0, int I1> class BSUntypedPointerHandle;
 template <class T0> class SettingT;
 class TESObjectREFR;
 
-// src: PDB 1.10.155 (bases, the constructor, methods GetDataX and GetDataY, the member at its offset, static
-// members, the size, 0xf0, gaps named by their offset)
-class TESObjectCELL : public TESForm, public TESFullName
-{
-public:
-    TESObjectCELL();
-
-    int GetDataX() const;
-    int GetDataY() const;
-
-    static const unsigned int uiTypeID;
-    static const TESObjectCELL* pOptWorldSearchCell;
-    static TESWorldSpace* pOptWorldFound;
-    static int iNodeCullFlags;
-    static SettingT<GameSettingCollection> sDefaultCellName;
-    static SettingT<GameSettingCollection> fSeenDataUpdateRadius;
-    static SettingT<GameSettingCollection> iHoursToClearCorpses;
-    static SettingT<GameSettingCollection> iHoursToRespawnCell;
-    static SettingT<GameSettingCollection> iHoursToRespawnCellCleared;
-    static SettingT<GameSettingCollection> fSkyCellRefProcessDistanceMult;
-    static SettingT<GameSettingCollection> sDefaultInteriorCubeMapName;
-    static float fLodFadeTime;
-    static float fLodFadeThreshold;
-    static float fLodFadeInThreshold;
-    static float fLodFadeOutThreshold;
-    static bool bLoadingTempData;
-    static BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > AutoWaterReflectList;
-    static BSNonReentrantSpinLock AutoWaterListLock;
-    static const unsigned int uiMAX_CELL_NAME_LENGTH;
-    static const unsigned int sMaxHeightXYGranularity;
-
-    unsigned char unknown030[0x10];
-    unsigned short sCellFlags;
-    unsigned char unknown042[0xae];
-};
 
 namespace
 {

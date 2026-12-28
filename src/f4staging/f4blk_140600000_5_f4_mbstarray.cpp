@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BGSLocalizedString.h"
 
 // @f4 0x140605ad0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -44,11 +45,6 @@ extern int FormatTextBuffer(char *apDest, size_t auiSize, const char *apFormat, 
 extern const char *GetFaceTintCategoryName(int aSlot);
 
 
-class BGSLocalizedString {
-public:
-  void SetString(const char *apData);
-  BSFixedString *pData;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);

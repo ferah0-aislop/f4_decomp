@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <math.h>
 #include <type_traits>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140ec07c0
 namespace f4m_140ec07c0 {
@@ -54,10 +55,6 @@ public:
     virtual float GetActorValue(const ActorValueInfo& value) const;
 };
 
-// src: PC_PDB_2019
-class BGSEquipIndex {
-    uint32_t index;
-};
 
 extern const BGSEquipIndex DAT_1436e000c;
 

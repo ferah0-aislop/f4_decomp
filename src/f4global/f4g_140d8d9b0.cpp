@@ -4,6 +4,7 @@
 #include "ActorValue.h"
 #include "AIProcess.h"
 #include "BSPointerHandle.h"
+#include "TESObjectCELL.h"
 
 // Actor::DoTrap, Actor vtable slot 113.
 // src: PC_PDB_2019 0x140d8d9b0
@@ -82,11 +83,6 @@ public:
     hknpWorld* spWorldNP;   // 0x60
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 class bhkCharacterController
 {

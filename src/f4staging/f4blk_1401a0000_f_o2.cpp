@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "ExtraDataList.h"
 
 // @f4 0x1401af000
 namespace f4m_1401af000 {
@@ -1664,12 +1665,6 @@ class TESBoundObject;
 // The instance data of a base object (its mods).  src: RTTI
 class TBO_InstanceData;
 
-// src: RTTI
-class ExtraDataList {
-public:
-    // ExtraDataList::HasQuestObjectAlias  // src: modding community (Buffout 4 PDB)
-    bool FUN_1400989a0();
-};
 
 // The state of one inventory stack.  src: modding community (Buffout 4 PDB, name)
 struct InventoryStackState {
@@ -1703,7 +1698,7 @@ struct BGSInventoryItem {
 struct StackCountEd0f6f7e {
     BSContainer::ForEachResult operator()(BGSInventoryItem::Stack& stack)
     {
-        if (stack.extra->FUN_1400989a0()) {
+        if (stack.extra->HasQuestObjectAlias()) {
             total += stack.count;
         }
         return BSContainer::kContinue;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "TESObject.h"
 
 // @f4 0x140e13370
 namespace f4m_140e13370 {
@@ -31,21 +32,6 @@ class BSFixedString;
 template <class T> class NiPointer;
 template <class T> class BSStringT;
 enum COMMAND_REFUSAL_TYPE : int;
-class TESObject : public TESForm {
-public:
-  virtual bool IsBoundAnimObject();
-  virtual TESWaterForm *GetWaterType() const;
-  virtual bool IsAutoCalc() const;
-  virtual void SetAutoCalc(bool);
-  virtual void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &, bool);
-  virtual void UnClone3D(TESObjectREFR *a_requester);
-  virtual bool IsMarker();
-  virtual bool IsOcclusionMarker();
-  virtual bool ReplaceModel();
-  virtual unsigned IncRef();
-  virtual unsigned DecRef();
-  virtual NiAVObject *LoadGraphics(TESObjectREFR *a_ref);
-};
 class TESBoundObject : public TESObject {
 public:
   virtual TBO_InstanceData *CreateInstanceData(const TBO_InstanceData *) const;

@@ -5,10 +5,10 @@
 #include "NiPoint3A.h"
 #include "BSPointerHandle.h"
 #include <math.h>
+#include "TESObjectCELL.h"
 
 class NiAVObject;
 class Explosion;
-class TESObjectCELL;
 class bhkWorld;
 class hknpBSWorld;
 class bhkCharacterController;
@@ -83,11 +83,6 @@ public:
     bool GetAabb(hkAabb& arAabb) const;
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 class bhkPickData;
 

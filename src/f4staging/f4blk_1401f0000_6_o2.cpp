@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1401f6170
 namespace f4m_1401f6170 {
@@ -25,13 +26,6 @@ struct BSExtraData
     unsigned char cEtype;
 };
 
-// The head/tail of an extra-data chain.  src: PDB 1.10.155
-struct BaseExtraList
-{
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 // Reference-counted list of extras attached to a reference.  src: PDB 1.10.155
 struct ExtraDataList

@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x141326740
 namespace f4m_141326740 {
@@ -97,15 +98,6 @@ inline NiPointer<TESObjectREFR> GetSmartPointer(const BSPointerHandle<TESObjectR
     return spRef;
 }
 
-// src: PC_PDB_2019 (BaseExtraList)
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aucType) const throw();
-    bool RemoveExtra(unsigned char aucType) throw();
-
-    char cData[0x18];
-};
 
 // src: PC_PDB_2019 (ExtraDataList: the extra list at 0x08, its lock at 0x20)
 class ExtraDataList

@@ -11,6 +11,9 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "BaseExtraList.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1402f1160
 namespace f4m_1402f1160 {
@@ -40,12 +43,6 @@ void FUN_1402f1160(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1402f11c0
 namespace f4m_1402f11c0 {
-class TESBoundObject : public TESForm
-{
-public:
-    uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60;
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {
@@ -1110,12 +1107,6 @@ public:
     volatile unsigned int uiLock;
 };
 
-class BaseExtraList {
-public:
-    BSExtraData* pHead;
-    BSExtraData** pTail;
-    unsigned char aPresence[8];
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -1180,10 +1171,6 @@ public:
     unsigned int uiSize;
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    const char* cFullName;
-};
 
 class TESDescription : public BaseFormComponent {
 public:
@@ -1321,9 +1308,7 @@ struct INSTANCE_FILTER {
 };
 
 // src: PC_PDB_2019 component types
-class TESFullName : public BaseFormComponent {
-    BSFixedString fullName;
-};
+
 
 class TESDescription : public BaseFormComponent {
     unsigned int fileOffset;

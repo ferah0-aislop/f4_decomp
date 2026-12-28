@@ -9,10 +9,10 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "TESBoundObject.h"
 
 class Actor;
 class BSPathingAvoidNodeArray;
-class TESBoundObject : public TESForm {};
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;

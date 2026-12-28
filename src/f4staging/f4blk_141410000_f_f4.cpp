@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14141f000
 namespace f4m_14141f000 {
@@ -358,12 +360,6 @@ public:
     BSReadWriteLock* pLock;     // 00
 };
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    bool HasQuestObjectAlias() const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem)
 class BGSInventoryItem
@@ -531,13 +527,9 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-class TESBoundObject;
 
 class TESContainer;
 
-class TESBoundObject
-{
-};
 
 class TESForm
 {
@@ -1001,13 +993,9 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-class TESBoundObject;
 
 class TESContainer;
 
-class TESBoundObject
-{
-};
 
 class TESForm
 {

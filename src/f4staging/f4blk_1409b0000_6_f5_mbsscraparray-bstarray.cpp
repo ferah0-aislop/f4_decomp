@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include <float.h>
 #include <math.h>
+#include "TESBoundObject.h"
 
 // @f4 0x1409b6040
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -27,9 +28,6 @@ class BGSKeyword;
 class CombatController;
 class CombatGroup;
 class ActorValueInfo;
-class TESBoundObject : public TESForm
-{
-};
 
 struct OBJ_REFR
 {

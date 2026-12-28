@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1403bac30
 namespace f4m_1403bac30 {
@@ -33,10 +34,6 @@ struct BSAutoReadLock {
   }
 };
 
-class BaseExtraList {
-public:
-  char extraData[0x18];
-};
 extern bool FUN_140080710(const BaseExtraList *self, unsigned char acType) throw();
 
 class ExtraDataList {

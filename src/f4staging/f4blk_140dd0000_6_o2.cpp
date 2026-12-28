@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140dd61d0
 namespace f4m_140dd61d0 {
@@ -220,8 +222,6 @@ class ExtraDataList;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;};
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class TESObject:public TESForm {};
-class TESBoundObject:public TESObject {};
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BGSInventoryItem {
 public:

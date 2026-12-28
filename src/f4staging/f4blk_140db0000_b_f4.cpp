@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dbb0d0
 namespace f4m_140dbb0d0 {
@@ -28,10 +29,6 @@ public:
     void Deallocate(void* allocation, bool aligned);
 };
 
-class BGSEquipIndex {
-public:
-    unsigned int uiIndex;
-};
 
 class BipedAnim {
 public:

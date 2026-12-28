@@ -4,6 +4,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "Workshop_ContextData.h"
+#include "TESObjectCELL.h"
 
 enum COL_LAYER
 {
@@ -488,11 +489,6 @@ public:
     hknpBSWorld* spWorldNP;
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetHavokWorld();
-};
 
 extern __declspec(thread) unsigned char DAT_146a8d539;
 void FUN_141d6d890(const hknpBSWorld* apWorld);

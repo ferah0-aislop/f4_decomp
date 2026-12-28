@@ -12,6 +12,7 @@
 #include <atomic>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
 
 // @f4 0x1403bc730
 namespace f4m_1403bc730 {
@@ -111,12 +112,6 @@ namespace BGSWaterCollisionManager {
     class BGSWaterUpdateI;
 }
 
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-
-    BSFixedString fullName;
-};
 
 struct EXTERIOR_DATA {
     int32_t iCellX;

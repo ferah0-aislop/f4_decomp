@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <new>
+#include "ExtraDataList.h"
 
 // @f4 0x140099000
 namespace f4m_140099000 {
@@ -83,11 +84,6 @@ struct NameExtra_1400990b0
 
 struct BSExtraData;
 
-class ExtraDataList
-{
-public:
-    BSExtraData* GetByType(uint8_t type) throw();
-};
 
 NameExtra_1400990b0* FUN_1400a8f20(void* memory) throw();
 void FUN_140042fa0(ExtraDataList* list, NameExtra_1400990b0* extra) throw();
@@ -97,7 +93,7 @@ void FUN_1400990b0(ExtraDataList* list, const char* name)
 {
     if (name && *name)
     {
-        NameExtra_1400990b0* extra = (NameExtra_1400990b0*)list->GetByType(0xa6);
+        NameExtra_1400990b0* extra = (NameExtra_1400990b0*)list->GetExtraData(0xa6);
         if (!extra)
         {
             if (DAT_1438cce00 != 2)

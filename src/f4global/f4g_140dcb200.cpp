@@ -5,6 +5,7 @@
 
 #include "BSTSingletonImplicit.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 class NiAVObject : public NiRefObject
 {
 };
@@ -49,11 +50,6 @@ class TESRace
 };
 
 class bhkWorld;
-class TESObjectCELL
-{
-  public:
-    bhkWorld* GetbhkWorld() const;
-};
 
 struct hkQuat
 {
@@ -234,7 +230,7 @@ void FillCharacterControllerCInfo(const Actor& arActorC, bhkCharacterControllerC
     }
     bhkWorld* world = 0;
     if (self->pParentCell)
-        world = self->pParentCell->GetbhkWorld();
+        world = self->pParentCell->GetHavokWorld();
     arInfo.pWorld = world;
     arInfo.Init();
 }

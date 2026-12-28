@@ -9,11 +9,11 @@
 #include <float.h>
 #include <limits>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 class TESWorldSpace : public TESForm {};
-class TESObjectCELL : public TESForm {};
 static inline bool IsDisabled(const TESObjectREFR &ref) {
   return ((ref.iFormFlags >> 11) & 1) != 0;
 }

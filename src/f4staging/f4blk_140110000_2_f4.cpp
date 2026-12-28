@@ -10,6 +10,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "BSTArray_inst.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1401128f0
 namespace f4m_1401128f0 {
@@ -55,23 +56,6 @@ public:
 
 template <class T> class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> > {};
 
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
-    uint64_t uiUnknown08;   // meaning unknown (not used here)
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
-    uint64_t uiUnknown48;   // meaning unknown
-    uint64_t uiUnknown50;   // meaning unknown
-    uint64_t uiUnknown58;   // meaning unknown
-    uint64_t uiUnknown60;   // meaning unknown
-};
 
 class BGSModelMaterialSwap
 {

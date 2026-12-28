@@ -1,3 +1,6 @@
+#include "TESObject.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 template<int V0, int V1> class BSUntypedPointerHandle;
@@ -32,7 +35,6 @@ public:
 
 class TESObjectREFR;
 class TESActorBase;
-class TESBoundObject;
 class TESFaction;
 class ExtraDataList;
 class TESObjectCELL;
@@ -188,10 +190,6 @@ public:
     FIGHT_REACTION GetFactionCombatRelation(TESForm *apForm);
 };
 
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString sFullName;
-};
 
 class TESFaction : public TESForm {
 public:
@@ -199,20 +197,7 @@ public:
     TESReactionForm reaction;
 };
 
-class TESObject : public TESForm {};
 
-class TESBoundObject : public TESObject {
-public:
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
-    uint64_t uiUnknown48;   // meaning unknown
-    uint64_t uiUnknown50;   // meaning unknown
-    uint64_t uiUnknown58;   // meaning unknown
-    uint64_t uiUnknown60;   // meaning unknown
-};
 
 class TESBoundAnimObject : public TESBoundObject {};
 

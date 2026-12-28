@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // src: PDB 1.10.155 (function name over the lambda of RequiredItemArrayHasItem and the functor parameter)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -19,7 +20,6 @@ namespace BSContainer
     };
 }
 
-class TESBoundObject;
 class lambda_aa5ef5230115dd9bb3aca6976dacdb7e;
 
 // src: PC_PDB_2019 0x140036310
@@ -86,12 +86,6 @@ namespace BGSTypedFormValuePair
     unsigned int GetFormValue(BSTArray<BSTTuple<TESForm*, SharedVal>, BSTArrayHeapAllocator>* apPairs, const TESForm* apForm);
 }
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
 
 // src: PDB 1.10.155 (base, members; the size, 0x168)
 class TESObjectMISC : public TESBoundObject

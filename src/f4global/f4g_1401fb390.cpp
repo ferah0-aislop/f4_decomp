@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 class NiTransform {
 public:
@@ -179,7 +180,6 @@ static inline unsigned FindMovingStackedItem(const RefHandle &handle) {
   return found;
 }
 
-class TESBoundObject : public TESForm {};
 class ActorValueInfo : public TESForm {};
 class AIProcess {
 public:

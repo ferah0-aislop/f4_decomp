@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x1404824f0
 namespace f4m_1404824f0 {
@@ -131,11 +132,6 @@ public:
     void GetAttachRef(NiPointer<TESObjectREFR>& rspRef) const;
 };
 
-struct LOADED_REF_DATA
-{
-    unsigned char pad00[0x20];
-    unsigned short usFlags;  // 20
-};
 
 class TESForm
 {

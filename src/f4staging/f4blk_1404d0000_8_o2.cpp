@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <stdlib.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x1404d8040
 namespace f4m_1404d8040 {
@@ -1106,15 +1107,6 @@ class TESObjectWEAP : public TESForm
 {
 };
 
-// Which equipped item an attack uses.
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex() : uiIndex(0) {}
-    explicit BGSEquipIndex(unsigned int auiIndex) : uiIndex(auiIndex) {}
-
-    unsigned int uiIndex;
-};
 
 class Actor : public TESObjectREFR
 {

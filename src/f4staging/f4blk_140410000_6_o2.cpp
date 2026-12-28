@@ -16,6 +16,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140416000
 namespace f4m_140416000 {
@@ -1063,14 +1065,7 @@ class NiAVObject;
 class TESObjectCELL;
 class BGSInventoryList;
 
-// Only the TESForm base is used here.
-class TESObject : public TESForm
-{
-};
 
-class TESBoundObject : public TESObject
-{
-};
 struct LOADED_REF_DATA;
 
 

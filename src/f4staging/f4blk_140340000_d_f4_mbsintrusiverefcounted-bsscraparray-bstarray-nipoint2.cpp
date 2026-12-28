@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include <new>
+#include "BGSEquipIndex.h"
 
 // @f4 0x14034d490
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -44,12 +45,6 @@ class TESObjectCELL;
 class TESObjectREFR;
 class TESObjectWEAP;
 
-// src: PDB 1.10.155 (class, member)
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 // src: PDB 1.10.155 (the policy and Release): the last reference deletes the object
 template <class T>

@@ -1,11 +1,7 @@
 #include "f4_common.h"
+#include "ExtraDataList.h"
 
-class ExtraDataList;
 int FUN_141388570(uint64_t *a1,int64_t a2);
-class ExtraDataList {
-public:
-    char GetQuickkeyIndex() const;
-};
 
 int FUN_141388570(uint64_t *a1,int64_t a2)
 {

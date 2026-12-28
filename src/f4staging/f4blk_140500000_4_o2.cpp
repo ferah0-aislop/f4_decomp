@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "TESObject.h"
 
 // @f4 0x140504100
 namespace f4m_140504100 {
@@ -13,11 +14,6 @@ struct SCRIPT_PARAMETER;
 class Script;
 class ScriptLocals;
 
-// stand-in: TESObject (a base object)
-class TESObject {
-public:
-    virtual ~TESObject();
-};
 
 // stand-in: TESValueForm (the gold value component of a base object)
 class TESValueForm {

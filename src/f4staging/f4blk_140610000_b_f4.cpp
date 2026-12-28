@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include <new>
+#include "TESFullName.h"
 
 // @f4 0x14061b080
 namespace f4m_14061b080 {
@@ -128,10 +129,6 @@ template <class T, class Alloc, int N> class BSTObjectArena : public Alloc {
     }
 };
 
-class TESFullName : public BaseFormComponent {
-  public:
-    BSFixedString strFullName;
-};
 
 struct DIALOGUE_DATA {
     char cFlags;

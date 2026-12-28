@@ -12,6 +12,8 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "BSExtraData.h"
+#include "ExtraDataList.h"
+#include "TESObjectCELL.h"
 class TESObjectREFR;
 #include "BSPointerHandle.h"
 template <>
@@ -229,12 +231,6 @@ public:
     static bool SetMotion(NiAVObject* apObj, hknpMotionPropertiesId::Preset aePreset, bool abRecurse, bool abForce, bool abDeactivate);
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetbhkWorld() const;
-    void KillRefVelocities(TESObjectREFR& arRef);
-};
 
 class BSUtilities
 {
@@ -316,11 +312,6 @@ public:
 static_assert(offsetof(ExtraDismemberedLimbs, AppliedTo3D) == 0x1a, "AppliedTo3D");
 static_assert(offsetof(ExtraDismemberedLimbs, DismemberedLimbs) == 0x20, "DismemberedLimbs");
 
-class ExtraDataList
-{
-public:
-    ExtraDismemberedLimbs* GetDismembermentExtra();
-};
 
 struct BSTObjectArenaScrapAllocBase
 {
@@ -788,7 +779,7 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
         if (bAny)
         {
             NiAVObject* pObj = BSUtilities::GetObjectByName(p3D, DAT_1458d5010, true, true);
-            bhkWorld* pWorld = apThis->pParentCell->GetbhkWorld();
+            bhkWorld* pWorld = apThis->pParentCell->GetHavokWorld();
             pWorld->AddObjects(pObj, true, false, 0, true, 0);
             bhkWorld::SetMotion(pObj, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, false);
         }

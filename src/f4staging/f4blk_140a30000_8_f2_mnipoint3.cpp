@@ -12,6 +12,7 @@
 #include <math.h>
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140a386e0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -102,10 +103,6 @@ public:
     bool GetTravelLoc() const;
 };
 
-class TESObjectCELL : public TESForm {
-public:
-    float GetNorthRotation();
-};
 
 
 template <class T>

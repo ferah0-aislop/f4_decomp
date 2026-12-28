@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include <new>
 #include "BSHandleRefObject.h"
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140bacd80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -230,10 +232,6 @@ public:
 };
 
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -283,7 +281,6 @@ namespace IUUIIUtils {
                               const BSFixedStringCS&, Scaleform::GFx::Value&, float, float, float);
 }
 
-class TESBoundObject : public TESForm {};
 
 struct RobotInstanceData {
     BSTArray<TESBoundObject*>* GetForcedInventory() const { return pForcedInventory; }

@@ -5,8 +5,8 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
+#include "TESBoundObject.h"
 
-class TESBoundObject : public TESForm {};
 class CombatController {
 public:
     unsigned char state[0x18b];

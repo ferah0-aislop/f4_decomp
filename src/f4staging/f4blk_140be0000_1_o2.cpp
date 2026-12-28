@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocalizedString.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140be10d0
 namespace f4m_140be10d0 {
@@ -247,13 +249,7 @@ int32_t ObjectSmallArray::FUN_140be14a0(void* const& object, uint32_t start) {
 // @f4 0x140be1500
 namespace f4m_140be1500 {
 // src: PC_PDB_2019 0x140be1500
-class BGSLocalizedString
-{
-public:
-    bool GetEquals(const BGSLocalizedString& arOther) const;
 
-    void* StringData;       // BSFixedStringCS
-};
 
 struct PartEntry140be1500
 {
@@ -1534,10 +1530,6 @@ class BGSObjectInstanceT : public BGSObjectInstance {
 public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance((TESForm*)apObject, apInstanceData) {}
 };
-class BGSEquipIndex {
-public:
-        unsigned index;
-};
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM {
 };
@@ -1577,7 +1569,7 @@ struct lambda_eef387d645cbda73c6cac67e00eaf5b4 {
         if ((*ppActor)->GetDismembered((BGSBodyPartDefs::LIMB_ENUM)arPart.eLimb))
             return;
         bool bEquipped = arPart.eLimb == 0x11 ?
-            (*ppActor)->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(0, 0)).index != 0xffffffffu : true;
+            (*ppActor)->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(0, 0)).uiIndex != 0xffffffffu : true;
         if (!bEquipped)
             return;
         unsigned uiIndex;

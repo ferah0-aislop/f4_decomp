@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1412441e0
 namespace f4m_1412441e0 {
@@ -275,10 +276,6 @@ public:
     typename T::InstanceData* instanceData;
 };
 
-class BGSEquipIndex {
-public:
-    uint32_t index;
-};
 
 class Actor {
 public:

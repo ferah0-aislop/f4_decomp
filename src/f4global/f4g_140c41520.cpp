@@ -5,17 +5,9 @@
 #include "BSFixedString.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include "ActorValue.h"
+#include "TESFullName.h"
 
 
-struct TESFullName {
-    struct Methods {
-        void *baseMethods[8];
-        const char *(*getFullName)(const TESFullName *);
-    };
-    const Methods *methods;
-    void *strFullName;
-    const char *GetFullName() const { return methods->getFullName(this); }
-};
 class MagicItem {
 public:
     char formData[0x68];

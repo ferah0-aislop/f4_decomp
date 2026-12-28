@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
+#include "BaseExtraList.h"
 
 class BSTArrayIteratorBase
 {
@@ -132,15 +133,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const;
-
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
-};
 
 class ExtraDataList
 {

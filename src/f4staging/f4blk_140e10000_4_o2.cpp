@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140e14010
 namespace f4m_140e14010 {
@@ -269,7 +270,6 @@ extern "C" void FUN_140e146f0(Cls_140e146f0* self, int index, uint8_t flag1, uin
 
 // @f4 0x140e149e0
 namespace f4m_140e149e0 {
-class TESBoundObject : public TESForm {};
 template<int Bits, int AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned iBits;

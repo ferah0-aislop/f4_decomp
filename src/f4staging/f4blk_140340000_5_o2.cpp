@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BGSPreviewTransform.h"
+#include "TESFullName.h"
 
 // @f4 0x140345020
 namespace f4m_140345020 {
@@ -519,11 +521,6 @@ namespace Template {
 }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    TESForm* transform;
-};
 
 class BGSSoundTagSet;
 class BGSSoundTagComponent : public BaseFormComponent
@@ -548,11 +545,7 @@ public:
 };
 
 // src: RTTI, base classes preceding and including the model component
-class TESFullName : public BaseFormComponent
-{
-public:
-    BSFixedString fullName;
-};
+
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {};

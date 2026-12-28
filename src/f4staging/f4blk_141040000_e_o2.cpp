@@ -13,6 +13,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x14104e000
 namespace f4m_14104e000 {
@@ -78,10 +79,6 @@ class BGSEquipSlot : public TESForm {
 public:
   BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator> ParentSlotA;
   unsigned int uiFlags;
-};
-class BGSEquipIndex {
-public:
-  unsigned index;
 };
 extern BGSEquipIndex DAT_1458e2998;
 extern float DAT_143722c28;
@@ -362,11 +359,6 @@ namespace f4m_14104e380 {
 
 class BGSEquipSlot;
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -950,11 +942,6 @@ namespace f4m_14104eb90 {
 
 class BGSEquipSlot;
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

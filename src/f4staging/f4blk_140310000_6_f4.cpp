@@ -10,6 +10,11 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSSoundTagComponent.h"
+#include "BGSPreviewTransform.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140316230
 namespace f4m_140316230 {
@@ -309,9 +314,7 @@ extern BGSAction* DAT_1458e3528;   // the action sent to the lead user (real nam
 
 // The base classes below only place TESFurniture's fields at their real offsets (PC_PDB_2019 layouts of
 // TESObjectACTI and TESBoundObject); the members of the small components are not used here.
-class TESObject : public TESForm
-{
-};
+
 
 namespace BGSMod
 {
@@ -327,40 +330,13 @@ namespace BGSMod
     }
 }
 
-class BGSPreviewTransform : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
-class BGSSoundTagComponent : public BaseFormComponent
-{
-};
 
-class TESBoundObject : public TESObject
-{
-public:
-    struct BOUND_DATA
-    {
-        uint64_t uiUnknown00;   // meaning unknown
-        uint32_t uiUnknown08;   // meaning unknown
-    };
-
-    BOUND_DATA BoundData;                     // +20
-    BGSMod::Template::Items ObjectTemplate;   // +30
-    BGSPreviewTransform PreviewTransform;     // +50
-    BGSSoundTagComponent SoundTagComponent;   // +60
-};
 
 class TESBoundAnimObject : public TESBoundObject
 {
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 class TESModel : public BaseFormComponent
 {

@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 namespace BSContainer
 {
@@ -87,10 +88,6 @@ public:
 
 class TESContainer;
 
-// src: PC_PDB_2019 (TESBoundObject, a TESForm)
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList

@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140dbc770
 namespace f4m_140dbc770 {
@@ -459,11 +460,6 @@ void FUN_140dbc990(Actor* object)
 
 // @f4 0x140dbc9a0
 namespace f4m_140dbc9a0 {
-class TESObjectCELL {
-public:
-  unsigned char pad_0000[0x44];
-  unsigned char cCellState;
-};
 
 class BGSSaveLoadGame {
 public:

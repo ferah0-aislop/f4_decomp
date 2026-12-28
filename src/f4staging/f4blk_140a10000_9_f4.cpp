@@ -5,33 +5,16 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <new>
+#include "BGSEquipIndex.h"
+#include "TESObject.h"
 
 // @f4 0x140a19c00
 namespace f4m_140a19c00 {
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
-};
 extern BGSEquipIndex DAT_1458e2998;
 class TESWaterForm;
 class NiAVObject;
 template <class T> class NiPointer;
 class TBO_InstanceData;
-class TESObject : public TESForm {
-public:
-  virtual bool IsBoundAnimObject();
-  virtual TESWaterForm *GetWaterType() const;
-  virtual bool IsAutoCalc() const;
-  virtual void SetAutoCalc(bool __formal);
-  virtual void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &, bool);
-  virtual void UnClone3D(TESObjectREFR *apRequester);
-  virtual bool IsMarker();
-  virtual bool IsOcclusionMarker();
-  virtual bool ReplaceModel();
-  virtual unsigned int IncRef();
-  virtual unsigned int DecRef();
-  virtual NiAVObject *LoadGraphics(TESObjectREFR *apRef);
-};
 class TESBoundObject : public TESObject {
 public:
   virtual TBO_InstanceData *

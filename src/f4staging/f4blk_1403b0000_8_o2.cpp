@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1403b81d0
 namespace f4m_1403b81d0 {
@@ -691,11 +692,6 @@ public:
     if (pLock)
       pLock->UnlockWrite();
   }
-};
-class BaseExtraList {
-public:
-  bool RemoveExtra(unsigned char);
-  char list[0x18];
 };
 struct ExtraDataList {
   unsigned long long refs;

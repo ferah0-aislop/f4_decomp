@@ -18,6 +18,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "TESObjectCELL.h"
 namespace DirectX {
 struct XMVECTORF32 { union { float f[4]; __m128 v; }; };
 extern const XMVECTORF32 g_XMNegateX;
@@ -268,10 +269,6 @@ class bhkWorld {
     hknpBSWorld *spWorldNP;
 };
 
-class TESObjectCELL {
-  public:
-    bhkWorld *GetHavokWorld();
-};
 
 class BSTriShape;
 class NiObjectNET : public NiObject {};

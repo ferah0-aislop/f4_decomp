@@ -5,6 +5,10 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BGSEquipIndex.h"
+#include "TESFullName.h"
+#include "TESObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140bd5720
 namespace f4m_140bd5720 {
@@ -31,28 +35,8 @@ public:
 };
 
 
-class TESObject : public TESForm
-{
-};
 
-// BoundData, ObjectTemplate, PreviewTransform and SoundTagComponent in the pdb; not used here.
-class TESBoundObject : public TESObject
-{
-    uint64_t uiUnknown20; // meaning unknown
-    uint64_t uiUnknown28; // meaning unknown
-    uint64_t uiUnknown30; // meaning unknown
-    uint64_t uiUnknown38; // meaning unknown
-    uint64_t uiUnknown40; // meaning unknown
-    uint64_t uiUnknown48; // meaning unknown
-    uint64_t uiUnknown50; // meaning unknown
-    uint64_t uiUnknown58; // meaning unknown
-    uint64_t uiUnknown60; // meaning unknown
-};
 
-class TESFullName : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {
@@ -268,10 +252,6 @@ public:
   };
   Methods *methods;
   unsigned moveFlags, weaponFlags;
-};
-class BGSEquipIndex {
-public:
-  unsigned index;
 };
 template <unsigned A, unsigned B> class BSUntypedPointerHandle {
 public:

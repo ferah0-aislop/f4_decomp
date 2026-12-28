@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "TESBoundObject.h"
 
 // @f4 0x141273080
 namespace f4m_141273080 {
@@ -684,9 +685,6 @@ public:
     uint32_t size;
 };
 
-// An object with bounds.  src: RTTI
-class TESBoundObject : public TESForm {
-};
 
 // A hash table: objects to counts.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)

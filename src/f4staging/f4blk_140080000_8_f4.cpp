@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1400881a0
 namespace f4m_1400881a0 {
@@ -403,35 +404,6 @@ bool FUN_1400a3d70(const FollowerArray* apSource, FollowerArray& arDest);
 // ExtraDataList::GetByType
 BSExtraData* FUN_1400436a0(class ExtraDataList* apList, uint8_t aeType);
 
-// src: PC_PDB_2019 (class and member names)
-class BaseExtraList {
-public:
-    BSExtraData* AddExtra(BSExtraData* apExtra);
-
-    bool HasType(uint8_t aeType) const
-    {
-        if (!pPresenceBits)
-            return false;
-        return ((pPresenceBits[aeType >> 3] >> (aeType % 8)) & 1) != 0;
-    }
-
-    BSExtraData* GetByType(uint8_t aeType) const
-    {
-        BSExtraData* pFound = nullptr;
-        if (HasType(aeType)) {
-            for (BSExtraData* pExtra = pHead; pExtra && !pFound; pExtra = pExtra->pNext) {
-                if (pExtra->ucType == aeType) {
-                    pFound = pExtra;
-                }
-            }
-        }
-        return pFound;
-    }
-
-    BSExtraData* pHead;        // 00
-    BSExtraData** ppTail;      // 08
-    uint8_t* pPresenceBits;    // 10
-};
 
 // src: PC_PDB_2019 (class and member names)
 class ExtraDataList {

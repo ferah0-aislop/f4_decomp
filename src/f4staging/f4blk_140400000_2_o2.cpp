@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "LOADED_REF_DATA.h"
 
 
 // @f4 0x140402270
@@ -264,12 +265,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (LOADED_REF_DATA: its flags at 0x20)
-struct LOADED_REF_DATA
-{
-    char cData00[0x20];
-    unsigned short usFlags;   // 0x20: bit 0 = the physics is attached (name assumed)
-};
 
 namespace TESAudio
 {

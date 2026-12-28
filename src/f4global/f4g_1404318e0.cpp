@@ -4,9 +4,9 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESObjectCELL.h"
 
 class NiAVObject;
-class TESObjectCELL;
 
 namespace BSStringPool
 {
@@ -172,12 +172,6 @@ public:
     LOADED_REF_DATA* pLoadedData;     // 0xf0
 };
 
-// src: PC_PDB_2019 (TESObjectCELL)
-class TESObjectCELL
-{
-public:
-    static void QueueAnimatedRefOperation(TESObjectREFR* apRef, bool abAdd);   // src: PC_PDB_2019 0x1403e1210
-};
 
 // src: PC_PDB_2019 (BGSOpenCloseForm)
 class BGSOpenCloseForm

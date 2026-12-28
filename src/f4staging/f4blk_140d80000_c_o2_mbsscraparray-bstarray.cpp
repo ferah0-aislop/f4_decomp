@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BaseExtraList.h"
 
 // @f4 0x140d8ca80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -21,9 +22,6 @@ class BSReadWriteLock {
 public:
   unsigned writerThread;
   volatile unsigned lockCount;
-};
-struct BaseExtraList {
-  void *head, *tail, *presence;
 };
 struct ExtraDataList {
   void *handle;

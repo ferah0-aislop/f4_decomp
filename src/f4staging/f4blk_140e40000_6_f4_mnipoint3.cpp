@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140e46aa0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -62,13 +63,6 @@ public:
     T* GetObject() const { return reinterpret_cast<T*>(pObject); }
 };
 
-class BGSEquipIndex
-{
-public:
-    BGSEquipIndex() {}
-
-    uint32_t uiIndex;
-};
 
 class BGSProjectile
 {

@@ -7,6 +7,8 @@
 #include <type_traits>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESFullName.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140079000
 namespace f4m_140079000 {
@@ -95,23 +97,7 @@ public:
     const BGSKeyword* pKeyword;  // 18
 };
 
-// src: PC_PDB_2019 (TESBoundObject, reduced)
-class TESBoundObject
-{
-public:
-    virtual ~TESBoundObject();
 
-    char unk08[0x68 - 0x08];
-};
-
-// src: PC_PDB_2019 (TESFullName, reduced)
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    const char* pFullName;  // 08
-};
 
 // src: PC_PDB_2019 (BaseFormComponent)
 class BaseFormComponent

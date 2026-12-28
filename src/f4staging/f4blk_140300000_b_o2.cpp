@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSSimpleList.h"
 #include <string.h>
+#include "TESBoundObject.h"
 
 // @f4 0x14030b020
 namespace f4m_14030b020 {
@@ -203,9 +204,6 @@ namespace f4m_14030b490 {
 extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
-// src: RTTI (TESBoundObject)
-class TESBoundObject : public TESForm {
-};
 
 // An object and its stacks.  src: PC_PDB_2019 (BGSInventoryItem)
 class BGSInventoryItem {
@@ -372,9 +370,6 @@ extern const void* DAT_142c496c8[];
 
 class ContainerItemExtra;
 
-// src: RTTI (TESBoundObject)
-class TESBoundObject : public TESForm {
-};
 
 // One entry of a container.  src: PC_PDB_2019 ContainerObject
 struct ContainerObject {

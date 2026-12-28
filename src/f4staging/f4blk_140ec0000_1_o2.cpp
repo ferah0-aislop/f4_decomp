@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <new>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140ec1110
 namespace f4m_140ec1110 {
@@ -41,10 +42,6 @@ public:
     if (p && !_InterlockedDecrement(&p->refCount))
       delete p;
   }
-};
-class BGSEquipIndex {
-public:
-  unsigned uiIndex;
 };
 extern BGSEquipIndex DAT_1458e2998;
 class HUDModeType;

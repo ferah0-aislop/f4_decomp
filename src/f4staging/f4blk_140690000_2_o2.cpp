@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x140692030
 namespace f4m_140692030 {
@@ -256,10 +257,6 @@ public:
 };
 
 
-class TESFullName : public BaseFormComponent
-{
-    const char* fullName;
-};
 
 class TESModel : public BaseFormComponent
 {

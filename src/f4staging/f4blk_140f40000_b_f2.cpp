@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <math.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140f4b080
 namespace f4m_140f4b080 {
@@ -25,10 +26,6 @@ public:
   }
 };
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
-class BGSEquipIndex {
-public:
-  unsigned index;
-};
 class TESObjectWEAP : public TESForm {
 public:
   class InstanceData : public TBO_InstanceData {

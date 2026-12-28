@@ -9,6 +9,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x1406191d0
 namespace f4m_1406191d0 {
@@ -45,13 +46,6 @@ public:
     uint8_t pad1b[0x20 - 0x1b];
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 class TESTopic;
 
@@ -987,10 +981,6 @@ struct BaseFormComponent
 };
 
 
-struct TESFullName : BaseFormComponent
-{
-    void* strFullName;
-};
 
 struct DIALOGUE_DATA
 {

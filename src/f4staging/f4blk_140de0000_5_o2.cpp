@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140de5030
 namespace f4m_140de5030 {
@@ -452,9 +453,6 @@ public:
 	volatile long refCount;
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 class Actor;
 

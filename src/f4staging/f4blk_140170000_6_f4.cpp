@@ -6,6 +6,7 @@
 #include <new>
 #include <string.h>
 #include "TESForm.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1401768e0
 namespace f4m_1401768e0 {
@@ -455,11 +456,6 @@ public:
     bool GetPermanentlyPersistent() const;
 };
 
-class TESObjectCELL : public TESForm {
-public:
-    unsigned int GetGroupBlockKey();
-    unsigned int GetGroupSubBlockKey();
-};
 
 class BGSConstructFormsMap;
 
@@ -995,10 +991,6 @@ public:
     bool GetPermanentlyPersistent() const;
 };
 
-class TESObjectCELL : public TESForm {
-public:
-    unsigned int GetGroupBlockKey();
-};
 
 class BGSConstructFormsMap : public BSTHashMap<unsigned int, TESForm*> {
 public:

@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <math.h>
 #include <string.h>
+#include "TESBoundObject.h"
 
 // @f4 0x14040e9e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -22,9 +23,6 @@ class TESFile
 {
   public:
     bool NextChunk();
-};
-class TESBoundObject : public TESForm
-{
 };
 extern unsigned FUN_1401312a0(TESFile*);
 // The chunk selector compares the full 32-bit chunk ID.

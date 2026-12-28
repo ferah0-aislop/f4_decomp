@@ -17,6 +17,7 @@
 #include "BSSpinLock.h"
 #include "BSNonReentrantSpinLock.h"
 #include "BSTArray.h"
+#include "LOADED_REF_DATA.h"
 
 // @f4 0x1403e0090
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -132,7 +133,6 @@ class BSFadeNode;
 class BSXFlags;
 class BSAnimationGraphManager;
 class PortalLinkedRefData;
-struct LOADED_REF_DATA;
 struct LOADED_CELL_DATA;
 
 template<class ReferencedObject, class ManagerType> class BSPointerHandleManagerInterface
@@ -571,11 +571,6 @@ public:
     bool GetNoFlicker() const;
 };
 
-struct LOADED_REF_DATA
-{
-    uint8_t pad00[0x20];
-    uint16_t usFlags;
-};
 
 struct LOADED_CELL_DATA
 {

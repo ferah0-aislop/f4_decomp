@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x1402261e0
 namespace f4m_1402261e0 {
@@ -298,15 +300,7 @@ namespace BSContainer {
 using BSContainer::ForEachResult;
 
 class TESWorldSpace;
-class BGSLocalizedString {
-    const char* pData;
-};
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString cFullName;
-};
 
 template <class T>
 struct BSTSmartPointer { T* pPtr; };
@@ -459,10 +453,6 @@ public:
     ForEachResult FUN_140223c40(LoadedRefFunc const& arFunc);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -546,10 +536,6 @@ public:
     ForEachResult FUN_140223970(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -632,10 +618,6 @@ public:
     ForEachResult FUN_140223a20(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
-struct TESFullName {
-    virtual ~TESFullName();
-    const char* cFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName {
 public:

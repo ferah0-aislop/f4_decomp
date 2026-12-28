@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSEquipIndex.h"
 
 // @f4 0x140dbe7b0
 namespace f4m_140dbe7b0 {
@@ -210,7 +211,6 @@ template <class T, class P> class BSTSmartPointer;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class P> class BSTSmartPointer { public: T* pPtr; };
 
-class BGSEquipIndex { public: unsigned int uiIndex; };
 class TESObjectWEAP { public: char pad[0x2cf]; unsigned char weaponType; };
 class Actor;
 class AIProcess {

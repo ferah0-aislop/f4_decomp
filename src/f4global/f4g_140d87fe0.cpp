@@ -16,6 +16,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BaseExtraList.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -129,12 +130,6 @@ class bhkNPCollisionObject {
 class bhkCharacterController : public bhkNPCollisionObject {};
 class bhkWorld;
 
-class BaseExtraList {
-  public:
-    BSExtraData *head;
-    BSExtraData **tail;
-    unsigned char *presence;
-};
 
 extern BSExtraData *FUN_140080680(BaseExtraList const *self, unsigned char acType);
 extern NiPoint3 const &FUN_140d704e0(Actor const *self);

@@ -3,6 +3,7 @@
 #include <float.h>
 #include "Actor.h"
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
@@ -38,7 +39,6 @@ class CombatGroup;
 class PlayerCharacter;
 class ProcessLists;
 class TES;
-class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
 class bhkCharacterController;
@@ -122,11 +122,6 @@ static inline TravelOffset operator+(const NiPoint3A &a, const NiPoint3A &b) {
   _mm_store_ps(&result.x, _mm_add_ps(_mm_load_ps(&a.x), _mm_load_ps(&b.x)));
   return result;
 }
-class TESObjectCELL {
-public:
-  char form[64];
-  unsigned short sCellFlags;
-};
 extern unsigned DAT_1438cce04;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct ObjectHandle : RefHandle {

@@ -9,11 +9,11 @@
 #include "MemoryManager.h"
 #include <emmintrin.h>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140187a00
 namespace f4m_140187a00 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class TESObjectCELL : public TESForm {};
 class NiAVObject : public NiRefObject {};
 class BGSLoadGameBuffer {
 public:

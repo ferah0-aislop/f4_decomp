@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x1406c62d0
 namespace f4m_1406c62d0 {
@@ -824,12 +825,6 @@ public:
   void SetTargetActivated(bool abFlag) throw();
 };
 
-class TESBoundObject {
-public:
-  virtual ~TESBoundObject() throw();
-  char pad08[0x12];
-  unsigned char formType;
-};
 
 #define V1(n) virtual void n() throw();
 #define V4(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3)
@@ -967,7 +962,7 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const AttachRef
         int iCount = spref->baseObject == pActivateObject ? 1 : spref->GetInventoryObjectCount(pActivateObject);
         int iNum = iCount < iNumToActivate ? iCount : iNumToActivate;
         if (p3D)
-          pActor->QueueAttachDogObject((ENUM_FORM_ID)spref->baseObject->formType, p3D, spref->baseObject);
+          pActor->QueueAttachDogObject((ENUM_FORM_ID)spref->baseObject->cFormType, p3D, spref->baseObject);
         spref->ActivateRef(pActor, 0, 1, false, false, false);
         iNumToActivate -= iNum;
         if (pProcess)

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BaseExtraList.h"
 
 // @f4 0x140e103f0
 namespace f4m_140e103f0 {
@@ -273,14 +274,6 @@ inline void UnlockWord(uint32_t& word) {
 
 #endif
 
-class BaseExtraList {
-public:
-    bool HasExtra(uint8_t type) const;      // 0x140080710
-
-    void* head;
-    void* tail;
-    uint8_t* presence;
-};
 
 class ExtraDataList {
 public:

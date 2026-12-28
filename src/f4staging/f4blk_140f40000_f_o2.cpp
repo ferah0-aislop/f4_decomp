@@ -7,6 +7,7 @@
 #include <float.h>
 #include "Setting.h"
 #include "TESForm.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140f4f000
 namespace f4m_140f4f000 {
@@ -1061,8 +1062,6 @@ public:
 class TESFile;
 struct TESFileContainer {
     TESFile** files;
-};
-class TESBoundObject : public TESForm {
 };
 
 // Form type 0x2D: an actor base (NPC_).  src: modding community (form type list)

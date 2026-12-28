@@ -14,6 +14,7 @@
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiPointer.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x141188770
 namespace f4m_141188770 {
@@ -343,11 +344,6 @@ class CombatBehaviorController;
 class CombatState;
 class CombatProjectileAimController;
 
-class BGSEquipIndex
-{
-public:
-    unsigned int uiIndex;
-};
 
 template <class T>
 class NiPointer

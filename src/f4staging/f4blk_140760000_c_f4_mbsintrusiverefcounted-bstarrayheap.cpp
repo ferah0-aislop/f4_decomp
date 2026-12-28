@@ -15,6 +15,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <new>
+#include "TESFullName.h"
 
 // @f4 0x14076cc70
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -264,10 +265,6 @@ public:
 
 class TESWorldSpace : public TESForm {};
 
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString strFullName;
-};
 
 class ExtraDataList;
 class TESObjectLAND;

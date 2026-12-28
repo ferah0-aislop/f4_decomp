@@ -12,6 +12,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x1401ad330
 namespace f4m_1401ad330 {
@@ -352,11 +354,6 @@ class BSPointerHandle : public Handle
 
 
 
-class BGSEquipIndex
-{
-public:
-    uint32_t uiIndex;   // name is a guess
-};
 
 class TESForm
 {
@@ -627,15 +624,6 @@ struct BSAutoLockReadLockPolicy
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char aeType) const;
-
-    void* pHead;
-    void* pTail;
-    void* pPresenceBits;
-};
 
 class ExtraDataList
 {

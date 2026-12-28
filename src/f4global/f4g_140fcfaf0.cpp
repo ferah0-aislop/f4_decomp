@@ -16,6 +16,7 @@
 #include <math.h>
 
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 struct hknpThreadSafetyCheck
 {
@@ -48,11 +49,6 @@ public:
     hknpWorld* world;
 };
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetbhkWorld() const;
-};
 
 extern const __m128 DAT_142c4a520; // positive infinity in all lanes
 extern const __m128 DAT_142c66b00; // -1 in all lanes
@@ -630,7 +626,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
 {
     ScopedPickContext memoryContext;
     bhkWorld* world =
-        (apProjectile && apProjectile->pParentCell) ? apProjectile->pParentCell->GetbhkWorld() : nullptr;
+        (apProjectile && apProjectile->pParentCell) ? apProjectile->pParentCell->GetHavokWorld() : nullptr;
     bool result = false;
     if ((arPickData.eCollectorType & 0xFFFFFFFD) == 0 && world)
     {

@@ -13,6 +13,8 @@
 #include "BSTEventSource.h"
 #include <windows.h>
 #include <string.h>
+#include "BGSLocalizedString.h"
+#include "TESFullName.h"
 
 // @f4 0x140c36de0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -261,21 +263,12 @@ public:
 };
 
 
-class BGSLocalizedString {
-public:
-    BSFixedStringCS StringData;
-};
 
 class BGSStoryManagerTreeForm : public TESForm {
 public:
     uint32_t uiUnknown20;  // meaning unknown
 };
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString uiUnknown08;  // meaning unknown
-};
 
 struct QUEST_DATA {
     float fUnknown00;  // meaning unknown

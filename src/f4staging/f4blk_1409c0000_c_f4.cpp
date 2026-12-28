@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BaseExtraList.h"
 
 // @f4 0x1409cc290
 namespace f4m_1409cc290 {
@@ -689,14 +690,6 @@ public:
 const unsigned char EXTRA_DATA_CD = 0xCD;
 const unsigned char EXTRA_DATA_CE = 0xCE;
 
-class BaseExtraList {
-public:
-    bool RemoveExtra(unsigned char aeType);
-
-    void* pUnknown00;
-    void* pUnknown08;
-    void* pUnknown10;
-};
 
 class ExtraDataList {
 public:

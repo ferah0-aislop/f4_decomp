@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "ScriptLocals.h"
 #include "SCRIPT_PARAMETER.h"
+#include "ExtraDataList.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 // GetActorHandle takes the actor followed by the address of its return object.
@@ -141,10 +142,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
 class BGSLoadGameSubBuffer {
 public:
     void CreateLoadFormData(BGSLoadFormBuffer&, TESForm*);
-};
-class ExtraDataList {
-public:
-    BGSLoadGameSubBuffer* GetSavedAnimation() const;
 };
 // The holder is a base of the live reference. The call adjusts it without a null test.
 struct AnimationBases : TESForm, BSHandleRefObject, BSTEventSink<BSActiveGraphIfInactiveEvent>,

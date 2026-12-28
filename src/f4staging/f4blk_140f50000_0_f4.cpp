@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "TESBoundObject.h"
 
 // @f4 0x140f50410
 namespace f4m_140f50410 {
@@ -426,7 +427,6 @@ bool Crime::FUN_140f507b0()
 namespace f4m_140f50a70 {
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
-class TESBoundObject : public TESForm {};
 class TESFaction : public TESForm {};
 class BGSSaveGameBuffer;
 class AITimeStamp {

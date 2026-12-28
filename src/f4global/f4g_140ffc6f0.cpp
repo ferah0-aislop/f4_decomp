@@ -4,6 +4,7 @@
 #include "BSPointerHandle.h"
 #include "NiMatrix3.h"
 #include "TESObjectREFR.h"
+#include "ExtraDataList.h"
 
 extern const NiPoint3 DAT_145c08da0;
 extern const float DAT_143724d88, DAT_143724da0;
@@ -43,10 +44,6 @@ public:
   enum PRIMITIVE_TYPE { kBox = 1, kSphere = 2 };
   PRIMITIVE_TYPE eType;
   NiPoint3 Radii;
-};
-class ExtraDataList {
-public:
-  BGSPrimitive *GetPrimitive() const;
 };
 // GetHandle takes this before the handle return buffer. The shared base omits the member.
 class AreaReference : public TESObjectREFR {

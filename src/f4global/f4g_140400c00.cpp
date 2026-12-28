@@ -13,6 +13,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BaseExtraList.h"
 inline void operator delete(void* apPtr)
 {
     MemoryManager::Instance().Deallocate(apPtr, false);
@@ -367,14 +368,6 @@ class ExtraOutfitItem : public BSExtraData
 {
 public:
     unsigned int iID;
-};
-class BaseExtraList
-{
-public:
-    bool HasExtra(unsigned char acType) const;
-    BSExtraData* pHead;
-    BSExtraData** ppTail;
-    unsigned char* pFlags;
 };
 class ExtraDataList : public BSIntrusiveRefCounted
 {

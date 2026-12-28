@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESObjectCELL.h"
 
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and parameter names, the
 // layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -277,14 +278,6 @@ namespace bhkCollisionQuery
 
 // TESObjectREFR comes from the kit header (its parent-cell member at its offset).
 
-// src: PDB 1.10.155 (class TESObjectCELL: GetbhkWorld and the size)
-class TESObjectCELL : public TESForm
-{
-public:
- class bhkWorld* GetbhkWorld() const;
-
- unsigned char unknown020[0xd0];
-};
 
 // src: PDB 1.10.155 (class bhkWorld: the world pointer at its offset and the size)
 class bhkWorld
@@ -405,7 +398,7 @@ BSContainer::ForEachResult lambda_cd0547c1bc9745af8465ac55c6ce5a3b::operator()(V
  result.FillCollector(tempRayCollector);
  if (pTargetRef->pParentCell)
  {
- bhkWorld* pWorld = pTargetRef->pParentCell->GetbhkWorld();
+ bhkWorld* pWorld = pTargetRef->pParentCell->GetHavokWorld();
  if (pWorld && pWorld->spWorldNP)
  {
  bVisible = pTargetRef == TESHavokUtilities::FindBodyIdRef(

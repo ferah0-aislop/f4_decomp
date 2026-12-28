@@ -12,10 +12,10 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x1401ee170
 namespace f4m_1401ee170 {
-class TESObjectCELL;
 class TESWorldSpace;
 class PlayerCharacter;
 
@@ -169,14 +169,6 @@ public:
     static bool IsGodMode();
 };
 
-class TESObjectCELL
-{
-public:
-    template <class F> int ForEachReference(F& arFunctor) const;
-
-    uint8_t unk00[0x44];
-    uint8_t cCellState;
-};
 
 struct GridCell
 {

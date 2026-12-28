@@ -8,6 +8,7 @@
 #include <math.h>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BGSEquipIndex.h"
 
 // @f4 0x140268430
 namespace f4m_140268430 {
@@ -138,9 +139,6 @@ struct BSIntrusiveRefCountedObject {
     volatile long refCount;
 };
 
-struct BGSEquipIndex {
-    uint32_t uiIndex;
-};
 struct TESObjectWEAP;
 struct TESAmmo;
 

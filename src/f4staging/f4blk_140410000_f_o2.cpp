@@ -9,6 +9,8 @@
 #include "TESObjectREFR.h"
 #include <new>
 #include <stdint.h>
+#include "ExtraDataList.h"
+#include "TESBoundObject.h"
 
 // @f4 0x14041f080
 namespace f4m_14041f080 {
@@ -140,9 +142,6 @@ public:
     uint32_t formID;   // 14
 };
 
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (ContainerObject)
 struct ContainerObject
@@ -768,10 +767,6 @@ template void TESObjectREFR::ForEachEquippedItem<TESObjectREFR::IsObjectStackEqu
 
 // @f4 0x14041fa30
 namespace f4m_14041fa30 {
-class ExtraDataList {
-public:
-    void GetUniqueID(unsigned short& arID, unsigned int& arBaseID) const;
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned int aData, unsigned int aSeed);

@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "TESFullName.h"
+#include "ExtraDataList.h"
 
 // @f4 0x14030d040
 namespace f4m_14030d040 {
@@ -541,13 +543,6 @@ public:
     unsigned char unknown020[0x48];
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    unsigned char unknown008[0x8];
-};
 
 class BGSModelMaterialSwap
 {
@@ -734,10 +729,6 @@ void* FUN_14030d370(void* rcx, void* rdx, void* r8, void* r9)
 namespace f4m_14030d390 {
 extern const float DAT_142c48d60;  // 1.0f
 
-class ExtraDataList {
-public:
-    float GetHealthPerc() const;
-};
 
 // Reasoned layout: only the member this lambda reads (the object's base value).
 class TESBoundObject {
@@ -1447,11 +1438,6 @@ public:
     char pad[1];
 };
 
-class ExtraDataList : public ExtraBase_14030db60
-{
-public:
-    float GetHealthPerc() const;
-};
 
 class TESBoundObject_14030db60
 {

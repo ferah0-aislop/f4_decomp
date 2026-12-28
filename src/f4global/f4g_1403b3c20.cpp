@@ -12,6 +12,7 @@
 #include "OBJ_REFR.h"
 #include "BaseFormComponent.h"
 #include <new>
+#include "TESFullName.h"
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -463,11 +464,6 @@ struct NiUpdateData
 };
 void FUN_141ba3be0(NiAVObject* apObject, NiUpdateData& arData);   // NiAVObject::Update
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    void* sFullName;
-};
 
 class TESObjectCELL;
 

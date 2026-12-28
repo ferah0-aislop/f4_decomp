@@ -11,6 +11,7 @@
 #include <type_traits>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140a91080
 namespace f4m_140a91080 {
@@ -581,10 +582,6 @@ namespace f4m_140a91cd0 {
 class Actor;
 class BGSKeyword;
 class TBO_InstanceData;
-class ExtraDataList {
-public:
-    bool GetOwnedNoCrime() const;
-};
 
 class TESBoundObject : public TESForm {};
 

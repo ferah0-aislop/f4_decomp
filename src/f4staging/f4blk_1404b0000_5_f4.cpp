@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESFullName.h"
 
 // @f4 0x1404b59f0
 namespace f4m_1404b59f0 {
@@ -86,11 +87,6 @@ public:
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 
-// src: modding community layout
-class TESFullName {
-    void* vtable;
-    BSStringPool::Entry* fullName;
-};
 
 // src: PC_PDB_2019 0x14014faf0
 class TESDescription {

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "ExtraDataList.h"
+#include "TESObjectCELL.h"
 
 // @f4 0x140d79120
 namespace f4m_140d79120 {
@@ -224,22 +226,12 @@ public:
     unsigned char ucProcessLevel;
     void ClearFurniture(Actor &, SIT_SLEEP_STATE);
 };
-class ExtraDataList {
-public:
-    bool IsUsingAnimPreloadData() const;
-    void SetCachedScale(float af3DScale, float afRefScale);
-};
 class BGSKeyword : public TESForm {};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
     bool HasKeyword(const BGSKeyword *keyword) const { return HasKeyword(keyword, 0); }
-};
-class TESObjectCELL : public TESForm {
-public:
-    char cellData[0x24];
-    unsigned char cCellState;
 };
 class NiAVObject {
 public:
