@@ -15437,7 +15437,7 @@ class  hkVector4f
 
 
 
-#if !(defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS) && defined(HK_DISABLE_MATH_CONSTRUCTORS))   // 11 Dec 2026, kit 2026-12-11.1 (chaosen3): hkVector4f too
+#if !(defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS) && defined(HK_DISABLE_MATH_CONSTRUCTORS))   // 11 Dec 2026, kit 2026-12-11.1: hkVector4f too
 		__forceinline hkVector4f() { }
 
 
@@ -15452,7 +15452,7 @@ class  hkVector4f
 
 
 
-#if !defined(HK_DISABLE_MATH_CONSTRUCTORS)   // opt-in: the game's Havok was built with it (27 Nov 2026, chaosen3, DovaSin)
+#if !defined(HK_DISABLE_MATH_CONSTRUCTORS)   // opt-in: the game's Havok was built with it (27 Nov 2026, DovaSin)
 		__forceinline hkVector4f( const hkVector4f& v);
 #endif
 
@@ -16447,7 +16447,7 @@ class hkVector4d
 
 
 
-#if !defined(HK_DISABLE_MATH_CONSTRUCTORS)   // the SDK removes these four under it (hkVector4d.h:105; chaosen3, 27 Nov 2026)
+#if !defined(HK_DISABLE_MATH_CONSTRUCTORS)   // the SDK removes these four under it (hkVector4d.h:105; 27 Nov 2026)
 		__forceinline hkVector4d() { }
 
 
@@ -18783,28 +18783,28 @@ class  hkQuaternionf
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkQuaternionf() { }
 #endif
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkQuaternionf(hkFloat32 ix, hkFloat32 iy, hkFloat32 iz, hkFloat32 r);
 #endif
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkQuaternionf(hkSimdFloat32Parameter ix, hkSimdFloat32Parameter iy, hkSimdFloat32Parameter iz, hkSimdFloat32Parameter r);
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		explicit __forceinline hkQuaternionf(const hkRotationf& r);
 #endif
 
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkQuaternionf(hkVector4fParameter axis, hkFloat32 angle);
 #endif
 
@@ -19319,12 +19319,12 @@ class  hkMatrix3f
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkMatrix3f() {}
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkMatrix3f( const hkMatrix3f& other );
 #endif
 
@@ -20034,22 +20034,22 @@ class  hkTransformf
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkTransformf() { }
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkTransformf(const hkRotationf& r, hkVector4fParameter t);
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkTransformf(const hkTransformf& r);
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkTransformf(hkQuaternionfParameter q, hkVector4fParameter t);
 #endif
 
@@ -20432,32 +20432,32 @@ class  hkQsTransformf
 		};
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkQsTransformf() { }
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkQsTransformf(IdentityInitializer init);
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkQsTransformf(ZeroInitializer init);
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkQsTransformf(hkVector4fParameter translation, hkQuaternionfParameter rotation, hkVector4fParameter scale);
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkQsTransformf(hkVector4fParameter translation, hkQuaternionfParameter rotation);
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 		__forceinline hkQsTransformf(const hkQsTransformf& other);
 #endif
 
@@ -22026,7 +22026,7 @@ __forceinline void hkSymmetricMatrix3Impl<FT>::setMin(const hkSymmetricMatrix3Im
 
 
 
-#if !(defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS) && defined(HK_DISABLE_MATH_CONSTRUCTORS))   // 11 Dec 2026, kit 2026-12-11.1 (chaosen3): hkVector4f too
+#if !(defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS) && defined(HK_DISABLE_MATH_CONSTRUCTORS))   // 11 Dec 2026, kit 2026-12-11.1: hkVector4f too
 __forceinline hkVector4f::hkVector4f(hkFloat32 a, hkFloat32 b, hkFloat32 c, hkFloat32 d)
 {
 	m_quad = _mm_setr_ps(a,b,c,d);
@@ -41141,16 +41141,16 @@ public:
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 	__forceinline hkMxSinglef() {}
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 	__forceinline explicit hkMxSinglef(hkSimdFloat32Parameter v);
 #endif
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
  	__forceinline explicit hkMxSinglef(hkVector4fParameter v);
 #endif
 
@@ -41184,7 +41184,7 @@ public:
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 template <int M>
 __forceinline hkMxSinglef<M>::hkMxSinglef(hkSimdFloat32Parameter v)
 {
@@ -41192,7 +41192,7 @@ __forceinline hkMxSinglef<M>::hkMxSinglef(hkSimdFloat32Parameter v)
 }
 #endif
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 template <int M>
 __forceinline hkMxSinglef<M>::hkMxSinglef(hkVector4fParameter v)
 {
@@ -41924,23 +41924,23 @@ public:
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 	__forceinline hkMxRealf() {}
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 	__forceinline explicit hkMxRealf(hkFloat32& v);
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 	__forceinline explicit hkMxRealf(hkSimdFloat32Parameter v);
 #endif
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 	__forceinline explicit hkMxRealf(hkVector4fParameter v);
 #endif
 
@@ -42117,7 +42117,7 @@ namespace hkMxRealf_Implementation
 template <int I> __forceinline void constructHRS(hkSimdFloat32* r, hkFloat32& v) { constructHRS<I-1>(r, v); r[I-1].setFromFloat(v); }
 template <> __forceinline void constructHRS<1>(hkSimdFloat32* r, hkFloat32& v) { r[0].setFromFloat(v); }
 }
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 template <int M>
 __forceinline hkMxRealf<M>::hkMxRealf(hkFloat32& v)
 {
@@ -42130,7 +42130,7 @@ namespace hkMxRealf_Implementation
 template <int I> __forceinline void constructHRSS(hkSimdFloat32* r, hkSimdFloat32Parameter v) { constructHRSS<I-1>(r, v); r[I-1] = v; }
 template <> __forceinline void constructHRSS<1>(hkSimdFloat32* r, hkSimdFloat32Parameter v) { r[0] = v; }
 }
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 template <int M>
 __forceinline hkMxRealf<M>::hkMxRealf(hkSimdFloat32Parameter v)
 {
@@ -42143,7 +42143,7 @@ namespace hkMxRealf_Implementation
 template <int I> __forceinline void constructHR(hkSimdFloat32* v, hkVector4fParameter v0) { constructHR<I-1>(v, v0); v[I-1] = v0.getComponent<I-1>(); }
 template <> __forceinline void constructHR<1>(hkSimdFloat32* v, hkVector4fParameter v0) { v[0] = v0.getComponent<0>(); }
 }
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 template <int M>
 __forceinline hkMxRealf<M>::hkMxRealf(hkVector4fParameter v)
 {
@@ -43158,22 +43158,22 @@ public:
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 	__forceinline hkMxVectorf() { }
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 	__forceinline explicit hkMxVectorf(hkVector4fParameter v);
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 	__forceinline explicit hkMxVectorf(hkSimdFloat32Parameter r);
 #endif
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 	__forceinline explicit hkMxVectorf(const hkMxRealf<M>& r);
 #endif
 
@@ -43589,7 +43589,7 @@ namespace hkMxVectorf_Implementation
 template <int I> __forceinline void constructH(hkVector4f* v, hkVector4fParameter v0) { constructH<I-1>(v, v0); v[I-1] = v0; }
 template <> __forceinline void constructH<1>(hkVector4f* v, hkVector4fParameter v0) { v[0] = v0; }
 }
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 template <int M>
 __forceinline hkMxVectorf<M>::hkMxVectorf(hkVector4fParameter v)
 {
@@ -43603,7 +43603,7 @@ namespace hkMxVectorf_Implementation
 template <int I> __forceinline void constructRealH(hkVector4f* v, const hkSimdFloat32* v0) { constructRealH<I-1>(v, v0); v[I-1].setAll(v0[I-1]); }
 template <> __forceinline void constructRealH<1>(hkVector4f* v, const hkSimdFloat32* v0) { v[0].setAll(v0[0]); }
 }
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 template <int M>
 __forceinline hkMxVectorf<M>::hkMxVectorf(const hkMxRealf<M>& v)
 {
@@ -43617,7 +43617,7 @@ namespace hkMxVectorf_Implementation
 template <int I> __forceinline void constructSRealH(hkVector4f* v, hkSimdFloat32Parameter r) { constructSRealH<I-1>(v, r); v[I-1].setAll(r); }
 template <> __forceinline void constructSRealH<1>(hkVector4f* v, hkSimdFloat32Parameter r) { v[0].setAll(r); }
 }
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1; chaosen3): the SDK removes the explicit Mx constructors too
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (19 Dec 2026, kit 2026-12-19.1): the SDK removes the explicit Mx constructors too
 template <int M>
 __forceinline hkMxVectorf<M>::hkMxVectorf(hkSimdFloat32Parameter r)
 {
@@ -45388,7 +45388,7 @@ public:
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 	__forceinline hkMxSingled() {}
 #endif
 
@@ -46164,7 +46164,7 @@ public:
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 	__forceinline hkMxReald() {}
 #endif
 
@@ -47386,7 +47386,7 @@ public:
 
 
 
-#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer, chaosen3): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
+#if !defined(HK_DISABLE_ALL_MATH_CONSTRUCTORS)   // opt-in (10 Dec 2026, kit 2026-12-10.2; RedWatchWanderer): the SDK removes it under HK_DISABLE_MATH_CONSTRUCTORS; here under its own switch, because 15 matched tree units use it with that define
 	__forceinline hkMxVectord() { }
 #endif
 

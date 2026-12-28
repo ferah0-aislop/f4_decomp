@@ -137793,7 +137793,7 @@
 },
 {
 "address":"0x141387f90",
-"symbol":"?mem_Actor_Dismember@GameScript@f4m_141387f90@@YAXPEAVIVirtualMachine@BSScript@2@IPEAVActor@2@AEBVBSFixedString@2@_N33@Z",
+"symbol":"?mem_Actor_Dismember@GameScript@f4m_141387f90@@YAXPEAVIVirtualMachine@BSScript@2@IPEAVActor@2@AEBVBSFixedString@@_N33@Z",
 "size":419
 },
 {
@@ -137862,7 +137862,7 @@
 "?FUN_14270a120@f4m_141387d30@@YAPEAXPEAX@Z":"0x14270a120",
 "?FUN_14270a140@f4m_141387560@@YAXPEAUCachedErrorMessage@1@@Z":"0x14270a140",
 "?FUN_14270a140@f4m_141387d30@@YAPEAXPEAX@Z":"0x14270a140",
-"?QString@BSFixedString@f4m_141387f90@@QEBAPEBDXZ":"0x141b41fe0",
+"?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0",
 "DAT_142d8dce0":"0x142d8dce0",
 "DAT_14372fff8":"0x14372fff8",
 "DAT_1459d6fd0":"0x1459d6fd0",

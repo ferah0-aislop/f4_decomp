@@ -28,7 +28,7 @@
 // Opt-in math (7 Dec 2026): #define NIPOINT3MATH_SPECIAL_MEMBERS for the inline Length(), Unitize() and UnitizeGetLength()
 // (kept copies 0x14000af60, 0x1400269b0, 0x14010d960; Unitize is otherwise declared out of line and bound to its copy). Use
 // /fp:fast (the PDB unit set): under /fp:precise sqrtf is a call.
-// Members added 10 Dec 2026 (kit 2026-12-10.2; RedWatchWanderer and chaosen3, checked against the PDB and the kept copies):
+// Members added 10 Dec 2026 (kit 2026-12-10.2; RedWatchWanderer, checked against the PDB and the kept copies):
 //   always: Dot(const NiPoint3&) const and operator*(const NiPoint3&) const (both return the dot product; kept copies
 //   0x140022d20 and 0x1401d1780), SqrXYLength() const (0x140008960), Cross(const NiPoint3&) const (0x140022b40), and the
 //   static constants ZERO (0x145c08da0) and UNIT_Z (0x1438487c0), named in the shared map;

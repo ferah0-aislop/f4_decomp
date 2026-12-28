@@ -20,7 +20,7 @@ struct BSSpinLock {
     BSSpinLock() : owningThread(0), lockCount(0) {}
 #endif
 #if defined(BSSPINLOCK_INLINE_LOCK)
-    // opt-in (17 Dec 2026, chaosen3; shape of 18 Dec 2026, chaosen3 and #900350): Lock inline, for units the game built
+    // opt-in (17 Dec 2026; shape of 18 Dec 2026, with #900350): Lock inline, for units the game built
     // with Lock inlined (TES::FinishLoadGame 0x1400fc840). Write #define BSSPINLOCK_INLINE_LOCK before the first #include;
     // without it Lock is called out of line as before. The wait is a one-member object with two Sleep calls: that shape
     // compiles to the kept copy 0x1400244d0 and to the game's inlined copies; a sleep time picked in a variable and passed
