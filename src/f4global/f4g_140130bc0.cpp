@@ -4,22 +4,13 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include <errno.h>
+#include "FORM.h"
 
 enum TES_RETURN_CODE {
     TES_OK = 0,
     TES_ERR = 10
 };
 
-// src: PC_PDB_2019 shared/fileio/tesfile.h:65
-struct FORM {
-    unsigned int form;
-    unsigned int length;
-    unsigned int flags;
-    unsigned int iFormID;
-    unsigned int iVersionControl;
-    unsigned short sFormVersion;
-    unsigned short sVCVersion;
-};
 
 // src: PC_PDB_2019 shared/fileio/tesfile.h:101
 struct FORM_GROUP {

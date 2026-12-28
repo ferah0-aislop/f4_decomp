@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406990c0
 namespace f4m_1406990c0 {
@@ -730,7 +731,6 @@ public:
 typedef BSUntypedPointerHandle<21, 5> UntypedHandle;
 
 class Actor;
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 struct HandleEntry
 {
@@ -835,10 +835,6 @@ public:
     uint32_t iBits;
 };
 
-// src: PC_PDB_2019
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -966,12 +962,7 @@ public:
 };
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 

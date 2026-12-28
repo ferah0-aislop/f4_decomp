@@ -8,21 +8,13 @@
 #include "Workshop_WorkshopMenuNode.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiObject.h"
 
 class BSFadeNode;
 class NiRTTI;
 class NiNode;
 class NiSwitchNode;
 class NiCamera;
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI *GetRTTI() const;
-    virtual NiNode *IsNode();
-    virtual const NiNode *IsNode() const;
-    virtual NiSwitchNode *IsSwitchNode();
-    virtual BSFadeNode *IsFadeNode();
-    NiObject *Clone();
-};
 class NiAVObject : public NiObject {
 public:
     char objectState[0x108 - 0x10];

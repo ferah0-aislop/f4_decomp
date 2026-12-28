@@ -4,19 +4,11 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "CHUNK_ID.h"
+#include "TESFile.h"
 
 // @f4 0x1405f93b0
 namespace f4m_1405f93b0 {
 
-class TESFile {
-public:
-    bool QDelocalized() const;
-    TESFile* GetThreadSafeFile(unsigned int bufferSize);
-    bool FindForm(TESForm* form);
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* data, unsigned int size);
-    bool NextChunk();
-};
 
 class TESQuest : public TESForm {
 public:

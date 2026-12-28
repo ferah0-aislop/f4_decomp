@@ -18,6 +18,7 @@
 #include <type_traits>
 #include <DirectXMath.h>
 #include "TESForm.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411bfb20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -103,18 +104,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 class Actor;
 

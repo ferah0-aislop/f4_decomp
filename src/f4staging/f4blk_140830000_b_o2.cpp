@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x14083b040
 namespace f4m_14083b040 {
@@ -585,7 +586,7 @@ void FUN_14083b340(Target_14083b340* self, uint32_t key) throw()
 // @f4 0x14083b3f0
 namespace f4m_14083b3f0 {
 // Forward declarations (not in shared headers yet, flagged Q5)
-struct BGSSaveGameBuffer;
+
 struct ThirdPersonState;
 
 // Callees
@@ -595,13 +596,6 @@ void FUN_140d0a110(BGSSaveGameBuffer *pBuffer, unsigned int newPosition);   // B
 // Globals
 extern unsigned int DAT_14374d160;  // anonymous namespace::iInputLayerID
 
-// BGSSaveGameBuffer layout (offsets from disassembly)
-struct BGSSaveGameBuffer {
-    char pad_0[8];              // +0x00
-    void *pBuffer;              // +0x08
-    unsigned int iBufferSize;   // +0x10
-    unsigned int iBufferPosition; // +0x14
-};
 
 // DialogueCameraState::SaveGame  // src: PDB 1.10.155
 void __fastcall FUN_14083b3f0(void *pDialogueCameraState, BGSSaveGameBuffer *pBuffer)
@@ -615,7 +609,7 @@ void __fastcall FUN_14083b3f0(void *pDialogueCameraState, BGSSaveGameBuffer *pBu
         FUN_140d0a110(pBuffer, newPosition);
     }
 
-    ((unsigned int *)((char *)pBuffer->pBuffer + pBuffer->iBufferPosition))[0] = iInputLayerID;
+    ((unsigned int *)((char *)pBuffer->m_buffer + pBuffer->iBufferPosition))[0] = iInputLayerID;
     pBuffer->iBufferPosition = newPosition;
 }
 }   // namespace f4m_14083b3f0

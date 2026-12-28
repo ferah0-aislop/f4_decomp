@@ -9,6 +9,8 @@
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x140dc9040
 namespace f4m_140dc9040 {
@@ -403,15 +405,6 @@ public:
     void FUN_141d6d8f0();
 };
 
-// src: RTTI and modding community
-// src: modding community
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtra;
-};
 
 // src: modding community
 class NiMatrix3
@@ -442,21 +435,6 @@ public:
 // src: RTTI and modding community
 
 
-// src: modding community
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiTransform m_kPreviousWorld;
-    NiBound m_kWorldBound;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uiFlags;
-    TESObjectREFR* m_pUserData;
-    float m_fFadeAmount;
-    uint32_t m_uiLastUpdatedFrameCounter;
-};
 
 // src: RTTI and modding community
 template <class T>

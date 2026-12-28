@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140aec980
 namespace f4m_140aec980 {
@@ -130,16 +131,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData;   // 08
 };
 
-// src: PC_PDB_2019 (BGSInventoryItem)
-class BGSInventoryItem
-{
-public:
-    // src: PC_PDB_2019 (BGSInventoryItem::Stack)
-    class Stack;
-
-    // src: PC_PDB_2019 0x1401a7c70
-    const Stack* GetStackAt(unsigned int auiIndex) const;
-};
 
 // src: PC_PDB_2019 (BGSInventoryInterface)
 class BGSInventoryInterface

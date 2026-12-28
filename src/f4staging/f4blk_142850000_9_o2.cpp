@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x142859010
 namespace f4m_142859010 {
@@ -519,11 +520,6 @@ struct NiTransform {
 };
 
 
-struct NiObjectNET : NiRefObject {
-	const void* m_kName;
-	void* m_spControllers;
-	void* pExtra;
-};
 
 struct NiAVObject : NiObjectNET {
 	void* m_pkParent;

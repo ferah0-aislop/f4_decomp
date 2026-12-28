@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "BGSInventoryItem.h"
 
 // @f4 0x140b0b010
 namespace f4m_140b0b010 {
@@ -309,11 +310,6 @@ public:
 	}
 };
 
-class BGSInventoryItem
-{
-public:
-	int GetInventoryValue(uint32_t auiStackID, bool abUseBaseValue) const;
-};
 
 class BGSInventoryInterface
 {

@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // src: PC_PDB_2019 0x140b1b950 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -190,22 +191,6 @@ public:
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount;
 
-// src: PDB 1.10.155 (class, the nested stack, the stack accessor and the scratch item)
-class BGSInventoryItem
-{
-public:
-    class Stack
-    {
-    public:
-        uint8_t unknown000[0x30];
-    };
-
-    const Stack* GetStackAt(unsigned int auiIndex) const;
-    static BGSInventoryItem& GetScratchItem();
-
-    class TESBoundObject* pObject;
-    BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStackData;
-};
 
 // src: PDB 1.10.155 (members, the read lock)
 class BSReadWriteLock

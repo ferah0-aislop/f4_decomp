@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiNode.h"
 
 // @f4 0x1407a7700
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,9 +24,7 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class NiNode;
 
-class NiNode : public NiObject {};
 class BSTriShape : public NiObject {};
 class BSDistantObjectInstanceDataBlock : public NiObject {};
 

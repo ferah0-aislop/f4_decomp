@@ -6,6 +6,8 @@
 #include <stdlib.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BGSKeyword.h"
+#include "BGSLocation.h"
 
 // @f4 0x1413680e0
 namespace f4m_1413680e0 {
@@ -74,16 +76,10 @@ namespace BSScript
 }
 
 
-class BGSLocation : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable FUN_14135ca90(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
 
-class BGSKeyword : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSKeyword>
 BSScript::Variable FUN_14135ccc0(BGSKeyword* apValue, BSScript::IVirtualMachine& arVM);
@@ -258,9 +254,6 @@ public:
     }
 };
 
-class BGSLocation : public TESForm
-{
-};
 
 class BGSStoryEvent
 {
@@ -427,16 +420,10 @@ public:
     }
 };
 
-class BGSLocation : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable FUN_14135ca90(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
 
-class BGSKeyword : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<TESForm>
 BSScript::Variable FUN_14135c860(TESForm* apValue, BSScript::IVirtualMachine& arVM);
@@ -616,16 +603,10 @@ public:
     }
 };
 
-class BGSLocation : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable FUN_14135ca90(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
 
-class BGSKeyword : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<TESForm>
 BSScript::Variable FUN_14135c860(TESForm* apValue, BSScript::IVirtualMachine& arVM);
@@ -813,9 +794,6 @@ public:
     }
 };
 
-class BGSLocation : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable FUN_14135ca90(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
@@ -990,9 +968,6 @@ public:
     }
 };
 
-class BGSLocation : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable FUN_14135ca90(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);

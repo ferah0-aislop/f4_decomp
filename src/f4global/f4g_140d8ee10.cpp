@@ -2,6 +2,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BGSInventoryItem.h"
 
 class AIProcess;
 class Actor;
@@ -20,7 +21,6 @@ class TESForm;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESObjectWEAP;
-struct BGSInventoryItem;
 struct RemoveItemData;
 
 enum COMBAT_WEAPON_TYPE { COMBAT_WEAPON_TYPE_ANY = 7 };
@@ -248,10 +248,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-struct BGSInventoryItem {
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 template <class T> class BSTArrayIterator {
 public:

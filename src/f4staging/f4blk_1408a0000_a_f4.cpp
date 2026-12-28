@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x1408aab30
 namespace f4m_1408aab30 {
@@ -49,21 +50,7 @@ public:
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the
 // bodies as the game's own copies of the 21 / 5 instance have them
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;          // 00
-        NiPointer<BSHandleRefObject> spPointer; // 08
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: one
 // instance of a class-template static the shared map does not name, read through its placeholder

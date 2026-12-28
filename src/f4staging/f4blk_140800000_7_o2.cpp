@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140807000
 namespace f4m_140807000 {
@@ -635,14 +636,6 @@ public:
     uint32_t value; // src: reasoned from the handle comparison
 };
 
-template <class T, class Handle>
-class BSPointerHandle
-{
-public:
-    BSPointerHandle();
-
-    Handle handle; // src: reasoned from the handle comparison
-};
 
 class TESObjectREFR
 {
@@ -749,7 +742,7 @@ bool BGSFootIkRaycastInterfaceDB::GetCastResults(TESObjectREFR& arRefr, bool& ar
         if (!CachedRaycastA[index].graphCastResults)
         {
             const ObjectRefHandle cachedRefr = CachedRaycastA[index].refr;
-            if (cachedRefr.handle.value == arRefr.GetHandle().handle.value)
+            if (cachedRefr.value == arRefr.GetHandle().value)
             {
                 arbHit = CachedRaycastA[index].hit;
                 found = true;

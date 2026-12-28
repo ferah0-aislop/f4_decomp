@@ -12,6 +12,7 @@
 #include "AITimer.h"
 #include "BSReadWriteLock.h"
 #include "NiPointer.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x140ffd4e0
 namespace f4m_140ffd4e0 {
@@ -318,13 +319,6 @@ struct ReferenceHandle {
   BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> handle;
 };
 
-template <class Handle> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;

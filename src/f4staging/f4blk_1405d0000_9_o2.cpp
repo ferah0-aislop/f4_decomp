@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1405d9420
 namespace f4m_1405d9420 {
@@ -101,14 +102,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // src: symbol map (scatter table template parameters)
 struct BSTScatterTableDefaultKVStorage

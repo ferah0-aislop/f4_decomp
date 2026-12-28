@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1412f2050
 namespace f4m_1412f2050 {
@@ -593,9 +594,6 @@ void FUN_1412f2590(Wrapper* wrapper, void* owner, Allocator* allocator, Query* q
 namespace f4m_1412f2660 {
 
 
-struct NiObjectNET : NiRefObject {
-    BSFixedString name;  // 10
-};
 
 struct OwnerData_1412f2660 {
     void* unk00;          // 00
@@ -657,7 +655,7 @@ void FUN_1412f2660(Owner* owner, void* key, Container* container, RegistryEx_141
         object = owner->data->object;
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
     }
-    if (registry->Lookup(&object->name, &index)) {
+    if (registry->Lookup(&object->m_kName, &index)) {
         void* item = container->Find(0, key);
         if (container->IsValidIndex(index, item) || item == container->GetEnd()) {
             FUN_1426e3bc0(registry->GetManager(), owner, item);

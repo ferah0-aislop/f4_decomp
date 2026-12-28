@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 
 #include <string.h>
+#include "TESWorldSpace.h"
 
 class DynamicMemoryManagementPol
 {
@@ -118,7 +119,6 @@ struct _SYSTEMTIME
 
 extern "C" __declspec(dllimport) int __stdcall FileTimeToSystemTime(const _FILETIME* fileTime, _SYSTEMTIME* systemTime);
 
-class TESWorldSpace : public TESForm {};
 class TESObjectCELL : public TESForm {};
 
 enum DifficultyLevel

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "BGSKeyword.h"
 
 // @f4 0x1402f4030
 namespace f4m_1402f4030 {
@@ -685,11 +686,6 @@ void Array_1402f4880::FUN_1402f4880(Ctx_1402f4880* ctx)
 namespace f4m_1402f4910 {
 class TBO_InstanceData;
 
-class BGSKeyword {
-public:
-    enum KeywordType { KeywordType_Five = 5 };
-    static BGSKeyword* GetTypedKeywordByIndex(KeywordType type, uint16_t index);
-};
 
 class ExtraDataList {
 public:

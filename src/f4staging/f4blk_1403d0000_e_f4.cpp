@@ -5,13 +5,11 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1403de4c0
 namespace f4m_1403de4c0 {
 
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
 
 // A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
 

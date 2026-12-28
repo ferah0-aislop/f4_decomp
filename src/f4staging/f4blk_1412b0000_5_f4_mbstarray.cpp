@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1412b56f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -71,11 +72,6 @@ uint32_t SortedInsert(BSTArray<T, Allocator>& arArray, const T& arItem)
     return uiIndex;
 }
 
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 
 class TutorialMenu
 {

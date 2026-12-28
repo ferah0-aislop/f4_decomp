@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSPointerHandleManager.h"
 
 class Actor;
 class AIProcess;
@@ -47,15 +48,6 @@ template <class T, class Base> inline BSPointerHandle<T, Base>::BSPointerHandle(
 }
 
 
-template <class Handle> class BSPointerHandleManager
-{
-  public:
-    struct Entry
-    {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[]; // the handle table
 bool FUN_14000ab60(ObjectRefHandle& aHandle, NiPointer<TESObjectREFR>& spSmartPointerOut);
 bool FUN_14000ac90(const ObjectRefHandle& aHandle, NiPointer<TESObjectREFR>& spSmartPointerOut);

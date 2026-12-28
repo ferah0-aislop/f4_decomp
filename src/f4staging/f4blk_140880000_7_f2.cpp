@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140887fb0
 namespace f4m_140887fb0 {
@@ -76,18 +77,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 class HandleManager;
 

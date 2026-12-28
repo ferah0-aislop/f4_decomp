@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x14056e330
 namespace f4m_14056e330 {
@@ -80,14 +81,6 @@ public:
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
-};
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
 };
 // A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSPropertySheet : public BaseFormComponent {
@@ -196,15 +189,6 @@ BGSNote::BGSNote()
 namespace f4m_14056e560 {
 // Loads a note record from the plugin file chunk by chunk.
 
-class TESFile
-{
-public:
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -391,9 +375,9 @@ bool BGSNote::Load(TESFile* apFile)
         case 0x44494445:
             {
                 AutoMemContext editorContext(MEM_CONTEXT_FORMS, false, 0, 0);
-                MemoryManager::AutoScrapBuffer buffer(apFile->chunkSize, 8);
+                MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
                 char* text = buffer.data;
-                FUN_1401317f0(apFile, text, apFile->chunkSize);
+                FUN_1401317f0(apFile, text, apFile->m_actualChunkSize);
                 SetFormEditorID(text);
             }
             break;
@@ -415,7 +399,7 @@ bool BGSNote::Load(TESFile* apFile)
             }
             break;
         case 0x41544144:
-            if (apFile->version >= 0x41) {
+            if (apFile->m_currentform.sFormVersion >= 0x41) {
                 FUN_1401523a0(this, apFile, 0, 0);
                 break;
             }

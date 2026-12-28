@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x1409b50a0
 namespace f4m_1409b50a0 {
@@ -286,7 +288,6 @@ public:
   unsigned uiBufferSize;
   unsigned uiBufferPosition;
 };
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 class BGSLoadGameBuffer;
 
 template <class T> class NiPointer {
@@ -318,7 +319,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -327,7 +327,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {

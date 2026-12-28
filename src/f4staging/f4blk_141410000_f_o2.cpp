@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "TESFaction.h"
 
 // @f4 0x14141f1b0
 namespace f4m_14141f1b0 {
@@ -269,11 +270,6 @@ struct TESObjectREFR
     ExtraDataList* spExtraList;       // 0x100
 };
 
-struct TESFaction
-{
-    char pad[0x1a];
-    unsigned char cFormType;          // 0x1a
-};
 
 struct RefrOrInventoryObj
 {

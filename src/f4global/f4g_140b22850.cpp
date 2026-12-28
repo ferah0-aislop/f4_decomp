@@ -6,11 +6,11 @@
 #include "BSReadWriteLock.h"
 #include <string.h>
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 namespace Scaleform { namespace GFx { class Movie; class Value; } }
 using Scaleform::GFx::Movie;
 using Scaleform::GFx::Value;
 class TESContainer;
-struct BGSInventoryItem;
 class FavoritesManager;
 extern FavoritesManager* DAT_145a5fc90;
 extern bool FUN_141270710(const FavoritesManager*, const TESBoundObject*) throw(); // Q14: non-throwing inventory operation.
@@ -23,10 +23,6 @@ extern TESContainer *FUN_1404011f0(TESObjectREFR const *self) throw(); // Q14: n
 extern BGSInventoryItem &FUN_1401a5f80() throw(); // Q14: non-throwing inventory operation.
 class TESFullName { public: static const char* GetFullName(const TESForm*); };
 
-struct BGSInventoryItem {
-  TESBoundObject *object;
-  void *stack;
-};
 
 class BGSInventoryList {
 public:

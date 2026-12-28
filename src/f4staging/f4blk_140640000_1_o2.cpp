@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
 #include <type_traits>
+#include "BSPointerHandle.h"
 
 // @f4 0x140641000
 namespace f4m_140641000 {
@@ -203,10 +204,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

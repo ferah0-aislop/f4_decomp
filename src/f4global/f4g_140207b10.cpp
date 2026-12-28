@@ -8,10 +8,10 @@
 #include "Workshop_ExtraData.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BGSLocation.h"
 
 class HandleManager;
 class BGSKeyword;
-class BGSLocation;
 class BGSLocationRefType;
 class ExtraDataList;
 class TESForm;
@@ -45,11 +45,6 @@ public:
     static bool ContainerCanHoldForm(const TESForm* apForm);
 };
 
-class BGSLocation
-{
-public:
-    void AddNewSpecialRef(TESObjectREFR* apRef, BGSLocationRefType* apType);
-};
 
 namespace UIUtils { void PlayMenuSound(const char* apSound); }
 namespace SendHUDMessage { void ShowHUDMessage(const char* apMessage, const char* apSound, bool abThrottle, bool abWarning); }

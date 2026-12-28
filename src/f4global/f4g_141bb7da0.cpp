@@ -12,6 +12,7 @@
 #include "NiTransform.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiObjectNET.h"
 
 // src: PC_PDB_2019 0x141bb7da0 (function name, parameter and locals; the billboard and camera layouts)
 
@@ -71,13 +72,6 @@ public:
     TFlags m_uFlags;
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    void* m_kName;          // 10
-    void* m_spControllers;  // 18
-    void* m_pExtra;         // 20
-};
 
 class NiAVObject : public NiObjectNET
 {

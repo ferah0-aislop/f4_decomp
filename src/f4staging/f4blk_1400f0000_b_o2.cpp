@@ -7,11 +7,11 @@
 #include <cstdint>
 #include "BSFixedString.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1400fb020
 namespace f4m_1400fb020 {
 class TESObjectCELL;
-class TESWorldSpace;
 struct GridCell;
 
 // src: PC_PDB_2019 (GridCellArray)
@@ -22,12 +22,6 @@ public:
     bool GetAttached(unsigned int auiX, unsigned int auiY) const;
 };
 
-// src: PC_PDB_2019 (TESWorldSpace)
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* LoadCell(int aiX, int aiY);
-};
 
 // src: PC_PDB_2019 (TESDataHandler)
 class TESDataHandler
@@ -194,7 +188,6 @@ void TES::ShowLoadingMenu(BGSLocation* apLoadLocation, bool aLoadingToInterior, 
 // @f4 0x1400fb770
 namespace f4m_1400fb770 {
 class TES;
-class TESWorldSpace;
 class NiNode;
 class NiAVObject;
 
@@ -208,10 +201,6 @@ public:
 };
 
 
-class TESWorldSpace {
-public:
-    TESObjectCELL* GetSkyCell();
-};
 
 class NiUpdateData {
 public:
@@ -335,7 +324,6 @@ namespace f4m_1400fb880 {
 // src: PC_PDB_2019 0x1400fb880
 
 class TES;
-class TESWorldSpace;
 class NiNode;
 class NiAVObject;
 
@@ -349,10 +337,6 @@ public:
 };
 
 
-class TESWorldSpace {
-public:
-    TESObjectCELL* GetSkyCell();
-};
 
 class NiUpdateData {
 public:

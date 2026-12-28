@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "BGSKeyword.h"
 
 
 // @f4 0x140d66070
@@ -274,7 +275,6 @@ public:
 };
 
 
-class BGSKeyword : public TESForm {};
 class BGSDefaultObjectManager : public TESForm
 {
 public:

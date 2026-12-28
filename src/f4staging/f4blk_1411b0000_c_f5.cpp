@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411bc0d0
 namespace f4m_1411bc0d0 {
@@ -143,18 +144,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

@@ -5,6 +5,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "NiObject.h"
 
 // @f4 0x141bd91b0
 namespace f4m_141bd91b0 {
@@ -93,9 +94,6 @@ inline MemoryManager& GeometryMemoryManager()
 }
 
 
-class NiObject : public NiRefObject
-{
-};
 
 class NiAdditionalGeometryData : public NiObject
 {

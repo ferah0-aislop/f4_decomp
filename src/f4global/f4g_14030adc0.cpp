@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BGSInventoryItem.h"
 
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -111,12 +112,6 @@ class TESForm;
 class TESKey;
 class TESActorBase;
 
-// An item in an inventory.  src: PC_PDB_2019 (class name)
-class BGSInventoryItem {
-public:
-    // src: PC_PDB_2019 (bound name)
-    static BGSInventoryItem& GetScratchItem();
-};
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>

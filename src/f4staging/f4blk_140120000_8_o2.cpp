@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140128110
 namespace f4m_140128110 {
@@ -167,11 +168,6 @@ public:
     void InitItem();
 };
 
-// src: PC_PDB_2019 0x1404969b0
-class TESWorldSpace {
-public:
-    static void PutAllFullLODRefsInSky();
-};
 
 // src: reasoned from the form array iterator and contiguous pointer storage
 class FormIterator {

@@ -3,43 +3,12 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "MagicItem.h"
 
 // @f4 0x1404ce060
 namespace f4m_1404ce060 {
 class Actor;
 
-// stand-in: MagicItem
-class MagicItem {
-public:
-    virtual void vf000(); virtual void vf008(); virtual void vf010(); virtual void vf018();
-    virtual void vf020(); virtual void vf028(); virtual void vf030(); virtual void vf038();
-    virtual void vf040(); virtual void vf048(); virtual void vf050(); virtual void vf058();
-    virtual void vf060(); virtual void vf068(); virtual void vf070(); virtual void vf078();
-    virtual void vf080(); virtual void vf088(); virtual void vf090(); virtual void vf098();
-    virtual void vf0A0(); virtual void vf0A8(); virtual void vf0B0(); virtual void vf0B8();
-    virtual void vf0C0(); virtual void vf0C8(); virtual void vf0D0(); virtual void vf0D8();
-    virtual void vf0E0(); virtual void vf0E8(); virtual void vf0F0(); virtual void vf0F8();
-    virtual void vf100(); virtual void vf108(); virtual void vf110(); virtual void vf118();
-    virtual void vf120(); virtual void vf128(); virtual void vf130(); virtual void vf138();
-    virtual void vf140(); virtual void vf148(); virtual void vf150(); virtual void vf158();
-    virtual void vf160(); virtual void vf168(); virtual void vf170(); virtual void vf178();
-    virtual void vf180(); virtual void vf188(); virtual void vf190(); virtual void vf198();
-    virtual void vf1A0(); virtual void vf1A8(); virtual void vf1B0(); virtual void vf1B8();
-    virtual void vf1C0(); virtual void vf1C8(); virtual void vf1D0(); virtual void vf1D8();
-    virtual void vf1E0(); virtual void vf1E8(); virtual void vf1F0(); virtual void vf1F8();
-    virtual void vf200(); virtual void vf208(); virtual void vf210(); virtual void vf218();
-    virtual void vf220(); virtual void vf228(); virtual void vf230(); virtual void vf238();
-    virtual void vf240(); virtual void vf248(); virtual void vf250(); virtual void vf258();
-    virtual void vf260(); virtual void vf268(); virtual void vf270(); virtual void vf278();
-    virtual void vf280(); virtual void vf288(); virtual void vf290(); virtual void vf298();
-    virtual void vf2A0(); virtual void vf2A8(); virtual void vf2B0(); virtual void vf2B8();
-    virtual void vf2C0(); virtual void vf2C8(); virtual void vf2D0(); virtual void vf2D8();
-    virtual void vf2E0(); virtual void vf2E8(); virtual void vf2F0(); virtual void vf2F8();
-    virtual void vf300(); virtual void vf308(); virtual void vf310(); virtual void vf318();
-    virtual void vf320(); virtual void vf328(); virtual void vf330(); virtual void vf338();
-    virtual void vf340();
-    virtual int32_t GetCastingType() const;
-};
 
 // stand-in: MagicCaster (casts the spell of one hand or the voice)
 struct MagicCaster {

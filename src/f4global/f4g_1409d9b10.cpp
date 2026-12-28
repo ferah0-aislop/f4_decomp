@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <intrin.h>
+#include "BGSObjectInstance.h"
 
 // The two vtables a scrap array's allocator functor switches between.  // src: RTTI
 extern "C" const unsigned char DAT_142c49db8[];   // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable'
@@ -184,12 +185,6 @@ public:
     volatile long iRefCount;          // 0x08
 };
 
-// A form together with the instance data it is held with.
-struct BGSObjectInstance
-{
-    TESForm* pObject;                 // 0x00
-    TBO_InstanceData* spInstanceData; // 0x08
-};
 
 // The functor that lets a scrap array grow its block.
 struct ScrapAllocatorFunctor

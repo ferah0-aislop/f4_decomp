@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140dc0310
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -97,17 +98,6 @@ class TESObjectCELL;
 class ExtraDataList;
 class NiPoint3;
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    struct Stack;
-
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* pObject;
-    Stack* pStackData;
-};
 
 // src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
 class BGSInventoryList

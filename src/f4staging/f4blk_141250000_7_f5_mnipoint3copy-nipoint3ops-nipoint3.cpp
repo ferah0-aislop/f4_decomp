@@ -14,6 +14,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x141257b90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -141,19 +142,6 @@ public:
     unsigned int m_uiUnk11C;             // 0x11c
 };
 
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;                 // 0x8
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 
 class NiNode : public NiAVObject {

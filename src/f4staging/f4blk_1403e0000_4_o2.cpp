@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiNode.h"
 
 // @f4 0x1403e4140
 namespace f4m_1403e4140 {
@@ -244,10 +245,6 @@ void QueuedCellAttachManager::QueueAttachImpl(
 // @f4 0x1403e4940
 namespace f4m_1403e4940 {
 
-// src: PC_PDB_2019 (class NiNode)
-class NiNode : public NiRefObject
-{
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSTArray_inst.h"
+#include "BGSObjectInstance.h"
 
 // src: PC_PDB_2019 0x140d828f0
 
@@ -26,7 +27,6 @@ class BGSDefaultObjectManager;
 class AIProcess;
 class ExtraDataList;
 class TBO_InstanceData;
-class BGSObjectInstance;
 class Crime;
 class ProcessLists;
 class TESDataHandler;
@@ -123,11 +123,6 @@ public:
     virtual int GetValue() const; // +0x70
 };
 
-class BGSObjectInstance {
-public:
-    TESForm* pObject;                 // +0x00
-    TBO_InstanceData* pInstanceData;  // +0x08
-};
 
 class TESValueForm {
 public:
@@ -396,7 +391,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
 
     bool bNoWarning;
     if ((apObj && apObj->pObject->cFormType == 0x2d) ||
-        (apRef && apRef->kKeywordForm.HasKeyword(FUN_1401e29d0(), apObj ? apObj->pInstanceData : 0)))
+        (apRef && apRef->kKeywordForm.HasKeyword(FUN_1401e29d0(), apObj ? apObj->spInstanceData : 0)))
     {
         bNoWarning = true;
     }
@@ -417,8 +412,8 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
     unsigned int uiValue = (unsigned int)aiTotal;
     if (apObj)
     {
-        int iSingleVal = apObj->pInstanceData
-            ? apObj->pInstanceData->GetValue()
+        int iSingleVal = apObj->spInstanceData
+            ? apObj->spInstanceData->GetValue()
             : TESValueForm::GetFormValue(apObj->pObject, 0);
         uiValue = (unsigned int)(iSingleVal * ainumb);
     }

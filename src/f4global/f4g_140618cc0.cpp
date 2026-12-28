@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "TESFile.h"
 
 void *__cdecl operator new[](size_t);
 
@@ -11,15 +12,6 @@ struct MemoryContext {
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-class TESFile {
-public:
-  char fileState[0x2b0];
-  unsigned short formVersion, formVersionFlags;
-  unsigned currentChunk;
-  unsigned uiChunkSize;
-  unsigned unk2bc;
-  unsigned uiFileOffset;
-};
 class TESForm;
 class TESTopic;
 extern void FUN_140153d70(TESForm *self, bool abInit) throw();
@@ -179,7 +171,7 @@ bool TESTopic::Load(TESFile *pFile) throw() {
   if (FUN_1401312a0(pFile) != 0x4e)
     return false;
   if (uiFirstFileOffset == 0)
-    uiFirstFileOffset = pFile->uiFileOffset;
+    uiFirstFileOffset = pFile->m_fileoffset;
   FUN_140154520(this, pFile);
   union {
     unsigned uinumInfos;
@@ -191,9 +183,9 @@ bool TESTopic::Load(TESFile *pFile) throw() {
     switch (chunk) {
     case 'DIDE': {
       MemoryContext context(0x62);
-      MemoryManager::AutoScrapBuffer scrap(pFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(pFile->m_actualChunkSize, 8);
       char *buffer = static_cast<char *>(scrap.pPtr);
-      FUN_1401317f0(pFile, buffer, pFile->uiChunkSize);
+      FUN_1401317f0(pFile, buffer, pFile->m_actualChunkSize);
       SetFormEditorID(buffer);
       break;
     }

@@ -15,6 +15,8 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "LOADED_REF_DATA.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x140482090
 namespace f4m_140482090 {
@@ -29,7 +31,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 typedef BSSimpleList<ObjectRefHandle> ObjectRefHandleList;
@@ -79,7 +80,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -452,7 +452,6 @@ template <int I, int J> class BSUntypedPointerHandle {
 public:
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 typedef BSSimpleList<ObjectRefHandle> ObjectRefHandleList;
@@ -514,7 +513,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {

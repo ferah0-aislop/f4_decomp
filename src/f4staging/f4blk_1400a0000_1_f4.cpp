@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BaseExtraList.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x1400a1cb0
 namespace f4m_1400a1cb0 {
@@ -77,21 +78,6 @@ public:
     unsigned char ucPreviousMeshLODLevel;
 };
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    unsigned short GetSize() const { return usCount; }
-    T& GetAt(unsigned int uiIndex) { return pItems[uiIndex]; }
-
-    T* pItems;
-    unsigned short usCapacity;
-    unsigned short usCount;
-    unsigned short usFilled;
-    unsigned short usGrowStep;
-};
 
 class NiNode : public NiAVObject
 {

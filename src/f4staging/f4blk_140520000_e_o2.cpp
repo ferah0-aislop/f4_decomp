@@ -9,6 +9,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "BSFixedString.h"
+#include "NiNode.h"
 
 // @f4 0x14052e0f0
 namespace f4m_14052e0f0 {
@@ -686,11 +687,6 @@ struct NiColor
     float b;
 };
 
-class NiNode : public NiRefObject
-{
-public:
-    unsigned char m_pad[0x130];
-};
 
 NiNode* FUN_141b98920(NiNode* apObject, unsigned int auiFlags);   // NiNode::NiNode
 

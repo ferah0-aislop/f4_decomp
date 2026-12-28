@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include <new>
 #include "BGSEquipIndex.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x14034d490
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -75,21 +76,7 @@ public:
 };
 
 // src: PDB 1.10.155 (the manager and its nested class Entry: the members, IsValid, QAge and IsInUse)
-template <class Handle>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: a
 // class-template static the shared map does not name, read through its placeholder

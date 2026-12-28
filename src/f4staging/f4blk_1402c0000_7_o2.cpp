@@ -5,6 +5,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1402c7000
 namespace f4m_1402c7000 {
@@ -114,9 +116,6 @@ public:
     TESQuest* m_ownerQuest;     // 40
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 class BGSSoundOutput : public TESForm
 {
@@ -247,10 +246,6 @@ class TESTopic;
 template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;

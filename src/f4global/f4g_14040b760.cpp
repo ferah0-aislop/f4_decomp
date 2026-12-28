@@ -11,15 +11,9 @@
 #include "BSFixedString.h"
 #include "BaseExtraList.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandleManager.h"
 
 
-template <class H> class BSPointerHandleManager {
-  public:
-    struct Entry {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 class HandleManager;
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];

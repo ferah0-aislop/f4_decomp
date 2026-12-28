@@ -13,6 +13,8 @@
 #include "Workshop_ContextData.h"
 #include "Workshop_ExtraData.h"
 #include "BaseExtraList.h"
+#include "BSPointerHandleManager.h"
+#include "BGSKeyword.h"
 
 class BGSLocationRefType;
 class HandleManager;
@@ -29,13 +31,6 @@ struct ReferenceMethods {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-template <class H> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
@@ -214,7 +209,6 @@ extern void FUN_14040c060(TESObjectREFR *, const NiPoint3 &);
 extern bool FUN_1403f8980(TESObjectREFR *);
 extern void FUN_1401547a0(TESForm *, unsigned short, bool);
 class hknpBSWorld;
-class BGSKeyword : public TESForm {};
 struct LOADED_REF_DATA {
   void *HandleList;
   NiPointer<NiAVObject> m_spData3D;

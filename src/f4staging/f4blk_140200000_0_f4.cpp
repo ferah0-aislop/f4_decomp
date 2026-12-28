@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x1402007d0
 namespace f4m_1402007d0 {
@@ -27,7 +28,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other);
 };
 
-class HandleManager {};
 
 
 class TESObjectREFR {

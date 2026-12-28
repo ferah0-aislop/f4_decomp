@@ -12,6 +12,8 @@
 #include <type_traits>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x140f09430
 namespace f4m_140f09430 {
@@ -63,10 +65,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -79,9 +77,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
@@ -828,7 +823,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
@@ -840,8 +834,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];

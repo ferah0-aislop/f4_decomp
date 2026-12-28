@@ -8,6 +8,7 @@
 #include "TESObject.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "TESDescription.h"
 
 // @f4 0x1409db000
 namespace f4m_1409db000 {
@@ -713,10 +714,6 @@ private:
     uint8_t unknown010[0x10];
 };
 
-class TESDescription : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent
 {
@@ -1001,10 +998,6 @@ private:
     uint8_t unknown010[0x10];
 };
 
-class TESDescription : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent
 {

@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "NiAVObject.h"
 
 // @f4 0x1401ca040
 namespace f4m_1401ca040 {
@@ -528,7 +529,6 @@ extern void FUN_141b10830(unsigned int &aiCRC, unsigned __int64 auiData,
 template <class T> struct BSTSmartPointerIntrusiveRefCount {
   static void Release(T *) throw();
 };
-class NiAVObject : public NiRefObject {};
 template <class T> class NiPointer {
 public:
   T *ptr;

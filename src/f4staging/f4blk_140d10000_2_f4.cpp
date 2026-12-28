@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x140d12410
 namespace f4m_140d12410 {
@@ -146,16 +148,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject);
 };
 
-class BGSSaveGameBuffer {
-public:
-    void SaveVariableSizedValue(uint32_t auiValue);
-    void SaveFormID(const TESForm* apForm, uint32_t auiFlags);
-
-    void* vtable;
-    void* Buffer;
-    uint32_t iBufferSize;
-    uint32_t iBufferPosition;
-};
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
@@ -237,7 +229,6 @@ extern "C" void FUN_140d12950(TESObjectREFR* aRef);
 extern "C" void FUN_141b10d00(void* self);
 extern "C" void FUN_141b10fc0(void* self);
 
-class BGSSaveLoadScrapBuffer { uint8_t m_data[24]; };
 
 class TESForm;
 template <class T> class BSFixedString;

@@ -12,6 +12,7 @@
 #include "OBJ_REFR.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "ExtraDataList.h"
+#include "BGSSaveGameBuffer.h"
 
 class BGSInventoryList;
 class BGSLoadGameSubBuffer;
@@ -66,17 +67,6 @@ struct BGSSaveLoadFormHeader
 };
 #pragma pack(pop)
 
-// src: PDB 1.10.155 (members, the virtual destructor)
-class BGSSaveGameBuffer
-{
-public:
-	virtual ~BGSSaveGameBuffer();
-
-protected:
-	char* pBuffer;            // 0x8
-	unsigned int iBufferSize;     // 0x10
-	unsigned int iBufferPosition;   // 0x14
-};
 
 // src: PDB 1.10.155 (the header and form members; the size, 0x30)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer

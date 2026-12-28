@@ -6,17 +6,13 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141ad17c0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace f4m_141ad17c0 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiAVObject {
-public:
-  char sceneState[160];
-  NiPoint3 worldTranslate;
-};
 class BSISoundOutputModel;
 class BSSoundMessage {
 public:
@@ -152,7 +148,7 @@ void BSAudioManager::HandleRegisterMovingSound(unsigned auiSoundID,
   if (SoundMap.get(soundID, sound)) {
     NiPoint3 loc;
     if (!LocationOverrideMap.get(arspObj.m_pObject, loc))
-      loc = arspObj.m_pObject->worldTranslate;
+      loc = arspObj.m_pObject->m_kWorld.m_Translate;
     if (sound->IsSynchronous()) {
       sound->SetEmitterPosition(loc);
     } else {

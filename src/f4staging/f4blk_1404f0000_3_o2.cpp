@@ -8,6 +8,7 @@
 #include <float.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x1404f3160
 namespace f4m_1404f3160 {
@@ -384,22 +385,6 @@ bool FUN_1404f3670(const void* a_paramInfo, const void* a_scriptData, TESObjectR
 
 // @f4 0x1404f3c30
 namespace f4m_1404f3c30 {
-class NiAVObject {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    NiPoint3 translate60;
-};
 
 struct NiUpdateData {
     float fTime;
@@ -708,7 +693,7 @@ void FUN_1404f3c30(TESObjectREFR* apRefObject, char acAxis, float afValue)
 
         NiAVObject* node = apRefObject->Get3D();
         if (node) {
-            node->translate60 = kPos;
+            node->m_kLocal.m_Translate = kPos;
             FUN_141d81150(node, true);
             NiUpdateData kData;
             kData.fTime = 0.0f;

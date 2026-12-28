@@ -7,9 +7,9 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "TESWorldSpace.h"
 
 class TESWaterForm;
-class TESWorldSpace;
 class HandleManager;
 
 // src: reasoned (base objects that carry water report it through this slot)
@@ -63,11 +63,6 @@ public:
     unsigned char cCellFlags;          // 0x40, bit 0: interior cell
 };
 
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetCellFromWorldCoord(const NiPoint3& arPos) const;
-};
 
 // src: reasoned
 class TES

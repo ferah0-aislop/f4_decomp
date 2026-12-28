@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include <functional>
 #include "BSTArray_inst.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140224060
 namespace f4m_140224060 {
@@ -798,7 +799,6 @@ public:
 };
 
 
-class BGSKeyword : public TESForm {};
 class BGSConstructibleObject : public TESForm {};
 
 class BGSDefaultObjectManager : public TESForm {

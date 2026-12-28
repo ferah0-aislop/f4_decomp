@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x1406c9050
 namespace f4m_1406c9050 {
@@ -600,7 +602,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 
@@ -611,8 +612,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];
 

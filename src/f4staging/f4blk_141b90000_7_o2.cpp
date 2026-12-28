@@ -10,6 +10,7 @@
 #include <atomic>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiObject.h"
 
 // @f4 0x141b970b0
 namespace f4m_141b970b0 {
@@ -719,10 +720,6 @@ int Owner_FUN_141b97a10::FUN_141b97a10(const char* name)
 namespace f4m_141b97a60 {
 struct NiRTTI;
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 
 class NiTimeController;

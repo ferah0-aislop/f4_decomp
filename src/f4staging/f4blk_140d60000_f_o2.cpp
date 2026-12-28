@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "BaseExtraList.h"
+#include "MagicItem.h"
 
 // @f4 0x140d6f440
 namespace f4m_140d6f440 {
@@ -197,10 +198,6 @@ public:
     ~Perks();
 };
 
-class MagicItem {
-public:
-    void Unload(bool immediate);
-};
 
 class PlayerCharacter {
 public:

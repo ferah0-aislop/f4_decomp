@@ -25,6 +25,7 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include <new>
+#include "BSPointerHandleManager.h"
 
 class BSNavmeshInfo;
 
@@ -214,17 +215,6 @@ float FUN_1424ca400(const IMovementState*);
 float FUN_1424ca5a0(const IMovementState*, float);
 void FUN_1424ca780(const IMovementState*, const Movement::MaxSpeeds&, NiPoint3&);
 
-template <class Handle>
-class BSPointerHandleManager
-{
-public:
-    struct Entry
-    {
-        bool IsValid(unsigned int aiAge) const { return (iHandleEntryBits & 0x4000000) && ((iHandleEntryBits & 0x3e00000) == aiAge); }
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template<class T, class Manager>

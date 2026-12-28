@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x140430510
 namespace f4m_140430510 {
@@ -457,7 +458,6 @@ extern __declspec(thread) int DAT_146a8c9c0;
 extern unsigned DAT_1467347b4;
 extern unsigned char DAT_142c49db8[];
 
-struct NiNode;
 
 struct NiAVObjectVtable {
     void* slot00[4];
@@ -468,9 +468,6 @@ struct NiAVObject {
     NiAVObjectVtable* vtable;
 };
 
-struct NiNode {
-    NiAVObjectVtable* vtable;
-};
 
 struct IAnimationGraphManagerHolder {
     void* reserved;

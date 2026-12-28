@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140db49c0
 namespace f4m_140db49c0 {
@@ -11,14 +12,11 @@ class ActorValueInfo;
 class BSExtraData;
 class BSFaceGenNiNode;
 class ExtraDataList;
-class NiNode;
 class TaskQueueInterface;
 class TESObjectCELL;
 class bhkWorld;
 class hknpBSWorld;
 
-// The engine's scene-graph node: only the virtual that culls it is modelled.
-class NiNode : public NiAVObject {};
 
 // Actor values are kept in a singleton table of ActorValueInfo pointers.
 class ActorValue {

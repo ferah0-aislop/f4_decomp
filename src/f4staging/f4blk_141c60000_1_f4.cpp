@@ -6,10 +6,10 @@
 #include "NiRefObject.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c61100
 namespace f4m_141c61100 {
-class NiAVObject : public NiObject {};
 
 template <class T> class NiTNewInterface;
 template <class T, class Alloc> class NiTArray {

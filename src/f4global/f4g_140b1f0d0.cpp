@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "BGSInventoryItem.h"
 
 extern TESObjectREFR* DAT_145aa4388;
 
@@ -57,10 +58,6 @@ public:
     }
 };
 
-struct BGSInventoryItem
-{
-    uint8_t unk00[0x10];
-};
 
 class BSTArrayIteratorBase
 {

@@ -10,6 +10,9 @@
 #include "BSHandleRefObject.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "NiObjectNET.h"
+#include "NiTArray.h"
+#include "NiTObjectArray.h"
 
 // src: PC_PDB_2019 0x1401c03e0 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -291,26 +294,7 @@ private:
 template <class T>
 class NiTNewInterface;
 
-// src: PDB 1.10.155 (members, the destructor)
-template <class T, class TStorage>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
 
-protected:
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
-
-// src: PDB 1.10.155 (base)
-template <class T>
-class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
-{
-};
 
 class NiAVObject;
 class NiNode;
@@ -345,16 +329,6 @@ class NiAlphaProperty;
 class BSFixedString;
 class NiCullingProcess;
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, the destructor, virtual slots 2 to 39 with their parameters
-// (the IsNode pair in descending slot order))
-// src: PDB 1.10.155 (base, the destructor; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    virtual ~NiObjectNET();
-
-    unsigned char unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base, the destructor, virtual slots 40 to 57 with their parameters, m_pkParent, GetParent; the
 // size, 0x120)

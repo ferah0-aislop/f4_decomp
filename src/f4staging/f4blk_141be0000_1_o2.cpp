@@ -6,6 +6,8 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141be1000
 namespace f4m_141be1000 {
@@ -506,13 +508,6 @@ public:
     bool GetWorldTriangle(unsigned short usTriangle, NiPoint3*& pkP0, NiPoint3*& pkP1, NiPoint3*& pkP2);
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;     // +0x10
-    void* m_spControllers;   // +0x18
-    void* m_ppkExtra;        // +0x20
-};
 
 class NiNode;
 
@@ -593,7 +588,6 @@ int TriTriTestIntersect(float fTime, NiAVObject* pkGeom1, NiAVObject* pkGeom2, b
 
 // @f4 0x141be16f0
 namespace f4m_141be16f0 {
-class NiAVObject;
 
 class NiCollisionGroup
 {
@@ -658,43 +652,6 @@ public:
 };
 
 
-class NiAVObject
-{
-public:
-    uint64_t unk0;
-    uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    NiPointer<NiCollisionObject> m_spCollisionObject; // +0x100
-};
 
 class NiTriIntersect
 {

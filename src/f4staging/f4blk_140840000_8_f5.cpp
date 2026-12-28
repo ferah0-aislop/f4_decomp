@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140848d90
 namespace f4m_140848d90 {
@@ -79,18 +80,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 class Actor;
 class HandleManager;

@@ -7,6 +7,8 @@
 #include "NiPoint3.h"
 #include <windows.h>
 #include <new>
+#include "NiObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141cc3050
 namespace f4m_141cc3050 {
@@ -402,11 +404,6 @@ public:
     }
 };
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
-};
 
 class BSMultiBoundShape : public NiObject {
 public:
@@ -423,12 +420,6 @@ struct NiTransform {
     float scale;
 };
 struct NiBound { float center[3], radius; };
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
 class NiAVObject : public NiObjectNET {
 public:
     class NiNode* parent;
@@ -575,11 +566,6 @@ public:
     }
 };
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
-};
 
 class BSIOStreamTraits {
 public:
@@ -606,12 +592,6 @@ struct NiTransform {
     float scale;
 };
 struct NiBound { float center[3], radius; };
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
 class NiAVObject : public NiObjectNET {
 public:
     class NiNode* parent;
@@ -749,11 +729,6 @@ public:
     }
 };
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
-};
 
 class BSMultiBoundShape : public NiObject {
 public:
@@ -770,12 +745,6 @@ struct NiTransform {
     float scale;
 };
 struct NiBound { float center[3], radius; };
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
 class NiAVObject : public NiObjectNET {
 public:
     class NiNode* parent;

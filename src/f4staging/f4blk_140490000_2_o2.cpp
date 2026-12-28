@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <stdlib.h>
 #include "TESFullName.h"
+#include "TESTexture.h"
 
 // @f4 0x140492160
 namespace f4m_140492160 {
@@ -283,21 +284,6 @@ public:
 template <class TStringElem, int TStringSize, template <class, class> class TStringPolicy> class BSStringT;
 template <class TMemPolicyElem, class TMemPolicySize> class DynamicMemoryManagementPol;
 
-// src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 7 to 9, the size, 0x10)
-class TESTexture : public BaseFormComponent
-{
-public:
-    TESTexture();
-
-    virtual ~TESTexture();
-    virtual unsigned int GetMaxAllowedSize();
-    virtual const char* GetAsNormalFile(BSStringT<char, -1, DynamicMemoryManagementPol>& aOutFilename) const;
-    virtual const char* GetDefaultPath() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (the members used at their offsets, the constructor, methods GetOffset and
 // GetThreadSafeFile with their parameters, the size, 0x3c0)

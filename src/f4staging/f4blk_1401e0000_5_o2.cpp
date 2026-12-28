@@ -4,15 +4,13 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x1401e51c0
 namespace f4m_1401e51c0 {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 
-struct NiNode : NiRefObject {
-    void DetachAllChildren();
-};
 
 class ScreenSplatterTextureManager {
 public:

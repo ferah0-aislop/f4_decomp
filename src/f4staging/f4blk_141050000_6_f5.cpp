@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x141056960
 namespace f4m_141056960 {
@@ -603,12 +604,6 @@ public:
     T* pPtr;
 };
 
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;
-    BSTSmartPointer<class TBO_InstanceData> spInstanceData;
-};
 
 class CombatInventoryItemSlot
 {

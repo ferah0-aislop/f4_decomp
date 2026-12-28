@@ -15,6 +15,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x140d570c0
 namespace f4m_140d570c0 {
@@ -840,12 +841,6 @@ public:
     uint64_t uiUnknown08;
 };
 
-class BGSKeywordForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-    uint64_t uiUnknown18;
-};
 
 class ActorValueInfo;
 

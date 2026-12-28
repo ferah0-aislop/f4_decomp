@@ -7,6 +7,7 @@
 #include <new>
 #include <stdint.h>
 #include <string.h>
+#include "TESFile.h"
 
 // @f4 0x1404be020
 namespace f4m_1404be020 {
@@ -797,14 +798,6 @@ namespace f4m_1404bec30 {
 // form from the plugin file: reads every chunk, creates the descriptor from
 // its type and records the descriptor's category in a global set.
 
-struct TESFile
-{
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -976,9 +969,9 @@ bool BGSSoundDescriptorForm::FUN_1404bec30(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                 char* text = buffer.data;
-                FUN_1401317f0(file, text, file->chunkSize);
+                FUN_1401317f0(file, text, file->m_actualChunkSize);
                 SetFormEditorID(text);
                 FUN_141b0ed40(&buffer);
                 context.Restore();

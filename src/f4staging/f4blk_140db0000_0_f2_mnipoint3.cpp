@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiAVObject.h"
 
 // @f4 0x140db0da0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -11,13 +12,6 @@ namespace f4m_140db0da0 {
 
 extern const NiPoint3 DAT_145c08da0;   // NiPoint3::ZERO
 
-// src: PC_PDB_2019 (NiAVObject: its world translation at 0xa0)
-class NiAVObject
-{
-public:
-    char cData00[0xa0];
-    NiPoint3 kWorldTranslate;   // 0xa0
-};
 
 // src: PC_PDB_2019 (MiddleHighProcessData: flags at 0x2c, the cached eye level at 0x14; names assumed)
 class MiddleHighProcessData
@@ -224,7 +218,7 @@ float Actor::CalculateCachedEyeLevel() const
         fEyeLevel = fDefaultHeight * GetScale();
     }
     else
-        fEyeLevel -= p3D->kWorldTranslate.z;
+        fEyeLevel -= p3D->m_kWorld.m_Translate.z;
     MiddleHighProcessData* pMiddleHigh = GetMiddleHighProcess();
     if (pMiddleHigh)
     {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "BGSKeyword.h"
 
 // @f4 0x1402ea020
 namespace f4m_1402ea020 {
@@ -363,9 +364,6 @@ namespace f4m_1402ea470 {
 // the keyword's type-9 index in this record. The raw ID doubles as the keyword pointer until it is
 // resolved (the original keeps both in one form-or-ID slot).
 
-class BGSKeyword : public TESForm
-{
-};
 
 class TESFile;
 

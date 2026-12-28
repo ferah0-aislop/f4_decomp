@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410bc0c0
 namespace f4m_1410bc0c0 {
@@ -936,11 +937,6 @@ namespace f4m_1410bcef0 {
 class Actor;
 class TESForm;
 
-class BGSObjectInstance {
-public:
-    TESForm* object;           // +0x00
-    void* instanceData;        // +0x08
-};
 
 class CombatRange {
 public:
@@ -1024,7 +1020,7 @@ struct Functor_1410bcef0 {
 uint32_t FUN_1410bcef0(EntryArray_1410bcef0& a_array, const Functor_1410bcef0& a_functor)
 {
     for (Entry_1410bcef0& entry : a_array) {
-        Form_1410bcef0* form = reinterpret_cast<Form_1410bcef0*>(entry.item.object);
+        Form_1410bcef0* form = reinterpret_cast<Form_1410bcef0*>(entry.item.pObject);
         if (form->formType == 0x2b) {
             switch (form->GetLevel()) {
             case -1:

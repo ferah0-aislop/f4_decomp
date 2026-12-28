@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x1406009e0
 namespace f4m_1406009e0 {
@@ -18,7 +19,6 @@ class BGSArtObject : public TESForm {};
 class BGSTextureSet : public TESForm {};
 class BGSMovementType : public TESForm {};
 class TESObjectWEAP : public TESForm {};
-class ActorValueInfo : public TESForm {};
 class BGSExplosion : public TESForm {};
 class BGSDebris : public TESForm {};
 class BGSImpactDataSet : public TESForm {};

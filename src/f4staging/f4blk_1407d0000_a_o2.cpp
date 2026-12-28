@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "hkPlanarPrelude.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1407da040
 namespace f4m_1407da040 {
@@ -30,7 +31,6 @@ public:
     }
 };
 template<int Bits,int GenerationBits> class BSUntypedPointerHandle {public: unsigned int value;};
-template<class T,class Base> class BSPointerHandle : public Base {};
 class TESObjectREFR;
 class BGSWaterCollisionManager
 {

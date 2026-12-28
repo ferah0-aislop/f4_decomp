@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiObject.h"
 
 // @f4 0x141bb2520
 namespace f4m_141bb2520 {
@@ -947,10 +948,6 @@ public:
 };
 
 
-// src: Gamebryo (NiObject)
-class NiObject : public NiRefObject
-{
-};
 
 class NiTransform;
 

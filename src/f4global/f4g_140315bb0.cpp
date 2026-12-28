@@ -3,10 +3,8 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "BGSKeyword.h"
 
-class BGSKeyword : public TESForm
-{
-};
 class Actor;
 class PlayerCharacter;
 

@@ -10,6 +10,7 @@
 #include <string.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140d1c040
 namespace f4m_140d1c040 {
@@ -260,11 +261,6 @@ public:
     Unknown140d1c3d0Item* item;
 };
 
-// A form and its instance data.  src: PC_PDB_2019 (BGSObjectInstance)
-struct BGSObjectInstance {
-    void* object;
-    void* instanceData;
-};
 
 // An equipped object of a biped.  src: PC_PDB_2019 (BIPOBJECT)
 struct BIPOBJECT {

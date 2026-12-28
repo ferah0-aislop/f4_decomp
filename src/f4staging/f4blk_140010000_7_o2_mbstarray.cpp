@@ -8,6 +8,9 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "NiNode.h"
 
 // @f4 0x140017e00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -60,7 +63,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -69,8 +71,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];
 
@@ -103,7 +103,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class NiNode : public NiRefObject {};
 class BSPathingLocation {
 public:
   char location[48];

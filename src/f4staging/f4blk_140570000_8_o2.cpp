@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140578130
 namespace f4m_140578130 {
@@ -651,7 +652,6 @@ void FUN_140578920(ObjectArena* arena)
 namespace f4m_140578b40 {
 class TESQuest {};
 struct ConditionCheckParams {};
-struct BGSKeyword {};
 struct TESCondition {};
 struct REF_DATA {};
 

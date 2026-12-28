@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140e92220
 namespace f4m_140e92220 {
@@ -141,12 +142,6 @@ float FUN_140e923e0(ValueOwner* self, LookupArg* arg)
 
 // @f4 0x140e92400
 namespace f4m_140e92400 {
-// An actor value.  src: modding community (Buffout 4 PDB)
-class ActorValueInfo {
-public:
-    uint8_t pad000[0x17C];
-    uint32_t cacheIndex;  // src: reasoned
-};
 
 // One cached value and whether it must be worked out again.  src: reasoned
 struct CachedValue {
@@ -166,7 +161,7 @@ public:
 // Gives the cached value; true when it is still good.  src: modding community (Buffout 4 PDB)
 bool CachedValues::GetCachedActorValue(ActorValueInfo& info, float& value)
 {
-    CachedValue& cached = values[info.cacheIndex];
+    CachedValue& cached = values[info.uiFullCacheIndex];
     value = cached.value;
     return !cached.dirty;
 }
@@ -217,12 +212,6 @@ float FUN_140e92460_Table::FUN_140e92460(const FUN_140e92460_Item* item) const
 
 // @f4 0x140e92480
 namespace f4m_140e92480 {
-// An actor value.  src: modding community (Buffout 4 PDB)
-class ActorValueInfo {
-public:
-    uint8_t pad000[0x180];
-    uint32_t cacheIndex;  // src: reasoned
-};
 
 // One cached value and whether it must be worked out again.  src: reasoned
 struct CachedValue {
@@ -242,7 +231,7 @@ public:
 // Gives the cached value; true when it is still good.  src: modding community (Buffout 4 PDB)
 bool CachedValues::GetCachedPermanentActorValue(ActorValueInfo& info, float& value)
 {
-    CachedValue& cached = values[info.cacheIndex];
+    CachedValue& cached = values[info.uiPermanentCacheIndex];
     value = cached.value;
     return !cached.dirty;
 }
@@ -314,8 +303,6 @@ public:
     static TESForm* GetFormByNumericID(uint32_t formId);
 };
 
-class ActorValueInfo : public TESForm {
-};
 
 class BGSLoadGameBuffer {
 public:

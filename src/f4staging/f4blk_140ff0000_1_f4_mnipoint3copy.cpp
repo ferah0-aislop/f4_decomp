@@ -7,6 +7,8 @@
 #include <stdlib.h>
 #include <float.h>
 #include "NiPointer.h"
+#include "MagicItem.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140ff1a00
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -190,11 +192,6 @@ struct CombatRange
     float fMaxRange;   // 0x04
 };
 
-class MagicItem : public TESForm
-{
-public:
-    int GetLargestArea() const;
-};
 
 // The explosion a projectile makes: its radius at 0x128
 class BGSExplosion
@@ -305,13 +302,6 @@ public:
     MagicItem* pFormEnchanting;   // 0xd0
 };
 
-// src: PC_PDB_2019 (BGSObjectInstance: a form and its instance data)
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;       // 0x00
-    void* spInstanceData;   // 0x08
-};
 
 class CombatUtilities
 {

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESBoundObject.h"
+#include "NiNode.h"
 
 // @f4 0x1409d4090
 namespace f4m_1409d4090 {
@@ -143,9 +144,6 @@ struct TESModel : BaseFormComponent
     virtual const char* GetModel();
 };
 
-struct NiNode : NiRefObject
-{
-};
 
 struct ModelArgs
 {

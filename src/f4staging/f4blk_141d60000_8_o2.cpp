@@ -13,6 +13,8 @@
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <stdint.h>
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x141d68130
 namespace f4m_141d68130 {
@@ -543,7 +545,6 @@ BSContainer::ForEachResult AttachNewChild::FUN_141d68530(NiAVObject* apChild) co
 namespace f4m_141d68690 {
 extern "C" unsigned char DAT_145c08db0[];
 
-class NiNode;
 class NiTimeController;
 class NiCollisionObject;
 class NiRTTI;
@@ -622,81 +623,6 @@ struct BSTAtomicValue
     T Value;
 };
 
-// src: PDB 1.10.155
-class NiAVObject : public NiObjectNET
-{
-public:
-    virtual const NiRTTI* GetRTTI();
-    virtual const NiNode* IsNode();
-    virtual NiNode* IsNode_2();
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess*);
-    virtual void LoadBinary(NiStream*);
-    virtual void LinkObject(NiStream*);
-    virtual bool RegisterStreamables(NiStream*);
-    virtual void SaveBinary(NiStream*);
-    virtual bool IsEqual(NiObject*);
-    virtual void ProcessClone(NiCloningProcess*);
-    virtual void PostLinkObject(NiStream*);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual unsigned int GetBlockAllocationSize();
-    virtual NiObjectGroup* GetGroup();
-    virtual void SetGroup(NiObjectGroup*);
-    virtual NiControllerManager* IsNiControllerManager();
-    virtual void UpdateControllers(NiUpdateData*);
-    virtual void PerformOp(PerformOpFunc*);
-    virtual void AttachProperty(NiAlphaProperty*);
-    virtual void SetMaterialNeedsUpdate(bool);
-    virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
-    virtual void SetAppCulled(bool) throw();
-    virtual NiAVObject* GetObjectByName(const BSFixedString*);
-    virtual void SetSelectiveUpdateFlags(bool*, bool, bool*);
-    virtual void UpdateDownwardPass(NiUpdateData*, unsigned int);
-    virtual void UpdateSelectedDownwardPass(NiUpdateData*, unsigned int);
-    virtual void UpdateRigidDownwardPass(NiUpdateData*, unsigned int);
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData(NiUpdateData*);
-    virtual void UpdateTransformAndBounds(NiUpdateData*);
-    virtual void UpdateTransforms(NiUpdateData*);
-    virtual void PreAttachUpdate(NiNode*, NiUpdateData*);
-    virtual void PostAttachUpdate();
-    virtual void OnVisible(NiCullingProcess*);
-
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
 // src: PDB 1.10.155
 template <class T>
@@ -710,16 +636,6 @@ struct NiTObjectArray
     unsigned short m_usGrowBy;
 };
 
-// src: PDB 1.10.155
-class NiNode : public NiAVObject
-{
-public:
-    virtual void AttachChild(NiAVObject*, bool) throw();
-
-    NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
-    BSTAtomicValue<unsigned int> DirtyState;
-    float fMeshLODFadeAmount;
-};
 
 // src: PDB 1.10.155
 struct BSFlattenedBoneRef

@@ -17,6 +17,7 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x140702c70
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -186,13 +187,6 @@ public:
 };
 
 extern TESPackage *FUN_140e2a710(AIProcess *self);
-template <class H> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 

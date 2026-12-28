@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c57220
 namespace f4m_141c57220 {
@@ -314,13 +315,6 @@ class BSGeometry;
 class NiSwitchNode;
 class BSFadeNode;
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extraData;
-};
 
 struct NiMatrix3 { float m_pEntry[3][4]; };  // three four-float rows
 struct NiTransform

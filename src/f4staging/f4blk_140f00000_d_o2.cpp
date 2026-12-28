@@ -10,16 +10,13 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140f0d1d0
 namespace f4m_140f0d1d0 {
 // src: PC_PDB_2019 0x140f0d1d0
 
 
-class NiAVObject : public NiRefObject
-{
-public:
-};
 
 extern float DAT_145b5b6d0;
 class AIProcess

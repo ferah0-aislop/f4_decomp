@@ -8,6 +8,7 @@
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
 #include "BGSLocalizedString.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x1402d43f0
 namespace f4m_1402d43f0 {
@@ -112,11 +113,7 @@ struct IKeywordFormBase
 };
 
 // BGSKeywordForm : BaseFormComponent, IKeywordFormBase  // src: PDB 1.10.155
-struct BGSKeywordForm : BaseFormComponent, IKeywordFormBase
-{
-    void** pKeywordsA;
-    uint32_t uiNumKeywords;
-};
+
 
 // BGSInstanceNamingRules::RuleData  // src: PDB 1.10.155
 struct RuleData

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "TESObjectCELL.h"
+#include "TESFile.h"
 
 // @f4 0x14011e240
 namespace f4m_14011e240 {
@@ -50,12 +51,6 @@ extern "C" bool FUN_14011e4d0(uint8_t** self, void* obj)
 
 // @f4 0x14011e550
 namespace f4m_14011e550 {
-class TESFile
-{
-public:
-    bool HasAllMasters() const;
-    void SetChecked(bool checked);
-};
 
 class BSScrapArrayAllocator
 {

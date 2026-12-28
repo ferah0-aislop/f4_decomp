@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1411ef6b0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -17,10 +18,6 @@ namespace f4m_1411ef6b0 {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BGSLoadGameBuffer {
-  public:
-    unsigned LoadVariableSizedValue();
-};
 // The calls pass the combat base and the flags field as separate receivers.
 extern void FUN_14108b4c0(void *self, BGSLoadGameBuffer *buf);
 extern void FUN_1408ab020(void *self, BGSLoadGameBuffer *buf);

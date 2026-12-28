@@ -8,6 +8,7 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "NiMatrix3.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140fd64d0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -102,10 +103,6 @@ struct SpawnExplosionData {
     char padTail[12];
 };
 
-struct BGSObjectInstance {
-    void *pObject;
-    void *pInstanceData;
-};
 
 class Explosion {
 public:

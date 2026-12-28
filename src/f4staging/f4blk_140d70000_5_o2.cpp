@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140d75180
 namespace f4m_140d75180 {
@@ -18,12 +19,6 @@ public:
 
 class TESObjectREFR;
 
-template <class T, class U> class BSPointerHandle : public U
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) { this->handle = o.handle; }
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle_140d75180<21, 5> > RefHandle;
 

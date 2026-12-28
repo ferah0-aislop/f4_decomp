@@ -14,6 +14,7 @@
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiTArray.h"
 
 // @f4 0x141d69050
 namespace f4m_141d69050 {
@@ -176,19 +177,6 @@ class NiAVObject : public NiObjectNET {
 };
 
 template <class T> class NiTNewInterface;
-template <class T, class Allocator> class NiTArray {
-public:
-    virtual ~NiTArray();
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int index) const { return m_pBase[index]; }
-
-private:
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-};
 
 template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>> {};
 

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140dae3f0
 namespace f4m_140dae3f0 {
@@ -375,7 +376,6 @@ public:
     uint32_t value;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

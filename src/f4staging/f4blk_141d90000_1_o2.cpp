@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x141d91140
 namespace f4m_141d91140 {
@@ -258,19 +259,7 @@ class NiAVObject : public NiObject
 
 
 // src: PC_PDB_2019 (NiTObjectArray<NiPointer<NiAVObject> >, reduced)
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
 
-    unsigned short GetSize() const { return m_usSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;                  // 08
-    unsigned short m_usMaxSize;  // 10
-    unsigned short m_usSize;     // 12
-};
 
 // src: modding community (NiNode: the children array at +0x120)
 class NiNode : public NiAVObject

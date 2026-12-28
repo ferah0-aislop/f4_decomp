@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1403dc250
 namespace f4m_1403dc250 {
@@ -457,13 +458,6 @@ public:
     uint32_t handle;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (class name)
-template <class T, class Handle>
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -713,9 +707,6 @@ namespace f4m_1403dccc0 {
 class TESObjectREFR;
 template<unsigned Bits, unsigned AgeShift> class BSUntypedPointerHandle {
     unsigned value;
-};
-template<class T, class Handle> class BSPointerHandle {
-    Handle handle;
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 

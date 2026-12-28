@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSSimpleList.h"
 #include "TESFullName.h"
+#include "TESReactionForm.h"
 
 // @f4 0x140da4150
 namespace f4m_140da4150 {
@@ -26,12 +27,6 @@ namespace PackageNS {
 }
 
 
-class TESReactionForm : public BaseFormComponent
-{
-public:
-    BSSimpleList<GROUP_REACTION *> listReactions;   // 0x8
-    unsigned char cGroupFormType;                   // 0x18
-};
 
 struct FACTION_DATA
 {

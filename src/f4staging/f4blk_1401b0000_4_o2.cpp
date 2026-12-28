@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x1401b4270
 namespace f4m_1401b4270 {
@@ -99,11 +100,6 @@ struct ScrapAllocation
     uint64_t Size;
 };
 
-struct TESFile
-{
-    uint8_t pad[0x2b8];
-    uint32_t m_actualChunkSize;
-};
 
 extern "C" void FUN_141b0ec90(char** buffer);
 extern "C" void FUN_141b0ecc0(ScrapAllocation* buffer, uint64_t count, uint64_t alignment);

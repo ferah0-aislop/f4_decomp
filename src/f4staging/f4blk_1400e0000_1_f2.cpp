@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <math.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x1400e1260
 namespace f4m_1400e1260 {
@@ -84,7 +85,6 @@ public:
     BSUntypedPointerHandle() {}
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
 };
-template<class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 class HandleManager;
 struct HandleEntry {

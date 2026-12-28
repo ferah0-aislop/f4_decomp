@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObject.h"
 #include "TESFullName.h"
+#include "TESFile.h"
 
 // @f4 0x140344000
 namespace f4m_140344000 {
@@ -207,14 +208,6 @@ void FUN_140344640(TESKey* self)
 namespace f4m_1403446b0 {
 // src: RTTI (TESKey). Loads a key record from the plugin file chunk by chunk.
 
-struct TESFile
-{
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -454,9 +447,9 @@ bool TESKey::FUN_1403446b0(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                 char* text = buffer.data;
-                FUN_1401317f0(file, text, file->chunkSize);
+                FUN_1401317f0(file, text, file->m_actualChunkSize);
                 SetFormEditorID(text);
                 FUN_141b0ed40(&buffer);
                 context.Restore();

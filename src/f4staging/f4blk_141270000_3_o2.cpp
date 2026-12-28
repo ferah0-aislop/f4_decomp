@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "TESBoundObject.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x141273080
 namespace f4m_141273080 {
@@ -351,11 +352,6 @@ public:
 
 
 
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 // The lambda passed to ForEach (captures the buffer by reference): save every recipe's form ID.
 struct SaveRecipeFunctor

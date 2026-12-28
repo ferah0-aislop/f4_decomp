@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
+#include "BGSLocation.h"
 
 // @f4 0x140d9b2c0
 namespace f4m_140d9b2c0 {
@@ -203,10 +204,6 @@ public:
     unsigned int GetHoursPassed() const;
 };
 
-class BGSLocation {
-public:
-    static void SetRefMetaDataSeenTime(unsigned int formID, unsigned int seenTime);
-};
 
 class ActiveEffectList {
 public:

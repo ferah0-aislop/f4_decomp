@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14121f000
 namespace f4m_14121f000 {
@@ -99,9 +100,6 @@ template<unsigned Bits, unsigned AgeShift> class BSUntypedPointerHandle {
     unsigned value;
 public:
     BSUntypedPointerHandle() : value(0) {}
-};
-template<class T, class Handle> class BSPointerHandle {
-    Handle handle;
 };
 template<class T> class CombatFlagsT {
     T flags;
@@ -982,9 +980,6 @@ template<unsigned Bits, unsigned AgeShift> class BSUntypedPointerHandle {
     unsigned value;
 public:
     BSUntypedPointerHandle() : value(0) {}
-};
-template<class T, class Handle> class BSPointerHandle {
-    Handle handle;
 };
 template<class T> class CombatFlagsT {
     T flags;

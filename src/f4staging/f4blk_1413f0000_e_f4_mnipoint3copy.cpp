@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "BSFixedString.h"
 #include "BaseExtraList.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1413fe7e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -400,9 +401,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle
-{
-};
 
 // The null reference handle.  src: PC_PDB_2019 (static member)
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > DAT_1438cce04;

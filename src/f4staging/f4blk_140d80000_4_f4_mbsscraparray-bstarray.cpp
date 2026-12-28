@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "TESFaction.h"
 
 // @f4 0x140d84a60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -21,7 +22,6 @@ class Crime;
 class PlayerCharacter;
 class ProcessLists;
 class TESNPC;
-class TESFaction;
 
 // The caller passes a separate copy of each handle by address.
 template <class T> class CrimeHandle : public BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> {
@@ -129,7 +129,6 @@ extern Actor *DAT_1459d6fd0;
 namespace PackageNS {
 enum CRIME_TYPE { CRIME_TRESPASS = 2 };
 }
-class TESFaction : public TESForm {};
 class TESActorBaseData {
 public:
   void *vtable;

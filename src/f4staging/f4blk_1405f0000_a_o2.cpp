@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x1405fa010
 namespace f4m_1405fa010 {
@@ -1090,20 +1091,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle()
-    {
-        this->handle = 0;
-    }
-
-    BSPointerHandle(const BSPointerHandle& other)
-    {
-        this->handle = other.handle;
-    }
-};
 
 class BSHandleRefObject
 {

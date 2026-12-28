@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "TESFile.h"
 
 // @f4 0x1405970e0
 namespace f4m_1405970e0 {
@@ -196,13 +197,6 @@ enum ChunkID
     CHUNK_SNAM = 0x4D414E53,
 };
 
-class TESFile
-{
-public:
-    bool NextChunk();
-    ChunkID FUN_1401316e0();                                      // type of the current chunk
-    bool FUN_1401317f0(void* buffer, uint32_t size);              // reads the current chunk
-};
 
 // src: RTTI (BGSSceneAction); field names reasoned from the chunks
 class BGSSceneAction
@@ -227,10 +221,10 @@ bool BGSSceneAction::Load(TESFile* file)
     bool done = false;
     while (!done && result) {
         file->NextChunk();
-        switch (file->FUN_1401316e0()) {
+        switch (file->GetTESChunk()) {
         case CHUNK_ENAM: {
             uint32_t phase;
-            result = file->FUN_1401317f0(&phase, 4);
+            result = file->GetChunkData(&phase, 4);
             m_endPhase = (uint16_t)phase;
             done = true;
             break;
@@ -239,22 +233,22 @@ bool BGSSceneAction::Load(TESFile* file)
             break;
         case CHUNK_ALID: {
             uint32_t actorID;
-            result = file->FUN_1401317f0(&actorID, 4);
+            result = file->GetChunkData(&actorID, 4);
             m_actorID = actorID;
             break;
         }
         case CHUNK_FNAM:
-            file->FUN_1401317f0(&m_flags, 4);
+            file->GetChunkData(&m_flags, 4);
             break;
         case CHUNK_INAM: {
             uint32_t index;
-            result = file->FUN_1401317f0(&index, 4);
+            result = file->GetChunkData(&index, 4);
             m_index = index;
             break;
         }
         case CHUNK_SNAM: {
             uint32_t phase;
-            result = file->FUN_1401317f0(&phase, 4);
+            result = file->GetChunkData(&phase, 4);
             m_startPhase = (uint16_t)phase;
             break;
         }

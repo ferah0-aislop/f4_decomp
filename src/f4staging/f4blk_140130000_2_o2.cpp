@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <string.h>
 #include "TESForm.h"
+#include "FORM.h"
 
 // @f4 0x140132000
 namespace f4m_140132000 {
@@ -683,17 +684,6 @@ public:
 };
 
 
-// src: PC_PDB_2019. Field names describe the serialized record header.
-struct FORM {
-    unsigned int type;
-    unsigned int dataSize;
-    unsigned int flags;
-    unsigned int formID;
-    unsigned int revision;
-    unsigned short version;
-    unsigned short versionControl;
-
-};
 
 // src: PC_PDB_2019. Field names describe the serialized file header.
 struct FILE_HEADER {
@@ -772,7 +762,7 @@ bool TESFile::ReadFormHeader()
         return false;
     }
 
-    if (m_currentform.type != DAT_1436d6810 && m_currentform.type != DAT_1436d7038) {
+    if (m_currentform.form != DAT_1436d6810 && m_currentform.form != DAT_1436d7038) {
         const TESFile* sourceFile = nullptr;
         if (m_pMasterPtrs) {
             sourceFile = GetMasterFile((m_currentform.formID >> 24) + 1);

@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x1403d7020
 namespace f4m_1403d7020 {
@@ -1005,9 +1006,6 @@ uint32_t ScrapU32Array::FUN_1403d7b20(uint32_t* value) {
 // @f4 0x1403d7b80
 namespace f4m_1403d7b80 {
 
-// src: RTTI (class key)
-class NiNode : public NiRefObject {
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 

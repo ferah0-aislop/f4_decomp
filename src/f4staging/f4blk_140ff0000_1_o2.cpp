@@ -9,6 +9,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x140ff11c0
 namespace f4m_140ff11c0 {
@@ -427,10 +428,6 @@ public:
 	bool CheckAim(const NiPoint3 &arLocation, const NiPoint3 &arTargetLocation);
 };
 
-// src: PDB 1.10.155
-class HandleManager
-{
-};
 
 // src: PDB 1.10.155
 template <class T, class HANDLE>

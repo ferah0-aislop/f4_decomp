@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x1407932e0
 namespace f4m_1407932e0 {
@@ -67,8 +68,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {

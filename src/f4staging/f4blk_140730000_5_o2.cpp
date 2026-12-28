@@ -10,6 +10,9 @@
 #include <new>
 #include <string.h>
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiTObjectArray.h"
+#include "NiNode.h"
 
 // @f4 0x140735040
 namespace f4m_140735040 {
@@ -54,9 +57,6 @@ class NiAVObject : public NiRefObject
 {
 };
 
-class NiNode : public NiAVObject
-{
-};
 
 namespace BSResource
 {
@@ -213,7 +213,6 @@ struct Object4;
 struct Object5;
 struct Object6;
 struct Object7;
-struct NiAVObject;
 
 struct Object6
 {
@@ -289,11 +288,6 @@ struct Object5
     int m8;
 };
 
-struct NiAVObject
-{
-    uint8_t pad0[0x8];
-    int m8;
-};
 
 extern unsigned char DAT_142cfd8a8[];
 Object3* FUN_1403b30f0(void*);
@@ -333,7 +327,7 @@ void* FUN_140735160(BSTempEffectParticle* apThis, void* apCell, float afLifetime
     apThis->m98 = apFollowObject;
     if (apFollowObject != 0)
     {
-        _InterlockedIncrement((long*)&apFollowObject->m8);
+        _InterlockedIncrement((long*)&apFollowObject->m_uiRefCount);
     }
     apThis->mdc = 0x3f800000;
     apThis->pDecalImpactData = 0;
@@ -686,14 +680,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template<class T> class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-};
 
 
 class NiNode : public NiAVObject

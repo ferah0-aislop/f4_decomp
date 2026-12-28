@@ -17,6 +17,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "NiNode.h"
 
 // @f4 0x140ec7e60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -32,11 +33,6 @@ namespace f4m_140ec7e60 {
 extern const NiPoint3 DAT_1438487a0;
 extern const __m128 DAT_142c5af30, DAT_142c5aed0;
 
-class NiNode : public NiRefObject {
-public:
-    char pad[0x70 - 0x10];
-    NiTransform m_world;
-};
 class TESCamera;
 class BSBezierCurve;
 class BGSProjectile {
@@ -131,8 +127,8 @@ bool CalculateGrenadeTrajectory(NiPoint3 &arStartLocation, NiPoint3 &arEndLocati
         spcameraRoot.m_pObject = 0;
         if (!ViewSlots(DAT_145aa4388)->Is3rdPersonVisible(DAT_145aa4388) &&
             FUN_14082e7c0(DAT_1458ceb28, spcameraRoot)) {
-            NiPoint3 cameraOffset(spcameraRoot.m_pObject->m_world.m_Translate.x - DAT_145aa4388->data.Location.x,
-                                  spcameraRoot.m_pObject->m_world.m_Translate.y - DAT_145aa4388->data.Location.y, 0.0f);
+            NiPoint3 cameraOffset(spcameraRoot.m_pObject->m_kWorld.m_Translate.x - DAT_145aa4388->data.Location.x,
+                                  spcameraRoot.m_pObject->m_kWorld.m_Translate.y - DAT_145aa4388->data.Location.y, 0.0f);
             fireLocation += cameraOffset;
         }
         BGSProjectile *projectile = DAT_145ac7bb8;

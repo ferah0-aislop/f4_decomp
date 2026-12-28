@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "MagicItem.h"
 class HandleManager;
 
 struct HandleEntry {
@@ -74,14 +75,6 @@ public:
   }
 };
 
-class MagicItem {
-public:
-  struct Methods {
-    void *magicItemMethods[107];
-    int (*GetDelivery)(const MagicItem *) throw();
-  } *methods;
-  int GetDelivery() const throw() { return methods->GetDelivery(this); }
-};
 class CombatInventoryItemMagic {
 public:
   struct Methods {

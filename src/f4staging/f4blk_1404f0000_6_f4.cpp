@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x1404f6410
 namespace f4m_1404f6410 {
@@ -408,7 +410,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -526,7 +527,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -570,7 +570,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class HandleManager;
 
 class Script {
 public:

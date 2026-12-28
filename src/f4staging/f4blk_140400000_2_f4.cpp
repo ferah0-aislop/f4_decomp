@@ -13,6 +13,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1404023f0
 namespace f4m_1404023f0 {
@@ -23,11 +24,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 class NiCollisionObject;
-class NiObjectNET : public NiObject {
-    BSFixedString name;
-    NiTimeController* controllers;
-    NiExtraDataContainer* extraData;
-};
 
 struct NiTransform { float rotation[3][4]; NiPoint3 translate; float scale; };
 struct NiBound { NiPoint3 center; float radius; };

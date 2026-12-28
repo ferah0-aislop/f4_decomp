@@ -3,12 +3,8 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "TESFile.h"
 
-class TESFile {
-public:
-    char fileState[0x2b8];
-    unsigned uiChunkSize;
-};
 
 extern unsigned char FUN_1401312a0(TESFile*);
 extern int FUN_1401316e0(TESFile*);
@@ -162,7 +158,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile) {
         switch (FUN_1401316e0(apFile)) {
         case 'IMVN': {
             NavMeshInfo* pnewInfo = new NavMeshInfo;
-            unsigned size = apFile->uiChunkSize;
+            unsigned size = apFile->m_actualChunkSize;
             MemoryManager::AutoScrapBuffer autoBuffer(size, 8);
             char* buffer = static_cast<char*>(autoBuffer.pPtr);
             FUN_1401317f0(apFile, buffer, size);
@@ -189,9 +185,9 @@ bool NavMeshInfoMap::Load(TESFile* apFile) {
             break;
         case 'DIDE': {
             MemoryContextScope editor(98);
-            MemoryManager::AutoScrapBuffer autoBuffer(apFile->uiChunkSize, 8);
+            MemoryManager::AutoScrapBuffer autoBuffer(apFile->m_actualChunkSize, 8);
             char* buffer = static_cast<char*>(autoBuffer.pPtr);
-            FUN_1401317f0(apFile, buffer, apFile->uiChunkSize);
+            FUN_1401317f0(apFile, buffer, apFile->m_actualChunkSize);
             SetFormEditorID(buffer);
             break;
         }
@@ -212,7 +208,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile) {
                 bUpdateAll = true;
             break;
         case 'PPVN': {
-            unsigned size = apFile->uiChunkSize;
+            unsigned size = apFile->m_actualChunkSize;
             MemoryManager::AutoScrapBuffer autoBuffer(size, 8);
             char* buffer = static_cast<char*>(autoBuffer.pPtr);
             FUN_1401317f0(apFile, buffer, size);

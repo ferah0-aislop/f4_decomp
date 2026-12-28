@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSPointerHandle.h"
+#include "NiAVObject.h"
 
 // @f4 0x1403ac3c0
 namespace f4m_1403ac3c0 {
@@ -131,23 +133,6 @@ extern const void* DAT_142c496c8[];
 class TESObjectREFR;
 class NiObjectNET;
 
-// A scene graph object, reference counted.  src: PC_PDB_2019 (NiRefObject layout)
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t m_uiRefCount;
-};
 
 // Holds a reference to a NiAVObject.  src: PC_PDB_2019 (NiPointer)
 class Unknown1403ac9c0Ptr {
@@ -197,10 +182,6 @@ public:
     uint32_t iBits;
 };
 
-// A typed handle.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 namespace CELLJobs {
 

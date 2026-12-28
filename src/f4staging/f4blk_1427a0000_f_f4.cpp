@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "BSNonReentrantSpinLock.h"
 #include "BSTSingletonSDM.h"
+#include "NiAVObject.h"
 
 // @f4 0x1427af040
 namespace f4m_1427af040 {
@@ -124,8 +125,6 @@ struct MemoryContextGuard {
     }
 };
 
-class NiAVObject : public NiRefObject {
-};
 
 template <class T>
 class NiPointer {
@@ -298,8 +297,6 @@ struct MemoryContextGuard {
     }
 };
 
-class NiAVObject : public NiRefObject {
-};
 
 template <class T>
 class NiPointer {
@@ -515,7 +512,6 @@ template <class T> struct DynamicLockPolicy {
   }
 };
 
-class NiAVObject : public NiRefObject {};
 
 struct DynamicSetTable {
   struct Entry {

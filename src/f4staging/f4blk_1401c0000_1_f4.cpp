@@ -11,6 +11,11 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
+#include "BSPointerHandleManager.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1401c12c0
 namespace f4m_1401c12c0 {
@@ -120,12 +125,6 @@ public:
 };
 
 class TBO_InstanceData;
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 class BGSObjectInstanceExtra;
 struct BIPOBJECT
 {
@@ -283,43 +282,17 @@ public:
     unsigned int iBits;
 };
 
-// src: PDB 1.10.155 (base, the assignment from a value)
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle& operator=(unsigned int aiBits)
-    {
-        this->iBits = aiBits;
-        return *this;
-    }
-};
 
 
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: one
 // instance of a class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 class HandleManager;
-class NiAVObject;
 class NiNode;
 class TBO_InstanceData;
 class TESModel;
@@ -426,20 +399,7 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject; the size, 0x10)
-// src: PDB 1.10.155 (base; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-};
 
-// src: PDB 1.10.155 (base; the size, 0x120)
-class NiAVObject : public NiObjectNET
-{
-public:
-    unsigned char unknown028[0xf8];
-};
 
 namespace BSModelDB
 {
@@ -453,13 +413,6 @@ namespace BSModelDB
     };
 }
 
-// src: PDB 1.10.155 (members; the size, 0x10)
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
-};
 
 // src: PDB 1.10.155 (members and their offsets, the destructor; the size, 0x58)
 struct BIPOBJECT

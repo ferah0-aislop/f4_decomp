@@ -15,6 +15,7 @@
 #include "BGSEquipIndex.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryList.h"
 
 // @f4 0x140dfd890
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,7 +24,6 @@ namespace f4m_140dfd890 {
 
 class Actor;
 class BGSAction;
-class BGSInventoryList;
 class BGSEquipSlot;
 class BipedAnim;
 class BSTSmartPointerIntrusiveRefCountDummy;
@@ -677,12 +677,6 @@ public:
     BGSAction* unknown388;   // 0x388
 };
 
-// src: PDB 1.10.155 (BGSInventoryList member used here)
-class BGSInventoryList
-{
-public:
-    static bool StandardObjectCompareCallbackFn(TESBoundObject* object1, TESBoundObject* object2);
-};
 
 namespace ActorSounds
 {

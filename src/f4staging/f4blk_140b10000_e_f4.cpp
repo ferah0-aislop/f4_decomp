@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BGSInventoryList.h"
 
 // @f4 0x140b1ec30
 namespace f4m_140b1ec30 {
@@ -104,11 +105,6 @@ public:
 };
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> RecipeComponentArray;
 
-// The items of a reference.  src: PC_PDB_2019 (class name)
-class BGSInventoryList {
-public:
-    uint8_t pad00[0x80];
-};
 
 // The workbench helpers.  src: PC_PDB_2019 (namespace name)
 namespace nsWorkbenchUtils {

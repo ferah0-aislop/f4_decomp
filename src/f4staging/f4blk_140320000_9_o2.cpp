@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BGSLocalizedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x1403291d0
 namespace f4m_1403291d0 {
@@ -829,59 +830,6 @@ uint8_t* FUN_1403299b0(FormSubobjectOwner_1403299b0* owner, uint32_t tag)
 namespace f4m_140329a50 {
 extern BSFixedString DAT_1458d4e68;
 
-class NiAVObject
-{
-public:
-    virtual void v000();
-    virtual void v001();
-    virtual void v002();
-    virtual void v003();
-    virtual void v004();
-    virtual void v005();
-    virtual void v006();
-    virtual void v007();
-    virtual void v008();
-    virtual void v009();
-    virtual void v00a();
-    virtual void v00b();
-    virtual void v00c();
-    virtual void v00d();
-    virtual void v00e();
-    virtual void v00f();
-    virtual void v010();
-    virtual void v011();
-    virtual void v012();
-    virtual void v013();
-    virtual void v014();
-    virtual void v015();
-    virtual void v016();
-    virtual void v017();
-    virtual void v018();
-    virtual void v019();
-    virtual void v01a();
-    virtual void v01b();
-    virtual void v01c();
-    virtual void v01d();
-    virtual void v01e();
-    virtual void v01f();
-    virtual void v020();
-    virtual void v021();
-    virtual void v022();
-    virtual void v023();
-    virtual void v024();
-    virtual void v025();
-    virtual void v026();
-    virtual void v027();
-    virtual void v028();
-    virtual void v029();
-    virtual void v02a();
-    virtual void v02b();
-    virtual void v02c();
-    virtual void v02d();
-    virtual NiAVObject* GetObjectByName(const BSFixedString& name);
-    char pad08[0x98];
-    NiPoint3 world;                     // 0xa0
-};
 
 class BGSSoundDescriptorForm;
 
@@ -1044,7 +992,7 @@ void PlaySoundAtActi(const BGSSoundDescriptorForm& arSoundForm, const TESObjectR
     NiAVObject* node = arActiRef.Get3D();
     NiAVObject* found = node ? node->GetObjectByName(DAT_1458d4e68) : 0;
     node = found ? found : node;
-    const NiPoint3* position = node ? &node->world : &arActiRef.position;
+    const NiPoint3* position = node ? &node->m_kWorld.m_Translate : &arActiRef.position;
     BGSAudio::PlayOneShot(&arSoundForm, 0, position, node);
 }
 }   // namespace f4m_140329a50

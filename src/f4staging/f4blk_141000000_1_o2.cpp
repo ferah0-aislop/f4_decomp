@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <type_traits>
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x141001010
 namespace f4m_141001010 {
@@ -360,13 +361,6 @@ void Traverse_1410015c0(void* arg0, Wrap_1410015c0* wrap) {
 
 // @f4 0x141001670
 namespace f4m_141001670 {
-struct BGSSaveGameBuffer
-{
-    void* vtable;                 // +0
-    char* pBuffer;                // +8
-    unsigned int iBufferSize;     // +0x10
-    unsigned int iBufferPosition; // +0x14
-};
 
 void FUN_140d09b30(BGSSaveGameBuffer* buffer, const char* str, unsigned int arg);
 unsigned int FUN_140d09c10(BGSSaveGameBuffer* buffer);
@@ -459,7 +453,7 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     unsigned int newPos = apSaveGameBuffer->iBufferPosition + 4;
     if (newPos > apSaveGameBuffer->iBufferSize)
         FUN_140d0a110(apSaveGameBuffer, newPos);
-    *(unsigned int*)(&apSaveGameBuffer->pBuffer[apSaveGameBuffer->iBufferPosition]) = flags;
+    *(unsigned int*)(&apSaveGameBuffer->m_buffer[apSaveGameBuffer->iBufferPosition]) = flags;
     apSaveGameBuffer->iBufferPosition = newPos;
 }
 }   // namespace f4m_141001670

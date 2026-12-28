@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <new>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x140f0e900
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -64,7 +66,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
@@ -76,8 +77,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];

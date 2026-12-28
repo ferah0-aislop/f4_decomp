@@ -12,6 +12,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "NiPointer.h"
+#include "HandleManager.h"
 
 // @f4 0x140f06020
 namespace f4m_140f06020 {
@@ -1048,7 +1049,6 @@ class PackageLocation;
 class PackageTarget;
 class TESPackage;
 class TESObjectREFR;
-class HandleManager;
 
 inline bool IsBitSet(unsigned int auiFlags, unsigned int auiBit)
 {
@@ -1096,10 +1096,6 @@ public:
     unsigned int iBits;
 };
 
-// src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -1114,8 +1110,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 extern ObjectRefHandle DAT_1438cce04;

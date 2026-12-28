@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x1406933c0
 namespace f4m_1406933c0 {
@@ -186,12 +187,6 @@ public:
   char pad[0x138];
   BSShaderProperty *shaderProperty;
 };
-class TESFile {
-public:
-  bool GetSmallFile() const;
-  char pad[0x70];
-  char fileName[260];
-};
 class TESForm {
 public:
   char pad[0x14];
@@ -249,11 +244,11 @@ int UpdateFaceCustomizationTexturesFunctor::operator()(BSGeometry *apGeometry) {
       if (file) {
         char filenameDDS[260];
         unsigned mask = file->GetSmallFile() ? 0xfff : 0xffffff;
-        FormatTextBuffer(filenameDDS, 260, DAT_142ceba50, file->fileName, pNPC->formID & mask);
+        FormatTextBuffer(filenameDDS, 260, DAT_142ceba50, file->m_Filename, pNPC->formID & mask);
         mat->textureSet->SetTextureFilename(0, filenameDDS);
-        FormatTextBuffer(filenameDDS, 260, DAT_142ceba90, file->fileName, pNPC->formID & mask);
+        FormatTextBuffer(filenameDDS, 260, DAT_142ceba90, file->m_Filename, pNPC->formID & mask);
         mat->textureSet->SetTextureFilename(1, filenameDDS);
-        FormatTextBuffer(filenameDDS, 260, DAT_142cebad8, file->fileName, pNPC->formID & mask);
+        FormatTextBuffer(filenameDDS, 260, DAT_142cebad8, file->m_Filename, pNPC->formID & mask);
         mat->textureSet->SetTextureFilename(7, filenameDDS);
       }
       FUN_141d32a40(&DAT_14384fd30, 0x10);

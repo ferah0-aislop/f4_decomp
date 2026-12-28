@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406d2260
 namespace f4m_1406d2260 {
@@ -297,12 +298,7 @@ public:
 };
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class TESObjectREFR;
 

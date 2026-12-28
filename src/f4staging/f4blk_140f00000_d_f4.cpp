@@ -10,6 +10,9 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "NiAVObject.h"
 
 // @f4 0x140f0d000
 namespace f4m_140f0d000 {
@@ -31,46 +34,6 @@ public:
     Handle m_handle;
 };
 
-// src: modding-community layout (NiAVObject: the 64-bit object flags at 108)
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();                  // 00
-
-    uint64_t unk008;                        // 008
-    uint64_t unk010;                        // 010
-    uint64_t unk018;                        // 018
-    uint64_t unk020;                        // 020
-    uint64_t unk028;                        // 028
-    uint64_t unk030;                        // 030
-    uint64_t unk038;                        // 038
-    uint64_t unk040;                        // 040
-    uint64_t unk048;                        // 048
-    uint64_t unk050;                        // 050
-    uint64_t unk058;                        // 058
-    uint64_t unk060;                        // 060
-    uint64_t unk068;                        // 068
-    uint64_t unk070;                        // 070
-    uint64_t unk078;                        // 078
-    uint64_t unk080;                        // 080
-    uint64_t unk088;                        // 088
-    uint64_t unk090;                        // 090
-    uint64_t unk098;                        // 098
-    uint64_t unk0a0;                        // 0a0
-    uint64_t unk0a8;                        // 0a8
-    uint64_t unk0b0;                        // 0b0
-    uint64_t unk0b8;                        // 0b8
-    uint64_t unk0c0;                        // 0c0
-    uint64_t unk0c8;                        // 0c8
-    uint64_t unk0d0;                        // 0d0
-    uint64_t unk0d8;                        // 0d8
-    uint64_t unk0e0;                        // 0e0
-    uint64_t unk0e8;                        // 0e8
-    uint64_t unk0f0;                        // 0f0
-    uint64_t unk0f8;                        // 0f8
-    uint64_t unk100;                        // 100
-    uint64_t uiFlags;                       // 108
-};
 
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
@@ -339,7 +302,7 @@ void ProcessLists::UpdateActorTransformWithFootIKResults()
             // not controlled from outside and it is not a ragdoll.
             // Q14: the flag is tested as a byte of the shifted flags; masking the 64-bit flags with the bit
             // directly compiles to a longer test.
-            if (spactor->GetCurrent3D() && ((uint8_t)(spactor->GetCurrent3D()->uiFlags >> 39) & 1) == 0
+            if (spactor->GetCurrent3D() && ((uint8_t)(spactor->GetCurrent3D()->m_uFlags >> 39) & 1) == 0
                 && !spactor->IsMovementControlled() && !bRagdolled)
                 FootIKUtils::ApplyFootIKErrorFeedback(*spactor);
 
@@ -400,10 +363,6 @@ public:
     unsigned int iBits;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -416,9 +375,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

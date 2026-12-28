@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BGSInventoryList.h"
 
 // @f4 0x140eb8090
 namespace f4m_140eb8090 {
@@ -1797,12 +1798,6 @@ namespace f4m_140eb8f40 {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (BGSInventoryList)
-class BGSInventoryList
-{
-public:
-    void FUN_1401ac9e0();   // marks the cached weight for recount
-};
 
 // src: RTTI (TESObjectREFR); inventoryList after CommonLibF4 TESObjectREFRs.h
 class TESObjectREFR
@@ -1826,7 +1821,7 @@ void PlayerCharacter::FUN_140eb8f40()
 {
     if (inventoryList)
     {
-        inventoryList->FUN_1401ac9e0();
+        inventoryList->SetCachedWeightDirty();
         TESObjectREFR::FUN_140400470();
     }
 }

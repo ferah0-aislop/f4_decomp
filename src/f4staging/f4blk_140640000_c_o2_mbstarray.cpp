@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "NiObjectNET.h"
 
 // @f4 0x14064c710
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -45,10 +46,6 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-class NiObjectNET : public NiObject {
-public:
-    char namedObjectState[0x18];
-};
 class NiAVObject : public NiObjectNET {
 public:
     virtual void UpdateControllers(NiUpdateData & arData);

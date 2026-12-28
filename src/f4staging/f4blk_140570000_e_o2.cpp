@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14057e010
 namespace f4m_14057e010 {
@@ -150,7 +151,6 @@ public:
 };
 
 template <unsigned int I, unsigned int G> class BSUntypedPointerHandle { public: unsigned int value; };
-template <class T, class U> class BSPointerHandle : public U {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 

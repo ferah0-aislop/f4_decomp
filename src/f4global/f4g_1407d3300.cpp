@@ -6,6 +6,7 @@
 #include "BSTSingletonSDM.h"
 #include <float.h>
 #include <new>
+#include "TESWorldSpace.h"
 
 class BGSWaterAudio : public BSTSingletonSDM<BGSWaterAudio, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -55,10 +56,6 @@ public:
     bool IsPointInCellExterior(const NiPoint3&);
     TESObjectLAND* GetLand();
     float GetExteriorWaterHeight();
-};
-class TESWorldSpace {
-public:
-    TESObjectCELL* GetCellFromWorldCoord(const NiPoint3&) const;
 };
 class TES {
 public:

@@ -6,6 +6,7 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include <DirectXMath.h>
 #include "NiPoint3.h"
@@ -23,6 +24,7 @@
 #include "TESForm.h"
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140e76110
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -255,15 +257,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (members, the constructors)
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
-
-    TESForm* pObject;
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
-};
 
 
 // src: PDB 1.10.155 (class, virtual slots 0 to 2, the size)

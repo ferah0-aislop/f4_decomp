@@ -11,6 +11,8 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1411dd000
 namespace f4m_1411dd000 {
@@ -709,16 +711,8 @@ void FUN_1411dd5f0(Object3* apArg1, Object* apArg2)
 
 // @f4 0x1411dd6f0
 namespace f4m_1411dd6f0 {
-class BGSSaveGameBuffer;
 class BGSWorldLocation;
 class CombatPathDestinationLocations;
-class BGSSaveGameBuffer {
-    friend class CombatPathDestinationLocations;
-public:
-    void SaveVariableSizedValue(unsigned int);
-protected:
-    void ExpandBuffer(unsigned int);
-};
 class BGSWorldLocation {
 public:
     void SaveGame(BGSSaveGameBuffer *) const;
@@ -769,7 +763,6 @@ void CombatPathDestinationLocations::SaveGame(BGSSaveGameBuffer * apSaveGameBuff
 
 // @f4 0x1411dd7a0
 namespace f4m_1411dd7a0 {
-class BGSLoadGameBuffer;
 
 struct BGSWorldLocation {
     void LoadGame(BGSLoadGameBuffer* buffer);
@@ -779,11 +772,6 @@ struct BGSWorldLocation {
     uint64_t position;
 };
 
-class BGSLoadGameBuffer {
-public:
-    unsigned int LoadVariableSizedValue();
-    void LoadDataEndian(void* data, unsigned int size, unsigned int count);
-};
 
 struct BSTTupleBGSWorldLocationFloatArray {
     struct Element {

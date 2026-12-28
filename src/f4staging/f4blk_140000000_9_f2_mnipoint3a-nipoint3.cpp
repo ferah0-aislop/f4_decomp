@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x1400095c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -94,13 +95,6 @@ public:
 extern BGSPrimitive* FUN_140093a10(const ExtraDataList* self);
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
-template <class Handle> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 // @f4-second-body 0x14000ab60

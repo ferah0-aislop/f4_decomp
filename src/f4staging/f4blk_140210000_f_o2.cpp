@@ -5,6 +5,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14021f030
 namespace f4m_14021f030 {
@@ -44,9 +45,6 @@ public:
     bool operator==(const BSUntypedPointerHandle& rhs) const { return m_handle == rhs.m_handle; }
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

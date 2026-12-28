@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1400080c0
 namespace f4m_1400080c0 {
@@ -175,11 +176,6 @@ void FUN_140008180(BGSAIWorldLocationPointRadius* location, Writer* writer)
 // @f4 0x1400082d0
 namespace f4m_1400082d0 {
 
-class TESWorldSpace : public TESForm
-{
-public:
-    virtual ~TESWorldSpace();
-};
 
 struct Reader;
 

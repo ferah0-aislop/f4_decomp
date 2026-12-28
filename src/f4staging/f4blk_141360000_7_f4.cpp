@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include <stdlib.h>
 #include <new>
+#include "BGSKeyword.h"
 
 // @f4 0x141367e90
 namespace f4m_141367e90 {
@@ -86,9 +87,6 @@ public:
     }
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 class BGSStoryEvent
 {

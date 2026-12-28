@@ -11,6 +11,7 @@
 #include "NiTransform.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cdef00
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -86,27 +87,6 @@ public:
     float m_fRadius;
 };
 
-class NiAVObject {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    void* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
 
 class BSTriShape : public NiAVObject {
 public:

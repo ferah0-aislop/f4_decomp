@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BaseExtraList.h"
 #include "TESObjectCELL.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140089110
 namespace f4m_140089110 {
@@ -22,10 +23,6 @@ public:
 	uint32_t iBits;	// 00
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 // src: F4SE
 class BSReadWriteLock
@@ -192,13 +189,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& o) throw() : value(o.value) {}
 };
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-    H handle;
-    BSPointerHandle() throw() {}
-    BSPointerHandle(const BSPointerHandle& o) throw() : handle(o.handle) {}
-};
 
 class Actor;
 
@@ -229,7 +219,7 @@ void ExtraDataList::RemoveFollower(BSPointerHandle<Actor, BSUntypedPointerHandle
         uint32_t count = *(uint32_t*)((char*)extra + 0x28);
         if (count != 0) do {
             if (found != 0xffffffff) break;
-            if (*(uint32_t*)(*(char**)((char*)extra + 0x18) + (size_t)i * 8) == ahActor.handle.value) found = i;
+            if (*(uint32_t*)(*(char**)((char*)extra + 0x18) + (size_t)i * 8) == ahActor.value) found = i;
             ++i;
         } while (i < count);
         if (found != 0xffffffff) {

@@ -3,6 +3,7 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "TESFile.h"
 
 // The thread's memory context.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
@@ -202,12 +203,6 @@ public:
 };
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-class TESFile
-{
-public:
-    TESFile* GetIndexFile(unsigned int auiIndex);
-    void AdjustFormIDFileIndex(unsigned int& aruiFormID) const;
-};
 
 class TESFileArray
 {

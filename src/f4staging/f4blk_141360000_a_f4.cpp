@@ -6,6 +6,8 @@
 #include "BSScrapArray.h"
 #include <stdlib.h>
 #include <new>
+#include "BGSKeyword.h"
+#include "BGSLocation.h"
 
 // @f4 0x14136a290
 namespace f4m_14136a290 {
@@ -182,9 +184,6 @@ public:
     }
 };
 
-class BGSLocation : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable FUN_14135ca90(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
@@ -454,16 +453,10 @@ public:
     }
 };
 
-class BGSLocation : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<BGSLocation>
 BSScript::Variable FUN_14135ca90(BGSLocation* apValue, BSScript::IVirtualMachine& arVM);
 
-class BGSKeyword : public TESForm
-{
-};
 
 // BSScript::Internal::CreateVarFromValue<TESForm>
 BSScript::Variable FUN_14135c860(TESForm* apValue, BSScript::IVirtualMachine& arVM);

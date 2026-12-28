@@ -9,6 +9,7 @@
 #include "ScriptLocals.h"
 #include "SCRIPT_PARAMETER.h"
 #include "ExtraDataList.h"
+#include "BGSSaveGameBuffer.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 // GetActorHandle takes the actor followed by the address of its return object.
@@ -105,12 +106,6 @@ extern ProcessLists* DAT_1458cee98;
 extern unsigned DAT_1436f1050;
 extern Actor* DAT_145aa4388;
 extern unsigned FUN_14053c7b0(BSTArray<ActorHandle, BSScrapArrayAllocator>&, const ActorHandle&);
-class BGSSaveGameBuffer {
-public:
-    virtual ~BGSSaveGameBuffer();
-    void* Buffer;
-    unsigned iBufferSize, iBufferPosition;
-};
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
     BGSSaveFormBuffer();

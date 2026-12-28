@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "BGSLoadFormData.h"
 
 enum MEM_CONTEXT
 {
@@ -119,19 +120,6 @@ public:
     unsigned int iBufferPosition;
 };
 
-class BGSLoadFormData
-{
-public:
-    unsigned int iFormID;
-    unsigned int uiDataSize;
-    unsigned int uiUncompressedSize;
-    TESForm* pForm;
-    BGSChangeFlags iChangeFlags;
-    BGSChangeFlags iOldChangeFlags;
-    unsigned short usFlags;
-    BGSSaveLoadFormInfo FormInfo;
-    unsigned char cVersion;
-};
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {

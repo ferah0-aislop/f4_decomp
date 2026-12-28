@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "TESFaction.h"
 
 // @f4 0x140d84330
 namespace f4m_140d84330 {
@@ -18,7 +20,6 @@ class Crime;
 class ExtraDataList;
 class PlayerCharacter;
 class ProcessLists;
-class TESFaction;
 class TESNPC;
 class TESObjectREFR;
 class TESForm;
@@ -56,21 +57,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  template <class U> BSPointerHandle(const BSPointerHandle<U, Handle> &aRhs) {
-    this->iBits = aRhs.iBits;
-  }
-  template <class U>
-  bool operator==(const BSPointerHandle<U, Handle> &aRhs) const {
-    return this->iBits == aRhs.iBits;
-  }
-  template <class U>
-  bool operator!=(const BSPointerHandle<U, Handle> &aRhs) const {
-    return this->iBits != aRhs.iBits;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
@@ -280,11 +266,6 @@ struct DetectionState {
 };
 extern DetectionState *FUN_140f5d620(ActorKnowledge *self, int aePriority);
 
-class TESFaction {
-public:
-  char form[0x92];
-  unsigned short usCrimeGold;
-};
 
 class TESNPC {
 public:
@@ -622,7 +603,7 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
                     if (pTracking && (pTracking == pFaction || FUN_1405a56e0(pTracking, pFaction))) {
                       bAlarm = true;
                       if (!pOtherFaction && !FUN_140d906e0(spactor, this, -1) && pActorFaction &&
-                          pFaction != FUN_140d7ed10(spactor) && pActorFaction->usCrimeGold > 0 &&
+                          pFaction != FUN_140d7ed10(spactor) && pActorFaction->CrimeData.Crimevalues.iMurderCrimeGold > 0 &&
                           FUN_140da42e0(spactor, pFaction) && FUN_140daa580(spactor, DAT_145aa4388, 3) > 0) {
                         if (spactor->GetFlag(30)) {
                           pFaction = FUN_140d7ed10(spactor);

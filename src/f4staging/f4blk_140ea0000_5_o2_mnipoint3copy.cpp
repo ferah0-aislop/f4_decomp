@@ -7,6 +7,7 @@
 #include "NiTransform.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140ea5cc0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -59,14 +60,6 @@ public:
   char worldState[0xb0];
 };
 
-template <class T> struct NiTObjectArray {
-  virtual ~NiTObjectArray();
-  T *m_pBase;
-  unsigned short m_usMaxSize;
-  unsigned short m_usSize;
-  unsigned short m_usESize;
-  unsigned short m_usGrowBy;
-};
 
 class NiNode : public NiAVObject {
 public:

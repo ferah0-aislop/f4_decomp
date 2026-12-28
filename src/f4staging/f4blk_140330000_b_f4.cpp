@@ -14,6 +14,7 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x14033b140
 namespace f4m_14033b140 {
@@ -45,10 +46,6 @@ class BGSModelMaterialSwap : public TESModel {
 };
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class BGSKeyword;
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-    BGSKeyword** pKeywordsA;
-    unsigned uiNumKeywords;
-};
 
 class TESBoundAnimObject : public TESBoundObject {};
 class TESMagicCasterForm {};

@@ -7,6 +7,8 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x1410f90f0
 namespace f4m_1410f90f0 {
@@ -43,8 +45,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H {};
 
 template <class H>
 class BSPointerHandleManager {
@@ -55,7 +55,6 @@ public:
   };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
@@ -301,7 +300,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class H> class BSPointerHandle : public H {};
 
 template <class H> class BSPointerHandleManager {
 public:
@@ -311,8 +309,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];

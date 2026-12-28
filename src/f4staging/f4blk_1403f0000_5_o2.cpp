@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BaseExtraList.h"
+#include "NiTArray.h"
 
 // @f4 0x1403f5060
 namespace f4m_1403f5060 {
@@ -1210,18 +1211,6 @@ public:
 
 template<class T> class NiTNewInterface;
 
-template<class T, class A> class NiTArray
-{
-public:
-    virtual ~NiTArray();   // src: reasoned (pdb_class puts m_pBase at +0x8 with no base class, so a vftable pointer is at +0x0)
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-    unsigned int GetSize() const { return m_usSize; }   // src: reasoned (reads m_usSize, disasm 0x1403f59c0)
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }   // src: reasoned (indexes m_pBase, disasm 0x1403f59c0)
-};
 
 template<class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
 {

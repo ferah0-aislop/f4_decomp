@@ -528,16 +528,6 @@ public:
     Stack* pStackData;
 };
 
-// src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
-class BGSInventoryList
-{
-public:
-    char cEventSource[0x58];
-    BSTArray<BGSInventoryItem> data;
-    unsigned int uiPad70;
-    float fCachedWeight;
-    BSReadWriteLock rwLock;
-};
 
 TESContainer* FUN_1404011f0(const TESObjectREFR* apRef);   // TESObjectREFR::HasContainer
 
@@ -752,16 +742,6 @@ public:
     Stack* pStackData;
 };
 
-// src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
-class BGSInventoryList
-{
-public:
-    char cEventSource[0x58];
-    BSTArray<BGSInventoryItem> data;
-    unsigned int uiPad70;
-    float fCachedWeight;
-    BSReadWriteLock rwLock;
-};
 
 TESContainer* FUN_1404011f0(const TESObjectREFR* apRef);   // TESObjectREFR::HasContainer
 
@@ -969,16 +949,6 @@ public:
     Stack* pStackData;
 };
 
-// src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
-class BGSInventoryList
-{
-public:
-    char cEventSource[0x58];
-    BSTArray<BGSInventoryItem> data;
-    unsigned int uiPad70;
-    float fCachedWeight;
-    BSReadWriteLock rwLock;
-};
 
 TESContainer* FUN_1404011f0(const TESObjectREFR* apRef);   // TESObjectREFR::HasContainer
 

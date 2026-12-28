@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1405061e0
 namespace f4m_1405061e0 {
@@ -67,17 +68,6 @@ public:
 
 class TESBoundObject;
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    struct Stack;
-
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* pObject;
-    Stack* pStackData;
-};
 
 // src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
 class BGSInventoryList

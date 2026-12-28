@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "FORM.h"
 
 // @f4 0x1404ac130
 namespace f4m_1404ac130 {
@@ -1002,17 +1003,6 @@ enum ChunkID
     CHUNK_PNAM = 0x4D414E50,
 };
 
-// The header of the record being read.  src: modding community (TES4 record header)
-struct FORM
-{
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t versionControl2;
-};
 
 // A file-ID hash map of TESFile (0x30 bytes); this function does not use it.
 struct FileMap

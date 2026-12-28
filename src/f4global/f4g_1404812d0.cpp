@@ -7,6 +7,8 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 
@@ -50,20 +52,7 @@ public:
     BSSimpleList<REF_ACTIVATE_DATA*>* GetActivateParentList() const;
 };
 
-template <class Handle>
-class BSPointerHandleManager
-{
-public:
-    struct Entry
-    {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 

@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140048000
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -23,7 +24,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSKeyword_DEFINED
 #define F4_FORM_REFERENCE_BGSKeyword_DEFINED
-class BGSKeyword : public TESForm {};
 #endif
 
 extern TESFile* FUN_140153690(TESForm* owner, int index);

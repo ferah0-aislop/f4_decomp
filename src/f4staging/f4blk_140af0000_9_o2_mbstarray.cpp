@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "ExtraDataList.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140af9820
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -22,15 +23,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
-class BGSInventoryItem {
-public:
-  class Stack {
-  public:
-    char stackState[0x18];
-    ExtraDataList *spExtra;
-  };
-  const Stack *GetStackAt(unsigned) const;
-};
 class BGSInventoryInterface {
 public:
   const BGSInventoryItem *RequestInventoryItem(const unsigned &) const;

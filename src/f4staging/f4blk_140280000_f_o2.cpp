@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "TESFile.h"
 
 // @f4 0x14028f1a0
 namespace f4m_14028f1a0 {
@@ -376,12 +377,6 @@ enum CHUNK_ID
     kChunkRDMO = 0x4F4D4452   // "RDMO"
 };
 
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apData, uint32_t uiSize);
-};
 
 class TESRegionSoundArray
 {

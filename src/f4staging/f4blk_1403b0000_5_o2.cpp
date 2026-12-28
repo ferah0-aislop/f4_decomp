@@ -5,14 +5,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "TESWorldSpace.h"
 
 // @f4 0x1403b5070
 namespace f4m_1403b5070 {
-class TESWorldSpace
-{
-public:
-    float GetDefaultWaterHeight();
-};
 
 inline bool AreClose(float a, float b, float eps)
 {

@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiAVObject.h"
 
 // @f4 0x1428c9000
 namespace f4m_1428c9000 {
@@ -615,7 +616,6 @@ public:
   char cameraAndTransform[0x160];
   NiFrustum m_kViewFrustum;
 };
-class NiAVObject : public NiRefObject {};
 class NiAccumulator;
 class NiLight;
 class BSLight : public NiRefObject {

@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "NiNode.h"
 
 // @f4 0x140732200
 namespace f4m_140732200 {
@@ -298,7 +299,6 @@ void BSTempEffectGeometryDecal::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) {
 
 // @f4 0x140732c30
 namespace f4m_140732c30 {
-class NiNode;
 class NiAVObject {
 public:
   virtual ~NiAVObject();
@@ -314,7 +314,6 @@ public:
   NiNode *m_pkParent;
 };
 class BSTriShape : public NiAVObject {};
-class NiNode : public NiAVObject {};
 class NiMatrix3 {
 public:
   float rows[3][4];

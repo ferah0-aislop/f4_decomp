@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "BSPathingLocation.h"
 #include "NiPoint3A.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140dac090
 namespace f4m_140dac090 {
@@ -171,12 +172,6 @@ public:
     enum { kInterior = 1 };
 };
 
-class TESWorldSpace
-{
-public:
-    std::aligned_storage<0x190, 8>::type worldspaceData;
-    TESWorldSpace* parentWorld;  // src: reasoned name from the parent world test
-};
 
 class TESObjectREFR
 {
@@ -227,7 +222,7 @@ float Actor::CalculateNormalizedLightLevel() const
         {
             exterior = true;
             TESWorldSpace* world = GetWorldSpace();
-            if (world && world->parentWorld)
+            if (world && world->pLightingTemplate)
                 exterior = false;
         }
 

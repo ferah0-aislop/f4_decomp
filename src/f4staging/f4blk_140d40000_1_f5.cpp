@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140d41ab0
 namespace f4m_140d41ab0 {
@@ -48,47 +49,6 @@ public:
     uint8_t formType;           // 1a
 };
 
-// src: RTTI (NiAVObject; only the flags word at 108 is used here)
-// src: modding-community layout (the flags word at 108)
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
-    uint64_t unk18;                         // 18
-    uint64_t unk20;                         // 20
-    uint64_t unk28;                         // 28
-    uint64_t unk30;                         // 30
-    uint64_t unk38;                         // 38
-    uint64_t unk40;                         // 40
-    uint64_t unk48;                         // 48
-    uint64_t unk50;                         // 50
-    uint64_t unk58;                         // 58
-    uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
-    uint64_t unk70;                         // 70
-    uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
-    uint64_t unk88;                         // 88
-    uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
-    uint64_t unka0;                         // a0
-    uint64_t unka8;                         // a8
-    uint64_t unkb0;                         // b0
-    uint64_t unkb8;                         // b8
-    uint64_t unkc0;                         // c0
-    uint64_t unkc8;                         // c8
-    uint64_t unkd0;                         // d0
-    uint64_t unkd8;                         // d8
-    uint64_t unke0;                         // e0
-    uint64_t unke8;                         // e8
-    uint64_t unkf0;                         // f0
-    uint64_t unkf8;                         // f8
-    uint64_t unk100;                        // 100
-    uint64_t flags;                         // 108
-};
 
 class TESObjectCELL;
 
@@ -253,7 +213,7 @@ BSContainer::ForEachResult lambda_774c312478e3f5808debc6c3e76528a0::operator()(B
         // Only actors with loaded 3D whose flag bit 39 is clear are considered.
         // Q14: the flag word is shifted and narrowed before the test; a mask test with a 64-bit constant
         // compiles to a different test.
-        if (spref->Get3D() && !((uint8_t)(spref->Get3D()->flags >> 39) & 1))
+        if (spref->Get3D() && !((uint8_t)(spref->Get3D()->m_uFlags >> 39) & 1))
         {
             // Squared distance from the player to the actor.
             __m128 distVectorC = _mm_sub_ps(_mm_load_ps(&DAT_145aa4388->location.x),

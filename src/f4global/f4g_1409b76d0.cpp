@@ -4,6 +4,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 class HandleManager;
 
@@ -16,14 +17,7 @@ public:
 };
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
 
-    Handle m_handle;
-};
 
 
 

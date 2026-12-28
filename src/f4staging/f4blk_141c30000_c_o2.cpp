@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141c3c110
 namespace f4m_141c3c110 {
@@ -1018,13 +1019,7 @@ namespace f4m_141c3cc80 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiObjectNET)
 class NiObjectNET : public NiObject

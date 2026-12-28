@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c24200
 namespace f4m_140c24200 {
@@ -51,7 +52,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 

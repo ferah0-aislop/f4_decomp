@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <float.h>
+#include "BGSInventoryItem.h"
 
 // @f4 0x140af0000
 namespace f4m_140af0000 {
@@ -422,10 +423,6 @@ public:
     TBO_InstanceData* instanceData;  // 08
 };
 
-class BGSInventoryItem {
-public:
-    int GetInventoryValue(uint32_t stack, bool scaled) const;
-};
 
 class BGSInventoryInterface {
 public:

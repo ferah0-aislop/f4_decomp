@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140182510
 namespace f4m_140182510 {
@@ -879,18 +880,6 @@ public:
     virtual BSGeometry* IsGeometry();        // 0x40
 };
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;                // 0x08
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;   // 0x12
-
-    T& GetAt(unsigned int auiIndex) const { return m_pBase[auiIndex]; }
-};
 
 class NiNode : public NiAVObject
 {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "NiObject.h"
 
 // @f4 0x141c2b1f0
 namespace f4m_141c2b1f0 {
@@ -1185,54 +1186,7 @@ class NiObjectGroup;
 class NiControllerManager;
 
 // Gamebryo's base object: its virtual slots 00-27 after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-    virtual void ProcessClone(NiCloningProcess& cloning);
-    virtual void PostLinkObject(NiStream& stream);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual uint32_t GetBlockAllocationSize() const;
-    virtual NiObjectGroup* GetGroup() const;
-    virtual void SetGroup(NiObjectGroup* group);
-    virtual NiControllerManager* IsNiControllerManager();
 
-    NiObject* FUN_141b94b00();   // a clone of this object
-
-    uint32_t refCount;   // 008
-};
 
 // src: RTTI (NiInterpolator); slots after NiObject's by their vtable offset
 class NiInterpolator : public NiObject
@@ -1259,7 +1213,7 @@ public:
 
 NiInterpolator* NiInterpolator::FUN_141c2be80(float start, float end)
 {
-    NiInterpolator* clone = static_cast<NiInterpolator*>(FUN_141b94b00());
+    NiInterpolator* clone = static_cast<NiInterpolator*>(Clone());
     clone->unknown1C0();
     return clone;
 }

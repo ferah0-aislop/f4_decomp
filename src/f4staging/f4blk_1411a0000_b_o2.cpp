@@ -9,6 +9,7 @@
 #include <float.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411ab2c0
 namespace f4m_1411ab2c0 {
@@ -1283,7 +1284,6 @@ class BSUntypedPointerHandle {
 public:
     BSUntypedPointerHandle() : value(0) {}
 };
-template<class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 struct BSTSmartPointerIntrusiveRefCount;

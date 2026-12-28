@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141400070
 #pragma push_macro("VSLOT")
@@ -757,9 +758,6 @@ BSScript::Variable GameScript::DisableFunctor::operator()()
 namespace f4m_141400710 {
 #define VSLOT(n) virtual void VirtualSlot##n();
 
-class NiAVObject : public NiRefObject
-{
-};
 
 namespace BSStringPool
 {

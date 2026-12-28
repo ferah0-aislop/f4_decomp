@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "LOADED_REF_DATA.h"
+#include "NiAVObject.h"
 
 // @f4 0x140d5a190
 namespace f4m_140d5a190 {
@@ -150,7 +151,6 @@ void TaskQueueInterface::QueueHavokCollisionLayerChange(NiAVObject* __restrict a
 // @f4 0x140d5a430
 namespace f4m_140d5a430 {
 
-class NiAVObject : public NiRefObject {};
 class bhkNPCollisionObject : public NiRefObject {};
 
 // One queued task: its type and the packed arguments.
@@ -225,11 +225,6 @@ enum COL_LAYER {
     COL_LAYER_UNIDENTIFIED = 0
 };
 
-class NiAVObject {
-public:
-    void* vftable;
-    volatile long m_uiRefCount;
-};
 
 struct BSPackedTask {
     uint32_t eType;
@@ -267,7 +262,7 @@ void TaskQueueInterface::QueueHavokCollisionLayerGroupChange(NiAVObject* ap3D, C
         return;
     }
 
-    _InterlockedIncrement(&ap3D->m_uiRefCount);
+    _InterlockedIncrement(reinterpret_cast<volatile long*>(&ap3D->m_uiRefCount));
 
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
@@ -366,7 +361,6 @@ void TaskQueueInterface::QueueHavokScaleDynamicMass(NiAVObject* __restrict ap3D,
 // @f4 0x140d5a6e0
 namespace f4m_140d5a6e0 {
 
-class NiAVObject : public NiRefObject {};
 
 // A placed reference: a form that is also reference counted.
 class TESObjectREFR : public TESForm, public NiRefObject {};
@@ -443,12 +437,6 @@ class TESBoundObject;
 class TESWaterForm;
 class TESFileArray;
 
-// src: PDB 1.10.155
-class NiAVObject {
-public:
-    const void* vtable;
-    long m_uiRefCount;
-};
 
 
 enum LOADED_DATA_FLAGS {
@@ -567,7 +555,7 @@ void TaskQueueInterface::QueueHavokDetach(TESObjectREFR* apRef)
     task.pTaskDataA[2].pData = node;
     _InterlockedIncrement(&apRef->m_uiRefCount);
     if (node) {
-        _InterlockedIncrement(&node->m_uiRefCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&node->m_uiRefCount));
     }
     bool queued = false;
     if (DAT_1437905d8) {
@@ -693,7 +681,6 @@ void TaskQueueInterface::QueueHavokConstrainObjectsAndAdd(int32_t a, TESObjectRE
 // @f4 0x140d5ac10
 namespace f4m_140d5ac10 {
 
-class NiAVObject : public NiRefObject {};
 
 // One queued task: its type and the packed arguments.
 struct BSPackedTask {
@@ -762,7 +749,6 @@ void TaskQueueInterface::QueueKillHavok(NiAVObject* ap3D) {
 // @f4 0x140d5adb0
 namespace f4m_140d5adb0 {
 
-class NiAVObject : public NiRefObject {};
 
 // A placed reference: a form that is also reference counted.
 class TESObjectREFR : public TESForm, public NiRefObject {};

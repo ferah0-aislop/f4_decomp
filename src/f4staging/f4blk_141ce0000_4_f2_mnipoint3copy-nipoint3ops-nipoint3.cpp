@@ -12,6 +12,8 @@
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiNode.h"
 
 // @f4 0x141ce43b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -30,16 +32,8 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
 class NiTimeController;
 class NiExtraDataContainer;
-class NiNode;
 class NiColorA;
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -48,7 +42,6 @@ public:
     NiTransform m_kLocal;
 };
 
-class NiNode : public NiAVObject {};
 
 class BSNiTriShapeConstructor
 {

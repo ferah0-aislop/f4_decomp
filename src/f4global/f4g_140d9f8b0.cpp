@@ -17,6 +17,7 @@
 #include "Modifiers.h"
 #include <intrin.h>
 #include <new>
+#include "BGSKeyword.h"
 
 class TESNPC;
 class TESObjectCELL;
@@ -43,10 +44,6 @@ public:
 class BGSDialogueBranch : public TESForm {
 public:
   virtual ~BGSDialogueBranch();
-};
-class BGSKeyword : public TESForm {
-public:
-  virtual ~BGSKeyword();
 };
 
 extern void FUN_140d06e20(BGSLoadGameBuffer *self, void *apData, unsigned int auiSize,

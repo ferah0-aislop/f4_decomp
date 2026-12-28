@@ -8,6 +8,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1412b0130
 namespace f4m_1412b0130 {
@@ -626,11 +627,6 @@ class BSUntypedPointerHandle
     uint32_t packedHandle;
 };
 
-template <class T, class Storage>
-class BSPointerHandle
-{
-    Storage handle;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

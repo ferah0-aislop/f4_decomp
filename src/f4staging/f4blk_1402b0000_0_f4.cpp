@@ -7,6 +7,8 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1402b0280
 namespace f4m_1402b0280 {
@@ -48,11 +50,6 @@ enum LIMB_ENUM { };
 enum CAUSE_OF_DEATH { };
 }
 
-class BGSObjectInstance {
-public:
-    void* pObject;
-    void* pInstanceData;
-};
 
 class BGSBodyPartData {
 public:
@@ -228,8 +225,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class H> class BSPointerHandle : public H {
-};
 
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:

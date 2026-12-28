@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "FORM.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1406191d0
 namespace f4m_1406191d0 {
@@ -60,9 +62,6 @@ class BGSDialogueBranch : public TESForm
 {
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 class TESTopicInfo : public TESForm
 {
@@ -349,16 +348,7 @@ namespace f4m_140619560 {
 // Private stand-ins until include/ has the types.
 
 // FORM after CommonLibF4 TESFile.h.
-struct FORM
-{
-    uint32_t form;             // 00
-    uint32_t length;           // 04
-    uint32_t flags;            // 08
-    uint32_t formID;           // 0C
-    uint32_t versionControl;   // 10
-    uint16_t formVersion;      // 14
-    uint16_t vcVersion;        // 16
-};
+
 
 // FORM_GROUP (CommonLibF4 TESFile.h names the type only); its fields are named by their offset.
 struct FORM_GROUP

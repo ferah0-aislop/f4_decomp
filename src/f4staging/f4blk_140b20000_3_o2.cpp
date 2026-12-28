@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140b230d0
 namespace f4m_140b230d0 {
@@ -588,12 +589,6 @@ public:
 } // namespace GFx
 } // namespace Scaleform
 
-class BGSKeyword {
-    unsigned char pad[0x1a];
-public:
-    unsigned char formType;  // +0x1a
-    const char* GetDisplayName() const;
-};
 
 struct GFxState {
     unsigned char pad[0x40];
@@ -613,7 +608,7 @@ struct ExamineKeywordFunctor140b23d50 {
 // src: PC_PDB_2019 0x140b23d50
 int ExamineKeywordFunctor140b23d50::operator()(BGSKeyword* apObj)
 {
-    if (apObj->formType == 4 && (pArray->Flags & 0x8f) == 9)
+    if (apObj->cFormType == 4 && (pArray->Flags & 0x8f) == 9)
     {
     Scaleform::GFx::Value tmpObj;
     FUN_1420ff480(((GFxState*)pState)->pfn, &tmpObj, 0, 0, 0);

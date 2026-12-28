@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140c0fef0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -424,12 +425,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class BGSInventoryItem: member pObject)
-class BGSInventoryItem
-{
-public:
-    TESBoundObject* pObject;  // 00
-    uint8_t unknown008[0x8];
-};
+
 
 // src: PC_PDB_2019 0x1401a3650 (RequestInventoryItem), 0x1401a3740 (GetObjectA); src: PDB 1.10.155 (class
 // BGSInventoryInterface)

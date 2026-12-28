@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1409e7fc0
 namespace f4m_1409e7fc0 {
@@ -77,11 +78,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    Handle Handle_;
-};
 
 class HandleManager;
 

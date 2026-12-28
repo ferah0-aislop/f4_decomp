@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x140e611a0
 namespace f4m_140e611a0 {
@@ -47,7 +49,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -56,7 +57,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -275,10 +275,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>

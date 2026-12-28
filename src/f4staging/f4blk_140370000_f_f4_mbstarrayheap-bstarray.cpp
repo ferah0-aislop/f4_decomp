@@ -9,6 +9,8 @@
 #include "BSPointerHandle.h"
 #include <new>
 #include "TESFullName.h"
+#include "TESFile.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x14037f3d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -24,15 +26,6 @@ struct MemoryContext {
     ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-class TESFile {
-  public:
-    char fileState[0x2b8];
-    unsigned uiChunkSize;
-};
-class BGSKeywordForm : public BaseFormComponent {
-  public:
-    char keywordData[0x18];
-};
 class TESFaction;
 class BGSMusicType;
 class BGSEncounterZone;
@@ -104,7 +97,7 @@ bool BGSLocation::LoadPersistentRefChunk(RefArray &aOutArray) {
     if (file && (file = FUN_1401322b0(file, 65536)) && FUN_140130a20(file, this)) {
         for (CHUNK_ID chunk = FUN_1401316e0(file); chunk; chunk = FUN_1401316e0(file)) {
             if (chunk == 'RPCL') {
-                unsigned count = file->uiChunkSize / sizeof(UnloadedRefData);
+                unsigned count = file->m_actualChunkSize / sizeof(UnloadedRefData);
                 if (count) {
                     UnloadedRefData *records = static_cast<UnloadedRefData *>(FUN_141b13f70(
                         MemoryManager::Instance().GetThreadScrapHeap(), count * sizeof(UnloadedRefData), 8));

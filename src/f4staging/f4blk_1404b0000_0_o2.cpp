@@ -11,6 +11,8 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1404b0130
 namespace f4m_1404b0130 {
@@ -621,20 +623,6 @@ struct BGSChangeFlags {
     uint32_t iFlags;
 };
 
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer, f4decomp_symbols.json (BGSLoadGameBuffer methods)
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    bool LoadFormID(uint32_t& auiFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-
-    void* BufferData;
-    void* BufferHeap;
-    uint32_t BufferCapacity;
-    uint32_t iBufferSize;
-    uint32_t iBufferPosition;
-};
 
 class TESForm;
 
@@ -820,14 +808,6 @@ namespace f4m_1404b0ff0 {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (BGSLoadFormBuffer); the two change-flag fields are named in our own words
-class BGSLoadFormBuffer
-{
-public:
-    unsigned char unknown000[0x40];
-    uint32_t changeFlags;           // 040: the changes this load restores
-    uint32_t revertedChangeFlags;   // 044: the changes a revert undoes
-};
 
 // src: RTTI (TESForm)
 class TESForm
@@ -855,7 +835,7 @@ public:
 void BGSListForm::FUN_1404b0ff0(BGSLoadFormBuffer* buffer)
 {
     TESForm::FUN_140152bb0(buffer);
-    if (buffer->revertedChangeFlags & kFormListAddedForm)
+    if (buffer->iOldChangeFlags & kFormListAddedForm)
         FUN_1404b09d0();
 }
 }   // namespace f4m_1404b0ff0

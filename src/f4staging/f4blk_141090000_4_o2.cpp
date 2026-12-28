@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141094960
 namespace f4m_141094960 {
@@ -100,8 +101,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 class CombatTargetLocation {
 public:

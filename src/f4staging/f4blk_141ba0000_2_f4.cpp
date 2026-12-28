@@ -7,10 +7,10 @@
 #include <new>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "NiNode.h"
 
 // @f4 0x141ba2380
 namespace f4m_141ba2380 {
-class NiNode : public NiRefObject {};
 template<class T>
 class NiPointer {
     T* object;

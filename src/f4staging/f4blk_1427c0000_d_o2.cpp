@@ -8,6 +8,8 @@
 #include "NiTransform.h"
 #include <cstdint>
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiTArray.h"
 
 // @f4 0x1427cd200
 namespace f4m_1427cd200 {
@@ -61,17 +63,6 @@ class NiTNewInterface
 {
 };
 
-template <class T, class U>
-class NiTArray
-{
-public:
-	virtual ~NiTArray();
-	T* m_pBase;
-	unsigned short m_usMaxSize;
-	unsigned short m_usSize;
-	unsigned short m_usESize;
-	unsigned short m_usGrowBy;
-};
 
 template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
@@ -220,31 +211,6 @@ public:
     static BSLightingShaderProperty* FindPerPixelLighting_Recurse(NiNode* apNode);
 };
 
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-
-    BSFixedString kName;
-    void* pControllers;
-    void* pExtraData;
-    uint64_t unk28;
-    NiNode* pParent;
-    uint64_t unk38;
-    NiTransform kLocal;
-    NiTransform kWorld;
-    NiTransform kPreviousWorld;
-    NiPoint3 kWorldBoundCenter;
-    float fWorldBoundRadius;
-    uint64_t uiFlags;
-    uint64_t unk118;
-};
 
 class NiTObjectArray
 {

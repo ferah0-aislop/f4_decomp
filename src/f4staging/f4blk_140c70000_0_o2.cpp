@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c70010
 namespace f4m_140c70010 {
@@ -31,7 +32,6 @@ public:
 class BSIntrusiveRefCounted { public: unsigned int uiRefCount; };
 class ReferenceEffectController { public: virtual ~ReferenceEffectController(); };
 template<int I,int A> class BSUntypedPointerHandle { public: unsigned int iBits; };
-template<class T,class Handle> class BSPointerHandle : public Handle {};
 class TESObjectREFR; class NiNode;
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {
 public: ActiveEffect* pEffect; NiPoint3 WindPoint; BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hTarget;

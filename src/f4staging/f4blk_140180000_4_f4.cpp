@@ -9,6 +9,9 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140184280
 namespace f4m_140184280 {
@@ -348,7 +351,6 @@ public:
     virtual NiControllerManager * IsNiControllerManager();
     virtual void unresolved_vfunc_39();
 };
-class NiAVObject;
 class TESObjectCELL;
 class NiUpdateData;
 class PerformOpFunc;
@@ -374,15 +376,6 @@ public:
     unsigned uiEffectID;
 };
 
-class NiAVObject : public NiObject {
-public:
-    virtual void UpdateControllers(NiUpdateData&);
-    virtual void PerformOp(PerformOpFunc&);
-    virtual void AttachProperty(NiAlphaProperty*);
-    virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
-    virtual void unresolved_vfunc_44();
-    virtual void SetAppCulled(bool);
-};
 
 
 class NiPoint4 { public: float x, y, z, w; };
@@ -534,14 +527,10 @@ public:
     T* m_pObject;
 };
 
-class NiObject : public NiRefObject {
-};
 
 class NiAVObject : public NiObject {
 };
 
-class NiNode : public NiAVObject {
-};
 
 // src: PC_PDB_2019 NiMatrix3 / NiPoint3 / NiTransform
 class NiMatrix3 {
@@ -958,7 +947,6 @@ public:
     virtual NiControllerManager * IsNiControllerManager();
     virtual void unresolved_vfunc_39();
 };
-class NiAVObject;
 class TESObjectCELL;
 class NiUpdateData;
 class PerformOpFunc;
@@ -984,15 +972,6 @@ public:
     unsigned uiEffectID;
 };
 
-class NiAVObject : public NiObject {
-public:
-    virtual void UpdateControllers(NiUpdateData&);
-    virtual void PerformOp(PerformOpFunc&);
-    virtual void AttachProperty(NiAlphaProperty*);
-    virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
-    virtual void unresolved_vfunc_44();
-    virtual void SetAppCulled(bool);
-};
 
 
 class NiPoint4 { public: float x, y, z, w; };

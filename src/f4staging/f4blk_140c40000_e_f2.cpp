@@ -10,6 +10,8 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "MagicItem.h"
 
 // @f4 0x140c4e230
 namespace f4m_140c4e230 {
@@ -212,13 +214,6 @@ public:
     unsigned int value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-
-    Handle handle;
-};
 
 class HandleManager;
 typedef BSUntypedPointerHandle<21, 5> UntypedRefHandle;
@@ -372,9 +367,9 @@ ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEf
         casterHandle = DAT_1438cce04.value;
     } else {
         const ActorHandle handle = BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apCaster);
-        casterHandle = handle.handle.value;
+        casterHandle = handle.value;
     }
-    hCaster.handle.value = casterHandle;
+    hCaster.value = casterHandle;
 
     const TESCondition* conditions = &apEffect->Conditions;
     if (conditions && conditions->head) {
@@ -402,10 +397,6 @@ ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEf
 
 // @f4 0x140c4e780
 namespace f4m_140c4e780 {
-class MagicItem {
-public:
-    bool ShouldAdjustEffects() const;
-};
 
 class EffectSetting {
 public:

@@ -15,6 +15,8 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "HandleManager.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1400c4000
 namespace f4m_1400c4000 {
@@ -467,14 +469,6 @@ struct Unknown1400c44a0Functor {
 
 bool FUN_141b10f40(BSTArrayBase* base, Unknown1400c44a0Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
-// The buffer a saved game is read from.  src: f4decomp_symbols.json (BGSLoadGameBuffer)
-class BGSLoadGameBuffer {
-public:
-    // src: f4decomp_symbols.json (BGSLoadGameBuffer::LoadDataEndian)
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-    // src: f4decomp_symbols.json (BGSLoadGameBuffer::LoadFormID)
-    bool LoadFormID(uint32_t& auiFormID);
-};
 
 
 
@@ -585,7 +579,6 @@ namespace f4m_1400c4750 {
 // src: PC_PDB_2019 0x1400c4750
 
 struct BSTSmartPointerIntrusiveRefCount {};
-class HandleManager {};
 
 template <int N, int M>
 class BSUntypedPointerHandle {};

@@ -5,6 +5,8 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x141268950
 namespace f4m_141268950 {
@@ -69,11 +71,6 @@ void FUN_141268950(Holder* holder, void* value, bool skip) {
 
 // @f4 0x141268f20
 namespace f4m_141268f20 {
-// The save-game writer.  src: f4decomp_symbols.json (BGSSaveGameBuffer::SaveFormID)
-class BGSSaveGameBuffer {
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -125,9 +122,7 @@ public:
 };
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
+
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -140,9 +135,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

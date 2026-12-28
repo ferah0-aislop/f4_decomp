@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x14026e220
 namespace f4m_14026e220 {
@@ -174,10 +175,6 @@ struct NiPoint3 {
     NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
-struct NiAVObject {
-    void* vtbl;
-    unsigned int uiRefCount;
-};
 
 struct NiAVObjectPtr {
     NiAVObject* m_pObject;
@@ -185,7 +182,7 @@ struct NiAVObjectPtr {
     {
         NiAVObject* p = o.m_pObject;
         if (p)
-            _InterlockedIncrement((long*)&p->uiRefCount);
+            _InterlockedIncrement((long*)&p->m_uiRefCount);
         m_pObject = p;
     }
 };

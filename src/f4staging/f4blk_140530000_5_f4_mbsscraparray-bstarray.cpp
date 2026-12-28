@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140535cb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -255,14 +256,6 @@ public:
     uint32_t uiFlags;
 };
 
-class BGSSaveGameBuffer {
-public:
-    virtual ~BGSSaveGameBuffer();
-
-    char* pBuffer;                  // 0x8
-    uint32_t uiBufferSize;          // 0x10
-    uint32_t uiBufferPosition;      // 0x14
-};
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
@@ -391,7 +384,7 @@ BSContainer::ForEachResult ForceReloadAnimationsSaver::operator()(BSPointerHandl
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arhActorHandle, spactor);
     if (spactor && FUN_140db8920(spactor) <= 1 && spactor->animGraphHolder.HasAnimationGraphManager()) {
-        rSaveBuffer.uiBufferPosition = 0;
+        rSaveBuffer.iBufferPosition = 0;
         ENUM_FORM_ID eFormType = static_cast<ENUM_FORM_ID>(spactor->cFormType);
         const BGSChangeFlags& changeFlags = BGSChangeFlags(0);
         uint32_t uiFormID = spactor->iFormID;

@@ -4,14 +4,10 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiObject.h"
 
 
 
-// Private stand-ins with the members this function uses.
-// src: PDB 1.10.155 (class names, member names, enumerators)
-class NiObject : public NiRefObject
-{
-};
 
 class BSTempEffect : public NiObject
 {

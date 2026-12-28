@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fcc3b0
 namespace f4m_140fcc3b0 {
@@ -149,11 +150,6 @@ public:
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &rhs) { value = rhs.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;

@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // src: PC_PDB_2019 hkcdRay (fields)
 struct hkcdRay
@@ -79,11 +80,6 @@ public:
     bool IsLandMarkedHiRes() const;
 };
 
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetCellFromKey(unsigned int key) const;
-};
 
 // Stand-in: TESObjectREFR with its first two bases and the reference data at its PDB offset.
 class TESObjectREFR : public TESForm, public BSHandleRefObject

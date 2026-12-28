@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x140f1d0d0
 namespace f4m_140f1d0d0 {
@@ -473,9 +475,7 @@ public:
 };
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
+
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -488,9 +488,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

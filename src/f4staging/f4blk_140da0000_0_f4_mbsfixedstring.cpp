@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
 #include "AIProcess.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140da0660
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -37,12 +38,6 @@ public:
 class TESObjectCELL { public: bhkWorld* GetHavokWorld(); };
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list);
 
-class BGSLoadFormBuffer {
-public:
-    void* vftable;
-    uint8_t pad08[0x38];
-    uint32_t uiChangeFlags;
-};
 
 struct TESRace {
     uint8_t pad00[0x1a0];
@@ -456,7 +451,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (y) VF(void (*)(void*), y, 0x178)(y);
     }
     bool full;
-    if (!(bool)((ld->uiChangeFlags >> 2) & 1) && (IsDead(a, true) || (a->actorState.uiState1 & 0x1e0000) == 0x20000))
+    if (!(bool)((ld->iChangeFlags >> 2) & 1) && (IsDead(a, true) || (a->actorState.uiState1 & 0x1e0000) == 0x20000))
         full = true;
     else
         full = false;

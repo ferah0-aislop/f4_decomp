@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x140c47e50
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -18,13 +19,6 @@ namespace f4m_140c47e50 {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
-template <class H> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 

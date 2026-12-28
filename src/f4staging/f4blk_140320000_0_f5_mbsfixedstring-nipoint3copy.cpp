@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "TESTexture.h"
 
 // @f4 0x140320a60
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -275,10 +276,6 @@ public:
     float fIntensity;   // 0x44
 };
 
-struct TESTexture {
-    void* pVtable;
-    BSFixedString TextureName;   // 0x08
-};
 
 class ShadowSceneNode {
 public:

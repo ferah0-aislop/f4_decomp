@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x14284b470
 namespace f4m_14284b470 {
@@ -412,9 +413,6 @@ uint32_t Unknown14284ba00Array::FUN_14284ba00()
 // @f4 0x14284baa0
 namespace f4m_14284baa0 {
 
-// src: RTTI (class key)
-class NiNode : public NiRefObject {
-};
 
 // A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
 

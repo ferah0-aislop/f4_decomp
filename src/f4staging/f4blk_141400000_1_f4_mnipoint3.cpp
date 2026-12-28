@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141401e70
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -22,9 +23,6 @@ namespace f4m_141401e70 {
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
-class NiAVObject : public NiRefObject
-{
-};
 
 namespace BSStringPool
 {

@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiObject.h"
+#include "NiNode.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1402ad390
 namespace f4m_1402ad390 {
@@ -294,7 +297,6 @@ void BSDismembermentExtraData_1402ad560::FUN_1402ad560(LIMB_ENUM_1402ad560 aeBod
 
 // @f4 0x1402ad630
 namespace f4m_1402ad630 {
-struct BGSObjectInstance;
 
 void FUN_1402f7bf0(BGSObjectInstance* a_this, const BGSObjectInstance* a_other);
 
@@ -309,13 +311,7 @@ struct NiTransform // src: PDB 1.10.155
 	__m128 m_TranslateAndScale;
 };
 
-struct NiObject
-{
-	void* m_pVTable;
-	volatile long m_uiRefCount;
-};
 
-struct NiNode : NiObject {};
 struct BSShaderTextureSet : NiObject {};
 
 struct BSPointerHandle
@@ -323,11 +319,6 @@ struct BSPointerHandle
 	unsigned int iBits;
 };
 
-struct BGSObjectInstance // src: PDB 1.10.155
-{
-	void* pObject;
-	void* spInstanceData;
-};
 
 struct ActorValueInfo;
 
@@ -377,25 +368,25 @@ DISMEMBERMENT_CREATION_DATA::DISMEMBERMENT_CREATION_DATA(const DISMEMBERMENT_CRE
 	spModelRoot = aRhs.spModelRoot;
 	NiNode* pModelRoot = aRhs.spModelRoot;
 	if (pModelRoot != nullptr)
-		_InterlockedIncrement(&pModelRoot->m_uiRefCount);
+		_InterlockedIncrement(reinterpret_cast<volatile long*>(&pModelRoot->m_uiRefCount));
 	spModelRoot = pModelRoot;
 
 	spDismemberBone = aRhs.spDismemberBone;
 	NiNode* pDismemberBone = aRhs.spDismemberBone;
 	if (pDismemberBone != nullptr)
-		_InterlockedIncrement(&pDismemberBone->m_uiRefCount);
+		_InterlockedIncrement(reinterpret_cast<volatile long*>(&pDismemberBone->m_uiRefCount));
 	spDismemberBone = pDismemberBone;
 
 	spDismemberTexSet = aRhs.spDismemberTexSet;
 	BSShaderTextureSet* pDismemberTexSet = aRhs.spDismemberTexSet;
 	if (pDismemberTexSet != nullptr)
-		_InterlockedIncrement(&pDismemberTexSet->m_uiRefCount);
+		_InterlockedIncrement(reinterpret_cast<volatile long*>(&pDismemberTexSet->m_uiRefCount));
 	spDismemberTexSet = pDismemberTexSet;
 
 	spMeatCollarTexSet = aRhs.spMeatCollarTexSet;
 	BSShaderTextureSet* pMeatCollarTexSet = aRhs.spMeatCollarTexSet;
 	if (pMeatCollarTexSet != nullptr)
-		_InterlockedIncrement(&pMeatCollarTexSet->m_uiRefCount);
+		_InterlockedIncrement(reinterpret_cast<volatile long*>(&pMeatCollarTexSet->m_uiRefCount));
 	spMeatCollarTexSet = pMeatCollarTexSet;
 
 	FUN_1402f7bf0(&DismemberObject, &aRhs.DismemberObject);

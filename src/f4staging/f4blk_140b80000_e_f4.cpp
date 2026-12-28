@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include <new>
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140b8e200
 namespace f4m_140b8e200 {
@@ -776,26 +777,6 @@ extern BSFixedString DAT_145a69378;
 extern BSFixedString DAT_145a69380;
 
 
-// src: PC_PDB_2019 BGSInventoryItem
-class BGSInventoryItem {
-public:
-    // src: PC_PDB_2019 BGSInventoryItem::Stack
-    class Stack {
-    public:
-        virtual ~Stack();
-
-        uint32_t refCount;
-        Stack* spNextStack;
-        void* spExtra;
-        uint32_t uiCount;
-        uint16_t usFlags;
-    };
-
-    const Stack* GetStackAt(uint32_t auiIndex) const;
-
-    TESBoundObject* pObject;
-    Stack* spStackData;
-};
 
 // src: f4decomp_symbols.json (BGSInventoryInterface::RequestInventoryItem)
 class BGSInventoryInterface {

@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14076cb60
 namespace f4m_14076cb60 {
@@ -57,12 +58,6 @@ public:
     uint32_t m_uiHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 
 // The counted pointer the handle manager hands out.

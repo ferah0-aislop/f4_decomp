@@ -2,6 +2,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "ExtraDataList.h"
+#include "TESWorldSpace.h"
 typedef uint64_t vfunc_t(...);
 
 class BGSLoadedReferenceCollection;
@@ -14,7 +15,6 @@ class NiNode;
 class NiPoint3;
 class TESObjectCELL;
 class TESObjectREFR;
-class TESWorldSpace;
 namespace TESObjectREFR_Events { void SendObjectLoaded(unsigned int, bool); }
 void FUN_1403c3ed0(uint8_t *self,uint8_t *a1, uint8_t *a2, uint8_t *a3);
 class BGSLoadedReferenceCollection {
@@ -41,10 +41,6 @@ public:
     void UnregisterFromPrecomputedVisibility() const;
     void AttachSound(bool);
     void RemoveWaterRefFromWaterSystem();
-};
-class TESWorldSpace {
-public:
-    ::BGSTerrainManager * GetTerrainManager(bool);
 };
 
 extern uint8_t * DAT_1459d64c8;

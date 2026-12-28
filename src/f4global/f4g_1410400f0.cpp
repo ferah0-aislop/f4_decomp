@@ -9,12 +9,9 @@
 #include "AITimeStamp.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "BGSLoadFormData.h"
+#include "BGSObjectInstance.h"
 
-class BGSLoadFormData
-{
-public:
-    uint8_t unk00[0x28];
-};
 
 class BGSLoadGameBuffer
 {
@@ -129,13 +126,6 @@ public:
     static T* Load(LoadBuffer* apBuffer);
 };
 
-class BGSObjectInstance
-{
-public:
-    void LoadGame(BGSLoadFormBuffer* apBuffer);
-    TESForm* pObject;
-    void* pInstanceData;
-};
 
 class CombatEquippedItem
 {

@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1400b6710
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -21,10 +22,6 @@ namespace f4m_1400b6710 {
 // The heap allocator's two accessors, which BSTArray.h declares, with the bodies of the game's own copies
 
 
-// src: PDB 1.10.155 (a reference-counted object; its own members are not used here)
-class NiAVObject : public NiRefObject
-{
-};
 
 
 // src: PDB 1.10.155 (the nested item type); a private stand-in until include/ has it

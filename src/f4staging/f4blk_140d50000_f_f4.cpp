@@ -6,6 +6,7 @@
 #include <string.h>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140d5f040
 namespace f4m_140d5f040 {
@@ -136,12 +137,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <class T> class BSUntypedPointerHandle_ {};
 template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
-template <class T, class H>
-class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& a_other) : handle(a_other.handle) {}
-    H handle;
-};
 
 class TESObjectREFR {
 public:
@@ -185,7 +180,7 @@ void TaskQueueInterface::FUN_140d5f8f0(TESObjectREFR* a_ref, bool a_first, bool 
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x7a;
-    task.handle = a_ref->GetHandle().handle.handle;
+    task.handle = a_ref->GetHandle().handle;
     task.arg2 = a_first;
     task.arg3 = a_second;
     if (DAT_1437905d8) {

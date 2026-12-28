@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
 
 // @f4 0x140febdd0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -89,11 +90,6 @@ template <class T, template <class> class Mgr> class BSTSmartPointer {
     operator T*() const { return pPtr; }
 };
 
-class NiAVObject {
-  public:
-    unsigned char pad_0000[0x70];
-    NiTransform m_kWorld;
-};
 
 class Projectile : public TESObjectREFR {
   public:

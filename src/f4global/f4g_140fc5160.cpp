@@ -16,6 +16,8 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 class NiNode;
 class NiTimeController;
@@ -25,7 +27,6 @@ class AIProcess;
 class ExtraDataList;
 class ProcessLists;
 class TaskQueueInterface;
-class HandleManager;
 class hknpBSWorld;
 struct bhkIAddToWorld;
 class bhkNPCollisionObject;
@@ -239,21 +240,8 @@ struct ImpactData
 };
 
 // src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
-template <class Handle>
-class BSPointerHandleManager
-{
-public:
-    struct Entry
-    {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
+
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

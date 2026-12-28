@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "TESFile.h"
 
 // @f4 0x1403b15f0
 namespace f4m_1403b15f0 {
@@ -51,7 +52,6 @@ void TESObjectCELL::SetLand(TESObjectLAND* apLand)
 
 // @f4 0x1403b17d0
 namespace f4m_1403b17d0 {
-class TESFile;
 class NavMesh;
 // Holds one reference taken by the constructor; the receiving array owns it.
 struct PtrHolder {
@@ -94,10 +94,6 @@ public:
     T* pPtr;
 };
 
-class TESFile {
-public:
-    uint8_t unk[0x338];
-};
 extern uint32_t MaskDwordAt334By1(const uint32_t* file);
 
 class TESForm {

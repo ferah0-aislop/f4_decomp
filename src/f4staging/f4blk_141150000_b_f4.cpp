@@ -12,6 +12,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x14115b060
 namespace f4m_14115b060 {
@@ -19,9 +21,6 @@ namespace f4m_14115b060 {
 class BGSLoadGameBuffer {
 };
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 class BGSSaveGameBuffer;
 
@@ -327,10 +326,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > DAT_1438cce04;
 

@@ -9,6 +9,8 @@
 #include "NiPoint3.h"
 #include "AITimeStamp.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x14108e9c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -33,10 +35,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 class Actor;
 
 
@@ -52,20 +50,7 @@ public:
 };
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
+
 // the handle table of BSPointerHandleManager<BSUntypedPointerHandle<21,5> > (src: PDB 1.10.155): one instance of a
 // class-template static the shared map does not name, read through its placeholder
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BGSLocation.h"
 
 // @f4 0x1405f5110
 namespace f4m_1405f5110 {
@@ -167,14 +168,6 @@ void Unknown1405f5110::FUN_1405f5110(const UnknownEvent1405f5110* event)
 
 // @f4 0x1405f5410
 namespace f4m_1405f5410 {
-class BGSLocation
-{
-public:
-    uint64_t unk00; 
-    uint64_t unk08; 
-    uint32_t unk10; 
-    uint32_t formID; 
-};
 
 class BGSLocAlias
 {
@@ -224,7 +217,7 @@ void TESQuest::OnLocAliasRemoved(BGSLocation* location,
 {
     if ((alias.flags & 1) != 0 && location != 0)
     {
-        uint32_t formID = location->formID;
+        uint32_t formID = location->iFormID;
         uint32_t crcFirst;
         uint32_t count = 0;
         uint32_t adjusted;
@@ -260,7 +253,7 @@ void TESQuest::OnLocAliasRemoved(BGSLocation* location,
 
         if (count == 0)
         {
-            formID = location->formID;
+            formID = location->iFormID;
             FUN_141b107a0(crcFirst, formID, 0);
             Entry_1405f5410* entries = DAT_143715a48;
             if (entries != 0)
@@ -300,7 +293,7 @@ void TESQuest::OnLocAliasRemoved(BGSLocation* location,
         }
         else
         {
-            key[0] = location->formID;
+            key[0] = location->iFormID;
             FUN_141b107a0(crcSecond[0], key[0], 0);
             uint32_t hash = crcSecond[0];
             for (;;)

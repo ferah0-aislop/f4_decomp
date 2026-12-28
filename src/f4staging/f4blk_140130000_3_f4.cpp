@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140130000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESFile.h"
 
 
 // @f4 0x140133170
@@ -29,11 +30,6 @@ struct NiTMap
     unsigned int m_uiCount;
 };
 
-struct TESFile
-{
-    char pad[0x334];
-    unsigned int m_Flags;
-};
 
 // Saves and replaces the thread-local load marker for the scope.
 struct LoadTagScope

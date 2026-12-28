@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BGSKeyword.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140ca1170
 namespace f4m_140ca1170 {
@@ -563,10 +565,6 @@ class BGSSoundDescriptorForm : public TESForm
 {
 };
 
-// src: PC_PDB_2019
-class BGSKeyword : public TESForm
-{
-};
 
 // src: PC_PDB_2019
 class BGSSaveGameBuffer
@@ -671,19 +669,7 @@ class BGSSoundDescriptorForm : public TESForm
 {
 };
 
-// src: PC_PDB_2019
-class BGSKeyword : public TESForm
-{
-};
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    char* LoadStringA(char* apString);
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // src: symbol map (AssignStringHandle)
 void** AssignStringHandle(void** apHandle, const char* apString);

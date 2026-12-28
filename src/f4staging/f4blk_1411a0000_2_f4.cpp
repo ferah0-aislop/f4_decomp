@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x1411a2050
 namespace f4m_1411a2050 {
@@ -72,7 +73,6 @@ public:
 };
 class Actor;class BSPathingLOSGridMap;class BSPathingLOSMap;
 template<unsigned int I,unsigned int A>class BSUntypedPointerHandle {public:unsigned int uiHandle;BSUntypedPointerHandle():uiHandle(0) {}};
-template<class T,class H>class BSPointerHandle:public H {};
 class CombatPathingGoalPolicySearchWander:public CombatPathingGoalPolicy {
 public:
  BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > hActor;

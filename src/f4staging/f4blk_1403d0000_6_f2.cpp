@@ -1,11 +1,11 @@
 // src/f4staging/f4blk_1403d0000_6_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiNode.h"
 
 
 // @f4 0x1403d6de0
 namespace f4m_1403d6de0 {
-struct NiNode;
 struct NiAVObject;
 
 // src: PDB 1.10.155 - NiUpdateData carries a flag word at +0x10.
@@ -118,7 +118,7 @@ struct NiAVObject
 };
 
 // src: PDB 1.10.155 - NiNode derives from NiAVObject and adds no data here.
-struct NiNode : NiAVObject {};
+
 
 // src: PDB 1.10.155 - CELLJobs::TransUpdateFunctor holds two references.
 struct TransUpdateFunctor

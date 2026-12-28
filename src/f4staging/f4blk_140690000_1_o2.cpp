@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "NiNode.h"
 
 // @f4 0x140691190
 namespace f4m_140691190 {
@@ -60,8 +61,6 @@ void FUN_140691340(SortedRange* range, void* items, unsigned int low, unsigned i
 namespace f4m_1406913d0 {
 extern void FUN_14068e6f0(void*);
 
-class NiNode : public NiRefObject {
-};
 
 template <class T>
 class NiPointer {

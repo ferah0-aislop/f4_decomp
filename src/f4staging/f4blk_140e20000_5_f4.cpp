@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "Setting.h"
 #include "BSTArray_inst.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140e25c40
 namespace f4m_140e25c40 {
@@ -28,7 +29,6 @@ public:
     unsigned int iFormID;
 };
 
-class ActorValueInfo : public TESForm {};
 
 class BSReadWriteLock {
 public:
@@ -209,15 +209,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (ActorValueInfo: a form; its form id at 0x14)
-class ActorValueInfo
-{
-public:
-    virtual ~ActorValueInfo();
-
-    char cData08[0xc];
-    unsigned int uiFormID;   // 0x14
-};
 
 // One stored actor value: the form id of its ActorValueInfo and the value.
 struct ActorValueStorageEntry
@@ -244,7 +235,7 @@ void ActorValueStorage::RemoveBaseActorValue(const ActorValueInfo& arInfo)
     BSAutoWriteLock kLock(&Lock);
     BaseValues.ConditionalRemove([&](const ActorValueStorageEntry& arEntry, bool& rbRemove) -> BSContainer::ForEachResult
     {
-        rbRemove = arEntry.uiFormID == arInfo.uiFormID;
+        rbRemove = arEntry.uiFormID == arInfo.iFormID;
         return BSContainer::Continue;
     }, false);
 }
@@ -324,11 +315,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class ActorValueInfo {
-public:
-    char cPad[0x14];
-    uint32_t uiFormID;
-};
 
 struct Modifiers {
     Modifiers() { for (int i = 0; i < 3; ++i) fModifiers[i] = 0.0f; }
@@ -375,14 +361,14 @@ Modifiers* ActorValueStorage::AddModifiers(const ActorValueInfo& arInfo)
     BSAutoWriteLock kLock(&AVLock);
     Modifiers* pResult = 0;
     for (BSTTuple<unsigned int, Modifiers>* p = ModifiersA.begin(), *e = ModifiersA.end(); p != e; ++p) {
-        if (p->first == arInfo.uiFormID) {
+        if (p->first == arInfo.iFormID) {
             pResult = &p->second;
             break;
         }
     }
     if (!pResult) {
         MemoryContextScope kScope(0x65);
-        BSTTuple<unsigned int, Modifiers> kitem(arInfo.uiFormID);
+        BSTTuple<unsigned int, Modifiers> kitem(arInfo.iFormID);
         BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>& kArray = ModifiersA;
         uint32_t uiIndex = kArray.Add(kitem);
         pResult = &ModifiersA[uiIndex].second;

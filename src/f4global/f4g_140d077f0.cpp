@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "BGSLoadFormData.h"
 
 class BGSSaveFormBuffer;
 class TESForm;
@@ -95,19 +96,6 @@ public:
     unsigned int iBufferPosition;
 };
 
-class BGSLoadFormData
-{
-public:
-    unsigned int iFormID;
-    unsigned int uiDataSize;
-    unsigned int uiUncompressedSize;
-    TESForm* pForm;
-    int iChangeFlags;
-    int iOldChangeFlags;
-    unsigned short usFlags;
-    unsigned char cFormInfo;
-    unsigned char cVersion;
-};
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {

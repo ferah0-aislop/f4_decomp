@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x14056a030
 namespace f4m_14056a030 {
@@ -787,11 +788,6 @@ namespace f4m_14056aa90 {
 // Loads one quest alias from the plugin file, from its ALST chunk up to ALED:
 // fill type, flags, forced and linked references, and the editor name.
 
-struct TESFile
-{
-    uint64_t unk000[87];
-    uint32_t chunkSize;          // +0x2b8
-};
 
 struct WorldCellSecondaryMapTag;
 
@@ -929,7 +925,7 @@ bool QuestAlias::FUN_14056aa90(TESFile* file)
             flags |= 1;
             break;
         case 0x4d414e46:
-            if (file->chunkSize == 4) {
+            if (file->m_actualChunkSize == 4) {
                 FUN_1401317f0(file, &flags, 4);
             } else {
                 value = 0;

@@ -11,12 +11,12 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x141410580
 namespace f4m_141410580 {
 class TESObjectCELL;
 class TESObjectREFR;
-class HandleManager {};
 
 template <class T, class Handle>
 class BSPointerHandle {

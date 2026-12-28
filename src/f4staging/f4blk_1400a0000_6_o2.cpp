@@ -7,6 +7,8 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1400a6020
 namespace f4m_1400a6020 {
@@ -241,7 +243,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_TESWorldSpace_DEFINED
 #define F4_FORM_REFERENCE_TESWorldSpace_DEFINED
-class TESWorldSpace : public TESForm {};
 #endif
 
 extern TESFile* FUN_140153690(TESForm* owner, int index);
@@ -387,7 +388,6 @@ public:
 private:
     unsigned handle;
 };
-template<class T, class Untyped> class BSPointerHandle : public Untyped {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 struct BSTObjectArenaScrapAlloc {

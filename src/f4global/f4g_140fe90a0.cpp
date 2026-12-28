@@ -20,6 +20,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "MagicItem.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -45,7 +46,6 @@ class TESObjectCELL;
 class BGSInventoryList;
 class ExtraDataList;
 struct LOADED_REF_DATA;
-class MagicItem;
 
 namespace MagicSystem {
     enum CastingSource {
@@ -242,10 +242,6 @@ public:
     BGSProjectile* GetProjectile(bool abDualCast);   // src: reasoned parameter name
 };
 
-class MagicItem {
-public:
-    EffectSetting* GetAVEffect();
-};
 
 class Projectile : public TESObjectREFR {
 public:

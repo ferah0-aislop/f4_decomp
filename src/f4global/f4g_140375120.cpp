@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "TESWorldSpace.h"
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned int auiValue, unsigned int auiStart);
@@ -250,10 +251,6 @@ public:
 };
 
 
-class TESWorldSpace {
-public:
-    static int GetKeyForWorldCoord(const NiPoint3& arPoint);
-};
 
 class TESObjectCELL : public TESForm {
 public:

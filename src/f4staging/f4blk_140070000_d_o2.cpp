@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESFile.h"
 
 // @f4 0x14007d020
 namespace f4m_14007d020 {
@@ -1833,11 +1834,6 @@ enum CHUNK_ID
     CHUNK_ID_MDOB = 0x424f444d
 };
 
-class TESFile
-{
-public:
-    bool GetChunkData(void* apData, unsigned int auiSize);
-};
 
 class TESForm;
 class BaseFormComponent;

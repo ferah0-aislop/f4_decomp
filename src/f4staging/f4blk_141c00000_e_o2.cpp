@@ -5,6 +5,8 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiObject.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x141c0e1e0
 namespace f4m_141c0e1e0 {
@@ -830,20 +832,6 @@ public:
     NiAVObject* m_pkAccumRoot;    // +0x90
 };
 
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-
-    unsigned short GetSize() const { return m_usSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 template <class T>
 class NiTPrimitiveSet {
@@ -1362,11 +1350,7 @@ class NiAVObjectPalette;
 class BSAnimNoteListener;
 
 // src: reasoned from the controller base and sequence container layouts
-class NiObject
-{
-    virtual void DeleteThis();
-    unsigned int refCount;
-};
+
 
 class NiTimeController : public NiObject
 {
@@ -1384,18 +1368,6 @@ class NiTimeController : public NiObject
 };
 
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-private:
-    T* data;
-    unsigned short capacity;
-    unsigned short size;
-    unsigned short count;
-    unsigned short growBy;
-};
 
 template <class T>
 class NiTPrimitiveSet

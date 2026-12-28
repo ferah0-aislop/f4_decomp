@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140f461b0
 namespace f4m_140f461b0 {
@@ -370,10 +371,6 @@ struct TESObjectWEAP {
     char type;
 };
 
-struct BGSObjectInstance {
-    void* pObject;
-    void* spInstanceData;
-};
 
 struct EquippedItem {
     BGSObjectInstance Item;

@@ -282,7 +282,6 @@ struct CameraTarget_14124e410
 
 class Actor;
 template<int IndexBits,int AgeBits> class BSUntypedPointerHandle { unsigned int value; };
-template<class T,class H> class BSPointerHandle { H handle; };
 typedef BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > ActorHandle;
 
 class CameraStateRef {

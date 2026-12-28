@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESFile.h"
 
 // @f4 0x1401600f0
 namespace f4m_1401600f0 {
@@ -16,16 +17,6 @@ enum CHUNK_ID
     CHUNK_PNAM = 0x4d414e50
 };
 
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apBuffer, unsigned int auiSize);
-    bool GetChunkData(char* apBuffer);
-
-    char pad000[0x2b8];
-    unsigned int m_actualChunkSize;     // 0x2b8
-};
 
 class MemoryManager
 {

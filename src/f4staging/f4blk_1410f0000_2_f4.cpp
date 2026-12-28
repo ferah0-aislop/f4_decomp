@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410f2180
 namespace f4m_1410f2180 {
@@ -421,9 +422,6 @@ public:
     unsigned int iBits;  // 0x0
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle
-{
-};
 
 // Only what this function needs: an Actor is a reference.
 class Actor : public TESObjectREFR
@@ -714,15 +712,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
 };
 
-template <class T, class HandleManagerT>
-class BSPointerHandle
-{
-public:
-    HandleManagerT hHandle;
-
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : hHandle(arOther.hHandle) {}
-};
 
 struct BSHandleEntry
 {
@@ -747,7 +736,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiBits = arHandle.hHandle.uiHandle;
+        uint32_t uiBits = arHandle.uiHandle;
         if (uiBits == 0)
         {
             arSmartPointer = 0;
@@ -796,7 +785,7 @@ public:
     CombatHandlePtr(CombatHandlePtrProxy aProxy)
     {
         spActor.pObject = 0;
-        if (aProxy.hHandle.hHandle.uiHandle != 0)
+        if (aProxy.hHandle.uiHandle != 0)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aProxy.hHandle, spActor);
             pActor = spActor.pObject;

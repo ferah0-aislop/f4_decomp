@@ -19,6 +19,10 @@
 #include "NiPointer.h"
 #include "NiTransform.h"
 
+class NiCloningProcess;
+class NiMatrix3;
+class NiTransform;
+
 class NiAlphaProperty;
 class NiCollisionObject;
 class NiCullingProcess;
@@ -76,6 +80,23 @@ public:
     unsigned char cMeshLODFadingLevel;                    // 0x11d
     unsigned char ucCurrentMeshLODLevel;                  // 0x11e
     unsigned char ucPreviousMeshLODLevel;                 // 0x11f
+
+    // Named by the units: address, units that write it so, and those that don't.
+    void AttachParent(NiNode *);   // 0x141ba46d0: 1
+    void CopyMembers(NiAVObject *,NiCloningProcess &);   // 0x141ba3730: 1
+    void CopyTransforms(NiAVObject const *);   // 0x141ba4470: 4
+    void Cull(NiCullingProcess &);   // 0x141ba4740: 4
+    void DetachFromScenegraph();   // 0x141ba4720: 3
+    void DetachParent();   // 0x141ba4840: 2
+    NiTransform const & GetWorldTransform() const;   // 0x140043870: 1
+    bool HasTransformController() const;   // 0x141ba4990: 1
+    bool IsHidden();   // 0x142824cd0: 1
+    void SetCollisionObject(NiCollisionObject *);   // 0x14005f600: 2
+    void SetLocalTransform(NiTransform const &);   // 0x1401c8e20: 3
+    void SetScenegraphChange();   // 0x141ba47c0: 3
+    void SetWorldRotate(NiMatrix3 const &);   // 0x1404a67f0: 2
+    void Update(NiUpdateData &);   // 0x141ba3be0: 103
+    void UpdateSelected(NiUpdateData &);   // 0x141ba3c40: 5
 };
 
 // Layout verification (14 PC_PDB_2019 sizeof/offsetof static_asserts; offsetof comes from f4_common.h)

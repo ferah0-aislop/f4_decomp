@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "TESDescription.h"
 
 // @f4 0x1402e8020
 namespace f4m_1402e8020 {
@@ -370,12 +371,6 @@ public:
     uint32_t uiID;
 };
 
-class TESDescription : public BaseFormComponent {
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    BGSLocalizedStringDL DescriptionText;
-};
 
 class TESCondition {
 public:

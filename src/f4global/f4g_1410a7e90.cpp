@@ -6,6 +6,7 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "MagicItem.h"
 
 class BGSExplosion;
 class EffectItem;
@@ -124,11 +125,6 @@ public:
     TESObjectREFR* pTarget;   // 0x18  src: reasoned name (first argument of EffectSetting::CheckConditions)
 };
 
-class MagicItem
-{
-public:
-    void Traverse(MagicItemTraversalFunctor& arFunctor) const;
-};
 
 class Projectile : public TESObjectREFR
 {

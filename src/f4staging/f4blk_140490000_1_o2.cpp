@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <string.h>
+#include "FORM.h"
+#include "TESFile.h"
 
 // @f4 0x140491ef0
 namespace f4m_140491ef0 {
@@ -26,15 +28,6 @@ struct FileBlock64 {
     uint64_t Q7;
 };
 
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iForm;
-    uint32_t iVersionControlID1;
-    uint16_t sFormVersion;
-    uint16_t sVCVersion;
-};
 
 struct FORM_GROUP {
     uint32_t form;
@@ -56,34 +49,6 @@ struct EXTERIOR_DATA {
     uint32_t uiLandHideFlags;
 };
 
-class TESFile {
-public:
-    bool FindForm(TESForm* apForm);
-    bool NextGroup();
-    void TESRewindChunk();
-    bool NextForm(bool abSkipGroup);
-    bool SetOffset(unsigned int auiOffset);
-    CHUNK_ID GetTESChunk();
-    bool NextChunk();
-    bool GetChunkData(void* apData, unsigned int auiMaxSize);
-    bool GetMaster() const;
-
-    FileBlock64 Chunk0;
-    FileBlock64 Chunk1;
-    FileBlock64 Chunk2;
-    FileBlock64 Chunk3;
-    FileBlock64 Chunk4;
-    FileBlock64 Chunk5;
-    FileBlock64 Chunk6;
-    FileBlock64 Chunk7;
-    FileBlock64 Chunk8;
-    FileBlock64 Chunk9;
-    uint64_t Field280;
-    uint64_t Field288;
-    uint64_t Field290;
-    uint32_t Field298;
-    FORM m_currentform;
-};
 
 class TESWorldSpace : public TESForm {
 public:

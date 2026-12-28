@@ -18,6 +18,8 @@
 #include "BSFixedString.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeyword.h"
+#include "BGSInventoryList.h"
 
 // @f4 0x140b181b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -348,7 +350,6 @@ public:
 
 // src: PDB 1.10.155 (member, the conversion)
 class TESObjectREFR;
-class BGSKeyword;
 
 namespace BSStringPool
 {
@@ -433,10 +434,6 @@ public:
     uint64_t unk070; uint64_t unk078;
 };
 
-// src: PDB 1.10.155 (base)
-class BGSKeyword : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (base, members, QForm)
 class BGSDefaultObject : public TESForm
@@ -719,12 +716,6 @@ namespace BGSMod
 class BGSPerk;
 class TBO_InstanceData;
 
-// src: PDB 1.10.155 (size)
-class BGSInventoryList
-{
-public:
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t unk068; uint64_t unk070; uint64_t unk078;
-};
 
 // src: PDB 1.10.155 (base, the required-item array member)
 class BGSConstructibleObject : public TESForm

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "TESFaction.h"
 
 // @f4 0x140d96030
 namespace f4m_140d96030 {
@@ -239,7 +240,6 @@ int Owner::FUN_140d964f0()
 namespace f4m_140d96510 {
 class Actor;
 class Crime;
-class TESFaction;
 class TESObjectREFR;
 class PlayerCharacter;
 
@@ -266,10 +266,6 @@ public:
   static BSPointerHandle<T> CreateHandle(T *apPtr) throw();
 };
 
-class TESFaction {
-public:
-  bool GetPCAnEnemy() throw();
-};
 
 class Crime {
 public:

@@ -8,6 +8,7 @@
 #include "BSReadWriteLock.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140aed280
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -49,7 +50,6 @@ public:
     void Clear(bool abFreeMemory);
 };
 
-struct BGSInventoryItem { char data[0x10]; };
 struct ItemIter { BGSInventoryItem* ptr; };
 
 struct BGSInventoryList {

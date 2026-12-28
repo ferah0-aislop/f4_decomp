@@ -23,18 +23,6 @@ public:
     FUN_141b0f2e0(reinterpret_cast<MemoryManager *>(DAT_1438cc980), p, false);
   }
 };
-class NiObject {
-public:
-  virtual ~NiObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    unsigned int uRefs = _InterlockedDecrement(&m_uiRefCount);
-    if (!uRefs)
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *ptr;

@@ -9,6 +9,7 @@
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x140b5f510
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -123,11 +124,6 @@ public:
   static BSGameDataSystemUtility &QInstance();
   char systemState[0x44c];
   char cDataPath[260];
-};
-class TESFile {
-public:
-  bool GetChecked() const;
-  void SetChecked(bool);
 };
 class TESDataHandler {
 public:

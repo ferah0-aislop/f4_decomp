@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1409ce320
 namespace f4m_1409ce320 {
@@ -49,10 +50,6 @@ extern HandleEntry DAT_1438cd030[];
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class HandleManager;

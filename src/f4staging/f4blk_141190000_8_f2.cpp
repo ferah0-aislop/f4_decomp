@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x141198580
 namespace f4m_141198580 {
@@ -647,9 +648,6 @@ public:
 
 
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-
-};
 
 
 

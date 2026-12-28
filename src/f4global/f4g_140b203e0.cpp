@@ -4,6 +4,7 @@
 #include "Scaleform_GFx_Value.h"
 #include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
+#include "BGSInventoryItem.h"
 
 using Scaleform::GFx::Value;
 typedef Value::ObjectInterface ObjectInterface;
@@ -97,11 +98,6 @@ struct ModChoiceData {
   BSTArrayBase requiredPerksCount;
   unsigned requiredPerksPadding;
   unsigned char rank, index;
-};
-class BGSInventoryItem {
-public:
-  void *object;
-  void *stack;
 };
 template <class T> struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase {
   struct Iterator {

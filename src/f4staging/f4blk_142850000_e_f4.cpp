@@ -5,6 +5,8 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "NiObjectNET.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x14285e770
 namespace f4m_14285e770 {
@@ -60,13 +62,6 @@ namespace DirectX {
 struct __declspec(align(16)) XMFLOAT4X4A { float m[4][4]; }; // projection matrix
 }
 
-class NiObjectNET : public NiObject
-{
-public:
-    const char* name;
-    NiTimeController* controllers;
-    NiExtraDataContainer* extraData;
-};
 
 template<class T, class Owner>
 struct NiTFlags
@@ -89,14 +84,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template<class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize, m_usSize;
-};
 
 class NiNode : public NiAVObject
 {

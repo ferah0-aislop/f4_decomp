@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <new>
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x1409cbfb0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -73,7 +74,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {

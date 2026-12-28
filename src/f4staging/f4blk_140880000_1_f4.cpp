@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140881840
 namespace f4m_140881840 {
@@ -22,7 +23,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -218,7 +218,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {

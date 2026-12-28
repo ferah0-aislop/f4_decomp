@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x14288aba0
 namespace f4m_14288aba0 {
@@ -46,7 +47,6 @@ struct NiFrustum {
   float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
   bool m_bOrtho;
 };
-class NiAVObject;
 template <class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
   BSTArray() {
@@ -60,7 +60,6 @@ public:
   BSShaderAccumulator(BATCHRENDERER_CREATION_MODE aeMode);
   char pad[0x590 - 16];
 };
-class NiAVObject {};
 class NiCamera : public NiRefObject {
 public:
   NiCamera();

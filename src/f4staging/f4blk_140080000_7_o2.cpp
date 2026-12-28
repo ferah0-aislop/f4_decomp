@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140087160
 namespace f4m_140087160 {
@@ -470,13 +471,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 class BSExtraData
 {

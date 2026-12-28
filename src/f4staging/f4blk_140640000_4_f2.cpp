@@ -5,6 +5,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140644bd0
 namespace f4m_140644bd0 {
@@ -77,11 +78,6 @@ public:
     bool m_bOrtho;
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    unsigned char pad_0010[0x18];
-};
 
 class NiProperty : public NiObjectNET
 {

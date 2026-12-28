@@ -23,6 +23,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x140e986d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -292,11 +293,6 @@ public:
     uint8_t unknown030Bytes[0x38];
 };
 
-class NiNode : public NiAVObject
-{
-public:
-    virtual ~NiNode();
-};
 
 class NiLight : public NiAVObject
 {

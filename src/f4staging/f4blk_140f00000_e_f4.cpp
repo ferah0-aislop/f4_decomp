@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f0e060
 namespace f4m_140f0e060 {
@@ -965,11 +966,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
-};
 class BSTArrayIteratorBase {
 public:
     ~BSTArrayIteratorBase() {}
@@ -1141,12 +1137,6 @@ public:
 	unsigned int m_bits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-	BSPointerHandle() {}
-	BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

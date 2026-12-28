@@ -1,16 +1,12 @@
 // src/f4staging/f4blk_140040000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESFile.h"
+#include "BGSKeyword.h"
 
 
 // @f4 0x1400491d0
 namespace f4m_1400491d0 {
-class TESFile {
-public:
-    uint8_t unk00[0x2b8];
-    uint32_t uiChunkSize;
-    bool GetChunkData(void* apBuffer, uint32_t auiMaxSize);
-};
 
 class TESForm {
 public:
@@ -20,11 +16,6 @@ public:
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 };
 
-class BGSKeyword : public TESForm {
-public:
-    enum KeywordType { kType0 = 0, kTypeN = 2 };
-    static uint16_t GetIndexForTypedKeyword(const BGSKeyword* apKeyword, KeywordType aeType);
-};
 
 class MemoryManager {
 public:
@@ -74,7 +65,7 @@ public:
 // src: PC_PDB_2019 0x1400491d0
 template <>
 void BGSTypedKeywordValueArray<2>::LoadData(TESFile* apFile, TESForm* apForm) {
-    uiSize = apFile->uiChunkSize >> 2;
+    uiSize = apFile->m_actualChunkSize >> 2;
     if (uiSize) {
         pArray = new TypedKeywordValue[uiSize];
         MemoryManager::AutoScrapBuffer kBuf(static_cast<size_t>(uiSize) * 4, 8);

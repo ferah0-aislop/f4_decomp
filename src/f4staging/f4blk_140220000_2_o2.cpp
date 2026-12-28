@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140222060
 namespace f4m_140222060 {
@@ -483,11 +484,6 @@ struct BSAutoReadLock {
 };
 
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* pObject;
-    void* spStackData;
-};
 
 struct InvItemArray : BSTArrayHeapAllocator, BSTArrayBase {
     BGSInventoryItem* begin() { if (!size) return 0; return static_cast<BGSInventoryItem*>(data); }

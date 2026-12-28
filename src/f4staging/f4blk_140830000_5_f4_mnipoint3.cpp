@@ -12,6 +12,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x140835460
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -411,10 +413,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle &arOther) : iBits(arOther.iBits) {}
     unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle &arOther) : Handle(arOther) {}
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 template <class Handle> class BSPointerHandleManager {
@@ -424,7 +422,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:

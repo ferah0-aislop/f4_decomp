@@ -10,6 +10,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "TESObjectCELL.h"
+#include "NiNode.h"
 
 // @f4 0x1404940f0
 namespace f4m_1404940f0 {
@@ -443,7 +444,6 @@ template <class T> struct NiPointer {
     }
   }
 };
-struct NiNode : NiRefObject {};
 struct BSPortalGraph : NiRefObject {
   char graphData[0x60];
   NiPointer<NiNode> sharedNode;

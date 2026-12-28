@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiObject.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -94,50 +95,6 @@ class BSFadeNode;
 class BSGeometry;
 class NiGeometry;
 
-// src: PDB 1.10.155 (IsNode in slot 4, IsFadeNode in slot 6, IsGeometry in slot 8, IsNiGeometry in slot 14); the other
-// slots NiObject adds by their offset
-class NiObject : public NiRefObject
-{
-public:
-    virtual void unknownVirtual010();
-    virtual void unknownVirtual018();
-    virtual NiNode* IsNode();
-    virtual void unknownVirtual028();
-    virtual BSFadeNode* IsFadeNode();
-    virtual void unknownVirtual038();
-    virtual BSGeometry* IsGeometry();
-    virtual void unknownVirtual048();
-    virtual void unknownVirtual050();
-    virtual void unknownVirtual058();
-    virtual void unknownVirtual060();
-    virtual void unknownVirtual068();
-    virtual NiGeometry* IsNiGeometry();
-    virtual void unknownVirtual078();
-    virtual void unknownVirtual080();
-    virtual void unknownVirtual088();
-    virtual void unknownVirtual090();
-    virtual void unknownVirtual098();
-    virtual void unknownVirtual0A0();
-    virtual void unknownVirtual0A8();
-    virtual void unknownVirtual0B0();
-    virtual void unknownVirtual0B8();
-    virtual void unknownVirtual0C0();
-    virtual void unknownVirtual0C8();
-    virtual void unknownVirtual0D0();
-    virtual void unknownVirtual0D8();
-    virtual void unknownVirtual0E0();
-    virtual void unknownVirtual0E8();
-    virtual void unknownVirtual0F0();
-    virtual void unknownVirtual0F8();
-    virtual void unknownVirtual100();
-    virtual void unknownVirtual108();
-    virtual void unknownVirtual110();
-    virtual void unknownVirtual118();
-    virtual void unknownVirtual120();
-    virtual void unknownVirtual128();
-    virtual void unknownVirtual130();
-    virtual void unknownVirtual138();
-};
 
 // src: PDB 1.10.155 (base)
 class NiObjectNET : public NiObject

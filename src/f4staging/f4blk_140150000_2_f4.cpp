@@ -5,6 +5,7 @@
 #include "TESFileContainer.h"
 #include "MemoryManager.h"
 #include <cstring>
+#include "TESFile.h"
 
 // @f4 0x140152150
 namespace f4m_140152150 {
@@ -86,13 +87,6 @@ void TESForm::FUN_140152150(void)
 
 // @f4 0x1401523a0
 namespace f4m_1401523a0 {
-class TESFile
-{
-public:
-    bool GetChunkData(void* apData, unsigned int auiMaxSize);
-    uint8_t aPrefix[0x2b8];
-    unsigned int m_actualChunkSize;
-};
 
 class TESValueForm : public BaseFormComponent
 {

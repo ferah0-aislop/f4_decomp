@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "MagicItem.h"
 
 // @f4 0x141059010
 namespace f4m_141059010 {
@@ -176,10 +178,6 @@ public:
     uint32_t iHandle;
 };
 
-// A typed handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 class Actor;
 
@@ -550,14 +548,6 @@ public:
   bool IsFleeing() const throw();
 };
 
-class MagicItem {
-public:
-  struct Methods {
-    void *magicItemMethods[107];
-    int (*GetDelivery)(const MagicItem *) throw();
-  } *methods;
-  int GetDelivery() const throw() { return methods->GetDelivery(this); }
-};
 class CombatInventoryItemMagic {
 public:
   struct Methods {

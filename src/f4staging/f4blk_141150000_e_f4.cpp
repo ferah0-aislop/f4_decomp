@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "MagicItem.h"
 
 // @f4 0x14115e800
 namespace f4m_14115e800 {
@@ -667,7 +668,6 @@ CombatBehaviorContextMagic::CombatBehaviorContextMagic(CombatInventoryItem* apEq
 namespace f4m_14115ec60 {
 
 
-class MagicItem;
 class TESBoundObject;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -763,115 +763,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
-class MagicItem {
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();
-    virtual void Unk006();
-    virtual void Unk007();
-    virtual void Unk008();
-    virtual void Unk009();
-    virtual void Unk00A();
-    virtual void Unk00B();
-    virtual void Unk00C();
-    virtual void Unk00D();
-    virtual void Unk00E();
-    virtual void Unk00F();
-    virtual void Unk010();
-    virtual void Unk011();
-    virtual void Unk012();
-    virtual void Unk013();
-    virtual void Unk014();
-    virtual void Unk015();
-    virtual void Unk016();
-    virtual void Unk017();
-    virtual void Unk018();
-    virtual void Unk019();
-    virtual void Unk01A();
-    virtual void Unk01B();
-    virtual void Unk01C();
-    virtual void Unk01D();
-    virtual void Unk01E();
-    virtual void Unk01F();
-    virtual void Unk020();
-    virtual void Unk021();
-    virtual void Unk022();
-    virtual void Unk023();
-    virtual void Unk024();
-    virtual void Unk025();
-    virtual void Unk026();
-    virtual void Unk027();
-    virtual void Unk028();
-    virtual void Unk029();
-    virtual void Unk02A();
-    virtual void Unk02B();
-    virtual void Unk02C();
-    virtual void Unk02D();
-    virtual void Unk02E();
-    virtual void Unk02F();
-    virtual void Unk030();
-    virtual void Unk031();
-    virtual void Unk032();
-    virtual void Unk033();
-    virtual void Unk034();
-    virtual void Unk035();
-    virtual void Unk036();
-    virtual void Unk037();
-    virtual void Unk038();
-    virtual void Unk039();
-    virtual void Unk03A();
-    virtual void Unk03B();
-    virtual void Unk03C();
-    virtual void Unk03D();
-    virtual void Unk03E();
-    virtual void Unk03F();
-    virtual void Unk040();
-    virtual void Unk041();
-    virtual void Unk042();
-    virtual void Unk043();
-    virtual void Unk044();
-    virtual void Unk045();
-    virtual void Unk046();
-    virtual void Unk047();
-    virtual void Unk048();
-    virtual void Unk049();
-    virtual void Unk04A();
-    virtual void Unk04B();
-    virtual void Unk04C();
-    virtual void Unk04D();
-    virtual void Unk04E();
-    virtual void Unk04F();
-    virtual void Unk050();
-    virtual void Unk051();
-    virtual void Unk052();
-    virtual void Unk053();
-    virtual void Unk054();
-    virtual void Unk055();
-    virtual void Unk056();
-    virtual void Unk057();
-    virtual void Unk058();
-    virtual void Unk059();
-    virtual void Unk05A();
-    virtual void Unk05B();
-    virtual void Unk05C();
-    virtual void Unk05D();
-    virtual void Unk05E();
-    virtual void Unk05F();
-    virtual void Unk060();
-    virtual void Unk061();
-    virtual void Unk062();
-    virtual void Unk063();
-    virtual void Unk064();
-    virtual void Unk065();
-    virtual void Unk066();
-    virtual void Unk067();
-    virtual void Unk068();
-    virtual int GetCastingType() const;  // 348
-};
 
 class MagicCaster {
 public:

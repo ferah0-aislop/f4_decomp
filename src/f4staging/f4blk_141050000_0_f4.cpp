@@ -58,7 +58,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 
 // PDB: static member BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer; written as a

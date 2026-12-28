@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x1400c1310
 namespace f4m_1400c1310 {
@@ -340,7 +341,6 @@ void FUN_1400c1670(Object* object, uint32_t flags, uint32_t source)
 namespace f4m_1400c1930 {
 struct ExtraAttachedArrows3D;
 struct Object2;
-struct BGSSaveFormBuffer;
 
 struct ExtraAttachedArrows3D
 {
@@ -358,13 +358,6 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct BGSSaveFormBuffer
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-    unsigned int m10; // +0x10
-    int m14; // +0x14
-};
 
 void* FUN_1400c1da0(void*, void*);
 void* FUN_140d09c70(void*, int);
@@ -398,28 +391,28 @@ void FUN_1400c1930(ExtraAttachedArrows3D* apThis, BGSSaveFormBuffer* apSaveGameB
         value7 = cur;
         value8 = cur2;
     }
-    int value12 = apSaveGameBuffer->m14 + 2;
+    int value12 = apSaveGameBuffer->iBufferPosition + 2;
     int value13 = apThis->usNextStorage;
-    if (((unsigned int)(apSaveGameBuffer->m14 + 2)) > apSaveGameBuffer->m10)
+    if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 2)) > apSaveGameBuffer->iBufferSize)
     {
-        int value9 = apSaveGameBuffer->m14 + 2;
+        int value9 = apSaveGameBuffer->iBufferPosition + 2;
         int value10 = apThis->usNextStorage;
-        FUN_140d0a110(apSaveGameBuffer, apSaveGameBuffer->m14 + 2);
+        FUN_140d0a110(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition + 2);
         value12 = value9;
         value13 = value10;
     }
-    void* value15 = apSaveGameBuffer->m8;
-    (*(unsigned short*)((uint8_t*)apSaveGameBuffer->m8 + ((unsigned int)apSaveGameBuffer->m14))) = value13;
-    apSaveGameBuffer->m14 = value12;
+    void* value15 = apSaveGameBuffer->m_buffer;
+    (*(unsigned short*)((uint8_t*)apSaveGameBuffer->m_buffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value13;
+    apSaveGameBuffer->iBufferPosition = value12;
     int value18 = apThis->usOldestStorage;
-    if (((unsigned int)(value12 + 2)) > apSaveGameBuffer->m10)
+    if (((unsigned int)(value12 + 2)) > apSaveGameBuffer->iBufferSize)
     {
         int value16 = apThis->usOldestStorage;
         FUN_140d0a110(apSaveGameBuffer, value12 + 2);
         value18 = value16;
     }
-    (*(unsigned short*)((uint8_t*)apSaveGameBuffer->m8 + ((unsigned int)apSaveGameBuffer->m14))) = value18;
-    apSaveGameBuffer->m14 = value12 + 2;
+    (*(unsigned short*)((uint8_t*)apSaveGameBuffer->m_buffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value18;
+    apSaveGameBuffer->iBufferPosition = value12 + 2;
 }
 }   // namespace f4m_1400c1930
 

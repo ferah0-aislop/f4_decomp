@@ -13,6 +13,7 @@
 #include "BGSPreviewTransform.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeyword.h"
 
 // @f4 0x14019bb20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -26,7 +27,6 @@ namespace f4m_14019bb20 {
 class TESObjectREFR { public: float GetScale() const; };
 class TESRace;
 enum SEX : int;
-class BGSKeyword : public TESForm {};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();

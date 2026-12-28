@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1413c00e0
 namespace f4m_1413c00e0 {
@@ -149,9 +150,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle
-{
-};
 
 class HandleManager;
 
@@ -381,9 +379,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle
-{
-};
 
 class HandleManager;
 
@@ -592,9 +587,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle
-{
-};
 
 class HandleManager;
 
@@ -824,9 +816,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle
-{
-};
 
 class HandleManager;
 

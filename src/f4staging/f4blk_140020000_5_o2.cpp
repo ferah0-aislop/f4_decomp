@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140025020
 namespace f4m_140025020 {
@@ -610,13 +611,6 @@ public:
     uint32_t handle;
 };
 
-// A handle to an object.  src: PC_PDB_2019 (class name)
-template <class T, class Handle>
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -845,9 +839,6 @@ namespace f4m_140025b50 {
 class Actor;
 template<unsigned Bits, unsigned AgeShift> class BSUntypedPointerHandle {
     unsigned value;
-};
-template<class T, class Handle> class BSPointerHandle {
-    Handle handle;
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

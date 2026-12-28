@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1412b4030
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -27,7 +28,6 @@ template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
 };
-template<class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > SpeakerHandle;
 class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {

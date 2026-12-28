@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
 
 // @f4 0x140dff280
 namespace f4m_140dff280 {
@@ -231,13 +232,6 @@ struct NiTransform {
     float m_fScale;
 }; // src: PDB 1.10.155
 
-struct NiAVObject : NiRefObject {
-    unsigned char pad_0010[0x18];
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    unsigned char pad_00b0[0x70];
-}; // src: PDB 1.10.155
 
 struct BoneBasePointer {
     NiAVObject* m_pObject;

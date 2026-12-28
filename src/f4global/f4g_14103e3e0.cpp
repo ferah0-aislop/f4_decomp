@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BGSInventoryItem.h"
 
 class BGSEquipSlot;
 class SpellItem;
@@ -153,14 +154,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class BGSInventoryItem
-{
-public:
-    static BGSInventoryItem& GetScratchItem();
-
-    TESForm* pObject;   // 0x0
-    void* pStackData;   // 0x8
-};
 
 // BSTArray<BGSInventoryItem>
 class BGSInventoryItemArray

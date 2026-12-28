@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "BSPointerHandle.h"
+#include "BGSLocation.h"
 
 // @f4 0x140d9a9f0
 namespace f4m_140d9a9f0 {
@@ -76,10 +78,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
@@ -209,10 +207,6 @@ public:
       BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> *apMap);
 };
 
-class BGSLocation {
-public:
-  static void SetRefMetaDataSeenTime(unsigned auiRefID, unsigned auiVal);
-};
 class BGSEncounterZone {
 public:
   char data[0x32];

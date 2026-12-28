@@ -4,6 +4,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "FORM.h"
 
 // @f4 0x1401b9080
 namespace f4m_1401b9080 {
@@ -828,15 +829,6 @@ inline BSStreamer::ScrapStream& operator>>(BSStreamer::ScrapStream& arStream, Ni
     return arStream;
 }
 
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t vcVersion;
-};
 
 class TESFile {
 public:
@@ -855,7 +847,7 @@ public:
 template <>
 bool TESFile::GetChunkDataStructStream<BGSObjectVisibilityManager::ObjectVisibilityData>(BGSObjectVisibilityManager::ObjectVisibilityData& aStruct)
 {
-    BSStreamer::ScrapStream buffer(m_actualChunkSize, m_currentform.formVersion);
+    BSStreamer::ScrapStream buffer(m_actualChunkSize, m_currentform.sFormVersion);
     bool bResult = GetChunkData(buffer.GetBuffer(), buffer.GetSize());
     if (bResult) {
         buffer >> aStruct.Min >> aStruct.Max;

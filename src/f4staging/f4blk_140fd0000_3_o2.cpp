@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fd33e0
 namespace f4m_140fd33e0 {
@@ -31,11 +32,6 @@ public:
     unsigned int uiValue;
 };
 
-template <class T, class Storage>
-class BSPointerHandle : public Storage {
-public:
-    BSPointerHandle() {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 

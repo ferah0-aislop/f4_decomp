@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
+#include "BGSInventoryItem.h"
 
 class NiAVObject;
 class TESActorBase;
@@ -52,12 +53,6 @@ struct ExtraLeveledCreature : BSExtraData
     TESActorBase* pTemplateBase;
 };
 
-// src: PDB 1.10.155 (BGSInventoryItem)
-struct BGSInventoryItem
-{
-    TESBoundObject* pObject;
-    void* spStackData;
-};
 
 // src: PC_PDB_2019 (BSTArrayIterator)
 template <class T>

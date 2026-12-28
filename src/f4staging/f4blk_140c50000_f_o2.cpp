@@ -12,6 +12,8 @@
 #include "ActorValue.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
+#include "HandleManager.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140c5f0a0
 namespace f4m_140c5f0a0 {
@@ -105,10 +107,6 @@ public:
 	uint32_t uiHandle;	// 0x00
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 struct HandleEntry
 {
@@ -120,9 +118,7 @@ struct HandleEntry
 extern HandleEntry DAT_1438cd030[];
 
 // Owns the slot table DAT_1438cd030; the lookup is done in the interface below.
-class HandleManager
-{
-};
+
 
 template <class T, class HandleManagerT>
 class BSPointerHandleManagerInterface
@@ -169,10 +165,6 @@ public:
     uint32_t iHandle;
 };
 
-// A handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class Hazard;
 class TESObjectREFR;
@@ -882,17 +874,6 @@ void* CreateEffect_140c5ff00(void* a, void* b, void* c) {
 
 // @f4 0x140c5ffc0
 namespace f4m_140c5ffc0 {
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion();
-
-    unsigned long long unk08;
-    unsigned long long unk10;
-    unsigned long long unk18;
-    unsigned long long unk20;
-};
 
 class BGSLoadFormData
 {

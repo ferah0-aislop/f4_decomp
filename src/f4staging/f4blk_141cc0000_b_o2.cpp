@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x141ccb000
 namespace f4m_141ccb000 {
@@ -1198,13 +1199,6 @@ struct __declspec(align(16)) XMFLOAT4A
 };
 }
 
-// src: PC_PDB_2019 (NiAVObject, the world bound only)
-class NiAVObject
-{
-public:
-    char objectBase[0xb0];    // 00 NiObjectNET, parent, local and world transforms
-    NiBound m_kWorldBound;    // b0
-};
 
 // src: PC_PDB_2019 (BSCompoundFrustum, the fields this function reads; reasoned field names)
 class BSCompoundFrustum

@@ -7,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x140f54a20
 namespace f4m_140f54a20 {
@@ -24,13 +25,6 @@ struct ReferenceMethods {
 // The distance call takes the reference object first.
 extern float FUN_14040f6f0(const TESObjectREFR *, const TESObjectREFR *, bool, bool, bool);
 
-template <class H> class BSPointerHandleManager {
-  public:
-    struct Entry {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 

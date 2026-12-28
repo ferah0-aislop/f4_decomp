@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140103170
 namespace f4m_140103170 {
@@ -16,7 +17,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class TESWorldSpace;
 class GridDistantArray;
 class NiNode;
 class NiDirectionalLight;
@@ -87,11 +87,6 @@ public:
     }
 };
 
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetSkyCell();
-};
 
 template <class F> struct ForEachReferenceFunc
 {
@@ -250,7 +245,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class TESWorldSpace;
 class GridDistantArray;
 class NiNode;
 class NiDirectionalLight;
@@ -321,11 +315,6 @@ public:
     }
 };
 
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetSkyCell();
-};
 
 template <class F> struct ForEachReferenceFunc
 {
@@ -484,7 +473,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class TESWorldSpace;
 class GridDistantArray;
 class NiNode;
 class NiDirectionalLight;
@@ -555,11 +543,6 @@ public:
     }
 };
 
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetSkyCell();
-};
 
 template <class F> struct ForEachReferenceFunc
 {
@@ -718,7 +701,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class TESWorldSpace;
 class GridDistantArray;
 class NiNode;
 class NiDirectionalLight;
@@ -789,11 +771,6 @@ public:
     }
 };
 
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetSkyCell();
-};
 
 template <class F> struct ForEachReferenceFunc
 {
@@ -952,7 +929,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class TESWorldSpace;
 class GridDistantArray;
 class NiNode;
 class NiDirectionalLight;
@@ -1023,11 +999,6 @@ public:
     }
 };
 
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetSkyCell();
-};
 
 template <class F> struct ForEachReferenceFunc
 {

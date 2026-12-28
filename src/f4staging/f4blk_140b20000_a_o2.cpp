@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140b2a090
 namespace f4m_140b2a090 {
@@ -545,9 +546,6 @@ public:
     }
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 // The keyword as a form of that type, or null.  src: reasoned
 inline const BGSKeyword* AsKeyword(TESForm* apForm)

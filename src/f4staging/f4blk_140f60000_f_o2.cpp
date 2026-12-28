@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f6f0d0
 namespace f4m_140f6f0d0 {
@@ -883,10 +884,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-};
 
 class BSFixedString;
 class Actor;

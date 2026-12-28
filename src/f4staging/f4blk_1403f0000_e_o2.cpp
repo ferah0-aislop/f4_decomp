@@ -5,6 +5,7 @@
 #include <cstdint>
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1403fe040
 namespace f4m_1403fe040 {
@@ -22,13 +23,6 @@ public:
 
 TESContainer* FUN_140154b60(TESForm*, unsigned int);
 
-// src: PC_PDB_2019 BGSObjectInstance
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;
-    void* spInstanceData;
-};
 
 // src: PC_PDB_2019 OBJ_REFR
 struct OBJ_REFR

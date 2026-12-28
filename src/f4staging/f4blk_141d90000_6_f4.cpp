@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141d96170
 #pragma push_macro("g_vectorfConstants")
@@ -302,7 +303,6 @@ static_assert(offsetof(bhkCollisionFilter, uiNextGroup) == 28, "uiNextGroup offs
 
 // @f4 0x141d966a0
 namespace f4m_141d966a0 {
-class NiAVObject : public NiRefObject {};
 
 
 class hknpCharacterStateManager : public hkReferencedObject {};

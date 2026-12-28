@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140b130c0
 namespace f4m_140b130c0 {
@@ -330,11 +331,6 @@ namespace f4m_140b13720 {
 // The vftable of BSTArrayBase::IAllocatorFunctor.
 extern char DAT_142c496c8[];
 
-class BGSKeyword {
-public:
-    enum KeywordType : int;
-    static BGSKeyword* GetTypedKeywordByIndex(KeywordType type, unsigned short value);
-};
 
 class TESForm;
 

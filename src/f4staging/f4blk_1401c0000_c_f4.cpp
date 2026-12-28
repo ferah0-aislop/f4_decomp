@@ -4,16 +4,15 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x1401cc5b0
 namespace f4m_1401cc5b0 {
 
 namespace BSModelDB { struct DBTraits {}; }
 
-class NiNode;
 
 
-class NiNode : public NiRefObject {};
 
 template <class T> class NiPointer {
 public:

@@ -6,12 +6,10 @@
 #include <intrin.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "NiNode.h"
 
 // @f4 0x141c8e0c0
 namespace f4m_141c8e0c0 {
-class NiNode : public NiRefObject
-{
-};
 
 template <class T>
 class NiPointer

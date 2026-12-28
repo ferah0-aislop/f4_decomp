@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "NiNode.h"
 
 // @f4 0x14211c040
 namespace f4m_14211c040 {
@@ -184,7 +185,6 @@ public:
 };
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-class NiNode : public NiRefObject {};
 class NiColorA {
 public:
   NiColorA() : r(0), g(0), b(0), a(0) {}
@@ -307,9 +307,6 @@ public:
 };
 
 
-class NiNode : public NiRefObject
-{
-};
 
 
 struct NiColorA

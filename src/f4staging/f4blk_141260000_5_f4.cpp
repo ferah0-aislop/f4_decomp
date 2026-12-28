@@ -15,6 +15,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x141265010
 namespace f4m_141265010 {
@@ -1306,10 +1307,6 @@ struct PlayerCharacter : TESObjectREFR // src: PDB 1.10.155
     unsigned int uiMoreFlags;   // 0x440
 };
 
-struct BGSInventoryItem // src: PDB 1.10.155
-{
-    TESBoundObject* pObject; // 0x00
-};
 
 // The id an inventory item is looked up by.  src: PDB 1.10.155
 struct InventoryInterfaceHandle

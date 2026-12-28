@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141d6a130
 namespace f4m_141d6a130 {
@@ -1876,9 +1877,6 @@ void AllocatorArray::FUN_141d6ae70()
 // @f4 0x141d6aef0
 namespace f4m_141d6aef0 {
 
-class NiAVObject : public NiRefObject
-{
-};
 
 template <class T>
 class NiPointer

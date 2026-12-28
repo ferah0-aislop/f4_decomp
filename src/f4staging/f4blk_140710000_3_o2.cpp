@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140710000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BGSOBJECTINSTANCE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140713100
 namespace f4m_140713100 {
@@ -485,14 +487,6 @@ namespace f4m_1407135c0 {
 
 class EquippedItemData;
 
-class BGSObjectInstance
-{
-public:
-    // src: PC_PDB_2019 0x1402f7c20
-    BGSObjectInstance& operator=(const BGSObjectInstance&);
-
-    uint8_t unknown000[0x10];
-};
 
 class EquippedItem
 {
@@ -530,14 +524,6 @@ namespace f4m_140713620 {
 
 class EquippedItemData;
 
-class BGSObjectInstance
-{
-public:
-    // src: PC_PDB_2019 0x1402f7c20
-    BGSObjectInstance& operator=(const BGSObjectInstance&);
-
-    uint8_t unknown000[0x10];
-};
 
 class EquippedWeapon
 {

@@ -16,6 +16,8 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include "ExtraDataList.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 // Private stand-ins for types without complete shared headers (layouts from the PDB facts; unproven where noted).
 
@@ -45,20 +47,7 @@ public:
 };
 
 
-template <class Handle>
-class BSPointerHandleManager
-{
-public:
-    struct Entry
-    {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 

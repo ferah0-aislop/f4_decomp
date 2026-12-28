@@ -5,6 +5,7 @@
 #include <new>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x141bbf6d0
 namespace f4m_141bbf6d0 {
@@ -387,11 +388,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-struct NiAVObject {
-    void* vtbl;                 // +0x00
-    unsigned int refCount;      // +0x08
-    BSFixedString m_name;       // +0x10
-};
 
 // BSTScatterTableEntry<BSFixedString, NiAVObject*>
 struct ObjEntry {
@@ -606,9 +602,9 @@ void NiDefaultAVObjectPalette::LinkObject(NiStream& stream)
             FUN_141b41ed0(&key, &it->key);
             obj = it->value;
         }
-        if (key.QString() && obj && obj->m_name.QString()
-            && strcmp(key.QString(), obj->m_name.QString()) != 0) {
-            swapThese.SetAt(key, obj->m_name.QString());
+        if (key.QString() && obj && obj->m_kName.QString()
+            && strcmp(key.QString(), obj->m_kName.QString()) != 0) {
+            swapThese.SetAt(key, obj->m_kName.QString());
         }
         do {
             ++it;

@@ -1,25 +1,12 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "TESFile.h"
 
 enum ChunkID
 {
     CHUNK_RDOB = 0x424F4452,
 };
 
-class TESFile
-{
-public:
-    uint8_t FUN_1401312a0();                                      // form type of the current record
-    ChunkID FUN_1401316e0();                                      // type of the current chunk
-    bool NextChunk();
-    void FUN_140131a50(char* buffer);                             // reads the chunk as a string
-    bool FUN_1401317f0(void* buffer, uint32_t size);             // reads the current chunk
-
-    uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
-    uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
-};
 
 void FUN_141b0f450(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager DAT_1438cc980;                               // the memory manager singleton
@@ -179,9 +166,9 @@ public:
 // src: symbol map (TESRegionDataObjects::LoadRegionDataObjectsOld)
 bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* file)
 {
-    if (!file || file->FUN_1401316e0() != CHUNK_RDOB)
+    if (!file || file->GetTESChunk() != CHUNK_RDOB)
         return false;
-    const uint32_t size = file->m_chunkSize;
+    const uint32_t size = file->m_actualChunkSize;
     const uint32_t count = size / (uint32_t)sizeof(TESRegionObject::REGION_OBJECT_FILE_DATA_OLD);
     const uint32_t remainder = size % (uint32_t)sizeof(TESRegionObject::REGION_OBJECT_FILE_DATA_OLD);
     if (!count)
@@ -191,7 +178,7 @@ bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* file)
     if (remainder)
         return false;
     TESRegionObject::REGION_OBJECT_FILE_DATA_OLD* data = new TESRegionObject::REGION_OBJECT_FILE_DATA_OLD[count];
-    file->FUN_1401317f0(data, size);
+    file->GetChunkData(data, size);
     TESRegionObject** objects = new TESRegionObject*[count];
     memset(objects, 0, count * 4);
     for (uint32_t i = 0; i < count; ++i) {

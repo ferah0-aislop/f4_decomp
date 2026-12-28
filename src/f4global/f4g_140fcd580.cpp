@@ -24,6 +24,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandleManager.h"
+#include "BGSObjectInstance.h"
 
 // src: PC_PDB_2019 0x140fcd580 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -154,21 +156,7 @@ extern const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > DAT_
 
 // src: PDB 1.10.155 (class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the bodies as the game's own copies
 // of the 21 / 5 instance have them
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;          // 00
-        NiPointer<BSHandleRefObject> spPointer;  // 08
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: one
 // instance of a class-template static the shared map does not name, read through its placeholder
@@ -246,7 +234,6 @@ class BGSAnimationSequencer;
 class BGSDialogueBranch;
 class BGSLocation;
 class BGSOutfit;
-class BGSObjectInstance;
 class BGSScene;
 class BSFaceGenNiNode;
 class DialogueResponse;
@@ -510,15 +497,6 @@ public:
     int iRefCount;
 };
 
-// src: PDB 1.10.155 (class, members at their offsets, the size, 0x10, and the SaveGame overload used here with its parameters)
-class BGSObjectInstance
-{
-public:
-    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahShooter) const;
-
-    TESForm* pObject;
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
-};
 
 // src: PDB 1.10.155 (class template over its base, the size, 0x10)
 template <class T0>

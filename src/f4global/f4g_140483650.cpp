@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include "LOADED_REF_DATA.h"
+#include "NiObjectNET.h"
 
 class BSDynamicTriShape;
 class BSFadeNode;
@@ -43,10 +44,6 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-class NiObjectNET : public NiObject {
-public:
-    char namedObjectState[0x18];
-};
 class NiAVObject : public NiObjectNET {
 public:
     virtual void UpdateControllers(NiUpdateData & arData);

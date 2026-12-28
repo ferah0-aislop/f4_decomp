@@ -10,6 +10,7 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
+#include "NiObjectNET.h"
 
 // @f4 0x1428bec90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -33,12 +34,6 @@ public:
     };
 };
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    void* m_spControllers;
-    void* pExtra;
-};
 
 class NiNode;
 

@@ -11,6 +11,7 @@
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c40060
 namespace f4m_141c40060 {
@@ -1146,26 +1147,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base, the destructor, virtual slots 27 to 39 overrides, members at their offsets, static
-// member, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    virtual ~NiObjectNET();
-    virtual void LoadBinary(NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject* pObject);
-    virtual void ProcessClone(NiCloningProcess& kCloning);
-    virtual void PostLinkObject(NiStream&);
-
-    static const NiRTTI ms_RTTI;
-
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 // src: PDB 1.10.155 (the class template, from its instance NiTFlags<unsigned short, NiTimeController> (the
 // parameter names are ours); the size, 0x2)

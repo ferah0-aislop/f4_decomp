@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "NiRefObject.h"
+#include "NiObject.h"
 
 // @f4 0x141c35010
 namespace f4m_141c35010 {
@@ -568,10 +569,6 @@ namespace f4m_141c359d0 {
 // src: PC_PDB_2019 0x141c359d0 (NiBSplineData::GetCompactedValueDegree3)
 // src: PC_PDB_2019 0x141c35d40 (NiBSplineBasis<float, 3>::Compute)
 
-class NiObject : public NiRefObject
-{
-public:
-};
 
 template <class REAL, int DEGREE>
 class NiBSplineBasis

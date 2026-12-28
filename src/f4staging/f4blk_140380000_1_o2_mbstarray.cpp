@@ -5,18 +5,13 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140381ae0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_140381ae0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BGSLoadGameBuffer {
-public:
-  unsigned LoadVariableSizedValue();
-  bool LoadFormID(unsigned &);
-  void LoadDataEndian(void *, unsigned, unsigned);
-};
 class BSReadWriteLock {
 public:
   void LockForWrite();

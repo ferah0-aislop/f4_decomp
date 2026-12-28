@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x1401c6080
 namespace f4m_1401c6080 {
@@ -306,19 +307,6 @@ public:
     NiPointer<NiCollisionObject> collisionObject;  // src: modding community (CommonLibF4, +0x100)
 };
 
-// An array of scene-graph pointers.  src: modding community (Buffout 4 PDB, name); layout src: modding community
-// (CommonLibF4 NiTArray)
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-
-    T* data;
-    uint16_t capacity;
-    uint16_t freeIndex;
-    uint16_t size;
-    uint16_t growBy;
-};
 
 // A scene-graph node with children.  src: RTTI; layout src: reasoned (children at +0x120)
 class NiNode : public NiAVObject {
@@ -355,8 +343,8 @@ template <>
 BSContainer::ForEachResult NiNode::FUN_1401c63b0<AddBones61e0ec46>(AddBones61e0ec46& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.freeIndex; ++i) {
-        NiAVObject* child = children.data[i].get();
+    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.m_usSize; ++i) {
+        NiAVObject* child = children.m_pBase[i].get();
         if (child) {
             result = functor(child);
         }
@@ -472,18 +460,6 @@ public:
 };
 
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-};
 
 namespace BSContainer
 {

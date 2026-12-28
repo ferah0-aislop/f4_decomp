@@ -6,6 +6,7 @@
 #include <new>
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140b19080
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -25,10 +26,6 @@ class TESObjectREFR;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned bits;
-};
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  BSPointerHandle() {}
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
 class BGSInventoryItem {

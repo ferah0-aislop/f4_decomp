@@ -24,6 +24,9 @@
 #include "TESObject.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "NiObjectNET.h"
+#include "NiTArray.h"
+#include "NiTObjectArray.h"
 
 class NiNode;
 class NiTimeController;
@@ -50,15 +53,6 @@ extern "C" __int64 DAT_145a012e8;   // src: reasoned (start time of this frame's
 extern "C" __int64 DAT_145a012f0;   // src: reasoned (time budget of the tree update)
 
 
-// src: PC_PDB_2019 NiObject
-// src: PC_PDB_2019 NiObjectNET
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 // src: PC_PDB_2019 NiPoint4
 class NiPoint4
@@ -135,21 +129,10 @@ public:
 };
 
 // src: PC_PDB_2019 NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >
-template<class T, class A> class NiTArray
-{
-public:
-    virtual ~NiTArray();   // src: reasoned (the class layout has a vftable pointer at +0x0)
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
+
 
 // src: PC_PDB_2019 NiTObjectArray<NiPointer<NiAVObject> >
-template<class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
-{
-};
+
 
 // src: PC_PDB_2019 BSTAtomicValue<unsigned int>
 template<class T> class BSTAtomicValue

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "MagicItem.h"
 
 // @f4 0x140c5c180
 namespace f4m_140c5c180 {
@@ -52,7 +53,6 @@ struct ActiveEffectList {
 };
 class ActiveEffect;
 class Actor;
-class MagicItem;
 extern bool FUN_140023870(void * aHandle, void * spSmartPointerOut);
 extern float FUN_140078da0(MagicItem const *self, class Actor * apActor);
 extern float FUN_140c4eb90(ActiveEffect const *self);
@@ -87,15 +87,9 @@ struct ActorOwner {
     ActorOwner() : ptr(0) {}
     ~ActorOwner() { if (ptr) ptr->handleRef.Release(); }
 };
-class MagicItem;
 struct MagicItemMethods {
     void *formMethods[103];
     int (*GetSpellType)(MagicItem *);
-};
-class MagicItem {
-public:
-    MagicItemMethods *vtable;
-    int GetSpellType() { return vtable->GetSpellType(this); }
 };
 struct EffectSetting {
     char effectData[0xf4];

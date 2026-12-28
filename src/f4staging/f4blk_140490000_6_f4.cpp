@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESObjectCELL.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1404968a0
 namespace f4m_1404968a0 {
@@ -359,11 +360,6 @@ public:
     virtual void Pad40();
     virtual void SetFormID(unsigned aiFormID, bool abUpdateFile);
     static TESForm* GetFormByNumericID(unsigned aiSearchID) throw();
-};
-class BGSLoadGameBuffer {
-public:
-    unsigned LoadVariableSizedValue() throw();
-    bool LoadFormID(unsigned& aiFormID) throw();
 };
 class BGSSaveLoadGame {
 public:

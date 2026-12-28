@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1407c27c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -29,8 +30,6 @@ struct AutoMemContext {
     }
 };
 
-class NiAVObject : public NiRefObject {
-};
 
 template <class T>
 class NiPointer {

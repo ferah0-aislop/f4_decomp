@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x140161210
 namespace f4m_140161210 {
@@ -43,32 +44,6 @@ struct Unknown140161210FileMap {
     void* unk28;
 };
 
-// The plugin file being read.  src: PC_PDB_2019 TESFile, f4decomp_symbols.json (TESFile::GetChunkData)
-class TESFile {
-public:
-    bool GetChunkData(char* apData);
-
-    uint32_t m_lastError;
-    TESFile* pThreadSafeParent;
-    Unknown140161210FileMap ThreadSafeFileMap;
-    void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
-    void* pFormUserDataBitArray;
-    void* pFormVersionBitArray;
-    void* pFormIDBitArray;
-    char m_Filename[260];
-    char m_Path[260];
-    char* m_pBuffer;
-    uint32_t m_uiBufferAllocSize;
-    uint32_t m_firstCellOffset;
-    uint32_t m_currCellOffset;
-    void* m_pCurrCell;
-    uint32_t m_currRefOffset;
-    Unknown140161210Form m_currentform;
-    uint32_t m_currentchunkID;
-    uint32_t m_actualChunkSize;
-};
 
 namespace BSResource {
     // A resource's file name, extension and directory hashes.  src: PC_PDB_2019 (BSResource::ID)
@@ -213,32 +188,6 @@ struct Unknown140161520FileMap {
     void* unk28;
 };
 
-// The plugin file being read.  src: PC_PDB_2019 TESFile, f4decomp_symbols.json (TESFile::GetChunkData)
-class TESFile {
-public:
-    bool GetChunkData(char* apData);
-
-    uint32_t m_lastError;
-    TESFile* pThreadSafeParent;
-    Unknown140161520FileMap ThreadSafeFileMap;
-    void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
-    void* pFormUserDataBitArray;
-    void* pFormVersionBitArray;
-    void* pFormIDBitArray;
-    char m_Filename[260];
-    char m_Path[260];
-    char* m_pBuffer;
-    uint32_t m_uiBufferAllocSize;
-    uint32_t m_firstCellOffset;
-    uint32_t m_currCellOffset;
-    void* m_pCurrCell;
-    uint32_t m_currRefOffset;
-    Unknown140161520Form m_currentform;
-    uint32_t m_currentchunkID;
-    uint32_t m_actualChunkSize;
-};
 
 namespace BSResource {
     // A resource's file name, extension and directory hashes.  src: PC_PDB_2019 (BSResource::ID)

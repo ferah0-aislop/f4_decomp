@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140076000
 namespace f4m_140076000 {
@@ -211,12 +212,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
-class BGSSaveGameBuffer {
-public:
-    // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void FUN_140d09a20(uint32_t formID, uint32_t flags);
-};
 
 // A hash table: a set of pairs of form ids.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -243,8 +238,8 @@ struct ItemPairSaver {
     void operator()(const uint64_t& pair)
     {
         uint64_t ids = pair;
-        buffer->FUN_140d09a20(uint32_t(ids >> 32), 0);
-        buffer->FUN_140d09a20(uint32_t(ids), 0);
+        buffer->SaveFormID(uint32_t(ids >> 32), 0);
+        buffer->SaveFormID(uint32_t(ids), 0);
     }
 
     BGSSaveGameBuffer* buffer;

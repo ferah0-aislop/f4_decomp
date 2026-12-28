@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSLocation.h"
 
 // @f4 0x140c01420
 namespace f4m_140c01420 {
@@ -210,7 +211,6 @@ inline unsigned int GetFormID(const TESForm* form)
 }
 
 class TESObjectREFR;
-class BGSLocation : public TESForm {};
 
 // src: GetFullName and IsFormReserved symbols.
 class TESFullName

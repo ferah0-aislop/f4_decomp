@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "NiObject.h"
 class NiTimeController;
 class NiExtraDataContainer;
 #include <math.h>
@@ -71,51 +72,8 @@ class BSFixedString;
 class NiAlphaProperty;
 class NiCollisionObject;
 class NiCullingProcess;
-class NiObject;
 class NiUpdateData;
 class PerformOpFunc;
-class NiObject : public NiRefObject {
-public:
-  virtual const NiRTTI *GetRTTI() const;
-  virtual NiNode *IsNode();
-  virtual const NiNode *IsNode() const;
-  virtual NiSwitchNode *IsSwitchNode();
-  virtual BSFadeNode *IsFadeNode();
-  virtual BSMultiBoundNode *IsMultiBoundNode();
-  virtual BSGeometry *IsGeometry();
-  virtual NiTriStrips *IsTriStrips();
-  virtual BSTriShape *IsTriShape();
-  virtual BSDynamicTriShape *IsDynamicTriShape();
-  virtual BSSegmentedTriShape *IsSegmentedTriShape();
-  virtual BSSubIndexTriShape *IsSubIndexTriShape();
-  virtual NiGeometry *IsNiGeometry();
-  virtual NiTriBasedGeom *IsNiTriBasedGeom();
-  virtual NiTriShape *IsNiTriShape();
-  virtual NiParticles *IsParticlesGeom();
-  virtual NiParticleSystem *IsParticleSystem();
-  virtual BSLines *IsLinesGeom();
-  virtual NiLight *IsLight();
-  virtual bhkNiCollisionObject *IsBhkNiCollisionObject();
-  virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject();
-  virtual bhkRigidBody *IsBhkRigidBody() const;
-  virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint();
-  virtual bhkNPCollisionObject *IsbhkNPCollisionObject();
-  virtual NiObject *CreateClone(NiCloningProcess &__formal);
-  virtual void LoadBinary(NiStream &);
-  virtual void LinkObject(NiStream &);
-  virtual bool RegisterStreamables(NiStream &stream);
-  virtual void SaveBinary(NiStream &__formal);
-  virtual bool IsEqual(NiObject *pObject);
-  virtual void ProcessClone(NiCloningProcess &kCloning);
-  virtual unsigned int GetBlockAllocationSize() const;
-  virtual void PostLinkObject(NiStream &__formal);
-  virtual NiRTTI const *GetStreamableRTTI() const;
-  virtual void SetGroup(NiObjectGroup *__formal);
-  virtual NiObjectGroup *GetGroup() const;
-  virtual NiControllerManager *IsNiControllerManager();
-  virtual void unresolved_vfunc_39();
-  NiObject *Clone();
-};
 class NiCamera;
 class NiUpdateData {
 public:

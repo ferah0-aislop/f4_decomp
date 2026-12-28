@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x141038010
 namespace f4m_141038010 {
@@ -402,13 +403,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-public:
-    BSPointerHandle() throw() {}
-    BSPointerHandle(const BSPointerHandle& other) throw() : U(other) {}
-};
 
 class Actor
 {

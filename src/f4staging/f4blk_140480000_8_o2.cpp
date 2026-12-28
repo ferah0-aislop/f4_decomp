@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140488030
 namespace f4m_140488030 {
@@ -127,19 +128,6 @@ public:
     uint8_t ucPreviousMeshLODLevel;
 };
 
-// src: RTTI for the child array type, Gamebryo array layout
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usEffectiveSize;
-    uint16_t m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {

@@ -11,6 +11,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1405f3010
 namespace f4m_1405f3010 {
@@ -295,10 +296,6 @@ class BSUntypedPointerHandle {
     unsigned int value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-    Handle handle;
-};
 
 extern void FUN_141b10d00(BSTArrayBase* array) throw();
 

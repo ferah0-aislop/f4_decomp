@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include "BSTArray.h"
 #include <new>
+#include "FORM.h"
 
 // @f4 0x14012e8b0
 namespace f4m_14012e8b0 {
@@ -271,10 +272,6 @@ public:
   virtual void BSFile9();
   virtual void BSFile10();
   virtual unsigned GetFileSize();
-};
-struct FORM {
-  unsigned form, length, flags, formID, versionControl;
-  unsigned short formVersion, vcVersion;
 };
 struct FILE_HEADER {
   float fVersion;

@@ -10,6 +10,7 @@
 #include "BSPathingLocation.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140feeb90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -161,11 +162,6 @@ bhkPickData FUN_140105f20(CFilter aiFilter, const NiPoint3 &arFrom, const NiPoin
   return bhkPickData(aiFilter, arFrom, arTo, DAT_1458d08d0);
 }
 
-class NiAVObject {
-public:
-  char sceneState[0x70];
-  NiTransform m_world;
-};
 
 // The eye-height fallback dispatches through virtual slot 221.
 struct ActorMethods {
@@ -258,7 +254,7 @@ bool VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor::
     else {
       NiAVObject *node = process ? FUN_140e78520(process) : 0;
       if (node)
-        origin = node->m_world.m_Translate;
+        origin = node->m_kWorld.m_Translate;
       else
         origin.z += (*reinterpret_cast<ActorMethods **>(stranger))->eyeHeight(stranger);
     }
@@ -274,7 +270,7 @@ bool VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor::
         NiAVObject *node =
             actor->pCurrentProcess ? FUN_140e78540(actor->pCurrentProcess) : 0;
         if (node)
-          target = node->m_world.m_Translate;
+          target = node->m_kWorld.m_Translate;
         else
           target.z += FUN_140d86a10(actor) * DAT_142c4b1a0;
       }

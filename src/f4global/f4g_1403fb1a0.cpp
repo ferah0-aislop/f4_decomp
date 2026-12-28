@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
 
 namespace BSContainer
 {
@@ -76,12 +77,6 @@ public:
     unsigned int uiBits;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 
 

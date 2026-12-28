@@ -313,10 +313,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-};
 
 class TESObjectREFR
 {

@@ -5,20 +5,10 @@
 #include "NiRefObject.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141bbb300
 namespace f4m_141bbb300 {
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0) DeleteThis();
-    }
-};
 
 template<class T> class NiPointer {
 public:
@@ -344,11 +334,6 @@ bool NiStream::LoadObject()
 
 // @f4 0x141bbb9d0
 namespace f4m_141bbb9d0 {
-class NiObject : public NiRefObject
-{
-public:
-    using NiRefObject::DeleteThis;
-};
 
 // src: Gamebryo 2.6 source (NiSmartPointer.h)
 template <class T>

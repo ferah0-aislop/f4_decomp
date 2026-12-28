@@ -4,6 +4,7 @@
 #include <math.h>
 #include <functional>
 #include "TESForm.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140400470
 namespace f4m_140400470 {
@@ -179,7 +180,6 @@ void ReferenceActorValueOwner::FUN_140400830(const ActorValueInfo* value, float 
 // @f4 0x1404008e0
 namespace f4m_1404008e0 {
 struct TESObjectREFR;
-struct ActorValueInfo;
 struct ActorValueModifiers;
 struct ActorValueEventSource;
 struct Actor;
@@ -211,32 +211,6 @@ struct TESObjectREFR
     ActorValueOwner actorValueOwner;
 };
 
-struct ActorValueInfo : TESForm
-{
-    const void* fullNameVtable;
-    const void* fullName;
-    const void* descriptionVtable;
-    uint64_t descriptionFileData;
-    uint64_t descriptionTextData;
-    std::function<void(Actor*, ActorValueInfo&, float, float, Actor*)> changeCallback;
-    const char* editorName;
-    uint64_t editorData;
-    ActorValueInfo* dependentValues[15];
-    std::function<float(ActorValueOwner*, ActorValueInfo&)> deriveValue;
-    uint64_t reserved110;
-    uint64_t reserved118;
-    uint64_t reserved120;
-    uint64_t reserved128;
-    uint64_t reserved130;
-    uint64_t reserved138;
-    uint64_t reserved140;
-    uint64_t reserved148;
-    uint64_t reserved150;
-    uint64_t reserved158;
-    uint64_t reserved160;
-    uint32_t reserved168;
-    uint32_t flags;
-};
 
 struct ActorValueChangedEvent
 {
@@ -255,7 +229,7 @@ inline float NormalizeModifier(int32_t modifier, const ActorValueInfo* valueInfo
     if (modifier == damageModifier)
     {
         const bool damageIsPositive =
-            (static_cast<uint8_t>(valueInfo->flags >> 26) & uint8_t(1)) == uint8_t(1);
+            (static_cast<uint8_t>(valueInfo->uFlags >> 26) & uint8_t(1)) == uint8_t(1);
         if (damageIsPositive)
         {
             if (!(value >= 0.0f))

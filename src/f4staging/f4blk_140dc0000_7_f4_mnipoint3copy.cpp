@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140dc74e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -197,22 +198,6 @@ public:
     float m_pEntry[3][4];
 };
 
-// src: Gamebryo NiTArray layout (vtable, m_pBase, m_usMaxSize, m_usSize, m_usESize, m_usGrowBy)
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    unsigned int GetSize() const { return m_usSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;                         // 08
-    unsigned short m_usMaxSize;         // 10
-    unsigned short m_usSize;            // 12
-    unsigned short m_usESize;           // 14
-    unsigned short m_usGrowBy;          // 16
-};
 
 // src: reasoned layout (world rotation at 70, world translation at a0, the children at 120)
 class NiNode : public NiAVObject

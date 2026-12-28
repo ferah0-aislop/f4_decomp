@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
+#include "NiTArray.h"
 
 // @f4 0x14049f030
 namespace f4m_14049f030 {
@@ -167,15 +168,6 @@ public:
     TESForm* GetFormAt(unsigned int aiIndex) const;
 };
 
-template<class T0, class T1> class NiTArray {
-public:
-    virtual ~NiTArray();
-    T0* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 template<class T0> class NiTPrimitiveArray : public NiTArray<T0, NiTMallocInterface<T0> > {};
 

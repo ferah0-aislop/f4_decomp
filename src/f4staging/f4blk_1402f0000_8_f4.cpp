@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESFile.h"
 
 // @f4 0x1402f8410
 namespace f4m_1402f8410 {
@@ -659,96 +660,6 @@ template void ConcreteFormFactory<BGSOutfit, 128>::FUN_1402f8ab0();
 namespace f4m_1402f8e60 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-struct TESFile {
-    int64_t field_0000;
-    int64_t field_0008;
-    int64_t field_0010;
-    int64_t field_0018;
-    int64_t field_0020;
-    int64_t field_0028;
-    int64_t field_0030;
-    int64_t field_0038;
-    int64_t field_0040;
-    int64_t field_0048;
-    int64_t field_0050;
-    int64_t field_0058;
-    int64_t field_0060;
-    int64_t field_0068;
-    int64_t field_0070;
-    int64_t field_0078;
-    int64_t field_0080;
-    int64_t field_0088;
-    int64_t field_0090;
-    int64_t field_0098;
-    int64_t field_00a0;
-    int64_t field_00a8;
-    int64_t field_00b0;
-    int64_t field_00b8;
-    int64_t field_00c0;
-    int64_t field_00c8;
-    int64_t field_00d0;
-    int64_t field_00d8;
-    int64_t field_00e0;
-    int64_t field_00e8;
-    int64_t field_00f0;
-    int64_t field_00f8;
-    int64_t field_0100;
-    int64_t field_0108;
-    int64_t field_0110;
-    int64_t field_0118;
-    int64_t field_0120;
-    int64_t field_0128;
-    int64_t field_0130;
-    int64_t field_0138;
-    int64_t field_0140;
-    int64_t field_0148;
-    int64_t field_0150;
-    int64_t field_0158;
-    int64_t field_0160;
-    int64_t field_0168;
-    int64_t field_0170;
-    int64_t field_0178;
-    int64_t field_0180;
-    int64_t field_0188;
-    int64_t field_0190;
-    int64_t field_0198;
-    int64_t field_01a0;
-    int64_t field_01a8;
-    int64_t field_01b0;
-    int64_t field_01b8;
-    int64_t field_01c0;
-    int64_t field_01c8;
-    int64_t field_01d0;
-    int64_t field_01d8;
-    int64_t field_01e0;
-    int64_t field_01e8;
-    int64_t field_01f0;
-    int64_t field_01f8;
-    int64_t field_0200;
-    int64_t field_0208;
-    int64_t field_0210;
-    int64_t field_0218;
-    int64_t field_0220;
-    int64_t field_0228;
-    int64_t field_0230;
-    int64_t field_0238;
-    int64_t field_0240;
-    int64_t field_0248;
-    int64_t field_0250;
-    int64_t field_0258;
-    int64_t field_0260;
-    int64_t field_0268;
-    int64_t field_0270;
-    int64_t field_0278;
-    int64_t field_0280;
-    int64_t field_0288;
-    int64_t field_0290;
-    int64_t field_0298;
-    int64_t field_02a0;
-    int64_t field_02a8;
-    int64_t field_02b0;
-    uint32_t field_02b8;
-};
 
 struct ScrapBufferHolder {
     void* buffer;
@@ -866,9 +777,9 @@ bool FUN_1402f8e60(ChunkHandler* object, TESFile* file)
         case 0x44494445: {
             ScopedTag tag;
             ScrapBufferHolder holder;
-            FUN_141b0ecc0(&holder, file->field_02b8, 8);
+            FUN_141b0ecc0(&holder, file->m_actualChunkSize, 8);
             void* buffer = holder.buffer;
-            FUN_1401317f0(file, buffer, file->field_02b8);
+            FUN_1401317f0(file, buffer, file->m_actualChunkSize);
             object->Slot59(buffer);
             FUN_141b0ed40(&holder);
             break;

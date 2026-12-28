@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include <new>
+#include "TESFile.h"
 
 // @f4 0x14074a430
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -14,12 +15,6 @@ namespace f4m_14074a430 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class TESFile {
-  public:
-    bool GetChunkData(void *apData, unsigned auiMaxSize); // 0x1401317f0
-    char fileState[0x2b8];
-    unsigned uiChunkSize;
-};
 
 extern void FUN_1401549f0(unsigned &aiID, TESFile *apFile);
 
@@ -111,7 +106,7 @@ void LoadPrecutMap(TESFile *apFile, PrecutMap &arOUTPrecuts) {
     table.freeCount = 0;
     table.lastFree = 0;
 
-    unsigned size = apFile->uiChunkSize;
+    unsigned size = apFile->m_actualChunkSize;
     MemoryManager::AutoScrapBuffer autoBuffer(size, 8);
     char *pointer = static_cast<char *>(autoBuffer.pPtr);
     apFile->GetChunkData(pointer, size);

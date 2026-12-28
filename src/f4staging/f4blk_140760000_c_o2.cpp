@@ -15,6 +15,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14076c070
 namespace f4m_14076c070 {
@@ -41,14 +42,6 @@ public:
     uint32_t uiSaved;
 };
 
-class TESWorldSpace
-{
-public:
-    static int GetKeyForWorldCoord(const NiPoint3& arPos) throw();
-
-    char pad0[0x14];
-    uint32_t formID;
-};
 
 
 class TESObjectREFR
@@ -93,7 +86,7 @@ bool Pathing::GetPathingCell(const TESObjectREFR* apRef, BSTSmartPointer<BSPathi
     PathingCellInfo kInfo;
     uint32_t uiWorldSpaceID = 0;
     if (const_cast<TESObjectREFR*>(apRef)->GetWorldspace())
-        uiWorldSpaceID = const_cast<TESObjectREFR*>(apRef)->GetWorldspace()->formID;
+        uiWorldSpaceID = const_cast<TESObjectREFR*>(apRef)->GetWorldspace()->iFormID;
     kInfo.uiWorldSpaceID = uiWorldSpaceID;
     bool bResult = false;
     if (uiWorldSpaceID) {
@@ -121,12 +114,6 @@ struct MemoryContextScope
 	uint32_t saved;
 };
 
-class TESWorldSpace
-{
-public:
-	uint8_t pad00[0x14];
-	uint32_t iFormID;   // 14
-};
 
 class TESObjectCELL
 {

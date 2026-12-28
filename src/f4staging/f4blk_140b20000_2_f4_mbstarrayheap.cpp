@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140b22da0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -118,70 +119,6 @@ public:
 	T* m_pObject;
 };
 
-class BGSKeyword
-{
-public:
-	virtual ~BGSKeyword();
-	virtual void Unk08();
-	virtual void Unk10();
-	virtual void Unk18();
-	virtual void Unk20();
-	virtual void Unk28();
-	virtual void Unk30();
-	virtual void Unk38();
-	virtual void Unk40();
-	virtual void Unk48();
-	virtual void Unk50();
-	virtual void Unk58();
-	virtual void Unk60();
-	virtual void Unk68();
-	virtual void Unk70();
-	virtual void Unk78();
-	virtual void Unk80();
-	virtual void Unk88();
-	virtual void Unk90();
-	virtual void Unk98();
-	virtual void UnkA0();
-	virtual void UnkA8();
-	virtual void UnkB0();
-	virtual void UnkB8();
-	virtual void UnkC0();
-	virtual void UnkC8();
-	virtual void UnkD0();
-	virtual void UnkD8();
-	virtual void UnkE0();
-	virtual void UnkE8();
-	virtual void UnkF0();
-	virtual void UnkF8();
-	virtual void Unk100();
-	virtual void Unk108();
-	virtual void Unk110();
-	virtual void Unk118();
-	virtual void Unk120();
-	virtual void Unk128();
-	virtual void Unk130();
-	virtual void Unk138();
-	virtual void Unk140();
-	virtual void Unk148();
-	virtual void Unk150();
-	virtual void Unk158();
-	virtual void Unk160();
-	virtual void Unk168();
-	virtual void Unk170();
-	virtual void Unk178();
-	virtual void Unk180();
-	virtual void Unk188();
-	virtual void Unk190();
-	virtual void Unk198();
-	virtual void Unk1A0();
-	virtual void Unk1A8();
-	virtual void Unk1B0();
-	virtual void Unk1B8();
-	virtual void Unk1C0();
-	virtual void Unk1C8();
-	virtual const char* GetFormEditorID() const;   // 1D0
-	const char* GetDisplayName() const;
-};
 
 template <class T1, class T2>
 struct BSTTuple

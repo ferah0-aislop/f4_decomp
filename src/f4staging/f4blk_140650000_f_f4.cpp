@@ -15,6 +15,9 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
+#include "TESTexture.h"
 
 // @f4 0x14065f340
 namespace f4m_14065f340 {
@@ -70,9 +73,6 @@ class BGSModelMaterialSwap : public TESModel {
     float uiUnknown38; // meaning unknown
 };
 
-class TESTexture : public BaseFormComponent {
-    BSFixedString uiUnknown08; // meaning unknown
-};
 
 class TESIcon : public TESTexture {};
 
@@ -105,20 +105,11 @@ class BGSBlockBashData : public BaseFormComponent {
     void* uiUnknown10; // meaning unknown
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-    BGSKeyword** pKeywordsA;
-    unsigned int uiNumKeywords;
-};
 
 class BGSLocalizedStringDL {
     unsigned int uiID;
 };
 
-class TESDescription : public BaseFormComponent {
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    BGSLocalizedStringDL DescriptionText;
-};
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent {
     void* uiUnknown08; // meaning unknown

@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "MagicItem.h"
 
 // @f4 0x14115f230
 namespace f4m_14115f230 {
@@ -1331,7 +1332,6 @@ public:
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 class MagicCaster {};
 class ActorMagicCaster : public MagicCaster {};
-class MagicItem : public TESForm {};
 
 class BGSLoadGameBuffer
 {

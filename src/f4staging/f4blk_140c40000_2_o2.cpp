@@ -5,6 +5,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <new>
+#include "BGSInventoryItem.h"
 
 // @f4 0x140c421c0
 namespace f4m_140c421c0 {
@@ -829,11 +830,6 @@ public:
     TESForm* pSource;      // +0x70  the item an addiction came from.  Reasoned name.
 };
 
-// src: PC_PDB_2019 (class names)
-class BGSInventoryItem {
-public:
-    class Stack;
-};
 
 // src: PC_PDB_2019 (class name and GetItemIconID)
 class PipboyInventoryData {

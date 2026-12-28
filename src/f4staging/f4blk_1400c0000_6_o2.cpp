@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "NiNode.h"
 
 // @f4 0x1400c6060
 namespace f4m_1400c6060 {
@@ -1300,11 +1301,6 @@ struct SceneVtbl
     NiAVObject* (*find)(NiAVObject*, const BSFixedString&);
 };
 
-struct NiNode
-{
-    void* pad0[2];
-    BSFixedString m_kName;
-};
 
 struct NiAVObject
 {

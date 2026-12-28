@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <float.h>
+#include "TESFaction.h"
 
 // @f4 0x140eb2070
 namespace f4m_140eb2070 {
@@ -15,7 +16,6 @@ namespace f4m_140eb2070 {
 
 class Actor;
 class CombatGroup;
-class TESFaction;
 class HandleManager;
 class PlayerCharacter;
 
@@ -101,11 +101,6 @@ public:
     TESFaction* pFaction;  // 60
 };
 
-class TESFaction
-{
-public:
-    void RemoveResistArrestTimeStamp();
-};
 
 class TESPackage
 {

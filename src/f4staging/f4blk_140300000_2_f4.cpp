@@ -8,6 +8,7 @@
 #include "havok_base.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140302000
 namespace f4m_140302000 {
@@ -88,9 +89,6 @@ struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 // A pointer that holds a reference to a Gamebryo object.  src: PC_PDB_2019 (class name)
 
 
-// src: PC_PDB_2019 (class name)
-class NiAVObject : public NiRefObject {
-};
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
 // src: PC_PDB_2019 (class name)

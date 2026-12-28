@@ -10,6 +10,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
+#include "TESWorldSpace.h"
 
 template <class T> struct BSReadLockPolicy {
   static void Lock(T &lock) { lock.LockForRead(); }
@@ -37,7 +38,6 @@ static inline void Append(BSTArray<T, Allocator> &array, const T &value) {
     new (&Element(array, i)) T(value);
 }
 class TESObjectCELL;
-class TESWorldSpace : public TESForm {};
 class BSPathingCell : public BSIntrusiveRefCounted {
 public:
   virtual ~BSPathingCell();

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "TESFaction.h"
 
 // @f4 0x14037eb30
 namespace f4m_14037eb30 {
@@ -35,7 +36,6 @@ public:
   }
 };
 class BGSMusicType : public TESForm {};
-class TESFaction : public TESForm {};
 class BGSLocationRefType : public TESForm {};
 class TESNPC : public TESForm {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

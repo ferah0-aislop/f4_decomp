@@ -13,6 +13,9 @@
 #include <intrin.h>
 #include <float.h>
 #include <math.h>
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "TESFile.h"
 
 // @f4 0x1403ed0f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -29,7 +32,6 @@ namespace f4m_1403ed0f0 {
 #define V10(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3) V1(n##4) V1(n##5) V1(n##6) V1(n##7) V1(n##8) V1(n##9)
 
 class Actor;
-class TESFile;
 class TESRace;
 class TESNPC;
 class TESObjectCELL;
@@ -55,7 +57,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
     unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -107,10 +108,6 @@ extern void FUN_140db6270(Actor *self);
 extern void FUN_140da7490(Actor *self, bool abShow);
 extern bool FUN_140481c40(TESObjectREFR *self);
 
-class TESFile {
-public:
-    unsigned char GetCompileIndex();
-};
 
 class TESObjectDOOR : public TESForm {
 public:
@@ -342,7 +339,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {

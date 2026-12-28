@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1409d80e0
 namespace f4m_1409d80e0 {
@@ -110,11 +111,6 @@ void FUN_1409d8270(LockedContainerOwner* owner, LockedVisitor& visitor)
 
 // @f4 0x1409d82c0
 namespace f4m_1409d82c0 {
-// One inventory entry: the object and its stack of extra data.  src: PDB 1.10.155
-struct BGSInventoryItem {
-    void* pObject;
-    void* spStackData;
-};
 
 // The visitor a caller hands to the array iteration.  src: PDB 1.10.155
 struct InventoryItemVisitor;

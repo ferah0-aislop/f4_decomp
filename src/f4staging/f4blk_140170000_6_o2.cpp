@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140176070
 namespace f4m_140176070 {
@@ -127,7 +128,6 @@ protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
 };
 
-class NiAVObject : public NiRefObject {};
 
 
 template <class T, class Allocator> class BSTArray;

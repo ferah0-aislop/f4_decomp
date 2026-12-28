@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140888760
 namespace f4m_140888760 {
@@ -242,10 +243,6 @@ struct BSUntypedPointerHandle {
     uint32_t handle;
 };
 
-template <class T, class H>
-struct BSPointerHandle {
-    H handle;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<TESObjectREFR> > REFRHandle;
 

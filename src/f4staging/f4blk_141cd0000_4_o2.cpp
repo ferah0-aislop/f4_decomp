@@ -9,6 +9,9 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiNode.h"
 
 // @f4 0x141cd4660
 namespace f4m_141cd4660 {
@@ -152,17 +155,9 @@ void FUN_141cd4a20(DispatchObject141cd4a20* self)
 
 // @f4 0x141cd4a40
 namespace f4m_141cd4a40 {
-class NiObject : public NiRefObject {};
 class NiTimeController;
 class NiExtraDataContainer;
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 class NiAVObject : public NiObjectNET {};
-class NiNode : public NiAVObject {};
 class BSNiNode {
 public:
     static void SetNewName(NiNode* apNode, const char* apAppend);

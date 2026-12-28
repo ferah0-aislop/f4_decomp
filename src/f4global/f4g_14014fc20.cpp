@@ -1,8 +1,8 @@
 #include "f4_common.h"
+#include "TESFile.h"
 
 class BGSLocalizedStringDL;
 class TESDescription;
-class TESFile;
 class BGSLocalizedStringDL {
 public:
     void LoadChunk(::TESFile &);
@@ -10,10 +10,6 @@ public:
 class TESDescription {
 public:
     static void LoadDescriptionData(::TESDescription * apDesc, ::TESFile * apFile);
-};
-class TESFile {
-public:
-    unsigned int GetOffsetChunk();
 };
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;

@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x14141f000
 namespace f4m_14141f000 {
@@ -361,12 +362,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BGSInventoryItem)
-class BGSInventoryItem
-{
-public:
-    static BGSInventoryItem& GetScratchItem();
-};
 
 // src: PC_PDB_2019 (BGSInventoryList)
 class BGSInventoryList

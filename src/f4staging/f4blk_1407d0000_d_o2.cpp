@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x1407dd080
 namespace f4m_1407dd080 {
@@ -65,7 +66,6 @@ public:
 };
 
 class NiAVObject : public NiRefObject {};
-class NiNode : public NiAVObject {};
 class TESWaterObject;
 class TESWaterReflections;
 class TESWaterNormals;

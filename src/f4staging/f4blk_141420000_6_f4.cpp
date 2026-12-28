@@ -6,6 +6,9 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "BGSKeyword.h"
+#include "ActorValueInfo.h"
+#include "BGSLocation.h"
 
 // @f4 0x141426110
 namespace f4m_141426110 {
@@ -219,10 +222,8 @@ struct BSAutoMemContext {
     }
 };
 
-class BGSKeyword { public: enum { kTypeID = 0x04 }; };
 class BGSLocationRefType { public: enum { kTypeID = 0x05 }; };
 class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
 class SpellItem { public: enum { kTypeID = 0x19 }; };
 class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
@@ -238,11 +239,9 @@ class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class BGSListForm { public: enum { kTypeID = 0x5E }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 class BGSCameraShot { public: enum { kTypeID = 0x63 }; };
 class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
-class BGSLocation { public: enum { kTypeID = 0x6B }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
@@ -501,10 +500,8 @@ struct BSAutoMemContext {
     }
 };
 
-class BGSKeyword { public: enum { kTypeID = 0x04 }; };
 class BGSLocationRefType { public: enum { kTypeID = 0x05 }; };
 class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
 class SpellItem { public: enum { kTypeID = 0x19 }; };
 class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
@@ -524,7 +521,6 @@ class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 class BGSCameraShot { public: enum { kTypeID = 0x63 }; };
 class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
-class BGSLocation { public: enum { kTypeID = 0x6B }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
@@ -786,7 +782,6 @@ struct BSAutoMemContext {
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
 class BGSLocationRefType { public: enum { kTypeID = 0x05 }; };
 class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
 class SpellItem { public: enum { kTypeID = 0x19 }; };
 class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
@@ -802,11 +797,9 @@ class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class BGSListForm { public: enum { kTypeID = 0x5E }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 class BGSCameraShot { public: enum { kTypeID = 0x63 }; };
 class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
-class BGSLocation { public: enum { kTypeID = 0x6B }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
@@ -1065,10 +1058,8 @@ struct BSAutoMemContext {
     }
 };
 
-class BGSKeyword { public: enum { kTypeID = 0x04 }; };
 class BGSLocationRefType { public: enum { kTypeID = 0x05 }; };
 class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
 class SpellItem { public: enum { kTypeID = 0x19 }; };
 class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
@@ -1084,11 +1075,9 @@ class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class BGSListForm { public: enum { kTypeID = 0x5E }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 class BGSCameraShot { public: enum { kTypeID = 0x63 }; };
 class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
-class BGSLocation { public: enum { kTypeID = 0x6B }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
@@ -1484,7 +1473,6 @@ struct BSAutoMemContext {
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
 class BGSLocationRefType { public: enum { kTypeID = 0x05 }; };
 class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
 class SpellItem { public: enum { kTypeID = 0x19 }; };
 class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
@@ -1500,11 +1488,9 @@ class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class BGSListForm { public: enum { kTypeID = 0x5E }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 class BGSCameraShot { public: enum { kTypeID = 0x63 }; };
 class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
-class BGSLocation { public: enum { kTypeID = 0x6B }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
@@ -1763,10 +1749,8 @@ struct BSAutoMemContext {
     }
 };
 
-class BGSKeyword { public: enum { kTypeID = 0x04 }; };
 class BGSLocationRefType { public: enum { kTypeID = 0x05 }; };
 class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
 class SpellItem { public: enum { kTypeID = 0x19 }; };
 class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
@@ -1782,7 +1766,6 @@ class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class BGSListForm { public: enum { kTypeID = 0x5E }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 class BGSCameraShot { public: enum { kTypeID = 0x63 }; };
 class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
@@ -2045,10 +2028,8 @@ struct BSAutoMemContext {
     }
 };
 
-class BGSKeyword { public: enum { kTypeID = 0x04 }; };
 class BGSLocationRefType { public: enum { kTypeID = 0x05 }; };
 class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
 class SpellItem { public: enum { kTypeID = 0x19 }; };
 class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
@@ -2064,11 +2045,9 @@ class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
 class BGSListForm { public: enum { kTypeID = 0x5E }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 class BGSCameraShot { public: enum { kTypeID = 0x63 }; };
 class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
-class BGSLocation { public: enum { kTypeID = 0x6B }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };

@@ -8,6 +8,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESFile.h"
 
 // @f4 0x140cdf570
 namespace f4m_140cdf570 {
@@ -58,25 +59,6 @@ protected:
     unsigned int uiPosition;
 };
 
-class TESFile
-{
-public:
-    uint64_t uiUnknown00;   // meaning unknown (fields before the name not used here)
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
-    uint64_t uiUnknown48;   // meaning unknown
-    uint64_t uiUnknown50;   // meaning unknown
-    uint64_t uiUnknown58;   // meaning unknown
-    uint64_t uiUnknown60;   // meaning unknown
-    uint64_t uiUnknown68;   // meaning unknown
-    char m_Filename[260];   // real fixed-size path buffer in the source
-};
 
 
 // Member names guessed (pdb gives only the type and size).
@@ -204,7 +186,6 @@ public:
     void LoadDataEndian(void *,unsigned,unsigned);
     char *LoadStringA(char *);
 };
-class TESFile { public: bool IsCompiledFile() const; };
 class TESDataHandler { public: TESFile *GetListFile(const char *); };
 extern TESDataHandler *DAT_1458cf080;
 extern const char DAT_142d36b10[];

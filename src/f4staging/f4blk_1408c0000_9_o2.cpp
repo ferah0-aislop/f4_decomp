@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1408c9cb0
 namespace f4m_1408c9cb0 {
@@ -286,11 +287,6 @@ void FUN_1408c9e60(void* writer, EntryList* list) {
 
 // @f4 0x1408c9ee0
 namespace f4m_1408c9ee0 {
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer::LoadVariableSizedValue)
-class BGSLoadGameBuffer {
-public:
-    uint32_t LoadVariableSizedValue();
-};
 
 // The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
 // src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)

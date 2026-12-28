@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x1408329a0
 namespace f4m_1408329a0 {
@@ -13,12 +15,6 @@ public:
   unsigned value;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() throw() { this->value = 0; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
-};
 
 template <class T> class NiPointer {
 public:
@@ -51,7 +47,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -238,12 +233,6 @@ public:
   unsigned value;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() throw() { this->value = 0; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
-};
 
 template <class T> class NiPointer {
 public:

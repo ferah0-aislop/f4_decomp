@@ -7,6 +7,7 @@
 #include <string.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x14280b0e0
 namespace f4m_14280b0e0 {
@@ -424,9 +425,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-class NiAVObject : public NiRefObject
-{
-};
 
 
 struct BSTScatterTableDefaultKVStorage

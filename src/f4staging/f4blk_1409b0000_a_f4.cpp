@@ -10,14 +10,10 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <new>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1409ba070
 namespace f4m_1409ba070 {
-struct BGSLoadGameBuffer
-{
-    virtual void unk00() = 0;
-    virtual uint8_t GetVersion() = 0;
-};
 
 struct PathingSolutionRef_1409ba070
 {

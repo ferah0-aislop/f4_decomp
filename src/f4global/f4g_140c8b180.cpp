@@ -5,12 +5,8 @@
 #include "NiPointer.h"
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "BSIntrusiveRefCounted.h"
+#include "ActorValueInfo.h"
 
-class ActorValueInfo {
-public:
-  char infoData[0x170];
-  int eAVType;
-};
 class TESBoundObject;
 class MagicItem;
 class BGSEquipSlot;

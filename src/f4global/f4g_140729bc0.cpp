@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdarg.h>
+#include "BGSKeyword.h"
 
 // The shared empty string handed out instead of a null pointer.
 extern const char DAT_142c4bb83[];
@@ -249,11 +250,7 @@ public:
 };
 
 // src: PDB 1.10.155 (base TESForm; cFormEditorID)
-class BGSKeyword : public TESForm
-{
-public:
-	BSFixedString cFormEditorID;
-};
+
 
 // src: PDB 1.10.155 (PACK_TARG_TYPE)
 enum PACK_TARG_TYPE

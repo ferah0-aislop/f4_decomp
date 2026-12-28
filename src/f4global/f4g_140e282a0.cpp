@@ -10,6 +10,8 @@
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "Setting.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 // src: PC_PDB_2019 0x140e282a0 (function name, parameters and locals)
 // The package layout below is inferred from its use during the update; the visitor layout is the PDB's.
@@ -27,17 +29,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 extern const ObjectRefHandle DAT_1438cce04;
 // src: PC_PDB_2019 0x14000ac90 (GetSmartPointer below: proven body over the shared NiPointer, kept copy
 // 0x14000ac90; the unit sees it)
-template<class Handle>
-class BSPointerHandleManager
-{
-public:
-    struct Entry
-    {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
+
 extern HandleManager::Entry DAT_1438cd030[];
 
 template<class T, class Manager>

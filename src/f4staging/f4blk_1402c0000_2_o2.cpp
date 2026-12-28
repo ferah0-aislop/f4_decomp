@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "TESFile.h"
 
 // @f4 0x1402c2010
 namespace f4m_1402c2010 {
@@ -667,12 +668,6 @@ enum ChunkID
     CHUNK_ANAM = 0x4D414E41,
 };
 
-class TESFile
-{
-public:
-    bool NextChunk();
-    ChunkID FUN_1401316e0();                                      // type of the current chunk
-};
 
 class BGSSceneAction
 {
@@ -708,7 +703,7 @@ bool BGSSceneActionNPCResponseDialogue::Load(TESFile* file)
     bool done = false;
     while (!done && result) {
         file->NextChunk();
-        if (!FUN_1402c0dc0(file) && file->FUN_1401316e0() == CHUNK_ANAM)
+        if (!FUN_1402c0dc0(file) && file->GetTESChunk() == CHUNK_ANAM)
             done = true;
     }
     return result;

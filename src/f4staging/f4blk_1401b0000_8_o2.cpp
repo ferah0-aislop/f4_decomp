@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "FORM.h"
 
 // @f4 0x1401b81a0
 namespace f4m_1401b81a0 {
@@ -391,10 +392,6 @@ public:
     Table<K, V> table;
 };
 
-struct FORM {
-    unsigned form, length, flags, iFormID, iVersionControl;
-    unsigned short sFormVersion, sVCVersion;
-};
 
 class TESObjectCELL;
 class TESFile {

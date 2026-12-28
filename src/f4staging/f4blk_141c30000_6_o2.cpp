@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <float.h>
+#include "NiObject.h"
 
 // @f4 0x141c362f0
 namespace f4m_141c362f0 {
@@ -87,13 +88,7 @@ namespace f4m_141c36460 {
 
 // Private stand-ins until include/ has the types.
 // Gamebryo's base object (only its size matters here).
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
 class NiBinaryStream
@@ -209,13 +204,7 @@ namespace f4m_141c364e0 {
 
 // Private stand-ins until include/ has the types.
 // Gamebryo's base object (only its size matters here).
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
 class NiBinaryStream

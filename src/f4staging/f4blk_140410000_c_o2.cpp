@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x14041c010
 namespace f4m_14041c010 {
@@ -15,10 +17,6 @@ enum ForEachResult { kStop, kContinue };
 }
 
 class BGSKeyword;
-class BGSKeywordForm {
-public:
-    static BGSKeywordForm* GetFormAsKeywordForm(TESForm*);
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -27,12 +25,6 @@ public:
     T* ptr;
 };
 
-class BGSInventoryItem {
-public:
-    class Stack;
-    TESBoundObject* pObject;
-    BSTSmartPointer<Stack> spStackData;
-};
 
 class BSScrapArrayAllocator;
 template <class T, class Allocator>
@@ -261,15 +253,6 @@ public:
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    int GetInventoryValue(bool abUseInstance) const;
-
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 // The lambda in TESObjectREFR.cpp that adds up the value of the inventory.
 class lambda_c68653e89c518e8054d2831584be46f5

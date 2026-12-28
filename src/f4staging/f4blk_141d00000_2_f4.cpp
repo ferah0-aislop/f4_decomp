@@ -8,6 +8,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x141d02700
 namespace f4m_141d02700 {
@@ -143,8 +144,6 @@ protected:
 };
 
 
-class NiNode : public NiRefObject {
-};
 
 
 struct NiPoint3;

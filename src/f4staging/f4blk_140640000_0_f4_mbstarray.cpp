@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140640c60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -18,8 +19,6 @@ public:
     uint32_t value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 

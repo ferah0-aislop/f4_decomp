@@ -11,6 +11,8 @@
 #include <stdlib.h>
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
+#include "FORM.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1401128f0
 namespace f4m_1401128f0 {
@@ -380,7 +382,6 @@ namespace f4m_140112fb0 {
 // src: PC_PDB_2019 0x140112fb0 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, member and method names, layouts)
 
-class TESWorldSpace;
 class TESObjectCELL;
 
 extern uint32_t DAT_1436d6810; // GRUP
@@ -403,16 +404,6 @@ struct AutoMemContext
     uint32_t uiPreviousContext;
 };
 
-struct FORM
-{
-    uint32_t uiFormType;
-    uint32_t uiLength;
-    uint32_t uiLabel;
-    uint32_t uiFormID;
-    uint32_t uiVersionControl;
-    uint16_t usFormVersion;
-    uint16_t usVCVersion;
-};
 
 struct FORM_GROUP
 {
@@ -493,13 +484,6 @@ struct TESFileCollection
     }
 };
 
-class TESWorldSpace : public TESForm
-{
-public:
-    bool GetExtCellDataFromFileByEditorID(const char* apCellID, int& aiOutX, int& aiOutY);
-
-    uint8_t unknown020[0x2d0 - sizeof(TESForm)];
-};
 
 bool GetExecutableDirectory(char* apPath, unsigned __int64 auiSize);
 
@@ -659,7 +643,7 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
                         while (pForm && !bFound)
                         {
                             bool bNext;
-                            if (pForm->uiFormType == DAT_1436d6810)
+                            if (pForm->form == DAT_1436d6810)
                             {
                                 FORM_GROUP* pGroup = reinterpret_cast<FORM_GROUP*>(pForm);
                                 if (pGroup->uiGroupType == 0 && pGroup->uiLabel == DAT_1436d6ed0)
@@ -688,9 +672,9 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
                             while (pForm && !bFound)
                             {
                                 bool bNext = false;
-                                if (pForm->uiFormType == DAT_1436d6ed0)
+                                if (pForm->form == DAT_1436d6ed0)
                                 {
-                                    unsigned int iformID = pForm->uiFormID;
+                                    unsigned int iformID = pForm->formID;
                                     unsigned int uiFileIndexByte = iformID >> 24;
                                     TESFile* pIndexFile = pFile->GetIndexFile(uiFileIndexByte + 1);
                                     if (!pIndexFile)
@@ -699,7 +683,7 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
                                     pcellworld = dynamic_cast<TESWorldSpace*>(FUN_140152c90(iformID));
                                     bNext = pFile->NextForm(true);
                                 }
-                                else if (pForm->uiFormType == DAT_1436d6dc8)
+                                else if (pForm->form == DAT_1436d6dc8)
                                 {
                                     CHUNK_ID eChunk = pFile->GetTESChunk();
                                     if (eChunk == static_cast<CHUNK_ID>(0x44494445)) // EDID
@@ -731,7 +715,7 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
                                     }
                                     bNext = pFile->NextForm(true);
                                 }
-                                else if (pForm->uiFormType == DAT_1436d6810)
+                                else if (pForm->form == DAT_1436d6810)
                                 {
                                     FORM_GROUP* pGroup = reinterpret_cast<FORM_GROUP*>(pForm);
                                     switch (pGroup->uiGroupType)

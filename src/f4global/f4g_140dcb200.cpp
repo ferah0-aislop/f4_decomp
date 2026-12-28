@@ -6,9 +6,7 @@
 #include "BSTSingletonImplicit.h"
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
-class NiAVObject : public NiRefObject
-{
-};
+#include "NiAVObject.h"
 
 
 struct ModelEntry

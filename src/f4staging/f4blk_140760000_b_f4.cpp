@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14076b7e0
 namespace f4m_14076b7e0 {
@@ -74,10 +75,6 @@ struct PathingCellInfo {
     int iCellKey;
 };
 
-class TESWorldSpace {
-public:
-    static int GetKeyForWorldCoord(const NiPoint3& aCoord);
-};
 
 class BSPathing {
 public:

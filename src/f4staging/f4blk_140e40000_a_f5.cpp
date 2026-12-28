@@ -6,6 +6,9 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 // @f4 0x140e4ac30
 namespace f4m_140e4ac30 {
@@ -20,21 +23,8 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
-template <class Handle>
-class BSPointerHandleManager {
-public:
-    struct Entry {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 

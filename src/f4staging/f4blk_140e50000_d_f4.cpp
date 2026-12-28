@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e5dcd0
 namespace f4m_140e5dcd0 {
@@ -42,12 +43,6 @@ public:
   unsigned handle;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &o) { handle = o.handle; }
-  bool operator==(const BSPointerHandle &o) const { return handle == o.handle; }
-};
 
 class TESForm {
 public:

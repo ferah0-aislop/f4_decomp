@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "TESForm.h"
+#include "BGSKeyword.h"
 
 // @f4 0x141328a50
 namespace f4m_141328a50 {
@@ -200,7 +201,6 @@ void GameScript::InventoryEventHandler::DumpEventInformationToLog(
 
 // @f4 0x141328c00
 namespace f4m_141328c00 {
-class BGSKeyword;
 class TBO_InstanceData;
 template <class T1, class T2> struct BSTTuple;
 template <class T, class Allocator> class BSTArray;
@@ -227,9 +227,6 @@ enum ENUM_FORM_ID
 };
 
 
-class BGSKeyword : public TESForm
-{
-};
 
 class IKeywordFormBase
 {

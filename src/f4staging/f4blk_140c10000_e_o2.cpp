@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c1e050
 namespace f4m_140c1e050 {
@@ -1037,10 +1038,6 @@ class BSUntypedPointerHandle { // src: PC_PDB_2019 0x140c1eef0
     unsigned int value; // src: modding community
 };
 
-template <class T, class Handle>
-class BSPointerHandle { // src: PC_PDB_2019 0x140c1eef0
-    Handle handle;
-};
 
 namespace InventoryInterface {
 class Handle { // src: PC_PDB_2019 0x1401a3530

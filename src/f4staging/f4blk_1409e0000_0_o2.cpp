@@ -7,6 +7,7 @@
 #include "AIProcess.h"
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x1409e03a0
 namespace f4m_1409e03a0 {
@@ -17,11 +18,6 @@ public:
     NiPoint3 location;
 };
 
-class NiAVObject {
-public:
-    uint8_t pad00[0xA0];
-    NiPoint3 worldTranslate;
-};
 
 extern "C" NiAVObject* FUN_140e78520(AIProcess*);
 extern "C" NiAVObject* FUN_140e78540(AIProcess*);
@@ -71,7 +67,7 @@ bool ViewCaster::IsCameraLookingAtTeammate(const Actor* apTeammate) const {
 
         NiAVObject* p1 = FUN_140e78520(apTeammate->pCurrentProcess);
         if (p1) {
-            bResult = TargetPositionIsWithinCommandCone(cameraPos, p1->worldTranslate);
+            bResult = TargetPositionIsWithinCommandCone(cameraPos, p1->m_kWorld.m_Translate);
         }
 
         NiAVObject* p2 = FUN_140e78540(apTeammate->pCurrentProcess);
@@ -80,7 +76,7 @@ bool ViewCaster::IsCameraLookingAtTeammate(const Actor* apTeammate) const {
             (!p1 || pPlayer->CloseEnoughForPlayerToActivate(apTeammate));
 
         if (!bResult && bCheck2) {
-            bResult = TargetPositionIsWithinCommandCone(cameraPos, p2->worldTranslate);
+            bResult = TargetPositionIsWithinCommandCone(cameraPos, p2->m_kWorld.m_Translate);
         }
 
         if (!p1 && !bCheck2) {

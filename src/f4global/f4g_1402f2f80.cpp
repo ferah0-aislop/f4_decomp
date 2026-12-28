@@ -9,19 +9,11 @@
 #include "TESObjectREFR.h"
 #include <new>
 #include "TESFullName.h"
-
-class NiNode : public NiObject
-{
-};
+#include "NiNode.h"
+#include "TESDescription.h"
 
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    BSFixedString strDescription;
-};
+
 
 class TESModel : public BaseFormComponent
 {

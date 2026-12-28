@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include "TESBoundObject.h"
+#include "BGSSaveLoadFormHeader.h"
 
 static inline size_t BSstrlen(const char* apString)
 {
@@ -143,13 +144,6 @@ class BSFile : public NiBinaryStream
 {
 };
 
-struct BGSSaveLoadFormHeader
-{
-    unsigned char cFormIDIndex[3];
-    BGSChangeFlags iChangeFlags;
-    unsigned char cFormInfo;
-    unsigned char cVersion;
-};
 
 class BGSSaveGameBuffer
 {

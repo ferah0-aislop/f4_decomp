@@ -9,6 +9,8 @@
 #include "BSSimpleList.h"
 #include <string.h>
 #include "TESBoundObject.h"
+#include "TESFile.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x14030b020
 namespace f4m_14030b020 {
@@ -205,12 +207,6 @@ extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
 
-// An object and its stacks.  src: PC_PDB_2019 (BGSInventoryItem)
-class BGSInventoryItem {
-public:
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 // The result of one visit.  src: PC_PDB_2019 BSContainer::ForEachResult
 enum Unknown14030b490Result {
@@ -1000,11 +996,6 @@ struct Unknown14030bc80Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A plugin file.  src: f4decomp_symbols.json (TESFile::GetCompileIndex)
-class TESFile {
-public:
-    uint8_t GetCompileIndex();
-};
 
 // The loaded plugin files.  src: f4decomp_symbols.json (TESDataHandler::GetListFile)
 class TESDataHandler {

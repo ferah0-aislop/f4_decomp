@@ -9,13 +9,14 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 // @f4 0x1406f79b0
 namespace f4m_1406f79b0 {
 class Actor;
 
 class TESObjectREFR;
-class HandleManager;
 
 
 template <int I, int J> class BSUntypedPointerHandle {
@@ -35,16 +36,7 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
-template <class Handle> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];

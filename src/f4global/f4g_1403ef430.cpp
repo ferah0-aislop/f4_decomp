@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BGSInventoryList.h"
 
 // src: PC_PDB_2019 0x1403ef430 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, slots, bases, layouts, the save helpers'
@@ -138,12 +139,6 @@ public:
     BGSLoadGameSubBuffer* GetSavedAnimation() const;
 };
 
-// src: PDB 1.10.155 (SaveGame)
-class BGSInventoryList
-{
-public:
-    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
-};
 
 // src: PDB 1.10.155 (member, operator->)
 template <class T>

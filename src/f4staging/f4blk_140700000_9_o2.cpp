@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140709070
 namespace f4m_140709070 {
@@ -807,10 +808,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-};
 
 class TESObjectREFR
 {

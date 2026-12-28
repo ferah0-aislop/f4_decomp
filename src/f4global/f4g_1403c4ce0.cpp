@@ -18,6 +18,10 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandleManager.h"
+#include "NiObjectNET.h"
+#include "NiTArray.h"
+#include "NiTObjectArray.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -61,21 +65,7 @@ public:
 };
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: one
 // instance of a class-template static the shared map does not name, read through its placeholder
@@ -452,44 +442,11 @@ class NiCullingProcess;
 class NiRTTI;
 class BSFixedString;
 
-// src: PDB 1.10.155 (members, GetSize, GetAt and its parameter)
-template <class T, class TInterface>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
-
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-protected:
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 template <class T>
 class NiTNewInterface;
 
-// src: PDB 1.10.155 (base)
-template <class T>
-class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
-{
-};
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, virtual slots 2 to 39 with their parameters; the IsNode
-// overload pair in descending slot order)
-// src: PDB 1.10.155 (base, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    virtual ~NiObjectNET();
-
-private:
-    unsigned char unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (member, GetBit and its parameter)
 template <class T, class TOwner>

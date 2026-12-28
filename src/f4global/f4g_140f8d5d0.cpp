@@ -17,6 +17,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 class NiExtraData;
 class NiNode;
@@ -239,11 +241,6 @@ private:
 
 class PlayerCharacter : public TESObjectREFR {};
 
-template<class Handle> class BSPointerHandleManager {
-public:
-    struct Entry { unsigned int iHandleEntryBits; NiPointer<BSHandleRefObject> spPointer; };
-};
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 extern BSSpinLock DAT_1438cd028;
 template<class T, class Manager>

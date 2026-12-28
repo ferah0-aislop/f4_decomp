@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c7f450
 namespace f4m_141c7f450 {
@@ -18,7 +19,6 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 
 
 class NiObjectNET : public NiObject {};
-class NiAVObject : public NiObjectNET {};
 class NiParticleSystem;
 
 

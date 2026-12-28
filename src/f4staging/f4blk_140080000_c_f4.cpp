@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14008c230
 namespace f4m_14008c230 {
@@ -34,12 +35,6 @@ public:
 
 class TESObjectREFR;
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -205,12 +200,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 class MemoryManager {
 protected:

@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140692030
 namespace f4m_140692030 {
@@ -633,18 +634,7 @@ class BSGeometry : public NiAVObject {
 };
 
 // The child list of a node: a NiTObjectArray of NiAVObject pointers.
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
 
-    uint16_t GetSize() const { return size; }
-    T& GetAt(uint32_t index) const { return data[index]; }
-
-    T* data;
-    uint16_t capacity;
-    uint16_t size;
-};
 
 class NiNode : public NiAVObject {
 public:

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSHandleRefObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x14067adc0
 namespace f4m_14067adc0 {
@@ -100,14 +101,6 @@ public:
     volatile unsigned int uiState;
 };
 
-// src: PC_PDB_2019 scene graph prefixes. Unused transform ranges retain their observed extent.
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer *pExtra;
-};
 class NiBound
 {
 public:

@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x140f09ad0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -102,8 +103,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];

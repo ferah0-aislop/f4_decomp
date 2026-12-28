@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "HandleManager.h"
 
 // @f4 0x1406c8960
 namespace f4m_1406c8960 {
@@ -51,7 +52,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : m_bits(other.m_bits) {}
 };
 
-class HandleManager {};
 
 class HandleEntry {
 public:

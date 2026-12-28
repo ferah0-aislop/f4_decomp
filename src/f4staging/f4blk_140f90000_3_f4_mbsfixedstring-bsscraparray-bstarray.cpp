@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "BGSKeyword.h"
 
 // @f4 0x140f93fb0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -19,7 +20,6 @@ namespace f4m_140f93fb0 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 class TESRace : public TESForm {};
-class BGSKeyword : public TESForm {};
 // The race comes from the actor virtual dispatch before reading the process.
 struct ActorMethods {
     void *preceding[145];

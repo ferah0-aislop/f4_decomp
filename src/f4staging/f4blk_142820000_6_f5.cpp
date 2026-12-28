@@ -6,6 +6,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiObjectNET.h"
 
 // @f4 0x142826350
 namespace f4m_142826350 {
@@ -306,26 +307,6 @@ class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 
-// src: PDB 1.10.155 (class, base and virtual slots 2 to 39)
-// src: PDB 1.10.155 (class, base, enumeration CopyType, the size 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    enum CopyType
-    {
-        COPY_NONE = 0,
-        COPY_EXACT = 1,
-        COPY_UNIQUE = 2
-    };
-
-    virtual ~NiObjectNET();
-
-    static const NiRTTI ms_RTTI;
-    static NiObjectNET::CopyType ms_eCopyType;
-    static char ms_cAppendCharacter;
-
-    uint8_t unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (class, base and virtual slots 40 to 41)
 class NiProperty : public NiObjectNET

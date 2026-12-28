@@ -16,6 +16,8 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "TESDescription.h"
+#include "TESTexture.h"
 
 // @f4 0x1409d7010
 namespace f4m_1409d7010 {
@@ -1039,11 +1041,6 @@ public:
     float fColorRemappingIndex;
 };
 
-class TESTexture : public BaseFormComponent
-{
-public:
-    BSFixedString TextureName;
-};
 
 class TESIcon : public TESTexture
 {
@@ -1109,13 +1106,6 @@ public:
     uint32_t uiNumKeywords;
 };
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint32_t uiFileOffset;
-    uint32_t uiChunkOffset;
-    BGSLocalizedStringDL DescriptionText;
-};
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent
 {

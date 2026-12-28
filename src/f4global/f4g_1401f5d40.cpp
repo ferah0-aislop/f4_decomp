@@ -6,12 +6,8 @@
 #include "ActorValueOwner.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
+#include "ActorValueInfo.h"
 
-class ActorValueInfo {
-public:
-    uint8_t unk00[0x1a];
-    uint8_t formType;
-};
 
 struct ActorValueSingleton {
     uint8_t unk000[0x358];
@@ -146,7 +142,7 @@ ActorValueSingleton* FUN_14006b1f0();
 
 static inline ActorValueInfo* CastInfo(ActorValueInfo* form, uint8_t expected)
 {
-    return (form && form->formType == expected) ? form : 0;
+    return (form && form->cFormType == expected) ? form : 0;
 }
 
 namespace Workshop {

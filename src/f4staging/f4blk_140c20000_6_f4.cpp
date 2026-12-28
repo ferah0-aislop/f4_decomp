@@ -804,12 +804,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle(const BSPointerHandle& aRhs) throw() : H(aRhs) {}
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

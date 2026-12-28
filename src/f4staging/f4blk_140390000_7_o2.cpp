@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSSimpleList.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1403971f0
 namespace f4m_1403971f0 {
@@ -423,18 +425,6 @@ public:
     float x, y;
 };
 
-class NiObject {
-protected:
-    NiObject() throw();
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void Destroy() throw() { DeleteThis(); }
-    void DecRefCount() throw() { unsigned count = _InterlockedDecrement(&m_uiRefCount); if (!count) Destroy(); }
-};
-class NiAVObject : public NiObject {};
 template<class T> class NiPointer {
 public:
     T* ptr;
@@ -578,7 +568,6 @@ public:
     void Destroy() throw() { DeleteThis(); }
     void DecRefCount() throw() { unsigned count = _InterlockedDecrement(&m_uiRefCount); if (!count) Destroy(); }
 };
-class NiAVObject : public NiObject {};
 template<class T> class NiPointer {
 public:
     T* ptr;

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140009230
 namespace f4m_140009230 {
@@ -518,12 +519,6 @@ public:
 	uint32_t m_bits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-	BSPointerHandle() {}
-	BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

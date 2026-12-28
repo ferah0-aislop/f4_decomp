@@ -9,6 +9,8 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x141bde020
 namespace f4m_141bde020 {
@@ -1087,15 +1089,7 @@ namespace f4m_141bdede0 {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
 
-// src: PDB 1.10.155 (base)
-class NiAVObject : public NiRefObject
-{
-};
 
-// src: PDB 1.10.155 (base)
-class NiNode : public NiRefObject
-{
-};
 
 
 // src: PDB 1.10.155 (members, constructors, assignment)

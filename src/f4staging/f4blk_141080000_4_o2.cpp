@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x141084030
 namespace f4m_141084030 {
@@ -317,7 +318,6 @@ template <unsigned int B, unsigned int A> class BSUntypedPointerHandle {
 public:
   unsigned int uiHandle;
 };
-template <class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 extern void FUN_141089dc0(const ActorHandle &arKey, const __int64 &arValue) throw();  // BSTScatterTableKernel<...>::NoOpFunctor

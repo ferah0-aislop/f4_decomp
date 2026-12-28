@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f53000
 namespace f4m_140f53000 {
@@ -411,13 +412,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& arRHS) : m_uiHandle(arRHS.m_uiHandle) {}
 };
 
-template <class T, class TUntyped>
-class BSPointerHandle : public TUntyped
-{
-public:
-    BSPointerHandle() : TUntyped() {}
-    BSPointerHandle(const BSPointerHandle& arRHS) : TUntyped(arRHS) {}
-};
 
 class ActorPackageData
 {

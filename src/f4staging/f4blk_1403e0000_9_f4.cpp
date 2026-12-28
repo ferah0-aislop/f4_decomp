@@ -21,6 +21,7 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1403e92b0
 namespace f4m_1403e92b0 {
@@ -33,15 +34,7 @@ template <class T> class NiTNewInterface;
 
 
 // src: PC_PDB_2019 layouts
-class NiObjectNET : public NiObject
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
 
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiBound
 {

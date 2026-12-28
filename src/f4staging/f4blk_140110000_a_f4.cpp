@@ -15,6 +15,8 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "TESFile.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x14011a350
 namespace f4m_14011a350 {
@@ -190,10 +192,6 @@ public:
     unsigned char unk004[0x24];
 };
 
-class BGSInventoryItem {
-public:
-    static BGSInventoryItem& GetScratchItem();
-};
 
 // src: PC_PDB_2019 (class name: BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<BarterFindFunctor>)
 class BarterFindFunctor {
@@ -761,45 +759,6 @@ struct Unknown14011af30FileHeader {
     uint32_t iNextObjectID;
 };
 
-// A plugin file.  src: PC_PDB_2019 (TESFile)
-class TESFile {
-public:
-    int32_t m_lastError;
-    TESFile* pThreadSafeParent;
-    Unknown14011af30FileMap ThreadSafeFileMap;
-    void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
-    void* pFormUserDataBitArray;
-    void* pFormVersionBitArray;
-    void* pFormIDBitArray;
-    char m_Filename[260];
-    char m_Path[260];
-    char* m_pBuffer;
-    uint32_t m_uiBufferAllocSize;
-    uint32_t m_firstCellOffset;
-    uint32_t m_currCellOffset;
-    void* m_pCurrCell;
-    uint32_t m_currRefOffset;
-    Unknown14011af30Form m_currentform;
-    uint32_t m_currentchunkID;
-    uint32_t m_actualChunkSize;
-    uint32_t m_filesize;
-    uint32_t m_fileoffset;
-    uint32_t m_formoffset;
-    uint32_t m_chunkoffset;
-    Unknown14011af30Form m_saveform;
-    uint32_t m_saveformoffset;
-    uint32_t m_savechunkoffset;
-    BSSimpleList<void*> m_grouplist;
-    bool bHasGroups;
-    Unknown14011af30FileInfo m_FileInfo;
-    Unknown14011af30FileHeader fileHeaderInfo;
-    uint32_t m_Flags;
-    BSSimpleList<char*> listMasters;
-    BSSimpleList<void*> listMastersData;
-    uint32_t iMasterCount;
-};
 
 // A BSTArray of pointers on the heap allocator.
 struct Unknown14011af30PointerArray {

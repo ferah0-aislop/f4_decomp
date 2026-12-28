@@ -5,6 +5,7 @@
 #include "BaseExtraList.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "TESFile.h"
 
 // Chunk identifiers this function switches on (stored as four-character codes).
 enum {
@@ -137,15 +138,6 @@ enum {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class TESFile {
-public:
-  CHUNK_ID GetTESChunk();
-  bool NextChunk();
-  bool GetChunkData(void *apData, unsigned int auiMaxSize);
-  bool GetMaster() const;
-  char fileState[0x2b8];
-  unsigned int m_actualChunkSize;
-};
 
 
 class BSExtraData;

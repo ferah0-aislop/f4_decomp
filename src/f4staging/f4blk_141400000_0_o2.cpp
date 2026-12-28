@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141400270
 namespace f4m_141400270 {
@@ -117,7 +118,6 @@ bool EnableFunctor::FUN_141400310(VM* vm, void* unused, void* arg) {
 namespace f4m_141400590 {
 class TESObjectREFR;
 template <int N, int M> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
-template <class T, class U> class BSPointerHandle { public: U kHandle; };
 namespace BSStorageDefs
 {
 enum ErrorCode { kNone = 0, kError = 1 };

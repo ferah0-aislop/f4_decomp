@@ -7,6 +7,7 @@
 #include <float.h>
 #include <math.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411db230
 namespace f4m_1411db230 {
@@ -105,11 +106,6 @@ public:
     unsigned int iBits;
 };
 
-// src: PDB 1.10.155 (base)
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the
 // bodies as the game's own copies of the 21 / 5 instance have them

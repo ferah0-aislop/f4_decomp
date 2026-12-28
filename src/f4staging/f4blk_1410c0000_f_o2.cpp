@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410cfd20
 namespace f4m_1410cfd20 {
@@ -87,11 +88,6 @@ struct Unknown1410cfd70RefHandle {
     uint32_t uiHandle;
 };
 
-// An object and its instance data.  src: PC_PDB_2019 BGSObjectInstance
-struct BGSObjectInstance {
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 
 // The object an actor goes to pick up.  src: PC_PDB_2019 CombatAcquireObject
 class CombatAcquireObject {

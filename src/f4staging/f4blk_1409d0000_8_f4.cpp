@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
+#include "NiNode.h"
 
 // @f4 0x1409d8120
 namespace f4m_1409d8120 {
@@ -99,7 +100,6 @@ public:
 	virtual void Unk2c();
 	virtual void Unk45(bool abValue);   // +0x168
 };
-class NiNode : public NiAVObject {};
 
 namespace BGSMod { void DetachParentsAddedByNode(NiPointer<NiAVObject>& rspObject, NiNode& arNode); }
 class TaskQueueInterface

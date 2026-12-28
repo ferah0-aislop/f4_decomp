@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BGSSaveGameBuffer.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x141008050
 namespace f4m_141008050 {
@@ -645,13 +647,6 @@ struct CombatCoverEdge  // src: PDB 1.10.155
     unsigned short usCoverEdgeIndexArray[2];
 };
 
-struct BGSSaveGameBuffer  // src: PDB 1.10.155
-{
-    __int64 unknown0;
-    char* pBuffer;
-    unsigned int iBufferSize;
-    unsigned int iBufferPosition;
-};
 
 extern "C"
 {
@@ -697,7 +692,7 @@ void FUN_141008c50(CombatCoverEdge* edge, BGSSaveGameBuffer* buffer)
         unsigned int newPosition = buffer->iBufferPosition + 4;
         if (newPosition > buffer->iBufferSize)
             FUN_140d0a110(buffer, newPosition);
-        *(unsigned int*)(buffer->pBuffer + buffer->iBufferPosition) = coverKey;
+        *(unsigned int*)(buffer->m_buffer + buffer->iBufferPosition) = coverKey;
         buffer->iBufferPosition = newPosition;
         FUN_140d09eb0(buffer, edge->VertexArray, 0x18, 4, 0);
     }
@@ -709,7 +704,7 @@ void FUN_141008c50(CombatCoverEdge* edge, BGSSaveGameBuffer* buffer)
         unsigned int newPosition = buffer->iBufferPosition + 12;
         if (newPosition > buffer->iBufferSize)
             FUN_140d0a110(buffer, newPosition);
-        float* destination = (float*)(buffer->pBuffer + buffer->iBufferPosition);
+        float* destination = (float*)(buffer->m_buffer + buffer->iBufferPosition);
         destination[0] = x;
         destination[1] = y;
         destination[2] = z;
@@ -723,7 +718,7 @@ void FUN_141008c50(CombatCoverEdge* edge, BGSSaveGameBuffer* buffer)
         unsigned int newPosition = buffer->iBufferPosition + 12;
         if (newPosition > buffer->iBufferSize)
             FUN_140d0a110(buffer, newPosition);
-        float* destination = (float*)(buffer->pBuffer + buffer->iBufferPosition);
+        float* destination = (float*)(buffer->m_buffer + buffer->iBufferPosition);
         destination[0] = x;
         destination[1] = y;
         destination[2] = z;
@@ -735,7 +730,7 @@ void FUN_141008c50(CombatCoverEdge* edge, BGSSaveGameBuffer* buffer)
         unsigned int newPosition = buffer->iBufferPosition + 4;
         if (newPosition > buffer->iBufferSize)
             FUN_140d0a110(buffer, newPosition);
-        *(float*)(buffer->pBuffer + buffer->iBufferPosition) = length;
+        *(float*)(buffer->m_buffer + buffer->iBufferPosition) = length;
         buffer->iBufferPosition = newPosition;
         FUN_140d09eb0(buffer, edge->usCoverEdgeIndexArray, 4, 2, 0);
     }
@@ -746,12 +741,11 @@ void FUN_141008c50(CombatCoverEdge* edge, BGSSaveGameBuffer* buffer)
 
 // @f4 0x141008df0
 namespace f4m_141008df0 {
-class BGSLoadGameBuffer{public:void FUN_140d06e20(void*,unsigned,unsigned);};
 struct Stream{struct VT{void* f00;void* f08;void* f10;void* f18;void* f20;void(*readIndex)(Stream*,unsigned*);void(*readHandle)(Stream*,unsigned long long*);void* f38;void* f40;void* f48;void* f50;void* f58;void(*readID)(Stream*,unsigned*);};VT* vt;BGSLoadGameBuffer* buffer;void FUN_140f3fa20(BGSLoadGameBuffer*);void FUN_140f3fa40();};
 struct Map{virtual void Unknown0();virtual void Unknown1();virtual void* Lookup(unsigned);};extern Map* DAT_145a05f90;
 struct Point{float x,y,z;};class CombatCoverEdge{public:void* mesh;unsigned long long handle;unsigned index;unsigned unk14;Point VertexArray[2],Normal,EdgeVector;float fLength;unsigned uiCoverKey;unsigned short usCoverEdgeIndexArray[2];void LoadGame(BGSLoadGameBuffer*);};
 // src: PC_PDB_2019 0x141008df0
-void CombatCoverEdge::LoadGame(BGSLoadGameBuffer* b){Stream stream;stream.FUN_140f3fa20(b);unsigned id=0;stream.vt->readID(&stream,&id);if(id)mesh=DAT_145a05f90->Lookup(id);else mesh=0;stream.vt->readHandle(&stream,&handle);stream.vt->readIndex(&stream,&index);b->FUN_140d06e20(&uiCoverKey,4,4);b->FUN_140d06e20(VertexArray,24,4);b->FUN_140d06e20(&Normal,12,4);b->FUN_140d06e20(&EdgeVector,12,4);b->FUN_140d06e20(&fLength,4,4);b->FUN_140d06e20(usCoverEdgeIndexArray,4,2);stream.FUN_140f3fa40();}
+void CombatCoverEdge::LoadGame(BGSLoadGameBuffer* b){Stream stream;stream.FUN_140f3fa20(b);unsigned id=0;stream.vt->readID(&stream,&id);if(id)mesh=DAT_145a05f90->Lookup(id);else mesh=0;stream.vt->readHandle(&stream,&handle);stream.vt->readIndex(&stream,&index);b->LoadDataEndian(&uiCoverKey,4,4);b->LoadDataEndian(VertexArray,24,4);b->LoadDataEndian(&Normal,12,4);b->LoadDataEndian(&EdgeVector,12,4);b->LoadDataEndian(&fLength,4,4);b->LoadDataEndian(usCoverEdgeIndexArray,4,2);stream.FUN_140f3fa40();}
 }   // namespace f4m_141008df0
 
 // @f4 0x141008f40

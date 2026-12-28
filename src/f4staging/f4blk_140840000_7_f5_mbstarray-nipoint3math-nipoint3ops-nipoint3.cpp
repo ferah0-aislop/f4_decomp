@@ -15,6 +15,7 @@
 #include "AITimeStamp.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140847270
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -42,10 +43,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 
 
@@ -618,10 +615,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 
 

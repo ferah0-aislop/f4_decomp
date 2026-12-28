@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140400050
 namespace f4m_140400050 {
@@ -274,57 +275,6 @@ struct LockHolder
     BSReadWriteLock* pLock;
 };
 
-class ActorValueInfo
-{
-public:
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint32_t unk168;
-    uint32_t uFlags;
-};
 
 struct Modifiers
 {

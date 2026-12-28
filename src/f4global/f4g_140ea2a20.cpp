@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "NiPoint3.h"
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -24,6 +25,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "ExtraDataList.h"
+#include "BGSObjectInstance.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -47,7 +49,6 @@ class BGSScene;
 class BGSKeyword;
 class BGSScene;
 class BGSLocation;
-class BGSObjectInstance;
 class BGSOutfit;
 struct BGSBehaviorRootData;
 class BSFixedString;
@@ -552,15 +553,6 @@ public:
     uint8_t unknown2d0[0x30];
 };
 
-// src: PDB 1.10.155 (class, members, the constructor and its parameters; the size, 0x10)
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
-
-    TESForm* pObject; // 0x0
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData; // 0x8
-};
 
 // src: PDB 1.10.155 (class template, member, the destructor, begin, end, operator[] and Clear)
 template <class T>

@@ -19,6 +19,9 @@
 #include "TESObject.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
+#include "TESTexture.h"
 
 // @f4 0x14015c940
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -228,11 +231,6 @@ public:
     float fColorRemappingIndex;
 };
 
-class TESTexture : public BaseFormComponent
-{
-public:
-    BSFixedString TextureName;
-};
 
 class TESIcon : public TESTexture
 {
@@ -290,20 +288,7 @@ public:
     virtual ~IKeywordFormBase();
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywords;
-    uint32_t uiNumKeywords;
-};
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint32_t uiFileOffset;
-    uint32_t uiChunkOffset;
-    BGSLocalizedStringDL DescriptionText;
-};
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent
 {

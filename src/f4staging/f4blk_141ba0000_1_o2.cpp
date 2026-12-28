@@ -16,6 +16,9 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x141ba13a0
 namespace f4m_141ba13a0 {
@@ -194,31 +197,7 @@ unsigned char FUN_141ba1510(unsigned __int64 auiArg0, Arg1* apArg1)
 
 // @f4 0x141ba1590
 namespace f4m_141ba1590 {
-class NiNode;
 
-// Stand-in for NiAVObject (PC_PDB_2019 size 0x120): the scene graph object, NiObjectNET's name and the transforms.
-class NiAVObject : public NiRefObject
-{
-public:
-    void DetachFromScenegraph();   // 0x141ba4720
-
-    BSFixedString m_kName;                 // 0x10
-    void* m_spControllers;                 // 0x18
-    void* m_ppkExtra;                      // 0x20
-    NiNode* m_pkParent;                    // 0x28
-    NiTransform m_kLocal;                  // 0x30
-    NiTransform m_kWorld;                  // 0x70
-    NiPoint4 m_kWorldBound;                // 0xb0
-    NiTransform m_kPreviousWorld;          // 0xc0
-    void* m_spCollisionObject;             // 0x100
-    uint64_t m_uFlags;                     // 0x108
-    void* m_pUserData;                     // 0x110
-    float m_fFadeAmount;                   // 0x118
-    uint8_t m_eMultType;                   // 0x11c
-    uint8_t m_ucMeshLODFadingLevel;        // 0x11d
-    uint8_t m_ucCurrentMeshLODLevel;       // 0x11e
-    uint8_t m_ucPreviousMeshLODLevel;      // 0x11f
-};
 
 // Stand-in for NiNode's child array (NiTObjectArray<NiPointer<NiAVObject>>, 0x18 bytes with its own vftable).
 class NiAVObjectChildArray
@@ -232,14 +211,6 @@ public:
     uint16_t m_usGrowBy;                   // +0x16
 };
 
-// Stand-in for NiNode (PC_PDB_2019 size 0x140).
-class NiNode : public NiAVObject
-{
-public:
-    NiAVObjectChildArray m_kChildren;      // 0x120
-    uint32_t DirtyState;                   // 0x138
-    float fMeshLODFadeAmount;              // 0x13c
-};
 
 namespace BSCRC32
 {
@@ -699,7 +670,6 @@ namespace f4m_141ba1e40 {
 
 // Forward declarations
 
-class NiObjectNET;
 class NiAVObject;
 class NiNode;
 class FlattenedBone;
@@ -707,13 +677,7 @@ class FlattenedBone;
 
 
 // NiObject: empty extension of NiRefObject
-// NiObjectNET: adds name and controllers
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    void* m_spControllers; // NiPointer<NiTimeController>
-    void* pExtra;          // NiExtraDataContainer*
-};
+
 
 // NiAVObject: adds transforms and bounds
 class NiAVObject : public NiObjectNET {

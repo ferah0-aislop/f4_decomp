@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14084e000
 namespace f4m_14084e000 {
@@ -268,10 +269,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>

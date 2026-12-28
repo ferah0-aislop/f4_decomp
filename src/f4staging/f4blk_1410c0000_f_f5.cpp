@@ -14,6 +14,9 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410cf900
 namespace f4m_1410cf900 {
@@ -74,14 +77,6 @@ class Actor : public TESObjectREFR {
 };
 extern "C" void FUN_140e3a490(AIProcess *, float);
 
-template <class H> class BSPointerHandleManager {
-  public:
-    struct Entry {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
   public:
@@ -189,11 +184,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class M> class BSTSmartPointer {
   public:
     T *ptr;
-};
-class BGSObjectInstance {
-  public:
-    TESForm *pObject;
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 class CombatAcquireObject {
   public:

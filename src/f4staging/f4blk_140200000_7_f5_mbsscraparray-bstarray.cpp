@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "BSPointerHandle.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x140207eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -26,7 +28,6 @@ class hknpBSWorld;
 class TESObjectREFR;
 class HandleManager;
 template <int I, int J> class BSUntypedPointerHandle;
-template <class T, class Handle> class BSPointerHandle;
 
 class BSReadWriteLock {
 public:
@@ -249,16 +250,8 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefrHandle;
 
-template <class Handle> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {

@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140282210
 namespace f4m_140282210 {
@@ -102,11 +103,6 @@ public:
 	unsigned int bits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-	Handle handle;
-};
 
 class HandleManager;
 

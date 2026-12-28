@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include <string.h>
+#include "TESFile.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1401f8020
 namespace f4m_1401f8020 {
@@ -342,12 +344,6 @@ public:
     BSTArrayBase base;     // 0x10
 };
 
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apData, unsigned int auiSize);
-};
 
 namespace PowerUtils
 {
@@ -645,9 +641,6 @@ namespace f4m_1401f8a70 {
 // The form's type as the engine's enum.
 inline ENUM_FORM_ID GetFormTypeOf(const TESForm* apForm) { return static_cast<ENUM_FORM_ID>(apForm->cFormType); }
 
-class BGSKeyword : public TESForm
-{
-};
 
 class BGSConstructibleObject : public TESForm
 {

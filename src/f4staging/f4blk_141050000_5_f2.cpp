@@ -11,6 +11,9 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 // @f4 0x141055760
 namespace f4m_141055760 {
@@ -171,7 +174,6 @@ bool CombatMagicCasterWard::FUN_141055760(CombatController* controller)
 namespace f4m_1410559c0 {
 class Actor;
 
-class HandleManager;
 
 
 template <int I, int J> class BSUntypedPointerHandle {
@@ -182,20 +184,10 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
-template <class Handle> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];

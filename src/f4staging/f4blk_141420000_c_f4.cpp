@@ -4,17 +4,12 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x14142cfa0
 namespace f4m_14142cfa0 {
 class HandleManager;
 
-class ActorValueInfo {
-public:
-    char formAndValueData[0x16c];
-    unsigned int uFlags;    // 0x16c
-    int eAVType;            // 0x170
-};
 
 template <class T> class NiPointer {
 public:

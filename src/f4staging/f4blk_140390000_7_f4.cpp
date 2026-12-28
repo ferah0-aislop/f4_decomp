@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSSimpleList.h"
 #include <new>
+#include "NiObjectNET.h"
 
 // @f4 0x1403979a0
 namespace f4m_1403979a0 {
@@ -43,12 +44,6 @@ private:
     T* ptr;
 };
 
-class NiObjectNET : public NiObject
-{
-    const char* name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extra;
-};
 
 class NiAVObject : public NiObjectNET
 {

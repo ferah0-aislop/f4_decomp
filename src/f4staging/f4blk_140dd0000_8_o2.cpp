@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140dd80a0
 namespace f4m_140dd80a0 {
@@ -814,13 +815,6 @@ public:
     uint32_t bits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() throw() { this->bits = 0; }
-    
-};
 
 class ExtraDataList
 {

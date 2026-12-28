@@ -15,6 +15,8 @@
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSObjectInstance.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -65,7 +67,6 @@ class TESPackage;
 class ActorKnowledge;
 class BGSAttackData;
 class BGSLoadFormBuffer;
-class BGSObjectInstance;
 class BGSEquipSlot;
 class BGSSoundOutput;
 class BSAnimationGraphManager;
@@ -292,12 +293,6 @@ struct IDLE_REPLAY_DELAY
     float fDelay;
 };
 
-// src: PDB 1.10.155 (class, the size, 0x10)
-class BGSObjectInstance
-{
-public:
-    unsigned char unknown000[0x10];
-};
 
 class EquippedItemData : public NiRefObject
 {
@@ -363,12 +358,6 @@ public:
     unsigned char cVersion;
 };
 
-// src: PDB 1.10.155 (class, the bases; the size, 0x50)
-class BGSLoadGameBuffer
-{
-public:
-    unsigned char unknown000[0x28];
-};
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {

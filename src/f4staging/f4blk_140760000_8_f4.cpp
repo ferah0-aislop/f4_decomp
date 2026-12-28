@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140768510
 namespace f4m_140768510 {
@@ -27,9 +28,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H
-{
-};
 
 class HandleManager;
 

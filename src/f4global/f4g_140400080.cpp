@@ -17,6 +17,9 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
+#include "BGSKeyword.h"
+#include "BGSInventoryItem.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -56,19 +59,9 @@ enum {
     FORM_TYPE_FORM_LIST = 0x5e
 };
 
-class BGSKeyword : public TESForm {};
 class BGSComponent : public TESForm {};
 class BGSListForm : public TESForm {};
 
-// BSPointerHandle.h layout (Q5 debt: the shared header has no constructors; the game returns handles through a hidden
-// pointer, so the class has user-defined ones)
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 
 template<class T0, template<class> class T1> class BSTSmartPointer
 {
@@ -103,18 +96,6 @@ public:
     BSReadWriteLock* pLock;   // 0x0
 };
 
-// shared/misc/bgsinventoryitem.h (PDB size 0x10)
-class BGSInventoryItem
-{
-public:
-    class Stack;
-
-    static BGSInventoryItem& GetScratchItem();
-    unsigned int SumStackCounts() const;
-
-    TESBoundObject* pObject;   // 0x0
-    BSTSmartPointer<Stack, ::BSTSmartPointerIntrusiveRefCount> spStackData;   // 0x8
-};
 
 template <class T>
 class BSTArrayIterator

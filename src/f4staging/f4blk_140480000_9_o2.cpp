@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TESFile.h"
 
 // @f4 0x140489cd0
 namespace f4m_140489cd0 {
@@ -262,36 +263,6 @@ void FUN_140489e30(Object_140489e30* object)
 
 // @f4 0x140489ef0
 namespace f4m_140489ef0 {
-class TESFile
-{
-public:
-    int32_t lastError;
-    TESFile* parent;
-    unsigned char threadFileMap[0x30];
-    void* pageCache;
-    void* lockedFile;
-    void* file;
-    void* formUserDataBits;
-    void* formVersionBits;
-    void* formIDBits;
-    char filename[260];
-    char directory[260];
-    char* buffer;
-    uint32_t bufferCapacity;
-    uint32_t firstCellOffset;
-    uint32_t currentCellOffset;
-    void* currentCell;
-    uint32_t currentReferenceOffset;
-    uint32_t formType;
-    uint32_t formSize;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t versionControlRevision;
-    uint32_t chunkType;
-    uint32_t chunkSize;
-};
 
 struct ScratchChunk
 {
@@ -466,9 +437,9 @@ bool Water::FUN_140489ef0(TESFile* file)
             AllocationContext context;
             context.Enter(98);
             ScratchChunk text;
-            FUN_141b0ecc0(&text, file->chunkSize, 8);
+            FUN_141b0ecc0(&text, file->m_actualChunkSize, 8);
             char* name = static_cast<char*>(text.data);
-            FUN_1401317f0(file, name, file->chunkSize);
+            FUN_1401317f0(file, name, file->m_actualChunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
             FUN_141b0ed40(&text);
             context.Leave();
@@ -494,7 +465,7 @@ bool Water::FUN_140489ef0(TESFile* file)
             break;
         case kDATA:
         case kDNAM:
-            if (file->chunkSize > 2)
+            if (file->m_actualChunkSize > 2)
                 FUN_14048b500(file, &visuals);
             break;
         case kNNAM:

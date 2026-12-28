@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSimpleList.h"
+#include "TESFile.h"
 
 // @f4 0x140b642d0
 namespace f4m_140b642d0 {
@@ -367,13 +368,6 @@ namespace f4m_140b64c80 {
 // unsigned int ModManagerPluginUtility::GetNumberOfModsInDataFolder() (Game/Interface/Menus/MainMenu_ModManager.cpp):
 // counts the loaded files that are neither DLC masters nor Creation Club files, minus the game master.
 
-// src: PC_PDB_2019 (TESFile, reduced)
-class TESFile
-{
-public:
-    char unk00[0x70];
-    char cFileName[260];   // 70
-};
 
 // src: PC_PDB_2019 (TESDataHandler, reduced)
 class TESDataHandler
@@ -405,7 +399,7 @@ unsigned int ModManagerPluginUtility::GetNumberOfModsInDataFolder()
     for (BSSimpleList<TESFile*>* node = &DAT_1458cf080->listFiles; node; node = node->m_pkNext) {
         if (!node->m_pkNext && !node->m_item)
             break;
-        if (!BSGameDataSystemUtility::IsDLCMasterOrCCFile(node->m_item->cFileName))
+        if (!BSGameDataSystemUtility::IsDLCMasterOrCCFile(node->m_item->m_Filename))
             ++count;
     }
     if (count)
@@ -426,14 +420,6 @@ public:
     const char* pString;
 };
 
-// src: PC_PDB_2019 (layout: listMasters at +0x338)
-class TESFile {
-public:
-    bool HasAllMasters() const;
-
-    char unk000[0x338];
-    BSSimpleList<char*> listMasters;
-};
 
 // The names of the plugins already installed (a BSTArray<BSFixedString>: data, then the count at +0x10).
 extern BSFixedString* DAT_145a67b98;

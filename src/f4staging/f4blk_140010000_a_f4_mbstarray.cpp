@@ -9,6 +9,7 @@
 #include <float.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x14001a930
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -293,12 +294,6 @@ public:
 // TESForm::GetFormByNumericID (not in the shared TESForm)
 TESForm* FUN_140152c90(unsigned int auiFormID);
 
-class BGSLoadGameBuffer {
-public:
-    unsigned int LoadVariableSizedValue();
-    bool LoadFormID(unsigned int& arFormID);
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiEndianSize);
-};
 
 class AITimeStamp {
 public:

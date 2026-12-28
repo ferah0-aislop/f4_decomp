@@ -10,11 +10,11 @@
 #include <windows.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14011e020
 namespace f4m_14011e020 {
 
-class TESWorldSpace : public TESForm {};
 
 class NiPath
 {

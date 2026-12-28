@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e9c730
 namespace f4m_140e9c730 {
@@ -19,7 +20,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class H> class BSPointerHandle : public H {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;

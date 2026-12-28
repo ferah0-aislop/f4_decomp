@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x141165e70
 namespace f4m_141165e70 {
@@ -312,12 +313,6 @@ public:
 };
 
 class TBO_InstanceData;
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;              // name inferred
-    TBO_InstanceData* pInstanceData;  // name inferred
-};
 
 
 class CombatMeleeAimController;

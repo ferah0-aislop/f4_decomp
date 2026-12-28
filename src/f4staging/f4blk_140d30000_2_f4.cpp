@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "NiAVObject.h"
 
 // @f4 0x140d32060
 namespace f4m_140d32060 {
@@ -309,7 +310,6 @@ public:
         return *this;
     }
 };
-class NiAVObject : public NiRefObject {};
 
 typedef QueueWithOverflow<NiPointer<NiAVObject>, 64> TargetQueue;
 

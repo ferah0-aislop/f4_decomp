@@ -13,6 +13,8 @@
 #include "TESObject.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeyword.h"
+#include "TESDescription.h"
 
 // @f4 0x1402f2030
 namespace f4m_1402f2030 {
@@ -31,10 +33,6 @@ struct BaseFormComponent
 
 
 
-struct TESDescription : BaseFormComponent
-{
-    char pad08[0x10];
-};
 
 struct TESModel : BaseFormComponent
 {
@@ -148,10 +146,6 @@ struct BaseFormComponent
 
 
 
-struct TESDescription : BaseFormComponent
-{
-    char pad08[0x10];
-};
 
 struct TESModel : BaseFormComponent
 {
@@ -832,7 +826,6 @@ void BGSMod::Attachment::Mod::FUN_1402f2890()
 
 // @f4 0x1402f2980
 namespace f4m_1402f2980 {
-class BGSKeyword;
 class TBO_InstanceData;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -879,8 +872,6 @@ public:
     unsigned int uiNumKeywords;
 };
 
-class BGSKeyword : public TESForm {
-};
 
 struct BSString {
     const char* pData;
@@ -920,12 +911,6 @@ public:
 };
 
 
-class TESDescription : public BaseFormComponent {
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    void* pText;
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent {
 public:
@@ -1064,12 +1049,6 @@ struct INSTANCE_FILTER
 // src: reasoned, form components and sizes from the Mod layout.
 
 
-class TESDescription : public BaseFormComponent
-{
-    TESFile* pDescriptionFile;
-    unsigned int uiDescriptionOffset;
-    unsigned int uiDescriptionText;
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {
@@ -1430,14 +1409,6 @@ public:
 };
 
 
-class TESDescription
-{
-public:
-    virtual ~TESDescription();
-    void* pDescriptionData;
-    unsigned int uiDescriptionLength;
-    unsigned int uiDescriptionFlags;
-};
 
 class BGSModelMaterialSwap : public TESModel
 {

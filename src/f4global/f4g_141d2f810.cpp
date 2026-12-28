@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -85,14 +86,6 @@ public:
     float m_fScale;         // 3c
 };
 
-// src: PDB 1.10.155 (base; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    virtual ~NiObjectNET();
-
-    uint8_t unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base, the destructor, virtual slots 40 to 46 with their parameters, m_pkParent, m_kWorld; the
 // size, 0x120)

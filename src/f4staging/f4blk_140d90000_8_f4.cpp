@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140d982c0
 namespace f4m_140d982c0 {
@@ -144,16 +145,6 @@ void Actor_140d982c0::FUN_140d982c0(float newPitch)
 namespace f4m_140d989c0 {
 #define VSLOT(n) virtual void VirtualSlot##n();
 
-class NiAVObject
-{
-public:
-    VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5) VSLOT(6) VSLOT(7) VSLOT(8) VSLOT(9)
-    VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13) VSLOT(14) VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
-    VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
-    VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
-    VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44)
-    virtual void SetAppCulled(bool abAppCulled);   // +0x168 (stand-in name)
-};
 
 enum COL_LAYER
 {

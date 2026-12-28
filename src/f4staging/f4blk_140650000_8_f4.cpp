@@ -8,6 +8,9 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "NiNode.h"
 
 // @f4 0x140658400
 namespace f4m_140658400 {
@@ -112,9 +115,7 @@ public:
 };
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
+
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -127,9 +128,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
@@ -230,9 +228,6 @@ BGSLightingTemplate* Sky::GetPreviousRoomLightingTemplate() const
 
 // @f4 0x140658ef0
 namespace f4m_140658ef0 {
-class NiNode : public NiRefObject
-{
-};
 
 template <class T>
 class NiPointer

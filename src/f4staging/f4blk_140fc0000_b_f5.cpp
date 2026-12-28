@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include "BGSInventoryItem.h"
 
 // @f4 0x140fcb850
 namespace f4m_140fcb850 {
@@ -70,11 +71,6 @@ enum ITEM_REMOVE_REASON
 class BGSExplosion;
 class TESBoundObject;
 
-class BGSInventoryItem
-{
-public:
-    class Stack;
-};
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted

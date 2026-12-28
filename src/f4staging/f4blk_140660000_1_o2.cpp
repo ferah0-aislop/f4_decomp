@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140661300
 namespace f4m_140661300 {
@@ -924,11 +925,6 @@ class Actor;
 class TESForm;
 class TBO_InstanceData;
 
-class BGSObjectInstance {
-public:
-    TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
 class TESObjectWEAP;
 
@@ -973,11 +969,11 @@ public:
     };
 
     static float GetMinRange(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) {
-        const InstanceData* pData = reinterpret_cast<const InstanceData*>(arWeapon.pInstanceData);
+        const InstanceData* pData = reinterpret_cast<const InstanceData*>(arWeapon.spInstanceData);
         return pData ? pData->fMinRange : arWeapon.GetObject()->weaponData.fMinRange;
     }
     static float GetMaxRange(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) {
-        const InstanceData* pData = reinterpret_cast<const InstanceData*>(arWeapon.pInstanceData);
+        const InstanceData* pData = reinterpret_cast<const InstanceData*>(arWeapon.spInstanceData);
         return pData ? pData->fMaxRange : arWeapon.GetObject()->weaponData.fMaxRange;
     }
 

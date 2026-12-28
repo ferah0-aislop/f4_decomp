@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140ceb4a0
 namespace f4m_140ceb4a0 {
@@ -374,7 +375,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 

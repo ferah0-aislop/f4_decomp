@@ -29,6 +29,7 @@
 #include "hkcdRay.h"
 #include "havok_base.h"
 #include "BGSEquipIndex.h"
+#include "NiNode.h"
 
 // @f4 0x140efb120
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -58,7 +59,6 @@ namespace f4m_140efb120 {
 // CalculateMagnetism (0x140f014f0). The handle lookup follows 0x14000ab60.
 class HandleManager;
 class TESObjectCELL;
-class NiNode;
 class AIProcess;
 class ActorKnowledge;
 class CFilter;
@@ -613,12 +613,6 @@ inline float NiASin(float fValue)
 }
 
 
-class NiNode : public NiRefObject
-{
-public:
-    unsigned char pad010[0x60];
-    NiTransform world;
-};
 
 class TESCamera
 {
@@ -650,12 +644,12 @@ inline PlayerMagnetismUtil::ActorTargetFinder::ActorTargetFinder()
     DAT_1458ceb28->GetCameraRoot(root);
     if (root)
     {
-        AimingPos = root->world.m_Translate;
-        const NiPoint4& forward = root->world.m_Rotate.m_pEntry[1];
+        AimingPos = root->m_kWorld.m_Translate;
+        const NiPoint4& forward = root->m_kWorld.m_Rotate.m_pEntry[1];
         AimingDir = NiPoint3(forward.v.x, forward.v.y, forward.v.z);
         AimingDirPerpXY = NiPoint3(-AimingDir.y, AimingDir.x, 0.0f);
         AimingDirPerpXY.Unitize();
-        const NiPoint4& up = root->world.m_Rotate.m_pEntry[2];
+        const NiPoint4& up = root->m_kWorld.m_Rotate.m_pEntry[2];
         AimingDirUp = NiPoint3(up.v.x, up.v.y, up.v.z);
         fAimingPosProjUp = AimingPos.Dot(AimingDirUp);
         pPlayer->GetAutoAimActor(spAutoAimActor);
@@ -838,7 +832,7 @@ inline bool PlayerMagnetismUtil::ActorTargetFinder::operator()(const BSPointerHa
             return true;
         {
             NiPointer<NiNode> node = actor->process ? actor->process->FUN_140e78520() : 0;
-            AlignedPoint end(node ? node->world.m_Translate : actor->GetPoint(3));
+            AlignedPoint end(node ? node->m_kWorld.m_Translate : actor->GetPoint(3));
             Object_141dbedf0 ray = {};
             ray.material = 0xffff;
             ray.ray.m_origin.set(AimingPos.x * DAT_145ac8d90, AimingPos.y * DAT_145ac8d90, AimingPos.z * DAT_145ac8d90, 0.0f);

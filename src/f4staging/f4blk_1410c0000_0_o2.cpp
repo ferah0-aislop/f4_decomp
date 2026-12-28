@@ -7,6 +7,7 @@
 #include <atomic>
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "BGSSaveLoadFormHeader.h"
 
 // @f4 0x1410c0000
 namespace f4m_1410c0000 {
@@ -461,12 +462,6 @@ public:
 
 // src: PDB 1.10.155
 #pragma pack(push, 1)
-struct BGSSaveLoadFormHeader
-{
-    uint8_t cFormID[3];      // 00
-    uint32_t uiChangeFlags;  // 03
-    uint8_t pad07[9];        // 07
-};
 #pragma pack(pop)
 
 // src: PC_PDB_2019 0x1410c03c0

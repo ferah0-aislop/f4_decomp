@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
+#include "TESDescription.h"
 
 // @f4 0x140dfb070
 namespace f4m_140dfb070 {
@@ -535,11 +536,6 @@ public:
 // src: RTTI (base classes) and reasoned member layout
 
 
-class TESDescription : public BaseFormComponent
-{
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 class ActorValueInfo : public TESForm, public TESFullName, public TESDescription
 {

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1402c0060
 namespace f4m_1402c0060 {
@@ -786,9 +787,6 @@ public:
     TESQuest* m_ownerQuest;     // 40
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 class BGSSoundOutput : public TESForm
 {

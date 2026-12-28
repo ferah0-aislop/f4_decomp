@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140aa1050
 namespace f4m_140aa1050 {
@@ -434,11 +435,6 @@ struct BSTTuple
     T2 second;
 };
 
-class BGSInventoryItem
-{
-public:
-    class Stack;
-};
 
 template void BSTArray<BSTTuple<const BGSInventoryItem::Stack*, BSTSmallArray<unsigned short, 4> >, BSScrapArrayAllocator>::Clear(
     bool abFreeMemory);
@@ -1051,10 +1047,6 @@ public:
     }
 };
 
-class BGSInventoryItem {
-public:
-    class Stack;
-};
 
 template <class T, unsigned N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<N * sizeof(T)> > {};

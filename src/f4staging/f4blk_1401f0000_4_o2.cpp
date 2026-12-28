@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include "BSHandleRefObject.h"
+#include "TESDescription.h"
 
 // @f4 0x1401f4010
 namespace f4m_1401f4010 {
@@ -958,11 +959,6 @@ protected:
     virtual ~BGSPickupPutdownSounds();
     BGSSoundDescriptorForm* pickupSound;
     BGSSoundDescriptorForm* putdownSound;
-};
-class TESDescription {
-protected:
-    virtual ~TESDescription();
-    unsigned char descriptionData[0x10];
 };
 class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription {
 public:

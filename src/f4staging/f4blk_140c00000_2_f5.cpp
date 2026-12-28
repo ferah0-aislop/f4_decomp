@@ -8,13 +8,10 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include "BSHandleRefObject.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140c02dc0
 namespace f4m_140c02dc0 {
-class TESWorldSpace {
-public:
-    TESWorldSpace* GetParentWorldSimple() const;
-};
 class ActorValueInfo;
 class BGSKeyword;
 class TESObjectCELL;

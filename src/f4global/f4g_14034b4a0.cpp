@@ -6,28 +6,13 @@
 #include "TESForm.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "FORM.h"
+#include "TESFile.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
+#include "TESTexture.h"
 
-struct FORM {
-  unsigned int form;
-  unsigned int length;
-  unsigned int flags;
-  unsigned int iFormID;
-  unsigned int iVersionControl;
-  unsigned short sFormVersion;
-  unsigned short sVCVersion;
-};
 
-class TESFile {
-public:
-  char fileState[0x29c];
-  FORM m_currentform;
-  CHUNK_ID m_currentchunkID;
-  unsigned int m_actualChunkSize;
-  ENUM_FORM_ID GetTESForm();
-  CHUNK_ID GetTESChunk();
-  bool GetChunkData(void *apData, unsigned int auiMaxSize);
-  bool NextChunk();
-};
 
 extern void *AllocateDefaultAlignedBytes(unsigned __int64 aSize);
 extern __declspec(thread) unsigned DAT_146a8c9c0;
@@ -109,11 +94,6 @@ public:
   static void LoadModelMaterialSwapChunk(BGSModelMaterialSwap *apModel,
                                          TESFile *apFile);
 };
-class TESTexture : public BaseFormComponent {
-public:
-  BSFixedString TextureName;
-  static void LoadTextureChunk(TESTexture *apTexture, TESFile *apFile);
-};
 class TESIcon : public TESTexture {};
 class TESEnchantableForm : public BaseFormComponent {
 public:
@@ -148,19 +128,6 @@ class BGSBlockBashData : public BaseFormComponent {
 public:
   BGSImpactDataSet *pBlockBashImpactDataSet;
   BGSMaterialType *pAltBlockMaterialType;
-};
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-  BGSKeyword **pKeywordsA;
-  unsigned int uiNumKeywords;
-  void Load(TESFile *apFile);
-};
-class TESDescription : public BaseFormComponent {
-public:
-  unsigned int uiFileOffset;
-  unsigned int uiChunkOffset;
-  unsigned int DescriptionText; // a deferred-load localized string id
-  static void LoadDescriptionData(TESDescription *apDesc, TESFile *apFile);
 };
 class BGSInstanceNamingRulesForm : public BaseFormComponent {
 public:

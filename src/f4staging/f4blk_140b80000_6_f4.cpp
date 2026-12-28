@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSKeyword.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140b86000
 namespace f4m_140b86000 {
@@ -198,11 +200,6 @@ using Scaleform::GFx::Movie;
 
 
 
-class TESWorldSpace : public TESForm
-{
-public:
-    TESWorldSpace* GetParentWorldSimple() const;
-};
 
 class TESObjectREFR : public TESForm
 {
@@ -212,9 +209,6 @@ public:
     BSHandleRefObject handleRefObject;   // 0x20
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 template <class T1, class T2>
 struct BSTTuple

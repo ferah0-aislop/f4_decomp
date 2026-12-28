@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x140e91010
 namespace f4m_140e91010 {
@@ -899,13 +900,6 @@ struct CachedValueData {
   bool bDirty;
 };
 
-// BGSSaveFormBuffer  // src: PDB 1.10.155
-struct BGSSaveFormBuffer {
-  void* vftable;
-  char* pBuffer;
-  unsigned int iBufferSize;
-  unsigned int iBufferPosition;
-};
 
 // BGSSaveGameBuffer::ExpandBuffer  // src: PDB 1.10.155
 void FUN_140d0a110(BGSSaveFormBuffer* apBuffer, unsigned int auiRequiredSize);
@@ -916,13 +910,13 @@ void FUN_140e91cb0(CachedValueData* apThis, BGSSaveFormBuffer* apSaveGameBuffer)
   unsigned int newPosition = apSaveGameBuffer->iBufferPosition + 4;
   if (newPosition > apSaveGameBuffer->iBufferSize)
     FUN_140d0a110(apSaveGameBuffer, newPosition);
-  *(float*)(apSaveGameBuffer->pBuffer + apSaveGameBuffer->iBufferPosition) = fValue;
+  *(float*)(apSaveGameBuffer->m_buffer + apSaveGameBuffer->iBufferPosition) = fValue;
   apSaveGameBuffer->iBufferPosition = newPosition;
   bool bDirty = apThis->bDirty;
   unsigned int finalPosition = newPosition + 1;
   if (finalPosition > apSaveGameBuffer->iBufferSize)
     FUN_140d0a110(apSaveGameBuffer, finalPosition);
-  apSaveGameBuffer->pBuffer[apSaveGameBuffer->iBufferPosition] = (char)bDirty;
+  apSaveGameBuffer->m_buffer[apSaveGameBuffer->iBufferPosition] = (char)bDirty;
   apSaveGameBuffer->iBufferPosition = finalPosition;
 }
 }   // namespace f4m_140e91cb0

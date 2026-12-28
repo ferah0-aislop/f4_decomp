@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "BSPointerHandleManager.h"
 
 class ActorValueInfo;
 class BGSProjectile;
@@ -76,13 +77,6 @@ template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BST
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
-template <class H> class BSPointerHandleManager {
-  public:
-    struct Entry {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 

@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14020e120
 namespace f4m_14020e120 {
@@ -574,12 +575,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    BSPointerHandle();
-    Handle handle;
-};
 
 class TESObjectREFR {
 public:
@@ -611,7 +606,7 @@ extern uint32_t DAT_1458e07c0;
 
 static inline bool EqualHandle(RefHandle handle, uint32_t itemHandle)
 {
-    return itemHandle == (&handle.handle.handle)[0];
+    return itemHandle == (&handle.handle)[0];
 }
 
 static inline uint32_t FindStackedItem(const RefHandle& arHandle)

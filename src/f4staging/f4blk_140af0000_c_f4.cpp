@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140af0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -9,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140afc450
 namespace f4m_140afc450 {
@@ -381,15 +383,6 @@ public:
 };
 
 
-// An object with its instance data.  src: PC_PDB_2019 (class name)
-class BGSObjectInstance {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSObjectInstance(TESForm* object, TBO_InstanceData* instanceData);
-
-    TESForm* object;
-    BSTSmartPointer<TBO_InstanceData> instanceData;
-};
 
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)

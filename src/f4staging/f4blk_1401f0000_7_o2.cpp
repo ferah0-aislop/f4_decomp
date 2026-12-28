@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
+#include "BGSSaveLoadFormHeader.h"
 
 // @f4 0x1401f77d0
 namespace f4m_1401f77d0 {
@@ -496,10 +497,6 @@ public:
     unsigned int iBufferPosition;
 };
 
-struct BGSSaveLoadFormHeader
-{
-    uint8_t unknown000[0x9];
-};
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {

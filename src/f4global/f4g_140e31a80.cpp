@@ -1,8 +1,8 @@
 #include "Actor.h"
 #include "BSScrapArray.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 class Actor;
-class BGSInventoryItem;
 class BSReadWriteLock;
 class TESContainer;
 class TESForm;
@@ -24,11 +24,6 @@ struct ReferenceQueries {
   static const ReferenceQueries &of(const TESObjectREFR *ref) {
     return **reinterpret_cast<const ReferenceQueries *const *>(ref);
   }
-};
-class BGSInventoryItem {
-public:
-  TESBoundObject *pObject;
-  void *pStackDataHead;
 };
 struct InventoryItems : BSTArrayHeapAllocator, BSTArrayBase {
   struct Iterator {

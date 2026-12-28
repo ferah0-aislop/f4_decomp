@@ -2,6 +2,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "FORM.h"
+#include "TESFile.h"
 
 class ScrapHeap
 {
@@ -28,31 +30,9 @@ namespace BSCoreMessage
     void Command(const char* apText, uint64_t, uint64_t, uint64_t);
 }
 
-class TESFile;
 class TESForm;
 
-struct FORM
-{
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t sTimeStamp;
-    uint16_t sVCID;
-    uint16_t sVersion;
-    uint16_t sUnknown;
-};
 
-class TESFile
-{
-public:
-    bool GetChunkData(void* apData, uint32_t auiMaxSize);
-
-    char pad0[0x29c];
-    FORM m_currentform;         // 29c
-    uint32_t m_currentchunkID;  // 2b4
-    uint32_t m_actualChunkSize; // 2b8
-};
 
 class BSIntrusiveRefCounted
 {
@@ -331,7 +311,7 @@ public:
 void TESForm::LoadVMData(TESFile* apFile) const
 {
     MemoryContextScope context(0x16);
-    if (apFile->m_currentform.sVersion >= 0x12)
+    if (apFile->m_currentform.sFormVersion >= 0x12)
     {
         BSTSmartPointerVM pvm(DAT_1458d3308->spVM);
         BSScript::ObjectBindPolicy& rbindPolicy = pvm->GetObjectBindPolicy();

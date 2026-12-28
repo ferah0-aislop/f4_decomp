@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include <math.h>
 #include <float.h>
+#include "NiAVObject.h"
 
 // @f4 0x140d7d980
 namespace f4m_140d7d980 {
@@ -110,10 +111,6 @@ extern float DAT_145b5b6d0;
 extern ReplayDelayArray* FUN_140e352b0(AIProcess* self);
 extern float FUN_140e43ef0(const AIProcess* self);
 
-struct NiAVObject {
-    char objectData[0x28];
-    void* pParent;
-};
 
 class TESObjectREFR {
 public:
@@ -139,7 +136,7 @@ public:
 // src: PC_PDB_2019 0x140d7dba0
 void Actor::UpdateAnimation(float afDelta)
 {
-    if (Get3D() && Get3D()->pParent && currentProcess) {
+    if (Get3D() && Get3D()->m_pkParent && currentProcess) {
         TESObjectREFR::UpdateAnimation(afDelta);
         if (currentProcess) {
             ReplayDelayArray* pDelays = FUN_140e352b0(currentProcess);

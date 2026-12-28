@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140c865a0
 namespace f4m_140c865a0 {
@@ -9,16 +10,11 @@ typedef uint64_t vfunc_t(...);
 
 class ActiveEffect;
 class BGSLoadFormBuffer;
-class BGSLoadGameBuffer;
 class MemoryManager;
 void FUN_140c865a0(uint8_t *self,uint8_t *a1);
 class ActiveEffect {
 public:
     virtual void LoadGame(BGSLoadFormBuffer *);
-};
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void *, unsigned int, unsigned int);
 };
 class MemoryManager {
     friend void FUN_140c865a0(uint8_t *self,uint8_t *a1);

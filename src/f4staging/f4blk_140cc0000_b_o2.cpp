@@ -4,16 +4,10 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140ccb050
 namespace f4m_140ccb050 {
-struct BGSSaveGameBuffer
-{
-    char reserved0[8];
-    char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiBufferPosition;
-};
 
 struct ScatterEntry
 {
@@ -71,12 +65,12 @@ void FUN_140ccb050(ScatterTable* self, const ForEachFunctor* aFunctor)
         float item;
         _mm_store_ss(&item, vItem);
         BGSSaveGameBuffer* buffer = *aFunctor->pFunctor->ppSaveGameBuffer;
-        unsigned int newPosition = buffer->uiBufferPosition + 4;
-        if (newPosition > buffer->uiBufferSize)
+        unsigned int newPosition = buffer->iBufferPosition + 4;
+        if (newPosition > buffer->iBufferSize)
             FUN_140d0a110(buffer, newPosition);
         float finalItem = _mm_cvtss_f32(vItem);
-        *reinterpret_cast<float*>(buffer->pBuffer + buffer->uiBufferPosition) = finalItem;
-        buffer->uiBufferPosition = newPosition;
+        *reinterpret_cast<float*>(buffer->m_buffer + buffer->iBufferPosition) = finalItem;
+        buffer->iBufferPosition = newPosition;
 
         do
             ++entry;

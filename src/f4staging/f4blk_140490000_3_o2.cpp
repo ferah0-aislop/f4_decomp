@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "TESTexture.h"
 
 // @f4 0x140493020
 namespace f4m_140493020 {
@@ -204,10 +205,6 @@ struct TESWeather;
 // Their contents are not touched by this unit, so only their sizes are modelled.
 
 
-struct TESTexture {
-    void* unk00;
-    void* unk08;
-};
 
 // NiColor: an RGB triple.
 struct NiColor {
@@ -1211,12 +1208,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    const char* pTexture;
-};
 class TESObjectCELL;
 
 class TESWorldSpace : public TESForm, public TESFullName, public TESTexture

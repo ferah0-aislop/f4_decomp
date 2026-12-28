@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140d56080
 namespace f4m_140d56080 {
@@ -522,13 +523,6 @@ public:
 };
 
 
-template <class T>
-struct NiTObjectArray
-{
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {

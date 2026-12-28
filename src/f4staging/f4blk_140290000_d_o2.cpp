@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "NiNode.h"
 
 // @f4 0x14029d840
 namespace f4m_14029d840 {
@@ -21,7 +22,6 @@ namespace std
 
 class Actor;
 class BSFlattenedBoneTree;
-class NiNode;
 class ProcessBone;
 struct BGSBodyPart;
 struct BonePartVisitor;
@@ -38,15 +38,6 @@ void FUN_14029ec60(BSFlattenedBoneTree* apTree, int iBoneIndex, BoneVisitorFunct
 void FUN_14029c9c0(ProcessBone* apProcessBone, NiNode* apNode, unsigned int uiSegmentId); // <lambda_2a0e6c0b...>::operator()  // src: PDB 1.10.155
 void FUN_14029f1f0(NiNode* apRoot, const BoneSegmentVisitor* pVisitor);                   // BSVisit::TraverseScenegraphNodes<...>  // src: PDB 1.10.155
 
-// A scene graph node; only its name is read here.  // src: PDB 1.10.155
-class NiNode
-{
-public:
-    void* apVtbl;              // 0x00
-    unsigned int m_uiRefCount; // 0x08
-    unsigned int pad0C;        // 0x0C
-    BSFixedString m_kName;     // 0x10
-};
 
 // A skinned mesh's segment table: how many segments it has and whether the
 // dismemberment code treats it as a single one.  // src: PDB 1.10.155

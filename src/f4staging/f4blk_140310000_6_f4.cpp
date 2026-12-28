@@ -15,6 +15,7 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x140316230
 namespace f4m_140316230 {
@@ -375,12 +376,6 @@ public:
     virtual ~IKeywordFormBase();
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t uiUnknown10;   // meaning unknown
-    uint32_t uiUnknown18;   // meaning unknown
-};
 
 class BGSPropertySheet : public BaseFormComponent
 {

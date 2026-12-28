@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140e99540
 namespace f4m_140e99540 {
@@ -225,17 +226,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class NiAVObject {
-public:
-    void SetAppCulled(bool culled) { vtable->setAppCulled(this, culled); }
-
-private:
-    struct VTable {
-        void* precedingSetAppCulled[0x168 / sizeof(void*)];
-        void (*setAppCulled)(NiAVObject*, bool);
-    };
-    const VTable* vtable;
-};
 
 class TESForm {
 public:

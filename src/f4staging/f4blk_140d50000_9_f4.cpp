@@ -235,12 +235,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <class T> class BSUntypedPointerHandle_ {};
 template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
-template <class T, class H>
-class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& a_other) : handle(a_other.handle) {}
-    H handle;
-};
 
 class TESObjectREFR {
 public:
@@ -289,7 +283,7 @@ void TaskQueueInterface::FUN_140d59b70(TESObjectREFR* a_ref, Form_140d59b70* a_f
     task.type = 0x60;
     const uint32_t formID = a_form ? a_form->formID : 0;
     task.formID = formID;
-    task.handle = a_ref->GetHandle().handle.handle;
+    task.handle = a_ref->GetHandle().handle;
     if (DAT_1437905d8) {
         const uint32_t owner = DAT_145ac64e8;
         if (owner != GetCurrentThreadId()) {

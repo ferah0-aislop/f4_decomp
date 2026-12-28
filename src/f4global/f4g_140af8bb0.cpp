@@ -19,6 +19,7 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 
 // The engine's handle wrapper: its copy constructor is user-written, so a handle passed by value goes through a copy.
@@ -42,7 +43,6 @@ struct LOADED_REF_DATA;
 namespace BGSInventoryListEvent {
     struct Event;
 }
-class TESWorldSpace;
 class TESObjectREFR;
 class Actor;
 class BSNavmeshInfo;
@@ -351,14 +351,6 @@ struct WORLD_MAP_DATA
     short sSECellY;
 };
 
-class TESWorldSpace
-{
-public:
-    bool GetHideMapMarkers();
-    void AdjustMapMarkerCoord(NiPoint3& kCoord, bool bAdjust);
-    WORLD_MAP_DATA* GetWorldMapData();
-    bool GetMaxHeightAtPoint(const NiPoint3& kPoint, float& fHeight) const;
-};
 
 class HandleManager
 {

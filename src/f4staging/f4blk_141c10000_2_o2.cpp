@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "NiObject.h"
 
 // @f4 0x141c125c0
 namespace f4m_141c125c0 {
@@ -247,7 +248,6 @@ struct BinaryOutput {
     }
 };
 
-class NiObject;
 struct NiStream {
     struct Methods {
         void* preceding[11];
@@ -263,10 +263,6 @@ struct NiStream {
 void FUN_141bb9af0(NiStream&, const BSFixedString&);
 void FUN_141b94a80(NiObject*, NiStream&);
 
-class NiObject {
-public:
-    uint8_t objectData[0x10];
-};
 
 class NiControllerSequence : public NiObject {
 public:

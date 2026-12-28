@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include <new>
+#include "NiObject.h"
 
 // @f4 0x141b9c240
 namespace f4m_141b9c240 {
@@ -612,7 +613,6 @@ extern "C" void FUN_141b9cd00(FUN_141b9cd00_Struct* self)
 
 // @f4 0x141b9cd40
 namespace f4m_141b9cd40 {
-class NiObject : public NiRefObject {};
 class BSGeometrySegmentSharedData;
 
 class BSGeometrySegmentData : public NiObject {

@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "TESFullName.h"
+#include "TESDescription.h"
 
 // @f4 0x1402f3360
 namespace f4m_1402f3360 {
@@ -122,14 +123,6 @@ public:
 };
 
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint32_t uiFileOffset;
-    uint32_t uiChunkOffset;
-    uint32_t unk10;
-    uint32_t unk14;
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {

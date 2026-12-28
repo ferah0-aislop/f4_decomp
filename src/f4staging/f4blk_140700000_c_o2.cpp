@@ -174,7 +174,6 @@ extern unsigned int DAT_1438cce04;
 template<unsigned IndexBits,unsigned AgeBits> class BSUntypedPointerHandle {
 public:unsigned int uiHandle;BSUntypedPointerHandle():uiHandle(DAT_1438cce04) {}
 };
-template<class T,class H> class BSPointerHandle:public H {};
 namespace MagicSystem {enum CastingSource {};}
 extern "C" void FUN_140437750(BSTEventSink<TESSpellCastEvent>* sink);
 class BGSProcedureUseMagicExecState:public BGSTypedItem<BGSProcedureUseMagicExecState,IProcedureTreeExecState>,public BSTEventSink<TESSpellCastEvent> {

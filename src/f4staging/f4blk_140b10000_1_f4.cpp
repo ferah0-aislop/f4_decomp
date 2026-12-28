@@ -10,6 +10,9 @@
 #include <memory>
 #include <new>
 #include "TESBoundObject.h"
+#include "BGSKeyword.h"
+#include "BGSInventoryItem.h"
+#include "BGSInventoryList.h"
 
 // @f4 0x140b110b0
 namespace f4m_140b110b0 {
@@ -1020,15 +1023,6 @@ public:
 }
 }
 
-// A keyword form.  src: PC_PDB_2019 BGSKeyword
-class BGSKeyword {
-public:
-    enum KeywordType {
-        KT_NONE = 0
-    };
-
-    static BGSKeyword* GetTypedKeywordByIndex(KeywordType aeType, uint16_t ausIndex);
-};
 
 // A BSTArray on the heap allocator whose items this function never reaches.
 struct Unknown140b11fb0HeapArray {
@@ -1110,11 +1104,6 @@ struct NiQuaternion {
     float z;
 };
 
-// One item of an inventory.  src: PC_PDB_2019 BGSInventoryItem (layout)
-struct BGSInventoryItem {
-    TESBoundObject* pObject;
-    void* spStackData;
-};
 
 // A set of strings in a scatter table.  src: PC_PDB_2019 BSTSet<BSFixedString> (layout)
 struct Unknown140b11fb0StringSet {
@@ -1175,14 +1164,6 @@ struct Unknown140b11fb0EventSource {
     uint8_t cNotifying;
 };
 
-// A list of inventory items.  src: PC_PDB_2019 BGSInventoryList (layout)
-class BGSInventoryList : public Unknown140b11fb0EventSource {
-public:
-    Unknown140b11fb0HeapArray DataA;
-    float fCachedWeight;
-    uint32_t hOwner;
-    BSReadWriteLock RWLock;
-};
 
 // The base of the workbench menus.  src: PC_PDB_2019 WorkbenchMenuBase (layout)
 class WorkbenchMenuBase : public GameMenuBase {

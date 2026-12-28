@@ -10,6 +10,8 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x1406f6280
 namespace f4m_1406f6280 {
@@ -55,11 +57,9 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
-class HandleManager;
 template <class Handle> class BSPointerHandleManager {
 public:
   struct Entry {
@@ -67,8 +67,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {

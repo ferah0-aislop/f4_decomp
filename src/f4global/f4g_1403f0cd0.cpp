@@ -14,6 +14,8 @@
 #include "BSExtraData.h"
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 class TESObjectREFR;
 #include "BSPointerHandle.h"
 template <>
@@ -157,23 +159,7 @@ struct LOADED_REF_DATA
     bool IsKillVelocities() const { return bKillVelocities != 0; }
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion() const;
 
-    unsigned char pad08[0x20];
-
-    unsigned int LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-};
-
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-public:
-    unsigned char pad28[0x28];
-};
 
 struct hknpMotionPropertiesId
 {

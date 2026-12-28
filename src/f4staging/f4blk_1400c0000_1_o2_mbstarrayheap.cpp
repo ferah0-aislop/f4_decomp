@@ -10,6 +10,7 @@
 #include <poppack.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BGSSaveLoadFormHeader.h"
 
 // @f4 0x1400c1170
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -121,14 +122,6 @@ struct BGSSaveLoadFormInfo
     unsigned char cData;
 };
 
-// src: PDB 1.10.155 (members): the form header is packed, as the PDB lays it out (the change flags at 3)
-struct BGSSaveLoadFormHeader
-{
-    BGSNumericIDIndex FormIDIndex;
-    BGSChangeFlags iChangeFlags;
-    BGSSaveLoadFormInfo FormInfo;
-    unsigned char cVersion;
-};
 
 // src: PDB 1.10.155 (base, the virtual destructor, SaveFormID, SaveString, SaveVariableSizedValue, ExpandBuffer and
 // their parameters, the SaveSimpleData template, members at their offsets, the size, 0x18); SaveSimpleData grows the

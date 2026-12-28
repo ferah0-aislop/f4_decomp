@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <math.h>
 #include <new>
+#include "BGSInventoryItem.h"
 
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 namespace BSScript
@@ -499,13 +500,6 @@ struct BSAutoLockReadLockPolicy
 {
     static void Lock(T& arLock) { arLock.LockForRead(); }
     static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-class BGSInventoryItem
-{
-public:
-    static BGSInventoryItem& GetScratchItem();
-    TESBoundObject* object;
-    void* stacks;
 };
 
 class BGSInventoryList

@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140a98030
 namespace f4m_140a98030 {
@@ -257,13 +258,6 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 namespace
 {
@@ -529,10 +523,6 @@ struct TESObjectREFR
     void* extraListPtr; // +0x100
 };
 
-struct BGSInventoryItem
-{
-    char itemData[0x10];
-};
 
 extern "C" {
 DroppedItemList* FUN_14008cc40(void* extraDataList);

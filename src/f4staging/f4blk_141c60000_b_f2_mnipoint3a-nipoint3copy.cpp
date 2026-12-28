@@ -9,6 +9,8 @@
 #include "NiTransform.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c6b950
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -117,14 +119,6 @@ class NiObject : public NiRefObject
 
 // src: PC_PDB_2019 NiPointer<NiNode>
 
-// src: PC_PDB_2019 NiObjectNET
-class NiObjectNET : public NiObject
-{
-  public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer *pExtra;
-};
 
 extern const __m128 DAT_142c4a520;
 
@@ -160,21 +154,6 @@ template <class T, class Owner> class NiTFlags
 {
   public:
     T Flags;
-};
-// src: PC_PDB_2019 NiAVObject
-class NiAVObject : public NiObjectNET
-{
-  public:
-    NiNode *m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 // src: PC_PDB_2019 BSGeometry
 class BSGeometry : public NiAVObject

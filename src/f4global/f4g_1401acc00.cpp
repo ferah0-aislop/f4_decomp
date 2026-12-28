@@ -9,6 +9,8 @@
 #include "BSTEventSource.h"
 #include "BSPointerHandle.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "BGSSaveLoadScrapBuffer.h"
+#include "BGSLoadGameBuffer.h"
 
 class TESForm;
 class TESBoundObject;
@@ -190,22 +192,7 @@ public:
     unsigned char cVersion;
 };
 
-class BGSSaveLoadScrapBuffer {
-public:
-    char* pBuffer;
-    ScrapHeap* pScrapHeap;
-    unsigned int uiSize;
-};
 
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-
-    BGSSaveLoadScrapBuffer Buffer;
-    unsigned int iBufferSize;
-    unsigned int iBufferPosition;
-};
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
 

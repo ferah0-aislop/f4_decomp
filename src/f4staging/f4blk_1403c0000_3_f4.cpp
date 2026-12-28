@@ -741,14 +741,6 @@ public:
     uint32_t iHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& r) : hHandle(r.hHandle) {}
-    H hHandle;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

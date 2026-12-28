@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1403ae880
 namespace f4m_1403ae880 {
@@ -45,7 +46,6 @@ template <int A, int B> class BSUntypedPointerHandle {
 public:
   unsigned int uiHandle;
 };
-template <class T, class H> class BSPointerHandle : public H {};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 extern ObjectRefHandle DAT_1438cce04;

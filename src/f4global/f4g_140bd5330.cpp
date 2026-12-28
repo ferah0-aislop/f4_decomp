@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "BSPointerHandleManager.h"
 
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and parameter names, the
 // layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -31,21 +32,7 @@ struct hknpBodyId;
 
 
 // src: PDB 1.10.155 (the handle manager, with its nested Entry: IsValid, QAge, IsInUse, the entry bits and the pointer)
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
- class Entry
- {
- public:
-  bool IsValid(unsigned int uiAge) const { return IsInUse() && QAge() == uiAge; }
-  unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-  unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-  unsigned int iHandleEntryBits;
-  NiPointer<BSHandleRefObject> spPointer;
- };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::HandleEntries (src: PDB 1.10.155), read through its placeholder.
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "TESFullName.h"
+#include "TESDescription.h"
+#include "TESTexture.h"
 
 // @f4 0x1405a3000
 namespace f4m_1405a3000 {
@@ -342,8 +344,6 @@ struct CLASS_DATA {
 
 // src: PC_PDB_2019 (TESFullName 0x20, TESDescription 0x30, TESTexture 0x48: stand-ins for their sizes)
 
-class TESDescription { public: virtual ~TESDescription(); uint64_t uiData[2]; };
-class TESTexture { public: virtual ~TESTexture(); void* pTexture; };
 
 class TESClass : public TESForm, public TESFullName, public TESDescription, public TESTexture, public BGSPropertySheet {
 public:
@@ -566,14 +566,6 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void FUN_140169570(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 class TESFullName
 {

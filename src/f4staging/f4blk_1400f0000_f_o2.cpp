@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1400ff050
 namespace f4m_1400ff050 {
@@ -498,7 +499,6 @@ class NiDirectionalLight;       // src: PDB 1.10.155
 class NiFogProperty;            // src: PDB 1.10.155
 class GridDistantArray;         // src: PDB 1.10.155
 class TESDataHandler;           // src: PDB 1.10.155
-class TESWorldSpace;            // src: PDB 1.10.155
 class GridCellArray;
 
 // One entry of the loaded grid block.
@@ -516,12 +516,6 @@ public:
     void AttachToWorld(NiNode* apRoot, unsigned int auiX, unsigned int auiY);
 };
 
-class TESWorldSpace                   // src: PDB 1.10.155
-{
-public:
-    void AttachPortalGraph();
-    void DetachPortalGraph();
-};
 
 class BGSTerrainManager               // src: PDB 1.10.155
 {

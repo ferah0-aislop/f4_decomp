@@ -6,6 +6,7 @@
 #include "ENUM_FORM_ID.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "BGSInventoryItem.h"
 
 // @f4 0x140c105b0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -128,12 +129,6 @@ public:
       entry = slot->value;
     return slot != 0;
   }
-};
-class BGSInventoryItem {
-public:
-  class Stack;
-  void *object;
-  Stack *stackData;
 };
 typedef const BGSInventoryItem::Stack *StackPtr;
 struct UpdatedCardSlot {
@@ -372,7 +367,7 @@ void PipboyInventoryData::RepopulateItemCardOnSection(ENUM_FORM_ID aiItemtypeID)
         unsigned stackID = static_cast<PipboyUInt *>(indices->data[0])->value;
         unsigned handle = handleValue->value;
         const BGSInventoryItem *inventoryItem = FUN_1401a3650(DAT_1458d4980, handle);
-        if (inventoryItem && inventoryItem->stackData) {
+        if (inventoryItem && inventoryItem->pStackData) {
           StackPtr stack = FUN_1401a7c70(inventoryItem, stackID);
           if (stack && !updatedItemCards.kernel.Contains(stack)) {
             FUN_140c313d0(object, DAT_145a69388);

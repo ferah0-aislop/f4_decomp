@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f07000
 namespace f4m_140f07000 {
@@ -48,12 +49,6 @@ public:
 	unsigned int m_bits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-	BSPointerHandle() {}
-	BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

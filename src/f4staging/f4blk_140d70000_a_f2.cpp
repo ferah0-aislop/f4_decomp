@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <math.h>
+#include "TESFaction.h"
 
 // @f4 0x140d7a100
 namespace f4m_140d7a100 {
@@ -393,10 +394,6 @@ public:
     BSPointerHandle<Actor> activationActor;
 };
 
-class TESFaction {
-public:
-    void RemoveResistArrestTimeStamp();
-};
 
 class ExtraDataList {
 public:

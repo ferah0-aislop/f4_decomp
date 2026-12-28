@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSimpleList.h"
+#include "TESFile.h"
 
 // @f4 0x140119d70
 namespace f4m_140119d70 {
@@ -59,12 +60,6 @@ bool TESDataHandler::FormGroupLoadsInGame(void* apFile, FORM_140119d70* apFormGr
 
 // @f4 0x140119e80
 namespace f4m_140119e80 {
-class TESFile {
-public:
-    bool GetMaster() const;
-    bool GetChecked() const;
-    void ChangeBufferSize(int aiSize);
-};
 
 // Thread's memory-context id.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;

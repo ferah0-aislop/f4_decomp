@@ -7,6 +7,9 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x141037390
 namespace f4m_141037390 {
@@ -364,9 +367,7 @@ public:
 };
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
+
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -379,9 +380,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
@@ -451,12 +449,6 @@ public:
     }
 };
 
-// The save game being written.  src: PC_PDB_2019 BGSSaveGameBuffer
-class BGSSaveGameBuffer {
-public:
-    // src: f4decomp_symbols.json (BGSSaveGameBuffer::SaveFormID)
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 namespace CombatBlackboardUtilities {
 

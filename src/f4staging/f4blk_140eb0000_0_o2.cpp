@@ -9,6 +9,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "NiAVObject.h"
 
 // @f4 0x140eb02c0
 namespace f4m_140eb02c0 {
@@ -1214,57 +1215,6 @@ public:
 class NiLight;
 class PlayerCharacter;
 
-// src: Gamebryo (NiAVObject: slot 45 sets whether the object is culled)
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    virtual void Unknown008();
-    virtual void Unknown010();
-    virtual void Unknown018();
-    virtual void Unknown020();
-    virtual void Unknown028();
-    virtual void Unknown030();
-    virtual void Unknown038();
-    virtual void Unknown040();
-    virtual void Unknown048();
-    virtual void Unknown050();
-    virtual void Unknown058();
-    virtual void Unknown060();
-    virtual void Unknown068();
-    virtual void Unknown070();
-    virtual void Unknown078();
-    virtual void Unknown080();
-    virtual void Unknown088();
-    virtual void Unknown090();
-    virtual void Unknown098();
-    virtual void Unknown0a0();
-    virtual void Unknown0a8();
-    virtual void Unknown0b0();
-    virtual void Unknown0b8();
-    virtual void Unknown0c0();
-    virtual void Unknown0c8();
-    virtual void Unknown0d0();
-    virtual void Unknown0d8();
-    virtual void Unknown0e0();
-    virtual void Unknown0e8();
-    virtual void Unknown0f0();
-    virtual void Unknown0f8();
-    virtual void Unknown100();
-    virtual void Unknown108();
-    virtual void Unknown110();
-    virtual void Unknown118();
-    virtual void Unknown120();
-    virtual void Unknown128();
-    virtual void Unknown130();
-    virtual void Unknown138();
-    virtual void Unknown140();
-    virtual void Unknown148();
-    virtual void Unknown150();
-    virtual void Unknown158();
-    virtual void Unknown160();
-    virtual void SetAppCulled(bool abCulled);   // slot 45 (+0x168)
-};
 
 // src: PC_PDB_2019 (BipedAnim: the first-person flag in bit 0 at 0x108)
 class BipedAnim

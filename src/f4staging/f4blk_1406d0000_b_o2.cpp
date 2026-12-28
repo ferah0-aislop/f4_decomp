@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include <float.h>
 #include "TESForm.h"
+#include "BSPointerHandle.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1406db000
 namespace f4m_1406db000 {
@@ -1206,14 +1208,6 @@ public:
     unsigned char actorState[0x300];
     ActorProcess* currentProcess;
 };
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion();
-private:
-    unsigned char loadState[0x20];
-};
 class BGSLoadFormData
 {
 public:
@@ -1266,8 +1260,6 @@ template<unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHan
 public:
     unsigned int value;
 };
-template<class T, class Handle>
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
 extern void FUN_140e2a2f0(ActorProcess*, const ReferenceHandle&);

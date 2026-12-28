@@ -81,8 +81,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 
 

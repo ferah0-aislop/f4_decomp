@@ -7,6 +7,8 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "TESTexture.h"
 
 // @f4 0x1406792d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -23,13 +25,6 @@ public:
 class NiTimeController;
 class NiExtraDataContainer;
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiProperty : public NiObjectNET {};
 class NiShadeProperty : public NiProperty {};
@@ -135,11 +130,6 @@ public:
 
 class BSLightingShaderProperty : public BSShaderProperty {};
 
-class TESTexture : public BaseFormComponent
-{
-public:
-    BSFixedString kUnknown08; // meaning unknown
-};
 
 class BGSTextureSet
 {
@@ -183,7 +173,7 @@ void BSFaceGenManager::OverrideHeadPartTextures(BGSTextureSet* apTexSet, BSLight
         TESTexture* pSource = apTexSet->GetTESTexture(static_cast<BGSTextureSet::TexType>(uiIndex));
         if (pSource)
         {
-            const BSFixedString& rName = pSource->kUnknown08;
+            const BSFixedString& rName = pSource->TextureName;
             if (rName.QLength())
             {
                 BSFixedString texname(rName.QString());

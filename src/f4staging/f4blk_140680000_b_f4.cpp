@@ -16,6 +16,9 @@
 #include "BGSPreviewTransform.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "NiTObjectArray.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
 
 // @f4 0x14068b3b0
 namespace f4m_14068b3b0 {
@@ -61,18 +64,6 @@ public:
     unsigned char ucPreviousMeshLODLevel;
 };
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {
@@ -1170,11 +1161,6 @@ public:
     virtual ~IKeywordFormBase();
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    BGSKeyword** pKeywordsA;
-    unsigned int uiNumKeywords;
-};
 
 class BGSAttackDataForm : public BaseFormComponent {
 public:
@@ -1274,12 +1260,6 @@ public:
     HeadRelatedData* pHeadRelatedData;
 };
 
-class TESDescription : public BaseFormComponent {
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    unsigned int DescriptionText;
-};
 
 class BGSBipedObjectForm : public BaseFormComponent {
 public:

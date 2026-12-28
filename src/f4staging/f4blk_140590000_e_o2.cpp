@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <memory>
 #include <string.h>
+#include "TESFile.h"
 
 // @f4 0x14059e010
 namespace f4m_14059e010 {
@@ -1242,16 +1243,6 @@ enum CHUNK_ID {
     kNextChunk = 0x5458454E         // NEXT
 };
 
-// A plugin file being loaded.  src: PC_PDB_2019 (class name)
-class TESFile {
-public:
-    // src: PC_PDB_2019 0x1401316e0
-    CHUNK_ID GetTESChunk();
-    // src: PC_PDB_2019 0x140131730
-    bool NextChunk();
-    // src: PC_PDB_2019 0x1401317f0
-    bool GetChunkData(void* data, uint32_t size);
-};
 
 // src: PC_PDB_2019 (class name)
 class TESCondition {

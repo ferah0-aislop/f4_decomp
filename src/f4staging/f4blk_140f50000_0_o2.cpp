@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
+#include "TESFaction.h"
 
 // @f4 0x140f501a0
 namespace f4m_140f501a0 {
@@ -168,7 +170,6 @@ struct BSAutoReadLock {
 
 class Actor;
 template <int A, int B> class BSUntypedPointerHandle { public: uint32_t handle; BSUntypedPointerHandle(const BSUntypedPointerHandle& r) : handle(r.handle) {} };
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
 class Crime {
 public:
@@ -251,7 +252,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -441,12 +441,6 @@ namespace f4m_140f50dd0 {
 // fields that only exist in newer save versions.
 
 
-// src: RTTI TESFaction
-class TESFaction : public TESForm
-{
-public:
-    virtual ~TESFaction();
-};
 
 // The save-game reader.
 class Reader_140f50dd0

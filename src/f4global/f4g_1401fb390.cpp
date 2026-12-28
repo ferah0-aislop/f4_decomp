@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "ActorValueInfo.h"
 
 class NiTransform {
 public:
@@ -64,7 +65,6 @@ class NiNode;
 class TESObjectCELL;
 class TESWorldSpace;
 class BGSKeyword;
-class ActorValueInfo;
 class IKeywordFormBase {
 public:
   virtual ~IKeywordFormBase();
@@ -180,7 +180,6 @@ static inline unsigned FindMovingStackedItem(const RefHandle &handle) {
   return found;
 }
 
-class ActorValueInfo : public TESForm {};
 class AIProcess {
 public:
   void SetIgnoringCombat(bool);

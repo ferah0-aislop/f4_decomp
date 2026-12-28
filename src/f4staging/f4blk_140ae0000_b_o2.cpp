@@ -10,6 +10,8 @@
 #include <xmmintrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140aeb090
 namespace f4m_140aeb090 {
@@ -429,13 +431,6 @@ public:
 };
 
 
-template <class T>
-struct NiTObjectArray
-{
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {
@@ -1011,9 +1006,6 @@ namespace f4m_140aebdb0 {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
 
 
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 

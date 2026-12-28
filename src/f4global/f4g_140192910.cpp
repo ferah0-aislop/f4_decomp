@@ -14,6 +14,7 @@
 #include "NiTransform.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "NiTObjectArray.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -206,21 +207,6 @@ public:
     NiTransform m_kLocal;      // 0x30
 };
 
-template <class TNiTArrayElement>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray() throw();
-
-    unsigned int GetSize() const { return m_usSize; }
-    TNiTArrayElement& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    TNiTArrayElement* m_pBase;   // 0x8
-    unsigned short m_usMaxSize;   // 0x10
-    unsigned short m_usSize;   // 0x12
-    unsigned short m_usESize;   // 0x14
-    unsigned short m_usGrowBy;   // 0x16
-};
 
 class NiNode : public NiAVObject
 {

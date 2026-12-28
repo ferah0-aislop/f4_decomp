@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14076ab60
 namespace f4m_14076ab60 {
@@ -111,13 +112,6 @@ public:
     unsigned handle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) { handle = o.handle; }
-    bool operator==(const BSPointerHandle& o) const { return handle == o.handle; }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;

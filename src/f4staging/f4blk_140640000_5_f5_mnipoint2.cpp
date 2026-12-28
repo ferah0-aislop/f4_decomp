@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "NiNode.h"
 
 // @f4 0x140645e20
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -15,7 +16,6 @@ namespace f4m_140645e20 {
 #define NIPOINT2_SPECIAL_MEMBERS
 
 struct NiRTTI;
-class NiNode;
 class NiTexture;
 class BSGeometry;
 class TESWeather;
@@ -40,9 +40,6 @@ public:
     float a;
 };
 
-class NiNode : public NiRefObject
-{
-};
 
 class NiTexture : public NiRefObject
 {

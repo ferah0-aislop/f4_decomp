@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "ActorValueInfo.h"
 
 
 // @f4 0x1404d86c0
@@ -9,9 +10,6 @@ namespace f4m_1404d86c0 {
 class Actor;
 
 
-// stand-in: ActorValueInfo
-class ActorValueInfo : public TESForm {
-};
 
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {

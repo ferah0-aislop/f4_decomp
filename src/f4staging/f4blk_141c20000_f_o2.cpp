@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include <stdint.h>
+#include "NiObject.h"
 
 // @f4 0x141c2f000
 namespace f4m_141c2f000 {
@@ -1035,10 +1036,6 @@ public:
 struct NiPosKey;
 
 
-// src: PDB 1.10.155
-struct NiObject : NiRefObject
-{
-};
 
 // src: PDB 1.10.155
 struct NiPosData : NiObject

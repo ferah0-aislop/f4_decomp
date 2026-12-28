@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <new>
+#include "BGSKeyword.h"
 
 // @f4 0x1403810b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -249,10 +250,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BGSKeyword : public TESForm {
-public:
-    unsigned int GetFormID() const { return iFormID; }
-};
 
 class BGSLocation;
 

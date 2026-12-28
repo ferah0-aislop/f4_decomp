@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
+#include "TESTexture.h"
 
 // @f4 0x1400fc030
 namespace f4m_1400fc030 {
@@ -83,9 +84,6 @@ public:
 
 
 
-class TESTexture : public BaseFormComponent {
-    const char* textureName;
-};
 
 // src: reasoned scatter table layout for the world-space cell map
 struct BSTDefaultScatterTable;

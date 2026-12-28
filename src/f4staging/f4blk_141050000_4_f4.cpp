@@ -12,6 +12,9 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "MagicItem.h"
 
 // @f4 0x1410546e0
 namespace f4m_1410546e0 {
@@ -939,9 +942,7 @@ public:
 };
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
+
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -954,9 +955,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
@@ -1214,117 +1212,6 @@ enum CastingType {
 };
 }
 
-// A spell, enchantment or other magic.  src: PC_PDB_2019 MagicItem (vtable)
-class MagicItem : public TESForm {
-public:
-    // vtable slots 0x008-0x340 are not used here
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual void Unk038();
-    virtual void Unk040();
-    virtual void Unk048();
-    virtual void Unk050();
-    virtual void Unk058();
-    virtual void Unk060();
-    virtual void Unk068();
-    virtual void Unk070();
-    virtual void Unk078();
-    virtual void Unk080();
-    virtual void Unk088();
-    virtual void Unk090();
-    virtual void Unk098();
-    virtual void Unk0a0();
-    virtual void Unk0a8();
-    virtual void Unk0b0();
-    virtual void Unk0b8();
-    virtual void Unk0c0();
-    virtual void Unk0c8();
-    virtual void Unk0d0();
-    virtual void Unk0d8();
-    virtual void Unk0e0();
-    virtual void Unk0e8();
-    virtual void Unk0f0();
-    virtual void Unk0f8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
-    virtual void Unk168();
-    virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
-    virtual void Unk198();
-    virtual void Unk1a0();
-    virtual void Unk1a8();
-    virtual void Unk1b0();
-    virtual void Unk1b8();
-    virtual void Unk1c0();
-    virtual void Unk1c8();
-    virtual void Unk1d0();
-    virtual void Unk1d8();
-    virtual void Unk1e0();
-    virtual void Unk1e8();
-    virtual void Unk1f0();
-    virtual void Unk1f8();
-    virtual void Unk200();
-    virtual void Unk208();
-    virtual void Unk210();
-    virtual void Unk218();
-    virtual void Unk220();
-    virtual void Unk228();
-    virtual void Unk230();
-    virtual void Unk238();
-    virtual void Unk240();
-    virtual void Unk248();
-    virtual void Unk250();
-    virtual void Unk258();
-    virtual void Unk260();
-    virtual void Unk268();
-    virtual void Unk270();
-    virtual void Unk278();
-    virtual void Unk280();
-    virtual void Unk288();
-    virtual void Unk290();
-    virtual void Unk298();
-    virtual void Unk2a0();
-    virtual void Unk2a8();
-    virtual void Unk2b0();
-    virtual void Unk2b8();
-    virtual void Unk2c0();
-    virtual void Unk2c8();
-    virtual void Unk2d0();
-    virtual void Unk2d8();
-    virtual void Unk2e0();
-    virtual void Unk2e8();
-    virtual void Unk2f0();
-    virtual void Unk2f8();
-    virtual void Unk300();
-    virtual void Unk308();
-    virtual void Unk310();
-    virtual void Unk318();
-    virtual void Unk320();
-    virtual void Unk328();
-    virtual void Unk330();
-    virtual void Unk338();
-    virtual void Unk340();
-    // src: PC_PDB_2019 0x14007e7f0 (SpellItem::GetCastingType, vtable slot 0x348)
-    virtual MagicSystem::CastingType GetCastingType() const = 0;
-};
 
 // A combat object tied to a form.  src: PC_PDB_2019 CombatFormObject (base chain not modelled)
 class CombatFormObject : public NiRefObject {

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cbd340
 namespace f4m_141cbd340 {
@@ -53,10 +54,6 @@ public:
   virtual void Unk2A();
   virtual void Unk2B();
   virtual void Unk2C();
-};
-class NiAVObject : public NiObject {
-public:
-  virtual void SetAppCulled(bool abAppCulled);
 };
 class NiNode;
 class BSOcclusionShape;

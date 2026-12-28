@@ -10,6 +10,7 @@
 #include <float.h>
 #include "BaseExtraList.h"
 #include "TESObjectCELL.h"
+#include "BGSInventoryList.h"
 
 class BGSLoadFormBuffer
 {
@@ -54,11 +55,6 @@ class NavMeshObstacleManager
   public:
     void OnDoorOpen(TESObjectREFR*);
     void OnDoorClose(TESObjectREFR*);
-};
-class BGSInventoryList
-{
-  public:
-    void FinishLoadGame(BGSLoadFormBuffer*);
 };
 enum OBJECT_ACTION
 {

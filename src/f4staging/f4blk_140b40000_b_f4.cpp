@@ -9,6 +9,7 @@
 #include <memory>
 #include <functional>
 #include "BSSpinLock.h"
+#include "TESFile.h"
 
 // @f4 0x140b4b130
 namespace f4m_140b4b130 {
@@ -281,11 +282,6 @@ public:
     char cDataPath[260];     // name guessed: folder the manifest paths are relative to
 };
 
-class TESFile {
-public:
-    void SetChecked(bool abChecked);
-    bool CloseTES(bool abForce);
-};
 
 class TESDataHandler {
 public:

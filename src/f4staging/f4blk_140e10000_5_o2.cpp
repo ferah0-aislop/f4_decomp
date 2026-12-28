@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
+#include "BGSInventoryList.h"
 
 // @f4 0x140e151d0
 namespace f4m_140e151d0 {
@@ -678,7 +679,6 @@ void FUN_1401ac9e0(void* inventory);
 bool FUN_140e22df0(void* state, bool drawn);
 
 struct MagicCaster {};
-struct BGSInventoryList {};
 struct AIProcess {};
 struct IAnimationGraphManagerHolder {};
 

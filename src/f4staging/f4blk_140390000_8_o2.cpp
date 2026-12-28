@@ -6,6 +6,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NiAVObject.h"
 
 // @f4 0x140398010
 namespace f4m_140398010 {
@@ -36,7 +37,7 @@ bool FUN_140398030(void* const& item)
 // @f4 0x140398150
 namespace f4m_140398150 {
 // src: PC_PDB_2019 0x140398150
-class NiAVObject;
+
 // src: reasoned
 template <class T>
 struct NiPointer {
@@ -54,10 +55,7 @@ protected:
 };
 
 // src: PC_PDB_2019 0x140398150
-class NiAVObject : public NiObject {
-public:
-    uint8_t pad[0x100];  // src: reasoned
-};
+
 
 // src: PC_PDB_2019 0x140398150
 class ImageSpaceModifierInstance : public NiObject {

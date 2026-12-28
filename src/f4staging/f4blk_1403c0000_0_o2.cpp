@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1403c0960
 namespace f4m_1403c0960 {
@@ -73,12 +74,6 @@ extern uint64_t DAT_1438cc980;
 extern __declspec(thread) int32_t DAT_146a8c9c0;  // .tls + 0x9c0: load marker
 
 struct TESForm;
-class BGSLoadFormBuffer
-{
-public:
-    uint8_t unk00[0x40];
-    uint32_t flags;  // iChangeFlags.iFlags  // src: PC_PDB_2019 0x1403c0ae0
-};
 
 struct SeenData
 {
@@ -148,7 +143,7 @@ void TESObjectCELL::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)  // src: PC_PD
     outer.Enter(0x67);
     FUN_140152a90(this, apLoadGameBuffer);
 
-    if (((uint8_t)(apLoadGameBuffer->flags >> 1) & 1) != 0)
+    if (((uint8_t)(apLoadGameBuffer->iChangeFlags >> 1) & 1) != 0)
     {
         uint16_t loadedFlags = static_cast<uint16_t>(zero);
         FUN_140d06e20(apLoadGameBuffer, &loadedFlags, 2, 2);
@@ -157,7 +152,7 @@ void TESObjectCELL::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)  // src: PC_PD
         flags2 = static_cast<uint16_t>(loadedFlags & 0xdd9b);
     }
 
-    if (apLoadGameBuffer->flags & 0x80000000)
+    if (apLoadGameBuffer->iChangeFlags & 0x80000000)
     {
         SeenData* seen = static_cast<SeenData*>(FUN_140094600(extraData));
         if (!seen)
@@ -180,7 +175,7 @@ void TESObjectCELL::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)  // src: PC_PD
     }
 
     char text[0x110];
-    if (((uint8_t)(apLoadGameBuffer->flags >> 2) & 1) != 0)
+    if (((uint8_t)(apLoadGameBuffer->iChangeFlags >> 2) & 1) != 0)
     {
         FUN_140d06c40(apLoadGameBuffer, text);
         AllocationContextScope inner;
@@ -189,7 +184,7 @@ void TESObjectCELL::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)  // src: PC_PD
         inner.Leave();
     }
 
-    if (((uint8_t)(apLoadGameBuffer->flags >> 3) & 1) != 0)
+    if (((uint8_t)(apLoadGameBuffer->iChangeFlags >> 3) & 1) != 0)
     {
         uint32_t formId = static_cast<uint32_t>(zero);
         FUN_140d06bc0(apLoadGameBuffer, formId);

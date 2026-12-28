@@ -7,13 +7,11 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x141c66080
 namespace f4m_141c66080 {
-// The scene graph object (only its reference count, from NiRefObject, is used here).
-class NiAVObject : public NiRefObject
-{
-};
 
 // The engine's intrusive smart pointer (Gamebryo's NiPointer; only what this function uses).
 template <class T>
@@ -157,7 +155,6 @@ class NiPoint3 : public NiMemObject {
 public:
   float x, y, z;
 };
-class NiAVObject : public NiRefObject {};
 class NiNode : public NiRefObject {
 public:
   NiNode(unsigned int uiNumChildren);
@@ -266,7 +263,6 @@ NiMeshPSysData::NiMeshPSysData(unsigned short usMaxNumParticles,
 namespace f4m_141c66a60 {
 void NiFree(void*);
 class NiAVObject:public NiRefObject {};
-class NiNode:public NiAVObject {};
 template<class T> class NiTObjectArray {public:virtual ~NiTObjectArray();};
 template<class T> class NiTMallocInterface {};
 template<class T,class Alloc> class NiTArray {

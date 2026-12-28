@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14113e370
 namespace f4m_14113e370 {
@@ -13,12 +14,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-public:
-    BSPointerHandle(const BSPointerHandle& other) throw() : U(other) {}
-};
 
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

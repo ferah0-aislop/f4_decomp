@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1403fa2b0
 namespace f4m_1403fa2b0 {
@@ -454,10 +456,6 @@ template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
 };
-template<class T, class Storage> class BSPointerHandle : public Storage {
-public:
-    BSPointerHandle() {}
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class TESBoundObject;
@@ -644,18 +642,6 @@ class TESContainer;
 class TESObject;
 class TESBoundObject;
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    struct Stack;
-
-    static BGSInventoryItem& GetScratchItem();
-    unsigned int SumStackCounts() const;
-
-    TESBoundObject* pObject;
-    Stack* pStackData;
-};
 
 // src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
 class BGSInventoryList
@@ -1041,12 +1027,6 @@ enum ForEachResult { kStop = 0, kContinue = 1 };
 
 class TESBoundObject;
 class ExtraDataList;
-class BGSInventoryItem {
-public:
-  TESBoundObject *pObject;
-  void *pStackData;
-  static BGSInventoryItem &GetScratchItem();
-};
 class BGSInventoryList {
 public:
   char pad00[0x58];

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x14031c050
 namespace f4m_14031c050 {
@@ -662,13 +663,6 @@ struct MemoryContext {
 };
 
 
-class TESFile {
-public:
-  char fileState[0x2b0];
-  unsigned short formVersion, formVersionFlags;
-  unsigned currentChunk;
-  unsigned uiChunkSize;
-};
 class TESForm;
 extern void FUN_140153d70(TESForm *self, bool abInit) throw();
 extern unsigned char FUN_1401312a0(TESFile *self) throw();
@@ -843,9 +837,9 @@ bool TESLevItem::Load(TESFile *apFile) throw() {
     switch (FUN_1401316e0(apFile)) {
     case 'DIDE': {
       MemoryContext context(0x62);
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = static_cast<char *>(scrap.pPtr);
-      FUN_1401317f0(apFile, buffer, apFile->uiChunkSize);
+      FUN_1401317f0(apFile, buffer, apFile->m_actualChunkSize);
       SetFormEditorID(buffer);
       break;
     }
@@ -916,7 +910,7 @@ bool TESLevItem::Load(TESFile *apFile) throw() {
       case 'OLVL': {
         FileLeveledObject fileLevObj = {};
         FUN_1401317f0(apFile, &fileLevObj, sizeof(fileLevObj));
-        if (apFile->formVersion < 69)
+        if (apFile->m_currentform.sFormVersion < 69)
           fileLevObj.chanceNone = 0;
         DAT_1458e36e0 = FUN_14015bb10(
             fileLevObj.level, fileLevObj.count, fileLevObj.chanceNone,

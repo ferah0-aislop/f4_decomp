@@ -9,6 +9,7 @@
 #include <math.h>
 #include <intrin.h>
 #include "TESObjectCELL.h"
+#include "BGSKeyword.h"
 
 class BGSEquipSlot;
 class BGSScene;
@@ -33,7 +34,6 @@ public:
     bool FUN_14042d1b0() const;                  // TESTopicInfo::QHasCustomOutputModel
     BGSSoundOutput* FUN_140622bf0() const;       // TESTopicInfo::GetSoundOutputModel
 };
-class BGSKeyword : public TESForm {};
 class TESFurniture : public TESBoundObject {
 public:
     char pad020[0x15c];

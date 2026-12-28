@@ -15,6 +15,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140018010
 namespace f4m_140018010 {
@@ -555,10 +556,6 @@ class BSUntypedPointerHandle {
     unsigned int value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-    Handle handle;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

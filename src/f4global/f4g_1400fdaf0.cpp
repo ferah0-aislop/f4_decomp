@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiObject.h"
 
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
@@ -23,11 +24,6 @@ inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allo
 inline void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
 
-class NiObject : public NiRefObject
-{
-public:
-    NiObject* Clone();
-};
 
 class NiObjectNET : public NiObject
 {

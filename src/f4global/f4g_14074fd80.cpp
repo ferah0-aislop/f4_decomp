@@ -16,6 +16,7 @@
 #include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "HandleManager.h"
 
 class TESWorldSpace;
 class DoorTeleportData;
@@ -449,9 +450,6 @@ private:
     unsigned int previousContext;
 };
 
-class HandleManager
-{
-};
 
 struct ObjectHandleEntry
 {

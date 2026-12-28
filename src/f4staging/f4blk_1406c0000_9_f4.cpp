@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x1406c9250
 namespace f4m_1406c9250 {
@@ -116,7 +118,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 template <class Handle> class BSPointerHandleManager {
@@ -126,7 +127,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -500,12 +500,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
 
 struct HandleTableEntry
 {
@@ -524,7 +518,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& outPtr)
     {
-        uint32_t raw = handle.handle.handle;
+        uint32_t raw = handle.handle;
         if (raw != 0)
         {
             uint32_t index = raw & 0x1FFFFFu;
@@ -535,7 +529,7 @@ public:
             if ((entry.flags & 0x4000000u) == 0 || (entry.flags & 0x3E00000u) != age ||
                 ((static_cast<uint32_t>(outPtr.pObject->refObject.uiRefCount) >> 11) != index))
             {
-                handle.handle.handle = 0;
+                handle.handle = 0;
                 outPtr = 0;
             }
         }

@@ -9,15 +9,13 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <string.h>
+#include "NiAVObject.h"
 
 // @f4 0x141cbd080
 namespace f4m_141cbd080 {
 // src: PC_PDB_2019 0x141cbd080
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
 template <class T>
 class NiPointer
@@ -219,7 +217,6 @@ bool FUN_141cbd210(const Item_141cbd210* item, const Ref_141cbd210* ref)
 namespace f4m_141cbd230 {
 // src: modding community, scene graph inheritance
 class NiObjectNET : public NiObject {};
-class NiAVObject : public NiObjectNET {};
 
 class NiNode;
 class BSMultiBoundRoom;

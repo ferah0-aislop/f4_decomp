@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "TESFullName.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x140c7a120
 namespace f4m_140c7a120 {
@@ -354,14 +355,6 @@ public:
     TESForm* menuDisplayObject;
 };
 
-class BGSKeywordForm {
-public:
-    virtual ~BGSKeywordForm();
-
-    BGSKeyword** keywords;
-    uint32_t keywordCount;
-    const BGSKeywordForm* keywordBase;
-};
 
 // src: modding community for the form layout and reasoned names for the effect data.
 class EffectSetting : public TESForm, public TESFullName, public BGSMenuDisplayObject, public BGSKeywordForm {

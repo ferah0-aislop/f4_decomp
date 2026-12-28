@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include "BSExtraData.h"
 #include "BSTArray_inst.h"
+#include "NiNode.h"
 
 // @f4 0x1400c7a00
 namespace f4m_1400c7a00 {
@@ -77,7 +78,6 @@ public:
 };
 
 class NiRTTI;
-class NiNode;
 
 // src: PDB 1.10.155 (the virtual slots up to IsNode, by their names)
 class NiObject
@@ -100,10 +100,6 @@ class NiAVObject : public NiObjectNET
 {
 };
 
-// src: PDB 1.10.155 (the base chain only)
-class NiNode : public NiAVObject
-{
-};
 
 // src: PDB 1.10.155 (the base and the scene-object member)
 class NiCollisionObject : public NiObject

@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x1408a4200
 namespace f4m_1408a4200 {
@@ -889,12 +890,6 @@ public:
     BSFixedString name;
 };
 
-// The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
-class BGSSaveGameBuffer {
-public:
-    // BGSSaveGameBuffer::SaveString  // src: modding community (Buffout 4 PDB)
-    void FUN_140d09b30(const char* string, uint32_t flags);
-};
 
 // A hash table: names to combat behavior trees.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -920,8 +915,8 @@ public:
 struct SaveTreeNames {
     BSContainer::ForEachResult operator()(BSFixedString& name, CombatBehaviorTree*& tree)
     {
-        buffer->FUN_140d09b30(name.QString(), 0);
-        buffer->FUN_140d09b30(tree->name.QString(), 0);
+        buffer->SaveString(name.QString(), 0);
+        buffer->SaveString(tree->name.QString(), 0);
         return BSContainer::kContinue;
     }
 

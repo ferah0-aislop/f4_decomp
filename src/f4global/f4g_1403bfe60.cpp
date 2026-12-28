@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiTransform.h"
+#include "NiTObjectArray.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 extern __declspec(thread) unsigned DAT_146a8c9c0;
@@ -26,15 +27,6 @@ class NiAVObject : public NiRefObject {
     char padB0[0x70];
 };
 
-template <class T> class NiTObjectArray {
-  public:
-    virtual ~NiTObjectArray();
-    T *m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiNode : public NiAVObject {
   public:

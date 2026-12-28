@@ -8,6 +8,8 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "BSPointerHandle.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1403b4d90
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -16,7 +18,6 @@ namespace f4m_1403b4d90 {
 
 class TESObjectREFR;
 class TESObjectCELL;
-class TESWorldSpace;
 class ExtraDataList;
 class bhkWorld;
 struct LOADED_CELL_DATA;
@@ -30,19 +31,12 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class ExtraDataList {
 public:
     bhkWorld* GetbhkWorld() const;
 };
 
-class TESWorldSpace {
-public:
-    float GetDefaultWaterHeight();
-};
 
 class ExteriorCellSingleton {
 public:

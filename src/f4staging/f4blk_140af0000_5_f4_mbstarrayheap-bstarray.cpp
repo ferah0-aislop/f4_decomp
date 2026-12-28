@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140af5590
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -140,17 +141,6 @@ struct BSTTuple
 
 
 
-// src: PDB 1.10.155 (member, GetEquippedStackID, IsEquipped and its parameter); a private stand-in until include/ has
-// it
-class BGSInventoryItem
-{
-public:
-    unsigned int GetEquippedStackID() const;
-    bool IsEquipped(unsigned int auiStackID) const;
-
-    TESBoundObject* pObject;
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (the closure's members, in its order, and its call operator; the closure's name and the call
 // operator's parameter name are ours)

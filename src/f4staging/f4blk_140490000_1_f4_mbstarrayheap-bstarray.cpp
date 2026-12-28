@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include <new>
 #include "TESFullName.h"
+#include "BGSLocation.h"
+#include "TESTexture.h"
 
 // @f4 0x140491910
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -98,9 +100,6 @@ class TESWaterForm : public TESForm
 class BGSEncounterZone : public TESForm
 {
 };
-class BGSLocation : public TESForm
-{
-};
 class BGSMusicType : public TESForm
 {
 };
@@ -185,11 +184,6 @@ struct CellMapData
         return i;
     }
     Entry* end() const { return entries ? entries + capacity : 0; }
-};
-class TESTexture : public BaseFormComponent
-{
-  public:
-    BSFixedString TextureName;
 };
 class TESWorldSpace : public TESForm, public TESFullName, public TESTexture
 {

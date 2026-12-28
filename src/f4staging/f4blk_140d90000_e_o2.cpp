@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d9e3b0
 namespace f4m_140d9e3b0 {
@@ -758,10 +759,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 
 class HandleManager;
 struct HandleEntry {

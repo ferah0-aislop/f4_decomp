@@ -15,6 +15,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "TESObject.h"
+#include "BGSInventoryItem.h"
 
 // src: PC_PDB_2019 0x141266530 (function name and the locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
@@ -463,7 +464,6 @@ public:
     uint8_t unknown020[0x48];
 };
 
-class BGSInventoryItem;
 class ContainerItemExtra;
 
 // src: PDB 1.10.155 (members); a private stand-in until include/ has it
@@ -524,19 +524,6 @@ protected:
     unsigned char unknown079[0x7];
 };
 
-// src: PDB 1.10.155 (class, base, member, QObject)
-class BGSInventoryItem
-{
-public:
-    class Stack;
-
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* QObject() const { return pObject; }
-
-    TESBoundObject* pObject;   // 00
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, the first two bases, the member template ForEach)
 class BGSInventoryList

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1402c40d0
 namespace f4m_1402c40d0 {
@@ -218,9 +219,6 @@ public:
     TESQuest* m_ownerQuest;     // 40
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 template <class T>
 inline bool FixupForm(T*& form, BGSScene* scene)

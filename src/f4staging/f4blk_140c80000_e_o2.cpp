@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c8e010
 namespace f4m_140c8e010 {
@@ -154,7 +155,6 @@ public:
     unsigned value;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;

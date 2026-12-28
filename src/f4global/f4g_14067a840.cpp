@@ -10,6 +10,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -24,7 +26,6 @@ inline void operator delete(void* apPtr)
 // layouts of the stand-in types; untouched ranges are gaps named by their offset; template parameter names are ours)
 
 class TESNPC;
-class NiAVObject;
 class BSFaceGenPendingHeadData;
 class BSFaceGenNiNode;
 struct BSIntrusiveRefCounted;
@@ -118,20 +119,7 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the bases, virtual slot 1 DeleteThis, the size, 0x10, gaps named by their offset)
-// src: PDB 1.10.155 (base, virtual slot 1, the size, 0x28, gaps named by their offset)
-class NiObjectNET : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-};
 
-// src: PDB 1.10.155 (base, the size, 0x120, gaps named by their offset)
-class NiAVObject : public NiObjectNET
-{
-public:
-    unsigned char unknown028[0xf8];
-};
 
 enum BS_TASK_STATE;
 enum IO_TASK_PRIORITY;

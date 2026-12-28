@@ -18,6 +18,7 @@
 #include "TESObject.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "TESDescription.h"
 
 // @f4 0x1412692b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -535,11 +536,6 @@ private:
     uint8_t unknown010[0x10];
 };
 
-// src: PDB 1.10.155 (class, base)
-class TESDescription : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (class, base)
 class BGSInstanceNamingRulesForm : public BaseFormComponent

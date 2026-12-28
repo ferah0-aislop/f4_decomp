@@ -11,6 +11,8 @@
 #include <new>
 #include "BSFixedString.h"
 #include "TESFullName.h"
+#include "TESFile.h"
+#include "BGSLocation.h"
 
 // @f4 0x1405e9070
 namespace f4m_1405e9070 {
@@ -76,11 +78,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (0x140130540 ?IsCompiledFile@TESFile@@QEBA_NXZ)
-class TESFile {
-public:
-    bool IsCompiledFile() const;
-};
 
 // src: PC_PDB_2019 (0x1405de450 ?LoadAllChildDataFromFile@TESQuest@@QEAAXPEAVTESFile@@AEAV?$BSScrapArray@PEAVTESForm@@@@@Z)
 class TESQuest {
@@ -701,7 +698,6 @@ void DialogueBranchTable::ForEachImpl(const UnloadTopicInfos& aFunctor) const
 
 // @f4 0x1405e99e0
 namespace f4m_1405e99e0 {
-class BGSLocation : public TESForm {};
 
 class BGSSaveGameBuffer
 {

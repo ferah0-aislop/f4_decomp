@@ -10,6 +10,7 @@
 #include <float.h>
 #include <new>
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x141248a50
 namespace f4m_141248a50 {
@@ -278,7 +279,6 @@ struct MemoryContext {
 };
 
 
-class NiNode : public NiRefObject {};
 
 struct NiNodePtr {
   NiNode *ptr;

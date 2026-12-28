@@ -12,6 +12,10 @@
 #include "BGSPreviewTransform.h"
 #include "BGSEquipIndex.h"
 #include "TESFullName.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
+#include "BGSInventoryItem.h"
+#include "BGSInventoryList.h"
 
 // src: PC_PDB_2019 0x140e705d0
 
@@ -226,20 +230,7 @@ public:
     BGSSoundDescriptorForm* putdownSound;
 };
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    unsigned int fileOffset;
-    unsigned int chunkOffset;
-    BSFixedString description;
-};
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** keywords;
-    unsigned int keywordCount;
-};
 
 class TESWeightForm : public BaseFormComponent
 {
@@ -325,16 +316,6 @@ template <> inline NiPointer<EquippedWeaponData>::~NiPointer()
         m_pObject->DeleteThis();
 }
 
-// src: PC_PDB_2019 0x1401a5f80
-class BGSInventoryItem
-{
-public:
-    class Stack;
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* pObject;
-    BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount>* stackData;
-};
 
 // src: the read-lock methods used by the scoped inventory lock
 template <class T> struct BSAutoLockReadLockPolicy
@@ -353,15 +334,6 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 0x1401afbd0 (scoped inventory traversal)
-class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
-{
-public:
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;
-    float fCachedWeight;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOwner;
-    mutable BSReadWriteLock RWLock;
-};
 
 // src: reasoned from the paired begin and end iterators of the inventory array.
 struct InventoryItemRange

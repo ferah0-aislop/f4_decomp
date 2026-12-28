@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140d89200
 namespace f4m_140d89200 {
@@ -971,9 +972,6 @@ public:
     uint32_t value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

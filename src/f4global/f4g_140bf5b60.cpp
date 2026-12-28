@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
+#include "TESDescription.h"
 template <class T> class NiPointer;
 #include "Workshop_WorkshopMenuNode.h"
 
@@ -15,13 +16,6 @@ class BGSPickupPutdownSounds : public BaseFormComponent
     BGSSoundDescriptorForm* putdownSound;
 };
 
-// src: RTTI and the recipe's component layout
-class TESDescription : public BaseFormComponent
-{
-    unsigned int fileOffset;
-    unsigned int chunkOffset;
-    unsigned int descriptionTextID;
-};
 
 namespace BGSTypedFormValuePair
 {

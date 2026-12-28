@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410cff60
 namespace f4m_1410cff60 {
@@ -53,21 +54,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  template <class U> BSPointerHandle(const BSPointerHandle<U, Handle> &aRhs) {
-    this->iBits = aRhs.iBits;
-  }
-  template <class U>
-  bool operator==(const BSPointerHandle<U, Handle> &aRhs) const {
-    return this->iBits == aRhs.iBits;
-  }
-  template <class U>
-  bool operator!=(const BSPointerHandle<U, Handle> &aRhs) const {
-    return this->iBits != aRhs.iBits;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;

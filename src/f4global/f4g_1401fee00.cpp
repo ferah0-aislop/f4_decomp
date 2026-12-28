@@ -19,6 +19,8 @@
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "ActorValue.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // Set while this thread already holds the physics world's lock.
 extern __declspec(thread) bool DAT_146a8d539;
@@ -35,7 +37,6 @@ extern BSFixedString DAT_1458e0af0;
 extern unsigned int DAT_1458e0af8;
 void __cdecl FUN_142b602e0();
 
-class NiAVObject;
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
@@ -63,24 +64,8 @@ public:
 
 // src: PC_PDB_2019 (NiObject, size 0x10, vptr only for this use)
 // src: PC_PDB_2019 (NiExtraData, size 0x18)
-// src: PC_PDB_2019 (NiObjectNET, size 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
 
-    BSFixedString m_kName;               // 0x10
-    void* unknown018;                    // 0x18
-    NiExtraDataContainer* pExtra;        // 0x20
-};
 
-// Stand-in for NiAVObject: the transform at 0x70 is the field the snap test reads.
-class NiAVObject : public NiObjectNET
-{
-public:
-    unsigned char unknown028[0x70 - 0x28];
-    NiTransform unknown070;   // 0x70
-};
 
 // src: PC_PDB_2019 (hknpCollisionFilter)
 class hknpCollisionFilter : public hkReferencedObject
@@ -506,7 +491,7 @@ TESObjectREFR* GetSnappedReference(const TESObjectREFR& arRefr, const NiPoint3& 
                 }
                 arStatus.status = 1;
                 pResult = pFound;
-                SnapPointCaptures captures = { &pFound->Get3D()->unknown070, &arConnectPointWS, &arStatus };
+                SnapPointCaptures captures = { &pFound->Get3D()->m_kWorld, &arConnectPointWS, &arStatus };
                 BSFixedString* pParentName = 0;   // Q14: parent-name pointer for the connect-point filter, kept for the bytes (the PDB lists no such local)
                 NiAVObject* p3D = pFound->Get3D();
                 if (p3D)

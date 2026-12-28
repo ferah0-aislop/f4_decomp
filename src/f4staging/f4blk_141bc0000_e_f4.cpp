@@ -4,6 +4,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141bce090
 namespace f4m_141bce090 {
@@ -15,13 +16,6 @@ class NiSkinPartition;
 class NiTransform;
 
 
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraData** m_ppkExtra;
-};
 
 class NiAVObject : public NiObjectNET
 {

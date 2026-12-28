@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "AITimer.h"
 #include <intrin.h>
+#include "MagicItem.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -134,14 +135,6 @@ struct BSPathingAvoidNodeRefCount
     }
 };
 
-class MagicItem
-{
-public:
-    bool IsLoaded();
-    bool IsLoading();
-    void Unload(bool abA);
-    void Preload();
-};
 
 class MagicCaster
 {

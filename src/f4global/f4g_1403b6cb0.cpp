@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <new>
+#include "NiObjectNET.h"
 
 extern SettingT<INISettingCollection> bRenamePropertiesOnMaterialSwap;
 extern __declspec(thread) void* DAT_146a8d548;
@@ -33,7 +34,6 @@ class TESWorldSpace;
 class TESObjectCELL;
 class NiNode;
 class NiAVObject;
-class NiObjectNET;
 class NiCollisionObject;
 class NiExtraData;
 class BSXFlags;
@@ -379,12 +379,6 @@ public:
     unsigned char npData[0x8];
 };
 
-class NiObjectNET : public NiRefObject {
-public:
-    BSFixedString name;
-    void* pExtra;
-    void* pControllers;
-};
 
 class NiAVObject : public NiObjectNET {
 public:

@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
 #include "TESObjectCELL.h"
+#include "NiAVObject.h"
 
 // @f4 0x140f12200
 namespace f4m_140f12200 {
@@ -372,15 +373,6 @@ struct Unknown140f12690Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// A scene graph object; its reference count sits at 0x08.  src: PC_PDB_2019 NiAVObject (NiRefObject base)
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-
-    uint32_t m_uiRefCount;
-};
 
 // A counted reference.  src: PC_PDB_2019 NiPointer
 template <class T>
@@ -939,7 +931,6 @@ namespace {
 
 class TESObjectREFR;
 class AIProcess;
-class NiAVObject;
 class Actor;
 
 struct NiPoint3
@@ -978,12 +969,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3
 	}
 };
 
-class NiAVObject
-{
-public:
-	unsigned char gap_000[0x28];
-	NiAVObject* m_pkParent;
-};
 
 struct TESObjectREFR_vtbl
 {

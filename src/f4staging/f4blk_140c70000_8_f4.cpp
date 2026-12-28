@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c780d0
 namespace f4m_140c780d0 {
@@ -15,8 +16,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140c780d0
-template <class Object, class Handle>
-class BSPointerHandle : public Handle {};
+
 
 // src: PC_PDB_2019 0x140c780d0
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;

@@ -9,12 +9,12 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140baa5b0
 namespace f4m_140baa5b0 {
 class TESObjectREFR;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle;
-template <class T, class Handle> class BSPointerHandle;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -49,10 +49,6 @@ extern HandleEntry DAT_1438cd030[];
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& h) { this->value = h.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class HandleManager;

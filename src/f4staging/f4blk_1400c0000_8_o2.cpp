@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1400c80a0
 namespace f4m_1400c80a0 {
@@ -131,9 +132,6 @@ public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>, reduced)
 template <class T, class Allocator = BSTArrayHeapAllocator>

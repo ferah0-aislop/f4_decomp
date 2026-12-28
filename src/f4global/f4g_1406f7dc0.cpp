@@ -10,6 +10,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <new>
+#include "HandleManager.h"
 
 class BGSProcedureSandboxExecState;
 class BSFurnitureMarker;
@@ -69,7 +70,7 @@ bool FUN_14000ac90(const ObjectRefHandle& aHandle, NiPointer<TESObjectREFR>& spS
 }
 
 // PC_PDB_2019 BSPointerHandleManagerInterface and BSPointerHandleSmartPointer wrappers.
-class HandleManager {};
+
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(ObjectRefHandle& aHandle, NiPointer<TESObjectREFR>& spOut) {

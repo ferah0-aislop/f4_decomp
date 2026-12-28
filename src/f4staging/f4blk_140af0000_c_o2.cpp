@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "BSTArray_inst.h"
 #include <stdint.h>
+#include "BGSInventoryItem.h"
 
 // @f4 0x140afc050
 namespace f4m_140afc050 {
@@ -531,7 +532,6 @@ struct Stack_140afce90 { char pad[0x10]; Stack_140afce90* next; ExtraDataList* e
 struct PlayerBase_140afce90 { char pad[8]; };
 class PlayerCharacter : public PlayerBase_140afce90 { public: bool IsFriendAnOwner(TESForm* f, int v) const; };
 struct InvBase_140afce90 { void* a; void* b; };
-class BGSInventoryItem : public InvBase_140afce90 { public: int GetInventoryValue(unsigned int a, bool b) const; };
 extern PlayerCharacter* DAT_145aa4388;
 struct Functor_140afce90 { bool* result; BGSInventoryItem* item; unsigned int* count; };
 int FUN_140afce90(Functor_140afce90* f, Stack_140afce90* s)

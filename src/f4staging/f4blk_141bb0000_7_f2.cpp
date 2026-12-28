@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x141bb7110
 namespace f4m_141bb7110 {
@@ -104,13 +105,6 @@ public:
     NiBound worldBound;
     unsigned char remaining[0x60];
 };
-template<class T> class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* data;
-    unsigned short capacity, freeIndex, size, growth;
-};
 class NiNode : public NiAVObject
 {
 protected:
@@ -129,7 +123,7 @@ static_assert(sizeof(NiBillboardNode) == 0x150, "NiBillboardNode layout");
 
 void NiBillboardNode::UpdateWorldBound()
 {
-    if (children.size)
+    if (children.m_usESize)
     {
         float distance = (worldBound.center - world.translate).Length();
         worldBound.Set(world.translate, worldBound.fRadius + distance);

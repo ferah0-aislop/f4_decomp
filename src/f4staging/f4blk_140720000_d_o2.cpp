@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "TESForm.h"
+#include "MagicItem.h"
 
 // @f4 0x14072d020
 namespace f4m_14072d020 {
@@ -249,8 +250,6 @@ public:
     uint8_t cFormType;
 };
 
-class MagicItem : public TESForm {
-};
 
 class FOScriptFunctions {
 public:
@@ -410,8 +409,6 @@ public:
 };
 
 
-class MagicItem : public TESForm {
-};
 
 void FUN_141b0f450(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
 extern MemoryManager DAT_1438cc980;                                   // the memory manager singleton

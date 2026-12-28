@@ -10,24 +10,18 @@
 #include "NiTransform.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
 
 // @f4 0x140fe0090
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace f4m_140fe0090 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiAVObject;
 class TESAmmo;
 class TESObjectWEAP;
 class BGSProjectile;
 
 
-class NiAVObject
-{
-public:
-    char pad_000[0x70];
-    NiTransform m_kWorld;   // 0x70
-};
 
 // Instance data shared by object instances; intrusively reference counted (count at 0x08).
 class TBO_InstanceData

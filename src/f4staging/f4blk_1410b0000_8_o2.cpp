@@ -12,6 +12,9 @@
 #include <xmmintrin.h>
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410b8170
 namespace f4m_1410b8170 {
@@ -28,15 +31,6 @@ enum ENUM_FORM_ID : int {
 
 
 
-// src: modding community
-class BGSKeywordForm {
-protected:
-    virtual ~BGSKeywordForm();
-
-    const void* keywordInterface;
-    const void* keywords;
-    uint32_t keywordCount;
-};
 
 // src: modding community
 class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordForm {
@@ -71,15 +65,6 @@ protected:
     const void* equipSlot;
 };
 
-// src: modding community
-class TESDescription {
-protected:
-    virtual ~TESDescription();
-
-    uint32_t fileOffset;
-    uint32_t descriptionLength;
-    void* descriptionText;
-};
 
 // src: RTTI
 class TESShout : public TESForm, public TESFullName, public BGSMenuDisplayObject, public BGSEquipType, public TESDescription {
@@ -211,11 +196,7 @@ public:
 class TBO_InstanceData;
 
 // src: PC_PDB_2019 0x1410b8170
-class BGSObjectInstance {
-public:
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
+
 
 class CombatUtilities {
 public:

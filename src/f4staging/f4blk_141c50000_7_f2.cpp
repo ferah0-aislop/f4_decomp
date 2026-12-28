@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x141c57850
 #pragma push_macro("NI_INFINITY")
@@ -333,14 +334,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template<class T> class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-};
 
 
 class NiNode : public NiAVObject

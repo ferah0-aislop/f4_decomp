@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "Workshop_WorkshopMenuNode.h"
+#include "TESDescription.h"
 
 class TESConditionItem;
 class ConstructibleItemArray;
@@ -16,14 +17,6 @@ public:
     BGSSoundDescriptorForm* putdownSound;
 };
 
-// src: RTTI and the recipe's inherited description component.
-class TESDescription : public BaseFormComponent
-{
-public:
-    unsigned int fileOffset;
-    unsigned int chunkOffset;
-    BGSLocalizedString* description;
-};
 
 // src: PC_PDB_2019 0x140243fc0
 template <int KeywordType>

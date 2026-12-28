@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1410c7030
 namespace f4m_1410c7030 {
@@ -689,10 +690,6 @@ public:
     uint8_t pad00[0x28];
 };
 
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
 
 // src: symbol map (SaveGameWarning)
 void SaveGameWarning(const char* format, ...);
@@ -1382,10 +1379,6 @@ public:
     uint8_t pad00[0x28];
 };
 
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
 
 // src: symbol map (SaveGameWarning)
 void SaveGameWarning(const char* format, ...);
@@ -1597,10 +1590,6 @@ public:
     uint8_t pad00[0x28];
 };
 
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
 
 // src: symbol map (SaveGameWarning)
 void SaveGameWarning(const char* format, ...);

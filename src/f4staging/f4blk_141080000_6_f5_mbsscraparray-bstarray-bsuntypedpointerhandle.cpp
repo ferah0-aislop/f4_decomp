@@ -15,6 +15,8 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BGSSaveLoadScrapBuffer.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1410866a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -28,22 +30,6 @@ namespace f4m_1410866a0 {
 class CombatBlackboard;
 class HandleManager;
 
-class BGSSaveLoadScrapBuffer {
-public:
-  char *pBuffer;
-  ScrapHeap *pScrapHeap;
-  unsigned uiSize;
-};
-class BGSLoadGameBuffer {
-public:
-  virtual ~BGSLoadGameBuffer();
-  virtual unsigned char GetVersion();
-  BGSSaveLoadScrapBuffer Buffer;
-  unsigned iBufferSize, iBufferPosition;
-  void LoadDataEndian(void *apData, unsigned auiSize, unsigned auiElementSize);
-  unsigned LoadVariableSizedValue();
-  bool LoadFormID(unsigned &aiFormID);
-};
 
 extern TESForm *FUN_140152c90(unsigned aiSearchID);
 template <class T, class Manager> class BSPointerHandleManagerInterface {

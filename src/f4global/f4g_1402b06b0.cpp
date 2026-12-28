@@ -20,6 +20,7 @@
 #include "OBJ_REFR.h"
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 
 
@@ -57,7 +58,6 @@ class NiGeometry;
 class NiLight;
 class NiNode;
 class NiObjectGroup;
-class NiObjectNET;
 class NiParticleSystem;
 class NiParticles;
 class NiRTTI;
@@ -104,28 +104,6 @@ public:
 };
 
 
-class NiObjectNET : public NiObject
-{
-public:
-    enum CopyType;
-
-protected:
-    NiObjectNET();
-
-public:
-    virtual ~NiObjectNET();
-
-    static const NiRTTI ms_RTTI;
-    static NiObjectNET::CopyType ms_eCopyType;
-    static char ms_cAppendCharacter;
-
-    const BSFixedString& GetName() const { return m_kName; }
-    NiExtraData* GetExtraData(const BSFixedString& arKey) const;
-
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 
 class NiAVObject : public NiObjectNET

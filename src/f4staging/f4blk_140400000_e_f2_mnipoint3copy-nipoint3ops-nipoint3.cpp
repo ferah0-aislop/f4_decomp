@@ -9,6 +9,7 @@
 #include <math.h>
 #include <string.h>
 #include "TESBoundObject.h"
+#include "TESFile.h"
 
 // @f4 0x14040e9e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -19,11 +20,6 @@ namespace f4m_14040e9e0 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class TESFile
-{
-  public:
-    bool NextChunk();
-};
 extern unsigned FUN_1401312a0(TESFile*);
 // The chunk selector compares the full 32-bit chunk ID.
 extern int FUN_1401316e0(TESFile*);

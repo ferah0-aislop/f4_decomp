@@ -16,6 +16,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BGSInventoryItem.h"
 
 // src: PC_PDB_2019 0x140ec0380 (function name, parameter)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -102,11 +103,6 @@ enum ITEM_REMOVE_REASON
 };
 class MagicCaster;
 class TESContainer;
-class BGSInventoryItem
-{
-public:
-    class Stack;
-};
 class BGSBehaviorRootData;
 class BGSStatic;
 class TESModel;

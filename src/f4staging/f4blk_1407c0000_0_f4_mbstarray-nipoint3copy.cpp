@@ -13,6 +13,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1407c0ec0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -109,10 +110,6 @@ public:
 void FUN_141b97820(NiAVObject* apObject, BSFixedString&& aName); // NiObjectNET::SetName
 
 
-class TESWorldSpace : public TESForm {
-public:
-    virtual const char* GetFormEditorID() const;
-};
 
 struct BGSTerrainSettings {
     ~BGSTerrainSettings() {}

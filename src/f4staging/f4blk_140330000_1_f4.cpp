@@ -4,6 +4,10 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESFullName.h"
+#include "TESFile.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
+#include "TESTexture.h"
 
 // @f4 0x140331710
 namespace f4m_140331710 {
@@ -279,14 +283,10 @@ TESObjectARMO::TESObjectARMO()
 namespace f4m_140331c80 {
 class BGSAttachParentArray;
 class BGSDestructibleObjectForm;
-class BGSKeywordForm;
 class BGSMessageIcon;
 class BGSModelMaterialSwap;
-class TESDescription;
-class TESFile;
 class TESForm;
 class TESModel;
-class TESTexture;
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 
 struct MemoryContext {
@@ -306,13 +306,6 @@ public:
   };
 };
 
-class TESFile {
-public:
-  char fileState[0x2b0];
-  unsigned short formVersion;
-  char chunkHeader[6];
-  unsigned uiChunkSize;
-};
 extern int FUN_1401312a0(TESFile *self);
 extern void FUN_140154520(TESForm *self, class TESFile *apFile);
 extern void FUN_140153d70(TESForm *self, bool abInit);
@@ -463,11 +456,6 @@ public:
   void *pSwapForm;
   float fColorRemappingIndex;
 };
-class TESTexture {
-public:
-  void *methods;
-  void *TextureName;
-};
 class TESIcon : public TESTexture {};
 class BGSMessageIcon {
 public:
@@ -501,14 +489,6 @@ public:
   void *methods;
   BGSImpactDataSet *pImpactDataSet;
   BGSMaterialType *pMaterialType;
-};
-class BGSKeywordForm {
-public:
-  char state[32];
-};
-class TESDescription {
-public:
-  char state[24];
 };
 class BGSInstanceNamingRulesForm {
 public:
@@ -575,9 +555,9 @@ bool TESObjectARMO::Load(TESFile *apFile) {
     switch (chunk) {
     case 'DIDE': {
       MemoryContext editorContext(0x62);
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
-      FUN_1401317f0(apFile, buffer, apFile->uiChunkSize);
+      FUN_1401317f0(apFile, buffer, apFile->m_actualChunkSize);
       SetFormEditorID(buffer);
       break;
     }
@@ -603,49 +583,49 @@ bool TESObjectARMO::Load(TESFile *apFile) {
       FUN_140159870(&fullName, apFile);
       break;
     case '2OCI': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       FUN_140131a50(apFile, buffer);
       FUN_1400b6840(&bipedModel.inventoryIcon[1], buffer);
       break;
     }
     case 'NOCI': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       FUN_140131a50(apFile, buffer);
       FUN_1400b6840(&bipedModel.inventoryIcon[0], buffer);
       break;
     }
     case '2CIM': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       FUN_140131a50(apFile, buffer);
       FUN_1401426b0(&bipedModel.messageIcon[1], buffer);
       break;
     }
     case 'OCIM': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       FUN_140131a50(apFile, buffer);
       FUN_1401426b0(&bipedModel.messageIcon[0], buffer);
       break;
     }
     case '2DOM': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       FUN_140131a50(apFile, buffer);
       bipedModel.worldModel[0].SetModel(buffer);
       break;
     }
     case '4DOM': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       FUN_140131a50(apFile, buffer);
       bipedModel.worldModel[1].SetModel(buffer);
       break;
     }
     case 'TCMB': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       FUN_140131a50(apFile, buffer);
       bipedModel.ConstraintTemplate.SetModel(buffer);
@@ -778,7 +758,7 @@ bool TESObjectARMO::Load(TESFile *apFile) {
     }
     case 'MANF':
       FUN_140331160(&data, apFile);
-      if (apFile->formVersion < 68)
+      if (apFile->m_currentform.sFormVersion < 68)
         data.usRating = static_cast<unsigned short>(data.usRating * 0.01f);
       break;
     case 'PYTE': {

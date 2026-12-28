@@ -15,6 +15,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401ec030
 namespace f4m_1401ec030 {
@@ -280,9 +281,6 @@ namespace f4m_1401ec250 {
 void FUN_141b10fc0(BSTArrayBase* base);
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
@@ -790,9 +788,6 @@ namespace f4m_1401ecb60 {
 // returns its index, or 0xFFFFFFFF when the array could not grow.
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
 // The engine's reference-counting pointer.
 template <class T>
@@ -1178,12 +1173,6 @@ public:
     };
 };
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -1192,7 +1181,7 @@ public:
     ~NiPointerNiAVObject() throw()
     {
         NiAVObject* p = object;
-        if (p && AtomicDecrement(&p->refCount) == 0)
+        if (p && AtomicDecrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount)) == 0)
             p->DeleteThis();
     }
     NiAVObject* object;

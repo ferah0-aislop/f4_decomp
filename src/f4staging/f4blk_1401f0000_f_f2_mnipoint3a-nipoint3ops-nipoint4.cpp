@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
 #include <math.h>
+#include "NiAVObject.h"
 
 // @f4 0x1401ff910
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -66,12 +67,6 @@ class NiQuaternion
     void ToRotation(NiMatrix3& rot) const;
 };
 
-class NiAVObject
-{
-  public:
-    char objectAndLocalTransform[0x70];
-    NiTransform world;
-};
 
 // Get3D occupies slot 140 on the reference's primary virtual table.
 struct ReferenceTable
@@ -140,7 +135,7 @@ BSContainer::ForEachResult lambda_251b328ca0810e9aa5057e781d3511e9::operator()(
         const NiPoint3& targetPoint = arspTargetSnapPoint->position;
         NiPoint3 diff = item->position - targetPoint;
         const ReferenceTable* table = *reinterpret_cast<const ReferenceTable* const*>(refr);
-        const NiTransform& world = table->Get3D(refr)->world;
+        const NiTransform& world = table->Get3D(refr)->m_kWorld;
         __declspec(align(16)) NiPoint3A translate;
         translate.x = world.m_Translate.x;
         translate.y = world.m_Translate.y;

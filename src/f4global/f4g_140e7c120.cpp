@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include <float.h>
+#include "MagicItem.h"
 
 class TESNPC : public TESForm {};
 class BGSKeyword;
@@ -17,7 +18,6 @@ class PackageTarget;
 class TESDataHandler;
 class ProcessLists;
 class TESPackage;
-class MagicItem : public TESForm {};
 class BGSListForm : public TESForm {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;

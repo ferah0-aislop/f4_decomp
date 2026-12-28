@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdlib.h>
+#include "NiTArray.h"
 
 // @f4 0x1428d5050
 namespace f4m_1428d5050 {
@@ -63,30 +64,6 @@ public:
     static void Deallocate(T* pArray);
 };
 
-template <class T, class TAlloc>
-class NiTArray
-{
-public:
-    NiTArray(unsigned int uiMaxSize = 0, unsigned int uiGrowBy = 1)
-    {
-        m_usMaxSize = (unsigned short)uiMaxSize;
-        m_usGrowBy = (unsigned short)uiGrowBy;
-        m_usSize = 0;
-        m_usESize = 0;
-        if (m_usMaxSize > 0)
-            m_pBase = TAlloc::Allocate(m_usMaxSize);
-        else
-            m_pBase = 0;
-    }
-    virtual ~NiTArray();
-    void SetSize(unsigned int uiSize);
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 template <class T>
 class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> >

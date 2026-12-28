@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142ab0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueInfo.h"
 
 
 // @f4 0x142ab9010
@@ -605,12 +606,6 @@ void FUN_142ab9520()
 // @f4 0x142ab9530
 namespace f4m_142ab9530 {
 struct Setting;
-struct ActorValueInfo {
-    void* dispatch;
-    void* sourceFiles;
-    unsigned flags;
-    unsigned formId;
-};
 extern ActorValueInfo** FUN_14006b1f0();
 
 struct CombatMagicRule {
@@ -660,7 +655,7 @@ extern void FUN_14105ab70();
 extern void FUN_14105baa0();
 
 void FUN_142ab9530() {
-    DAT_145ad7b80[0].formId = FUN_14006b1f0()[27]->formId;
+    DAT_145ad7b80[0].formId = FUN_14006b1f0()[27]->iFormID;
     DAT_145ad7b80[0].inverted = false;
     DAT_145ad7b80[0].enabled = true;
     DAT_145ad7b80[0].scale = 1.0f;
@@ -670,7 +665,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[0].end = FUN_141059d70;
 
     DAT_145ad7b80[1].kind = 0;
-    DAT_145ad7b80[1].formId = FUN_14006b1f0()[1]->formId;
+    DAT_145ad7b80[1].formId = FUN_14006b1f0()[1]->iFormID;
     DAT_145ad7b80[1].inverted = false;
     DAT_145ad7b80[1].enabled = true;
     DAT_145ad7b80[1].scale = 0.5f;
@@ -680,7 +675,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[1].end = FUN_141059e00;
 
     DAT_145ad7b80[2].kind = 0;
-    DAT_145ad7b80[2].formId = FUN_14006b1f0()[72]->formId;
+    DAT_145ad7b80[2].formId = FUN_14006b1f0()[72]->iFormID;
     DAT_145ad7b80[2].inverted = false;
     DAT_145ad7b80[2].enabled = true;
     DAT_145ad7b80[2].scale = 0.33f;
@@ -730,7 +725,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[6].end = FUN_141059d70;
 
     DAT_145ad7b80[7].kind = 0x2a;
-    DAT_145ad7b80[7].formId = FUN_14006b1f0()[19]->formId;
+    DAT_145ad7b80[7].formId = FUN_14006b1f0()[19]->iFormID;
     DAT_145ad7b80[7].inverted = false;
     DAT_145ad7b80[7].enabled = true;
     DAT_145ad7b80[7].scale = 5.0f;
@@ -740,7 +735,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[7].end = FUN_141059d70;
 
     DAT_145ad7b80[8].kind = 0x18;
-    DAT_145ad7b80[8].formId = FUN_14006b1f0()[19]->formId;
+    DAT_145ad7b80[8].formId = FUN_14006b1f0()[19]->iFormID;
     DAT_145ad7b80[8].inverted = false;
     DAT_145ad7b80[8].enabled = true;
     DAT_145ad7b80[8].scale = 3.0f;
@@ -750,7 +745,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[8].end = FUN_141059d70;
 
     DAT_145ad7b80[9].kind = 0x15;
-    DAT_145ad7b80[9].formId = FUN_14006b1f0()[100]->formId;
+    DAT_145ad7b80[9].formId = FUN_14006b1f0()[100]->iFormID;
     DAT_145ad7b80[9].inverted = false;
     DAT_145ad7b80[9].enabled = true;
     DAT_145ad7b80[9].scale = 2e+01f;
@@ -770,7 +765,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[10].end = FUN_141059eb0;
 
     DAT_145ad7b80[11].kind = 0;
-    DAT_145ad7b80[11].formId = FUN_14006b1f0()[27]->formId;
+    DAT_145ad7b80[11].formId = FUN_14006b1f0()[27]->iFormID;
     DAT_145ad7b80[11].inverted = true;
     DAT_145ad7b80[11].enabled = false;
     DAT_145ad7b80[11].scale = 1.0f;
@@ -780,7 +775,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[11].end = FUN_141059d70;
 
     DAT_145ad7b80[12].kind = 0;
-    DAT_145ad7b80[12].formId = FUN_14006b1f0()[1]->formId;
+    DAT_145ad7b80[12].formId = FUN_14006b1f0()[1]->iFormID;
     DAT_145ad7b80[12].inverted = true;
     DAT_145ad7b80[12].enabled = false;
     DAT_145ad7b80[12].scale = 0.33f;
@@ -790,7 +785,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[12].end = FUN_141059d70;
 
     DAT_145ad7b80[13].kind = 0;
-    DAT_145ad7b80[13].formId = FUN_14006b1f0()[72]->formId;
+    DAT_145ad7b80[13].formId = FUN_14006b1f0()[72]->iFormID;
     DAT_145ad7b80[13].inverted = true;
     DAT_145ad7b80[13].enabled = false;
     DAT_145ad7b80[13].scale = 0.1f;
@@ -800,7 +795,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[13].end = FUN_141059d70;
 
     DAT_145ad7b80[14].kind = 0;
-    DAT_145ad7b80[14].formId = FUN_14006b1f0()[78]->formId;
+    DAT_145ad7b80[14].formId = FUN_14006b1f0()[78]->iFormID;
     DAT_145ad7b80[14].inverted = true;
     DAT_145ad7b80[14].enabled = false;
     DAT_145ad7b80[14].scale = 1.0f;
@@ -810,7 +805,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[14].end = FUN_141059d70;
 
     DAT_145ad7b80[15].kind = 0x1f;
-    DAT_145ad7b80[15].formId = FUN_14006b1f0()[27]->formId;
+    DAT_145ad7b80[15].formId = FUN_14006b1f0()[27]->iFormID;
     DAT_145ad7b80[15].inverted = true;
     DAT_145ad7b80[15].enabled = false;
     DAT_145ad7b80[15].scale = 1.0f;
@@ -860,7 +855,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[19].end = FUN_141059d70;
 
     DAT_145ad7b80[20].kind = 0xb;
-    DAT_145ad7b80[20].formId = FUN_14006b1f0()[33]->formId;
+    DAT_145ad7b80[20].formId = FUN_14006b1f0()[33]->iFormID;
     DAT_145ad7b80[20].inverted = true;
     DAT_145ad7b80[20].enabled = false;
     DAT_145ad7b80[20].scale = 1.0f;
@@ -870,7 +865,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[20].end = FUN_141059d70;
 
     DAT_145ad7b80[21].kind = 0x31;
-    DAT_145ad7b80[21].formId = FUN_14006b1f0()[33]->formId;
+    DAT_145ad7b80[21].formId = FUN_14006b1f0()[33]->iFormID;
     DAT_145ad7b80[21].inverted = true;
     DAT_145ad7b80[21].enabled = false;
     DAT_145ad7b80[21].scale = 1.0f;
@@ -890,7 +885,7 @@ void FUN_142ab9530() {
     DAT_145ad7b80[22].end = FUN_141059d70;
 
     DAT_145ad7b80[23].kind = 0;
-    DAT_145ad7b80[23].formId = FUN_14006b1f0()[21]->formId;
+    DAT_145ad7b80[23].formId = FUN_14006b1f0()[21]->iFormID;
     DAT_145ad7b80[23].inverted = true;
     DAT_145ad7b80[23].enabled = false;
     DAT_145ad7b80[23].scale = 1.0f;

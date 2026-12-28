@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411b9eb0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -211,11 +212,6 @@ public:
 
 class HandleManager;
 
-// src: PC_PDB_2019 BSPointerHandle<T>
-template <class T, class H>
-class BSPointerHandle : public H
-{
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

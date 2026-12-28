@@ -12,6 +12,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "TESFaction.h"
 
 // @f4 0x140f0a0e0
 namespace f4m_140f0a0e0 {
@@ -457,10 +458,6 @@ extern int DAT_1438cce00;
 void FUN_141b0f450(MemoryManager *, int *);
 
 class Actor : public WorldReference {};
-class TESFaction {
-public:
-  void FUN_1405a55c0(unsigned, bool);
-};
 void FUN_140d87870(Actor *, bool);
 struct Crime {
   unsigned iRefCount, ecrime;
@@ -540,7 +537,7 @@ void ProcessLists::RemoveAllCrimesforAnActor(Actor *apActor) {
       if (criminal.ptr == apActor) {
         TESFaction *faction = crime->pCrimeFaction;
         if (faction && !DAT_1458cee98->FUN_140f0af10(faction, crime))
-          faction->FUN_1405a55c0(0, false);
+          faction->SetPCAnEnemy(0, false);
         ReferencePtr victim;
         {
           unsigned raw = crime->hCrimetarget.value;

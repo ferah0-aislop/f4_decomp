@@ -3,6 +3,7 @@
 #include "Actor.h"
 #include "ActorValueOwner.h"
 #include "BSPointerHandle.h"
+#include "BGSObjectInstance.h"
 
 class ActorValueInfo;
 class BGSAction;
@@ -34,13 +35,6 @@ public:
     long refCount;                 // 0x08
 };
 
-// A form plus the instance data of one of its object modifications. // src: PDB 1.10.155
-class BGSObjectInstance
-{
-public:
-    TESBoundObject* pObject;          // 0x00
-    TBO_InstanceData* pInstanceData;  // 0x08
-};
 
 // The body part of the limb that took the hit. // src: PDB 1.10.155
 class BGSBodyPart
@@ -237,7 +231,7 @@ unsigned int FUN_1409db6b0(BGSInventoryItem* apItem, const DamageExternalLimbFun
                 FUN_1402f7b50(&arObject, *arFunctor->parmorObj, nullptr);
                 FUN_140e1c0b0(DAT_1459d75c8, arFunctor->arHitActor, &arObject, 1u, nullptr,
                               *arFunctor->uistackcount, false, true, false, false, nullptr);
-                TBO_InstanceData* pInstanceData = arObject.pInstanceData;
+                TBO_InstanceData* pInstanceData = arObject.spInstanceData;
                 if (pInstanceData != nullptr && _InterlockedDecrement(&pInstanceData->refCount) == 0)
                 {
                     delete pInstanceData;

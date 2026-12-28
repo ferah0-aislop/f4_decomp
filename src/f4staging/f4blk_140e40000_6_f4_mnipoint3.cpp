@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
 
 // @f4 0x140e46aa0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -90,12 +91,6 @@ public:
     signed char cWeaponType;   // 2cf
 };
 
-class NiAVObject
-{
-public:
-    char pad000[0xa0];
-    NiPoint3 kWorldTranslate;   // a0
-};
 
 class TESObjectREFR
 {
@@ -165,7 +160,7 @@ bool AIProcess::AimAtTarget(Actor* apActor, TESObjectREFR* apTarget, bool abHigh
     BGSProjectile* pprojectile = pweapon ? pweapon->GetProjectile(pammo, static_cast<const TESObjectWEAP::InstanceData*>(weapon.spInstanceData.get())) : 0;
 
     NiAVObject* pfireNode = apActor->GetFireNode(weaponEquipIndex);
-    NiPoint3 releasePoint = pfireNode ? pfireNode->kWorldTranslate : apActor->kLocation;
+    NiPoint3 releasePoint = pfireNode ? pfireNode->m_kWorld.m_Translate : apActor->kLocation;
 
     if (pprojectile)
     {

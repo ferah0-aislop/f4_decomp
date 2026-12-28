@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140113420
 namespace f4m_140113420 {
@@ -57,16 +58,8 @@ int64_t FUN_140113480(uint64_t argument1,int argument2,uint32_t argument3,int64_
 
 // @f4 0x140113930
 namespace f4m_140113930 {
-class TESWorldSpace;
 
 
-// src: PC_PDB_2019 (TESWorldSpace)
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetPersistentCell() const;
-    TESObjectCELL* GetCellFromKey(unsigned int auiKey) const;
-};
 
 // src: PC_PDB_2019 (BSTArray)
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase

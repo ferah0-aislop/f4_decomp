@@ -5,11 +5,11 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x141c8e250
 namespace f4m_141c8e250 {
 
-class NiNode : public NiRefObject {};
 
 
 namespace BSModelDB {

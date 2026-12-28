@@ -6,6 +6,8 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include <new>
+#include "NiObjectNET.h"
+#include "NiTArray.h"
 
 // @f4 0x141d69fc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -65,13 +67,6 @@ public:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155 (base); its virtual slots by their offset
-// src: PDB 1.10.155 (base; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-private:
-    uint8_t unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x120); its virtual slots by their offset
 class NiAVObject : public NiObjectNET
@@ -103,23 +98,6 @@ private:
 template <class T>
 class NiTNewInterface;
 
-// src: PDB 1.10.155 (members, the virtual destructor, GetSize, GetAt and its parameter)
-template <class T, class Interface>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
-
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-protected:
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 // src: PDB 1.10.155 (base)
 template <class T>

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define TESFORM_HELPERS
+#define BGSOBJECTINSTANCE_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "Setting.h"
@@ -12,6 +13,7 @@
 #include "Actor.h"
 #include "BSReadWriteLock.h"
 #include "NiPointer.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410cd0b0
 namespace f4m_1410cd0b0 {
@@ -206,12 +208,6 @@ public:
     static float CalculateDistanceSquared(const TESObjectREFR* apRef1, const TESObjectREFR* apRef2);
 };
 
-class BGSObjectInstance
-{
-public:
-    void* pObject;
-    void* spExtra;
-};
 
 class CombatAcquireObject
 {
@@ -690,14 +686,6 @@ public:
 
 class TBO_InstanceData;
 
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance& operator=(const BGSObjectInstance& arOther);
-
-    TESForm* pObject;            // +0x00
-    TBO_InstanceData* spInstanceData;  // +0x08 BSTSmartPointer<TBO_InstanceData>
-};
 
 // Only the layout is known; the member names are guesses.
 class CombatAcquireObject

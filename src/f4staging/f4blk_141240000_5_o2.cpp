@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x141245040
 namespace f4m_141245040 {
@@ -622,15 +623,6 @@ namespace f4m_141245b30 {
 
 class BGSSaveFormBuffer;
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x28)
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-private:
-    uint8_t unknown008[0x20];
-};
 
 // src: PDB 1.10.155 (member, GetRevertOnly; the flag's bit from the game's own copy of GetRevertOnly, 0x14042b580;
 // the size, 0x28)

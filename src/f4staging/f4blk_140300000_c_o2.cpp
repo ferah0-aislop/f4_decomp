@@ -3,15 +3,10 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "TESForm.h"
+#include "TESFile.h"
 
 // @f4 0x14030c030
 namespace f4m_14030c030 {
-class TESFile
-{
-public:
-    bool IsCompiledFile() const;
-    void AdjustFormIDFileIndex(uint32_t& aiFormID) const;
-};
 
 
 // Array of file pointers as laid out in TESFileCollection.

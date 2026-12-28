@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "TESFaction.h"
 
 // @f4 0x1404c9020
 namespace f4m_1404c9020 {
@@ -733,7 +734,6 @@ bool FUN_1404c9a60(ConditionCheckParams& data, TESQuest* quest, uint16_t stage, 
 // @f4 0x1404c9ae0
 namespace f4m_1404c9ae0 {
 class Actor;
-class TESFaction;
 
 // stand-in: the engine's dynamic array (only iteration is used here)
 template <class T>
@@ -753,7 +753,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-class TESFaction : public TESForm {};
 
 // a faction an actor base belongs to, with its rank
 struct FACTION_RANK {

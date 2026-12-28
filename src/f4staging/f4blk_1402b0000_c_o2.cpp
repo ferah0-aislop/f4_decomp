@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1402bc0a0
 namespace f4m_1402bc0a0 {
@@ -352,9 +353,6 @@ struct BSTObjectArenaHeapAlloc {
 // A pointer that holds a reference to a Gamebryo object.  src: PC_PDB_2019 (class name)
 
 
-// src: PC_PDB_2019 (class name)
-class NiAVObject : public NiRefObject {
-};
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>
 struct BSTTuple {

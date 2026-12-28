@@ -17,6 +17,7 @@
 
 #include <DirectXMath.h>
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -123,7 +124,6 @@ class NiGeometry;
 class NiLight;
 class NiNode;
 class NiObjectGroup;
-class NiObjectNET;
 class NiParticleSystem;
 class NiParticles;
 class NiRTTI;
@@ -145,25 +145,6 @@ namespace BSGraphics
 }
 
 
-// src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39 (overload groups in descending slot order), static members, the size, 0x10)
-// src: PDB 1.10.155 (base, the destructor, the constructor, static members, the size, 0x28, gaps named by their offset)
-class NiObjectNET : public NiObject
-{
-public:
-    enum CopyType;
-
-protected:
-    NiObjectNET();
-
-public:
-    virtual ~NiObjectNET();
-
-    static const NiRTTI ms_RTTI;
-    static NiObjectNET::CopyType ms_eCopyType;
-    static char ms_cAppendCharacter;
-
-    unsigned char unknown010[0x18];
-};
 
 
 // src: PDB 1.10.155 (the constructors, the copy assignment, parameter names, members at their offsets, static members, the size, 0x10)

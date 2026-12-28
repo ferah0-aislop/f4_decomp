@@ -19,6 +19,7 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x14047d030
 namespace f4m_14047d030 {
@@ -328,12 +329,6 @@ class BGSOpenCloseForm : public BaseFormComponent
 {
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywords;      // +10 guess
-    unsigned int uiNumKeywords;  // +18 guess
-};
 
 class BGSPropertySheet : public BaseFormComponent
 {

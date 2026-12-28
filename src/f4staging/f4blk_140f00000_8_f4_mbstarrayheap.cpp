@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "HandleManager.h"
 
 // @f4 0x140f08030
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -207,9 +208,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

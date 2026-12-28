@@ -18,6 +18,8 @@
 #include <DirectXMath.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141bb3080
 namespace f4m_141bb3080 {
@@ -147,14 +149,6 @@ template <class T> struct SkinIterator
     bool operator!=(const SkinIterator& other) const { return cursor != other.cursor; }
 };
 
-class NiAVObject : public NiObject
-{
-  public:
-    unsigned char objectNet[24];
-    NiAVObject* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
 template <class T> struct SkinArray : BSTArray<T, BSTArrayHeapAllocator>
 {
@@ -249,13 +243,6 @@ struct NiTransform
 
 class NiNode;
 
-class NiObjectNET : public NiObject
-{
-public:
-    void* name;
-    void* controllers;
-    void* extraData;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -371,19 +358,7 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
 namespace BSSkin {
 

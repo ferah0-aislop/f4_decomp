@@ -7,6 +7,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141154380
 namespace f4m_141154380 {
@@ -149,14 +150,8 @@ class Actor;
 class BSFixedString;
 class CombatDisableActionController;
 class CombatPath;
-class NiAVObject;
 class TESObjectREFR;
 
-class NiAVObject {
-public:
-    std::aligned_storage<0xa0, 8>::type sceneObjectData;
-    NiPoint3 worldTranslate;
-};
 
 class TESObjectREFR {
 public:
@@ -303,7 +298,7 @@ BSContainer::ForEachResult FUN_1411544f0(const PerchSearch* search, const NiPoin
         NiAVObject* root = aspPerch.m_pObject->virtualFunctions->Get3D(aspPerch.m_pObject);
         NiAVObject* marker = FUN_141c93980(root, DAT_1458d5008, true, true);
         if (!marker || !CombatUtilities::CalculateLOS(nullptr, search->targetContext->actor,
-                                                       marker->worldTranslate,
+                                                       marker->m_kWorld.m_Translate,
                                                        search->targetContext->actor->location, -1)) {
             search->flightContext->actor->ClearFurniture();
             goto nextPerch;

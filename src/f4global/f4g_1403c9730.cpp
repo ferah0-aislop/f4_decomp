@@ -10,10 +10,10 @@
 #include "BSScrapArray.h"
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
+#include "TESWorldSpace.h"
 
 class hknpBSWorld;
 class NiAVObject;
-class TESWorldSpace;
 class bhkWorld {
 public:
     char worldState[0x60];
@@ -54,10 +54,6 @@ public:
     }
 };
 
-class TESWorldSpace {
-public:
-    TESObjectCELL* GetCellFromWorldCoord(const NiPoint3&) const;
-};
 
 struct ReadGuard {
     BSReadWriteLock* lock;

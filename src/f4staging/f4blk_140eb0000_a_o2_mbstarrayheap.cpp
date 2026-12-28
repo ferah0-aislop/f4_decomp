@@ -14,6 +14,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiTArray.h"
 
 // @f4 0x140eba3c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -86,22 +87,7 @@ template <class T> class NiTNewInterface;
 
 // src: PDB 1.10.155 (the class template, from its instance NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >
 // (the parameter names are ours), the destructor, the constructors, the copy assignment, the members used, the size, 0x18)
-template <class T, class TAllocator>
-class NiTArray
-{
-public:
-    NiTArray(const NiTArray<T, TAllocator>&);
-    NiTArray(unsigned int uiMaxSize, unsigned int uiGrowBy);
-    NiTArray<T, TAllocator>& operator=(const NiTArray<T, TAllocator>&);
 
-    virtual ~NiTArray();
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 // src: PDB 1.10.155 (the class template, from its instance NiTObjectArray<NiPointer<NiAVObject> > (the parameter names are ours), base, the constructor, the size, 0x18)
 template <class T>

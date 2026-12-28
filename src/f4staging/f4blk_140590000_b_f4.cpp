@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14059bd40
 namespace f4m_14059bd40 {
@@ -23,7 +24,6 @@ template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Base> class BSPointerHandle : public Base {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
 
 class TESQuest {

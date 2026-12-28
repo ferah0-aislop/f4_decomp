@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401060e0
 namespace f4m_1401060e0 {
@@ -627,7 +628,6 @@ void FUN_1401067e0(Arr* self)
 // @f4 0x140106830
 namespace f4m_140106830 {
 
-class NiAVObject : public NiRefObject {};
 
 // src: PC_PDB_2019 0x141b0f2e0, 0x141b0f450
 class MemoryManager {

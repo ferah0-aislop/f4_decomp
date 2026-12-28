@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1400e0660
 namespace f4m_1400e0660 {
@@ -14,11 +15,6 @@ public:
     uint32_t iPtr;
 };
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-    H handle;
-};
 
 class DoorTeleportData {
 public:
@@ -34,7 +30,7 @@ public:
 // src: PC_PDB_2019 0x1400e0660
 bool DoorTeleportData::Compare(DoorTeleportData* apCompare)
 {
-    if (hLinkedDoor.handle.iPtr != apCompare->hLinkedDoor.handle.iPtr
+    if (hLinkedDoor.iPtr != apCompare->hLinkedDoor.iPtr
         || pTransitionCell != apCompare->pTransitionCell
         || position.x != apCompare->position.x
         || position.y != apCompare->position.y

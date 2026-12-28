@@ -6,6 +6,7 @@
 #include <math.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x14285c300
 namespace f4m_14285c300 {
@@ -150,13 +151,6 @@ public:
     };
 };
 
-// src: PDB 1.10.155 (virtual slots 0 and 2 to 6, the overload pair in descending slot order, the size, 0x10)
-// src: PDB 1.10.155 (base, virtual slots 0 and 2 to 6, members at their offsets, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    uint8_t unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (the flags template: its member and GetBit, and its parameter)
 template <class T, class TOwner>

@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <new>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f60810
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -62,11 +63,6 @@ public:
   unsigned value;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  explicit BSPointerHandle(unsigned bits = 0) throw() { this->value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
-};
 
 struct HandleEntry {
   unsigned state;

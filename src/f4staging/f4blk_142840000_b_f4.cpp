@@ -5,23 +5,10 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x14284b650
 namespace f4m_14284b650 {
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-    unsigned DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0)
-            DeleteThis();
-        return newRefCount;
-    }
-};
 
 
 class BSFlattenedBoneRef {

@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140d9ed50
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -133,17 +134,6 @@ public:
 
 // src: PC_PDB_2019 NiObjectNET
 
-class NiObjectNET : public NiObject {
-
-public:
-
-    BSFixedString m_kName;   // 0x10
-
-    NiPointer<NiTimeController> m_spControllers;   // 0x18
-
-    NiExtraDataContainer* pExtra;   // 0x20
-
-};
 
 
 

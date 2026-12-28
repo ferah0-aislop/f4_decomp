@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140172010
 namespace f4m_140172010 {
@@ -190,19 +191,6 @@ bool BGSMultiTechniqueAttach::FUN_140172190(AttachArgs* a_args)
 
 // @f4 0x140172270
 namespace f4m_140172270 {
-class NiAVObject {
-public:
-  void **methods;
-  long m_uiRefCount;
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    long count = _InterlockedDecrement(&m_uiRefCount);
-    if (count == 0) {
-      typedef void (*DeleteFn)(NiAVObject *);
-      reinterpret_cast<DeleteFn>(methods[1])(this);
-    }
-  }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

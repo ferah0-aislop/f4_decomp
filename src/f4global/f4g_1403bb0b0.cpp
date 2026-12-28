@@ -8,15 +8,10 @@
 #include <float.h>
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandleManager.h"
+#include "TESWorldSpace.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > DoorHandle;
-template <class H> class BSPointerHandleManager {
-public:
-    struct Entry {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 
@@ -73,10 +68,6 @@ public:
     unsigned char landData[0x28];
 };
 
-class TESWorldSpace {
-public:
-    float GetDefaultWaterHeight();
-};
 struct EXTERIOR_DATA {
     int iCellX, iCellY;
 };

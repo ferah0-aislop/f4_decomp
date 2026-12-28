@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141252fd0
 namespace f4m_141252fd0 {
@@ -38,10 +39,6 @@ public:
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
 };
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;

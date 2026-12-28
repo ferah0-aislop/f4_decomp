@@ -4,6 +4,7 @@
 #include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include "TESObjectREFR.h"
+#include "BGSInventoryItem.h"
 
 namespace BSContainer {
     enum ForEachResult {
@@ -49,14 +50,7 @@ public:
 };
 
 // One item entry in BGSInventoryList.  src: PC_PDB_2019
-class BGSInventoryItem {
-public:
-    static BGSInventoryItem& GetScratchItem();
-    unsigned int SumStackCounts() const;
 
-    TESBoundObject* pObject;
-    void* spStackData;
-};
 
 // Const iterator over a BSTArray.  src: PC_PDB_2019
 template <class T>

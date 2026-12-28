@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140e941d0
 namespace f4m_140e941d0 {
@@ -1082,19 +1083,6 @@ public:
 
 class NiNode;
 
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-
-    void* pName;                // +08 guess (NiObjectNET)
-    void* pControllers;         // +10 guess (NiObjectNET)
-    void* pExtra;               // +18 guess (NiObjectNET)
-    uint64_t uiUnknown20;       // meaning unknown (NiObjectNET)
-    NiNode* m_pkParent;         // +28
-    NiTransform m_kLocal;       // +30
-    NiTransform m_kWorld;       // +70
-};
 
 namespace BGSBodyPartDefs
 {

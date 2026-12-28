@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141ba08c0
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
@@ -36,15 +37,6 @@ namespace BSStringPool
 
 class NiTimeController;
 
-// src: PDB 1.10.155 (class, the destructor, the virtual slot at 0x10, the size, 0x10)
-// src: PDB 1.10.155 (class, members at their offsets, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    void* pExtra;
-};
 
 // src: PDB 1.10.155 (class, the size, 0x120)
 class NiAVObject : public NiObjectNET

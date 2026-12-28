@@ -1,22 +1,13 @@
 #include "f4_common.h"
 #include "TESForm.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormData.h"
 
 class Actor;
 class BGSLoadFormBuffer;
-class BGSLoadFormData;
-class BGSLoadGameBuffer;
 class EquippedItem;
 class EquippedWeaponData;
 class MemoryManager;
-class BGSLoadFormData {
-public:
-    ::Actor * GetActor();
-};
-class BGSLoadGameBuffer {
-public:
-    bool LoadFormID(unsigned int &);
-    void LoadDataEndian(void *, unsigned int, unsigned int);
-};
 class EquippedWeaponData {
 public:
     virtual void LoadGame(::BGSLoadFormBuffer * apLoadGameBuffer, ::EquippedItem const & arEquippedItem);

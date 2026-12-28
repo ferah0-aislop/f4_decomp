@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "NiObject.h"
 
 // @f4 0x141c5c390
 namespace f4m_141c5c390 {
@@ -172,11 +173,6 @@ private:
     unsigned int previous;
 };
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    unsigned int refCount;
-};
 class NiPSysModifier : public NiObject {
 public:
     void CopyMembers(NiPSysModifier* clone, NiCloningProcess& process);

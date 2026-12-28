@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140dd2080
 namespace f4m_140dd2080 {
@@ -1543,11 +1544,6 @@ class Actor;        // src: PDB 1.10.155
 
 
 
-// A form together with its instance data.  src: PDB 1.10.155
-struct BGSObjectInstance {
-    TESForm* pObject;      // +0x00
-    void* spInstanceData;  // +0x08
-};
 
 // One entry of an actor's equipped-item array.  src: PDB 1.10.155
 struct EquippedItem {

@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x1402a6030
 namespace f4m_1402a6030 {
@@ -18,7 +19,6 @@ enum CHUNK_ID
     CHUNK_CTDA = 0x41445443
 };
 
-class TESFile;
 
 struct BGSLocalizedString
 {
@@ -34,13 +34,6 @@ struct TESCondition
     void* head;
 };
 
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool NextChunk();
-    bool GetChunkData(void* apData, uint32_t auiSize);
-};
 
 class BGSCharacterTint
 {

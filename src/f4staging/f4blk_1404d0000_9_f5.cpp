@@ -6,11 +6,12 @@
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 // @f4 0x1404d98f0
 namespace f4m_1404d98f0 {
 class BGSLocation;
-class HandleManager;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESObjectREFRHandle;
 
 struct ConditionCheckParams
@@ -56,20 +57,8 @@ struct WorkshopHandleArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // The handle table.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
-template <class Handle>
-class BSPointerHandleManager
-{
-public:
-    struct Entry
-    {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
+
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

@@ -13,6 +13,8 @@
 #include "BSHandleRefObject.h"
 #include "BGSLocalizedString.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
+#include "NiAVObject.h"
 
 // @f4 0x140be10d0
 namespace f4m_140be10d0 {
@@ -24,9 +26,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
 };
 
-template<class T, class Handle> class BSPointerHandle {
-    Handle handle;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 class VatsEffectTarget;
@@ -1398,12 +1397,6 @@ extern void FUN_141b0f450(MemoryManager*, int*) throw();
 extern void FUN_141b0f2e0(MemoryManager*, void*, bool) throw();
 extern void* FUN_1400030d0(unsigned __int64 aSize) throw();
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject() throw();
-    virtual void DeleteThis();
-    long refCount;
-};
 
 
 

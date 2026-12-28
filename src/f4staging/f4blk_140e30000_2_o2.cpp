@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140e32010
 namespace f4m_140e32010 {
@@ -401,10 +402,6 @@ class TESBoundObject;
 class TBO_InstanceData;
 class BGSEquipSlot;
 class EquippedItemData;
-struct BGSObjectInstance {
-    TESBoundObject* object;
-    TBO_InstanceData* instanceData;
-};
 class EquippedItem {
 public:
     BGSObjectInstance Item;
@@ -416,7 +413,7 @@ extern bool FUN_1405640f0(const BGSEquipSlot*, const BGSEquipSlot*);
 namespace {
 struct SearchEquippedItemsFunctor {
     bool operator()(const EquippedItem& item, const EquippedItem& value) const {
-        return item.Item.object == value.Item.object &&
+        return item.Item.pObject == value.Item.pObject &&
             (!value.pEquipSlot || FUN_1405640f0(item.pEquipSlot, value.pEquipSlot));
     }
 };
@@ -458,7 +455,6 @@ uint32_t FindDwordKeyAt18Stride28FromIndex(const BSTArrayHeapAllocator* entries,
 namespace f4m_140e32840 {
 class BGSEquipSlot;
 class EquippedItemData;
-struct BGSObjectInstance { void* pObject; void* spInstanceData; };
 class EquippedItem
 {
 public:
@@ -569,7 +565,6 @@ class TESBoundObject;
 class BGSInstanceData;
 class BGSEquipSlot;
 class EquippedItemData;
-struct BGSObjectInstance { TESBoundObject* object; BGSInstanceData* instanceData; };
 class EquippedItem {
 public:
     BGSObjectInstance Item;

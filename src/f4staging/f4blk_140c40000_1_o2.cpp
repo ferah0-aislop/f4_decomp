@@ -5,6 +5,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140c410b0
 namespace f4m_140c410b0 {
@@ -50,10 +51,6 @@ struct ConditionBoyEvent;
 namespace ActorItemEquipped { struct Event; }
 
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* object;
-};
 
 class BGSInventoryInterface {
 public:
@@ -140,7 +137,7 @@ BSEventNotifyControl PipboyStatsData::ProcessEvent(const BGSInventoryItemEvent::
     if (arEvent.hOwner == DAT_145aa4390) {
         const BGSInventoryItem* item = DAT_1458d4980->RequestInventoryItem(arEvent.hItem);
         if (item) {
-            uint32_t formID = item->object->iFormID;
+            uint32_t formID = item->pObject->iFormID;
             if (formID == DAT_1459dcbb0->iFormID) {
                 unsigned int count = DAT_145aa4388->GetInventoryObjectCount(DAT_1459dcbb0);
                 CRITICAL_SECTION* lock = &dataLock;

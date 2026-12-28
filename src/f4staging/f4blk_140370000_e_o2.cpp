@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "TESFile.h"
+#include "BGSLocation.h"
 
 // @f4 0x14037eb00
 namespace f4m_14037eb00 {
@@ -31,29 +33,14 @@ uint64_t FUN_14037eb00(uint64_t arg1)
 // @f4 0x14037eff0
 namespace f4m_14037eff0 {
 // Forward declarations
-struct TESFile;
-struct BGSLocation;
+
 
 enum ENUM_FORM_ID : __int32
 {
     LCTN_ID = 0x6B
 };
 
-// Minimal TESFile - only what this function needs
-struct TESFile
-{
-    char _pad[0x2A8];
-    unsigned int m_currentform_iFormID; // FORM::iFormID at offset 0x2A8
-};
 
-// Minimal BGSLocation - only what this function needs
-struct BGSLocation
-{
-    char _pad[0x14];
-    unsigned int iFormID;          // offset 0x14 (from TESForm) // src: PDB 1.10.155
-    char _pad2[0xF4];
-    unsigned int uiFileOffset;     // offset 0x10C // src: PDB 1.10.155
-};
 
 // Callee declarations // src: PDB 1.10.155
 bool __fastcall FUN_140131f50(TESFile *apFile);           // TESFile::GetMaster
@@ -68,7 +55,7 @@ unsigned __int8 __fastcall FUN_14037eff0(BGSLocation *thisPtr, TESFile *apFile)
         && FUN_140131f50(apFile)
         && (thisPtr->uiFileOffset != 0)
         && (FUN_140131330(apFile, thisPtr->uiFileOffset), FUN_1401312a0(apFile) == LCTN_ID)
-        && (apFile->m_currentform_iFormID == thisPtr->iFormID))
+        && (apFile->m_currentform.formID == thisPtr->iFormID))
     {
         result = 1;
     }

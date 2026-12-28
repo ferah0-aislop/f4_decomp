@@ -6,6 +6,8 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c1c000
 namespace f4m_141c1c000 {
@@ -184,14 +186,6 @@ public:
     NiTFlags<uint64_t, NiAVObject> flags;   // 108
 };
 
-// src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiInterpController; NiObject's line first)
 class NiInterpController : public NiObject
@@ -523,21 +517,9 @@ namespace f4m_141c1c7e0 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 
-// src: RTTI (NiAVObject; base NiObjectNET); the name field after CommonLibF4 NiObjectNET.h
-class NiAVObject : public NiObject
-{
-public:
-    BSFixedString name;   // 010
-};
+
 
 // src: RTTI (NiMultiTargetTransformController); the targets as the NIF format names them (src: nif.xml (NifTools),
 // Extra Targets).
@@ -552,7 +534,7 @@ public:
 
 const char* NiMultiTargetTransformController::FUN_141c1c7e0(uint16_t index)
 {
-    return extraTargets[index]->name.QString();
+    return extraTargets[index]->m_kName.QString();
 }
 }   // namespace f4m_141c1c7e0
 
@@ -614,14 +596,6 @@ public:
 
 extern uint16_t DAT_142e1cc04;   // the invalid interpolator index
 
-// src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiAVObject; base NiObjectNET); name after CommonLibF4 NiObjectNET.h
 class NiAVObject : public NiObject
@@ -720,11 +694,6 @@ struct NiTransform
     float m_fScale;
 };
 
-struct NiAVObject
-{
-    char pad[0x30];
-    NiTransform m_kLocal;
-};
 
 struct NiMultiTargetTransformController
 {
@@ -785,13 +754,7 @@ namespace f4m_141c1cc80 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiBlendTransformInterpolator)
 class NiBlendTransformInterpolator : public NiObject

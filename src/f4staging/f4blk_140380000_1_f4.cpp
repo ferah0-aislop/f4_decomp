@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BGSKeyword.h"
 
 // @f4 0x140381630
 namespace f4m_140381630 {
@@ -255,8 +256,6 @@ public:
     unsigned int GetFormID() const { return iFormID; }
 };
 
-class BGSKeyword : public TESForm {
-};
 
 class BGSLocation;
 

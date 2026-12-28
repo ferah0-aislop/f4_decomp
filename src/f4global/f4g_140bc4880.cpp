@@ -5,6 +5,7 @@
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "MagicItem.h"
 
 // src: PC_PDB_2019 0x140bc4880
 
@@ -57,41 +58,6 @@ enum SpellType {
 };
 }
 
-class MagicItem : public TESForm {
-public:
-    virtual void magic_vfunc_74();
-    virtual void magic_vfunc_75();
-    virtual void magic_vfunc_76();
-    virtual void magic_vfunc_77();
-    virtual void magic_vfunc_78();
-    virtual void magic_vfunc_79();
-    virtual void magic_vfunc_80();
-    virtual void magic_vfunc_81();
-    virtual void magic_vfunc_82();
-    virtual void magic_vfunc_83();
-    virtual void magic_vfunc_84();
-    virtual void magic_vfunc_85();
-    virtual void magic_vfunc_86();
-    virtual void magic_vfunc_87();
-    virtual void magic_vfunc_88();
-    virtual void magic_vfunc_89();
-    virtual void magic_vfunc_90();
-    virtual void magic_vfunc_91();
-    virtual void magic_vfunc_92();
-    virtual void magic_vfunc_93();
-    virtual void magic_vfunc_94();
-    virtual void magic_vfunc_95();
-    virtual void magic_vfunc_96();
-    virtual void magic_vfunc_97();
-    virtual void magic_vfunc_98();
-    virtual void magic_vfunc_99();
-    virtual void magic_vfunc_100();
-    virtual void magic_vfunc_101();
-    virtual void magic_vfunc_102();
-    virtual MagicSystem::SpellType GetSpellType() const = 0; // +0x338
-
-    uint64_t boundAndComponents[22]; // 0x20..0xd0
-};
 
 class AlchemyItem : public MagicItem {
 public:

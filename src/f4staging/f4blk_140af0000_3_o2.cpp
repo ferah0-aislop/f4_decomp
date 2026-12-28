@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140af3140
 namespace f4m_140af3140 {
@@ -537,17 +538,6 @@ extern "C" void FUN_140af3950(void* self)
 // @f4 0x140af39c0
 namespace f4m_140af39c0 {
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    class Stack;
-
-    const Stack* GetStackAt(unsigned int auiIndex) const;
-
-    TESBoundObject* pObject;   // 0x00
-    Stack* pStackData;         // 0x08
-};
 
 namespace InventoryUserUIUtils
 {

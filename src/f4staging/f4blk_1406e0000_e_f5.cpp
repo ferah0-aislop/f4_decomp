@@ -10,6 +10,8 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x1406ee810
 namespace f4m_1406ee810 {
@@ -68,33 +70,12 @@ public:
     unsigned int iBits;
 };
 
-// src: PDB 1.10.155 (the copy constructor and its parameter)
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-public:
-    BSPointerHandle(const BSPointerHandle& ahThat) : Untyped(ahThat) {}
-};
 
 class HandleManager;
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the bodies as
 // the game's own copies of this instance have them
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries, the handle table: one instance of a
 // class-template static the shared map does not name, read through its placeholder

@@ -10,6 +10,7 @@
 #include <new>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSInventoryList.h"
 
 // @f4 0x1412e2370
 namespace f4m_1412e2370 {
@@ -164,11 +165,6 @@ public:
   ObjectRefHandle GetContainerReferenceHandle() const;
 };
 extern char DAT_142d8e408[], DAT_142d8e420[];
-class BGSInventoryList {
-public:
-  static bool StandardObjectCompareCallbackFn(TESBoundObject *,
-                                              TESBoundObject *);
-};
 class TESForm {
 public:
   struct Methods {

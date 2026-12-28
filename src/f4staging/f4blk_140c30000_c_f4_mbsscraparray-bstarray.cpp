@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include <new>
 #include "TESForm.h"
+#include "ActorValueInfo.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140c3ca20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -897,37 +899,22 @@ public:
 };
 
 
-class BGSInventoryItem
-{
-public:
-    class Stack;
-
-    TESForm* pObject;       // 00
-    Stack* pStackData;      // 08
-};
 
 bool HasIndexedStackActivity(const void* apItem, unsigned int auiIndex);
 
-class ActorValueInfo
-{
-public:
-    char cPad000[0x16c];
-    unsigned int uiFlags;       // 16c
-    unsigned int eType;         // 170
-};
 
 // The actor values that are damage resistances.
 struct IsDamageResistance
 {
     IsDamageResistance() {}
-    bool operator()(const ActorValueInfo* apInfo) const { return apInfo->eType == 4; }
+    bool operator()(const ActorValueInfo* apInfo) const { return apInfo->eAVType == 4; }
 };
 
 // The actor values the interface hides.
 struct IsHiddenValue
 {
     IsHiddenValue() {}
-    bool operator()(const ActorValueInfo* apInfo) const { return ((apInfo->uiFlags >> 1) & 1) != 0; }
+    bool operator()(const ActorValueInfo* apInfo) const { return ((apInfo->uFlags >> 1) & 1) != 0; }
 };
 
 class TESDataHandler

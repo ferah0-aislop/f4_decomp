@@ -10,6 +10,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140daf160
 namespace f4m_140daf160 {
@@ -33,7 +34,6 @@ struct AllocationContextScope {
 class BSPathingRequest;
 struct BSTSmartPointerIntrusiveRefCount;
 class BSPathingAvoidNodeArray;
-class TESWorldSpace;
 
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -52,8 +52,6 @@ public:
 
 
 
-class TESWorldSpace : public TESForm {
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

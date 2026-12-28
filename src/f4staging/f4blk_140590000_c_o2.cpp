@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "TESFile.h"
 
 // @f4 0x14059c0e0
 namespace f4m_14059c0e0 {
@@ -999,12 +1000,6 @@ enum CHUNK_ID {
     CHUNK_INTV = 0x56544e49
 };
 
-class TESFile {
-public:
-    CHUNK_ID GetTESChunk();
-    bool NextChunk();
-    bool GetChunkData(void* apData, unsigned int auiMaxSize);
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, uint64_t aulValue, unsigned int auiStart);

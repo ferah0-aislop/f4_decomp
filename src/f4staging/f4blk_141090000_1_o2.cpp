@@ -9,15 +9,13 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141091040
 namespace f4m_141091040 {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
 
 
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 

@@ -23,6 +23,7 @@
 #define g_XMSelect1110 DAT_142c5af40
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
+#include "NiObjectNET.h"
 #undef g_XMInfinity
 #undef g_XMQNaN
 #undef g_XMSelect1110
@@ -63,13 +64,6 @@ template <class T, class Owner> class NiTFlags
 };
 class NiTimeController;
 class NiExtraDataContainer;
-class NiObjectNET : public NiObject
-{
-  public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 class NiNode;
 class NiCollisionObject;
 class __declspec(align(16)) NiAVObject : public NiObjectNET

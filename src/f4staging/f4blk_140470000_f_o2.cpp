@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14047f0b0
 namespace f4m_14047f0b0 {
@@ -350,7 +351,6 @@ void FUN_14047f540(Object* apThis)
 // @f4 0x14047f570
 namespace f4m_14047f570 {
 class BGSEncounterZone;
-class TESWorldSpace;
 class Actor;
 
 extern BGSEncounterZone* DAT_1459d6470;
@@ -374,14 +374,6 @@ public:
     unsigned short GetCalcedZoneLevel();
 };
 
-class TESWorldSpace
-{
-public:
-    unsigned char ucPad00[0x2C0];    // 0x00
-    void* pCellData;                 // 0x2C0
-
-    unsigned int GetDefaultLevelForCell(int iX, int iY) const;
-};
 
 class TESObjectREFR;
 
@@ -422,7 +414,7 @@ unsigned short TESObjectREFR::GetCalcLevel(bool abAllowShift) const
     else
     {
         TESWorldSpace* pWorld = FUN_14040f290(const_cast<TESObjectREFR*>(this));
-        if (pWorld && pWorld->pCellData)
+        if (pWorld && pWorld->pLvlDataCellA)
             usLevel = (unsigned short)pWorld->GetDefaultLevelForCell(FloorToInt(fPosX) >> 12, FloorToInt(fPosY) >> 12);
         else
             usLevel = DAT_145aa4388->GetLevel();

@@ -443,10 +443,6 @@ namespace f4m_1412c3730 {
 namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
 class TESObjectREFR;
 template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
-template<class T,class Handle>class BSPointerHandle:public Handle {
-public:BSPointerHandle(){}BSPointerHandle(const BSPointerHandle& other){value=other.value;}
- BSPointerHandle& operator=(const BSPointerHandle& other){value=other.value;return *this;}
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
 class BaseFormComponent {public:virtual ~BaseFormComponent();};

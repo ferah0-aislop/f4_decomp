@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140e27040
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -75,12 +76,6 @@ struct BSTTuple
 // game's own copy 0x1400234c0); a private stand-in until include/ has it
 
 
-// src: PDB 1.10.155 (base; the size, 0x190); a private stand-in until include/ has it
-class ActorValueInfo : public TESForm
-{
-private:
-    uint8_t unknown020[0x170];
-};
 
 // src: PDB 1.10.155 (LoadVariableSizedValue, LoadDataEndian, LoadFormID and the member template LoadFormID with their
 // parameters and local); the template with the body of the game's own copy of its ActorValueInfo instance in this unit

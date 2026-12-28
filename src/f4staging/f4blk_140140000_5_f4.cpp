@@ -6,6 +6,9 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "TESFile.h"
 
 // @f4 0x140145990
 namespace f4m_140145990 {
@@ -59,9 +62,7 @@ public:
 };
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
+
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -74,9 +75,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
@@ -201,7 +199,6 @@ namespace f4m_140145b20 {
 // src: PC_PDB_2019 0x140145b20
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 
-class TESFile {};
 
 class BGSOverridePackCollection {
 public:

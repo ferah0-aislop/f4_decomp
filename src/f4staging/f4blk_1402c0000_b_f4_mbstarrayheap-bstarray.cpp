@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "CHUNK_ID.h"
 #include <new>
+#include "TESFile.h"
 
 // @f4 0x1402cb540
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -15,12 +16,6 @@ namespace f4m_1402cb540 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 extern const char DAT_142c5fa3c[];
-class TESFile {
-public:
-  CHUNK_ID GetTESChunk();
-  bool NextChunk();
-  bool GetChunkData(void *, unsigned);
-};
 namespace BSResource {
 const char *PrepareName(char *, unsigned, const char *, const char *);
 struct FileID {

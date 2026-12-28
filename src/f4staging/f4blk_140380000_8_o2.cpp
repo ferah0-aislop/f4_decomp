@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "TESFaction.h"
 
 // @f4 0x140388050
 namespace f4m_140388050 {
@@ -293,9 +294,6 @@ RefCounted** FUN_140388570(RefCounted** apThis, RefCounted* apObject)
 
 // @f4 0x140388900
 namespace f4m_140388900 {
-// src: RTTI
-class TESFaction : public TESForm {
-};
 
 struct Context;
 TESForm* FUN_140152c90(uint32_t formID);

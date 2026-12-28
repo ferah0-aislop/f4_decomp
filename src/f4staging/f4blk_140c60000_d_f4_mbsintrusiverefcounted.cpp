@@ -7,6 +7,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "HandleManager.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140c6d4f0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -57,10 +59,6 @@ public:
 
 template<class HandleType, class ManagerType> class BSPointerHandleManagerInterface;
 
-class HandleManager {
-public:
-    unsigned char unknown000;
-};
 
 template<class T, class H> class BSPointerHandle {
 public:
@@ -78,11 +76,6 @@ public:
     static ActorHandle GetHandle(Actor* actor);
 };
 
-class BGSKeyword {
-public:
-    enum KeywordType { };
-    bool IsType(KeywordType type) const;
-};
 
 class BGSKeywordForm {
 public:

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x141408030
 namespace f4m_141408030 {
@@ -336,12 +337,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (BGSInventoryItem)
-class BGSInventoryItem
-{
-public:
-    static BGSInventoryItem& GetScratchItem();
-};
 
 // src: PC_PDB_2019 (BGSInventoryList)
 class BGSInventoryList

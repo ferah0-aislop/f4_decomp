@@ -11,6 +11,10 @@
 #include "NiPoint3A.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BGSKeyword.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
+#include "TESTexture.h"
 
 // src: PC_PDB_2019 0x1405febe0, Shared/TESForms/Character/TESRace.cpp (names, layouts, local names).
 
@@ -36,7 +40,6 @@ struct RACE_DATA
     bool UsesSeparateChargenSkeleton() const { return ((uiFlags >> 1) & 1) != 0; }
 };
 
-class BGSKeyword : public TESForm {};
 
 
 class TESFile
@@ -306,12 +309,9 @@ class MinMaxMap : public MapHeader, public MinMaxTable { public: MinMaxMap() : M
 
 // ---- form components
 class TESFullName { public: static void LoadFullNameChunk(TESFullName* name, TESFile* file); void* storage[2]; };
-class TESDescription { public: static void LoadDescriptionData(TESDescription* description, TESFile* file); void* storage[3]; };
-class BGSKeywordForm { public: void Load(TESFile* file); void* storage[4]; };
 class BGSAttackDataForm { public: void Load(TESForm* form, TESFile* file); void* storage[2]; };
 class BGSPropertySheet { public: static void Load(BGSPropertySheet* sheet, TESFile* file); void* storage[2]; };
 class BGSAttachParentArray { public: void Load(TESFile* file, TESForm* form); void* storage[3]; };
-class TESTexture { public: static void LoadTextureChunk(TESTexture* texture, TESFile* file); void* storage[2]; };
 class TESSpellList
 {
 public:

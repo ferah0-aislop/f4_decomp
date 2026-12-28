@@ -6,6 +6,8 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
 
 class BGSAttackDataMap;
 class BGSAimModel;
@@ -153,18 +155,7 @@ class BGSBlockBashData : public BaseFormComponent
     BGSMaterialType* blockBashMaterial;
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-    BGSKeyword** keywords;
-    unsigned int numKeywords;
-};
 
-class TESDescription : public BaseFormComponent
-{
-    unsigned int fileOffset;
-    unsigned int chunkOffset;
-    BSFixedString description;
-};
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent
 {

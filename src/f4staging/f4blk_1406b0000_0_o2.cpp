@@ -8,6 +8,7 @@
 #include <new>
 #include <stddef.h>
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406b0060
 namespace f4m_1406b0060 {
@@ -539,12 +540,6 @@ public:
     uint32_t uiHandle;
 };
 
-// A typed handle to a game object.  src: PC_PDB_2019 (name)
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    Handle hHandle;
-};
 
 // The AI world-location interface.  src: RTTI (vtable ??_7IAIWorldLocationHandle@@6B@)
 class IAIWorldLocationHandle {

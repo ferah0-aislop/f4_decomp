@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x142823060
 namespace f4m_142823060 {
@@ -714,17 +715,6 @@ public:
 };
 
 
-template <class T>
-class NiTObjectArray { // src: RTTI
-public:
-    virtual ~NiTObjectArray();
-
-    T* data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t activeCount;
-    uint16_t growBy;
-};
 
 class NiNode : public NiAVObject { // src: RTTI
 public:
@@ -774,12 +764,12 @@ VisitResult FindGeometryByShaderFlags(NiAVObject* object, NiAVObject*& found)
         } else {
             NiNode* node = object->AsNode();
             if (node) {
-                const uint32_t numChildren = node->children.size;
+                const uint32_t numChildren = node->children.m_usSize;
                 for (uint32_t childIndex = 0; childIndex < numChildren; ++childIndex) {
                     if (result == kStop) {
                         break;
                     }
-                    NiAVObject* child = node->children.data[childIndex].m_pObject;
+                    NiAVObject* child = node->children.m_pBase[childIndex].m_pObject;
                     result = FindGeometryByShaderFlags(child, found);
                 }
             }
@@ -998,16 +988,6 @@ public:
     unsigned char ucPreviousMeshLODLevel;
 };
 
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiNode : public NiAVObject {
 public:

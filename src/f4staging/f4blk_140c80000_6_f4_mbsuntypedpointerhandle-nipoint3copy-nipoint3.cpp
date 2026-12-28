@@ -14,6 +14,8 @@
 #include "BSTEventSink.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSPointerHandleManager.h"
+#include "BGSSaveLoadFormHeader.h"
 
 // @f4 0x140c86370
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -73,21 +75,7 @@ template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 
 // src: PDB 1.10.155 (class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the bodies as
 // the game's own copies of the 21 / 5 instance have them
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: one
 // instance of a class-template static the shared map does not name, read through its placeholder
@@ -219,11 +207,6 @@ public:
     unsigned int iBufferPosition;
 };
 
-// src: PDB 1.10.155 (member, the size, 0x10)
-struct BGSSaveLoadFormHeader
-{
-    uint8_t unknown000[0x10];
-};
 
 // src: PDB 1.10.155 (base, the virtual slots, members at their offsets, the size, 0x30)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer

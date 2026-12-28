@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "MagicItem.h"
 
 // @f4 0x14089d230
 namespace f4m_14089d230 {
@@ -379,7 +380,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x14089db30 (Projectile layout)
-class MagicItem : public TESForm {};
+
 class TESObjectWEAP : public TESForm {};
 template<class T> class BGSObjectInstanceT
 {

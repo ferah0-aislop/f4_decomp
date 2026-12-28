@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x141021010
 namespace f4m_141021010 {
@@ -24,16 +25,6 @@ public:
     void* pBuffer;                  // 0x00
 };
 
-// The buffer a save file is written through.
-class BGSSaveGameBuffer
-{
-public:
-    virtual void Unused00();
-
-    BGSSaveLoadBuffer Buffer;       // 0x08
-    unsigned int iBufferSize;       // 0x10
-    unsigned int iBufferPosition;   // 0x14
-};
 
 // A pathing object that carries its own reference count after its vtable.
 class BSPathingRequest

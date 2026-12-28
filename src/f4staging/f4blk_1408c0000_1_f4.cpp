@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x1408c1650
 namespace f4m_1408c1650 {
@@ -70,17 +71,6 @@ inline NiPointer<Actor> LookupActorByHandle(BSPointerHandle<Actor> handle)
     return spref;
 }
 
-// src: PC_PDB_2019 (BGSSaveGameBuffer; its members are not needed here)
-class BGSSaveGameBuffer
-{
-public:
-    // src: PC_PDB_2019 0x140d09c70
-    void SaveVariableSizedValue(unsigned int auiValue);
-    // src: PC_PDB_2019 0x140d09aa0
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-    // src: PC_PDB_2019 0x140d09eb0
-    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiAlign, unsigned int auiFlags);
-};
 
 // src: PC_PDB_2019 (CombatPosition; 0x10 bytes)
 // src: reasoned names (four values its own SaveGame writes; they are not read here)

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include <string.h>
+#include "TESFaction.h"
 
 // @f4 0x140ed3040
 namespace f4m_140ed3040 {
@@ -813,9 +814,6 @@ void FUN_140ed3aa0(Table* table, int unused, bool freeEntries) {
 
 // @f4 0x140ed3bc0
 namespace f4m_140ed3bc0 {
-// src: RTTI
-class TESFaction : public TESForm {
-};
 
 struct Reader;
 bool FUN_140d06bc0(Reader* reader, uint32_t* formID);

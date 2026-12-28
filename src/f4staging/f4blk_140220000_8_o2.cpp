@@ -8,6 +8,8 @@
 #include "BSTArray_inst.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "BSPointerHandle.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x140228490
 namespace f4m_140228490 {
@@ -31,8 +33,6 @@ class BSUntypedPointerHandle {
 public:
     unsigned iBits;
 };
-template<class T, class Handle>
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 class TESObjectREFR : public TESForm {
@@ -57,11 +57,6 @@ template<class T, class U> struct BSTTuple;
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
-};
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    BGSKeyword** pKeywordsA;
-    unsigned uiNumKeywords;
 };
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
 public:

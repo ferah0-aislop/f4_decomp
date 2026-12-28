@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140c45140
 namespace f4m_140c45140 {
@@ -1610,14 +1611,6 @@ template <class T> struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class BGSInventoryItem {
-public:
-    static BGSInventoryItem& GetScratchItem();
-
-private:
-    class TESBoundObject* object;
-    class Stack* stacks;
-};
 
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
 

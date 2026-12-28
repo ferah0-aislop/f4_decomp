@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140160000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BGSSaveLoadFormHeader.h"
 
 
 // @f4 0x140167220
@@ -372,13 +373,6 @@ public:
 
 
 #pragma pack(push, 1)
-// src: PC_PDB_2019 (BGSSaveLoadFormHeader)
-struct BGSSaveLoadFormHeader
-{
-    uint8_t cFormID[3];         // 00
-    uint32_t uiChangeFlags;     // 03
-    uint8_t pad07[0x10 - 0x07];
-};
 #pragma pack(pop)
 
 // src: PC_PDB_2019 (BGSSaveFormBuffer)

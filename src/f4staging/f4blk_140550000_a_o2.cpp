@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <new>
+#include "FORM.h"
 
 // @f4 0x14055a020
 namespace f4m_14055a020 {
@@ -128,15 +129,6 @@ struct ThreadSafeFileMapStandIn {
     uint64_t table[6];
 };
 
-struct FORM {
-    uint32_t type;
-    uint32_t size;
-    uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t unknown;
-};
 
 namespace TESSoundDefs {
 struct RepeaterData {
@@ -194,7 +186,7 @@ bool TESFile::GetChunkDataStructStream<TESSoundDefs::RepeaterData>(TESSoundDefs:
     buffer.size = m_actualChunkSize;
     buffer.Acquire();
     buffer.cursor = static_cast<const uint8_t*>(buffer.data);
-    buffer.formVersion = m_currentform.formVersion;
+    buffer.formVersion = m_currentform.sFormVersion;
     bool ok = GetChunkData(buffer.data, buffer.size);
     if (ok) {
         buffer.Read(aStruct.MinDelay);

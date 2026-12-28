@@ -13,6 +13,9 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1409c60c0
 namespace f4m_1409c60c0 {
@@ -625,12 +628,6 @@ class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
 struct BSStringPool { struct Entry; };
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString name;   // field names inferred
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extraData;
-};
 
 class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
 class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
@@ -639,12 +636,6 @@ public:
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
 };
 
 namespace BGSBodyPartDefs { enum LIMB_ENUM { Limb0 }; }
@@ -700,7 +691,6 @@ void PassengerInteraction::EndMountState()
 
 // @f4 0x1409c6870
 namespace f4m_1409c6870 {
-class NiNode;
 
 class NiAVObject {
 public:
@@ -711,8 +701,6 @@ public:
     virtual NiNode* IsNode();
 };
 
-class NiNode : public NiAVObject {
-};
 
 
 namespace BSConnectPoint {

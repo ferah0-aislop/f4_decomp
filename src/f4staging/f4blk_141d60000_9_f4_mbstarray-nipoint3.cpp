@@ -12,6 +12,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x141d69ba0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -175,17 +176,6 @@ public:
     NiPointer<BSSkin::Instance> spSkinInstance;
 };
 
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-};
 
 class NiNode : public NiAVObject {
 public:

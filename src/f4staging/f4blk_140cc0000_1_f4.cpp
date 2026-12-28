@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140cc10d0
 namespace f4m_140cc10d0 {
@@ -814,12 +815,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : iBits(o.iBits) {}
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle(const BSPointerHandle& o) : H(o) {}
-};
 
 class BSReadWriteLock
 {

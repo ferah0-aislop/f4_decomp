@@ -977,12 +977,6 @@ public:
     uint32_t value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& rhs) : handle(rhs.handle) {}
-    Handle handle;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
@@ -1031,9 +1025,9 @@ private:
 void AIProcess::RemoveHeadTrackTarget(Actor* actor, TESObjectREFR* target)
 {
     if (middleHigh) {
-        const uint32_t targetHandle = target->GetHandle().handle.value;
+        const uint32_t targetHandle = target->GetHandle().value;
         for (int i = 0; i < 6; ++i) {
-            if (middleHigh->headTrackTargets[i].handle.value == targetHandle) {
+            if (middleHigh->headTrackTargets[i].value == targetHandle) {
                 middleHigh->headTrackTargets[i] = DAT_1438cce04;
                 middleHigh->headTrackTargetSet[i] = false;
             }
@@ -1222,10 +1216,6 @@ class TESObjectREFR;
 template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned int value;
-};
-template<class T, class Handle> class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) { this->value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 class MiddleLowProcessData;

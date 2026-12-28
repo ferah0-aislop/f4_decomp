@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1411654d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -225,12 +226,6 @@ extern const float DAT_14371d3c0;
 class TESForm;
 class TBO_InstanceData;
 
-class BGSObjectInstance
-{
-public:
-	TESForm* pObject;
-	TBO_InstanceData* pInstanceData;
-};
 
 template <class T>
 class BSTHeapArray

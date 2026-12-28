@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "MagicItem.h"
 
 // @f4 0x1410573d0
 namespace f4m_1410573d0 {
@@ -156,7 +157,6 @@ namespace f4m_1410579d0 {
 // CombatMagicCasterTargetEffect::CheckShouldEquip  // src: PC_PDB_2019 0x1410579d0
 
 class Actor;
-class MagicItem;
 class CombatController;
 class CombatInventoryItemMagic;
 
@@ -177,10 +177,6 @@ public:
     unsigned int iBits;  // 0x00
 };
 
-// src: PDB 1.10.155
-class HandleManager
-{
-};
 
 // src: PDB 1.10.155
 template <class T, class Handle = BSUntypedPointerHandle<21, 3> >
@@ -218,12 +214,6 @@ struct MagicItemVtbl
     int(__fastcall *GetDelivery)(const MagicItem *);  // 0x358
 };
 
-// src: PDB 1.10.155
-class MagicItem
-{
-public:
-    MagicItemVtbl *vtable;  // 0x00
-};
 
 // src: reasoned
 struct InventoryItemMagicVtbl

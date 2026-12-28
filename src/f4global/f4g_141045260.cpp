@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <cstddef>
+#include "ActorValueInfo.h"
 
 class BGSEquipSlot;
 class CombatController;
@@ -12,12 +13,6 @@ class CombatInventoryItem;
 
 extern float DAT_142c48d68;
 
-class ActorValueInfo : public TESForm
-{
-public:
-    unsigned char unk020[0x150];
-    unsigned int eAVType;   // 0x170
-};
 
 class ActorValue
 {

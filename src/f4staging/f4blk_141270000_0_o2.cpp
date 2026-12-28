@@ -10,6 +10,7 @@
 #include <new>
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x141270000
 namespace f4m_141270000 {
@@ -921,14 +922,6 @@ void FavoritesManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x141270af0
 namespace f4m_141270af0 {
-class BGSLoadGameBuffer {
-public:
-  virtual ~BGSLoadGameBuffer();
-  virtual unsigned char GetVersion();
-  unsigned LoadVariableSizedValue();
-  bool LoadFormID(unsigned &);
-  void LoadDataEndian(void *, unsigned, unsigned);
-};
 
 // The lookup takes only the numeric ID and returns the form for a runtime cast.
 extern TESForm *FUN_140152c90(unsigned aiSearchID);

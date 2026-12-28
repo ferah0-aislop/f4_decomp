@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f0c0d0
 namespace f4m_140f0c0d0 {
@@ -32,11 +33,6 @@ public:
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct HandleEntry {

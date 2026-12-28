@@ -7,10 +7,10 @@
 #include <new>
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "NiNode.h"
 
 // @f4 0x1409d3700
 namespace f4m_1409d3700 {
-struct NiNode : NiAVObject {};
 
 struct NiUpdateData {
     float time;

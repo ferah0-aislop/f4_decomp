@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406fb070
 namespace f4m_1406fb070 {
@@ -336,10 +337,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 namespace BGSSandbox
 {

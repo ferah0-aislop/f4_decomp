@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "TESFile.h"
 
 // @f4 0x1407cb3a0
 namespace f4m_1407cb3a0 {
@@ -32,12 +33,6 @@ public:
     void FUN_1407cb780(unsigned flags);
     unsigned* Data() { return words > 1 ? heap : &local; }
 };
-class TESFile {
-public:
-    char fileState[0x2b8];
-    unsigned chunkSize;
-    bool GetChunkData(void*, unsigned);
-};
 class BGSTerrainVisibilityData {
     BSBitField<BSBitFieldHeapAllocator>* field;
 public:
@@ -45,7 +40,7 @@ public:
 };
 void BGSTerrainVisibilityData::Load(TESFile* file) {
     if (file) {
-        unsigned bytes = file->chunkSize;
+        unsigned bytes = file->m_actualChunkSize;
         if (bytes) {
             if (field) field->FUN_1407cb780(1);
             field = new BSBitField<BSBitFieldHeapAllocator>(bytes * 8);

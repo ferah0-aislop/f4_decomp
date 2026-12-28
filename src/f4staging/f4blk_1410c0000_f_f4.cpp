@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410cf710
 namespace f4m_1410cf710 {
@@ -404,12 +405,6 @@ extern SettingT<GameSettingCollection> fCombatAcquireItemReachMult;
 
 class TBO_InstanceData;
 
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;            // +0x00
-    TBO_InstanceData* spInstanceData;  // +0x08 BSTSmartPointer<TBO_InstanceData>
-};
 
 // Only the layout is known; the member names are guesses.
 class CombatAcquireObject

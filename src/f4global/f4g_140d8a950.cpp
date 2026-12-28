@@ -25,6 +25,9 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "BSPointerHandleManager.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -1053,21 +1056,7 @@ extern const float DAT_14371b528;
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the bodies as
 // the game's own copies of the 21 / 5 instance (0x14000af40, 0x14000afc0, 0x14000aee0) have them
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;          // 00
-        NiPointer<BSHandleRefObject> spPointer;  // 08
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: one
 // instance of a class-template static the shared map does not name, read through its placeholder
@@ -1207,65 +1196,9 @@ public:
 class NiCloningProcess;
 class NiTimeController;
 
-// src: PDB 1.10.155 (class NiObject: virtual slots 0 to 39, Clone and its parameters; the size, 0x10)
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject();
-    virtual void unknown010();
-    virtual const NiNode* unknown018() const;
-    virtual NiNode* IsNode();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual NiObject* CreateClone(NiCloningProcess& arProcess);
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void* unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-
-    NiObject* Clone();
-};
 
 class NiExtraData;
 
-// src: PDB 1.10.155 (class, members m_kName, m_spControllers and pExtra, GetExtraData with its parameter; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
-
-    BSFixedString m_kName;   // 10
-    NiPointer<NiTimeController> m_spControllers;   // 18
-    void* pExtra;   // 20
-};
 
 // src: PDB 1.10.155 (class, base NiObject, member m_kName; the size, 0x18)
 class NiExtraData : public NiObject

@@ -9,6 +9,8 @@
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiObject.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140e8b050
 namespace f4m_140e8b050 {
@@ -138,18 +140,7 @@ public:
 };
 
 // src: Gamebryo NiTArray layout and NiNode child storage
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
 
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usEffectiveSize;
-    uint16_t m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {
@@ -624,7 +615,6 @@ HandleBinding::HandleBinding(TESObjectREFR* ref, void* data) : data(data) {
 namespace f4m_140e8b800 {
 namespace BSStringPool { struct Entry; }
 
-class NiObject : public NiRefObject {};
 
 class NiExtraData : public NiObject {
 public:

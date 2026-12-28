@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1401ae0a0
 namespace f4m_1401ae0a0 {
@@ -18,11 +19,6 @@ extern const unsigned char DAT_142c5cd28[];  // ModTimeLeftFunctor vtable
 extern unsigned DAT_1438cce04;                // BSUntypedPointerHandle<21,5>::hNull
 
 
-struct BGSInventoryItem
-{
-    TESBoundObject* pObject;  // src: PDB 1.10.155
-    void* spStackData;        // src: PDB 1.10.155
-};
 
 namespace InventoryFunctors
 {

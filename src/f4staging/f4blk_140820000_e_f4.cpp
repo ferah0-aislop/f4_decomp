@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiNode.h"
 
 // @f4 0x14082e300
 namespace f4m_14082e300 {
@@ -132,9 +133,6 @@ namespace
 
 // @f4 0x14082e420
 namespace f4m_14082e420 {
-class NiNode : public NiRefObject
-{
-};
 
 
 namespace BSModelDB

@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include <type_traits>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1409b9000
 namespace f4m_1409b9000 {
@@ -805,11 +806,6 @@ class BSUntypedPointerHandle
     uint32_t handle;
 };
 
-// src: modding community
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 class BGSSaveGameBuffer;
 extern "C" bool FUN_140023740(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& handle, Actor*& actor);

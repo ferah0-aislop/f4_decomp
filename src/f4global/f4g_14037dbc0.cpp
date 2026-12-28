@@ -5,6 +5,8 @@
 #include "BSPointerHandle.h"
 #include <new>
 #include "TESFullName.h"
+#include "TESFile.h"
+#include "BGSKeywordForm.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 
@@ -16,19 +18,6 @@ struct MemoryContext {
 };
 
 class ScrapHeap;
-class TESFile {
-public:
-    char fileState[0x2b0];
-    unsigned short formVersion;
-    char chunkHeader[6];
-    unsigned uiChunkSize;  // 0x2b8
-    unsigned uiChunkHeaderOffset;
-    unsigned uiCurrentFileOffset;  // 0x2c0
-};
-class BGSKeywordForm : public BaseFormComponent {
-public:
-    char keywordData[0x18];
-};
 class TESNPC : public TESForm {
 };
 class BGSLocationRefType : public TESForm {
@@ -271,14 +260,14 @@ bool BGSLocation::Load(TESFile* apFile)
     FUN_140154520(this, apFile);
     FUN_140153d70(this, false);
     if (apFile == FUN_1401536f0(this))
-        uiFileOffset = apFile->uiCurrentFileOffset;
+        uiFileOffset = apFile->m_fileoffset;
     while (int chunk = FUN_1401316e0(apFile)) {
         switch (chunk) {
         case 'DIDE': {
             MemoryContext editorContext(0x62);
-            MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+            MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
             char* buf = static_cast<char*>(scrap.pPtr);
-            FUN_1401317f0(apFile, buf, apFile->uiChunkSize);
+            FUN_1401317f0(apFile, buf, apFile->m_actualChunkSize);
             SetFormEditorID(buf);
             break;
         }
@@ -340,7 +329,7 @@ bool BGSLocation::Load(TESFile* apFile)
         case 'NUCA':
         case 'NUCL': {
             auto& entries = UniqueNPCsA;
-            unsigned uiCount = apFile->uiChunkSize / 12;
+            unsigned uiCount = apFile->m_actualChunkSize / 12;
             UniqueNPCData* data = static_cast<UniqueNPCData*>(
                 FUN_141b13f70(MemoryManager::Instance().GetThreadScrapHeap(), uiCount * sizeof(UniqueNPCData), 8));
             FUN_140385d30(apFile, data, uiCount);
@@ -361,7 +350,7 @@ bool BGSLocation::Load(TESFile* apFile)
             break;
         }
         case 'NUCR': {
-            unsigned uiBytes = apFile->uiChunkSize;
+            unsigned uiBytes = apFile->m_actualChunkSize;
             unsigned uiCount = uiBytes >> 2;
             MemoryManager::AutoScrapBuffer scrap(uiBytes, 8);
             unsigned* buf = static_cast<unsigned*>(scrap.pPtr);
@@ -389,7 +378,7 @@ bool BGSLocation::Load(TESFile* apFile)
         case 'RSCA':
         case 'RSCL': {
             auto& entries = SpecialRefsA;
-            unsigned uiCount = apFile->uiChunkSize >> 4;
+            unsigned uiCount = apFile->m_actualChunkSize >> 4;
             SpecialRefData* data = static_cast<SpecialRefData*>(
                 FUN_141b13f70(MemoryManager::Instance().GetThreadScrapHeap(), uiCount * sizeof(SpecialRefData), 8));
             FUN_140385ba0(apFile, data, uiCount);
@@ -411,7 +400,7 @@ bool BGSLocation::Load(TESFile* apFile)
             break;
         }
         case 'RSCR': {
-            unsigned uiBytes = apFile->uiChunkSize;
+            unsigned uiBytes = apFile->m_actualChunkSize;
             unsigned uiCount = uiBytes >> 2;
             MemoryManager::AutoScrapBuffer scrap(uiBytes, 8);
             unsigned* buf = static_cast<unsigned*>(scrap.pPtr);
@@ -429,7 +418,7 @@ bool BGSLocation::Load(TESFile* apFile)
         }
         case 'CECA':
         case 'CECL': {
-            unsigned uiCount = apFile->uiChunkSize >> 2;
+            unsigned uiCount = apFile->m_actualChunkSize >> 2;
             if (uiCount > 1) {
                 unsigned* buffer =
                     static_cast<unsigned*>(FUN_141b13f70(FUN_1400048a0().GetThreadScrapHeap(), uiCount * sizeof(unsigned), 8));
@@ -445,9 +434,9 @@ bool BGSLocation::Load(TESFile* apFile)
             break;
         }
         case 'CECR': {
-            unsigned uiCount = apFile->uiChunkSize >> 2;
+            unsigned uiCount = apFile->m_actualChunkSize >> 2;
             if (uiCount > 1) {
-                MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+                MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
                 unsigned* buffer = static_cast<unsigned*>(scrap.pPtr);
                 FUN_1401317f0(apFile, buffer, uiCount * 4);
                 FUN_1401549f0(buffer[0], apFile);
@@ -461,7 +450,7 @@ bool BGSLocation::Load(TESFile* apFile)
         }
         case 'DICA':
         case 'DICL': {
-            unsigned uiCount = apFile->uiChunkSize >> 2;
+            unsigned uiCount = apFile->m_actualChunkSize >> 2;
             unsigned* buffer =
                 static_cast<unsigned*>(FUN_141b13f70(FUN_1400048a0().GetThreadScrapHeap(), uiCount * sizeof(unsigned), 8));
             FUN_1401317f0(apFile, buffer, uiCount * 4);
@@ -478,7 +467,7 @@ bool BGSLocation::Load(TESFile* apFile)
         }
         case 'PECA':
         case 'PECL': {
-            unsigned uiCount = static_cast<unsigned>(apFile->uiChunkSize / 12ui64);
+            unsigned uiCount = static_cast<unsigned>(apFile->m_actualChunkSize / 12ui64);
             EnableParentEntry* buffer = static_cast<EnableParentEntry*>(
                 FUN_141b13f70(MemoryManager::Instance().GetThreadScrapHeap(), uiCount * 12ui64, 8));
             FUN_1401317f0(apFile, buffer, uiCount * 12);
@@ -507,7 +496,7 @@ bool BGSLocation::Load(TESFile* apFile)
                 pOverrideData = pMem ? FUN_140387aa0(pMem) : 0;
             }
             OverrideData* pData = pOverrideData;
-            unsigned uiCount = apFile->uiChunkSize >> 2;
+            unsigned uiCount = apFile->m_actualChunkSize >> 2;
             if (uiCount) {
                 MemoryManager::AutoScrapBuffer scrap(uiCount * sizeof(unsigned), 8);
                 unsigned* buf = static_cast<unsigned*>(scrap.pPtr);
@@ -525,7 +514,7 @@ bool BGSLocation::Load(TESFile* apFile)
                 pOverrideData = pMem ? FUN_140387aa0(pMem) : 0;
             }
             OverrideData* pData = pOverrideData;
-            unsigned uiCount = static_cast<unsigned>(apFile->uiChunkSize / sizeof(UnloadedRefData));
+            unsigned uiCount = static_cast<unsigned>(apFile->m_actualChunkSize / sizeof(UnloadedRefData));
             if (uiCount) {
                 MemoryManager::AutoScrapBuffer scrap(uiCount * sizeof(UnloadedRefData), 8);
                 UnloadedRefData* buf = static_cast<UnloadedRefData*>(scrap.pPtr);

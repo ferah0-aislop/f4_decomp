@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "TESFile.h"
 
 // @f4 0x140b4df00
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -139,10 +140,6 @@ public:
   char storage[0x38];
 };
 
-class TESFile {
-public:
-  bool GetChecked() const;
-};
 class TESDataHandler {
 public:
   TESFile* GetListFile(const char* pname);

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include <stdint.h>
+#include "MagicItem.h"
 
 // @f4 0x14070e080
 namespace f4m_14070e080 {
@@ -291,9 +292,6 @@ namespace f4m_14070e590 {
 // FUN_14070e590: reads a form ID from the save stream and resolves it to a MagicItem (null when
 // the form is missing or not a MagicItem). Returns whether the read succeeded.
 
-class MagicItem : public TESForm
-{
-};
 
 class LoadStream;
 

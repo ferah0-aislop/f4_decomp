@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140cde4f0
 namespace f4m_140cde4f0 {
@@ -111,14 +112,6 @@ public:
 
 enum ENUM_FORM_ID {};
 
-class BGSSaveGameBuffer {
-public:
-    virtual ~BGSSaveGameBuffer();
-
-    char* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiBufferPosition;
-};
 
 #pragma pack(push, 1)
 class BGSSaveFormHeader {
@@ -315,7 +308,7 @@ void BGSSaveLoadGame::SaveGame(BGSSaveLoadFile* apFile, bool aCompress)
         } else {
             TESForm* pForm = TESForm::GetFormByNumericID(uiFormID);
             if (pForm) {
-                saveFormBuffer.uiBufferPosition = 0;
+                saveFormBuffer.iBufferPosition = 0;
                 ENUM_FORM_ID eFormType = (ENUM_FORM_ID)pForm->cFormType;
                 saveFormBuffer.SetHeader(uiFormID, changes.ChangeFlags, eFormType, DAT_145a735c8->GetMinorVersion());
                 saveFormBuffer.pForm = pForm;

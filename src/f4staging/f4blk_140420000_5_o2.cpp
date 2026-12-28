@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140420000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -7,6 +8,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "TESObjectREFR.h"
+#include "NiAVObject.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140425040
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -483,14 +486,6 @@ namespace f4m_140425b40 {
 class TBO_InstanceData;
 class TESForm;
 
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm*, TBO_InstanceData*);
-    ~BGSObjectInstance();
-
-    uint8_t data[0x10];
-};
 
 class InventoryScoringFunctor
 {
@@ -560,9 +555,6 @@ extern "C" void FUN_1402f7b50(void* pInstance, void* pArg2, void* pArg3);
 
 struct TESForm;
 
-struct BGSObjectInstance {
-    char storage[0x10];
-};
 
 // GetBestWeaponFunctor  // src: PDB 1.10.155
 struct GetBestWeaponFunctor {
@@ -736,17 +728,11 @@ NonActorMagicCaster::NonActorMagicCaster(TESObjectREFR* ref) : ref(ref)
 
 // @f4 0x140425ef0
 namespace f4m_140425ef0 {
-class NiAVObject
-{
-public:
-    virtual void v0();
-    volatile long refCount;     // 0x08
-};
 
 template <class T> class NiPointer
 {
 public:
-    NiPointer(T* p) : m_pObject(p) { if (m_pObject) _InterlockedIncrement(&m_pObject->refCount); }
+    NiPointer(T* p) : m_pObject(p) { if (m_pObject) _InterlockedIncrement(reinterpret_cast<volatile long*>(&m_pObject->m_uiRefCount)); }
     T* m_pObject;
 };
 

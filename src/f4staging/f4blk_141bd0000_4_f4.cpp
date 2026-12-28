@@ -10,6 +10,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141bd41f0
 namespace f4m_141bd41f0 {
@@ -119,11 +121,6 @@ class NiNode;
 class NiCloningProcess;
 
 
-class NiObjectNET : public NiObject {
-    BSFixedString name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extra;
-};
 
 class NiPoint3 {
 public:
@@ -142,21 +139,6 @@ struct NiMatrix3 { NiPoint4 entry[3]; };
 struct NiTransform { NiMatrix3 rotate; NiPoint3 translate; float scale; };
 struct NiBound { NiPoint3 center; float radius; };
 
-class __declspec(align(16)) NiAVObject : public NiObjectNET {
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
 
 class NiColor { float r, g, b; };
 class __declspec(align(16)) NiPoint3A { float x, y, z; };

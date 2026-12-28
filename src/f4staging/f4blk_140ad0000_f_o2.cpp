@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSPointerHandle.h"
 
 // @f4 0x140adf060
 namespace f4m_140adf060 {
@@ -539,8 +540,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 template <class T>
 class BSTOptional {
@@ -709,8 +708,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 template <class T>
 class BSTOptional {

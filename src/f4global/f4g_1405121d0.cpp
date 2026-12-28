@@ -11,19 +11,13 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 class TESObject;
 class TESObjectCELL;
 class BGSInventoryList;
 struct LOADED_REF_DATA;
 
-// The 3D object's local transform (stand-in: the transform member at offset 0x30; layout otherwise unproven)
-class NiAVObject
-{
-public:
-    uint8_t unknown000[0x30];
-    NiTransform m_kLocal;
-};
 
 // src: PDB 1.10.155 (base; the size, 0x28)
 class ExtraDataList : public BSIntrusiveRefCounted

@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f49510
 namespace f4m_140f49510 {
@@ -690,7 +691,6 @@ public:
     BSUntypedPointerHandle() {}
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
 };
-template<class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 class HandleManager;
 struct HandleEntry {

@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <new>
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140750c90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -262,8 +263,6 @@ unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem)
 }
 
 
-class TESWorldSpace : public TESForm {
-};
 
 class BSPathingCell {
 public:

@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140882000
 namespace f4m_140882000 {
@@ -1429,7 +1431,6 @@ void FUN_140882d70(HolderAt18_140882d70* holder)
 
 // @f4 0x140882da0
 namespace f4m_140882da0 {
-class BGSSaveGameBuffer;
 class Actor;
 class CombatPath;
 
@@ -1447,13 +1448,6 @@ struct NiPointerActorWide {
 };
 
 
-class BGSSaveGameBuffer {
-public:
-    void* vftable;             // 0x00
-    void* Buffer;              // 0x08
-    uint32_t iBufferSize;      // 0x10
-    uint32_t iBufferPosition;  // 0x14
-};
 
 class CombatMovementRequestFollowActor {
 public:
@@ -1527,7 +1521,7 @@ void CombatMovementRequestFollowActor::SaveGame(BGSSaveGameBuffer* apSaveGameBuf
     if (scratch.position > apSaveGameBuffer->iBufferSize) {
         FUN_140d0a110(apSaveGameBuffer, scratch.position);
     }
-    *(float*)((char*)apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = distance;
+    *(float*)((char*)apSaveGameBuffer->m_buffer + apSaveGameBuffer->iBufferPosition) = distance;
     apSaveGameBuffer->iBufferPosition = scratch.position;
 }
 }   // namespace f4m_140882da0
@@ -1541,10 +1535,6 @@ public:
     uint32_t iHandle;
 };
 
-// A typed handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 class Actor;
 

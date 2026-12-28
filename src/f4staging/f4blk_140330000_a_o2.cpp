@@ -7,6 +7,7 @@
 #include "IKeywordFormBase.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x14033a020
 namespace f4m_14033a020 {
@@ -102,11 +103,6 @@ public:
     virtual ~BGSOpenCloseForm();
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
 class BGSForcedLocRefType : public BaseFormComponent
 {

@@ -11,6 +11,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x140f42fe0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -172,13 +173,6 @@ extern bool FUN_14000ac90(const ReferenceHandle &, NiPointer<TESObjectREFR> &);
 class PickReference : public NiPointer<TESObjectREFR> {
 public:
   explicit PickReference(const ReferenceHandle &handle) { FUN_14000ac90(handle, *this); }
-};
-template <class H> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
 };
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];

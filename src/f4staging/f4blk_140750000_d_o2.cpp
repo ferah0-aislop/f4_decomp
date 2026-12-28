@@ -10,6 +10,7 @@
 #include <float.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiTArray.h"
 
 // @f4 0x14075d160
 namespace f4m_14075d160 {
@@ -363,21 +364,6 @@ public:
 template <class T>
 class NiTNewInterface;
 
-template <class T, class Allocator>
-class NiTArray {
-public:
-    virtual ~NiTArray();
-
-    uint16_t GetSize() const { return m_usSize; }
-    const T& GetAt(uint32_t index) const { return m_pBase[index]; }
-
-private:
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-};
 
 template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>> {};

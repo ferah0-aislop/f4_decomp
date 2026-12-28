@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
+#include "NiAVObject.h"
 
 // @f4 0x140d33280
 namespace f4m_140d33280 {
@@ -20,9 +21,6 @@ struct MemoryContextScope {
 };
 
 
-// src: RTTI
-class NiAVObject : public NiRefObject {
-};
 
 // A counted reference to a Gamebryo object.  src: modding community (Buffout 4 PDB)
 template <class T>

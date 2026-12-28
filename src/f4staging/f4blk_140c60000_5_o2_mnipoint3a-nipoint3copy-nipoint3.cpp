@@ -7,6 +7,7 @@
 #include "NiTransform.h"
 #include "Actor.h"
 #include "Setting.h"
+#include "NiAVObject.h"
 
 // @f4 0x140c65870
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -117,10 +118,6 @@ public:
   char magnitudeAreaDuration[0x10];
   EffectSetting *pEffectSetting;
 };
-struct NiAVObject {
-  char hierarchyAndLocalTransform[0x70];
-  NiTransform world;
-};
 extern void FUN_140e73f40(AIProcess *self, Actor *apActor, const NiPoint3 &aSourceLocation, float afMagnitude);
 
 // The reference calls use the primary virtual table, including the hidden point results.
@@ -171,7 +168,7 @@ void MagicCaster::ExplodeActor(Actor *apTargetActor, NiPoint3 aSourceLoc, Effect
       NiAVObject *root = Methods(caster)->Get3D(caster);
       if (root) {
         PackedTransform t;
-        PackedTransform::inverse(root->world, t);
+        PackedTransform::inverse(root->m_kWorld, t);
         t.apply(aSourceLoc);
         t.apply(target);
       }

@@ -8,10 +8,10 @@
 #include "BSPointerHandle.h"
 #include "ENUM_FORM_ID.h"
 #include <intrin.h>
+#include "BGSInventoryItem.h"
 
 class TESFaction;
 class TESActorBase;
-class BGSInventoryItem;
 class TESContainer;
 class HandleManager;
 class TESObjectREFR;
@@ -135,14 +135,6 @@ public:
     bool CanBeCarried() const { return (iLightFlags >> 1) & 1; }   // guess: name (light flag 2)
 };
 
-class BGSInventoryItem
-{
-public:
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 namespace BSTArrayPrivate
 {

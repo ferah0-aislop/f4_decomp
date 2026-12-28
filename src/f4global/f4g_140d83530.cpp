@@ -26,6 +26,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "TESObjectCELL.h"
+#include "NiObjectNET.h"
 
 // src: PC_PDB_2019 0x140d83530 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -523,13 +524,6 @@ public:
     float m_fScale;
 };
 
-// src: PDB 1.10.155 (base, virtual slots 0 and 1 are the kit NiRefObject's, the size, 0x10)
-// src: PDB 1.10.155 (base, member m_pkParent at 0x28, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    uint8_t unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base, the TOP_FADENODE flag constant, QTopFadeNode and SetTopFadeNode, members m_kLocal at 0x30 and m_uFlags at 0x108, virtual slots 2 to 6, the size, 0x120)
 class NiAVObject : public NiObjectNET

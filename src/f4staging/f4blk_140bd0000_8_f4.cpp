@@ -8,18 +8,14 @@
 #include "BSTArray.h"
 #include "Scaleform_GFx_Value.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140bd8680
 namespace f4m_140bd8680 {
-class NiAVObject;
 class TaskQueueInterface;
 class VatsEffectTarget;
 
 
-// src: PC_PDB_2019 NiAVObject
-class NiAVObject : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 TESObjectREFR (TESForm at +0x0, BSHandleRefObject at +0x20; slot 140 at +0x460 is Get3D)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

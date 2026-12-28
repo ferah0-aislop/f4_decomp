@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140fcd350
 namespace f4m_140fcd350 {
@@ -300,12 +301,6 @@ public:
     unsigned char eState;        // +05
 };
 
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;                                // +00
-    BSTSmartPointer<TBO_InstanceData> spInstanceData; // +08
-};
 
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance

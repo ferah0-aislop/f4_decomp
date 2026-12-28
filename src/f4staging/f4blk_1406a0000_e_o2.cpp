@@ -12,6 +12,8 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
+#include "TESFile.h"
 
 // @f4 0x1406ae000
 namespace f4m_1406ae000 {
@@ -860,7 +862,6 @@ public:
 };
 
 typedef BSUntypedPointerHandle<21, 5> UntypedHandle;
-template <class Object, class Handle> class BSPointerHandle : public Handle {};
 
 struct HandleEntry {
     UntypedHandle handle;
@@ -1319,13 +1320,6 @@ void FUN_1406aedd0(IPackageData* thisPtr, const IPackageData* apSource)
 namespace f4m_1406aeee0 {
 enum CHUNK_ID { kCNAM = 'MANC' };
 
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* data, unsigned int size);
-    bool NextChunk();
-};
 
 class IAITarget
 {

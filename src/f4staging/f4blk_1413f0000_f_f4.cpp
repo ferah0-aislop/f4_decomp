@@ -20,9 +20,6 @@
 namespace f4m_1413ff920 {
 #define VSLOT(n) virtual void VirtualSlot##n();
 
-class NiAVObject : public NiRefObject
-{
-};
 
 namespace BSStringPool
 {
@@ -278,9 +275,6 @@ BSScript::Variable GameScript::MoveToNearestNavmeshLocFunctor::MoveObject(TESObj
 namespace f4m_1413ffa90 {
 #define VSLOT(n) virtual void VirtualSlot##n();
 
-class NiAVObject : public NiRefObject
-{
-};
 
 namespace BSStringPool
 {

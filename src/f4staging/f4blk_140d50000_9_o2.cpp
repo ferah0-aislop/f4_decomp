@@ -12,7 +12,6 @@
 // @f4 0x140d59100
 namespace f4m_140d59100 {
 
-class NiAVObject : public NiRefObject {};
 class ActiveEffect;
 
 // One queued task: its type and the packed arguments.
@@ -136,7 +135,6 @@ void FUN_140d591d0(Handler_140d591d0* handler, void* payload)
 // @f4 0x140d592a0
 namespace f4m_140d592a0 {
 
-class NiAVObject : public NiRefObject {};
 
 // A placed reference: a form that is also reference counted.
 class TESObjectREFR : public TESForm, public NiRefObject {};

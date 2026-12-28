@@ -97,10 +97,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-template <class T0, class T1>
-class BSPointerHandle : public T1
-{
-};
 
 // A reference.  src: PC_PDB_2019 class layouts (TESForm 0x20, the reference counter at 0x20, data at 0xc0, size 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

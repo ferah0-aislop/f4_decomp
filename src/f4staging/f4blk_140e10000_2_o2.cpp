@@ -7,11 +7,11 @@
 #include "BGSEquipIndex.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140e12040
 namespace f4m_140e12040 {
 class BSReadWriteLock;
-class BGSInventoryItem;
 class TESBoundObject;
 extern void FUN_141b10930(BSReadWriteLock *) throw();
 extern void FUN_141b10bf0(BSReadWriteLock *) throw();
@@ -80,11 +80,6 @@ public:
   }
 };
 
-class BGSInventoryItem {
-public:
-  TESBoundObject *object;
-  void *stack;
-};
 class BGSInventoryList {
 public:
   char pad00[0x58];

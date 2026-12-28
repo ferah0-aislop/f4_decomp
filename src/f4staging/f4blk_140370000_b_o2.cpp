@@ -6,6 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x14037b050
 namespace f4m_14037b050 {
@@ -37,10 +38,6 @@ bool FUN_14037b070(void* const& item)
 namespace f4m_14037b250 {
 // src: PC_PDB_2019 0x14037b250
 
-struct BGSObjectInstance {
-	void* pObject;
-	void* spInstanceData;
-};
 
 namespace FindObjectIterator {
 	struct ObjectData {

@@ -5,6 +5,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1401a8050
 namespace f4m_1401a8050 {
@@ -197,12 +198,7 @@ void FUN_1401a8180_Object::FUN_1401a8180(void* unused, FUN_1401a8180_Other* othe
 
 // @f4 0x1401a84b0
 namespace f4m_1401a84b0 {
-class BGSInventoryItem;
 bool FUN_1401a84b0(uint8_t *self,int64_t *a1,uint64_t a2,char a3, uint8_t *a5);
-class BGSInventoryItem {
-public:
-    void MergeStacks();
-};
 
 extern int DAT_1438cce04;
 extern uint8_t * DAT_145ac64f0;

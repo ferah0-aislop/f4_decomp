@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x140e55020
 namespace f4m_140e55020 {
@@ -61,10 +63,6 @@ public:
     unsigned int iBits;
 };
 
-// src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // src: PC_PDB_2019 (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -133,8 +131,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 

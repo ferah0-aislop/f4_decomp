@@ -10,6 +10,8 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSPointerHandle.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x14116d020
 namespace f4m_14116d020 {
@@ -83,21 +85,13 @@ void FUN_14116d260(RefCounted** apObject)
 // @f4 0x14116d3c0
 namespace f4m_14116d3c0 {
 // Forward declarations (not in shared headers yet, flagged Q5)
-struct BGSSaveGameBuffer;
+
 struct CombatAimController;
 
 // Callees
 void FUN_140d0a110(BGSSaveGameBuffer* apBuffer, unsigned int auiNewSize); // BGSSaveGameBuffer::ExpandBuffer
 extern "C" void FUN_14108bbf0(void* apSaveBuffer, unsigned __int64 aObject); // CombatObjectT<...>::Save
 
-// BGSSaveGameBuffer layout (offsets from disassembly)
-struct BGSSaveGameBuffer
-{
-    char pad_0[8];                 // +0x00
-    void* pBuffer;                 // +0x08
-    unsigned int iBufferSize;      // +0x10
-    unsigned int iBufferPosition;  // +0x14
-};
 
 // CombatBehaviorFaceAngle layout (from PDB 1.10.155)
 struct CombatBehaviorFaceAngle
@@ -117,7 +111,7 @@ void FUN_14116d3c0(CombatBehaviorFaceAngle* aThis, BGSSaveGameBuffer* apSaveGame
         FUN_140d0a110(apSaveGameBuffer, newPosition);
     }
 
-    *(float*)((char*)apSaveGameBuffer->pBuffer + apSaveGameBuffer->iBufferPosition) = fAngle;
+    *(float*)((char*)apSaveGameBuffer->m_buffer + apSaveGameBuffer->iBufferPosition) = fAngle;
     apSaveGameBuffer->iBufferPosition = newPosition;
     FUN_14108bbf0(apSaveGameBuffer, (unsigned __int64)aThis->spAimController);
 }
@@ -526,7 +520,6 @@ private:
     unsigned int handle;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
 class AITimeStamp {

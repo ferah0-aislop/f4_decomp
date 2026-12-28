@@ -7,6 +7,9 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiTArray.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x141bdd000
 namespace f4m_141bdd000 {
@@ -16,11 +19,6 @@ class NiTimeController;
 class NiCollisionObject;
 class NiExtraDataContainer;
 
-class NiObjectNET : public NiObject {
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pExtraData;
-};
 
 struct NiTransform { float m_rotation[3][4]; NiPoint3 m_translation; float m_scale; };
 struct NiBound { NiPoint3 m_center; float m_radius; };
@@ -42,19 +40,6 @@ class NiAVObject : public NiObjectNET {
 };
 
 template <class T> class NiTNewInterface;
-template <class T, class Allocator> class NiTArray {
-public:
-    virtual ~NiTArray();
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int index) const { return m_pBase[index]; }
-
-private:
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-};
 
 template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>> {};
 
@@ -232,13 +217,7 @@ public:
 // Virtual order from the game's NiObject vftable: GetRTTI at slot 2, the
 // IsNode overload group at slots 3-4 (const first in the table).
 // src: PC_PDB_2019 NiObject::IsNode 0x140037620 (returns 0) and NiNode::IsNode 0x14018b390 (returns this)
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;                        // 0x10
-    NiPointer<NiTimeController> m_spControllers;  // 0x18
-    void* pExtra;                                 // 0x20
-};
+
 
 // src: PC_PDB_2019 NiAVObject (0x120); m_spCollisionObject at 0x100
 // src: Gamebryo 2.6 CoreLibs/NiMain/NiAVObject.h:136,275, CoreLibs/NiMain/NiAVObject.inl:325-328
@@ -787,23 +766,6 @@ private:
     uint8_t unknown108[0x18];
 };
 
-// src: PDB 1.10.155 (members, GetSize, GetAt)
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-private:
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 // src: PDB 1.10.155 (base, members, GetArrayCount, GetAt)
 class NiNode : public NiAVObject
@@ -1000,23 +962,6 @@ private:
     uint8_t unknown108[0x18];
 };
 
-// src: PDB 1.10.155 (members, GetSize, GetAt)
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-private:
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 // src: PDB 1.10.155 (base, members, GetArrayCount, GetAt)
 class NiNode : public NiAVObject

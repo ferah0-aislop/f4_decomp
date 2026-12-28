@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406c2130
 namespace f4m_1406c2130 {
@@ -36,13 +37,6 @@ public:
     uint32_t m_handle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    Handle m_handle;
-};
 
 bool FUN_14000ac90(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arHandle, TESObjectREFR*& arOut) throw();
 

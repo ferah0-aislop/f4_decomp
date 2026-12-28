@@ -9,6 +9,8 @@
 #include "TESFileContainer.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "TESWorldSpace.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140cdc280
 namespace f4m_140cdc280 {
@@ -261,7 +263,6 @@ class BGSSaveFormBuffer;
 class BGSSaveLoadFile;
 class TESObjectREFR;
 class TESObjectCELL;
-class TESWorldSpace;
 class Actor;
 class AIProcess;
 class BSFixedString;
@@ -352,9 +353,6 @@ public:
     unsigned char aFormAlignment[5];
 };
 
-class TESWorldSpace : public TESForm
-{
-};
 
 class TESObjectCELL : public TESForm
 {
@@ -441,15 +439,6 @@ public:
     BGSUnloadedFormBuffer Buffer;
 };
 
-class BGSSaveGameBuffer
-{
-public:
-    virtual ~BGSSaveGameBuffer();
-
-    void* pBuffer;
-    uint32_t uiSize;
-    uint32_t uiPosition;
-};
 
 #pragma pack(push, 1)
 struct BGSSaveFormHeader

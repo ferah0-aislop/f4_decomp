@@ -12,15 +12,13 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "LOADED_REF_DATA.h"
+#include "NiAVObject.h"
 
 // @f4 0x14142d160
 #pragma push_macro("VSLOT")
 namespace f4m_14142d160 {
 #define VSLOT(n) virtual void VirtualSlot##n();
 
-class NiAVObject : public NiRefObject
-{
-};
 
 namespace BSStringPool
 {

@@ -7,6 +7,7 @@
 #include "NiTransform.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x141da6040
 namespace f4m_141da6040 {
@@ -257,13 +258,6 @@ public:
     float m_fW, m_fX, m_fY, m_fZ;
 };
 
-class NiAVObject {
-public:
-    char objectState00[0x10];
-    BSFixedString m_name;
-    char objectState18[0x18];
-    NiTransform m_kLocal;
-};
 
 template <class T>
 static inline T *arrayBegin(BSTArray<T, BSTArrayHeapAllocator> &array) {
@@ -387,7 +381,7 @@ void BSClothExtraData::TeleportToMatchBoneTransform(const BSFixedString &arBoneN
         unsigned uiBone = 0;
         for (; uiBone < uiBoneCount; ++uiBone) {
             NiAVObject *pBone = pTransformSet->GetBone(uiBone);
-            if (pBone && pBone->m_name.pData == arBoneName.pData)
+            if (pBone && pBone->m_kName.pData == arBoneName.pData)
                 break;
         }
         if (uiBone == uiBoneCount)

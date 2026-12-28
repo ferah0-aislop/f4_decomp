@@ -7,6 +7,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x1401dc830
 namespace f4m_1401dc830 {
@@ -383,9 +384,6 @@ class BSShaderAccumulator : public NiRefObject
 {
 };
 
-class NiNode : public NiRefObject
-{
-};
 
 class NiCamera : public NiRefObject
 {

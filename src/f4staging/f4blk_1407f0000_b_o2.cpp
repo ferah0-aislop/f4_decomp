@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1407fb190
 namespace f4m_1407fb190 {
@@ -356,14 +357,6 @@ int Lambda::FUN_1407fb570(FormId* formId, ItemList* itemList)
 
 // @f4 0x1407fb670
 namespace f4m_1407fb670 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer, f4decomp_symbols.json (BGSLoadGameBuffer methods)
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    bool LoadFormID(uint32_t& auiFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // The base of every form.  src: RTTI, f4decomp_symbols.json (TESForm::GetFormByNumericID)
 class TESForm {

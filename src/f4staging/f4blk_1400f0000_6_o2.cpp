@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1400f6590
 namespace f4m_1400f6590 {
@@ -343,7 +344,6 @@ public:
     GridCell* Get(unsigned, unsigned) const;
     void EnableQueuedCellAttachDetach(bool);
 };
-class TESWorldSpace { public: void FreeLoadedWorldData(); };
 class TESDataHandler { public: void UnloadCell(TESObjectCELL*); };
 extern TESDataHandler* DAT_1458cf080;
 extern TESObjectCELL** DAT_1458d0908;

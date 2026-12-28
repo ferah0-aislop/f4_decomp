@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1407c2390
 namespace f4m_1407c2390 {
@@ -142,7 +143,6 @@ struct MemoryContext {
 
 class NiTexture;
 
-class NiAVObject : public NiRefObject {};
 
 
 template <class T> class NiTNewInterface {};

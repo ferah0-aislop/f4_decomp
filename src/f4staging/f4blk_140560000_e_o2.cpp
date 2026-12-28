@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x14056e010
 namespace f4m_14056e010 {
@@ -485,14 +486,6 @@ namespace f4m_14056eb90 {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (BGSLoadFormBuffer); the two change-flag fields are named in our own words
-class BGSLoadFormBuffer
-{
-public:
-    unsigned char unknown000[0x40];
-    uint32_t changeFlags;           // 040: the changes this load restores
-    uint32_t revertedChangeFlags;   // 044: the changes a revert undoes
-};
 
 // src: RTTI (TESForm)
 class TESForm
@@ -523,7 +516,7 @@ public:
 void BGSNote::FUN_14056eb90(BGSLoadFormBuffer* buffer)
 {
     TESForm::FUN_140152a90(buffer);
-    if (buffer->changeFlags & kNoteRead)
+    if (buffer->iChangeFlags & kNoteRead)
         hasBeenRead = true;
 }
 }   // namespace f4m_14056eb90

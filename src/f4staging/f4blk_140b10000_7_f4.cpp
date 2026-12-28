@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "ExtraDataList.h"
+#include "BGSInventoryList.h"
 
 // @f4 0x140b17220
 namespace f4m_140b17220 {
@@ -606,13 +607,6 @@ public:
     uint8_t pad000[0x140];
 };
 class TESContainer;
-// A list of the items in a container.  src: PC_PDB_2019 (class name)
-class BGSInventoryList {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSInventoryList(const TESContainer* container, BSPointerHandle<TESObjectREFR> owner);
-    uint8_t pad00[0x80];
-};
 class TESForm;
 
 // The controller rumble.  src: PC_PDB_2019 (namespace name)

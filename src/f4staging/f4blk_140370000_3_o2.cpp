@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include <new>
+#include "BGSLocation.h"
 
 // @f4 0x140373130
 namespace f4m_140373130 {
@@ -142,7 +143,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_BGSLocation_DEFINED
 #define F4_FORM_REFERENCE_BGSLocation_DEFINED
-class BGSLocation : public TESForm {};
 #endif
 
 extern TESFile* FUN_140153690(TESForm* owner, int index);

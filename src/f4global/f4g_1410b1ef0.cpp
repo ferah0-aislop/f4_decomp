@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "Actor.h"
+#include "BGSObjectInstance.h"
 
 // src: modding community (weapon instance data and staff type)
 class TESObjectWEAP : public TESForm
@@ -21,13 +22,6 @@ public:
 
 class TBO_InstanceData;
 
-// src: PC_PDB_2019 (constructor); fields from the object instance layout
-class BGSObjectInstance
-{
-public:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
-};
 
 // src: PC_PDB_2019 0x1410be7e0; trailing equipped-item data is opaque here.
 class EquippedItem : public BGSObjectInstance
@@ -101,7 +95,7 @@ struct CheckMagicFunctor
     __forceinline BSContainer::ForEachResult operator()(const EquippedItem& item)
     {
         if (CombatUtilities::IsOffensiveItem(item)) {
-            const TESForm* object = item.object;
+            const TESForm* object = item.pObject;
             switch (object->cFormType) {
             case kSpell:
                 SetFound(IsSet(kCheckSpell));

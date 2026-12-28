@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
+#include "NiObject.h"
 
 // @f4 0x141d83040
 namespace f4m_141d83040 {
@@ -917,10 +918,6 @@ Int_141d83d10 View_141d83d10::FUN_141d83d10(int index) const
 namespace f4m_141d83d40 {
 struct NiRTTI;
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 class hknpWorld;
 class hknpPhysicsSystemData;
@@ -1024,10 +1021,6 @@ void* FUN_141d83e00(const char* object)
 namespace f4m_141d83e30 {
 struct NiRTTI;
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 class hknpWorld;
 class hknpPhysicsSystemData;

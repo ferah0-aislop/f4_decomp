@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "LOADED_REF_DATA.h"
+#include "NiTObjectArray.h"
+#include "BGSInventoryItem.h"
 
 class AIProcess;
 class BGSBodyPart;
@@ -92,17 +94,6 @@ class BSGeometrySegmentData {
 public:
   void EnableAllSegments();
 };
-template <class T> class NiTObjectArray {
-public:
-  virtual ~NiTObjectArray();
-  unsigned int GetSize() const { return m_usSize; }
-  T &GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-  T *m_pBase;
-  unsigned short m_usMaxSize;
-  unsigned short m_usSize;
-  unsigned short m_usESize;
-  unsigned short m_usGrowBy;
-};
 class NiNode : public NiAVObject {
 public:
   unsigned int GetArrayCount() const { return m_kChildren.GetSize(); }
@@ -148,13 +139,6 @@ template <class T> struct BSAutoLockReadLockPolicy {
 class TESBoundObject : public TESForm {
 public:
   int GetFormType() const { return cFormType; }
-};
-class BGSInventoryItem {
-public:
-  static BGSInventoryItem &GetScratchItem();
-  bool IsEquipped(unsigned int auiStackID) const;
-  TESBoundObject *pObject;
-  void *spStackData;
 };
 struct BGSInventoryItemIterator {
   BGSInventoryItemIterator(BGSInventoryItem *apItem) : pItem(apItem) {}

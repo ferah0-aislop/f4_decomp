@@ -17,6 +17,7 @@
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14076c3b0
 namespace f4m_14076c3b0 {
@@ -36,10 +37,6 @@ private:
 };
 
 
-class TESWorldSpace : public TESForm {
-public:
-    static int GetKeyForWorldCoord(const NiPoint3& arCoord);
-};
 
 class BGSWorldLocation {
 public:

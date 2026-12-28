@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BGSLoadFormData.h"
 
 // @f4 0x140cde0b0
 namespace f4m_140cde0b0 {
@@ -471,10 +472,6 @@ namespace f4m_140cde330 {
 // src: PC_PDB_2019 0x140cde330
 // BGSSaveLoadGame::HasLoadFormBuffer: whether a load-form buffer is queued for the form ID.
 
-struct BGSLoadFormData
-{
-    unsigned int iFormID;
-};
 
 class BGSSaveLoadGame
 {

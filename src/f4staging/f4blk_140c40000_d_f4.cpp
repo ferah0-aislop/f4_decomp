@@ -4,16 +4,12 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "ActorValueInfo.h"
 
 // @f4 0x140c4d0d0
 namespace f4m_140c4d0d0 {
 // src: PC_PDB_2019 0x140c4d0d0
-class ActorValueInfo
-{
-public:
-    char pad[0x170];
-    int eType; // +0x170
-};
+
 
 class ActorValueOwner
 {
@@ -84,7 +80,7 @@ AccumulatingValueModifierEffect::AccumulatingValueModifierEffect(Actor* apCaster
 {
     fMaxMagnitude = apEffect->GetMagnitude();
     ActorValueInfo* pInfo = QEffectSetting()->pActorValue;
-    float fCurrent = (apCaster && pInfo && pInfo->eType == 2) ? apCaster->kActorValueOwner.GetActorValue(*pInfo) : 0.0f;
+    float fCurrent = (apCaster && pInfo && pInfo->eAVType == 2) ? apCaster->kActorValueOwner.GetActorValue(*pInfo) : 0.0f;
     fMagnitude = MagicFormulas::CalcAccumulatingModifierEffectRate(*pActorValue, fMaxMagnitude, fCurrent);
 }
 }   // namespace f4m_140c4d0d0

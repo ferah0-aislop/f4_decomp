@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x1402fa050
 namespace f4m_1402fa050 {
@@ -110,14 +111,6 @@ namespace f4m_1402fa110 {
 // src: RTTI (BGSProjectile). Loads a projectile record from the plugin file:
 // reads every chunk and converts the old DATA layout.
 
-struct TESFile
-{
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -268,7 +261,7 @@ bool BGSProjectile::FUN_1402fa110(TESFile* file)
         {
             switch (chunk) {
             case 'ATAD':
-                if (file->version < 0x2f) {
+                if (file->m_currentform.sFormVersion < 0x2f) {
                     ProjectileDataOld old;
                     FUN_1401523a0(this, file, &old, 0x88);
                     data.flags = old.flags;
@@ -294,19 +287,19 @@ bool BGSProjectile::FUN_1402fa110(TESFile* file)
                     data.q70 = old.q78;
                     data.q78 = old.q80;
                     data.count = old.rate > 0.0f ? (uint8_t)(1.0f / old.rate) : 0;
-                } else if (file->version < 0x3e) {
+                } else if (file->m_currentform.sFormVersion < 0x3e) {
                     FUN_1401523a0(this, file, &data, 0x90);
                 } else {
                     FUN_1401523a0(this, file, 0, 0);
                 }
                 break;
             case '2MAN':
-                if (file->chunkSize)
+                if (file->m_actualChunkSize)
                     FUN_1401601e0(&muzzleFlash, file);
                 break;
             case '1MAN':
                 {
-                    uint32_t size = file->chunkSize;
+                    uint32_t size = file->m_actualChunkSize;
                     if (size) {
                         ScrapBuffer buffer;
                         FUN_141b0ecc0(&buffer, size, 8);
@@ -324,9 +317,9 @@ bool BGSProjectile::FUN_1402fa110(TESFile* file)
                 {
                     ContextSave context(0x62);
                     ScrapBuffer buffer;
-                    FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                    FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                     char* text = buffer.data;
-                    FUN_1401317f0(file, text, file->chunkSize);
+                    FUN_1401317f0(file, text, file->m_actualChunkSize);
                     SetFormEditorID(text);
                     FUN_141b0ed40(&buffer);
                     context.Restore();
@@ -354,10 +347,10 @@ bool BGSProjectile::FUN_1402fa110(TESFile* file)
             case 'MAND':
                 {
                     ChunkStream stream;
-                    stream.size = file->chunkSize;
+                    stream.size = file->m_actualChunkSize;
                     FUN_141b47f50(&stream);
                     stream.cursor = stream.data;
-                    stream.version = file->version;
+                    stream.version = file->m_currentform.sFormVersion;
                     if (FUN_1401317f0(file, stream.data, stream.size))
                         FUN_1402f9850(&data, &stream);
                     FUN_141b47fb0(&stream);

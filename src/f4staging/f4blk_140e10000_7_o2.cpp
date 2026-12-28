@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <cstdint>
 #include "TESBoundObject.h"
+#include "MagicItem.h"
 
 // @f4 0x140e17040
 namespace f4m_140e17040 {
@@ -1543,12 +1544,6 @@ namespace BSContainer
     };
 }
 
-class MagicItem
-{
-public:
-    void Unload(bool abUnload);
-    void** vtable;
-};
 
 typedef int (*MagicItemPredicate)(MagicItem*);
 extern void FUN_140078340(MagicItem* item, bool abUnload);

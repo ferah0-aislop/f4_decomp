@@ -19,6 +19,7 @@
 #include <utility>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x14016c210
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -30,11 +31,6 @@ namespace f4m_14016c210 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class NiAVObject {
-public:
-    unsigned char unknown000[0xa0];
-    NiPoint3 unknown0a0;
-};
 
 class TESObjectREFR;
 class BGSSoundDescriptorForm;
@@ -538,7 +534,7 @@ BSEventNotifyControl ProcessEvent(const BGSAnimSoundEvent& arEvtC)
                     nodeName = splitResults[1];
                 }
             }
-            if (descriptor && node && TESAudio::SoundDistanceTest(*descriptor, *spownerRef.ptr, &node->unknown0a0))
+            if (descriptor && node && TESAudio::SoundDistanceTest(*descriptor, *spownerRef.ptr, &node->m_kWorld.m_Translate))
             {
                 DAT_1458d4428.Lock(0);
                 if (FUN_1403f4d70(spownerRef.ptr))

@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x1402e53c0
 namespace f4m_1402e53c0 {
@@ -291,9 +292,6 @@ namespace f4m_1402e5740 {
 
 void FUN_141b10fc0(BSTArrayBase* base);
 
-class NiNode : public NiRefObject
-{
-};
 
 class QueuedFile
 {

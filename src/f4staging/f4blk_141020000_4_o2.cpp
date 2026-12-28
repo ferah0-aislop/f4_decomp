@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x141024100
 namespace f4m_141024100 {
@@ -31,12 +32,6 @@ public:
     unsigned int uiHandle;   // index into the pointer handle table
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion();
-};
 
 template <class T>
 class CombatFlagsT
@@ -638,13 +633,6 @@ void CombatTarget::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, const CombatGro
 
 // @f4 0x1410247e0
 namespace f4m_1410247e0 {
-// The save-game load buffer exposes its revision through its virtual table.
-class BGSLoadGameBuffer
-{
-public:
-    virtual void FirstVirtual();
-    virtual unsigned char GetVersion();
-};
 
 class CombatGroup;
 

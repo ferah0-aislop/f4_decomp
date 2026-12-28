@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x14000f4c0
 namespace f4m_14000f4c0 {
@@ -75,22 +76,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-template <class Handle>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        // In use: the bit above the index and age bits.
-        unsigned int IsInUse() const { return iHandleEntryBits & (1 << 26); }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3E00000; }
-        bool IsValid(unsigned int auiAge) const { return IsInUse() && QAge() == auiAge; }
-
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 class TESObjectREFR;
 

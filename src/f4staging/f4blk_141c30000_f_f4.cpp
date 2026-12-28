@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c3f1d0
 namespace f4m_141c3f1d0 {
@@ -19,11 +20,6 @@ struct NiInterpolator : NiObject
     float lastTime;
 };
 
-// src: modding community, named scene object.
-struct NiAVObject : NiObject
-{
-    BSFixedString name;
-};
 
 // src: RTTI, interpolator that tracks a named scene object.
 struct NiLookAtInterpolator : NiInterpolator
@@ -46,7 +42,7 @@ extern int FUN_142936bcc(void (*cleanup)());
 // src: reasoned name, stores the tracked object's name before clearing its pointer.
 bool NiLookAtInterpolator::ResolveLookAtName()
 {
-    const char* name = FUN_141b41fe0(&lookAt->name);
+    const char* name = FUN_141b41fe0(&lookAt->m_kName);
     if (name)
     {
         FUN_141b41ed0(&lookAtName, &BSFixedString(name));

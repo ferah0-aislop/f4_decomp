@@ -18,6 +18,8 @@
 #include "BSHandleRefObject.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandleManager.h"
+#include "TESFaction.h"
 
 // @f4 0x140f08340
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -48,7 +50,6 @@ class NiAVObject;
 class PlayerCharacter;
 class TESActorBase;
 class TESObjectCELL;
-class TESFaction;
 class TESObjectCELL;
 class TESPackage;
 
@@ -161,21 +162,7 @@ public:
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the bodies as
 // the game's own copies of the 21 / 5 instance (0x14000af40, 0x14000afc0, 0x14000aee0) have them
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;          // 00
-        NiPointer<BSHandleRefObject> spPointer;  // 08
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: one
 // instance of a class-template static the shared map does not name, read through its placeholder
@@ -476,12 +463,6 @@ public:
     uint8_t unknown1b0[0x308 - 0x1b0];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x100)
-class TESFaction : public TESForm
-{
-public:
-    uint8_t unknown020[0xe0];
-};
 
 // src: PDB 1.10.155 (members, the size, 0x58)
 template <class TEvent>

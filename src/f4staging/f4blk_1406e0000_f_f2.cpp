@@ -8,13 +8,14 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x1406ef2c0
 namespace f4m_1406ef2c0 {
 class Actor;
 
 class TESObjectREFR;
-class HandleManager;
 
 template <class T> class NiPointer {
 public:
@@ -58,12 +59,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  template <class U>
-  BSPointerHandle(const BSPointerHandle<U, Handle> &rhs) : Handle(rhs) {}
-};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -73,8 +68,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];

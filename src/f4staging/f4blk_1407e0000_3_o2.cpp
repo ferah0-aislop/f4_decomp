@@ -12,6 +12,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiTArray.h"
 
 // @f4 0x1407e3040
 namespace f4m_1407e3040 {
@@ -221,21 +222,6 @@ template <class T>
 class NiTNewInterface {
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T, class TAlloc>
-class NiTArray {
-public:
-    virtual ~NiTArray();
-
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int index) const { return m_pBase[index]; }
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T>

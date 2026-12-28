@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1405e2ab0
 namespace f4m_1405e2ab0 {
@@ -257,10 +258,6 @@ struct BSTHashMap {
     Entry* entries;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-    Handle handle;
-};
 
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {

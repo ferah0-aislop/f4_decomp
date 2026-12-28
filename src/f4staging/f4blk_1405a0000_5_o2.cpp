@@ -7,6 +7,8 @@
 #include <new>
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "TESReactionForm.h"
+#include "FACTION_CRIME_DATA.h"
 
 // @f4 0x1405a5260
 namespace f4m_1405a5260 {
@@ -749,28 +751,7 @@ public:
 };
 
 
-class TESReactionForm
-{
-public:
-    uint64_t m_unk00; // +0x00
-    uint64_t m_unk08; // +0x08
-    uint64_t m_unk10; // +0x10
-    uint64_t m_unk18; // +0x18
-};
 
-class FACTION_CRIME_DATA
-{
-public:
-    uint64_t unk00; // +0x00
-    uint64_t unk08; // +0x08
-    uint64_t unk10; // +0x10
-    uint64_t unk18; // +0x18
-    uint64_t unk20; // +0x20
-    uint64_t unk28; // +0x28
-    uint64_t unk30; // +0x30
-    uint64_t unk38; // +0x38
-    uint64_t unk40; // +0x40
-};
 
 class FACTION_VENDOR_DATA
 {

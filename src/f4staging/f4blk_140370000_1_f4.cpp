@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140371380
 namespace f4m_140371380 {
@@ -48,20 +49,6 @@ class BSGeometry : public NiAVObject
 };
 
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    unsigned short GetSize() const { return m_usSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;              // 0x8
-    unsigned short m_usMaxSize; // 0x10
-    unsigned short m_usSize;    // 0x12
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {

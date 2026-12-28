@@ -9,15 +9,13 @@
 #include "NiRefObject.h"
 #include <new>
 #include <stdint.h>
+#include "NiAVObject.h"
 
 // @f4 0x1402b4200
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 namespace f4m_1402b4200 {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-struct NiAVObject : NiRefObject {
-  BSFixedString name;
-};
 
 class BSGeometrySegmentData {
 public:
@@ -320,7 +318,7 @@ int FUN_1402b4200(Closure *self, BSSubIndexTriShape *const &arShape) {
       subSegmentCount < segmentLimit - 1 ? subSegmentCount : segmentLimit - 1;
   if (limitedCount != 0) {
     IndexList subSegsPerBipedPartA;
-    FUN_141b9ce60(segments, self->info.segmentId, self->info.bone->name, &subSegsPerBipedPartA, true);
+    FUN_141b9ce60(segments, self->info.segmentId, self->info.bone->m_kName, &subSegsPerBipedPartA, true);
     unsigned int minIndex = ~0u;
     unsigned int maxIndex = ~0u;
     {

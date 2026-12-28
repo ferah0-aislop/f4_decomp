@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocation.h"
 
 // @f4 0x140c28430
 namespace f4m_140c28430 {
@@ -43,48 +44,7 @@ public:
 };
 
 // src: RTTI (BGSLocation: TESForm at 0, then TESFullName and BGSKeywordForm)
-// src: reasoned name (cleared: the byte at 134 that BGSLocation::SetLocationCleared sets)
-class BGSLocation : public TESForm
-{
-public:
-    // src: RTTI (TESFullName and BGSKeywordForm base sub-objects, 20 to 50)
-    void* fullNameComponent;    // 20
-    void* fullName;             // 28
-    void* keywordFormBase;      // 30
-    uint64_t unk38;             // 38
-    uint64_t unk40;             // 40
-    uint64_t unk48;             // 48
-    uint64_t unk50;             // 50
-    uint64_t unk58;             // 58
-    uint64_t unk60;             // 60
-    uint64_t unk68;             // 68
-    uint64_t unk70;             // 70
-    uint64_t unk78;             // 78
-    uint64_t unk80;             // 80
-    uint64_t unk88;             // 88
-    uint64_t unk90;             // 90
-    uint64_t unk98;             // 98
-    uint64_t unka0;             // a0
-    uint64_t unka8;             // a8
-    uint64_t unkb0;             // b0
-    uint64_t unkb8;             // b8
-    uint64_t unkc0;             // c0
-    uint64_t unkc8;             // c8
-    uint64_t unkd0;             // d0
-    uint64_t unkd8;             // d8
-    uint64_t unke0;             // e0
-    uint64_t unke8;             // e8
-    uint64_t unkf0;             // f0
-    uint64_t unkf8;             // f8
-    uint64_t unk100;            // 100
-    uint64_t unk108;            // 108
-    uint64_t unk110;            // 110
-    uint64_t unk118;            // 118
-    uint64_t unk120;            // 120
-    uint64_t unk128;            // 128
-    uint32_t unk130;            // 130
-    bool cleared;               // 134
-};
+
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -328,7 +288,7 @@ BSContainer::ForEachResult lambda_9253dbdd273c40cc75df53d1acd9241a::operator()(u
         BSScopedHandleRef<TESObjectREFR> spmarkerRef(spfound);
         if (spmarkerRef->GetEditorLocation() == rpLocation) {
             // The marker belongs to the location: copy its cleared flag into the Pip-Boy value.
-            bool bCleared = rpLocation->cleared;
+            bool bCleared = rpLocation->bCleared;
             PipboyPrimitiveValue<bool>* pCleared =
                 apTravelLocationMarker->GetMember<PipboyPrimitiveValue<bool> >(DAT_145a69730);
             if (pCleared->value != bCleared) {

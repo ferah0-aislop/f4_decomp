@@ -10,6 +10,8 @@
 #include <new>
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
 
 // @f4 0x140337140
 namespace f4m_140337140 {
@@ -117,11 +119,6 @@ public:
     uint64_t unk08;
 };
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
@@ -141,11 +138,6 @@ public:
     uint64_t unk08, unk10;
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
 class BGSFeaturedItemMessage : public BaseFormComponent
 {

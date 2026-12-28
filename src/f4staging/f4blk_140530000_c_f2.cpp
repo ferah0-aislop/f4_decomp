@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14053c950
 namespace f4m_14053c950 {
@@ -13,8 +14,6 @@ template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
     unsigned handle;
 };
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
 template <class K, class V>

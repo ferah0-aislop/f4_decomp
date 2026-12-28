@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x141041540
 namespace f4m_141041540 {
@@ -37,11 +38,6 @@ public:
     Slots kSlots;                // 0x8
 };
 
-class BGSObjectInstance {
-public:
-    TESForm* pObject;            // 0x0
-    void* spExtra;               // 0x8
-};
 
 class CombatFormObject : public NiRefObject {
 public:

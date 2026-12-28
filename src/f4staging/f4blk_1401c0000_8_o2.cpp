@@ -13,6 +13,8 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401c8070
 namespace f4m_1401c8070 {
@@ -480,10 +482,6 @@ void BSModelDB::HandleListHead::Clear()
 namespace f4m_1401c8680 {
 // Source: disassembly of 0x1401c8680 + PDB layouts (NiTArray<NiPointer<NiAVObject>,...>, NiPointer<NiAVObject>) + NiRefObject.h
 
-// src: PC_PDB_2019 NiAVObject (class name; only used through pointers here)
-class NiAVObject : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 NiPointer<NiAVObject> (one field, m_pObject at +0)
 
@@ -586,11 +584,6 @@ template <class T, class Owner> struct NiTFlags {
     T flags;
 };
 
-class NiObjectNET : public NiObject {
-    BSFixedString name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extra;
-};
 
 class NiAVObject : public NiObjectNET {
     NiNode* m_pkParent;
@@ -882,16 +875,6 @@ public:
     float m_fScale;
 };
 
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-
-    unsigned int m_uiRefCount;
-    const char* m_kName;
-    void* m_spControllers;
-    void* m_spExtraDataList;
-};
 
 class NiAVObject : public NiObjectNET
 {

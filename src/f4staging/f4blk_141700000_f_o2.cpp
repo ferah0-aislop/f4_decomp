@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x14170f100
 namespace f4m_14170f100 {
@@ -360,15 +361,11 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 
 
 
 
-class NiNode : public NiRefObject {
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned fields: the bone node and its index (unset = -1).
 class BSFlattenedBoneRef {

@@ -11,6 +11,7 @@
 #include <string.h>
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x14103d030
 namespace f4m_14103d030 {
@@ -294,12 +295,7 @@ public:
 };
 
 // src: PC_PDB_2019 CombatInventoryItem item type and object instance constructor.
-class BGSObjectInstance
-{
-public:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
-};
+
 
 // src: PC_PDB_2019 CombatInventoryItem slot type.
 class CombatInventoryItemSlot
@@ -517,11 +513,6 @@ private:
 // src: PC_PDB_2019, ItemArray type in CombatEquipment.
 
 
-// src: modding community, form and instance data of an inventory object.
-class BGSObjectInstance {
-    TESForm* form;
-    TBO_InstanceData* instanceData;
-};
 
 // src: PC_PDB_2019, CombatInventoryItem base. Reference-counted by NiPointer.
 class CombatFormObject : public NiRefObject {};

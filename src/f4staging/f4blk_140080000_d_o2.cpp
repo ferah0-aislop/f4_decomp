@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BaseExtraList.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14008d110
 namespace f4m_14008d110 {
@@ -221,9 +222,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 class HandleManager;
 

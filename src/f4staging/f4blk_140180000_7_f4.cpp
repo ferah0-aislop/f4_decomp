@@ -10,11 +10,11 @@
 #include <emmintrin.h>
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "NiAVObject.h"
 
 // @f4 0x140187a00
 namespace f4m_140187a00 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class NiAVObject : public NiRefObject {};
 class BGSLoadGameBuffer {
 public:
     virtual ~BGSLoadGameBuffer();

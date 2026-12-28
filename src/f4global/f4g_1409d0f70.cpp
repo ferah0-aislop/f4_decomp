@@ -4,6 +4,8 @@
 #include "BSTArray_inst.h"
 #include "BSReadWriteLock.h"
 #include "Actor.h"
+#include "BGSInventoryItem.h"
+#include "BGSInventoryList.h"
 
 void FUN_141b10d00(BSTArrayBase* apArray);
 void FUN_141b10fc0(BSTArrayBase* apArray);
@@ -20,13 +22,6 @@ enum ForEachResult
 };
 }
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 bool HasIndexedStackActivity(const void* apItem, unsigned int auiStackIndex);
 
@@ -76,25 +71,6 @@ template <class T, class A> inline BSTArrayIterator<T> end(BSTArray<T, A>& arArr
     return BSTArrayIterator<T>(arArray.size == 0 ? 0 : static_cast<T*>(arArray.data) + arArray.size);
 }
 
-// src: PC_PDB_2019 (BGSInventoryList)
-class BGSInventoryList
-{
-public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> data;
-    void* unk70;
-    BSReadWriteLock kRWLock;
-};
 
 void FUN_141b10930(BSReadWriteLock* apLock);
 void FUN_141b10bf0(BSReadWriteLock* apLock);
@@ -153,8 +129,8 @@ void TransferWornArmorToFurniture(TESObjectREFR* apArmorFurniture, Actor& arWear
         BGSInventoryList* pList = arWearer.pInventoryList;
         if (pList)
         {
-            BSAutoReadLock kLock(&pList->kRWLock);
-            for (BGSInventoryItem& rItem : pList->data)
+            BSAutoReadLock kLock(&pList->RWLock);
+            for (BGSInventoryItem& rItem : pList->DataA)
             {
                 if (HasIndexedStackActivity(&rItem, 0) && FUN_1409d1130(&kCollect, &rItem) != BSContainer::FER_CONTINUE)
                     break;

@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "NiPointer.h"
+#include "NiNode.h"
 
 // @f4 0x1401915b0
 namespace f4m_1401915b0 {
@@ -280,11 +281,6 @@ extern __declspec(thread) int32_t DAT_146a8c9c0;
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;
 
-class NiNode
-{
-public:
-    void DetachAllChildren();
-};
 
 class GrassType;
 void FUN_140195e20(GrassType* apGrassType, unsigned int auiFlags);

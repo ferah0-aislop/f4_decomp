@@ -10,6 +10,8 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "MagicItem.h"
 
 // @f4 0x140c66130
 namespace f4m_140c66130 {
@@ -616,12 +618,7 @@ public:
 };
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 // src: PC_PDB_2019
 class Actor : public TESObjectREFR
@@ -772,7 +769,6 @@ void MagicCaster::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140c66630
 namespace f4m_140c66630 {
-class MagicItem : public TESForm {};
 
 struct Buffer_140c66630
 {

@@ -16,6 +16,8 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "TESDescription.h"
+#include "TESTexture.h"
 
 class TESAmmo;
 class BGSMaterialSwap;
@@ -105,10 +107,6 @@ public:
     BGSMaterialSwap* pSwapForm;   // 0x30
     float fColorRemappingIndex;   // 0x38
 };
-class TESTexture : public BaseFormComponent {
-public:
-    BSFixedString TextureName;   // 0x8
-};
 class TESIcon : public TESTexture {
 };
 class TESEnchantableForm : public BaseFormComponent {
@@ -149,12 +147,6 @@ class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
     BGSKeyword** pKeywordsA;   // 0x10
     unsigned int uiNumKeywords;   // 0x18
-};
-class TESDescription : public BaseFormComponent {
-public:
-    unsigned int uiFileOffset;   // 0x8
-    unsigned int uiChunkOffset;   // 0xc
-    BGSLocalizedStringDL DescriptionText;   // 0x10
 };
 class BGSInstanceNamingRulesForm : public BaseFormComponent {
 public:

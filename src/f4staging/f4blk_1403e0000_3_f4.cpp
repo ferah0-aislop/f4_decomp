@@ -18,6 +18,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1403e30d0
 namespace f4m_1403e30d0 {
@@ -314,15 +315,7 @@ extern BSFixedString DAT_1459d6e30;
 
 
 // The unused virtual slots preserve the inherited positions of the calls below.
-class NiObjectNET : public NiObject {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& name) const;
 
-private:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiPoint4 {
     float m_pt[4];

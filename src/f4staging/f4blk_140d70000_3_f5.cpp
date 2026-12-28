@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140d73770
 namespace f4m_140d73770 {
@@ -83,7 +84,6 @@ public:
 };
 extern BGSDefaultObjectManager &FUN_14006b2a0() throw();
 
-class ActorValueInfo : public TESForm {};
 extern TESForm *DAT_145a01610;
 inline ActorValueInfo *GetJumpHeightModifier() {
   if (DAT_145a01610 && DAT_145a01610->cFormType == 0x62)

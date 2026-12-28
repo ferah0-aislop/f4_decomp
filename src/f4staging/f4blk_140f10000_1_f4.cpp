@@ -11,6 +11,9 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140f11100
 namespace f4m_140f11100 {
@@ -449,9 +452,7 @@ public:
 };
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
+
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -464,9 +465,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
@@ -697,14 +695,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-// src: PC_PDB_2019 NiObject
-// src: PC_PDB_2019 NiObjectNET
-class NiObjectNET : public NiObject {
-public:
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 // src: PC_PDB_2019 NiAVObject
 class NiAVObject : public NiObjectNET {

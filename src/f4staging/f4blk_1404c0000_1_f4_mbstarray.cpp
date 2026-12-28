@@ -5,19 +5,13 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "CHUNK_ID.h"
+#include "TESFile.h"
 
 // @f4 0x1404c1c10
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_1404c1c10 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool NextChunk();
-    bool GetChunkData(void* apBuffer, uint32_t auiSize);
-};
 
 class TESCondition
 {

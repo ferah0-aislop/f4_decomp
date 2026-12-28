@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "TESForm.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406b1110
 namespace f4m_1406b1110 {
@@ -389,13 +390,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class Base>
-class BSPointerHandle : public Base
-{
-public:
-    BSPointerHandle() { this->iBits = DAT_1438cce04; }
-    BSPointerHandle(const BSPointerHandle& o) { this->iBits = o.iBits; }
-};
 
 inline bool IsHandleValid(uint32_t handle)
 {

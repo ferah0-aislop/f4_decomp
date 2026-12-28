@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140cc4400
 namespace f4m_140cc4400 {
@@ -244,11 +245,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

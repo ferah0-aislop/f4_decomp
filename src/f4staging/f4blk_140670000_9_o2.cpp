@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "TESFile.h"
 
 // @f4 0x140679010
 namespace f4m_140679010 {
@@ -227,13 +228,6 @@ Member* Owner::FUN_1406792a0() const
 
 // @f4 0x140679b20
 namespace f4m_140679b20 {
-class TESFile {
-public:
-    bool GetMaster() const;
-    unsigned char GetCompileIndex();
-    char padToFilename[0x70];
-    char cFilename[260];
-};
 
 class TESForm {
 public:
@@ -292,7 +286,7 @@ bool BSFaceGenManager::CheckNPCUsesPreCalcFace(TESNPC* apNPC)
     TESFile* file = apNPC ? apNPC->GetFile(-1) : 0;
     if (usePreCalc && file)
         usePreCalc = file->GetMaster() && (!file->GetCompileIndex() ||
-            BSGameDataSystemUtility::IsDLCMasterOrCCFile(file->cFilename));
+            BSGameDataSystemUtility::IsDLCMasterOrCCFile(file->m_Filename));
     return usePreCalc;
 }
 }   // namespace f4m_140679b20

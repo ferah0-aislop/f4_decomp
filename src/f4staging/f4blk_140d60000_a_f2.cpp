@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140d6a120
 namespace f4m_140d6a120 {
@@ -69,13 +70,6 @@ public:
 };
 
 
-template <class T>
-struct NiTObjectArray
-{
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 

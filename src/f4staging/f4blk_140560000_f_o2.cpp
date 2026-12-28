@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140560000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESFile.h"
 
 
 // @f4 0x14056f050
@@ -579,18 +580,6 @@ struct ChunkBuffer_14056f690
 ChunkBuffer_14056f690* FUN_141b47f50(ChunkBuffer_14056f690* self) throw();
 void FUN_141b47fb0(ChunkBuffer_14056f690* self) throw();
 
-class TESFile
-{
-public:
-    uint32_t FUN_1401316e0() throw();                       // current chunk type
-    bool FUN_140131730() throw();                           // next chunk
-    bool FUN_1401317f0(void* buffer, uint32_t size) throw(); // read chunk data
-
-    char pad00[0x2b0];
-    uint16_t id;            // 0x2b0
-    uint16_t pad2b2[3];
-    uint32_t chunkSize;     // 0x2b8
-};
 
 class TESQuest;
 
@@ -607,16 +596,16 @@ public:
 
 bool BGSQuestPerkEntry::FUN_14056f690(TESFile* file)
 {
-    uint32_t type = file->FUN_1401316e0();
+    uint32_t type = file->GetTESChunk();
     while (type) {
         switch (type) {
         case 'ATAD': {
             ChunkBuffer_14056f690 buffer;
-            buffer.count = file->chunkSize;
+            buffer.count = file->m_actualChunkSize;
             FUN_141b47f50(&buffer);
             buffer.data = static_cast<uint8_t*>(buffer.ptr);
-            buffer.id = file->id;
-            if (file->FUN_1401317f0(buffer.ptr, buffer.count)) {
+            buffer.id = file->m_currentform.sFormVersion;
+            if (file->GetChunkData(buffer.ptr, buffer.count)) {
                 uint32_t questID = 0;
                 buffer.Read(&questID);
                 buffer.Read(&stage);
@@ -629,9 +618,9 @@ bool BGSQuestPerkEntry::FUN_14056f690(TESFile* file)
         case 'FKRP':
             return true;
         }
-        if (!file->FUN_140131730())
+        if (!file->NextChunk())
             break;
-        type = file->FUN_1401316e0();
+        type = file->GetTESChunk();
     }
     return true;
 }

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "MagicItem.h"
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 typedef NiPointer<TESObjectREFR> RefPointer;
 struct HandleEntry {
@@ -159,7 +160,6 @@ static inline void copyTransform(NiTransform &dst, const NiTransform &src) {
 class BGSProjectile;
 class EffectItem;
 class EffectSetting;
-class MagicItem;
 class bhkPickData;
 extern const NiPoint3 DAT_145c08da0;
 extern const NiTransform DAT_145c08db0;
@@ -235,7 +235,6 @@ public:
   bool GetFlag(unsigned bit) const { return (Data.uiFlags >> bit) & 1; }
 };
 
-class MagicItem : public TESForm {};
 extern Actor *DAT_145aa4388;
 extern Actor *DAT_1459d6fd0;
 

@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f21050
 namespace f4m_140f21050 {
@@ -403,13 +404,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther);
-    BSPointerHandle& operator=(const BSPointerHandle& arOther) { this->uiHandle = arOther.uiHandle; return *this; }
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 

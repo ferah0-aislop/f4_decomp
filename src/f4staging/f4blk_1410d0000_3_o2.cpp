@@ -9,6 +9,7 @@
 #include <float.h>
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410d3050
 namespace f4m_1410d3050 {
@@ -614,10 +615,6 @@ bool OpEquals::Apply<unsigned int, CombatBehaviorMemberFunc<CombatBehaviorContex
 namespace f4m_1410d3af0 {
 class TESForm;
 class TBO_InstanceData;
-class BGSObjectInstance {
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 class CombatAcquireObject {
     unsigned hRef;
     BGSObjectInstance Object;

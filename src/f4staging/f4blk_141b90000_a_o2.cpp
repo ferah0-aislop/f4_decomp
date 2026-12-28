@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141b9a040
 namespace f4m_141b9a040 {
@@ -118,9 +119,6 @@ unsigned int StringArray::FUN_141b9a0d0(char*& element)
 // @f4 0x141b9a120
 namespace f4m_141b9a120 {
 
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
 
 // A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
 
@@ -210,8 +208,6 @@ uint32_t Flags::FUN_141b9a210() const
 
 // @f4 0x141b9a220
 namespace f4m_141b9a220 {
-class NiAVObject : public NiRefObject {
-};
 
 
 template <class T> class NiTNewInterface;
@@ -303,9 +299,6 @@ void FUN_141b9a330(UnkPointerArray* self) {
 // @f4 0x141b9a390
 namespace f4m_141b9a390 {
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class NiPointer
 {
@@ -388,9 +381,6 @@ NiPointer NiTArrayAV::FUN_141b9a390(uint32_t index) throw()
 // @f4 0x141b9a460
 namespace f4m_141b9a460 {
 
-class NiAVObject : public NiRefObject
-{
-};
 
 template <class T> class NiPointer
 {

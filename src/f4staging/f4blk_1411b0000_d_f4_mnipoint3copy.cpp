@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "AITimer.h"
 #include "NiPointer.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x1411bd670
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -98,17 +99,6 @@ public:
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        unsigned int iHandleEntryBits;                  // 0x0
-        NiPointer<BSHandleRefObject> spPointer;         // 0x8
-    };
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 

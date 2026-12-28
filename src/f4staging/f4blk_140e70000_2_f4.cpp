@@ -6,6 +6,8 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "NiAVObject.h"
 
 // @f4 0x140e72e30
 namespace f4m_140e72e30 {
@@ -109,7 +111,6 @@ class TESPackage;
 struct SubgraphIdentifier;
 
 
-class NiAVObject;
 
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -117,19 +118,7 @@ public:
     unsigned handle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) { handle = o.handle; }
-    bool operator==(const BSPointerHandle& o) const { return handle == o.handle; }
-};
 
-class NiAVObject {
-public:
-    char properties[0x6c];
-    float scale;
-};
 class NiPoint3 { public: float x, y, z; };
 class KeywordBase {
 public:
@@ -332,7 +321,7 @@ bool AIProcess::SitOrSleep(Actor& arActor) {
                 if (furniture->keywords.HasKeyword(defaults.scaleKeyword, 0)) {
                     FUN_140d79d70(&arActor, 1.0f);
                     arActor.AddChange(0x80000000u);
-                    float scale = arActor.Get3D() ? arActor.Get3D()->scale : 1.0f;
+                    float scale = arActor.Get3D() ? arActor.Get3D()->m_kLocal.m_fScale : 1.0f;
                     FUN_1400872f0(arActor.spExtraList, scale, arActor.usRefScale * 0.01f);
                 }
                 if (furniture->keywords.Has(FUN_1401e29d0()))

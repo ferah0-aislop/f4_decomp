@@ -9,6 +9,8 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x1400e20c0
 namespace f4m_1400e20c0 {
@@ -319,7 +321,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -328,7 +329,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {

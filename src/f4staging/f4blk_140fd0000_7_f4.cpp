@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140fd7470
 namespace f4m_140fd7470 {
@@ -24,20 +25,6 @@ public:
     float m_fScale;             // 3c
 };
 
-// src: RTTI (NiAVObject)
-// src: modding-community layout (parent at 10, local transform at 30, world transform at 70)
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    long m_uiRefCount;          // 08
-    void* m_pParent;            // 10
-    void* m_spCollisionObject;  // 18
-    void* m_pBound;             // 20
-    void* m_pUserData;          // 28
-    NiTransform m_kLocal;       // 30
-    NiTransform m_kWorld;       // 70
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
 template <int IndexBits, int AgeBits>

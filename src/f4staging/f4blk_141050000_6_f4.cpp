@@ -13,6 +13,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "TESFullName.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x1410561c0
 namespace f4m_1410561c0 {
@@ -655,13 +656,6 @@ public:
     uint64_t uiUnknown08;  // meaning unknown
 };
 
-class BGSKeywordForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-};
 
 class EffectSetting : public TESForm, public TESFullName, public BGSMenuDisplayObject, public BGSKeywordForm
 {

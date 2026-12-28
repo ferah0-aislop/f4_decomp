@@ -8,10 +8,10 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiNode.h"
 
 // @f4 0x140369150
 namespace f4m_140369150 {
-class NiNode : public NiRefObject {};
 class BSFadeNode;
 class BSGeometry;
 

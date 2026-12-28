@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "TESFile.h"
 
 // @f4 0x1402c84f0
 namespace f4m_1402c84f0 {
@@ -86,12 +87,6 @@ enum CHUNK_ID {
   CHUNK_ACTV = 0x56544341
 };
 
-class TESFile {
-public:
-  bool NextChunk();
-  CHUNK_ID GetTESChunk();
-  bool GetChunkData(void *, unsigned);
-};
 
 extern char DAT_1438cc980[];
 extern unsigned DAT_1438cce00;

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x1402bc5c0
 namespace f4m_1402bc5c0 {
@@ -124,9 +125,6 @@ namespace f4m_1402bce10 {
 // A counted reference to a Gamebryo object.
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
 template <class T1, class T2>
 struct BSTTuple

@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSLoadGameBuffer.h"
 typedef uint64_t vfunc_t(...);
 
 extern uint8_t DAT_1438cc980;
@@ -16,7 +17,6 @@ uint8_t FUN_141b10d00(uint8_t *);
 #include <new>
 
 class AITimeStamp;
-class BGSLoadGameBuffer;
 class BSPathingLocation;
 class BSPathingStreamRead;
 class MemoryManager;
@@ -24,10 +24,6 @@ void FUN_140018370(uint8_t *self,uint8_t *a1,uint8_t *a2);
 class AITimeStamp {
 public:
     void LoadGame(::BGSLoadGameBuffer *);
-};
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void *, unsigned int, unsigned int);
 };
 class BSPathingLocation {
 public:

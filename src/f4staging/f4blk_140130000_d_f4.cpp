@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x14013d180
 namespace f4m_14013d180 {
@@ -32,7 +33,6 @@ public:
     Handle m_kHandle;
 };
 
-class HandleManager {};
 
 template <class ObjectType, class Manager>
 class BSPointerHandleManagerInterface {

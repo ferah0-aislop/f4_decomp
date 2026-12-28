@@ -13,6 +13,7 @@
 #include "NiTransform.h"
 #include "NiPoint4.h"
 #include "NiPointer.h"
+#include "NiNode.h"
 
 // @f4 0x1401c15b0
 namespace f4m_1401c15b0 {
@@ -154,7 +155,6 @@ BIPOBJECT_1401c1650* FUN_1401c1650(BipedAnim_1401c1650* self) {
 
 // @f4 0x1401c1720
 namespace f4m_1401c1720 {
-class NiNode : public NiRefObject {};
 template<class T> class NiPointer {
 public:
     T* m_pObject;

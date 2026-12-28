@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSPointerHandleManager.h"
 
 // @f4 0x141012ef0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -115,13 +116,6 @@ public:
   void Suspend();
 };
 
-template <class H> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 

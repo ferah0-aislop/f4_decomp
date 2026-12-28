@@ -19,6 +19,7 @@
 #include "NiPointer.h"
 #include "AITimeStamp.h"
 #include "BSTArray_inst.h"
+#include "HandleManager.h"
 
 // @f4 0x1406f46d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -43,7 +44,6 @@ class TESWorldSpace;
 class TESRace;
 class BSPathingAvoidNodeArray;
 class PackageTarget;
-class HandleManager;
 class IProcedureTreeExecState;
 
 template <class THandleObject, class THandleType = BSUntypedPointerHandle<21, 5> >
@@ -830,9 +830,6 @@ public:
 };
 extern BGSAIOperationsMeter* DAT_145a01710;
 
-class HandleManager
-{
-};
 
 template<class Handle> class BSPointerHandleManager;
 template<>

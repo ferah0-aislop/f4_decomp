@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include "ActorValue.h"
 #include "NiPointer.h"
+#include "HandleManager.h"
 
 // @f4 0x140fc1290
 namespace f4m_140fc1290 {
@@ -124,8 +125,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {

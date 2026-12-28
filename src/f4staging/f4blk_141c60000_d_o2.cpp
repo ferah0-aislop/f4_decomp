@@ -13,6 +13,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 
 // @f4 0x141c6d040
 namespace f4m_141c6d040 {
@@ -267,18 +268,6 @@ namespace f4m_141c6d360 {
 // NiPSysColliderManager::IsEqual (vtable slot 31): equal when the base
 // modifier data matches and both collider chains are equal (or both empty).
 
-struct NiObject
-{
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-	virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-	virtual void v28(); virtual void v29(); virtual void v30();
-	virtual bool IsEqual(NiObject* other);  // slot 31
-};
 
 struct NiPSysColliderManager
 {
@@ -396,48 +385,6 @@ class NiPSysModifier;
 class NiPSysSpawnModifier;
 struct NiRTTI;
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* AsNode();
-    virtual const NiNode* AsNode() const;
-    virtual NiObject* AsSwitchNode();
-    virtual NiObject* AsFadeNode();
-    virtual NiObject* AsMultiBoundNode();
-    virtual NiObject* AsGeometry();
-    virtual NiObject* AsTriStrips();
-    virtual NiObject* AsTriShape();
-    virtual NiObject* AsDynamicTriShape();
-    virtual NiObject* AsMeshLODTriShape();
-    virtual NiObject* QueryType13();
-    virtual NiObject* AsSubIndexTriShape();
-    virtual NiObject* QueryType15();
-    virtual NiObject* QueryType16();
-    virtual NiObject* QueryType17();
-    virtual NiObject* QueryType18();
-    virtual NiObject* QueryType19();
-    virtual NiObject* QueryType20();
-    virtual NiObject* QueryType21();
-    virtual NiObject* QueryType22();
-    virtual NiObject* QueryType23();
-    virtual NiObject* QueryType24();
-    virtual NiObject* QueryType25();
-    virtual NiObject* CreateClone(NiCloningProcess& cloning);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* other);
-    virtual void ProcessClone(NiCloningProcess& cloning);
-    virtual void PostLinkObject(NiStream& stream);
-    virtual bool StreamCanSkip() const;
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual void* GetControllerManager();
-    virtual void* GetStreamableBlock();
-    virtual void LinkStreamableBlock(NiStream& stream);
-    virtual void* GetGroup() const;
-};
 
 
 class NiParticleInfo
@@ -1162,44 +1109,7 @@ class NiCloningProcess;
 class NiStream;
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
 
-    unsigned char unknown008[0x8];
-};
 
 // Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
 class NiBinaryStream
@@ -1435,9 +1345,6 @@ struct NiParticleInfo
 	unsigned short sSubTexFrameCount;   // 1E
 };
 
-class NiObject : public NiRefObject
-{
-};
 
 class NiColorData : public NiObject
 {

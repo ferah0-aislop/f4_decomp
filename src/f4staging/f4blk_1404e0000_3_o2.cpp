@@ -10,6 +10,7 @@
 #include <stdarg.h>
 #include <string.h>
 #include <stddef.h>
+#include "MagicItem.h"
 
 // @f4 0x1404e3000
 namespace f4m_1404e3000 {
@@ -339,9 +340,6 @@ class SpellItem : public TESForm
 {
 };
 
-class MagicItem : public TESForm
-{
-};
 
 class EffectSetting : public TESForm
 {

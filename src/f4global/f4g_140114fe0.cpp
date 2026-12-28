@@ -12,6 +12,8 @@
 #include "TESFullName.h"
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "TESTexture.h"
+#include "TESWorldSpace.h"
 
 // src: PC_PDB_2019 0x140114ad0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -19,7 +21,6 @@
 // member names are gaps named by their offset)
 
 struct BSSpinLock;
-class TESWorldSpace;
 template <class T0, int I1, template <class, class> class T2> class BSStringT;
 template <class T0, class TArg1> class DynamicMemoryManagementPol;
 
@@ -36,39 +37,7 @@ inline int WorldToCellCoord(float afVal)
 
 
 
-// src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 7 to 9 (overload groups in descending slot order), the overrides declared, static members, the size, 0x10, gaps named by their offset)
-class TESTexture : public BaseFormComponent
-{
-public:
-    TESTexture();
 
-    virtual ~TESTexture();
-    virtual unsigned int GetMaxAllowedSize();
-    virtual const char* GetAsNormalFile(BSStringT<char, -1, DynamicMemoryManagementPol>& aOutFilename) const;
-    virtual const char* GetDefaultPath() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    static const unsigned int uiComponentType;
-
-    unsigned char unknown008[0x8];
-};
-
-// src: PDB 1.10.155 (bases, the constructor, method GetCellFromKey, parameter names, static members, the size, 0x2d0, gaps named by their offset)
-class TESWorldSpace : public TESForm, public TESFullName, public TESTexture
-{
-public:
-    TESWorldSpace();
-
-    TESObjectCELL* GetCellFromKey(unsigned int auiKey) const;
-    TESObjectCELL* GetSkyCell();
-
-    static const unsigned int uiTypeID;
-    static BSSpinLock PersistentDataLock;
-    static int iMinLowResMaxHeight;
-
-    unsigned char unknown040[0x290];
-};
 
 
 // src: PDB 1.10.155 (class, method GetWorldSpace, the size, 0x138)
@@ -100,7 +69,6 @@ class TESObjectList;   // no PDB type record: the class key is not known
 class TESObjectREFR;
 class TESRegionDataManager;
 class TESRegionList;
-class TESWorldSpace;
 template <class T0, class T1> class BSPointerHandle;
 template <int I0, int I1> class BSUntypedPointerHandle;
 template <class T0> class DFALL;

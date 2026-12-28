@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSSimpleList.h"
 #include <new>
+#include "TESFile.h"
 
 // @f4 0x14048f030
 namespace f4m_14048f030 {
@@ -484,11 +485,6 @@ uint32_t FUN_14048f7a0(Node* node, void* key) {
 
 // @f4 0x14048f7f0
 namespace f4m_14048f7f0 {
-class TESFile {
-public:
-  char fileState[0x2b8];
-  unsigned uiChunkSize;
-};
 class TESWeather : public TESForm {};
 class TESGlobal : public TESForm {};
 class MemoryManager;
@@ -546,7 +542,7 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
   if (!apFile || !apWeatherList || !pForm)
     return;
   unsigned count =
-      static_cast<unsigned>(apFile->uiChunkSize / sizeof(tmpWeatherEntry));
+      static_cast<unsigned>(apFile->m_actualChunkSize / sizeof(tmpWeatherEntry));
   if (count) {
     FUN_14048f570(apWeatherList);
     tmpWeatherEntry *entries = new tmpWeatherEntry[count];

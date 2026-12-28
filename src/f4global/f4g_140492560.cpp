@@ -1,10 +1,13 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include <new>
+#include "FORM.h"
+#include "TESFile.h"
+#include "TESFileArray.h"
+#include "BGSLocation.h"
 
 class TESWorldSpace;
 class TESObjectCELL;
-class BGSLocation;
 class IOManager;
 
 enum MEM_CONTEXT {
@@ -60,46 +63,14 @@ struct Block512 {
     Block64 B7;
 };
 
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iForm;
-    uint32_t iVersionControlID1;
-    uint16_t sFormVersion;
-    uint16_t sVCVersion;
-};
 
-class TESFileArray {
-public:
-    TESFile** pData;
-    uint32_t uiSize;
-};
 
-class TESFile {
-public:
-    bool GetMaster() const;
-    TESFile* GetThreadSafeFile(unsigned int auiBufferSize);
-
-    Block512 Chunk0;
-    Block64 Chunk1;
-    Block64 Chunk2;
-    uint64_t Field280;
-    uint64_t Field288;
-    uint64_t Field290;
-    uint32_t Field298;
-    FORM m_currentform;
-};
 
 class TESDataHandler {
 public:
     static bool LoadForm(TESForm* apForm, TESFile* apFile);
 };
 
-class BGSLocation {
-public:
-    void LoadLocation();
-};
 
 class IOManager {
 public:

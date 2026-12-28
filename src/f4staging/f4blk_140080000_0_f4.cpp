@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140080160
 namespace f4m_140080160 {
@@ -547,9 +548,6 @@ public:
     SomeClass storage; // 18
 };
 
-class TESWorldSpace : public TESForm
-{
-};
 
 struct PackageInfo : GameHeap
 {

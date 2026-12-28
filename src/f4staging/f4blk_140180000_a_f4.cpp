@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x14018a690
 namespace f4m_14018a690 {
@@ -153,12 +154,6 @@ public:
     unsigned __int64 uiUserData;
     float fFadeAmount;
     unsigned char eMultType,cMeshLODFadingLevel,ucCurrentMeshLODLevel,ucPreviousMeshLODLevel;
-};
-template<class T> class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize,m_usSize,m_usESize,m_usGrowBy;
 };
 template<class T> struct BSTAtomicValue { T Value; };
 class NiNode : public NiAVObject {

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "ActorValueOwner.h"
+#include "TESFaction.h"
 
 class Actor;
 class ActorValueInfo;
@@ -51,7 +52,6 @@ class BGSListForm : public TESForm {};
 class BGSHeadPart : public TESForm {};
 class TESFurniture : public TESForm {};
 class BGSOutfit : public TESForm {};
-class TESFaction : public TESForm {};
 class BGSColorForm : public TESForm {
 public:
     char pad_0020[0x10];

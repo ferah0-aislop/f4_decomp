@@ -23,6 +23,8 @@
 #include <new>
 #include <DirectXMath.h>
 #include "NiPointer.h"
+#include "NiTArray.h"
+#include "NiTObjectArray.h"
 
 // src: PC_PDB_2019 0x141dab860 (function name, parameters and recorded locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and layout of the stand-in types)
@@ -334,24 +336,10 @@ template <class T>
 class NiTNewInterface;
 
 // src: PC_PDB_2019 NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > > (the members, the size, 0x18)
-template <class T, class TAlloc>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
 
-    T* m_pBase;                    // 0x8
-    unsigned short m_usMaxSize;    // 0x10
-    unsigned short m_usSize;       // 0x12
-    unsigned short m_usESize;      // 0x14
-    unsigned short m_usGrowBy;     // 0x16
-};
 
 // src: PC_PDB_2019 NiTObjectArray<NiPointer<NiAVObject> > (the base, the size, 0x18)
-template <class T>
-class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
-{
-};
+
 
 // src: PC_PDB_2019 NiBound (the members, the size, 0x10)
 class NiBound

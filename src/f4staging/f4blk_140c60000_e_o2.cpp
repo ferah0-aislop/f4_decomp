@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c6e050
 namespace f4m_140c6e050 {
@@ -744,12 +745,6 @@ public:
     uint32_t m_uiHandle;
 };
 
-template <class T, class THandle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public THandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : THandle(arOther) {}
-};
 
 class ActiveEffect {
 public:

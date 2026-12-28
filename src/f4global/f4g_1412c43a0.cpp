@@ -10,6 +10,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "ExtraDataList.h"
+#include "HandleManager.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
@@ -25,7 +26,6 @@ struct __declspec(align(16)) NiMatrix3 {
 
 
 
-class HandleManager {};
 struct HandleEntry {
     uint32_t iHandleEntryBits;
     uint32_t pad04;

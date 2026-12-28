@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "HandleManager.h"
 
 // @f4 0x140534330
 namespace f4m_140534330 {
@@ -87,9 +88,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 

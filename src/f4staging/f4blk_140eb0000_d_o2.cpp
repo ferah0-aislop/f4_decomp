@@ -2,17 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BGSLocation.h"
 
 // @f4 0x140ebd140
 namespace f4m_140ebd140 {
-class BGSLocation {
-public:
-    void LoadLocation();
-    void UnloadLocation();
-
-    unsigned char locationData[0x108];
-    volatile int loadCount;
-};
 
 class TESObjectCELL {
 public:
@@ -72,7 +65,7 @@ void PlayerCharacter::PositionPlayerExterior(const NiPoint3& position, const NiP
     const unsigned int key = (static_cast<unsigned int>(static_cast<short>(x)) << 16) | static_cast<unsigned short>(y);
     TESObjectCELL* cell = worldSpace->GetCellFromKey(key);
     BGSLocation* location = cell ? cell->GetLocation() : worldSpace->GetLocationForWorldCoord(position);
-    if (location && location->loadCount > 0)
+    if (location && location->iLoadedCount > 0)
         location->LoadLocation();
     else
         location = 0;

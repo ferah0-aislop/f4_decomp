@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141db3000
 namespace f4m_141db3000 {
@@ -23,10 +24,6 @@ bool FUN_141b11070(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t
 // A counted reference to an object.  src: PC_PDB_2019 (class name)
 
 
-// src: PC_PDB_2019 (class name)
-class NiAVObject : public NiRefObject
-{
-};
 
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>

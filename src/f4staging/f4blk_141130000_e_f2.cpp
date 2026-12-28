@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14113e060
 namespace f4m_14113e060 {
@@ -26,11 +27,6 @@ template<unsigned A, unsigned B> class BSUntypedPointerHandle {
 public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : iBits(o.iBits) {}
     unsigned int iBits;
-};
-template<class T, class H> class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& o) : handle(o.handle) {}
-    H handle;
 };
 template<class A, class B> struct BSTTuple { A first; B second; };
 

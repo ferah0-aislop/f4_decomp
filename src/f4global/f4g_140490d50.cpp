@@ -3,8 +3,9 @@
 #include <new>
 #include <string.h>
 #include "TESFullName.h"
+#include "TESFile.h"
+#include "TESTexture.h"
 
-class TESFile;
 class TESObjectCELL;
 class TESClimate;
 class TESWaterForm;
@@ -24,14 +25,6 @@ struct MemoryContext {
     ~MemoryContext() { DAT_146a8c9c0 = uiPrevious; }
 };
 
-class TESFile {
-public:
-    char fileState[0x2b4];
-    int m_currentchunkID;                  // +0x2b4
-    unsigned int m_actualChunkSize;        // +0x2b8
-    unsigned int filePad2bc;
-    unsigned int uiFileOffset;             // +0x2c0
-};
 
 namespace BGSMod {
 namespace Template {
@@ -40,11 +33,6 @@ class Items;
 }
 
 
-class TESTexture {
-public:
-    virtual ~TESTexture();
-    void *TextureName;
-};
 
 class BGSLargeRefData {
 public:
@@ -146,7 +134,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
     if (static_cast<unsigned char>(FUN_1401312a0(apFile)) != 0x4a)
         return false;
     if (FUN_140131f50(apFile))
-        CreateOffsetData(apFile)->uiFileOffset = apFile->uiFileOffset;
+        CreateOffsetData(apFile)->uiFileOffset = apFile->m_fileoffset;
     FUN_140154520(this, apFile);
     FUN_140153d70(this, false);
     int iChunk = FUN_1401316e0(apFile);

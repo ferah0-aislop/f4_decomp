@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140590010
 namespace f4m_140590010 {
@@ -194,9 +195,7 @@ public:
 };
 
 // src: decorated symbol of TESQuest::GetAliasedRef
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
+
 
 
 class TESObjectREFR

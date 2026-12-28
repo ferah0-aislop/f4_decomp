@@ -12,6 +12,7 @@
 #include "BGSSoundTagComponent.h"
 #include "BGSPreviewTransform.h"
 #include "TESFullName.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x1403280d0
 namespace f4m_1403280d0 {
@@ -879,12 +880,6 @@ public:
     static void HandleActivate(TESObjectREFR* apRef, TESObjectREFR* apActionRef);
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywords;      // +10 guess
-    unsigned int uiNumKeywords;  // +18 guess
-};
 
 class BGSPropertySheet : public BaseFormComponent
 {

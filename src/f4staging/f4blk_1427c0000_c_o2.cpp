@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1427cc000
 namespace f4m_1427cc000 {
@@ -576,11 +577,6 @@ public:
     virtual void LoadBinary(NiStream& stream);
 };
 
-class NiObjectNET : public NiObject {
-    BSFixedString name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extraData;
-};
 class NiProperty : public NiObjectNET {};
 class NiShadeProperty : public NiProperty {};
 

@@ -8,6 +8,7 @@
 #include "ENUM_FORM_ID.h"
 #include "TESFileContainer.h"
 #include <intrin.h>
+#include "BGSLoadGameBuffer.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -149,13 +150,6 @@ public:
     TBO_InstanceData* pPtr;   // 0x0
 };
 
-// src: PC_PDB_2019 BGSLoadGameBuffer (map names of its readers)
-class BGSLoadGameBuffer
-{
-public:
-    bool LoadFormID(unsigned int& aruiFormID);   // src: reasoned (parameter name)
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);   // src: reasoned (parameter names)
-};
 
 void SaveGameWarning(const char* apFormat, ...);   // src: PC_PDB_2019 (map ?SaveGameWarning@@YAXPEBDZZ)   // src: reasoned (parameter name)
 

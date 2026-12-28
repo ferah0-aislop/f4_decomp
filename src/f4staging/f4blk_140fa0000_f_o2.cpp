@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "BSSimpleList.h"
 #include "TESObjectCELL.h"
+#include "NiAVObject.h"
 
 // @f4 0x140faf910
 namespace f4m_140faf910 {
@@ -53,10 +54,6 @@ void FUN_140faf910(Object* apThis, Arg1* apArg1, float afArg2)
 namespace f4m_140faf950 {
 extern const unsigned char DAT_142c62ea8[];
 
-struct NiAVObject {
-    char pad[0xa0];
-    NiPoint3 position;  // 0xa0
-};
 struct BGSSoundDescriptorForm;
 struct BSISoundDescriptor;
 
@@ -114,7 +111,7 @@ bool FUN_140faf950(Explosion* self, const BGSSoundDescriptorForm& arSound)
     NiAVObject* object3D = (NiAVObject*)FUN_140405e50(self);
     float listenerDistance;
     if (object3D != nullptr) {
-        const NiPoint3* point = &object3D->position;
+        const NiPoint3* point = &object3D->m_kWorld.m_Translate;
         listenerDistance = FUN_141accf10(FUN_141ac9a70(), point);
     } else {
         listenerDistance = 0.0f;

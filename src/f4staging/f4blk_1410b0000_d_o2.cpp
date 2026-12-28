@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410bd040
 namespace f4m_1410bd040 {
@@ -260,11 +261,6 @@ namespace f4m_1410bd2e0 {
 class Actor;
 class TESForm;
 
-class BGSObjectInstance {
-public:
-    TESForm* object;           // +0x00
-    void* instanceData;        // +0x08
-};
 
 class CombatRange {
 public:
@@ -348,7 +344,7 @@ struct Functor_1410bd2e0 {
 uint32_t FUN_1410bd2e0(EntryArray_1410bd2e0& a_array, const Functor_1410bd2e0& a_functor)
 {
     for (Entry_1410bd2e0& entry : a_array) {
-        Form_1410bd2e0* form = reinterpret_cast<Form_1410bd2e0*>(entry.item.object);
+        Form_1410bd2e0* form = reinterpret_cast<Form_1410bd2e0*>(entry.item.pObject);
         if (form->formType == 0x2b) {
             if (form->level != 8) {
                 Actor** const actor = *a_functor.actor;
@@ -577,12 +573,6 @@ namespace BSContainer
 class Actor;
 class TESForm;
 
-class BGSObjectInstance
-{
-public:
-    void* pObject;
-    void* pInstanceData;
-};
 
 class CombatRange
 {

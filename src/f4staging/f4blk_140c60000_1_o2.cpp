@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiAVObject.h"
 
 // @f4 0x140c61050
 namespace f4m_140c61050 {
@@ -672,7 +673,6 @@ void FUN_140c61c00(Object* apThis)
 namespace f4m_140c61c60 {
 // src: PC_PDB_2019 0x140c61c60
 
-class NiAVObject {};
 class NiLight {};
 class BSLight {};
 class TESObjectREFR {

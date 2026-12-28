@@ -5,6 +5,8 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "TESFile.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1403b1010
 namespace f4m_1403b1010 {
@@ -628,7 +630,6 @@ extern "C" bool FUN_1403b1730(Cls_1403b1730* self, void** item)
 
 // @f4 0x1403b1930
 namespace f4m_1403b1930 {
-class TESFile { public: bool GetMaster() const; };
 
 class TESForm { public:
     TESFile* GetFile(int idx);
@@ -787,7 +788,6 @@ struct LoadedCellData {
   Iterator begin() const { return empty() ? 0 : attachedTransitionCells; }
   Iterator end() const { return empty() ? 0 : attachedTransitionCells + count; }
 };
-struct TESWorldSpace { char worldData[0x88]; unsigned char flags; };
 extern BSPortalGraph *FUN_1404949c0(TESWorldSpace *);
 enum CellNode { ActorNode, MarkerNode, LandNode, StaticNode, DynamicNode, OcclusionPlane, PortalNode };
 struct TESObjectCELL {
@@ -813,7 +813,7 @@ void FUN_1403b1e80(TESObjectCELL *cell) {
     graph = !(cell->flags & 1) && cell->world ? FUN_1404949c0(cell->world) : 0;
   FUN_141cbcdc0(graph, cell->child(ActorNode));
   FUN_141cbcdc0(graph, DAT_146721b70->size <= OcclusionPlane ? 0 : DAT_146721b70->children[OcclusionPlane]);
-  if (!(cell->flags & 1) && cell->world && (cell->world->flags & 0x40)) {
+  if (!(cell->flags & 1) && cell->world && (cell->world->cFlags & 0x40)) {
     for (unsigned i = 0; i < 4; ++i) {
       NiNode *root = cell->loaded ? cell->loaded->root : 0;
       NiNode *group = root ? root->child(LandNode) : 0;

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "FORM.h"
+#include "TESFile.h"
 
 // @f4 0x1401556a0
 namespace f4m_1401556a0 {
@@ -68,28 +70,7 @@ struct BSTTuple
 
 class TESForm;
 
-// A form record header.
-struct FORM
-{
-    uint32_t form;            // 00
-    uint32_t length;          // 04
-    uint32_t flags;           // 08
-    uint32_t formID;          // 0C
-    uint32_t versionControl;  // 10
-    uint16_t formVersion;     // 14
-    uint16_t vcVersion;       // 16
-};
 
-class TESFile
-{
-public:
-    bool GetChunkData(void* apData, uint32_t auiMaxSize);
-
-    char pad000[0x29C];
-    FORM m_currentform;          // 29C
-    uint32_t m_currentchunkID;   // 2B4
-    uint32_t m_actualChunkSize;  // 2B8
-};
 
 namespace BGSTypedFormValuePair
 {
@@ -126,7 +107,7 @@ void BGSTypedFormValuePair::Load(ValueArray*& arpArray, TESFile* apFile)
 {
     Clear(arpArray);
     uint32_t count = apFile->m_actualChunkSize / sizeof(FileData);
-    if (apFile->m_currentform.formVersion >= 0x5E)
+    if (apFile->m_currentform.sFormVersion >= 0x5E)
     {
         if (count)
         {

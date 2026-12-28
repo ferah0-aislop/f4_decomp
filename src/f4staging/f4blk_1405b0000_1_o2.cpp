@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "NiAVObject.h"
 
 // @f4 0x1405b1810
 namespace f4m_1405b1810 {
@@ -32,11 +33,6 @@ void FUN_1405b1810(Object* object, Target* target, bool flag)
 // @f4 0x1405b1850
 namespace f4m_1405b1850 {
 
-class NiAVObject : public NiObject
-{
-public:
-    BSFixedString m_kName;
-};
 
 const char* BSstristr(const char* apStr, const char* apSubStr);
 

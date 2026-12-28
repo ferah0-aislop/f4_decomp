@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <stdlib.h>
+#include "NiTObjectArray.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1407db7b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -304,21 +306,6 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 (NiTObjectArray<T>: Gamebryo NiTArray layout)
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    unsigned int GetSize() const { return m_usSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiNode;
 
@@ -750,7 +737,6 @@ public:
     NiColor SkyColor[19];   // 0xa8
 };
 
-class TESWorldSpace;
 class BGSTerrainManager;
 
 // src: PC_PDB_2019 (TES layout: pSky at 0x98)
@@ -763,11 +749,6 @@ public:
     Sky* pSky;   // 0x98
 };
 
-class TESWorldSpace
-{
-public:
-    BGSTerrainManager* GetTerrainManager(bool bCreate);   // map 0x140493070
-};
 
 // src: reasoned layout (the water object's scene node at 0x20)
 class TESWaterObject

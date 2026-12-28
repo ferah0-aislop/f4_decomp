@@ -12,6 +12,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "HandleManager.h"
 
 // @f4 0x14124b180
 namespace f4m_14124b180 {
@@ -24,7 +25,6 @@ template <unsigned A, unsigned B> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Base> class BSPointerHandle : public Base {};
 
 class BSHandleRefObject {
 public:
@@ -213,7 +213,6 @@ public:
   BSUntypedPointerHandle() {}
   BSUntypedPointerHandle(const BSUntypedPointerHandle &o) : value(o.value) {}
 };
-template <class T, class Base> class BSPointerHandle : public Base {};
 
 class BSHandleRefObject {
 public:
@@ -642,9 +641,7 @@ public:
 };
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
+
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -657,9 +654,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

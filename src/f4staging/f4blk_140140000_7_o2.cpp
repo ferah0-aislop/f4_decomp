@@ -5,6 +5,10 @@
 #include <string.h>
 #include <stddef.h>
 #include "TESFullName.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
+#include "TESReactionForm.h"
+#include "TESTexture.h"
 
 // @f4 0x140147050
 namespace f4m_140147050 {
@@ -456,10 +460,8 @@ class TESActorBaseData {};
 class TESAttackDamageForm {};
 class TESBipedModelForm {};
 class BGSBipedObjectForm {};
-class TESDescription {};
 class TESEnchantableForm {};
 class TESHealthForm {};
-class TESTexture {};
 class TESLeveledList {};
 class TESModel {};
 class TESProduceForm {};
@@ -467,7 +469,6 @@ class TESRaceForm {};
 class TESSpellList {};
 class TESValueForm {};
 class TESWeightForm {};
-class TESReactionForm {};
 class BGSIdleCollection {};
 class BGSDestructibleObjectForm {};
 class BGSEquipType {};
@@ -476,7 +477,6 @@ template<int Count> class TESImageSpaceModifiableCountForm {};
 class BGSMessageIcon {};
 class BGSPickupPutdownSounds {};
 class BGSSkinForm {};
-class BGSKeywordForm {};
 class BGSBlockBashData {};
 class BGSMenuDisplayObject {};
 class BGSAttackDataForm {};

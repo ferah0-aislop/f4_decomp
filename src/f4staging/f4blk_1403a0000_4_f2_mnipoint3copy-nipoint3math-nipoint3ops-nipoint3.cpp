@@ -13,6 +13,7 @@
 #include "BSTArray_inst.h"
 #include <math.h>
 #include <stdint.h>
+#include "TESWorldSpace.h"
 
 // @f4 0x1403a4750
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -35,11 +36,6 @@ public:
     float a;
 };
 
-class TESWorldSpace
-{
-public:
-    float GetDefaultLandHeight();
-};
 
 class TESObjectCELL
 {

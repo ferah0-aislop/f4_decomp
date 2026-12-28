@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSHandleRefObject.h"
+#include "BGSLocation.h"
 
 // @f4 0x1403bb660
 namespace f4m_1403bb660 {
@@ -362,7 +363,6 @@ namespace f4m_1403bbb30 {
 class Actor;
 class BGSDestructibleObjectForm;
 class BGSEncounterZone;
-class BGSLocation;
 class BGSSaveLoadGame;
 class Calendar;
 class DoorTeleportData;
@@ -541,11 +541,6 @@ extern void FUN_140372cb0(BGSEncounterZone *self, unsigned aiVal);
 extern bool FUN_140372e30(BGSEncounterZone *self);
 extern bool FUN_140372d10(BGSEncounterZone *self, TESObjectCELL *apCell);
 
-class BGSLocation {
-public:
-  char pad00[0x134];
-  bool bCleared;
-};
 
 class BGSSaveLoadGame {
 public:

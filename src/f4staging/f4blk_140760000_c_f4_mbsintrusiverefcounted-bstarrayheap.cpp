@@ -16,6 +16,7 @@
 #include <string.h>
 #include <new>
 #include "TESFullName.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14076cc70
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -263,7 +264,6 @@ public:
     }
 };
 
-class TESWorldSpace : public TESForm {};
 
 
 class ExtraDataList;

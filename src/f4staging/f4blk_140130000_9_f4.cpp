@@ -5,18 +5,10 @@
 #include "BSFixedString.h"
 #include "CHUNK_ID.h"
 #include "MemoryManager.h"
+#include "TESFile.h"
 
 // @f4 0x140139650
 namespace f4m_140139650 {
-class TESFile {
-public:
-    char fileState[0x2b8];
-    unsigned m_actualChunkSize;
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void*, unsigned);
-    bool GetChunkData(char*);
-    bool NextChunk();
-};
 class TESModel : public BaseFormComponent {
 public:
     virtual const char* GetModel() const;

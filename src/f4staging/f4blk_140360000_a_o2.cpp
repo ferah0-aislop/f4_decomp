@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESFile.h"
 
 // @f4 0x14036a000
 namespace f4m_14036a000 {
@@ -248,39 +249,6 @@ void FUN_14036a200(Object* object)
 
 // @f4 0x14036a220
 namespace f4m_14036a220 {
-// A plugin file; its name follows the header data.
-struct TESFile
-{
-    uint32_t unk000;
-    uint32_t unk004;
-    uint32_t unk008;
-    uint32_t unk00C;
-    uint32_t unk010;
-    uint32_t unk014;
-    uint32_t unk018;
-    uint32_t unk01C;
-    uint32_t unk020;
-    uint32_t unk024;
-    uint32_t unk028;
-    uint32_t unk02C;
-    uint32_t unk030;
-    uint32_t unk034;
-    uint32_t unk038;
-    uint32_t unk03C;
-    uint32_t unk040;
-    uint32_t unk044;
-    uint32_t unk048;
-    uint32_t unk04C;
-    uint32_t unk050;
-    uint32_t unk054;
-    uint32_t unk058;
-    uint32_t unk05C;
-    uint32_t unk060;
-    uint32_t unk064;
-    uint32_t unk068;
-    uint32_t unk06C;
-    char fileName[0x104];
-};
 
 struct TESDataHandler
 {
@@ -1484,7 +1452,7 @@ void PrecombinedCell::FUN_14036a220()
         if (file)
         {
             strcat_s(directory, sizeof(directory), DAT_142c4bc50);
-            strcat_s(directory, sizeof(directory), file->fileName);
+            strcat_s(directory, sizeof(directory), file->m_Filename);
         }
     }
 

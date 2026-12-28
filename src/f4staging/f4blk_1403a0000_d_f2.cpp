@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESFullName.h"
+#include "TESFile.h"
 
 
 // @f4 0x1403ad0e0
@@ -9,13 +10,6 @@ namespace f4m_1403ad0e0 {
 // src: RTTI (TESObjectCELL, virtual slot 9 = Load). Reads a cell record from the
 // plugin file chunk by chunk; most extra-data chunks go to the extra data list.
 
-struct TESFile
-{
-    uint64_t unk000[87];
-    uint32_t chunkSize;          // +0x2b8
-    uint32_t unk2bc;
-    uint32_t loadOrderIndex;     // +0x2c0
-};
 
 struct CellGameSettings
 {
@@ -155,14 +149,14 @@ bool TESObjectCELL::FUN_1403ad0e0(TESFile* file)
     }
     uint32_t index = 0;
     if (FUN_140131f50(file))
-        index = file->loadOrderIndex;
+        index = file->m_fileoffset;
     FUN_140154520(this, file);
     do {
         switch (FUN_1401316e0(file)) {
         case 'ATAD':
             {
                 uint8_t wasSet = (uint8_t)(cellFlags >> 4) & 1;
-                if (file->chunkSize == 1) {
+                if (file->m_actualChunkSize == 1) {
                     uint8_t value = 0;
                     FUN_1401317f0(file, &value, 1);
                     cellFlags = value;
@@ -214,9 +208,9 @@ bool TESObjectCELL::FUN_1403ad0e0(TESFile* file)
             {
                 ContextSave inner(0x62);
                 ScrapBuffer buffer;
-                FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                 char* text = buffer.data;
-                FUN_1401317f0(file, text, file->chunkSize);
+                FUN_1401317f0(file, text, file->m_actualChunkSize);
                 SetFormEditorID(text);
                 FUN_141b0ed40(&buffer);
                 inner.Restore();
@@ -235,7 +229,7 @@ bool TESObjectCELL::FUN_1403ad0e0(TESFile* file)
             {
                 CellLighting* light = FUN_1403afed0(this);
                 if (light) {
-                    uint32_t size = file->chunkSize;
+                    uint32_t size = file->m_actualChunkSize;
                     size = size < 0x8c ? size : 0x8c;
                     FUN_1401317f0(file, light, size);
                     if (!light->directional)
@@ -270,7 +264,7 @@ bool TESObjectCELL::FUN_1403ad0e0(TESFile* file)
             break;
         case 'TDHM':
             {
-                uint32_t size = file->chunkSize;
+                uint32_t size = file->m_actualChunkSize;
                 FUN_1403afeb0(this)->heights = FUN_140042ee0(size);
                 uint8_t* heights = FUN_1403afeb0(this)->heights;
                 FUN_1401317f0(file, heights, size);

@@ -10,6 +10,7 @@
 #include "AIProcess.h"
 #include "Setting.h"
 #include <float.h>
+#include "BSPointerHandleManager.h"
 
 enum RACE_SIZE : int;
 enum ACTOR_LOS_LOCATION : int;
@@ -185,15 +186,6 @@ class BGSObjectInstance
 
 #include "NiPointer.h"
 
-template <class Handle> class BSPointerHandleManager
-{
-  public:
-    struct Entry
-    {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[]; // the handle table
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;

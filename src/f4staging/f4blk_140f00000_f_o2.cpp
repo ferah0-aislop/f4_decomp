@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include <utility>
 #include "NiPointer.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140f0f090
 namespace f4m_140f0f090 {
@@ -374,13 +375,6 @@ struct MemoryManagerAccess : MemoryManager
     }
 };
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // src: PC_PDB_2019
 class Crime

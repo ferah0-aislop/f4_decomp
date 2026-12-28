@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x1409d21b0
 namespace f4m_1409d21b0 {
@@ -15,13 +16,6 @@ enum BSEventNotifyControl
 
 class BGSBodyPartData;
 
-// src: PC_PDB_2019 (ActorValueInfo)
-class ActorValueInfo
-{
-public:
-    char pad_0000[0x170];
-    int eAVType;   // 0x170
-};
 
 // The actor value singleton; only the health entry is read here.  src: PC_PDB_2019 (ActorValue)
 class ActorValue

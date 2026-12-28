@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <string.h>
 #include <functional>
+#include "TESFile.h"
+#include "TESTexture.h"
 
 // @f4 0x14069f010
 namespace f4m_14069f010 {
@@ -359,14 +361,6 @@ namespace f4m_14069f810 {
 // src: RTTI (ActorValueInfo, TESTexture). Loads an actor value record from
 // the plugin file: reads every chunk, then fixes old editor IDs.
 
-struct TESFile
-{
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -417,11 +411,6 @@ public:
     uint64_t unk08[3];
 };
 
-class TESTexture
-{
-public:
-    virtual void Unk00();
-};
 
 class ActorValueInfo : public AVFormPart, public AVFullName, public AVDescription
 {
@@ -477,7 +466,7 @@ bool ActorValueInfo::FUN_14069f810(TESFile* file)
                 break;
             case '0MAN':
                 FUN_1401317f0(file, &defaultValue, 4);
-                if (file->version < 0x51) {
+                if (file->m_currentform.sFormVersion < 0x51) {
                     uint32_t f = flags;
                     if ((bool)((f >> 10) & 1))
                         defaultValue = 0.0f;
@@ -502,9 +491,9 @@ bool ActorValueInfo::FUN_14069f810(TESFile* file)
                 {
                     ContextSave context(0x62);
                     ScrapBuffer buffer;
-                    FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                    FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                     char* text = buffer.data;
-                    FUN_1401317f0(file, text, file->chunkSize);
+                    FUN_1401317f0(file, text, file->m_actualChunkSize);
                     SetFormEditorID(text);
                     FUN_141b0ed40(&buffer);
                     context.Restore();
@@ -543,7 +532,7 @@ bool ActorValueInfo::FUN_14069f810(TESFile* file)
             break;
         chunk = FUN_1401316e0(file);
     }
-    if (file->version < 0x4f && !_strnicmp(GetFormEditorID(), DAT_142cedbcc, 2)) {
+    if (file->m_currentform.sFormVersion < 0x4f && !_strnicmp(GetFormEditorID(), DAT_142cedbcc, 2)) {
         char text[0x104];
         FormatTextBuffer(text, 0x104, DAT_142c57b00, GetFormEditorID() + 2);
         SetFormEditorID(text);

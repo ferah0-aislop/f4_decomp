@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "TESFile.h"
 
 // @f4 0x1404b4050
 namespace f4m_1404b4050 {
@@ -1439,14 +1440,6 @@ namespace f4m_1404b4f10 {
 // src: RTTI (BGSMessage). Loads a message record from the plugin file:
 // reads every chunk, including the list of buttons with their conditions.
 
-struct TESFile
-{
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -1552,9 +1545,9 @@ bool BGSMessage::FUN_1404b4f10(TESFile* file)
                 {
                     ContextSave context(0x62);
                     ScrapBuffer buffer;
-                    FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                    FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                     char* text = buffer.data;
-                    FUN_1401317f0(file, text, file->chunkSize);
+                    FUN_1401317f0(file, text, file->m_actualChunkSize);
                     SetFormEditorID(text);
                     FUN_141b0ed40(&buffer);
                     context.Restore();

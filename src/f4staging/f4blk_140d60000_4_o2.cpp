@@ -8,6 +8,7 @@
 #include <string.h>
 #include <new>
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x140d64030
 namespace f4m_140d64030 {
@@ -528,9 +529,6 @@ bool BSTScatterTableKernel::GetAt(const BSTScatterTableEntry* apTable, uint32_t 
 // @f4 0x140d64660
 namespace f4m_140d64660 {
 
-// src: CommonLibF4
-class NiNode : public NiRefObject {
-};
 
 // Owning pointer to a node.
 struct NiPointer {

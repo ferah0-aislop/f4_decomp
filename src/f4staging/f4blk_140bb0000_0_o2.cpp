@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140bb0180
 namespace f4m_140bb0180 {
@@ -29,12 +30,6 @@ public:
 } // namespace GFx
 } // namespace Scaleform
 
-class BGSKeyword {
-    unsigned char pad[0x1a];
-public:
-    unsigned char formType;  // +0x1a
-    const char* GetDisplayName() const;
-};
 
 struct GFxState {
     unsigned char pad[0x40];
@@ -54,7 +49,7 @@ struct RobotModFunctor {
 // src: PC_PDB_2019 0x140bb0180
 int RobotModFunctor::operator()(BGSKeyword* apObj)
 {
-    if (apObj->formType == 4 && (pArray->Flags & 0x8f) == 9)
+    if (apObj->cFormType == 4 && (pArray->Flags & 0x8f) == 9)
     {
     Scaleform::GFx::Value tmpObj;
     FUN_1420ff480(((GFxState*)pState)->pfn, &tmpObj, 0, 0, 0);

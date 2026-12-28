@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSPointerHandle.h"
 
 
 // @f4 0x140aed6d0
@@ -17,11 +18,6 @@ public:
     uint32_t iHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

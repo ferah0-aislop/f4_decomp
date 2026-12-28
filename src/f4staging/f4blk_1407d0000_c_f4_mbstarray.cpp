@@ -10,6 +10,7 @@
 #include <string.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1407dcca0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -244,11 +245,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class THandle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    THandle kHandle;
-};
 
 void* NiMalloc(size_t auiSize);
 

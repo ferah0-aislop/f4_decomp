@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 
 // @f4 0x141b96520
 namespace f4m_141b96520 {
@@ -233,15 +234,6 @@ struct Unknown141b96c80WritePolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
-// A reference-counted engine object.  src: PC_PDB_2019 NiRefObject (layout)
-class NiObject {
-public:
-    virtual ~NiObject();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-
-    uint32_t m_uiRefCount;
-};
 
 // Extra data attached to a scene graph object.  src: PC_PDB_2019 NiExtraData
 class NiExtraData : public NiObject {

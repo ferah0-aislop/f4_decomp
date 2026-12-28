@@ -13,6 +13,9 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandleManager.h"
+#include "MagicItem.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1408a1210
 namespace f4m_1408a1210 {
@@ -47,21 +50,7 @@ public:
 
 
 // src: PDB 1.10.155 (the handle manager, with its nested Entry: IsValid, QAge, IsInUse, the entry bits and the pointer)
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::HandleEntries (src: PDB 1.10.155), read through its placeholder.
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
@@ -281,13 +270,6 @@ public:
     uint8_t unknown180[0x10];
 };
 
-// src: PDB 1.10.155 (the object instance: its object pointer)
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (the typed object instance: its base)
 template <class TObject>
@@ -295,10 +277,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-// src: PDB 1.10.155 (the magic item: its base)
-class MagicItem : public TESForm
-{
-};
 
 
 namespace MagicSystem

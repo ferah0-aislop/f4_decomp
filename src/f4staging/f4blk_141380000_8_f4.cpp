@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "MagicItem.h"
 
 
 // @f4 0x141388140
@@ -524,17 +525,6 @@ public:
 
 class SpellItem;
 
-// src: PC_PDB_2019 (MagicItem)
-class MagicItem
-{
-public:
-    void* pVTable;
-    void* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PC_PDB_2019 (Actor)
 class Actor

@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include <float.h>
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1400fa0a0
 namespace f4m_1400fa0a0 {
@@ -1154,7 +1155,6 @@ class NiFogProperty;
 class TESRegion;
 class Sky;
 class ImageSpaceModifierInstance;
-class TESWorldSpace;
 
 struct GridCell
 {
@@ -1168,11 +1168,6 @@ public:
 };
 
 
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetSkyCell();
-};
 
 class TES
 {
@@ -1251,16 +1246,6 @@ namespace f4m_1400fae30 {
 class TESObjectREFR;
 
 
-// src: PC_PDB_2019 (TESWorldSpace)
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetCellFromWorldCoord(const NiPoint3& arPos) const;
-    TESObjectCELL* GetCellFromKey(unsigned int auiKey) const;
-
-    char pad000[0x1a8];
-    float fLODWaterHeight;  // 0x1a8 src: reasoned name (the world's water height when no cell is loaded there)
-};
 
 // src: PC_PDB_2019 (TES)
 class TES

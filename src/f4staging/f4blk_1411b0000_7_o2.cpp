@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x1411b7090
 namespace f4m_1411b7090 {
@@ -251,13 +252,6 @@ void FUN_1411b74a0(uint8_t* self, void* arg)
 
 // @f4 0x1411b7570
 namespace f4m_1411b7570 {
-// Save-game buffer used by the combat pathing request. // src: PDB 1.10.155
-struct BGSSaveGameBuffer {
-    void* vtable;              // +0x00
-    char* pBuffer;             // +0x08
-    unsigned int iBufferSize;  // +0x10
-    unsigned int iBufferPosition; // +0x14
-};
 
 extern "C" {
 void FUN_140d0a110(BGSSaveGameBuffer* apSaveGameBuffer, unsigned int auiRequiredSize); // BGSSaveGameBuffer::ExpandBuffer  // src: PDB 1.10.155
@@ -290,7 +284,7 @@ void __fastcall FUN_1411b7570(CombatPathingRequestGeneric* apThis, BGSSaveGameBu
     BufferPosition newPosition = { apSaveGameBuffer->iBufferPosition + 4u };
     if (newPosition > apSaveGameBuffer->iBufferSize)
         FUN_140d0a110(apSaveGameBuffer, newPosition);
-    *(float*)(apSaveGameBuffer->pBuffer + apSaveGameBuffer->iBufferPosition) = fLOSDistance;
+    *(float*)(apSaveGameBuffer->m_buffer + apSaveGameBuffer->iBufferPosition) = fLOSDistance;
     apSaveGameBuffer->iBufferPosition = newPosition;
     FUN_1411ece80(&apThis->SearchData, apSaveGameBuffer);
 }

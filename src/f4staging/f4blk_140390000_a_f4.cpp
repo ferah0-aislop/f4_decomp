@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "BGSLocalizedString.h"
 #include "TESBoundObject.h"
+#include "TESFile.h"
 
 // @f4 0x14039a090
 namespace f4m_14039a090 {
@@ -67,14 +68,6 @@ public:
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
-};
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
 };
 // A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSPropertySheet : public BaseFormComponent {
@@ -209,15 +202,6 @@ namespace f4m_14039abe0 {
 // Loads an image space modifier form from the plugin file: reads every chunk,
 // resolving each animated value into a shared interpolator pointer.
 
-class TESFile
-{
-public:
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -420,9 +404,9 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
             case 'DIDE':
                 {
                     AutoMemContext context(MEM_CONTEXT_FORMS, false, 0, 0);
-                    ScrapBuffer buffer(apFile->chunkSize, 8);
+                    ScrapBuffer buffer(apFile->m_actualChunkSize, 8);
                     char* text = buffer.data;
-                    FUN_1401317f0(apFile, text, apFile->chunkSize);
+                    FUN_1401317f0(apFile, text, apFile->m_actualChunkSize);
                     SetFormEditorID(text);
                 }
                 break;

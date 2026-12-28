@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include <math.h>
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x140e5ebc0
 namespace f4m_140e5ebc0 {
@@ -46,7 +48,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -55,7 +56,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {

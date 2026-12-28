@@ -759,14 +759,6 @@ public:
     const char* m_data;
 };
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void FUN_140169570(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
 
 
 // src: symbol map (TESCondition::Load)

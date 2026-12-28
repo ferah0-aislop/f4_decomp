@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x140023030
 namespace f4m_140023030 {
@@ -730,10 +732,6 @@ public:
 	uint32_t uiHandle;	// 0x00
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 struct HandleEntry
 {
@@ -745,9 +743,7 @@ struct HandleEntry
 extern HandleEntry DAT_1438cd030[];
 
 // Owns the slot table DAT_1438cd030; the lookup is done in the interface below.
-class HandleManager
-{
-};
+
 
 template <class T, class HandleManagerT>
 class BSPointerHandleManagerInterface

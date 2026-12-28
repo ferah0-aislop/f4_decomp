@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d31480
 namespace f4m_140d31480 {
@@ -673,11 +674,6 @@ public:
     uint32_t uiHandle;
     __forceinline BSUntypedPointerHandle() : uiHandle(0) {}
 };
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {
-public:
-    __forceinline BSPointerHandle() {}
-};
 
 typedef QueueWithOverflow<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 64> TargetQueue;
 
@@ -796,11 +792,6 @@ class BSUntypedPointerHandle {
 public:
     uint32_t uiHandle;
     __forceinline BSUntypedPointerHandle() : uiHandle(0) {}
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {
-public:
-    __forceinline BSPointerHandle() {}
 };
 
 typedef QueueWithOverflow<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 2048> TargetQueue;

@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "BGSKeyword.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140727910
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -56,17 +58,8 @@ struct BSHandleEntry
 };
 extern BSHandleEntry DAT_1438cd030[];
 
-class BGSKeyword;
 
-// src: PC_PDB_2019 (BGSKeyword: a form)
-class BGSKeyword : public TESForm
-{
-};
 
-// src: PC_PDB_2019 (TESWorldSpace: a form)
-class TESWorldSpace : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (TESObjectCELL: TESForm at 0, TESFullName at 20, two spin locks at 30, sCellFlags at 40)
 class TESObjectCELL : public TESForm

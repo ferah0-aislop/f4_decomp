@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140310000_f_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESFile.h"
 
 
 // @f4 0x14031fec0
@@ -8,14 +9,6 @@ namespace f4m_14031fec0 {
 // src: RTTI (TESObjectLIGH, virtual slot 9). Loads a light record from the
 // plugin file: reads every chunk, then fixes old DATA values.
 
-struct TESFile
-{
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -138,9 +131,9 @@ bool TESObjectLIGH::Load(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                 char* text = buffer.data;
-                FUN_1401317f0(file, text, file->chunkSize);
+                FUN_1401317f0(file, text, file->m_actualChunkSize);
                 SetFormEditorID(text);
                 FUN_141b0ed40(&buffer);
                 context.Restore();

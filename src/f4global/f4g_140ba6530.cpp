@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "NiObjectNET.h"
 
 namespace BSContainer
 {
@@ -107,27 +108,6 @@ public:
     static BGSMod::Attachment::Mod* GetModFromID(uint32_t auiID);
 };
 
-class NiObjectNET
-{
-public:
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void* IsGeometry();
-
-    NiExtraData* GetExtraData(const BSFixedString& arKey) const;
-
-    uint32_t uiRefCount;
-    uint32_t unk0C;
-    BSFixedString kName;
-    void* pControllers;
-    void* pExtraData;
-};
 
 class NiAVObject : public NiObjectNET
 {

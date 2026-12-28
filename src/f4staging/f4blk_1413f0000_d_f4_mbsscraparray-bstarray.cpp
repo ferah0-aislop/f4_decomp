@@ -27,9 +27,6 @@ namespace f4m_1413fd9f0 {
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
-class NiAVObject : public NiRefObject
-{
-};
 
 namespace BSStringPool
 {

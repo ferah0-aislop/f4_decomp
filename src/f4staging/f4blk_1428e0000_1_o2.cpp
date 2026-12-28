@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include <string.h>
+#include "NiAVObject.h"
 
 // @f4 0x1428e1040
 namespace f4m_1428e1040 {
@@ -585,18 +586,6 @@ private:
     unsigned short extraDataCapacity;
 };
 
-class __declspec(align(16)) NiAVObject : public NiObjectNET
-{
-private:
-    NiTransform localTransform;
-    NiTransform worldTransform;
-    NiTransform previousWorldTransform;
-    NiBound worldBound;
-    NiNode* parent;
-    NiCollisionObject* collisionObject;
-    unsigned int flags;
-    void* userData;
-};
 
 class BSGeometry : public NiAVObject
 {

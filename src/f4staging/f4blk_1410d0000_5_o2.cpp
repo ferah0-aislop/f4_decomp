@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410d0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410d5000
 namespace f4m_1410d5000 {
@@ -999,13 +1001,6 @@ extern const NiPoint3 DAT_145c08da0; // NiPoint3::ZERO
 class TESForm;
 class TBO_InstanceData;
 
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
-    TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
 class CombatBehaviorContextBase {};
 template <class T, class B> class CombatBehaviorStaticBlackboardBase {};
@@ -1244,14 +1239,6 @@ public:
 // A shared NiPoint3 constant (no symbol yet).
 extern const NiPoint3 g_145c08da0;
 
-class BGSObjectInstance
-{
-public:
-	BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
-
-	TESForm* pObject;
-	TBO_InstanceData* pInstanceData;
-};
 
 class CombatAcquireObject
 {

@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <intrin.h>
+#include "FORM.h"
 
 // @f4 0x1403bd910
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -19,9 +20,6 @@ namespace f4m_1403bd910 {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
 
-struct FORM {
-  unsigned type, size, flags, formID, revision, version;
-};
 
 class TESFile {
 public:
@@ -164,17 +162,17 @@ bool TESObjectCELL::LoadTempDataFromFile(TESFile *apFile) {
   if (!apFile->GetMaster())
     return true;
   FORM *record = &apFile->m_currentform;
-  if (apFile->m_currentform.type == DAT_1436d6dc8) {
+  if (apFile->m_currentform.form == DAT_1436d6dc8) {
     if (apFile->m_currentform.formID != iFormID)
       return false;
     apFile->NextForm(true);
     record = &apFile->m_currentform;
     if (!IsFormCellChild(&apFile->m_currentform))
       return true;
-    if (record->type != DAT_1436d6810 || record->formID != 6)
+    if (record->form != DAT_1436d6810 || record->formID != 6)
       return false;
     apFile->NextForm(true);
-    if (record->type != DAT_1436d6810)
+    if (record->form != DAT_1436d6810)
       return false;
     if (record->formID == 8) {
       apFile->NextGroup();
@@ -183,7 +181,7 @@ bool TESObjectCELL::LoadTempDataFromFile(TESFile *apFile) {
         return true;
     }
   }
-  if (record->type != DAT_1436d6810)
+  if (record->form != DAT_1436d6810)
     return false;
   if (record->formID != 9)
     return false;
@@ -191,7 +189,7 @@ bool TESObjectCELL::LoadTempDataFromFile(TESFile *apFile) {
   record = apFile->NextRecord();
   DAT_1458d3070 = this;
   DAT_146a8c6f9 = true;
-  if (record && record->type == DAT_1436d6810 && record->formID == 9)
+  if (record && record->form == DAT_1436d6810 && record->formID == 9)
     record = apFile->NextRecord();
 
   bool ok = true;
@@ -202,7 +200,7 @@ bool TESObjectCELL::LoadTempDataFromFile(TESFile *apFile) {
   cCellState = 2;
 
   while (record) {
-    unsigned char type = static_cast<unsigned char>(FUN_1401537f0(record->type));
+    unsigned char type = static_cast<unsigned char>(FUN_1401537f0(record->form));
     switch (type) {
     case 64:
     case 65:
@@ -249,7 +247,7 @@ bool TESObjectCELL::LoadTempDataFromFile(TESFile *apFile) {
       }
     }
     record = apFile->NextRecord();
-    if (record && record->type == DAT_1436d6810 && record->formID == 9 &&
+    if (record && record->form == DAT_1436d6810 && record->formID == 9 &&
         record->flags == iFormID)
       record = apFile->NextRecord();
   }

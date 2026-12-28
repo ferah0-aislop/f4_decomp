@@ -10,6 +10,7 @@
 #include <math.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c49640
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -143,13 +144,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiAVObject : public NiObjectNET
 {

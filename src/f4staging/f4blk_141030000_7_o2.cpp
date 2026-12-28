@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x141037010
 namespace f4m_141037010 {
@@ -102,13 +103,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint32_t key, uint32_t seed);
 }
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-};
 
 
 // src: symbol map (BSHandleRefObject)

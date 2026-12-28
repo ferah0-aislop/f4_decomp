@@ -9,6 +9,7 @@
 #include <float.h>
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411f4230
 namespace f4m_1411f4230 {
@@ -457,7 +458,6 @@ class BSUntypedPointerHandle {
 public:
     BSUntypedPointerHandle() : value(0) {}
 };
-template<class T, class H> class BSPointerHandle { H handle; };
 template<class T> class CombatFlagsT {
     T value;
 public:

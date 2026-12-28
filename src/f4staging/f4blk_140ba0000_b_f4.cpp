@@ -5,6 +5,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140bab280
 namespace f4m_140bab280 {
@@ -261,7 +262,6 @@ void RobotModMenu::SwitchMod(int aiIndex, Scaleform::GFx::Value& aEntryList)
 namespace f4m_140babbd0 {
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle;
-template <class T, class Handle> class BSPointerHandle;
 template <class T> class NiPointer;
 extern bool FUN_14000ac90(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<TESObjectREFR> &spSmartPointerOut) throw();
 template <class T> class NiPointer {
@@ -278,10 +278,6 @@ public:
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

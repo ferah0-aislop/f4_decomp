@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x14103e0a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -17,10 +18,6 @@ class CombatController;
 class CombatInventoryItem;
 class TESForm;
 struct EquipSlotData;
-struct BGSObjectInstance {
-  TESForm *pObject;
-  void *pInstanceData;
-};
 struct CombatEquippedItem {
   CombatInventoryItem *pItem;
   void *pSlot;

@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140e1c0b0
 namespace f4m_140e1c0b0 {
@@ -241,15 +242,6 @@ public:
 
 class TESBoundObject;
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    struct Stack;
-
-    TESBoundObject* pObject;
-    Stack* pStackData;
-};
 
 // src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
 class BGSInventoryList

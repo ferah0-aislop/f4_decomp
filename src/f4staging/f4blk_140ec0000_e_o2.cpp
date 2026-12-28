@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140ece000
 namespace f4m_140ece000 {
@@ -62,13 +63,6 @@ public:
 
 class BGSEquipSlot;
 
-// Object and instance data of one equipped item.
-class BGSObjectInstance
-{
-public:
-    void* pObject;
-    void* pInstanceData;
-};
 
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem

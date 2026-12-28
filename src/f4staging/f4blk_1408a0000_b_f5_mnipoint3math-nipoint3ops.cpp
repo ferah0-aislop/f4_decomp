@@ -15,6 +15,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 // @f4 0x1408ab9a0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -26,7 +28,6 @@ namespace f4m_1408ab9a0 {
 // src: PC_PDB_2019 0x1408ab9a0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and enumerator names and layouts of the stand-in types; untouched ranges are gaps named by their offset)
 
-class HandleManager;
 
 
 
@@ -275,21 +276,7 @@ public:
 };
 
 // src: PDB 1.10.155 (the manager: its nested Entry with IsValid, QAge and IsInUse)
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;              // 00
-        NiPointer<BSHandleRefObject> spPointer;     // 08
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), read through its placeholder.
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
@@ -325,10 +312,6 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-// src: PDB 1.10.155 (class)
-class HandleManager
-{
-};
 
 // src: PDB 1.10.155 (members, the constructor from a handle, the conversion and the dereference)
 template <class T>

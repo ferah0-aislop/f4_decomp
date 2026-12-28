@@ -3,11 +3,11 @@
 #include "BSPointerHandle.h"
 #include "ACTOR_VALUE_MODIFIER.h"
 #include <intrin.h>
+#include "ActorValueInfo.h"
 
 class TESRace;
 class BGSBodyPart;
 class TESObjectWEAP;
-class ActorValueInfo;
 class BGSBodyPartData;
 
 template <class T>
@@ -91,12 +91,6 @@ public:
     TESRace* pRace;
 };
 
-class ActorValueInfo
-{
-public:
-    uint8_t unk000[0x170];
-    int eType;
-};
 
 namespace BGSBodyPartDefs
 {
@@ -232,7 +226,7 @@ void DamageExternalLimb(Actor& arHitActor, const HitData& arHitData, BGSBodyPart
     }
 
     ActorValueInfo* pActorValue = arExternalBodyPart.pActorValue;
-    if (pActorValue && pActorValue->eType == 5)
+    if (pActorValue && pActorValue->eAVType == 5)
     {
         BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > haggressor = arHitData.hAggressor;
         flimbDamage = arHitData.fTargetedLimbDamage;

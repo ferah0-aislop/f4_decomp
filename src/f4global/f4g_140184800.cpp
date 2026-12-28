@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiObject.h"
 
 namespace BSContainer
 {
@@ -39,7 +40,6 @@ inline void operator delete(void* p)
 }
 
 
-class NiObject : public NiRefObject {};
 class NiAVObject;
 class NiNode;
 class TESObjectCELL;

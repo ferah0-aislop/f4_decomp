@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140beb170
 namespace f4m_140beb170 {
@@ -117,12 +118,6 @@ public:
 };
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> RecipeComponentArray;
 
-// An item in an inventory.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSInventoryItem {
-public:
-    TESBoundObject* object;
-    void* stacks;
-};
 
 // The items of a reference.  src: PC_PDB_2019 (class name and layout)
 class BGSInventoryList {

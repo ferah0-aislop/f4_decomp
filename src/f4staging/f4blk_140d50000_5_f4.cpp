@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BGSLoadGameBuffer.h"
 
 
 // @f4 0x140d555c0
@@ -56,11 +57,6 @@ uint8_t FUN_140d555c0(uint64_t a1,char *a2,uint64_t *a3)
 // @f4 0x140d558e0
 namespace f4m_140d558e0 {
 
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 
 // BGSLoadGameBuffer::LoadStringA(BSFixedStringCS&).  src: PC_PDB_2019 0x140d06d40
 void FUN_140d06d40(BGSLoadGameBuffer* apLoadGameBuffer, BSFixedString& arFixedString);

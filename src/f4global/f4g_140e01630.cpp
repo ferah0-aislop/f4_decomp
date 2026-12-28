@@ -21,9 +21,11 @@
 #include "BSTArray_inst.h"
 #include "BGSEquipIndex.h"
 #include "ExtraDataList.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
+#include "ActorValueInfo.h"
 
 class Actor;
-class ActorValueInfo;
 class BGSAction;
 class BGSBodyPart;
 class BGSBodyPartData;
@@ -89,21 +91,8 @@ typedef BSUntypedPointerHandle<21, 5> ObjectHandleStorage;
 typedef BSPointerHandle<Actor, ObjectHandleStorage> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, ObjectHandleStorage> ReferenceHandle;
 
-template <class Handle> class BSPointerHandleManager {
-public:
-    class Entry {
-    public:
-        bool IsValid(unsigned int auiAge) const { return IsInUse() && QAge() == auiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
-
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 extern BSPointerHandleManager<ObjectHandleStorage>::Entry DAT_1438cd030[];
 
-class HandleManager {};
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -553,11 +542,6 @@ public:
     // Q14: the race's unarmed weapon, falling back to the default unarmed weapon
     TESObjectWEAP* GetUnarmedWeapon() const { return unarmedWeapon ? unarmedWeapon : DAT_1459d6f70; }
 };
-class ActorValueInfo {
-public:
-    unsigned char metadata[0x170];
-    int type;
-};
 struct HitReactionChain {
     BSFixedString startBone, endBone, lateral, vertical, twist;
 };
@@ -856,7 +840,7 @@ void Actor::DoHitMe(const HitData& arData)
                     bool bknockedDown = false;
                     for (const Explosion::ExplodedLimb& limb : *plimbs) {
                         pbodyPart = pbodyPartData->GetBodyPart(limb.limb);
-                        if (!pbodyPart || !(plimbCondition = pbodyPart->condition) || plimbCondition->type != 5)
+                        if (!pbodyPart || !(plimbCondition = pbodyPart->condition) || plimbCondition->eAVType != 5)
                             continue;
                         const float fpreviousCondition = GetActorValue(*plimbCondition);
                         const unsigned char uchealthPercent = pbodyPart->ucHealthPercent;
@@ -891,7 +875,7 @@ void Actor::DoHitMe(const HitData& arData)
                     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyDecapitationChance, spaggressor, &weaponInstance, &thisInstance, &fdecapitate);
                 if (arData.eDamageLimb != BGSBodyPartDefs::NoLimb && pbodyPartData) {
                     pbodyPart = pbodyPartData->GetBodyPart(arData.eDamageLimb);
-                    if (pbodyPart && (plimbCondition = pbodyPart->condition) && plimbCondition->type == 5) {
+                    if (pbodyPart && (plimbCondition = pbodyPart->condition) && plimbCondition->eAVType == 5) {
                         const float fpreviousCondition = GetActorValue(*plimbCondition);
                         float fdamage = arData.fTargetedLimbDamage;
                         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ModifyIncomingLimbDamage, this, &aggressorInstance, &weaponInstance, &fdamage);

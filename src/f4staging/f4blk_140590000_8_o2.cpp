@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "TESFile.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140598010
 namespace f4m_140598010 {
@@ -353,16 +355,6 @@ enum ChunkID
     CHUNK_DMAX = 0x58414D44,
 };
 
-class TESFile
-{
-public:
-    ChunkID FUN_1401316e0();                                      // type of the current chunk
-    bool FUN_140131730();                                         // moves to the next chunk
-    bool FUN_1401317f0(void* buffer, uint32_t size);              // reads the current chunk
-
-    uint8_t pad000[0x2b8];
-    uint32_t m_chunkSize;   // 2b8
-};
 
 struct ScrapBuffer
 {
@@ -419,24 +411,24 @@ bool BGSSceneActionDialogue::Load(TESFile* file)
     bool result = FUN_1405975e0(file);
     bool done = false;
     while (!done && result) {
-        file->FUN_140131730();
-        switch (file->FUN_1401316e0()) {
+        file->NextChunk();
+        switch (file->GetTESChunk()) {
         case CHUNK_ANAM:
             done = true;
             break;
         case CHUNK_DATA: {
             uint32_t formID = 0;
-            result = file->FUN_1401317f0(&formID, 4);
+            result = file->GetChunkData(&formID, 4);
             m_topic = (TESForm*)(uintptr_t)formID;
             break;
         }
         case CHUNK_HTID: {
-            const uint32_t count = file->m_chunkSize >> 2;
+            const uint32_t count = file->m_actualChunkSize >> 2;
             if (count) {
                 ScrapBuffer buffer;
                 buffer.FUN_141b0ecc0(count * sizeof(uint32_t), 8);
                 uint32_t* ids = (uint32_t*)buffer.m_data;
-                file->FUN_1401317f0(ids, count * sizeof(uint32_t));
+                file->GetChunkData(ids, count * sizeof(uint32_t));
                 m_headTrackIDs.FUN_1400dd160(count);
                 for (uint32_t i = 0; i < count; ++i)
                     m_headTrackIDs.data_()[i] = ids[i];
@@ -446,31 +438,31 @@ bool BGSSceneActionDialogue::Load(TESFile* file)
         }
         case CHUNK_VENC: {
             uint32_t formID = 0;
-            file->FUN_1401317f0(&formID, 4);
+            file->GetChunkData(&formID, 4);
             m_venc = (TESForm*)(uintptr_t)(formID == 2 ? 0 : formID);
             break;
         }
         case CHUNK_ONAM: {
             uint32_t formID = 0;
-            if (file->FUN_1401317f0(&formID, 4))
+            if (file->GetChunkData(&formID, 4))
                 m_onam = (TESForm*)(uintptr_t)formID;
             break;
         }
         case CHUNK_PNAM: {
             uint32_t formID = 0;
-            file->FUN_1401317f0(&formID, 4);
+            file->GetChunkData(&formID, 4);
             m_pnam = (TESForm*)(uintptr_t)formID;
             break;
         }
         case CHUNK_DMIN:
-            file->FUN_1401317f0(&m_minDistance, 4);
+            file->GetChunkData(&m_minDistance, 4);
             break;
         case CHUNK_DMAX:
-            file->FUN_1401317f0(&m_maxDistance, 4);
+            file->GetChunkData(&m_maxDistance, 4);
             break;
         case CHUNK_CRIS: {
             float values[2] = { 0.0f, 0.0f };
-            file->FUN_1401317f0(values, sizeof(values));
+            file->GetChunkData(values, sizeof(values));
             if (values[0] > 0.0f) {
                 FUN_14059b6d0(values[0]);
                 FUN_14059b580(values[1]);
@@ -490,8 +482,7 @@ class BGSSoundOutput : public TESForm {
 };
 
 // src: RTTI .?AVBGSKeyword@@ (a TESForm)
-class BGSKeyword : public TESForm {
-};
+
 
 // A topic as this code reads it: its type at +0x1A and its quest at +0x40.
 struct A8740Topic {

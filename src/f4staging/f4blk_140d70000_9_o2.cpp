@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140d79120
 namespace f4m_140d79120 {
@@ -226,7 +227,6 @@ public:
     unsigned char ucProcessLevel;
     void ClearFurniture(Actor &, SIT_SLEEP_STATE);
 };
-class BGSKeyword : public TESForm {};
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();

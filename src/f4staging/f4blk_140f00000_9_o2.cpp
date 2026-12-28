@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f093c0
 namespace f4m_140f093c0 {
@@ -117,11 +118,6 @@ public:
     uint32_t uiHandle;   // 0x00
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    Handle _handle;   // 0x00
-};
 
 // A counted pointer to an object.  src: PDB 1.10.155
 

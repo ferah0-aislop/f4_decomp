@@ -11,6 +11,9 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "TESObjectCELL.h"
+#include "TESFile.h"
+#include "TESFileArray.h"
+#include "TESWorldSpace.h"
 
 namespace BGSMod { namespace Template {
     class Items;
@@ -55,29 +58,12 @@ struct UnloadedRefData
     unsigned int uiCellKey;       // 0x8
 };
 
-class TESFile
-{
-public:
-    TESFile * GetThreadSafeFile(unsigned int auiFlags);   // 0x1401322b0
-    bool SetOffset(unsigned int auiOffset);   // 0x140131330
-    bool FindForm(TESForm * apForm);   // 0x140130a20
-};
 
 // BSStaticArray<TESFile *>  src: PC_PDB_2019 layout
-class TESFileArray
-{
-public:
-    TESFile ** pBuffer;   // 0x0
-    unsigned int uiSize;   // 0x8
-};
 
 
 
-class TESWorldSpace : public TESForm
-{
-public:
-    bool FindCellInFile(TESFile * apFile, int aiCellX, int aiCellY);   // 0x140491ef0
-};
+
 
 class TESDataHandler
 {

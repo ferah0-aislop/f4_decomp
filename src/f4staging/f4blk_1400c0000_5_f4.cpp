@@ -10,6 +10,8 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1400c5250
 namespace f4m_1400c5250 {
@@ -289,8 +291,6 @@ namespace f4m_1400c58a0 {
 extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
-class BGSKeyword : public TESForm {
-};
 
 class ScrapHeap;
 
@@ -521,10 +521,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>

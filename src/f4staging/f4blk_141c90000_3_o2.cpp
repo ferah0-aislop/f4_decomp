@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "NiExtraData.h"
 #include "NiRefObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c93010
 namespace f4m_141c93010 {
@@ -256,10 +257,6 @@ public:
     virtual NiAVObject* GetObjectByName(const BSFixedString& name);
 };
 
-class NiObjectNET : public NiAVObject {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& name) const;
-};
 
 class NiNode : public NiAVObject {
 public:

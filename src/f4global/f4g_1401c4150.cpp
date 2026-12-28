@@ -1,4 +1,5 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -9,6 +10,8 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "NiObjectNET.h"
+#include "BGSObjectInstance.h"
 
 // src: PC_PDB_2019 0x1401c4150 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -197,15 +200,6 @@ public:
     bool bCtrlBaseSkel;
 };
 
-// src: PDB 1.10.155 (base and its members; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
-    bool AddExtraData(const BSFixedString& kKey, NiExtraData* pkExtra);
-
-    unsigned char unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x120)
 class NiAVObject : public NiObjectNET
@@ -303,22 +297,6 @@ public:
     virtual ~TBO_InstanceData();
 };
 
-// src: PDB 1.10.155 (members, the constructor from a form, IsValid, operator==, operator->)
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
-
-    bool IsValid() const { return pObject != 0; }
-    bool operator==(const BGSObjectInstance& arObjectInstance) const
-    {
-        return arObjectInstance.pObject == pObject && arObjectInstance.spInstanceData.pPtr == spInstanceData.pPtr;
-    }
-    TESForm* operator->() const { return pObject; }
-
-    TESForm* pObject;
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
-};
 
 namespace BSModelDB
 {

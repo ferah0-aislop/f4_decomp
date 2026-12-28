@@ -8,6 +8,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140174040
 namespace f4m_140174040 {
@@ -876,9 +877,6 @@ uint32_t FUN_1401749b0(PointerArray* array, void* const& item) {
 // @f4 0x140174a10
 namespace f4m_140174a10 {
 
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 

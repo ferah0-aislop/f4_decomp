@@ -16,6 +16,10 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "NiObjectNET.h"
+#include "NiTArray.h"
+#include "NiTObjectArray.h"
 
 // src: PC_PDB_2019 0x140003110: the engine global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -38,16 +42,6 @@ class TESBoundObject;
 
 
 
-// src: PDB 1.10.155 (base, the copy constructor)
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-
-    bool operator==(const BSPointerHandle& arOther) const { return iBits == arOther.iBits; }
-};
 
 class HandleManager;
 
@@ -396,32 +390,10 @@ class NiCullingProcess;
 class NiRTTI;
 class BSFixedString;
 
-// src: PDB 1.10.155 (members, the destructor, GetSize, GetAt and its parameter)
-template <class T, class TInterface>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
-
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-protected:
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 template <class T>
 class NiTNewInterface;
 
-// src: PDB 1.10.155 (base)
-template <class T>
-class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
-{
-};
 
 
 
@@ -440,17 +412,6 @@ enum ForEachResult
 };
 }
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, virtual slots 2 to 39 with their parameters; the IsNode
-// overload pair in descending slot order)
-// src: PDB 1.10.155 (base, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    virtual ~NiObjectNET();
-
-private:
-    unsigned char unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (member, GetBit and its parameter)
 template <class T, class TOwner>

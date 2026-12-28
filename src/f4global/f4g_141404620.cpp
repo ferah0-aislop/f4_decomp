@@ -15,6 +15,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BGSKeyword.h"
 
 // src: PC_PDB_2019 0x140003110
 inline void operator delete(void* apPtr)
@@ -54,7 +55,6 @@ class BGSDecalGroup;
 class BGSDialogueBranch;
 class BGSEquipIndex;
 class BGSEquipSlot;
-class BGSKeyword;
 class BGSLoadFormBuffer;
 class BGSLocation;
 class BGSObjectInstance;
@@ -782,12 +782,6 @@ public:
 
 class TESIdleForm;
 
-// src: PDB 1.10.155 (class BGSKeyword, the size, 0x28; the other members are one gap named by their offset)
-class BGSKeyword : public TESForm
-{
-public:
-    unsigned char unknown020[0x8];
-};
 
 // src: PDB 1.10.155 (class, the base, the member, the size, 0x30)
 class BGSAction : public BGSKeyword

@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x141086350
 namespace f4m_141086350 {
@@ -289,10 +290,6 @@ void CombatManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 
 // @f4 0x141086c80
 namespace f4m_141086c80 {
-class BGSLoadGameBuffer {
-    void* vtable;
-    uint8_t data[32];
-};
 
 class Actor;
 class CombatGroup;

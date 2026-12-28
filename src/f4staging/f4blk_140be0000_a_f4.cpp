@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "NiTArray.h"
 
 // @f4 0x140bea0e0
 namespace f4m_140bea0e0 {
@@ -1057,21 +1058,6 @@ public:
 template <class T>
 class NiTMallocInterface;
 
-// src: PDB 1.10.155 (the virtual destructor, members, GetAt; its body in our words)
-template <class T, class MemoryInterface>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
-
-    const T& GetAt(unsigned int index) const { return m_pBase[index]; }
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 // src: PDB 1.10.155 (base)
 template <class T>

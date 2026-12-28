@@ -11,6 +11,8 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x14020f640
 namespace f4m_14020f640 {
@@ -299,11 +301,6 @@ struct BSUntypedPointerHandle
     unsigned int m_handle;
 };
 
-// src: PDB 1.10.155
-template <class T, class Handle>
-struct BSPointerHandle : Handle
-{
-};
 
 // src: PDB 1.10.155
 struct BSHandleRefObject : NiRefObject
@@ -341,10 +338,6 @@ struct BSTArrayIterator : BSTArrayConstIterator<T>
 {
 };
 
-// src: PDB 1.10.155
-struct HandleManager
-{
-};
 
 // src: PDB 1.10.155
 template <class T, class Manager>

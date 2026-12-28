@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c44010
 namespace f4m_141c44010 {
@@ -290,12 +291,6 @@ namespace f4m_141c44260 {
 class NiTimeController;
 class NiExtraDataContainer;
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pkExtra;
-};
 
 class NiMatrix3 {
 public:

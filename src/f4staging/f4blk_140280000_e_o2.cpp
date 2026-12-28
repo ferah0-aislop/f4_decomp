@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESFile.h"
 
 // @f4 0x14028e030
 namespace f4m_14028e030 {
@@ -410,12 +411,6 @@ enum ChunkID
     CHUNK_RDMO = 0x4F4D4452,
 };
 
-class TESFile
-{
-public:
-    ChunkID FUN_1401316e0();                                      // type of the current chunk
-    bool FUN_1401317f0(void* buffer, uint32_t size);              // reads the current chunk
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;                 // form type being loaded on this thread
 
@@ -560,10 +555,10 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* region)
         return false;
     }
     m_region = region;
-    switch (file->FUN_1401316e0()) {
+    switch (file->GetTESChunk()) {
     case CHUNK_RDAT: {
         RegionDataHeader header = {};
-        file->FUN_1401317f0(&header, sizeof(header));
+        file->GetChunkData(&header, sizeof(header));
         DAT_1458e2868 = CreateData(header.m_type);
         if (DAT_1458e2868) {
             DAT_1458e2868->LoadHeader(&header);

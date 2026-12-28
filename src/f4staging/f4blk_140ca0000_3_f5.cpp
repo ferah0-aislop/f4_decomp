@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140ca3c30
 namespace f4m_140ca3c30 {
@@ -23,7 +24,6 @@ public:
   BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& rhs) { iBits = rhs.iBits; return *this; }
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 

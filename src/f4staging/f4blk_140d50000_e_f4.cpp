@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d5e030
 namespace f4m_140d5e030 {
@@ -357,12 +358,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <class T> class BSUntypedPointerHandle_ {};
 template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
-template <class T, class H>
-class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& a_other) : handle(a_other.handle) {}
-    H handle;
-};
 
 class TESObjectREFR {
 public:
@@ -505,12 +500,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <class T> class BSUntypedPointerHandle_ {};
 template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
-template <class T, class H>
-class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& a_other) : handle(a_other.handle) {}
-    H handle;
-};
 
 class TESObjectREFR {
 public:
@@ -552,7 +541,7 @@ void TaskQueueInterface::FUN_140d5ebd0(TESObjectREFR* a_ref, void* a_arg)
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x6d;
-    task.handle = a_ref->GetHandle().handle.handle;
+    task.handle = a_ref->GetHandle().handle;
     task.arg2 = a_arg;
     if (DAT_1437905d8) {
         const uint32_t owner = DAT_145ac64e8;

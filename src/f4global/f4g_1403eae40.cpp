@@ -1,5 +1,6 @@
 #include <memory>
 #include <intrin.h>
+#include "NiNode.h"
 
 class MemoryManager;
 extern MemoryManager DAT_1438cc980;
@@ -8,17 +9,6 @@ extern void FUN_141b0f450(MemoryManager*, int*);
 extern void FUN_141b0f2e0(MemoryManager*, void*, bool);
 extern void FUN_1403e7410(void*);
 
-class NiNode {
-public:
-    virtual ~NiNode();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
-    }
-};
 
 namespace {
 class QueuedNodeAttaches {

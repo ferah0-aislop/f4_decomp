@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1409b4000
 namespace f4m_1409b4000 {
@@ -187,14 +188,6 @@ public:
     uint32_t id;
 };
 
-template <class T, class Base>
-class BSPointerHandle : public Base
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) { this->id = o.id; }
-    BSPointerHandle& operator=(const BSPointerHandle& o) { this->id = o.id; return *this; }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;    // invalid handle

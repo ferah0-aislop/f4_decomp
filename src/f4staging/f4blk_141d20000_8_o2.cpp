@@ -11,6 +11,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiTArray.h"
 
 // @f4 0x141d28110
 namespace f4m_141d28110 {
@@ -62,7 +64,6 @@ class NiCullingProcess;
 class NiGeometry;
 class NiLight;
 class NiNode;
-class NiObject;
 class NiObjectGroup;
 class NiParticleSystem;
 class NiParticles;
@@ -79,58 +80,10 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-class NiObject : public NiRefObject {
-public:
-  virtual NiRTTI const *GetRTTI() const;
-  virtual NiNode *IsNode();
-  virtual NiNode const *IsNode() const;
-  virtual NiSwitchNode *IsSwitchNode();
-  virtual BSFadeNode *IsFadeNode();
-  virtual BSMultiBoundNode *IsMultiBoundNode();
-  virtual BSGeometry *IsGeometry();
-  virtual NiTriStrips *IsTriStrips();
-  virtual BSTriShape *IsTriShape();
-  virtual BSDynamicTriShape *IsDynamicTriShape();
-  virtual BSSegmentedTriShape *IsSegmentedTriShape();
-  virtual BSSubIndexTriShape *IsSubIndexTriShape();
-  virtual NiGeometry *IsNiGeometry();
-  virtual NiTriBasedGeom *IsNiTriBasedGeom();
-  virtual NiTriShape *IsNiTriShape();
-  virtual NiParticles *IsParticlesGeom();
-  virtual NiParticleSystem *IsParticleSystem();
-  virtual BSLines *IsLinesGeom();
-  virtual NiLight *IsLight();
-  virtual bhkNiCollisionObject *IsBhkNiCollisionObject();
-  virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject();
-  virtual bhkRigidBody *IsBhkRigidBody() const;
-  virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint();
-  virtual bhkNPCollisionObject *IsbhkNPCollisionObject();
-  virtual NiObject *CreateClone(NiCloningProcess &);
-  virtual void LoadBinary(NiStream &);
-  virtual void LinkObject(NiStream &);
-  virtual bool RegisterStreamables(NiStream &stream);
-  virtual void SaveBinary(NiStream &);
-  virtual bool IsEqual(NiObject *pObject);
-  virtual void ProcessClone(NiCloningProcess &kCloning);
-  virtual unsigned int GetBlockAllocationSize() const;
-  virtual void PostLinkObject(NiStream &);
-  virtual NiRTTI const *GetStreamableRTTI() const;
-  virtual void SetGroup(NiObjectGroup *);
-  virtual NiObjectGroup *GetGroup() const;
-  virtual NiControllerManager *IsNiControllerManager();
-  virtual const NiControllerManager *IsNiControllerManager() const;
-};
 class NiCollisionObject : public NiObject {
 public:
   NiAVObject *m_pkSceneObject;
   virtual void SetSceneGraphObject(NiAVObject *);
-};
-class NiObjectNET : public NiObject {
-public:
-  BSFixedString m_kName;
-  void *m_spControllers, *pExtra;
-  NiExtraData *GetExtraData(const BSFixedString &) const;
-  bool RemoveExtraData(const BSFixedString &);
 };
 class NiAVObject : public NiObjectNET {
 public:
@@ -446,19 +399,6 @@ private:
 };
 
 template <class T> class NiTNewInterface;
-template <class T, class Allocator> class NiTArray {
-public:
-    virtual ~NiTArray();
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int index) const { return m_pBase[index]; }
-
-private:
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-};
 
 template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>> {};
 

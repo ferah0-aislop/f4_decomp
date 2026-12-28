@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "FORM.h"
 
 // @f4 0x14012d740
 namespace f4m_14012d740 {
@@ -75,16 +76,6 @@ struct FileMapEntry
 };
 void FUN_140135da0(FileMapEntry* entry, TESFile** value);
 
-struct FORM
-{
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t vcVersion;
-};
 
 struct FILE_HEADER
 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <intrin.h>
+#include "NiNode.h"
 
 // @f4 0x1401b2410
 namespace f4m_1401b2410 {
@@ -31,9 +32,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 
-class NiNode : public NiObject
-{
-};
 
 class NiExtraData : public NiObject
 {

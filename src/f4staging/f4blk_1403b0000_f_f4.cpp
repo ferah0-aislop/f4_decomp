@@ -12,6 +12,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x1403bf7f0
 namespace f4m_1403bf7f0 {
@@ -180,8 +181,6 @@ Ref_1403bfbc0* FUN_1403bfbc0(Owner_1403bfbc0* self)
 // @f4 0x1403bfc70
 namespace f4m_1403bfc70 {
 
-// src: PC_PDB_2019. The intermediate bases are omitted from this view.
-class NiNode : public NiRefObject {};
 
 // src: PC_PDB_2019. Intrusive pointer to a reference-counted scene object.
 template <class T>

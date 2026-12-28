@@ -471,9 +471,6 @@ void DropRefIfNecessary(TESObjectREFR& aObjOrContainer, unsigned short aUniqueID
 namespace f4m_1413fef90 {
 #define VSLOT(n) virtual void VirtualSlot##n();
 
-class NiAVObject : public NiRefObject
-{
-};
 
 namespace BSStringPool
 {

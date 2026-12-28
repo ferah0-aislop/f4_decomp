@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140c0d000
 namespace f4m_140c0d000 {
@@ -626,11 +627,6 @@ struct PipboyObjectBody : PipboyObject {
   MemberMap members;
 };
 
-class BGSInventoryItem {
-public:
-  class Stack;
-  TESBoundObject *object;
-};
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:
   unsigned bits;
@@ -794,10 +790,10 @@ void PipboyInventoryData::CreateItemInData(
   StackEntry *pnewStackEntry =
       storage
           ? new (storage)
-                StackEntry(DAT_145aa4388->GetHandle(), apInventoryItem->object)
+                StackEntry(DAT_145aa4388->GetHandle(), apInventoryItem->pObject)
           : 0;
   pnewStackEntry->object = value;
-  int formID = apInventoryItem->object->iFormID;
+  int formID = apInventoryItem->pObject->iFormID;
   {
     ItemEntry *pnewItemEntry;
     bool existing;
@@ -805,7 +801,7 @@ void PipboyInventoryData::CreateItemInData(
       StackEntry *listValue = pnewStackEntry;
       if (ItemEntries.Find(formID)) {
         ItemEntry *pexistingItemEntry;
-        ItemSlot *slot = ItemEntries.Find(apInventoryItem->object->iFormID);
+        ItemSlot *slot = ItemEntries.Find(apInventoryItem->pObject->iFormID);
         if (slot)
           pexistingItemEntry = slot->value;
         FUN_140c19760(pexistingItemEntry, listValue);
@@ -817,7 +813,7 @@ void PipboyInventoryData::CreateItemInData(
       }
     }
     if (!existing) {
-      int key = apInventoryItem->object->iFormID;
+      int key = apInventoryItem->pObject->iFormID;
       ItemEntries.SetAt(key, pnewItemEntry);
     }
   }
@@ -832,13 +828,13 @@ void PipboyInventoryData::CreateItemInData(
       new (Allocate(sizeof(PipboyPrimitiveValue<unsigned>)))
           PipboyPrimitiveValue<unsigned>(array, id);
   FUN_140c04780(array, primitive, index);
-  if (apInventoryItem->object->iFormID == DAT_1459dcbb0->iFormID) {
+  if (apInventoryItem->pObject->iFormID == DAT_1459dcbb0->iFormID) {
     PipboyPrimitiveValue<unsigned> *selected =
         FUN_140b8acf0(rInventoryObject, DAT_145a694a8);
     selected->Set(FUN_140c47b10(value));
     FUN_140b99330(rInventoryObject, DAT_145a694b8)->Set(true);
   }
-  if (apInventoryItem->object->iFormID == DAT_1459dcc20->iFormID) {
+  if (apInventoryItem->pObject->iFormID == DAT_1459dcc20->iFormID) {
     PipboyPrimitiveValue<unsigned> *selected =
         FUN_140b8acf0(rInventoryObject, DAT_145a694b0);
     selected->Set(FUN_140c47b10(value));

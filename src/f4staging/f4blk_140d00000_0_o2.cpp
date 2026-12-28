@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140d00110
 namespace f4m_140d00110 {
@@ -113,20 +114,13 @@ public:
 };
 extern BGSSaveLoadManager* DAT_145a735c8;
 
-class BGSSaveGameBuffer {
-public:
-    virtual ~BGSSaveGameBuffer() throw();
-    char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiBufferPosition;
-};
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
     BGSSaveFormBuffer() throw();
     void SetHeader(unsigned int aiFormID, BGSChangeFlags aiChangeFlags, ENUM_FORM_ID aeFormType, unsigned char acVersion) throw();
     unsigned int GetOverhead() throw();
-    unsigned int GetBufferSize() const { return uiBufferPosition; }
+    unsigned int GetBufferSize() const { return iBufferPosition; }
     unsigned int uiFormID;
     BGSChangeFlags ChangeFlags;
     unsigned char cVersion;
@@ -158,7 +152,7 @@ void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* apForm, const BGSFormChanges&
     DAT_145a73360->InitForms(false);
     BGSSaveFormBuffer saveFormBuffer;
     BGSChangeFlags changeFlags = arChanges.ChangeFlags;
-    saveFormBuffer.uiBufferPosition = 0;
+    saveFormBuffer.iBufferPosition = 0;
     saveFormBuffer.SetHeader(apForm->GetFormID(), changeFlags, apForm->GetFormType(), DAT_145a735c8->GetMinorVersion());
     saveFormBuffer.pForm = apForm;
     BGSSaveLoadInitialData::SaveInitialData(&saveFormBuffer, apForm, changeFlags);

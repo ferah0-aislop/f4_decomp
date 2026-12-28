@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d43060
 namespace f4m_140d43060 {
@@ -11,8 +12,6 @@ template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
     unsigned handle;
 };
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template <class K, class V>

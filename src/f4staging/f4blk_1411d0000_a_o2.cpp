@@ -224,10 +224,6 @@ class BSUntypedPointerHandle
     uint32_t value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 class AITimer
 {

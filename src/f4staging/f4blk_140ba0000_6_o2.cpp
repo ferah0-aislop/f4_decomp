@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140ba6040
 namespace f4m_140ba6040 {
@@ -48,10 +49,6 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-struct BGSInventoryItem {
-    TESBoundObject* object;
-    void* stackData;
-};
 
 template <class T>
 class BSTArray {
@@ -89,7 +86,7 @@ void BGSInventoryList::ForEach(const LambdaFunctor& functor)
 {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoLock(RWLock);
     for (auto it = DataA.begin(), end = DataA.end(); it != end; ++it) {
-        if (it->object == **functor.target) {
+        if (it->pObject == **functor.target) {
             *functor.result = it;
         }
         if (*functor.result) break;

@@ -13,6 +13,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESBoundObject.h"
+#include "TESTexture.h"
 
 // @f4 0x140ec4a10
 namespace f4m_140ec4a10 {
@@ -183,13 +184,6 @@ public:
     uint8_t unknown0A8[0x40];
 };
 
-// src: PDB 1.10.155 (member, the size, 0x10)
-class TESTexture
-{
-public:
-    uint8_t unknown000[0x8];
-    BSFixedString TextureName;   // 08
-};
 
 // src: PDB 1.10.155 (the size, 0xa8)
 struct EffectShaderData

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140087090
 namespace f4m_140087090 {
@@ -495,13 +496,6 @@ public:
     unsigned int uiHandle;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

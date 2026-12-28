@@ -9,6 +9,9 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1402b2270
 namespace f4m_1402b2270 {
@@ -202,15 +205,6 @@ public:
     void FUN_141d6d8f0();
 };
 
-// src: RTTI and modding community
-// src: modding community
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtra;
-};
 
 // src: modding community
 class NiMatrix3
@@ -239,21 +233,6 @@ public:
 };
 
 
-// src: modding community
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiTransform m_kPreviousWorld;
-    NiBound m_kWorldBound;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uiFlags;
-    TESObjectREFR* m_pUserData;
-    float m_fFadeAmount;
-    uint32_t m_uiLastUpdatedFrameCounter;
-};
 
 // src: RTTI and modding community
 template <class T>
@@ -789,14 +768,6 @@ public:
     unsigned int m_handle;
 };
 
-template <class T, class H>
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) : m_handle(o.m_handle) {}
-    H m_handle;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
@@ -826,7 +797,7 @@ int Lambda::operator()(DetachObj& aDetachObj) const
     }
     {
         RefHandle handle;
-        handle.m_handle.m_handle = *m_pHandle;
+        handle.m_handle = *m_pHandle;
         FUN_140d58c80(DAT_145ac64f0, &handle, aDetachObj.m_pSceneGraph, aDetachObj.m_bFlag);
     }
     return 1;

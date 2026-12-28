@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BGSKeywordForm.h"
 
 // @f4 0x1403fd140
 namespace f4m_1403fd140 {
@@ -28,13 +29,6 @@ enum ENUM_FORM_ID {
 
 template <class T> class BSScrapArray;
 
-// A component's keyword list: the count is all this function reads.
-struct BGSKeywordForm {
-    void* vtbl;           // +0x00
-    void* pad08;          // +0x08
-    BGSKeyword** pKeywords; // +0x10
-    uint32_t uiNumKeywords; // +0x18
-};
 
 class BaseFormComponent {
 public:

@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "TESDescription.h"
 
 // @f4 0x1402121a0
 namespace f4m_1402121a0 {
@@ -275,13 +276,6 @@ public:
     void* pPutdownSound;
 };
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    unsigned int uiDescriptionID;
-};
 
 struct BGSConstructibleObjectData
 {

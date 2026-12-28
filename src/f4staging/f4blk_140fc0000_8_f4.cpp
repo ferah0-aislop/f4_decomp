@@ -10,6 +10,8 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "NiNode.h"
 
 // @f4 0x140fc8800
 namespace f4m_140fc8800 {
@@ -169,13 +171,11 @@ public:
 };
 
 class bhkNPCollisionObject : public NiRefObject {};
-class NiNode : public NiRefObject {};
 class BGSMaterialType;
 class BGSLoadFormBuffer;
 
 
 template <int A, int B> class BSUntypedPointerHandle { public: uint32_t iHandle; };
-template <class T, class U> class BSPointerHandle { public: U hHandle; };
 class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface
 {
@@ -279,7 +279,6 @@ class HandleManager;
 
 
 class NiAVObject : public NiRefObject {};
-class NiNode : public NiAVObject {};
 class TESFile;
 struct TESFileContainer { TESFile** files; };
 

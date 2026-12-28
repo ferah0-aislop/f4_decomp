@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <cmath>
+#include "NiAVObject.h"
 
 // @f4 0x1402af2d0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -12,13 +13,6 @@ namespace f4m_1402af2d0 {
 
 extern float DAT_1437283d0;
 
-class NiAVObject {
-public:
-    char pad00[0xa0];
-    NiPoint3 m_kWorldTranslate;
-    char padac[4];
-    NiPoint3 m_kWorldBoundCenter;
-};
 
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM {
@@ -82,9 +76,9 @@ void BGSDismembermentManager::AddDismembermentVelocityToLimb(Actor const& arActo
 
     BGSBodyPartDefs::LIMB_ENUM limb = BGSBodyPartDefs::LIMB_NONE;
     NiAVObject* head = ActorUtils::GetBodyPart3D(arActor, limb, false, false);
-    const NiPoint3& origin = head ? head->m_kWorldTranslate : root->m_kWorldBoundCenter;
+    const NiPoint3& origin = head ? head->m_kWorld.m_Translate : root->m_kWorldBound.m_kCenter;
 
-    NiPoint3 velocity = arLimb3d.m_kWorldTranslate - origin;
+    NiPoint3 velocity = arLimb3d.m_kWorld.m_Translate - origin;
     float len = sqrtf(velocity.y * velocity.y + velocity.x * velocity.x + velocity.z * velocity.z);
     if (len > 1e-6f) {
         float inv = 1.0f / len;

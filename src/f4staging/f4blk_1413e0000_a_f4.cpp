@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "TESFaction.h"
 
 // @f4 0x1413ea350
 namespace f4m_1413ea350 {
@@ -215,9 +216,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESFaction, a TESForm)
-class TESFaction : public TESForm
-{
-};
+
 
 namespace GameScript
 {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1404cddf0
 namespace f4m_1404cddf0 {
@@ -52,36 +53,6 @@ public:
     float m_fRadius;            // 0c
 };
 
-// src: RTTI (NiAVObject; only the world bound at b0 is used here)
-// src: modding-community layout (the world bound at b0, after the local and world transforms)
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
-    uint64_t unk18;                         // 18
-    uint64_t unk20;                         // 20
-    uint64_t unk28;                         // 28
-    uint64_t unk30;                         // 30
-    uint64_t unk38;                         // 38
-    uint64_t unk40;                         // 40
-    uint64_t unk48;                         // 48
-    uint64_t unk50;                         // 50
-    uint64_t unk58;                         // 58
-    uint64_t unk60;                         // 60
-    uint64_t unk68;                         // 68
-    uint64_t unk70;                         // 70
-    uint64_t unk78;                         // 78
-    uint64_t unk80;                         // 80
-    uint64_t unk88;                         // 88
-    uint64_t unk90;                         // 90
-    uint64_t unk98;                         // 98
-    uint64_t unka0;                         // a0
-    uint64_t unka8;                         // a8
-    NiBound kWorldBound;                    // b0
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (slots 01 to 112 of the primary virtual table other than Get3D are not used here;
@@ -370,7 +341,7 @@ bool Script::GetVATSTargetHeightConditionFunction(ConditionCheckParams& arData, 
                 fHeight = pActor->CalculateLOSLocation(eLocation).z;
             } else if (p3D) {
                 // Otherwise the centre of the bound of its 3D, or its position when it has no 3D.
-                fHeight = p3D->kWorldBound.m_kCenter.z;
+                fHeight = p3D->m_kWorldBound.m_kCenter.z;
             } else {
                 fHeight = sptarget->location.z;
             }

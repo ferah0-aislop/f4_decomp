@@ -4,6 +4,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <float.h>
+#include "NiObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x14128d6b0
 namespace f4m_14128d6b0 {
@@ -35,59 +37,7 @@ class bhkNPCollisionObject;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
 
-class NiObject : public NiRefObject
-{
-public:
-    NiObject *Clone();
-    virtual NiRTTI const * GetRTTI() const;
-    virtual NiNode const * IsNode() const;
-    virtual NiNode * IsNode();
-    virtual NiSwitchNode * IsSwitchNode();
-    virtual BSFadeNode * IsFadeNode();
-    virtual BSMultiBoundNode * IsMultiBoundNode();
-    virtual BSGeometry * IsGeometry();
-    virtual NiTriStrips * IsTriStrips();
-    virtual BSTriShape * IsTriShape();
-    virtual BSDynamicTriShape * IsDynamicTriShape();
-    virtual BSSegmentedTriShape * IsSegmentedTriShape();
-    virtual BSSubIndexTriShape * IsSubIndexTriShape();
-    virtual NiGeometry * IsNiGeometry();
-    virtual NiTriBasedGeom * IsNiTriBasedGeom();
-    virtual NiTriShape * IsNiTriShape();
-    virtual NiParticles * IsParticlesGeom();
-    virtual NiParticleSystem * IsParticleSystem();
-    virtual BSLines * IsLinesGeom();
-    virtual NiLight * IsLight();
-    virtual bhkNiCollisionObject * IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject * IsBhkBlendCollisionObject();
-    virtual bhkRigidBody * IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint * IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject * IsbhkNPCollisionObject();
-    virtual NiObject * CreateClone(NiCloningProcess & __formal);
-    virtual void LinkObject(NiStream & __formal);
-    virtual void unresolved_vfunc_28();
-    virtual bool RegisterStreamables(NiStream & stream);
-    virtual void SaveBinary(NiStream & __formal);
-    virtual bool IsEqual(NiObject * pObject);
-    virtual void ProcessClone(NiCloningProcess & kCloning);
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual void PostLinkObject(NiStream & __formal);
-    virtual NiRTTI const * GetStreamableRTTI() const;
-    virtual void SetGroup(NiObjectGroup * __formal);
-    virtual NiObjectGroup * GetGroup() const;
-    virtual NiControllerManager * IsNiControllerManager();
-    virtual void unresolved_vfunc_39();
-};
 class NiUpdateData; class PerformOpFunc; class NiAlphaProperty;
-class NiAVObject : public NiObject {
-public:
-    virtual void UpdateControllers(NiUpdateData&);
-    virtual void PerformOp(PerformOpFunc&);
-    virtual void AttachProperty(NiAlphaProperty*);
-    virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
-    virtual void unresolved_vfunc_44();
-    virtual void SetAppCulled(bool);
-};
 template<class T> class NiPointer {
 public:
     T* m_pObject;

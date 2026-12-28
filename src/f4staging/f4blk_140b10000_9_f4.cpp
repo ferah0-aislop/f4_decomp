@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BGSInventoryList.h"
 
 // @f4 0x140b195d0
 namespace f4m_140b195d0 {
@@ -275,9 +276,6 @@ public:
     }
 };
 
-class BGSInventoryList {
-    uint64_t inventoryState[0x80 / sizeof(uint64_t)];
-};
 
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal> > RequiredItems;
 typedef BSScrapArray<BSTTuple<TESBoundObject*, unsigned int> > AvailableComponents;

@@ -1159,12 +1159,6 @@ void* FUN_14110cc50(void* apThis)
 
 // @f4 0x14110cc90
 namespace f4m_14110cc90 {
-class BGSObjectInstance
-{
-public:
-    void* pForm;
-    void* pInstanceData;
-};
 
 struct BSTScatterTableDefaultKVStorage
 {

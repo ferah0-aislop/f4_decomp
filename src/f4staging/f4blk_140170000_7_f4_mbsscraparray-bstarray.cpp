@@ -7,6 +7,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include <new>
+#include "FORM.h"
+#include "TESFile.h"
 
 // @f4 0x140177e50
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -20,34 +22,7 @@ void GenerateCRC(unsigned int &aiCRC, unsigned int auiData,
                  unsigned int aInitialValue);
 }
 
-struct FORM {
-  unsigned int form;
-  unsigned int length;
-  unsigned int flags; // a group header keeps its label here
-  unsigned int iFormID; // a group header keeps its group type here
-  unsigned int iVersionControl; // an optimized file keeps a child offset here
-  unsigned short sFormVersion;
-  unsigned short sVCVersion;
-};
 
-class TESFile {
-public:
-  char fileState[0x29c];
-  FORM m_currentform;
-  CHUNK_ID m_currentchunkID;
-  unsigned int m_actualChunkSize;
-  unsigned int m_filesize;
-  unsigned int m_fileoffset;
-  void TESRewind(bool getform);
-  void TESRewindChunk();
-  bool NextForm(bool abSkipIgnored);
-  bool NextGroup();
-  bool GetOptimizedFile() const;
-  CHUNK_ID GetTESChunk();
-  bool NextChunk();
-  bool GetChunkData(void *apData, unsigned int auiMaxSize);
-  bool SetOffset(unsigned int newoffset);
-};
 
 class TESDataHandler {
 public:
@@ -270,15 +245,15 @@ void BGSConstructFormsInFileMap::ConstructForms(
     if (apFile->m_currentform.form == DAT_1436d6810) {
       unsigned int ilabel = apFile->m_currentform.flags;
       if (ilabel != DAT_1436d6dc8 && ilabel != DAT_1436d6ed0) {
-        if (apFile->m_currentform.iFormID != 0) {
-          switch (apFile->m_currentform.iFormID) {
+        if (apFile->m_currentform.formID != 0) {
+          switch (apFile->m_currentform.formID) {
           case 1: {
             unsigned int iworldSpaceID = ilabel;
             FUN_1401549f0(iworldSpaceID, apFile);
             if (pWorldSpaces->GetAt(iworldSpaceID, pcellBlocks)) {
               if (boptimized && pcellBlocks->GetFormMapFlag(5))
                 offsetArray.Add(
-                    OffsetData(apFile->m_currentform.iVersionControl, 0));
+                    OffsetData(apFile->m_currentform.versionControl, 0));
               apFile->NextForm(true);
             } else
               apFile->NextGroup();
@@ -309,9 +284,9 @@ void BGSConstructFormsInFileMap::ConstructForms(
               bool bpersistent = pforms->Flags.bPersistent;
               bool btemporary = pforms->Flags.bTemporary;
               if (boptimized && icurrentWorldID == 0 && btemporary &&
-                  apFile->m_currentform.iVersionControl != 0) {
+                  apFile->m_currentform.versionControl != 0) {
                 offsetArray.Add(
-                    OffsetData(apFile->m_currentform.iVersionControl, pforms));
+                    OffsetData(apFile->m_currentform.versionControl, pforms));
                 btemporary = false;
               }
               if (bpersistent || btemporary)
@@ -363,11 +338,11 @@ void BGSConstructFormsInFileMap::ConstructForms(
         pforms = 0;
       }
     } else if (apFile->m_currentform.form == DAT_1436d6ed0) {
-      icurrentWorldID = apFile->m_currentform.iFormID;
+      icurrentWorldID = apFile->m_currentform.formID;
       apFile->NextForm(true);
     } else if (apFile->m_currentform.form == DAT_1436d6dc8) {
       if (pcells) {
-        icurrentCellID = apFile->m_currentform.iFormID;
+        icurrentCellID = apFile->m_currentform.formID;
         unsigned int icellKey = icurrentCellID;
         if (pcellBlocks && pcellBlocks->bExterior) {
           CellCoordData coorddata;
@@ -406,13 +381,13 @@ void BGSConstructFormsInFileMap::ConstructForms(
         pforms = pcellBlocks->pPersistentCellForms;
         if (pforms)
           pforms->Flags.bVisited = true;
-        icurrentCellID = apFile->m_currentform.iFormID;
+        icurrentCellID = apFile->m_currentform.formID;
         DAT_1458d3070 = 0;
         apFile->NextForm(true);
       }
     } else if (apFile->m_currentform.form == DAT_1436d7038) {
-      if (static_cast<int>(apFile->m_currentform.iFormID) == -2 ||
-          static_cast<int>(apFile->m_currentform.iFormID) == -1) {
+      if (static_cast<int>(apFile->m_currentform.formID) == -2 ||
+          static_cast<int>(apFile->m_currentform.formID) == -1) {
         if (offsetArray.size != 0)
           currentOffsetData = offsetArray[ioffsetIndex++];
         else
@@ -420,7 +395,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
       } else
         apFile->NextForm(true);
     } else {
-      unsigned int iformID = apFile->m_currentform.iFormID;
+      unsigned int iformID = apFile->m_currentform.formID;
       ConstructFormData formData;
       if (pforms->GetAt(iformID, formData)) {
         if (icurrentWorldID != 0 &&
@@ -449,7 +424,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
       apFile->SetOffset(currentOffsetData.iOffset);
       unsigned int ilength = apFile->m_currentform.length;
       unsigned int inewWorldID = 0;
-      if (apFile->m_currentform.iFormID == 1) {
+      if (apFile->m_currentform.formID == 1) {
         inewWorldID = apFile->m_currentform.flags;
         apFile->NextForm(true);
       }
@@ -466,7 +441,7 @@ void BGSConstructFormsInFileMap::ConstructForms(
             pWorldSpaces->Find(inewWorldID);
         if (pentry)
           pcellBlocks = pentry->value;
-        if (apFile->m_currentform.iFormID == 9)
+        if (apFile->m_currentform.formID == 9)
           apFile->NextGroup();
       } else {
         icurrentCellID = apFile->m_currentform.flags;

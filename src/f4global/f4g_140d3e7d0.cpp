@@ -13,6 +13,8 @@
 #include "IMovementState.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiTArray.h"
+#include "NiTObjectArray.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (TA, IA, ...) are ours; bytes no
@@ -489,25 +491,7 @@ class NiNode;
 template <class T>
 class NiTNewInterface;
 
-// src: PDB 1.10.155 (class, members, the size, 0x18)
-template <class T, class TAllocator>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
 
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
-
-// src: PDB 1.10.155 (class template and base; the size, 0x18)
-template <class T>
-class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
-{
-};
 
 // src: PDB 1.10.155 (class, base, the member at offset 0x120; the size, 0x140)
 class NiNode : public NiAVObject

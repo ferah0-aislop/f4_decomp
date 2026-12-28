@@ -24,6 +24,7 @@
 #include "TESFileContainer.h"
 #include "OBJ_REFR.h"
 #include "BSScript_IVirtualMachine.h"
+#include "FORM.h"
 
 // Thread-local flags and context (DAT_146a8c9c0 declared in Setting.h)
 extern __declspec(thread) bool DAT_146a8c6f8;     // TESDataHandler::bHotLoading
@@ -127,7 +128,6 @@ class TESRegionList;
 class TESTopic;
 class TESTopicInfo;
 class TESWorldSpace;
-struct FORM;
 struct FORM_GROUP;
 
 namespace BGSMod { namespace Template { class Items; } }
@@ -447,16 +447,6 @@ namespace BSCoreMessage
     void Command(const char* apMessage, uint64_t aParam0, uint64_t aParam1, uint64_t aParam2);
 }
 
-struct FORM
-{
-    unsigned int form;
-    unsigned int length;
-    unsigned int flags;
-    unsigned int iFormID;
-    unsigned int iVersionControl;
-    unsigned short sFormVersion;
-    unsigned short sVCVersion;
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -962,11 +952,11 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
         Main::OnGameSettingsLoaded();
     }
 
-    if (!abNoExistingForms || TESForm::IsDefaultForm(pFile->m_currentform.iFormID))
+    if (!abNoExistingForms || TESForm::IsDefaultForm(pFile->m_currentform.formID))
     {
         if (!pForm)
         {
-            pForm = TESForm::GetFormByNumericID(pFile->m_currentform.iFormID);
+            pForm = TESForm::GetFormByNumericID(pFile->m_currentform.formID);
         }
         if (pForm)
         {

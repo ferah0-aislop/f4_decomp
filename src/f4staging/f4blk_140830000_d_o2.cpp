@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x14083d060
 namespace f4m_14083d060 {
@@ -539,9 +540,6 @@ public:
     float m_fScale;
 };
 
-class NiNode : public NiRefObject
-{
-};
 
 class VATSCamera
 {

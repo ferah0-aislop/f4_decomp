@@ -6,6 +6,8 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x1407003d0
 namespace f4m_1407003d0 {
@@ -45,7 +47,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 
@@ -56,8 +57,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];
 
@@ -328,7 +327,6 @@ public:
   unsigned iBits;
   BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
 };
-template <class T, class Storage> class BSPointerHandle : public Storage {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
 template <class T> class NiPointer {
 public:

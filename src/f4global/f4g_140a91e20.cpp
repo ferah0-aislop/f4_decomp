@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BGSInventoryItem.h"
 
 class HandleManager;
 
@@ -51,12 +52,6 @@ private:
 };
 
 class TESBoundObject;
-class BGSInventoryItem
-{
-    class Stack;
-    TESBoundObject* pObject;
-    Stack* pStackData;
-};
 
 namespace BSContainer
 {

@@ -2,14 +2,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <new>
-class TESFile {
-public:
-  char fileState[0x2b8];
-  unsigned m_actualChunkSize;
-  CHUNK_ID GetTESChunk();
-  bool GetChunkData(void *, unsigned);
-  bool NextChunk();
-};
+#include "TESFile.h"
 extern void FUN_140154520(TESForm *, TESFile *);
 extern void FUN_140153d70(TESForm *, bool);
 extern void FUN_140154230(const TESForm *, TESFile *);

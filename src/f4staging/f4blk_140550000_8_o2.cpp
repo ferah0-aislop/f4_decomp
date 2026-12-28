@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "TESDescription.h"
 
 // @f4 0x140558030
 namespace f4m_140558030 {
@@ -484,14 +485,6 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void FUN_140169570(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 class TESFullName
 {
@@ -692,12 +685,6 @@ public:
     BGSEquipSlot* pEquipSlot;
 };
 
-class TESDescription : public BaseFormComponent {
-public:
-    uint32_t uiFileOffset;
-    uint32_t uiChunkOffset;
-    uint32_t uiDescriptionID;
-};
 
 class TESShout : public TESForm, public TESFullName, public BGSMenuDisplayObject, public BGSEquipType, public TESDescription {
 public:

@@ -7,6 +7,7 @@
 #include <atomic>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14124d000
 #pragma push_macro("g_vectorfConstants")
@@ -94,12 +95,6 @@ extern unsigned DAT_1438cce04;
 template <unsigned A, unsigned B> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  BSPointerHandle(unsigned v = DAT_1438cce04) { this->value = v; }
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
-  bool valid() const { return this->value != DAT_1438cce04; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> Handle;
 

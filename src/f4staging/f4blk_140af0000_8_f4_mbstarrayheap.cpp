@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x140af8790
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -61,21 +62,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHan
 
 
 // src: PDB 1.10.155 (the handle manager, with its nested Entry: IsValid, QAge, IsInUse, the entry bits and the pointer)
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int uiAge) const { return IsInUse() && QAge() == uiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 // The handle table of BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >, read through its placeholder.
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

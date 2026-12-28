@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14039ef40
 namespace f4m_14039ef40 {
@@ -102,10 +103,6 @@ private:
 
 class TESFileArray;
 
-class TESWorldSpace : public TESForm {
-public:
-    float GetDefaultLandHeight();
-};
 
 class TESObjectCELL : public TESForm {
 public:

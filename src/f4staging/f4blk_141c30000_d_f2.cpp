@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiObjectNET.h"
 
 // @f4 0x141c3d5e0
 namespace f4m_141c3d5e0 {
@@ -156,11 +157,6 @@ public:
     float m_fScale;
 };
 
-class NiObjectNET : public NiObject {
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    void* m_pExtraData;
-};
 
 class NiAVObject : public NiObjectNET {
 public:

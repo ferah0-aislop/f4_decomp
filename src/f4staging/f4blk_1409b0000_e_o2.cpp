@@ -5,6 +5,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1409be340
 namespace f4m_1409be340 {
@@ -53,13 +54,6 @@ public:
     float fRadius;     // name is a guess
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;
-    NiTimeController* pUnknown18;      // meaning unknown
-    NiExtraDataContainer* pUnknown20;  // meaning unknown
-};
 
 class NiAVObject : public NiObjectNET
 {

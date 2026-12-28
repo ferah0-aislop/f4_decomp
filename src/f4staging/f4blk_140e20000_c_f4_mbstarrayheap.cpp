@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140e2c220
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -77,15 +78,6 @@ private:
 
 class TESForm;
 
-// src: PDB 1.10.155 (members, the assignment; the size, 0x10)
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance& operator=(const BGSObjectInstance& arInstance);   // 0x1402f7c20
-
-    TESForm* pObject;
-    uint8_t unknown008[0x8];
-};
 
 
 // src: PDB 1.10.155 (the base chain, shortened to NiRefObject, which holds the reference count)

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <math.h>
+#include "BGSLocation.h"
 
 // @f4 0x1404d3030
 namespace f4m_1404d3030 {
@@ -398,13 +399,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: BGSLocation (only the fields used here)
-struct BGSLocation {
-    uint8_t pad00[0x108];
-    volatile int32_t m_loadedCount;    // 108 (changed with interlocked ops)
-    uint8_t pad10C[0x134 - 0x10c];
-    bool m_cleared;                     // 134
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -420,7 +414,7 @@ bool Cmd_IsLocationLoaded_Eval(ConditionCheckParams& params, BGSLocation* locati
 {
     result = 0;
     if (location) {
-        if (location->m_loadedCount > 0)
+        if (location->iLoadedCount > 0)
             result = 1.0f;
         if (DAT_146a8c830)
             DAT_1458e0ae0->FUN_141262e90("Location Loaded >> %.0f", result);
@@ -434,12 +428,6 @@ namespace f4m_1404d36c0 {
 // stand-in: what a condition function is evaluated on
 struct ConditionCheckParams;
 
-// stand-in: BGSLocation
-class BGSLocation {
-public:
-    uint8_t pad00[0x108];
-    volatile int32_t m_loadedCount;     // 108
-};
 
 class BGSBaseAlias;
 
@@ -467,7 +455,7 @@ bool Cmd_IsLocationAliasLoaded_Eval(ConditionCheckParams& params, void* param1, 
     if (DAT_146a8c850) {
         BGSLocation* location = DAT_146a8c850->FUN_1405dd0a0((BGSBaseAlias*)param1);
         if (location) {
-            if (location->m_loadedCount > 0)
+            if (location->iLoadedCount > 0)
                 result = 1.0f;
             if (DAT_146a8c830)
                 DAT_1458e0ae0->FUN_141262e90("Location Loaded >> %.0f", result);
@@ -486,13 +474,6 @@ struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
 };
 
-// stand-in: BGSLocation (only the fields used here)
-struct BGSLocation {
-    uint8_t pad00[0x108];
-    int32_t m_loadedCount;              // 108
-    uint8_t pad10C[0x134 - 0x10c];
-    bool m_cleared;                     // 134
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -508,7 +489,7 @@ bool Cmd_GetLocationCleared_Eval(ConditionCheckParams& params, BGSLocation* loca
 {
     result = 0;
     if (location) {
-        if (location->m_cleared)
+        if (location->bCleared)
             result = 1.0f;
         if (DAT_146a8c830)
             DAT_1458e0ae0->FUN_141262e90("Location Cleared >> %.0f", result);
@@ -522,12 +503,6 @@ namespace f4m_1404d37c0 {
 // stand-in: what a condition function is evaluated on
 struct ConditionCheckParams;
 
-// stand-in: BGSLocation
-class BGSLocation {
-public:
-    uint8_t pad00[0x134];
-    bool m_cleared;                     // 134
-};
 
 class BGSBaseAlias;
 
@@ -555,7 +530,7 @@ bool Cmd_GetLocationAliasCleared_Eval(ConditionCheckParams& params, void* param1
     if (DAT_146a8c850) {
         BGSLocation* location = DAT_146a8c850->FUN_1405dd0a0((BGSBaseAlias*)param1);
         if (location) {
-            if (location->m_cleared)
+            if (location->bCleared)
                 result = 1.0f;
             if (DAT_146a8c830)
                 DAT_1458e0ae0->FUN_141262e90("Location Cleared >> %.0f", result);

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140642200
 namespace f4m_140642200 {
@@ -813,10 +814,6 @@ public:
     unsigned int m_handleEntryIndex;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-};
 
 class HandleManager;
 

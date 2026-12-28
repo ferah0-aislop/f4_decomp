@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x142832030
 namespace f4m_142832030 {
@@ -172,12 +173,6 @@ class BSShader;
 class BSLight;
 class BSShaderProperty;
 
-class NiObjectNET : public NiObject {
-public:
-    void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-};
 
 class NiAVObject : public NiObjectNET {
 public:

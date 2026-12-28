@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "TESDescription.h"
 
 // @f4 0x140c334d0
 namespace f4m_140c334d0 {
@@ -215,12 +216,6 @@ void PipboyPerksData::Populate(bool)
 
 // @f4 0x140c33930
 namespace f4m_140c33930 {
-class TESDescription {
-  public:
-    void* component;
-    unsigned uiFileOffset, uiChunkOffset;
-    void* DescriptionText;
-};
 class PipboyObject;
 class PipboyArray;
 class BGSPerk : public TESForm {

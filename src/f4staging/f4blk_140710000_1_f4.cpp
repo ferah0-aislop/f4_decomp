@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140711700
 namespace f4m_140711700 {
@@ -89,8 +90,6 @@ public:
   BSUntypedPointerHandle() : iBits(0) {}
   BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
 };
-template <class T, class Storage = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Storage {};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;

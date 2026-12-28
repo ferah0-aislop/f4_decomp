@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1411b5020
 namespace f4m_1411b5020 {
@@ -33,15 +34,6 @@ public:
 
 class Actor;
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void FUN_141b0f450(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager DAT_1438cc980;                               // the memory manager singleton
@@ -615,15 +607,6 @@ public:
 
 class Actor;
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void FUN_141b0f450(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager DAT_1438cc980;                               // the memory manager singleton
@@ -921,15 +904,6 @@ public:
 
 class Actor;
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void FUN_141b0f450(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager DAT_1438cc980;                               // the memory manager singleton
@@ -1499,15 +1473,6 @@ public:
 
 class Actor;
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void FUN_141b0f450(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager DAT_1438cc980;                               // the memory manager singleton
@@ -1792,15 +1757,6 @@ public:
 
 class Actor;
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void FUN_141b0f450(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager DAT_1438cc980;                               // the memory manager singleton
@@ -2470,11 +2426,6 @@ public:
     bool bDisablePathEndIdle;
 };
 
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer::LoadDataEndian)
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 class BGSSaveGameBuffer;
 class Actor;
 class BSPathingSolution;

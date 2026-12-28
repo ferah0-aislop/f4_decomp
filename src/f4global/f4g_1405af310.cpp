@@ -7,10 +7,10 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "TESFile.h"
 
 // src: PC_PDB_2019 0x1405af310, Shared/TESForms/Character/TESNPC.cpp (names, layouts, local names).
 
-class TESFile;
 class TESNPC;
 class TESPackage;
 class TESFaction;
@@ -420,24 +420,6 @@ public:
 static_assert(sizeof(TESNPC) == 0x308, "TESNPC layout");
 static_assert(sizeof(FloatMap) == 0x30, "map layout");
 
-class TESFile
-{
-public:
-    ENUM_FORM_ID GetTESForm();
-    CHUNK_ID GetTESChunk();
-    bool NextChunk();
-    unsigned char GetCompileIndex();
-    bool GetChunkData(void* destination, unsigned size);
-
-    unsigned char state[0x70];
-    char fileName[260];                   // 0x070
-    unsigned char gap174[0x13c];
-    unsigned short version;               // 0x2b0
-    unsigned char gap2b2[6];
-    unsigned chunkSize;                   // 0x2b8
-    unsigned fileSize;                    // 0x2bc
-    unsigned recordOffset;                // 0x2c0
-};
 
 // The player, as far as this function knows it.
 class PlayerReference
@@ -554,9 +536,9 @@ public:
 extern "C" void FUN_1405a44b0(FACTION_RANK&, const ChunkStream&);
 __forceinline bool GetChunkDataStructStream(TESFile* apFile, FACTION_RANK& destination)
 {
-    ChunkStream stream(apFile->chunkSize);
+    ChunkStream stream(apFile->m_actualChunkSize);
     stream.pRead = stream.pData;
-    stream.usVersion = apFile->version;
+    stream.usVersion = apFile->m_currentform.sFormVersion;
     if (!apFile->GetChunkData(stream.pData, stream.uiSize))
         return false;
     FUN_1405a44b0(destination, stream);
@@ -566,7 +548,7 @@ __forceinline bool GetChunkDataStructStream(TESFile* apFile, FACTION_RANK& desti
 __forceinline bool TESNPC::UsesOwnTints(TESFile* apFile) const
 {
     return actorBaseData.actorData.HasOwnFace() || !DAT_143733ce0
-        || (apFile->GetCompileIndex() && !FUN_14292bbe0(apFile->fileName));
+        || (apFile->GetCompileIndex() && !FUN_14292bbe0(apFile->m_Filename));
 }
 
 class HeadPartScrap : public BSScrapArrayAllocator, public BSTArrayBase
@@ -618,7 +600,7 @@ bool TESNPC::Load(TESFile* apFile)
     if (static_cast<unsigned char>(apFile->GetTESForm()) != 45)
         return false;
 
-    iFileOffset = apFile->recordOffset;
+    iFileOffset = apFile->m_fileoffset;
     FUN_140154520(this, apFile);
     FUN_140153d70(this, false);
 
@@ -697,9 +679,9 @@ bool TESNPC::Load(TESFile* apFile)
         case 'DIDE':
         {
             MemoryContextScope context(98);
-            MemoryManager::AutoScrapBuffer buffer(apFile->chunkSize, 8);
+            MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
             char* name = static_cast<char*>(buffer.pPtr);
-            apFile->GetChunkData(name, apFile->chunkSize);
+            apFile->GetChunkData(name, apFile->m_actualChunkSize);
             SetFormEditorID(name);
             break;
         }
@@ -826,7 +808,7 @@ bool TESNPC::Load(TESFile* apFile)
             break;
         }
         case 'MAND':
-            if (apFile->version < 0x47) {
+            if (apFile->m_currentform.sFormVersion < 0x47) {
                 OldNPCData olddata;
                 apFile->GetChunkData(&olddata, sizeof(olddata));
                 data.sAutoCalcHealth = olddata.sHealth;
@@ -890,7 +872,7 @@ bool TESNPC::Load(TESFile* apFile)
             break;
         }
         case 'MANF':
-            if (apFile->chunkSize >= 2) {
+            if (apFile->m_actualChunkSize >= 2) {
                 unsigned short itempint;
                 apFile->GetChunkData(&itempint, sizeof(itempint));
             }
@@ -982,7 +964,7 @@ bool TESNPC::Load(TESFile* apFile)
             properties.FUN_140054e20(apFile);
             break;
         case 'SBCA':
-            if (apFile->version < 0x47) {
+            if (apFile->m_currentform.sFormVersion < 0x47) {
                 OldActorBaseData oldData;
                 apFile->GetChunkData(&oldData, sizeof(oldData));
                 actorBaseData.actorData.iActorBaseFlags = oldData.iActorBaseFlags;
@@ -1028,7 +1010,7 @@ bool TESNPC::Load(TESFile* apFile)
         case 'TDIA':
         {
             AIDATA kAIData;
-            if (apFile->version < 0x1d) {
+            if (apFile->m_currentform.sFormVersion < 0x1d) {
                 OldAIData olddata;
                 apFile->GetChunkData(&olddata, sizeof(olddata));
                 kAIData.cAggression = olddata.cAggression;
@@ -1042,9 +1024,9 @@ bool TESNPC::Load(TESFile* apFile)
             } else {
                 apFile->GetChunkData(&kAIData, sizeof(kAIData));
             }
-            if (apFile->version < 4 && kAIData.cAggression > 1)
+            if (apFile->m_currentform.sFormVersion < 4 && kAIData.cAggression > 1)
                 ++kAIData.cAggression;
-            if (apFile->version < 6) {
+            if (apFile->m_currentform.sFormVersion < 6) {
                 switch (kAIData.cAggression) {
                 case 1:
                     kAIData.cAggression = 0;
@@ -1070,9 +1052,9 @@ bool TESNPC::Load(TESFile* apFile)
                     break;
                 }
             }
-            if (apFile->version < 7)
+            if (apFile->m_currentform.sFormVersion < 7)
                 kAIData.cConfidence = 4 - kAIData.cConfidence;
-            if (apFile->version < 0x21) {
+            if (apFile->m_currentform.sFormVersion < 0x21) {
                 kAIData.uiAggroRadius.values[1] = kAIData.uiAggroRadius.values[0];
                 kAIData.uiAggroRadius.values[2] = kAIData.uiAggroRadius.values[0] >> 2;
                 kAIData.uiAggroRadius.values[0] = 0;

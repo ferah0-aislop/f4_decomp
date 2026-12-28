@@ -7,6 +7,8 @@
 #include "BSHandleRefObject.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSPointerHandle.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140f57660
 namespace f4m_140f57660 {
@@ -42,7 +44,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct HandleEntry {
   unsigned state;
@@ -154,7 +155,6 @@ bool PatrolActorPackageData::SetNextReferenceForPatrol(bool abRepeatable, bool a
 // @f4 0x140f57e80
 namespace f4m_140f57e80 {
 struct BGSInventoryList;
-struct BGSKeyword;
 struct BSStringPool__Entry;
 struct BSTArray_BSTEventSink_ActorValueEvents__ActorValueChangedEvent____BSTArrayHeapAllocator_;
 struct BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_;
@@ -176,16 +176,6 @@ static_assert(sizeof(TESFileContainer) == 8, "size of TESFileContainer");
 static_assert(offsetof(TESFileContainer, pArray) == 0, "pArray offset");
 static_assert(sizeof(BSFixedString) == 8, "size of BSFixedString");
 static_assert(offsetof(BSFixedString, pData) == 0, "pData offset");
-struct BGSKeyword {
-    uint8_t pad_0[8];
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t pad_1b[5];
-    BSFixedString cFormEditorID;
-};
 static_assert(sizeof(BGSKeyword) == 40, "size of BGSKeyword");
 static_assert(offsetof(BGSKeyword, SourceFiles) == 8, "SourceFiles offset");
 static_assert(offsetof(BGSKeyword, iFormFlags) == 16, "iFormFlags offset");

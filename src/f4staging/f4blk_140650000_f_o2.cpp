@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140650000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueInfo.h"
 
 
 // @f4 0x14065f010
@@ -17,11 +18,6 @@ void FUN_14065f010(void* a, void* b, float d, float e)
 // @f4 0x14065f030
 namespace f4m_14065f030 {
 class TESAmmo;
-class ActorValueInfo {
-public:
-  char definition[0x170];
-  int eAVType;
-};
 class ActorValue {
 public:
   char attributes[0x150];

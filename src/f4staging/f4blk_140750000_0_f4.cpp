@@ -3,14 +3,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140750ee0
 namespace f4m_140750ee0 {
-class TESWorldSpace {
-public:
-  char form[0x14];
-  unsigned formID;
-};
 class PathingCell {
 public:
   char state[0x14];
@@ -73,7 +69,7 @@ void NavMeshInfoMap::RemoveInfoFromCellKeyMap(BSNavmeshInfo *apNavMeshInfo) {
     TESWorldSpace *space = FUN_140776450(p);
     if (!space)
       return;
-    world = space->formID;
+    world = space->iFormID;
   }
   CellKey key = (CellKey(world) << 32) | cell;
   CellKeyMap &map = CKNavMeshInfoMap;

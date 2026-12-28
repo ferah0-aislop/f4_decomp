@@ -1,22 +1,16 @@
 // src/f4staging/f4blk_140890000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include <new>
 #include <float.h>
+#include "BGSObjectInstance.h"
 
 // @f4 0x140894160
 namespace f4m_140894160 {
 class TESForm;
 class TBO_InstanceData;
 
-// A form plus the instance data that modifies it.
-class BGSObjectInstance {
-public:
-    BGSObjectInstance(TESForm* object, TBO_InstanceData* instanceData);
-
-    TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
 class CombatBehaviorContextBase {
 };

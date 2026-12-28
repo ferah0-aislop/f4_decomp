@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411ee870
 namespace f4m_1411ee870 {
@@ -28,8 +29,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class THandle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public THandle {};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "MagicItem.h"
 
 // @f4 0x14070d000
 namespace f4m_14070d000 {
@@ -314,10 +315,6 @@ class BGSProcedureTravelExecState : public IProcedureTreeExecState
 {
 };
 
-// src: RTTI (MagicItem)
-class MagicItem : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (BSTEventSink<TESSpellCastEvent>)
 class TESSpellCastEventSink
@@ -686,10 +683,6 @@ class BGSProcedureTravelExecState : public IProcedureTreeExecState
 };
 
 
-// src: RTTI (MagicItem)
-class MagicItem : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (BSTEventSink<TESSpellCastEvent>)
 class TESSpellCastEventSink

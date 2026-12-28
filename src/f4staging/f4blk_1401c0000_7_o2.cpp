@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401c7050
 namespace f4m_1401c7050 {
@@ -292,9 +293,6 @@ class ScrapHeap;
 void FUN_141b10fc0(BSTArrayBase* array);
 
 
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 

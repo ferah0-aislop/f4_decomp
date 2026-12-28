@@ -18,6 +18,7 @@
 #include "AITimer.h"
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1411665f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -343,12 +344,6 @@ public:
 	static CombatController* GetCombatController() { return DAT_146a8c8f0->pBehaviorTree->pCombatController; }
 };
 
-class BGSObjectInstance
-{
-public:
-	TESForm* pObject;
-	TBO_InstanceData* pInstanceData;
-};
 
 
 static const float fCHARGE_ATTACK_MIN_DISTANCE = 192.0f;

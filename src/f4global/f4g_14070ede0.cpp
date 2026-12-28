@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
 
 class Actor;
 class TESPackage;
@@ -45,8 +46,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H {};
 
 template <class H>
 class BSPointerHandleManager {

@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "TESBoundObject.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140de5030
 namespace f4m_140de5030 {
@@ -709,12 +710,6 @@ struct BSTTuple_TESBoundObject_SecondData
 	} Second;
 };
 
-// BGSObjectInstance // src: PDB 1.10.155
-struct BGSObjectInstance
-{
-	void* pObject;
-	void* spInstanceData; // BSTSmartPointer<TBO_InstanceData>, just the raw pointer
-};
 
 // TBO_InstanceData (minimal) // src: PDB 1.10.155
 struct TBO_InstanceData

@@ -5,6 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "NiObject.h"
 
 // @f4 0x141baf060
 namespace f4m_141baf060 {
@@ -454,11 +455,6 @@ struct TPtrAllocation {
 // src: PDB 1.10.155
 struct NiAdditionalGeometryData;
 
-// src: PDB 1.10.155
-struct NiObject {
-    void **vtbl;
-    void *refData; // pad to 0x10
-};
 
 // src: PDB 1.10.155
 class NiGeometryData : public NiObject {

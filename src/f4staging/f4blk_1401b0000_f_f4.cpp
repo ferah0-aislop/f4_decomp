@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401b0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BGSOBJECTINSTANCE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
@@ -9,6 +10,7 @@
 #include "BGSEquipIndex.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1401bfa40
 namespace f4m_1401bfa40 {
@@ -663,16 +665,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-// src: PC_PDB_2019 (BGSObjectInstance: the object, then a counted pointer to its instance data)
-class BGSObjectInstance
-{
-public:
-    // src: PC_PDB_2019 0x1402f7c20
-    BGSObjectInstance& operator=(const BGSObjectInstance& arInstance);
-
-    TESForm* pObject;                       // 00
-    TBO_InstanceData* spInstanceData;       // 08
-};
 
 // src: PC_PDB_2019 (BGSObjectInstanceT<TESObjectWEAP>)
 template <class T>

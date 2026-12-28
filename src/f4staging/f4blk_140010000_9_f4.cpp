@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140019930
 namespace f4m_140019930 {
@@ -66,15 +67,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: PC_PDB_2019 (BGSSaveGameBuffer; its members are not used here)
-class BGSSaveGameBuffer
-{
-public:
-    // src: PC_PDB_2019 0x140d09c70
-    void SaveVariableSizedValue(unsigned int auiValue);
-    // src: PC_PDB_2019 0x140d09aa0
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 // src: PC_PDB_2019 (AITimeStamp; 8 bytes, as RangeLeaderInfo's next member starts at 08)
 // src: reasoned layout (the time and the day it was stamped on)

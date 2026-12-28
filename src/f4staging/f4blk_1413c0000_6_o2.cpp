@@ -9,6 +9,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1413c6270
 namespace f4m_1413c6270 {
@@ -413,9 +414,6 @@ void FUN_1413c6750(Wrapper* wrapper, void* owner, Allocator* allocator, Query* q
 namespace f4m_1413c6820 {
 
 
-struct NiObjectNET : NiRefObject {
-    BSFixedString name;  // 10
-};
 
 struct OwnerData_1413c6820 {
     void* unk00;          // 00
@@ -477,7 +475,7 @@ void FUN_1413c6820(Owner* owner, void* key, Container* container, RegistryEx_141
         object = owner->data->object;
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
     }
-    if (registry->Lookup(&object->name, &index)) {
+    if (registry->Lookup(&object->m_kName, &index)) {
         void* item = container->Find(0, key);
         if (container->IsValidIndex(index, item) || item == container->GetEnd()) {
             FUN_1426e3bc0(registry->GetManager(), owner, item);

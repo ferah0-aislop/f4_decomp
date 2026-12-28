@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140c14000
 namespace f4m_140c14000 {
@@ -236,10 +237,6 @@ uint32_t FUN_140c142b0(char* arg0, char* arg1)
 
 // @f4 0x140c146a0
 namespace f4m_140c146a0 {
-struct ActorValueInfo {
-    uint8_t pad[0x1a];
-    uint8_t code; // +0x1a
-};
 
 struct Iter {
     ActorValueInfo** p;
@@ -273,7 +270,7 @@ bool FUN_140c146a0(ActorValueInfo const& rActorValue)
         {
             for (ActorValueInfo* info : *DAT_1459dde48)
             {
-                if (info && info->code == 0x62 && info == &rActorValue)
+                if (info && info->cFormType == 0x62 && info == &rActorValue)
                     return true;
             }
         }

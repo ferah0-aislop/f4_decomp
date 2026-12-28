@@ -10,6 +10,7 @@
 #include <new>
 #include <string.h>
 #include <intrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x141daf340
 namespace f4m_141daf340 {
@@ -80,10 +81,6 @@ bool FUN_141daf3b0(Object* self)
 
 // @f4 0x141daf3e0
 namespace f4m_141daf3e0 {
-// src: RTTI and reference counting through NiRefObject
-class NiAVObject : public NiRefObject
-{
-};
 
 class NiNode;
 class hkaSkeleton;

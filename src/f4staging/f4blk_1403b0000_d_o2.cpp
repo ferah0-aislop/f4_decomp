@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "FORM.h"
+#include "TESFile.h"
 
 // @f4 0x1403bd030
 namespace f4m_1403bd030 {
@@ -88,15 +90,6 @@ class BSFile;
 class TESBitArrayFile;
 class TESObjectCELL;
 
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iForm;
-    uint32_t iVersionControlID1;
-    uint16_t sFormVersion;
-    uint16_t sVCVersion;
-};
 
 struct FORM_GROUP {
     uint32_t form;
@@ -113,59 +106,6 @@ public:
     uint64_t aTableData[6];
 };
 
-class TESFile {
-public:
-    ENUM_FORM_ID GetTESForm();
-    bool NextForm(bool abSkipGroup);
-    bool NextGroup();
-
-    uint32_t m_lastError;
-    TESFile* pThreadSafeParent;
-    BSTHashMap<uint32_t, TESFile*, BSTDefaultScatterTable> ThreadSafeFileMap;
-    void* spPageCache;
-    BSFile* m_pLockedFile;
-    BSFile* m_pFile;
-    TESBitArrayFile* pFormUserDataBitArray;
-    TESBitArrayFile* pFormVersionBitArray;
-    TESBitArrayFile* pFormIDBitArray;
-    char m_Filename[260];
-    char m_Path[260];
-    char* m_pBuffer;
-    uint32_t m_uiBufferAllocSize;
-    uint32_t m_firstCellOffset;
-    uint32_t m_currCellOffset;
-    TESObjectCELL* m_pCurrCell;
-    uint32_t m_currRefOffset;
-    FORM m_currentform;
-    CHUNK_ID m_currentchunkID;
-    uint32_t m_actualChunkSize;
-    uint32_t m_filesize;
-    uint32_t m_fileoffset;
-    uint32_t m_formoffset;
-    uint32_t m_chunkoffset;
-    FORM m_saveform;
-    uint32_t m_saveformoffset;
-    uint32_t m_savechunkoffset;
-    BSSimpleList<FORM_GROUP*> m_grouplist;
-    bool bHasGroups;
-    uint64_t m_FileInfo[4];
-    uint32_t fileHeaderInfo[3];
-    uint32_t m_Flags;
-    BSSimpleList<char*> listMasters;
-    BSSimpleList<void*> listMastersData;
-    uint32_t iMasterCount;
-    TESFile** m_pMasterPtrs;
-    uint64_t DeletedFormTime;
-    uint8_t cCompileIndex;
-    uint16_t sSmallFileCompileIndex;
-    uint64_t cCreatedBy[2];
-    uint64_t cSummary[2];
-    char* pDecompressedFormBuffer;
-    uint32_t iDecompressedFormBufferSize;
-    void* pReservedDecompressionBuffer;
-    uint32_t iReservedDecompressionBufferSize;
-    void* pInteriorCellOffsetData;
-};
 
 extern "C" {
     extern uint32_t DAT_1436d6810;

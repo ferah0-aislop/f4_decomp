@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiTArray.h"
 
 // @f4 0x1427d04c0
 namespace f4m_1427d04c0 {
@@ -376,13 +377,6 @@ class NiControllerManager : public NiTimeController
 
 // src: PC_PDB_2019 NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >
 template <class T> class NiTNewInterface;
-template <class T, class Allocator> class NiTArray
-{
-  public:
-    virtual ~NiTArray();
-    T *m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>>
 {
 };

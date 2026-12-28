@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "ActorValueInfo.h"
 
 // @f4 0x140faca20
 namespace f4m_140faca20 {
@@ -408,11 +409,6 @@ void FUN_140faca20(Ref_140faca20* self, BGSLoadGameBuffer* buffer)
 
 // @f4 0x140facf90
 namespace f4m_140facf90 {
-class ActorValueInfo {
-public:
-    uint8_t pad000[0x170];
-    int32_t eType;   // +0x170
-};
 
 class ActorValueOwner {
 public:
@@ -518,7 +514,7 @@ float Explosion::GetDamage()
             if (pOwner) {
                 BGSObjectInstanceT<TESObjectWEAP> weapon(WeaponSource);
                 const ActorValueInfo* pSkill = weapon.GetSkill();
-                if (pSkill && pSkill->eType == 2) {
+                if (pSkill && pSkill->eAVType == 2) {
                     fDamage *= CombatFormulas::GetDamageSkillMultiplier(pOwner, pOwner->GetActorValue(*pSkill));
                 }
             }

@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140405c60
 namespace f4m_140405c60 {
@@ -17,13 +18,6 @@ class TESIdleForm;
 class TBO_InstanceData;
 
 
-class NiAVObject {
-public:
-  void SetAppCulled(bool abCulled) throw() {
-    (*reinterpret_cast<void (***)(NiAVObject *, bool)>(this))[45](this,
-                                                                  abCulled);
-  }
-};
 
 
 

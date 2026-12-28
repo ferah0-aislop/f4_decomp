@@ -11,6 +11,8 @@
 #include <math.h>
 #include <float.h>
 #include "BGSEquipIndex.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 // @f4 0x14088f050
 namespace f4m_14088f050 {
@@ -43,21 +45,8 @@ struct BGSObjectInstanceT
 };
 
 // The table of objects that handles point at.  // src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
-template <class Handle>
-class BSPointerHandleManager
-{
-public:
-    struct Entry
-    {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
+
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

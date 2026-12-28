@@ -10,6 +10,8 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include "TESObjectCELL.h"
+#include "BSPointerHandleManager.h"
+#include "NiNode.h"
 struct hknpBodyId {
   int value;
 };
@@ -55,18 +57,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
-class NiNode : public NiRefObject {
-public:
-  char state[0x70 - sizeof(NiRefObject)];
-  NiTransform m_world;
-};
-template <class H> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];
@@ -193,7 +183,7 @@ void PlayerCharacter::ThrowGrabObject(float aStrength) {
     NiPoint3 dir = DAT_1438487c0;
     NiPointer<NiNode> spcameraRoot;
     if (DAT_1458ceb28->GetCameraRoot(spcameraRoot)) {
-      dir = spcameraRoot->m_world.m_Rotate * DAT_1438487b0;
+      dir = spcameraRoot->m_kWorld.m_Rotate * DAT_1438487b0;
     }
     hkVector4f throwLinVel;
     throwLinVel.m_quad.m128_f32[0] = dir.x * speed * DAT_145ac7bec;

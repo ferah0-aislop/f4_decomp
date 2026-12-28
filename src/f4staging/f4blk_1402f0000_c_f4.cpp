@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402f0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESFile.h"
 
 
 // @f4 0x1402fce40
@@ -37,13 +38,6 @@ public:
 
 int FUN_1400431d0(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
-class TESFile {
-public:
-    bool GetSmallFile() const;
-
-    char pad00[0x70];
-    char cFileName[0x104];
-};
 
 namespace BSContainer {
     enum ForEachResult { kStop = 0, kContinue = 1 };
@@ -197,7 +191,7 @@ void BGSStaticCollection::InitItemImpl()
         return;
     char cid[0x104];
     TESFile* pFile = GetFile(0);
-    const char* pFileName = pFile ? pFile->cFileName : "NONE";
+    const char* pFileName = pFile ? pFile->m_Filename : "NONE";
     uint32_t uiMask = pFile && pFile->GetSmallFile() ? 0xfff : 0xffffff;
     FUN_1400431d0(cid, 0x104, "SCOL\\%s\\CM%08X.NIF", pFileName, uiFormID & uiMask);
     modelSwap.SetModel(cid);

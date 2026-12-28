@@ -19,6 +19,8 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "NiObjectNET.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140d3ab00
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -42,12 +44,6 @@ class NiCamera;
 class NiNode;
 class NiTimeController;
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;                         // 0x10
-    NiPointer<NiTimeController> m_spControllers;   // 0x18
-    void *m_pkExtraDataContainer;                  // 0x20
-};
 
 class NiUpdateData {
 public:
@@ -68,17 +64,6 @@ public:
     NiTransform m_kWorld;    // 0x70
 };
 
-template <class T> class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    unsigned int GetSize() const { return m_usSize; }
-    T &GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-    T *m_pBase;                  // 0x8
-    unsigned short m_usMaxSize;  // 0x10
-    unsigned short m_usSize;     // 0x12
-    unsigned short m_usESize;    // 0x14
-    unsigned short m_usGrowBy;   // 0x16
-};
 
 class NiNode : public NiAVObject {
 public:

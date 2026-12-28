@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1410013b0
 namespace f4m_1410013b0 {
@@ -177,13 +178,6 @@ CombatBlackboard::~CombatBlackboard()
 
 // @f4 0x1410017d0
 namespace f4m_1410017d0 {
-class BGSLoadGameBuffer {
-public:
-  unsigned LoadVariableSizedValue();
-  void LoadDataEndian(void *, unsigned, unsigned);
-  char buffer[0x20];
-  unsigned iBufferSize, iBufferPosition;
-};
 extern void FUN_141b41ca0(BSFixedString *);
 extern void FUN_141b41e60(BSFixedString *);
 class BSFixedStringCS : public BSFixedString {

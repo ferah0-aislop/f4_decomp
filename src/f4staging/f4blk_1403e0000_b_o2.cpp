@@ -7,6 +7,7 @@
 #include <string.h>
 #include "TESForm.h"
 #include "LOADED_REF_DATA.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1403eb0c0
 namespace f4m_1403eb0c0 {
@@ -488,10 +489,6 @@ template <int A, int B> class BSUntypedPointerHandle {
 public:
   unsigned int value;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() throw();
-};
 class HandleManager;
 class TESObjectREFR;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -640,10 +637,6 @@ public:
 template <int A, int B> class BSUntypedPointerHandle {
 public:
   unsigned int value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() throw();
 };
 class HandleManager;
 class TESObjectREFR;

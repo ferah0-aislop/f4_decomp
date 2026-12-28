@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include <new>
+#include "FORM.h"
 
 // @f4 0x1401301c0
 namespace f4m_1401301c0 {
@@ -972,17 +973,6 @@ public:
     unsigned __int64 uiTrueFilePos;  // +0x180  // src: PDB 1.10.155
 };
 
-// src: PDB 1.10.155
-struct FORM
-{
-    unsigned int form;
-    unsigned int length;
-    unsigned int flags;
-    unsigned int iFormID;
-    unsigned int iVersionControl;
-    unsigned __int16 sFormVersion;
-    unsigned __int16 sVCVersion;
-};
 
 class TESFile
 {

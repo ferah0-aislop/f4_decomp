@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "BGSSaveLoadFormHeader.h"
 
 // @f4 0x140fc8380
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -18,10 +19,6 @@ class NiNode;
 class bhkNPCollisionObject;
 class BGSMaterialType : public TESForm
 {
-};
-struct BGSSaveLoadFormHeader
-{
-    unsigned char cData[0x10];
 };
 
 // src: RTTI (TESObjectREFR); only the slots this function needs

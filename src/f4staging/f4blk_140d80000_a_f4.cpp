@@ -14,6 +14,7 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "TESObjectCELL.h"
+#include "HandleManager.h"
 
 // @f4 0x140d8a6d0
 namespace f4m_140d8a6d0 {
@@ -884,9 +885,6 @@ public:
 };
 extern NiPointer<PlayerCharacter> pPlayer;
 
-class HandleManager
-{
-};
 
 template<class Handle> class BSPointerHandleManager;
 template<>

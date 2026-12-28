@@ -16,6 +16,8 @@
 #include "OBJ_REFR.h"
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 // src: PC_PDB_2019 0x1406f72b0 (function name, parameter names and locals)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 namespace BGSSandbox
@@ -78,26 +80,9 @@ public:
     uint8_t unknown0d0[0x20];
 };
 // src: PDB 1.10.155 (BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry with IsValid, QAge and IsInUse, and the handle table)
-template <class Handle>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
+
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
-// src: PDB 1.10.155 (base)
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 // src: PDB 1.10.155 (the two GetSmartPointer overloads with their parameter names; the typedef spellings are ours)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

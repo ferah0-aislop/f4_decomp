@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
+#include "BGSLocation.h"
 
 // @f4 0x140cf5120
 namespace f4m_140cf5120 {
@@ -206,7 +207,6 @@ namespace f4m_140cf53c0 {
 // src: reasoned from PC_PDB_2019 0x140cf53c0
 
 struct TESForm_140cf53c0 { unsigned char pad[0x20]; };
-struct BGSLocation : TESForm_140cf53c0 { void HandleLocationLoad(); };
 struct Entry_140cf53c0 { BGSLocation* key; void* marker; };
 
 struct Table_140cf53c0 {

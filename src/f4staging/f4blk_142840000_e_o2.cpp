@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x14284ef00
 namespace f4m_14284ef00 {
@@ -78,13 +79,6 @@ public:
       ucPreviousMeshLODLevel;
 };
 class BSGeometry : public NiAVObject {};
-template <class T> class NiTObjectArray {
-public:
-  virtual ~NiTObjectArray();
-  T &GetAt(unsigned i) const { return m_pBase[i]; }
-  T *m_pBase;
-  unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 class NiNode : public NiAVObject {
 public:
   NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;

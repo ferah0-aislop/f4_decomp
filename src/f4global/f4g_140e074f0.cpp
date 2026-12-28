@@ -21,10 +21,10 @@
 #include "TESObjectREFR.h"
 #include "Setting.h"
 #include <math.h>
+#include "NiAVObject.h"
 
 class AIProcess;
 class HitData;
-class NiAVObject;
 struct ActorCPMEvent;
 class ActorMagicCaster;
 class ActorMover;
@@ -138,10 +138,6 @@ public:
     unsigned int uiUpdateCount;
 };
 
-class NiAVObject {
-public:
-    void UpdateSelected(NiUpdateData& arData);
-};
 
 class AIProcess {
 public:

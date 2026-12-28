@@ -16,6 +16,8 @@
 #include "ExtraDataList.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "TESDescription.h"
+#include "TESTexture.h"
 
 class TESAmmo : public TESForm {
 public:
@@ -92,10 +94,6 @@ public:
     float fColorRemappingIndex;
 };
 
-class TESTexture : public BaseFormComponent {
-public:
-    BSFixedString TextureName;
-};
 
 class TESIcon : public TESTexture {};
 
@@ -147,12 +145,6 @@ public:
     uint32_t uiNumKeywords;
 };
 
-class TESDescription : public BaseFormComponent {
-public:
-    uint32_t uiFileOffset;
-    uint32_t uiChunkOffset;
-    BGSLocalizedStringDL DescriptionText;
-};
 
 class BGSInstanceNamingRules;
 class BGSInstanceNamingRulesForm : public BaseFormComponent {

@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cfb120
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -19,12 +20,6 @@ struct NiTransform
     float m_fScale;
 };
 
-class NiAVObject
-{
-public:
-    char m_Pad00[0x70];
-    NiTransform m_kWorld;
-};
 
 static inline float SquaredLength(const NiPoint3& arPoint)
 {

@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
+#include "NiNode.h"
 
 // @f4 0x14284af60
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -23,7 +24,6 @@ float Float(float aMin, float aMax);
 
 static inline float randomSigned() { return BSRandom::Float(-1.0f, 1.0f); }
 
-class NiNode;
 class NiAVObject;
 template <class T> class NiPointer;
 
@@ -51,10 +51,6 @@ class NiAVObject {
     unsigned char worldState[0x70];
 };
 
-class NiNode : public NiAVObject {
-  public:
-    NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
-};
 
 class BSParticleShaderCollisionEmitter {
   public:

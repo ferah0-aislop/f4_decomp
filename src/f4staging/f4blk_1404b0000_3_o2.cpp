@@ -180,14 +180,6 @@ public:
     const char* m_data;
 };
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void FUN_140169570(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
 
 
 // src: reasoned name (named member at 0x20, virtual setter at slot 8)

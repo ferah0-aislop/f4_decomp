@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include <new>
+#include "NiTObjectArray.h"
 template <int N>
 struct BSIntToType {};
 namespace BSCRC32
@@ -63,17 +64,6 @@ public:
     void* pImpl;
 };
 class NiAVObject;
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 class NiAVObject
 {
 public:

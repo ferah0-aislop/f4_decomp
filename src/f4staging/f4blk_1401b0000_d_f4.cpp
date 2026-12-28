@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401bd700
 namespace f4m_1401bd700 {
@@ -18,10 +19,6 @@ class TESModel;
 class BGSTextureSet;
 
 
-// Scene graph object.  src: PC_PDB_2019 (class name)
-class NiAVObject : public NiRefObject
-{
-};
 
 // Short-lived visual effect.  src: PC_PDB_2019 (class name)
 class BSTempEffect : public NiRefObject
@@ -203,7 +200,6 @@ public:
 };
 
 
-class NiAVObject : public NiRefObject {};
 class ModelReferenceEffect : public NiRefObject {};
 
 template <class T>

@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c45150
 namespace f4m_141c45150 {
@@ -781,9 +782,6 @@ NiObject* NiObjectArray::FUN_141c45cd0(uint32_t index) {
 // @f4 0x141c45d20
 namespace f4m_141c45d20 {
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class NiPointer
 {

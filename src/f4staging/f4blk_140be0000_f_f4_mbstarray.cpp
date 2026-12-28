@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140bef1e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -134,10 +135,6 @@ struct LoadedInventoryModel {
 };
 class ExtraDataList;
 class TESForm;
-struct BGSInventoryItem {
-    TESForm *pObject;
-    void *pStackList;
-};
 struct BSTSetOfNames {
     void *buckets[6];
 };

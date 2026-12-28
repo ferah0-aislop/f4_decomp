@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "TESForm.h"
+#include "TESFile.h"
 
 // @f4 0x14056c020
 namespace f4m_14056c020 {
@@ -1257,14 +1258,6 @@ void BGSMovementType::InitItemImpl()
 namespace f4m_14056cd20 {
 // src: PC_PDB_2019 0x14056cd20
 
-// The file object as far as this loader touches it: the stored format version
-// of the record being read sits at offset 0x2B0.
-struct TESFile {
-    unsigned char m_reserved[0x2B0];
-    unsigned short usRecordVersion;
-
-    bool GetChunkData(void* apData, unsigned int auiSize);
-};
 
 namespace Movement {
 
@@ -1291,7 +1284,7 @@ void BGSMovementType::LoadMaxSpeeds(TESFile* apFile, Movement::MaxSpeeds& arSpee
     if (!apFile)
         return;
 
-    const unsigned short usVersion = apFile->usRecordVersion;
+    const unsigned short usVersion = apFile->m_currentform.sFormVersion;
 
     if (usVersion < 104) {
         float oldSpeeds[17];

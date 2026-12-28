@@ -4,6 +4,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // src: PC_PDB_2019 0x140645c50 (function name and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -60,22 +61,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base, the constructors, the destructor, virtual slots 2 to 39 (overload groups in descending
-// slot order), the parameters of the used members, the static member, the size, 0x10)
-// src: PDB 1.10.155 (base, the destructor, the constructor, the static member ms_RTTI, the size, 0x28, gaps named by
-// their offset)
-class NiObjectNET : public NiObject
-{
-protected:
-    NiObjectNET();
-
-public:
-    virtual ~NiObjectNET();
-
-    static const NiRTTI ms_RTTI;
-
-    uint8_t unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 40 to 57, the parameters of the used
 // members, the static member, the size, 0x120, gaps named by their offset)

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140723020
 namespace f4m_140723020 {
@@ -359,11 +360,6 @@ void TESEscortPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 namespace f4m_1407233e0 {
 // src: pack owner (TESEscortPackageData, virtual function slot 5)
 
-class BGSLoadGameBuffer
-{
-public:
-    void* unk00;
-};
 
 extern MemoryManager DAT_1438cc980;  // the memory manager
 extern uint32_t DAT_1438cce00;       // MemoryManager::FlagsMemoryManager

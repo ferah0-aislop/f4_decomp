@@ -10,6 +10,8 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
+#include "NiAVObject.h"
 
 // @f4 0x140c81400
 namespace f4m_140c81400 {
@@ -270,7 +272,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class NiAVObject : public NiRefObject {};
 
 template <class T> class NiPointer {
 public:
@@ -302,8 +303,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry
     DAT_1438cd030[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {

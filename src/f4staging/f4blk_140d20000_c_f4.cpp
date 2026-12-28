@@ -4,13 +4,11 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140d2cbf0
 namespace f4m_140d2cbf0 {
 
-// src: RTTI
-class NiAVObject : public NiRefObject {
-};
 
 // A counted reference to a Gamebryo object.  src: modding community (Buffout 4 PDB)
 template <class T>

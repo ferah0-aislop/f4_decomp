@@ -2,10 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "TESFaction.h"
 
 // @f4 0x1413eb5f0
 namespace f4m_1413eb5f0 {
-class TESFaction { public: bool IsFactionInCrimeGroup(TESFaction*) const; };
 
 bool FUN_1413eb5f0(void*, void*, const TESFaction* self, TESFaction* other)
 {
@@ -41,7 +41,6 @@ unsigned char FUN_1413eb620(void*, void*, const Record_1413eb620* self)
 
 // @f4 0x1413eb630
 namespace f4m_1413eb630 {
-class TESFaction { public: void SetPCAnEnemy(bool, bool); };
 
 void FUN_1413eb630(void*, void*, TESFaction* faction, bool enabled)
 {

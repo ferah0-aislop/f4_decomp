@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1403ce0d0
 namespace f4m_1403ce0d0 {
@@ -498,14 +499,7 @@ int FUN_1403ce870(EntryArray1403ce870& entries)
 namespace f4m_1403ce8d0 {
 // TESObjectCELL::CullChildrenOfMultibounds  // src: PDB 1.10.155
 
-struct NiAVObject;
 
-// NiAVObject vtable prefix  // src: CommonLibF4
-struct NiAVObject
-{
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-};
 
 
 // TESObjectREFR  // src: PDB 1.10.155

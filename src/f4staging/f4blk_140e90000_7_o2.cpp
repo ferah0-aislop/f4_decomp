@@ -4,10 +4,11 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140e971f0
 namespace f4m_140e971f0 {
-class TESWorldSpace:public TESForm{};TESForm* FUN_140152c90(unsigned);struct Point{float x,y,z;};struct Buffer{void FUN_140d06e20(void*,unsigned,unsigned);void FUN_140d06bc0(unsigned*);void FUN_140009f10(unsigned*);};
+TESForm* FUN_140152c90(unsigned);struct Point{float x,y,z;};struct Buffer{void FUN_140d06e20(void*,unsigned,unsigned);void FUN_140d06bc0(unsigned*);void FUN_140009f10(unsigned*);};
 struct Object{TESWorldSpace* world;void* field8;void* field10;Point field18,field24;void* field30;void* field38;void* field40;unsigned field48,field4c,field50;unsigned char field54,field55,field56,field57;bool enabled;void FUN_140e971f0(Buffer*);};
 void Object::FUN_140e971f0(Buffer* b){b->FUN_140d06e20(&enabled,1,1);if(enabled){unsigned id=0;b->FUN_140d06bc0(&id);world=dynamic_cast<TESWorldSpace*>(FUN_140152c90(id));b->FUN_140d06e20(&field18,12,4);b->FUN_140d06e20(&field24,12,4);b->FUN_140009f10(&field48);b->FUN_140009f10(&field4c);b->FUN_140d06e20(&field54,1,1);b->FUN_140d06e20(&field55,1,1);b->FUN_140d06e20(&field56,1,1);b->FUN_140d06e20(&field57,1,1);}}
 }   // namespace f4m_140e971f0

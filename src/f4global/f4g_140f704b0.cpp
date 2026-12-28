@@ -3,6 +3,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 namespace BSStringPool {
 class Entry;
 }
@@ -40,7 +41,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class H> class BSPointerHandle : public H {};
 
 template <class H> class BSPointerHandleManager {
 public:

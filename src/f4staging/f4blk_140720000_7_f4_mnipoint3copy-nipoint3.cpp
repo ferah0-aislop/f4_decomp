@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "BGSLocation.h"
 
 // @f4 0x140727110
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -16,7 +17,6 @@ namespace f4m_140727110 {
 
 struct AITargetContext;
 class BGSKeyword;
-class BGSLocation;
 class BGSPackageDataList;
 class BGSPrimitive;
 class IPackageData;
@@ -46,11 +46,6 @@ public:
     Handle GetAliasCollectionRef(unsigned auiAliasID, int aiIndex) const;
 };
 
-class BGSLocation {
-public:
-    char locationData[0x70];
-    Handle worldMarkerHandle;
-};
 
 class IPackageData { public: virtual ~IPackageData(); };
 class PackageDataHolder {
@@ -212,7 +207,7 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
             if (eLocType == 9) {
                 BGSLocation* loc = quest->GetAliasedLoc(uiAliasID);
                 if (loc)
-                    AllocateFromHandle(result, Handle(loc->worldMarkerHandle));
+                    AllocateFromHandle(result, Handle(loc->hWorldLocMarker));
             } else if (eLocType == 8) {
                 AllocateFromHandle(result, quest->GetAliasedRef(uiAliasID));
             } else if (eLocType == 14) {

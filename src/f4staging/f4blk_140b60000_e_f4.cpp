@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <functional>
 #include "BSSpinLock.h"
+#include "TESFile.h"
 
 // @f4 0x140b6e220
 #pragma push_macro("SF_INLINE")
@@ -176,12 +177,6 @@ public:
 
 
 
-// A plugin file.  src: PC_PDB_2019 (class name)
-class TESFile {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void SetChecked(bool checked);
-};
 // The game's loaded data.  src: PC_PDB_2019 (class name)
 class TESDataHandler {
 public:

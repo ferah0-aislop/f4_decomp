@@ -1131,10 +1131,6 @@ public:
     uint32_t handle;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-};
 
 class BSStorage;
 

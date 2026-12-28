@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
+#include "TESWorldSpace.h"
 
 enum IO_TASK_PRIORITY {};
 class QueuedFile {
@@ -38,7 +39,6 @@ class ExtraCombinedRefs : public BSExtraData {
         uint64_t table[5];
     } CombinedRefIDMap;
 };
-class TESWorldSpace : public TESForm {};
 class TESObjectCELL : public TESForm {
   public:
     char nameAndLocks[0x20];

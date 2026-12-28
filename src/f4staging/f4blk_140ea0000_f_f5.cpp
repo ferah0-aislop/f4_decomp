@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140eaf6b0
 #pragma push_macro("VF1")
@@ -323,10 +324,6 @@ public:
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
     unsigned uiHandle;
-};
-template <class T, class Handle> class BSPointerHandle {
-public:
-    Handle hHandle;
 };
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {

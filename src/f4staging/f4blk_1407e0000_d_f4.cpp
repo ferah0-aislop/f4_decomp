@@ -8,6 +8,9 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1407ed030
 namespace f4m_1407ed030 {
@@ -81,8 +84,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 
 struct FormMethods {
@@ -90,7 +91,6 @@ struct FormMethods {
   const char *(*GetFormEditorID)(const void *);
 };
 
-class BGSKeyword : public TESForm {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 template <class T>
@@ -125,8 +125,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry
     DAT_1438cd030[];
 

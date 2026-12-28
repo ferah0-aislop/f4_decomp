@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1400311f0
 namespace f4m_1400311f0 {
@@ -675,7 +676,6 @@ TargetContainer* TargetContainer::FUN_140031750(uint32_t initialId) {
 
 // @f4 0x140031900
 namespace f4m_140031900 {
-class BGSKeyword : public TESForm {};
 extern void FUN_1401547a0(TESForm* self, unsigned short ausFlags, bool abBool);
 
 template<class T>

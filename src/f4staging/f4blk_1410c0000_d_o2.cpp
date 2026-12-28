@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x1410cd040
 namespace f4m_1410cd040 {
@@ -53,16 +54,8 @@ uint64_t FUN_1410cd040(uint64_t arg1, uint64_t arg2)
 // @f4 0x1410cda70
 namespace f4m_1410cda70 {
 class BGSSaveFormBuffer;
-class BGSSaveGameBuffer;
 class CombatAcquireObject;
 class CombatBehaviorFindObject;
-class BGSSaveGameBuffer {
-    friend class CombatBehaviorFindObject;
-public:
-    void SaveVariableSizedValue(unsigned int);
-protected:
-    void ExpandBuffer(unsigned int);
-};
 class CombatAcquireObject {
 public:
     void SaveGame(BGSSaveGameBuffer *) const;

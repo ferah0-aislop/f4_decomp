@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include "TESForm.h"
 #include <stdint.h>
+#include "TESFile.h"
 
 // @f4 0x140055000
 namespace f4m_140055000 {
@@ -240,12 +241,6 @@ void FUN_140055160(void* key, void* value)
 
 // @f4 0x1400552f0
 namespace f4m_1400552f0 {
-// src: PC_PDB_2019
-class TESFile
-{
-public:
-    bool GetChunkData(void* apData, uint32_t auiSize);
-};
 
 namespace BSCRC32
 {

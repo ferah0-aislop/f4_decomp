@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140655280
 namespace f4m_140655280 {
@@ -158,55 +159,6 @@ void Sky::UpdateEffects() {
 
 // @f4 0x140655f60
 namespace f4m_140655f60 {
-class NiAVObject {
-public:
-    virtual void VirtualFunction000();
-    virtual void VirtualFunction001();
-    virtual void VirtualFunction002();
-    virtual void VirtualFunction003();
-    virtual void VirtualFunction004();
-    virtual void VirtualFunction005();
-    virtual void VirtualFunction006();
-    virtual void VirtualFunction007();
-    virtual void VirtualFunction008();
-    virtual void VirtualFunction009();
-    virtual void VirtualFunction010();
-    virtual void VirtualFunction011();
-    virtual void VirtualFunction012();
-    virtual void VirtualFunction013();
-    virtual void VirtualFunction014();
-    virtual void VirtualFunction015();
-    virtual void VirtualFunction016();
-    virtual void VirtualFunction017();
-    virtual void VirtualFunction018();
-    virtual void VirtualFunction019();
-    virtual void VirtualFunction020();
-    virtual void VirtualFunction021();
-    virtual void VirtualFunction022();
-    virtual void VirtualFunction023();
-    virtual void VirtualFunction024();
-    virtual void VirtualFunction025();
-    virtual void VirtualFunction026();
-    virtual void VirtualFunction027();
-    virtual void VirtualFunction028();
-    virtual void VirtualFunction029();
-    virtual void VirtualFunction030();
-    virtual void VirtualFunction031();
-    virtual void VirtualFunction032();
-    virtual void VirtualFunction033();
-    virtual void VirtualFunction034();
-    virtual void VirtualFunction035();
-    virtual void VirtualFunction036();
-    virtual void VirtualFunction037();
-    virtual void VirtualFunction038();
-    virtual void VirtualFunction039();
-    virtual void VirtualFunction040();
-    virtual void VirtualFunction041();
-    virtual void VirtualFunction042();
-    virtual void VirtualFunction043();
-    virtual void VirtualFunction044();
-    virtual void SetAppCulled(bool culled);
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 };

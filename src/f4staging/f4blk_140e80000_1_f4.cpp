@@ -7,6 +7,7 @@
 #include "AITimer.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "HandleManager.h"
 
 // @f4 0x140e81200
 namespace f4m_140e81200 {
@@ -152,7 +153,6 @@ struct BSHandleEntry {
     BSHandleRefObject* pObject;
 };
 extern BSHandleEntry DAT_1438cd030[];
-class HandleManager {};
 template<class T0, class T1> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T0, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T0>& arPointer);

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140247bd0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -46,11 +47,6 @@ public:
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &rhs) { value = rhs.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;

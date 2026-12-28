@@ -471,13 +471,6 @@ public:
     }
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other)
-        : Handle(other) {}
-};
 
 class MemoryManager {
 public:

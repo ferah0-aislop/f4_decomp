@@ -5,13 +5,11 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c672f0
 namespace f4m_141c672f0 {
 
-class NiAVObject : public NiRefObject
-{
-};
 
 
 template <class T>

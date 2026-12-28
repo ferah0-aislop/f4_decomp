@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x14116b9b0
 namespace f4m_14116b9b0 {
@@ -57,7 +58,6 @@ class BSUntypedPointerHandle {
 public:
     BSUntypedPointerHandle() : value(0) {}
 };
-template<class T, class H> class BSPointerHandle { H handle; };
 class CombatMeleeDebugData : public CombatObject {
 public:
     virtual ~CombatMeleeDebugData();

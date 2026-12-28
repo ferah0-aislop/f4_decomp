@@ -10,6 +10,7 @@
 #include <type_traits>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiNode.h"
 
 // @f4 0x14127a000
 namespace f4m_14127a000 {
@@ -766,7 +767,6 @@ namespace f4m_14127aca0 {
 // src: RTTI and modding community
 class NiObjectNET : public NiObject {};
 class NiAVObject : public NiObjectNET {};
-class NiNode : public NiAVObject {};
 class TESImageSpaceModifier;
 
 

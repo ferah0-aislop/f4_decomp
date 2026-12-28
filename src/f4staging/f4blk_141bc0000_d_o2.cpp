@@ -12,6 +12,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 
 // @f4 0x141bcd180
 namespace f4m_141bcd180 {
@@ -187,12 +188,6 @@ public:
     float m_fRadius;
 };
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    unsigned int m_uiRefCount;
-};
 
 class NiSkinData : public NiObject
 {

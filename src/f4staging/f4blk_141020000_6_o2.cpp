@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141026010
 namespace f4m_141026010 {
@@ -240,13 +241,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-public:
-    BSPointerHandle() throw() {}
-    BSPointerHandle(const BSPointerHandle& other) throw() : U(other) {}
-};
 
 class Actor
 {

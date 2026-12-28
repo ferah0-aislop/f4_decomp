@@ -3,12 +3,11 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140217150
 namespace f4m_140217150 {
 
-class ActorValueInfo : public TESForm {
-};
 
 enum { kFormType_AVIF = 0x62 };
 

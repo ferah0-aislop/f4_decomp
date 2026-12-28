@@ -16,6 +16,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1405dc1e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -75,11 +76,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

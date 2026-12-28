@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
 #include "BSTArray.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140987140
 namespace f4m_140987140 {
@@ -698,11 +699,6 @@ void InitializeShapes<Sphere>(const char* apName) {
 
 // @f4 0x140987c20
 namespace f4m_140987c20 {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-};
 
 namespace CombatMathUtilities {
 
@@ -746,11 +742,6 @@ template void LoadShape<SweptShape<SweptShape<AABB> >>(BGSLoadGameBuffer* buffer
 
 // @f4 0x140987c40
 namespace f4m_140987c40 {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-};
 
 namespace CombatMathUtilities {
 
@@ -798,11 +789,6 @@ template void LoadShape<SweptShape<SweptShape<Box> >>(BGSLoadGameBuffer* buffer,
 namespace f4m_140987c60 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987c60(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -817,11 +803,6 @@ void FUN_140987c60(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987c80 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987c80(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -836,11 +817,6 @@ void FUN_140987c80(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987ca0 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987ca0(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -855,11 +831,6 @@ void FUN_140987ca0(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987cc0 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987cc0(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -874,11 +845,6 @@ void FUN_140987cc0(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987ce0 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987ce0(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -893,11 +859,6 @@ void FUN_140987ce0(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987d00 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987d00(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -912,11 +873,6 @@ void FUN_140987d00(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987d20 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987d20(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -931,11 +887,6 @@ void FUN_140987d20(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987d40 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987d40(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -950,11 +901,6 @@ void FUN_140987d40(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987d60 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987d60(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -969,11 +915,6 @@ void FUN_140987d60(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987d80 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987d80(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -988,11 +929,6 @@ void FUN_140987d80(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987da0 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987da0(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1007,11 +943,6 @@ void FUN_140987da0(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987dc0 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987dc0(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1026,11 +957,6 @@ void FUN_140987dc0(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987de0 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987de0(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1045,11 +971,6 @@ void FUN_140987de0(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987e00 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987e00(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1064,11 +985,6 @@ void FUN_140987e00(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987e20 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987e20(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1083,11 +999,6 @@ void FUN_140987e20(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987e40 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987e40(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1102,11 +1013,6 @@ void FUN_140987e40(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987e60 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987e60(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1121,11 +1027,6 @@ void FUN_140987e60(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987e80 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987e80(BGSLoadGameBuffer* buffer, unsigned* record)
@@ -1140,11 +1041,6 @@ void FUN_140987e80(BGSLoadGameBuffer* buffer, unsigned* record)
 namespace f4m_140987ea0 {
 #ifndef F4_BGSLOADGAMEBUFFER_DECL
 #define F4_BGSLOADGAMEBUFFER_DECL
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void*, unsigned, unsigned);
-};
 #endif
 
 void FUN_140987ea0(BGSLoadGameBuffer* buffer, unsigned* record)

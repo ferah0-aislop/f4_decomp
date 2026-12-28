@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiObjectNET.h"
 
 class NiTimeController;
 class NiExtraDataContainer;
@@ -31,13 +32,6 @@ public:
 };
 
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiBound
 {

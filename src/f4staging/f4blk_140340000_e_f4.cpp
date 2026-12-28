@@ -4,6 +4,7 @@
 #include <new>
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "TESDescription.h"
 
 // @f4 0x14034e150
 namespace f4m_14034e150 {
@@ -88,11 +89,6 @@ public:
 class BGSBlockBashData {
 public:
     virtual ~BGSBlockBashData();
-    uint8_t pad_008[0x18 - 0x8];
-};
-class TESDescription {
-public:
-    virtual ~TESDescription();
     uint8_t pad_008[0x18 - 0x8];
 };
 class BGSInstanceNamingRulesForm {

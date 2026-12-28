@@ -7,6 +7,8 @@
 #include <type_traits>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "TESFile.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140706260
 namespace f4m_140706260 {
@@ -26,12 +28,7 @@ enum CHUNK_ID {
 };
 
 // A plugin file being read.  src: PC_PDB_2019 0x140706260 (callee names)
-class TESFile {
-public:
-    bool NextChunk();
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apData, uint32_t auiSize);
-};
+
 
 class TESConditionItem;
 
@@ -863,11 +860,7 @@ namespace f4m_140706ba0 {
 
 
 // Private stand-ins until include/ has the types.
-class BGSLoadGameBuffer
-{
-public:
-    void FUN_140d06e20(void* data, uint32_t size, uint32_t elementSize);
-};
+
 
 // src: RTTI (BGSProcedureTreeOneChildExecState)
 class BGSProcedureTreeOneChildExecState
@@ -890,7 +883,7 @@ public:
 void BGSProcedureTreeSequenceExecState::FUN_140706ba0(BGSLoadGameBuffer* buffer)
 {
     BGSProcedureTreeOneChildExecState::FUN_140706730(buffer);
-    buffer->FUN_140d06e20(&activeChildIndex, sizeof(activeChildIndex), sizeof(activeChildIndex));
+    buffer->LoadDataEndian(&activeChildIndex, sizeof(activeChildIndex), sizeof(activeChildIndex));
 }
 }   // namespace f4m_140706ba0
 

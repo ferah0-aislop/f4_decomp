@@ -28,6 +28,10 @@
 #include "TESObject.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
+#include "TESTexture.h"
+#include "BGSInventoryItem.h"
 
 class TESRace;
 
@@ -95,7 +99,6 @@ enum WEAPONHITBEHAVIOR {};
 class BGSAimModel;
 class BGSBlockBashData;
 class BGSImpactDataSet;
-class BGSKeywordForm;
 class BGSMaterialSwap;
 class BGSSoundDescriptorForm;
 class BGSZoomData;
@@ -118,10 +121,6 @@ class BGSModelMaterialSwap : public TESModel {
 public:
   BGSMaterialSwap *pSwapForm;
   float fColorRemappingIndex;
-};
-class TESTexture : public BaseFormComponent {
-public:
-  BSFixedString TextureName;
 };
 class TESIcon : public TESTexture {};
 class TESEnchantableForm : public BaseFormComponent {
@@ -154,19 +153,9 @@ public:
   BGSImpactDataSet *pBlockBashImpactDataSet;
   BGSMaterialType *pAltBlockMaterialType;
 };
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-  BGSKeyword **pKeywordsA;
-  unsigned int uiNumKeywords;
-};
 class BGSLocalizedStringDL {
 public:
   unsigned int uiID;
-};
-class TESDescription : public BaseFormComponent {
-public:
-  unsigned int uiFileOffset, uiChunkOffset;
-  BGSLocalizedStringDL DescriptionText;
 };
 class BGSInstanceNamingRules;
 class BGSInstanceNamingRulesForm : public BaseFormComponent {
@@ -655,12 +644,6 @@ public:
 
 
 
-class BGSInventoryItem {
-public:
-  TESBoundObject *pObject;
-  void *pStackData;
-  static BGSInventoryItem &GetScratchItem();
-};
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
 public:
   template <class Functor> void ForEach(Functor &arFunctor) const;

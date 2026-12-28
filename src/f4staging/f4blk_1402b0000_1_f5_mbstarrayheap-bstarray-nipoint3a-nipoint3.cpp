@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include <math.h>
 #include <float.h>
+#include "NiNode.h"
 
 // @f4 0x1402b1020
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -25,10 +26,6 @@ namespace f4m_1402b1020 {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class NiNode : public NiRefObject {
-public:
-    BSFixedString m_kName;
-};
 class BSGeometrySegmentData;
 class BSSubIndexTriShape : public NiRefObject {
 public:

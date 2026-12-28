@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "TESFile.h"
 
 // @f4 0x14017a0a0
 namespace f4m_14017a0a0 {
@@ -137,12 +138,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// A plugin file.  src: RTTI
-class TESFile {
-public:
-    // TESFile::GetThreadSafeFile  // src: modding community (Buffout 4 PDB)
-    TESFile* FUN_1401322b0(uint32_t bufferSize);
-};
 
 // The forms that were constructed.  src: modding community (Buffout 4 PDB, name)
 class BGSConstructedForms;
@@ -180,7 +175,7 @@ struct ConstructFormsFunctor {
     BSContainer::ForEachResult operator()(TESFile*& file, BGSConstructFormsInFileMap*& map)
     {
         BGSConstructFormsInFileMap* fileMap = map;
-        fileMap->FUN_140177e50(file->FUN_1401322b0(0x4000), forms);
+        fileMap->FUN_140177e50(file->GetThreadSafeFile(0x4000), forms);
         return BSContainer::kContinue;
     }
 

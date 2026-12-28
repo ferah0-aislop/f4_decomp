@@ -12,6 +12,7 @@
 #include "MemoryManager.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BGSEquipIndex.h"
+#include "MagicItem.h"
 
 // @f4 0x140fe15b0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -140,7 +141,6 @@ public:
 
 extern BGSEquipIndex DAT_1458e2998;
 
-class MagicItem;
 class bhkCharacterController {
 public:
     char pad[0x300];
@@ -189,29 +189,6 @@ class EffectSetting;
 extern EffectSetting* FUN_140078040(MagicItem*);
 extern BGSProjectile* FUN_14006fea0(EffectSetting*, bool);
 
-class MagicItem {
-public:
-    VPAD8(magic00)
-    VPAD8(magic01)
-    VPAD8(magic02)
-    VPAD8(magic03)
-    VPAD8(magic04)
-    VPAD8(magic05)
-    VPAD8(magic06)
-    VPAD8(magic07)
-    VPAD8(magic08)
-    VPAD8(magic09)
-    VPAD8(magic10)
-    VPAD8(magic11)
-    VPAD8(magic12)
-    virtual void magicx0();
-    // Both virtual calls return enum values tested as 32-bit integers.
-    virtual int GetCastingTypeImpl() const;
-    virtual void magicx1();
-    virtual int GetDeliveryImpl() const;
-    int GetCastingType() const { return GetCastingTypeImpl(); }
-    int GetDelivery() const { return GetDeliveryImpl(); }
-};
 
 class ActorMagicCaster {
 public:

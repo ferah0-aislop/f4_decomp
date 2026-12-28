@@ -7,6 +7,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1403a61f0
 namespace f4m_1403a61f0 {
@@ -24,7 +25,6 @@ class NiNode;
 class QueuedFile;
 class TESLandTexture;
 class TESObjectCELL;
-class TESWorldSpace;
 struct FORM;
 struct FORM_GROUP;
 template <class T0> class SettingT;
@@ -91,12 +91,6 @@ public:
     virtual TESObjectCELL* GetSaveParentCell() const = 0;
 };
 
-// src: PDB 1.10.155 (method with its parameter; a private stand-in until include/ has the type)
-class TESWorldSpace
-{
-public:
-    float GetDefaultLandHeight();
-};
 
 // src: PDB 1.10.155 (bases, the constructor, method GetDataXandY with its parameters, the members used at
 // their offsets, the size, 0xf0, gaps named by their offset)

@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "ActorValueInfo.h"
 
 
 // @f4 0x140c492b0
@@ -11,11 +12,6 @@ namespace f4m_140c492b0 {
 class TESObjectREFR;
 class PipboyArray;
 
-class ActorValueInfo
-{
-public:
-    const char* GetActorValueName() const;
-};
 
 class BGSDefaultObject
 {
@@ -179,10 +175,6 @@ void PipboyWorkshopData::PopulateEntry(const TESObjectREFR& workshop, const BSFi
 namespace f4m_140c49550 {
 class TESObjectREFR;
 
-class ActorValueInfo {
-public:
-    const char* GetActorValueName() const;
-};
 
 class BSFixedStringCS {
 public:

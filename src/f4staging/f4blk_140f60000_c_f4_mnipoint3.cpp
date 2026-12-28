@@ -10,6 +10,8 @@
 #include "BSFixedString.h"
 #include <float.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x140f6c690
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -106,7 +108,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : iBits(rhs.iBits) {}
     unsigned iBits;
 };
-template<class T, class H> class BSPointerHandle : public H {};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -122,7 +123,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {

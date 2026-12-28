@@ -16,6 +16,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
 
 class BGSBodyPart;
 class BGSKeyword;
@@ -27,11 +28,6 @@ template <class T> inline T NiMax(T a, T b) { return a > b ? a : b; }
 template <class T> inline T NiClamp(T v, T lo, T hi) { return v > hi ? hi : (v < lo ? lo : v); }
 
 
-class NiAVObject : public NiRefObject {
-public:
-    char objectData[0x90];
-    NiPoint3 worldTranslate;
-};
 
 class TESObjectCELL {
 public:
@@ -337,7 +333,7 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
             rPart.iQueryResult = -1;
         bool binRange = true;
         if (!bMeleeAttacking && rPart.spPartObj) {
-            NiPoint3 delta = rPart.spPartObj->worldTranslate - SavedCameraTranslation;
+            NiPoint3 delta = rPart.spPartObj->m_kWorld.m_Translate - SavedCameraTranslation;
             binRange = fweaponRangeSq > delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
         }
         float fchance = -1.0f;

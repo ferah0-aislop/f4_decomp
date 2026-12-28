@@ -4,12 +4,9 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "TESFileArray.h"
+#include "TESWorldSpace.h"
 
-class TESFileArray {
-public:
-  TESFile **pElements;
-  unsigned uiNumElements;
-};
 
 struct UnloadedRefData {
   unsigned iRefID, iParentSpaceID, uiCellKey;
@@ -17,7 +14,6 @@ struct UnloadedRefData {
 
 class TESDataHandler;
 class ProcessLists;
-class TESWorldSpace : public TESForm {};
 extern TESDataHandler *DAT_1458cf080;
 extern TESForm *FUN_140152c90(unsigned);
 
@@ -58,7 +54,7 @@ void FUN_14018cbb0(const UnloadedRefData &arData, NiPointer<TESObjectREFR> &arsp
   TESFile *found = 0;
   TESForm *parent = FUN_140152c90(arData.iParentSpaceID);
   if (parent) {
-    int count = parent->SourceFiles.pArray ? parent->SourceFiles.pArray->uiNumElements : 0;
+    int count = parent->SourceFiles.pArray ? parent->SourceFiles.pArray->uiSize : 0;
     for (int i = count - 1; i >= 0 && !found; --i) {
       TESFile *file = FUN_1401322b0(FUN_140153690(parent, i), 0x4000);
       int type = parent->cFormType;

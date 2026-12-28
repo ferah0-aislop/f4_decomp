@@ -12,6 +12,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include "BSTArray_inst.h"
+#include "TESFile.h"
 
 // @f4 0x140046000
 namespace f4m_140046000 {
@@ -282,14 +283,6 @@ struct BSSystemFile
     void* hFile;            // 0x08
 };
 
-// TESFile  // src: PDB 1.10.155
-struct TESFile
-{
-    unsigned char pad000[0x70];                 // 0x000
-    char m_Filename[260];                       // 0x070
-    unsigned char pad174[0x358 - 0x174];        // 0x174
-    unsigned int iMasterCount;                  // 0x358
-};
 
 // BSUtilities::pLocalAppDataPath  // src: PDB 1.10.155
 extern const char DAT_145edb530[];

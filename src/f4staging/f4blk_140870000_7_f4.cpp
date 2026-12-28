@@ -7,6 +7,7 @@
 #include <new>
 #include <float.h>
 #include "NiRefObject.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1408770f0
 namespace f4m_1408770f0 {
@@ -14,9 +15,6 @@ namespace f4m_1408770f0 {
 class BGSLoadGameBuffer {
 };
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 class BGSSaveGameBuffer;
 

@@ -10,6 +10,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x1414101d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -24,12 +25,6 @@ extern void FUN_141394440(const BSScript::IVirtualMachine *self, const char (&aM
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-// The rotation and translation come from the same world transform.
-class NiAVObject : public NiRefObject {
-public:
-  char sceneState[0x60];
-  NiTransform m_world;
-};
 
 // Get3D occupies slot 140 in the reference's primary table.
 struct RefMethods {
@@ -92,7 +87,7 @@ void mem_ObjectReference_SplineTranslateToRefNode(BSScript::IVirtualMachine *apV
     const bool found = spnode != 0;
     if (found) {
       NiPoint3 eulerAngles;
-      const NiTransform &world = spnode->m_world;
+      const NiTransform &world = spnode->m_kWorld;
       world.m_Rotate.ToEulerAnglesXYZ(eulerAngles.x, eulerAngles.y, eulerAngles.z);
       pPath->SetupSpline(apSelf->data.Location, apSelf->data.Angle, world.m_Translate, eulerAngles, arg3,
                          arg4, DAT_14381d0f8 * arg5);

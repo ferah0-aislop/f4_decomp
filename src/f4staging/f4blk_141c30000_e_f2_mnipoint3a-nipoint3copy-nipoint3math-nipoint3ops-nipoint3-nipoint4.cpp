@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c3e760
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -28,7 +29,6 @@ namespace f4m_141c3e760 {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiObjectNET;
 class NiAVObject;
 
 static inline void SetRow(NiPoint4 &row, const NiPoint3 &axis) {
@@ -149,11 +149,6 @@ public:
     float m_fLastTime;
 };
 
-class NiObjectNET : public NiRefObject {
-public:
-    virtual ~NiObjectNET();
-    char objectNetState[0x18];
-};
 
 class NiAVObject : public NiObjectNET {
 public:

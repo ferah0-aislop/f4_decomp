@@ -12,6 +12,7 @@
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "TESDescription.h"
 
 // @f4 0x14069f050
 namespace f4m_14069f050 {
@@ -251,14 +252,6 @@ class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
 };
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
-};
 // A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSPropertySheet : public BaseFormComponent {
 public:
@@ -369,13 +362,6 @@ class DynamicMemoryManagementPol;
 
 
 
-// src: RTTI, description component
-class TESDescription : public BaseFormComponent
-{
-    TESFile* descriptionFile;  // src: reasoned from the description's file-backed storage
-    uint32_t fileOffset;
-    uint32_t chunkSize;
-};
 
 // src: PC_PDB_2019, editor ID string specialization
 template <class CharT, int MaxLength, class MemoryPolicy>

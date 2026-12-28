@@ -12,6 +12,7 @@
 #include <float.h>
 #include <stdint.h>
 #include <atomic>
+#include "NiTArray.h"
 
 // @f4 0x1410231b0
 namespace f4m_1410231b0 {
@@ -52,18 +53,6 @@ class CombatGroup;
 template <class T>
 class NiTMallocInterface;
 
-template <class T, class Allocator>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usEffectiveSize;
-    unsigned short m_usGrowBy;
-};
 
 template <class T>
 class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> >

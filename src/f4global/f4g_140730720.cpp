@@ -19,15 +19,16 @@
 #include "NiPointer.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 using namespace DirectX;
 
-class NiAVObject;
 class NiCloningProcess;
 class NiCollisionObject;
 class NiExtraDataContainer;
 class NiGeometry;
-class NiNode;
 class NiObjectGroup;
 class NiProperty;
 class NiRTTI;
@@ -66,25 +67,8 @@ public:
     float b;
 };
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    unsigned char pad_00b0[0x70];
-};
 
-class NiNode : public NiAVObject {
-public:
-    unsigned char pad_0120[0x20];
-};
 
 class BSGeometry : public NiAVObject {
 public:

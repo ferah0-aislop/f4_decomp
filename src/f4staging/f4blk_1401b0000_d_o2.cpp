@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1401b0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Actor.h"
 #include <emmintrin.h>
+#include "BGSObjectInstance.h"
 
 // @f4 0x1401bd020
 namespace f4m_1401bd020 {
@@ -875,12 +877,6 @@ namespace f4m_1401bda60 {
 class TESForm;
 class TBO_InstanceData;
 class NiNode;
-class BGSObjectInstance {
-public:
-  TESForm *object;
-  TBO_InstanceData *instanceData;
-  BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData) throw();
-};
 class BIPOBJECT {
 public:
   BGSObjectInstance parent;

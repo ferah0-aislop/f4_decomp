@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x141409050
 namespace f4m_141409050 {
@@ -390,10 +391,6 @@ struct CachedErrorMessageImpl : CachedErrorMessageBase {
     BSFixedString name;
 };
 
-struct ActorValueInfo {
-    unsigned char field_0000[0x16c];
-    unsigned int flags;
-};
 
 struct ValueModifier {
     virtual void Slot00() {}
@@ -422,7 +419,7 @@ extern char DAT_142da8880;
 void FUN_141409690(VirtualMachine* vm, unsigned int stackId, TESObjectREFR* object, ActorValueInfo* actorValue, float amount)
 {
     if (actorValue != nullptr) {
-        bool scriptLocked = ((actorValue->flags >> 3) & 1) != 0;
+        bool scriptLocked = ((actorValue->uFlags >> 3) & 1) != 0;
         if (!scriptLocked) {
             object->modifier.Slot06(0, actorValue, amount);
             return;

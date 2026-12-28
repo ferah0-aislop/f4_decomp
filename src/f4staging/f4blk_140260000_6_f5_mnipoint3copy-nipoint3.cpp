@@ -10,6 +10,7 @@
 #include <string.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140266340
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -66,17 +67,6 @@ public:
     uint64_t unk118;
 };
 
-template <class TElement>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    TElement* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {

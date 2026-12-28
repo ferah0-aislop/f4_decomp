@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140f16020
 namespace f4m_140f16020 {
@@ -1119,10 +1120,6 @@ int FUN_140f16680(Array* apArg1, Functor* apArg2)
 
 // @f4 0x140f166f0
 namespace f4m_140f166f0 {
-class BGSSaveGameBuffer {
-public:
-    void SaveDataEndian(const void* pData, unsigned int uiSize, unsigned int uiEndianSize, unsigned int uiFlags);
-};
 
 // BSTempEffect: only the virtual slots this function uses are named (0x168, 0x178, 0x180).
 class BSTempEffect {

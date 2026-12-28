@@ -7,6 +7,8 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
+#include "BGSLocation.h"
 
 // @f4 0x140d9a170
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -46,13 +48,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  bool operator==(const BSPointerHandle &aRhs) const {
-    return this->iBits == aRhs.iBits;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
@@ -183,10 +178,6 @@ public:
   const BGSLoadGameSubBuffer &GetSavedHavokData() const;
 };
 
-class BGSLocation {
-public:
-  static void SetRefMetaDataSeenTime(unsigned auiRefID, unsigned auiVal);
-};
 
 class ActorMover {
 public:

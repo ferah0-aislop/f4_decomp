@@ -4,6 +4,7 @@
 #include "AIProcess.h"
 #include "NiPointer.h"
 #include "ExtraDataList.h"
+#include "TESFaction.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 typedef NiPointer<TESObjectREFR> RefPointer;
@@ -51,7 +52,6 @@ bool FUN_140023870(const ActorHandle &aHandle, NiPointer<Actor> &spSmartPointerO
 }
 
 typedef NiPointer<Actor> ActorPointer;
-class TESFaction : public TESForm {};
 class TESBoundObject : public TESForm {};
 class PackageTarget;
 struct PACKAGE_DATA {

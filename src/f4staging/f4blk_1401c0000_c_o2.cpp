@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x1401cc0a0
 namespace f4m_1401cc0a0 {
@@ -972,13 +973,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template <class T>
-struct NiTObjectArray
-{
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize, m_usSize;
-};
 
 class NiNode : public NiAVObject
 {

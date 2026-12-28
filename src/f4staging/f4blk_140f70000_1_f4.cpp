@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
 #include "TESBoundObject.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140f71b00
 namespace f4m_140f71b00 {
@@ -69,7 +70,6 @@ void FUN_140f71b00(Container* container, void* context)
 namespace f4m_140f71da0 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class TBO_InstanceData;
-struct BGSObjectInstance {TESBoundObject* object;TBO_InstanceData* instanceData;};
 class BGSEquipSlot;
 class EquippedItemData;
 class EquippedWeaponData {
@@ -111,7 +111,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<EquippedAttackVisitor>
  if(items){
   BSTArrayConstIterator<EquippedItem> current=items->begin();const EquippedItem* end=items->end();
   for(;current!=end;++current){
-   if(current->Item.object->cFormType==aeFormType){if(arFunctor(*current)==BSContainer::Stop){result=BSContainer::Stop;break;}}
+   if(current->Item.pObject->cFormType==aeFormType){if(arFunctor(*current)==BSContainer::Stop){result=BSContainer::Stop;break;}}
   }
  }
  return result;

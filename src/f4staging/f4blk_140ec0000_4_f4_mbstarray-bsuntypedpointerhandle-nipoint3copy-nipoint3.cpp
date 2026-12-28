@@ -12,6 +12,8 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
+#include "BSPointerHandleManager.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140ec4430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,13 +28,6 @@ namespace f4m_140ec4430 {
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-template <class H> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 
@@ -93,10 +88,6 @@ static inline const Methods& MethodsOf(Object* object) {
     return **reinterpret_cast<const Methods* const*>(object);
 }
 
-class NiObjectNET : public NiRefObject {
-public:
-    char objectData[0x20];
-};
 class NiAVObject : public NiObjectNET {
 public:
     static void *operator new(size_t);

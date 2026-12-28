@@ -4,6 +4,9 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "FORM.h"
+#include "TESFile.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140562070
 namespace f4m_140562070 {
@@ -223,11 +226,6 @@ bool FUN_140562380(Target_140562380* target, Source_140562380* source)
 namespace f4m_1405623c0 {
 class BGSPerk;
 
-class ActorValueInfo {
-public:
-    uint8_t pad00[0x14];
-    uint32_t formID;
-};
 
 class ActorValue {
 public:
@@ -294,7 +292,7 @@ BGSEntryPointFunctionData* BGSEntryPointFunctionDataTwoValue::CheckConvert(unsig
         converted = new BGSEntryPointFunctionDataAVAndValue(*this);
         converted->fValue = fValue2;
         const ActorValueInfo* av = ActorValue::RemapActorValueIndex(static_cast<int>(fValue1));
-        uint32_t formID = av ? av->formID : 0;
+        uint32_t formID = av ? av->iFormID : 0;
         converted->pActorValue = reinterpret_cast<const ActorValueInfo*>(static_cast<uintptr_t>(formID));
     }
     return converted;
@@ -745,17 +743,6 @@ enum CHUNK_ID
     CHUNK_EPFD = 'DFPE'
 };
 
-// src: PC_PDB_2019 (FORM: the header of the record being read)
-struct FORM
-{
-    unsigned int form;            // 00
-    unsigned int length;          // 04
-    unsigned int flags;           // 08
-    unsigned int formID;          // 0c
-    unsigned int versionControl;  // 10
-    unsigned short formVersion;   // 14
-    unsigned short vcVersion;     // 16
-};
 
 // src: PC_PDB_2019 (BSTHashMap<unsigned int, TESFile*>, the scatter table's fields)
 struct TESFileMap
@@ -771,34 +758,6 @@ struct TESFileMap
     void* pEntries;            // 28
 };
 
-// src: PC_PDB_2019 (TESFile, the members up to the current chunk)
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apData, unsigned int auiSize);
-
-    int m_lastError;                          // 000
-    TESFile* pThreadSafeParent;               // 008
-    TESFileMap ThreadSafeFileMap;             // 010
-    void* spPageCache;                        // 040
-    BSFile* m_pLockedFile;                    // 048
-    BSFile* m_pFile;                          // 050
-    TESBitArrayFile* pFormUserDataBitArray;   // 058
-    TESBitArrayFile* pFormVersionBitArray;    // 060
-    TESBitArrayFile* pFormIDBitArray;         // 068
-    char m_Filename[260];                     // 070
-    char m_Path[260];                         // 174
-    char* m_pBuffer;                          // 278
-    unsigned int m_uiBufferAllocSize;         // 280
-    unsigned int m_firstCellOffset;           // 284
-    unsigned int m_currCellOffset;            // 288
-    TESObjectCELL* m_pCurrCell;               // 290
-    unsigned int m_currRefOffset;             // 298
-    FORM m_currentform;                       // 29c
-    CHUNK_ID m_currentchunkID;                // 2b4
-    unsigned int m_actualChunkSize;           // 2b8
-};
 
 // src: PC_PDB_2019 (BGSLocalizedString)
 class BGSLocalizedString
@@ -842,12 +801,12 @@ bool BGSEntryPointFunctionDataActivateChoice::LoadImpl(TESFile* apFile)
         break;
 
     case CHUNK_EPF3:
-        if (apFile->m_currentform.formVersion < 35)
+        if (apFile->m_currentform.sFormVersion < 35)
         {
             apFile->GetChunkData(&usFlags, sizeof(usFlags));
             usID = 0xffff;
         }
-        else if (apFile->m_currentform.formVersion < 127)
+        else if (apFile->m_currentform.sFormVersion < 127)
         {
             bResult = apFile->m_actualChunkSize == 4;
             if (bResult)

@@ -38,6 +38,8 @@
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
+#include "BGSKeywordForm.h"
+#include "BGSLocation.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -68,7 +70,6 @@ class ActorMagicCaster;
 class ActorMover;
 class BGSDialogueBranch;
 class BGSKeyword;
-class BGSLocation;
 struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
@@ -157,43 +158,8 @@ public:
 
 
 
-// src: PC_PDB_2019 BGSKeywordForm (0x20)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    BGSKeyword** pKeywordsA;   // 0x10
-    unsigned int uiNumKeywords;   // 0x18
-};
 
 
-// src: PC_PDB_2019 BGSLocation (fields up to the last one used)
-class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
-public:
-    struct KEYWORD_DATA {   // src: PC_PDB_2019 BGSLocation::KEYWORD_DATA
-        BGSKeyword* pKeyword;   // 0x0
-        float fData;   // 0x8
-    };
-    BGSLocation* pParentLoc;   // 0x50
-    TESFaction* pUnreportedCrimeFaction;   // 0x58
-    BGSMusicType* pMusicType;   // 0x60
-    BGSEncounterZone* pZone;   // 0x68
-    BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hWorldLocMarker;   // 0x70
-    float fWorldLocRadius;   // 0x74
-    float fActorFadeMult;   // 0x78
-    BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hHorseLocMarker;   // 0x7c
-    BSTArray<SpecialRefData,BSTArrayHeapAllocator> SpecialRefsA;   // 0x80
-    BSTArray<UniqueNPCData,BSTArrayHeapAllocator> UniqueNPCsA;   // 0x98
-    OverrideData* pOverrideData;   // 0xb0
-    BSTArray<unsigned int,BSTArrayHeapAllocator> NewUnloadedRefsA;   // 0xb8
-    BSTArray<BSTTuple<BGSLocationRefType *,unsigned int>,BSTArrayHeapAllocator> NewSpecialRefsA;   // 0xd0
-    NiPointer<QueuedPromoteLocationReferencesTask> spPromoteRefsTask;   // 0xe8
-    BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator> PromotedRefsArray;   // 0xf0
-    volatile int iLoadedCount;   // 0x108  src: PC_PDB_2019 BGSLocation::iLoadedCount volatile
-    unsigned int uiFileOffset;   // 0x10c
-    BSTArray<BGSLocation::KEYWORD_DATA,BSTArrayHeapAllocator> KeywordDataA;   // 0x110
-    BSSpinLock LocLoadedLock;   // 0x128
-    unsigned int uiLastChecked;   // 0x130
-    bool bCleared;   // 0x134
-};
 
 // src: PC_PDB_2019 ENCOUNTER_ZONE_DATA (fields up to the last one used)
 struct ENCOUNTER_ZONE_DATA {

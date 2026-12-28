@@ -11,15 +11,11 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "BaseExtraList.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x141044c00
 namespace f4m_141044c00 {
 class ActorValueInfo;
-class BGSObjectInstance {
-public:
-    TESForm* pObject;
-    void* spInstanceData;
-};
 struct ArrayIteratorBase { ~ArrayIteratorBase() {} };
 template<class T> struct ArrayIterator : ArrayIteratorBase {
     T* current;

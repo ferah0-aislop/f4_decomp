@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "TESFullName.h"
+#include "TESDescription.h"
 
 // @f4 0x140bf9040
 namespace f4m_140bf9040 {
@@ -106,13 +107,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 }
 
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    unsigned int uiDescriptionText;   // meaning unknown
-};
 
 class TESIcon : public BaseFormComponent
 {

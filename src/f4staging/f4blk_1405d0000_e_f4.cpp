@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESFileArray.h"
 
 // @f4 0x1405de200
 namespace f4m_1405de200 {
@@ -76,11 +77,6 @@ public:
 
 class TESFile;
 
-struct TESFileArray
-{
-    TESFile** pFiles;
-    uint32_t uiCount;
-};
 
 class TESForm
 {
@@ -91,7 +87,7 @@ public:
     void InitItem();
 
     bool GetInitialized() const { return (uiFormFlags >> 3) & 1; }
-    uint32_t GetFileCount() const { return pSourceFiles ? pSourceFiles->uiCount : 0; }
+    uint32_t GetFileCount() const { return pSourceFiles ? pSourceFiles->uiSize : 0; }
 
     TESFileArray* pSourceFiles;  // +0x08
     uint32_t uiFormFlags;        // +0x10

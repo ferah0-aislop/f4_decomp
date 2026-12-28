@@ -17,6 +17,7 @@
 #include "NiPoint3A.h"
 #include "BGSEquipIndex.h"
 #include "TESObjectCELL.h"
+#include "HandleManager.h"
 
 // Q14: the game moves these point locals and temporaries with aligned 16-byte moves; the kit NiPoint3A declares no alignment
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -82,7 +83,6 @@ class Actor;
 class TESRace;
 class BGSTextureSet;
 class BGSImpactDataSet;
-class HandleManager;
 class bhkWorld;
 class hknpShape;
 
@@ -92,9 +92,7 @@ enum PLAYER_ACTION { PLAYER_ACTION_DESTROY_OBJECT = 9 };
 
 // src: PC_PDB_2019 (NiAVObject: the reference count only)
 // The handle manager, as the game's handle look-ups use it.
-class HandleManager
-{
-};
+
 
 template<class T, class Manager>
 class BSPointerHandleManagerInterface

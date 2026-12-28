@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include "WEAPON_STATE.h"
 #include "BSFixedString.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d91410
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -73,13 +74,6 @@ public:
     bool IsReady() const;
 };
 
-template<class TReferencedType, class THandleType> class BSPointerHandle : public THandleType
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& rhs) : THandleType(rhs) {}
-    BSPointerHandle& operator=(const BSPointerHandle& rhs) { this->iBits = rhs.iBits; return *this; }
-};
 
 // The handle manager's table entry: the entry's handle bits, then the object.
 struct BSHandleEntry

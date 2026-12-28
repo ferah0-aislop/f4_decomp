@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x1404230b0
 namespace f4m_1404230b0 {
@@ -415,21 +416,6 @@ public:
 };
 
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    unsigned short GetSize() const { return m_usSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;                // 0x08
-    unsigned short m_usMaxSize;   // 0x10
-    unsigned short m_usSize;      // 0x12
-    unsigned short m_usESize;     // 0x14
-    unsigned short m_usGrowBy;    // 0x16
-};
 
 class NiNode : public NiAVObject
 {
@@ -797,21 +783,6 @@ public:
     virtual NiNode* IsNode();
 };
 
-// src: modding community (NiTObjectArray)
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T GetAt(uint32_t index) const { return data[index]; }
-
-    T*       data;     // 0x08
-    uint16_t capacity; // 0x10
-    uint16_t count;    // 0x12
-    uint16_t used;
-    uint16_t growBy;
-};
 
 // src: RTTI (NiNode); layout src: modding community.
 class NiNode : public NiAVObject
@@ -842,7 +813,7 @@ uint32_t FUN_140423a50(NiAVObject* object, SceneVisitor* visitor)
             NiNode* node = object->IsNode();
             if (node)
             {
-                uint32_t count = node->children.count;
+                uint32_t count = node->children.m_usSize;
                 for (uint32_t index = 0; index < count; ++index)
                 {
                     if (result == 1)

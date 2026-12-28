@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiTArray.h"
 
 // @f4 0x140d9cc00
 namespace f4m_140d9cc00 {
@@ -68,15 +69,6 @@ public:
 
 template <class T> class NiTNewInterface;
 
-template <class T, class Allocator> class NiTArray {
-    T* data;
-    uint16_t capacity, size, count, growBy;
-
-public:
-    virtual ~NiTArray();
-    unsigned int GetSize() const { return size; }
-    const T& GetAt(unsigned int index) const { return data[index]; }
-};
 
 template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {};
 

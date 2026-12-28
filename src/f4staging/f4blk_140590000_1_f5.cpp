@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1405911d0
 namespace f4m_1405911d0 {
@@ -17,13 +18,6 @@ namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  typedef Base HandleBase;
-public:
-  BSPointerHandle() { value = 0; }
-  BSPointerHandle(const BSPointerHandle &other) { value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;

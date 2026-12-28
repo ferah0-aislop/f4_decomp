@@ -22,6 +22,7 @@
 #include "TESForm.h"
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140012c70
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -48,7 +49,6 @@ class Actor;
 class AIProcess;
 class BGSAction;
 class BGSPackageDataList;
-class NiAVObject;
 class PackageTarget;
 class TESIdleForm;
 class TESObjectREFR;
@@ -149,12 +149,6 @@ public:
     uint8_t unknown308[0x188];
 };
 
-class NiAVObject
-{
-public:
-    uint8_t unknown000[0x70];
-    NiTransform m_localTransform;
-};
 
 class IProcedureTreeExecState
 {
@@ -416,13 +410,13 @@ void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
             NiAVObject* pHeadNode = FUN_140e78520(pProcess);
             if (pHeadNode)
             {
-                __declspec(align(16)) NiPoint3A kHeadPos(pHeadNode->m_localTransform.m_Translate); // Q14: aligned temporaries as the engine's aligned point type gives
+                __declspec(align(16)) NiPoint3A kHeadPos(pHeadNode->m_kWorld.m_Translate); // Q14: aligned temporaries as the engine's aligned point type gives
                 __declspec(align(16)) NiPoint3A kDelta = SubtractPoints(spheadtrackTarget->data.Location, kHeadPos);
                 NiPoint3 vec = kDelta;
                 float fangleX = 0.0f;
                 float fangleY = 0.0f;
                 float fangleZ = 0.0f;
-                pHeadNode->m_localTransform.m_Rotate.ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
+                pHeadNode->m_kWorld.m_Rotate.ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
                 float fAngleDelta = vec.GetUnclampedZAngleFromVector() - fangleZ;
                 if (fAngleDelta != 0.0f)
                 {

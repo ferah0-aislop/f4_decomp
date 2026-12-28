@@ -29,6 +29,8 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BaseExtraList.h"
 #include "BGSEquipIndex.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -219,21 +221,8 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleM
 
 // RTTI at the NiAVObject vtable (0x142e150a8) establishes the base chain.
 // Only the prefix through the world transform is needed here.
-class NiObjectNET : public NiObject
-{
-public:
-    uint64_t unknown010;
-    uint64_t unknown018;
-    uint64_t unknown020;
-    uint64_t unknown028;
-};
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiTransform kLocal;   // 0x30
-    NiTransform kWorld;   // 0x70
-};
+
 
 class BSUtilities
 {
@@ -1311,7 +1300,7 @@ bool Projectile::ProcessImpacts()
                                     spTargetLimbObj = BSUtilities::GetObjectByName(sp3D, pBodyPart->sPartNode, true, true);
                                     if (spTargetLimbObj)
                                     {
-                                        newLocation = spTargetLimbObj->kWorld.m_Translate;
+                                        newLocation = spTargetLimbObj->m_kWorld.m_Translate;
                                     }
                                 }
                             }

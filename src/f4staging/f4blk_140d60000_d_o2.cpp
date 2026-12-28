@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
 
 // @f4 0x140d6d020
 namespace f4m_140d6d020 {
@@ -961,14 +962,6 @@ namespace f4m_140d6df70 {
 // src: PC_PDB_2019 0x140d6df70
 // ActorSounds::PlayWeaponIdleSound
 
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-
-    uint8_t objectHeader[0x98];
-    NiPoint3 worldTranslate;
-};
 
 
 class BSSoundHandle
@@ -1087,7 +1080,7 @@ void ActorSounds::PlayWeaponIdleSound(const Actor& arActor, BGSEquipIndex aEquip
         NiAVObject* root = arActor.Get3D();
         float distance;
         if (root && &arActor != DAT_1459d6fd0)
-            distance = FUN_141ac9a70()->GetListenerDistance(root->worldTranslate);
+            distance = FUN_141ac9a70()->GetListenerDistance(root->m_kWorld.m_Translate);
         else
             distance = 0.0f;
         const unsigned int flags = (&arActor == DAT_145aa4388 && DAT_1458ceb28->QCameraEquals(0)) ? 0x400 : 0;

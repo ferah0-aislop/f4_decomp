@@ -5,6 +5,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140317050
 namespace f4m_140317050 {
@@ -662,9 +663,6 @@ public:
 	static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 struct BSFurnitureMarker
 {

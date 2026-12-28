@@ -7,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -67,11 +68,6 @@ public:
 class NiAVObject : public NiObjectNET {};
 // Clone assignment calls the out-of-line specialization.
 template<> NiPointer<NiAVObject>& NiPointer<NiAVObject>::operator=(NiAVObject*);
-struct BGSObjectInstance {
-    TESForm *pObject;
-    // Only the identity of the instance is compared.
-    TBO_InstanceData *spInstanceData;
-};
 struct BIPOBJECT {
     BGSObjectInstance Parent;
     void *pModExtra, *pArmorAddon;

@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140182210
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -24,12 +25,6 @@ inline MemoryManager& GetMemoryManager()
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 
 
 class NiNode;

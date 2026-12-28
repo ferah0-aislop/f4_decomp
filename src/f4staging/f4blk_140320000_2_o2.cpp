@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x140322280
 namespace f4m_140322280 {
@@ -66,11 +67,6 @@ public:
     virtual ~BGSOpenCloseForm();
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
 // The first part of the class: up to the components this function returns.
 class TESObjectLIGH :

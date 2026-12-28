@@ -12,6 +12,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cfb010
 namespace f4m_141cfb010 {
@@ -252,9 +253,6 @@ uint16_t Object_141cfb390::FUN_141cfb390()
 // @f4 0x141cfb3a0
 namespace f4m_141cfb3a0 {
 
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 

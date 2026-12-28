@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140c0f690
 namespace f4m_140c0f690 {
@@ -273,19 +274,6 @@ enum ENUM_FORM_ID {
 
 
 
-// One item of an inventory and its stacks.  src: PC_PDB_2019 BGSInventoryItem
-class BGSInventoryItem {
-public:
-    // A stack of the item.  src: PC_PDB_2019 BGSInventoryItem::Stack
-    class Stack;
-
-    uint32_t GetEquippedStackID() const;
-    const Stack* GetStackAt(uint32_t index) const;
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* pObject;
-    Stack* spStackData;
-};
 
 bool HasIndexedStackActivity(const void* item, uint32_t index);
 

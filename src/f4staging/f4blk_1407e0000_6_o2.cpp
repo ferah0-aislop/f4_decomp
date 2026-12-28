@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1407e6020
 namespace f4m_1407e6020 {
@@ -21,12 +22,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_uiHandle(other.m_uiHandle) {}
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 template <class T>
 class NiTPointerAllocator {

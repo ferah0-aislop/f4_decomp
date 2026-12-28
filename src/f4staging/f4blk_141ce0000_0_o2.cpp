@@ -7,6 +7,7 @@
 #include <string.h>
 #include "NiRefObject.h"
 #include <new>
+#include "NiObject.h"
 
 // @f4 0x141ce01a0
 namespace f4m_141ce01a0 {
@@ -646,9 +647,6 @@ public:
     void* pData;
 };
 
-class NiObject : public NiRefObject
-{
-};
 
 class NiTimeController;
 class NiExtraDataContainer;

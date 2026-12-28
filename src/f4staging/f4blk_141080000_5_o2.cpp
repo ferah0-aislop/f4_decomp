@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x141085040
 namespace f4m_141085040 {
@@ -172,12 +173,6 @@ public:
     unsigned int bits;
 };
 
-template <class T, class H> class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : handle(other.handle) {}
-    H handle;
-};
 
 struct HandleRefObject {
     void** vptr;

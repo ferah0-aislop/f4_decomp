@@ -5,6 +5,7 @@
 #include <new>
 #include "BSFaceGenAnimationData.h"
 #include "BSTArray.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e78010
 namespace f4m_140e78010 {
@@ -1251,8 +1252,6 @@ private:
     uint32_t value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

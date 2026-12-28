@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
 
 // @f4 0x140fe0300
 namespace f4m_140fe0300 {
@@ -480,16 +481,6 @@ public:
 };
 
 
-class NiAVObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount()
-	{
-		if (_InterlockedDecrement((long*)&m_uiRefCount) == 0)
-			DeleteThis();
-	}
-};
 
 class TBO_InstanceData
 {

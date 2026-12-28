@@ -16,6 +16,8 @@
 #include <DirectXMath.h>
 #include <d3d11.h>
 #include "BSTArray_inst.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 static const float NI_PI = 3.1415927f;
 
@@ -87,23 +89,7 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    unsigned char pad10[0x18];
-};
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    void Update(NiUpdateData& arData);
-    void CopyTransforms(const NiAVObject* apSrc);
-
-    unsigned char pad28[0x08];
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    unsigned char padB0[0x70];
-};
 
 class NiLight : public NiAVObject
 {

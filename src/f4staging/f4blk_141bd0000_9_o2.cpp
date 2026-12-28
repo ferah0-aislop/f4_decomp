@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <cstdint>
 #include <stddef.h>
+#include "NiObject.h"
 
 // @f4 0x141bd90d0
 namespace f4m_141bd90d0 {
@@ -242,11 +243,6 @@ void FUN_141b0f450(void* manager, int* state) throw();
 
 void NiFree(void* p) throw();
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject() throw() {}
-};
 
 class NiAdditionalGeometryData : public NiObject
 {
@@ -565,12 +561,6 @@ public:
     Reader* reader;     // +0x398: the byte source the loader reads through
 };
 
-class NiObject {
-public:
-    virtual void slot0();
-    void FUN_141b94a40(NiStream&);
-    void* f8;
-};
 
 // Reads n bytes into data and accounts for them on the stream.
 inline void ReadBytes(NiStream& stream, void* data, size_t n) {

@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x14104f000
 namespace f4m_14104f000 {
@@ -570,12 +571,6 @@ struct CombatInventoryItemShield : CombatInventoryItem {
     float fMaxRange;
 };
 
-struct BGSSaveFormBuffer {
-    unsigned char reserved[8];
-    unsigned char* pBuffer;
-    uint32_t iBufferSize;
-    uint32_t iBufferPosition;
-};
 
 void FUN_14104dc90(CombatInventoryItemShield* aThis, BGSSaveFormBuffer* aBuffer);
 void FUN_140d0a110(BGSSaveFormBuffer* aBuffer, uint32_t aNewSize);
@@ -587,7 +582,7 @@ void FUN_14104f560(CombatInventoryItemShield* aThis, BGSSaveFormBuffer* aBuffer)
     uint32_t newPos = aBuffer->iBufferPosition + 4;
     if (newPos > aBuffer->iBufferSize)
         FUN_140d0a110(aBuffer, newPos);
-    *(float*)(aBuffer->pBuffer + aBuffer->iBufferPosition) = fMaxRange;
+    *(float*)(aBuffer->m_buffer + aBuffer->iBufferPosition) = fMaxRange;
     aBuffer->iBufferPosition = newPos;
 }
 }   // namespace f4m_14104f560

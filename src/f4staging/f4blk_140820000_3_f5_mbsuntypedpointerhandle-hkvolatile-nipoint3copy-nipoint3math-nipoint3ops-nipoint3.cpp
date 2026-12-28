@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
 #include <intrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x140823130
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -210,7 +211,6 @@ struct hknpModifierManager {
   char m_modifiers[0x5e8];
   hknpCollisionFilter *m_collisionFilter;
 };
-class NiAVObject;
 class bhkNPCollisionObject {
 public:
   char objectHeader[0x10];
@@ -281,11 +281,6 @@ struct WorldReadLock {
   }
 };
 static inline float squaredLength(const NiPoint3 &p) { return p.Dot(p); }
-class NiAVObject {
-public:
-  char objectData[0xbc];
-  float worldBoundRadius;
-};
 class Actor;
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
@@ -371,7 +366,7 @@ bool Pick(bhkWorld *apWorld, const NiPoint3 &arFrom, NiPoint3 &arTo, Actor *&arC
     arTo = arFrom + dir * closest;
   if (pclosestActor) {
     if (pclosestActorAV) {
-      float bound = pclosestActorAV->worldBoundRadius;
+      float bound = pclosestActorAV->m_kWorldBound.m_fRadius;
       const float cap = DAT_14374c578;
       if (bound > cap)
         radius += cap;

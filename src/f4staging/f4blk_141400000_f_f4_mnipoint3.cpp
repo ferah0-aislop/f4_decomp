@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSPointerHandle.h"
+#include "NiAVObject.h"
 
 // @f4 0x14140ff30
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -17,10 +19,6 @@ namespace f4m_14140ff30 {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 
-// src: PC_PDB_2019 (NiAVObject)
-class NiAVObject : public NiRefObject
-{
-};
 
 
 // src: PC_PDB_2019 (NiPoint3A)
@@ -136,9 +134,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle
-{
-};
 
 class TESObjectCELL;
 

@@ -10,6 +10,9 @@
 #include "TESObjectREFR.h"
 #include <stddef.h>
 #include "TESFullName.h"
+#include "TESFile.h"
+#include "TESReactionForm.h"
+#include "FACTION_CRIME_DATA.h"
 
 // @f4 0x1405a4050
 namespace f4m_1405a4050 {
@@ -498,20 +501,6 @@ struct FACTION_DATA {
     uint32_t pad04;
 };
 
-struct FACTION_CRIME_DATA {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    bool bArrest;
-    bool bAttackOnSight;
-    uint16_t unk32;
-    uint32_t unk34;
-    uint64_t unk38;
-    uint64_t unk40;
-};
 
 struct FACTION_VENDOR_DATA {
     uint16_t unk00;
@@ -539,11 +528,6 @@ struct AITimeStamp {
 
 
 
-class TESReactionForm {
-public:
-    virtual ~TESReactionForm() {}
-    uint64_t pad08[3];
-};
 
 class TESFaction : public TESForm, public TESFullName, public TESReactionForm {
 public:
@@ -568,8 +552,8 @@ void TESFaction::InitializeData()
     iMinorCrime = 0;
     memset(&data, 0, 4);
     memset(&CrimeData, 0, sizeof(CrimeData));
-    CrimeData.bArrest = true;
-    CrimeData.bAttackOnSight = true;
+    CrimeData.Crimevalues.bArrest = true;
+    CrimeData.Crimevalues.bAttackOnSight = true;
     memset(&VendorData, 0, sizeof(VendorData));
     VendorData.unk08 = 1;
     VendorData.unk02 = 0x18;
@@ -657,14 +641,6 @@ namespace f4m_1405a47c0 {
 // src: RTTI (TESFaction). Loads a faction record from the plugin file:
 // reads every chunk (ranks, reactions, crime and vendor data).
 
-struct TESFile
-{
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -803,7 +779,7 @@ bool TESFaction::FUN_1405a47c0(TESFile* file)
             FUN_1401317f0(file, crimeValues, 0x14);
             break;
         case 'ATAD':
-            if (file->version < 9) {
+            if (file->m_currentform.sFormVersion < 9) {
                 char value;
                 FUN_1401523a0(this, file, &value, 1);
                 data = value;
@@ -831,9 +807,9 @@ bool TESFaction::FUN_1405a47c0(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                 char* text = buffer.data;
-                FUN_1401317f0(file, text, file->chunkSize);
+                FUN_1401317f0(file, text, file->m_actualChunkSize);
                 SetFormEditorID(text);
                 FUN_141b0ed40(&buffer);
                 context.Restore();
@@ -895,7 +871,7 @@ bool TESFaction::FUN_1405a47c0(TESFile* file)
         case 'MANI':
             if (rank) {
                 ScrapBuffer buffer;
-                FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                 char* text = buffer.data;
                 FUN_140131a50(file, text);
                 FUN_1400b6840(&rank->insignia, text);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1402e8810
 namespace f4m_1402e8810 {
@@ -17,10 +18,6 @@ extern unsigned int FUN_1401abb40(BGSInventoryList const *self, TESBoundObject c
 extern unsigned int FUN_1401abbb0(BGSInventoryList const *self, TESBoundObject const *apObject);
 extern unsigned int FUN_14021e9c0(void *self, TESBoundObject *aP0, unsigned int aP1);
 
-struct BGSInventoryItem {
-  void *object;
-  void *stack;
-};
 
 
 struct BSReadLockedList {

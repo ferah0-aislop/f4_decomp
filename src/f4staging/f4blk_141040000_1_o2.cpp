@@ -15,6 +15,7 @@
 #include <new>
 #include <type_traits>
 #include "NiPointer.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410413c0
 namespace f4m_1410413c0 {
@@ -631,18 +632,12 @@ public:
     COMBAT_WEAPON_TYPE GetCombatWeaponType(const InstanceData* instanceData) const;
 };
 
-class BGSObjectInstance
-{
-public:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
-};
 
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance
 {
 public:
-    T* GetObject() const { return static_cast<T*>(object); }
+    T* GetObject() const { return static_cast<T*>(this->pObject); }
 };
 
 class BGSEquipType
@@ -813,7 +808,7 @@ bool CombatInventory::AddRangedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& a
     Actor* attacker = spattacker.object;
     if (attacker->CanUseWeapon(arWeapon, true))
     {
-        const BGSEquipSlot* slot = BGSEquipType::GetEquipSlotForForm(arWeapon.object, arWeapon.instanceData);
+        const BGSEquipSlot* slot = BGSEquipType::GetEquipSlotForForm(arWeapon.pObject, arWeapon.spInstanceData);
         if (CheckSlot(slot))
         {
             CombatInventoryItem* item = nullptr;
@@ -821,7 +816,7 @@ bool CombatInventory::AddRangedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& a
             CombatUtilities::CalculateItemRanges(attacker, arWeapon, range, apAmmo);
             float score = CombatInventoryItemRanged::CalculateScore(pCombatController, arWeapon, apAmmo, range.maxRange);
             COMBAT_WEAPON_TYPE weaponType = arWeapon.GetObject()->GetCombatWeaponType(
-                reinterpret_cast<const TESObjectWEAP::InstanceData*>(arWeapon.instanceData));
+                reinterpret_cast<const TESObjectWEAP::InstanceData*>(arWeapon.spInstanceData));
 
             if (weaponType == CombatWeaponGrenade)
             {

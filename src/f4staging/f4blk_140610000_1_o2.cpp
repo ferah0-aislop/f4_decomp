@@ -5,6 +5,8 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESFile.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1406110a0
 namespace f4m_1406110a0 {
@@ -307,10 +309,6 @@ int FUN_140611b90(Closable221* self)
 // @f4 0x140611bc0
 namespace f4m_140611bc0 {
 
-// src: RTTI (form type 4)
-class BGSKeyword : public TESForm
-{
-};
 
 namespace BSStreamer
 {
@@ -532,17 +530,6 @@ enum ChunkID
     CHUNK_TRDT = 0x54445254,
 };
 
-class TESFile
-{
-public:
-    ChunkID FUN_1401316e0();                                      // type of the current chunk
-    bool FUN_1401317f0(void* buffer, uint32_t size);             // reads the current chunk
-
-    uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
-    uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
-};
 
 namespace BSStreamer
 {
@@ -694,7 +681,7 @@ void TESResponse::Load(TESFile* apFile)
 {
     if (!apFile)
         return;
-    if (apFile->FUN_1401316e0() == CHUNK_TRDA) {
+    if (apFile->GetTESChunk() == CHUNK_TRDA) {
         RESPONSE_DATA_FILE filedata;
         filedata.pFaceArchetype = 0;
         filedata.pVoiceSound = 0;
@@ -705,10 +692,10 @@ void TESResponse::Load(TESFile* apFile)
         filedata.bUseEmotionAnim = true;
         {
             BSStreamer::ScrapStreamer stream;
-            stream.m_size = apFile->m_chunkSize;
+            stream.m_size = apFile->m_actualChunkSize;
             stream.FUN_141b47f50();
-            stream.Start(apFile->m_formVersion);
-            if (apFile->FUN_1401317f0(stream.m_data, stream.m_size))
+            stream.Start(apFile->m_currentform.sFormVersion);
+            if (apFile->GetChunkData(stream.m_data, stream.m_size))
                 filedata.LoadFrom(stream);
             stream.FUN_141b47fb0();
         }
@@ -719,7 +706,7 @@ void TESResponse::Load(TESFile* apFile)
         FaceArchetype.usIndex = BGSKeyword::GetIndexForTypedKeyword(filedata.pFaceArchetype, BGSKeyword::KT_FACE_ARCHETYPE);
         SetCameraTargetAlias(filedata.uiCameraTargetAlias);
         SetCameraLocationAlias(filedata.uiCameraLocationAlias);
-    } else if (apFile->FUN_1401316e0() == CHUNK_TRDT) {
+    } else if (apFile->GetTESChunk() == CHUNK_TRDT) {
         RESPONSE_DATA_OLD oldData;
         oldData.uiEmotionType = 0;
         oldData.usInterruptPercentage = 0;
@@ -728,7 +715,7 @@ void TESResponse::Load(TESFile* apFile)
         oldData.cResponseNumber = 0;
         oldData.uiVoiceSoundFormID = 0;
         oldData.bUseEmotionAnim = true;
-        apFile->FUN_1401317f0(&oldData, sizeof(oldData));
+        apFile->GetChunkData(&oldData, sizeof(oldData));
         Data.bUseEmotionAnim = oldData.bUseEmotionAnim;
         Data.cResponseNumber = oldData.cResponseNumber;
         Data.usInterruptPercentage = oldData.usInterruptPercentage;

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSPointerHandle.h"
 
 // @f4 0x140f16450
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -39,11 +40,6 @@ public:
     unsigned int iBits;
 };
 
-// src: PDB 1.10.155 (class template, the base)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 // src: PDB 1.10.155 (struct, the member, IncRef and DecRef)
 struct BSIntrusiveRefCounted

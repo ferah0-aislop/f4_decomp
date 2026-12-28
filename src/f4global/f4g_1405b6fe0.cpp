@@ -17,6 +17,7 @@
 #include <new>
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // src: PC_PDB_2019 0x1405b6fe0 (function name, parameter names and the locals)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout names of the stand-in types; template parameter
@@ -230,11 +231,6 @@ public:
 class TESObjectREFR;
 
 
-class BGSInventoryItem
-{
-public:
-    class Stack;
-};
 
 // src: PDB 1.10.155 (class template, members, SPrintF with its parameters; the size, 0x10)
 template <class T, int Index, template <class, int> class TAllocator>

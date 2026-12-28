@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140b1f640
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -19,13 +20,6 @@ namespace f4m_140b1f640 {
 // src: PDB 1.10.155 (class, struct, member and method names and the layouts of the stand-in types; untouched ranges are gaps
 // named by their offset)
 
-// src: PDB 1.10.155 (base; the size, 0x10)
-// src: PDB 1.10.155 (base; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    uint8_t unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x120)
 class NiAVObject : public NiObjectNET

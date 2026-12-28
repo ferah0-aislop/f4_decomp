@@ -11,6 +11,8 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "MagicItem.h"
 
 // @f4 0x1411600f0
 namespace f4m_1411600f0 {
@@ -429,43 +431,6 @@ public:
     State eState;              // +30 guess
 };
 
-// The slots before GetCastingType are placeholders: they are not used here.
-class MagicItem : public TESForm
-{
-public:
-    virtual void UnknownVirtual250();
-    virtual void UnknownVirtual258();
-    virtual void UnknownVirtual260();
-    virtual void UnknownVirtual268();
-    virtual void UnknownVirtual270();
-    virtual void UnknownVirtual278();
-    virtual void UnknownVirtual280();
-    virtual void UnknownVirtual288();
-    virtual void UnknownVirtual290();
-    virtual void UnknownVirtual298();
-    virtual void UnknownVirtual2A0();
-    virtual void UnknownVirtual2A8();
-    virtual void UnknownVirtual2B0();
-    virtual void UnknownVirtual2B8();
-    virtual void UnknownVirtual2C0();
-    virtual void UnknownVirtual2C8();
-    virtual void UnknownVirtual2D0();
-    virtual void UnknownVirtual2D8();
-    virtual void UnknownVirtual2E0();
-    virtual void UnknownVirtual2E8();
-    virtual void UnknownVirtual2F0();
-    virtual void UnknownVirtual2F8();
-    virtual void UnknownVirtual300();
-    virtual void UnknownVirtual308();
-    virtual void UnknownVirtual310();
-    virtual void UnknownVirtual318();
-    virtual void UnknownVirtual320();
-    virtual void UnknownVirtual328();
-    virtual void UnknownVirtual330();
-    virtual void UnknownVirtual338();
-    virtual void UnknownVirtual340();
-    virtual MagicSystem::CastingType GetCastingType() const;  // name is a guess (returns a data field)
-};
 
 class CombatInventoryItem;
 
@@ -567,11 +532,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  template <class U> BSPointerHandle(const BSPointerHandle<U, Handle> &aRhs) { this->iBits = aRhs.iBits; }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 struct HandleEntry {
@@ -607,11 +567,6 @@ namespace MagicSystem {
 enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
 enum CastingType { CONSTANT_EFFECT, FIRE_AND_FORGET, CONCENTRATION, SCROLL };
 }
-class MagicItem {
-public:
-  virtual void SpellVirtual0(); virtual void SpellVirtual1(); virtual void SpellVirtual2(); virtual void SpellVirtual3(); virtual void SpellVirtual4(); virtual void SpellVirtual5(); virtual void SpellVirtual6(); virtual void SpellVirtual7(); virtual void SpellVirtual8(); virtual void SpellVirtual9(); virtual void SpellVirtual10(); virtual void SpellVirtual11(); virtual void SpellVirtual12(); virtual void SpellVirtual13(); virtual void SpellVirtual14(); virtual void SpellVirtual15(); virtual void SpellVirtual16(); virtual void SpellVirtual17(); virtual void SpellVirtual18(); virtual void SpellVirtual19(); virtual void SpellVirtual20(); virtual void SpellVirtual21(); virtual void SpellVirtual22(); virtual void SpellVirtual23(); virtual void SpellVirtual24(); virtual void SpellVirtual25(); virtual void SpellVirtual26(); virtual void SpellVirtual27(); virtual void SpellVirtual28(); virtual void SpellVirtual29(); virtual void SpellVirtual30(); virtual void SpellVirtual31(); virtual void SpellVirtual32(); virtual void SpellVirtual33(); virtual void SpellVirtual34(); virtual void SpellVirtual35(); virtual void SpellVirtual36(); virtual void SpellVirtual37(); virtual void SpellVirtual38(); virtual void SpellVirtual39(); virtual void SpellVirtual40(); virtual void SpellVirtual41(); virtual void SpellVirtual42(); virtual void SpellVirtual43(); virtual void SpellVirtual44(); virtual void SpellVirtual45(); virtual void SpellVirtual46(); virtual void SpellVirtual47(); virtual void SpellVirtual48(); virtual void SpellVirtual49(); virtual void SpellVirtual50(); virtual void SpellVirtual51(); virtual void SpellVirtual52(); virtual void SpellVirtual53(); virtual void SpellVirtual54(); virtual void SpellVirtual55(); virtual void SpellVirtual56(); virtual void SpellVirtual57(); virtual void SpellVirtual58(); virtual void SpellVirtual59(); virtual void SpellVirtual60(); virtual void SpellVirtual61(); virtual void SpellVirtual62(); virtual void SpellVirtual63(); virtual void SpellVirtual64(); virtual void SpellVirtual65(); virtual void SpellVirtual66(); virtual void SpellVirtual67(); virtual void SpellVirtual68(); virtual void SpellVirtual69(); virtual void SpellVirtual70(); virtual void SpellVirtual71(); virtual void SpellVirtual72(); virtual void SpellVirtual73(); virtual void SpellVirtual74(); virtual void SpellVirtual75(); virtual void SpellVirtual76(); virtual void SpellVirtual77(); virtual void SpellVirtual78(); virtual void SpellVirtual79(); virtual void SpellVirtual80(); virtual void SpellVirtual81(); virtual void SpellVirtual82(); virtual void SpellVirtual83(); virtual void SpellVirtual84(); virtual void SpellVirtual85(); virtual void SpellVirtual86(); virtual void SpellVirtual87(); virtual void SpellVirtual88(); virtual void SpellVirtual89(); virtual void SpellVirtual90(); virtual void SpellVirtual91(); virtual void SpellVirtual92(); virtual void SpellVirtual93(); virtual void SpellVirtual94(); virtual void SpellVirtual95(); virtual void SpellVirtual96(); virtual void SpellVirtual97(); virtual void SpellVirtual98(); virtual void SpellVirtual99(); virtual void SpellVirtual100(); virtual void SpellVirtual101(); virtual void SpellVirtual102(); virtual void SpellVirtual103(); virtual void SpellVirtual104();
-  virtual MagicSystem::CastingType GetCastingType() const;
-};
 class MagicCaster {
 public:
   virtual ~MagicCaster();

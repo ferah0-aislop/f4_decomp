@@ -10,6 +10,9 @@
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiTObjectArray.h"
+#include "NiNode.h"
 
 // Files the allocations of its scope under a memory context and restores the previous one at scope exit
 // (as in the verified matches that use it).
@@ -319,37 +322,10 @@ public:
     bool IsSleepingorResting();
 };
 
-// src: RTTI (NiObject)
-// src: PC_PDB_2019 (NiAVObject, 0x120 bytes: only the local transform m_kLocal at 0x30 is read here)
-class NiAVObject : public NiObject
-{
-public:
-    unsigned char ucUnknown010[0x20];
-    NiTransform m_kLocal;               // 0x30
-    unsigned char ucUnknown070[0xb0];
-};
 
 // src: PC_PDB_2019 (NiTObjectArray<NiPointer<NiAVObject> >, the Gamebryo array: vftable, base, max size, size)
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    unsigned short GetSize() const { return m_usSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-    T* m_pBase;                     // 0x08
-    unsigned short m_usMaxSize;     // 0x10
-    unsigned short m_usSize;        // 0x12
-    unsigned short m_usESize;       // 0x14
-    unsigned short m_usGrowBy;      // 0x16
-};
 
-// src: PC_PDB_2019 (NiNode: m_kChildren at 0x120)
-class NiNode : public NiAVObject
-{
-public:
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;   // 0x120
-};
+
 
 class ProcessLists
 {

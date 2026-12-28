@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "LOADED_REF_DATA.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1403c7be0
 namespace f4m_1403c7be0 {
@@ -115,11 +116,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class H> class BSPointerHandle
-{
-public:
-    H kHandle;
-};
 
 struct SmartPtr_14000ac90
 {
@@ -189,7 +185,7 @@ namespace CELLJobs
                 {
                     pNode->UpdateParticlesAndMorphs(arUpdateData);
                     SmartPtr_14000ac90 kTmp;
-                    ResolveHandle_14000ac90(&arData.hRef.kHandle.uiHandle, kTmp);
+                    ResolveHandle_14000ac90(&arData.hRef.uiHandle, kTmp);
                     RefPtr spref(kTmp.pObject);
                     if (spref && spref->pParentCell)
                         spref->pParentCell->AttachObjectToMultibounds(spref, true, false);
@@ -247,9 +243,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class H> class BSPointerHandle : public H {
-public:
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 

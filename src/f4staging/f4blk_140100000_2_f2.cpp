@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140102f80
 namespace f4m_140102f80 {
@@ -16,7 +17,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class TESWorldSpace;
 class GridDistantArray;
 class NiNode;
 class NiDirectionalLight;
@@ -87,11 +87,6 @@ public:
     }
 };
 
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetSkyCell();
-};
 
 template <class F> struct ForEachReferenceFunc
 {

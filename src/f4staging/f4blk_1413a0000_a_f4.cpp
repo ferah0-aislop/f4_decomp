@@ -10,6 +10,9 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "TESFullName.h"
+#include "BGSKeyword.h"
+#include "BGSKeywordForm.h"
+#include "BGSLocation.h"
 
 // @f4 0x1413aa0a0
 namespace f4m_1413aa0a0 {
@@ -219,7 +222,6 @@ namespace f4m_1413aa9c0 {
 // member names are gaps named by their offset)
 
 class BGSKeyword;
-class BGSKeywordForm;
 class BGSLocation;
 class BSTArrayHeapAllocator;
 struct SpecialRefMetaData;
@@ -644,23 +646,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 };
 
 
-// src: PDB 1.10.155 (bases, the destructor, the constructor, virtual slot 7, the overrides declared, static members, the size, 0x20, gaps named by their offset)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeywordForm();
-
-    virtual ~BGSKeywordForm();
-    virtual BGSKeyword* GetDefaultKeyword() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual bool HasKeyword(const BGSKeyword* arg2, const TBO_InstanceData* apData) const;
-    virtual void CollectAllKeywords(BSScrapArray<BGSKeyword const*>& arOutKeywordA, const TBO_InstanceData* apData) const;
-
-    static const unsigned int uiComponentType;
-
-    unsigned char unknown010[0x10];
-};
 
 // src: PDB 1.10.155 (bases, the constructor, methods FindLocationWithKeyword, parameter names, the members used, at their offsets, static members, the size, 0x140, gaps named by their offset)
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm
@@ -1042,20 +1027,6 @@ public:
     virtual void TraceStack(const BSScript::ICachedErrorMessage& message, uint32_t stackId, uint32_t severity) throw();
 };
 
-// A location inside another location.
-struct BGSLocation {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    BGSLocation* parent;
-};
 
 // Script function: whether the location is one of the other location's parents; reports an error for a missing one.
 // src: STRING "Cannot check location against a None location" (reasoned name)
@@ -1064,7 +1035,7 @@ bool FUN_1413aac00(VirtualMachine* machine, uint32_t stackId, BGSLocation* locat
     bool result = false;
     if (other) {
         do {
-            other = other->parent;
+            other = other->pParentLoc;
             if (other == location) {
                 result = true;
             }
@@ -1082,13 +1053,7 @@ namespace f4m_1413aad90 {
 // The engine's interned string.  src: PC_PDB_2019
 
 
-class BGSKeyword : public TESForm {};
 
-// src: PC_PDB_2019
-class BGSLocation : public TESForm {
-public:
-    static void RemoveLocationLink(const BGSLocation& arLocation, const BGSLocation& arLinkedLocation, const BGSKeyword& arKeyword);
-};
 
 namespace BSScript {
 

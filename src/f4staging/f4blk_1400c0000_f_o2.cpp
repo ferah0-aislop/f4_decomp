@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <ctype.h>
 #include <string.h>
+#include "BGSKeyword.h"
 
 // @f4 0x1400cf140
 namespace f4m_1400cf140 {
@@ -194,11 +195,6 @@ void FUN_1400cf310(Container* container, void (*callback)(Slot*, void**), bool r
 
 // @f4 0x1400cf3d0
 namespace f4m_1400cf3d0 {
-class BGSKeyword : public TESForm
-{
-public:
-	virtual ~BGSKeyword();
-};
 
 bool FUN_140d06bc0(void* a_stream, uint32_t* a_formID);
 TESForm* FUN_140152c90(uint32_t a_formID);

@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // src: PC_PDB_2019 0x14057b9d0, Shared/TESForms/Character/BGSRefAlias.cpp (names, layouts, local names).
 
@@ -21,15 +22,6 @@ class TESLevItem;
 class TESPackage;
 class TESObjectREFR;
 
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool NextChunk();
-    bool GetChunkData(void* data, uint32_t size);
-    unsigned char storage[0x2b8];
-    uint32_t chunkSize;                   // 0x2b8
-};
 namespace BSCRC32 { void GenerateCRC(unsigned& crc, uint64_t value, unsigned start); }
 
 // ---- arrays
@@ -446,7 +438,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
         }
         switch (static_cast<int>(chunk)) {
         case 'MANF':
-            if (apFile->chunkSize == 4) {
+            if (apFile->m_actualChunkSize == 4) {
                 apFile->GetChunkData(&uiFlags, sizeof(uiFlags));
             } else {
                 unsigned uiflags = 0;
@@ -637,9 +629,9 @@ bool BGSRefAlias::Load(TESFile* apFile)
             break;
         }
         case 'ALLA': {
-            MemoryManager::AutoScrapBuffer buffer(apFile->chunkSize, 8);
+            MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
             unsigned* const uidata = static_cast<unsigned*>(buffer.pPtr);
-            unsigned uicount = apFile->chunkSize / sizeof(unsigned);
+            unsigned uicount = apFile->m_actualChunkSize / sizeof(unsigned);
             apFile->GetChunkData(uidata, uicount * sizeof(unsigned));
             uicount /= 2;
             pKeywordDataA->SetAllocSize(uicount);

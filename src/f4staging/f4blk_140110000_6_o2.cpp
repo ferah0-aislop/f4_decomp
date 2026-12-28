@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "TESFile.h"
 
 // @f4 0x140116020
 namespace f4m_140116020 {
@@ -346,12 +347,6 @@ namespace f4m_140116a70 {
 // Shared/FileIO/TESDataHandler.cpp
 // Creates the thread-safe copy of every loaded file in the handler's file list.
 
-class TESFile
-{
-public:
-    bool GetChecked() const;                            // 0x140132040
-    TESFile* GetThreadSafeFile(unsigned int auiFlags);  // 0x1401322b0
-};
 
 class TESDataHandler
 {

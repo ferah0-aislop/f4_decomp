@@ -16,6 +16,7 @@
 #include <cstring>
 #include <functional>
 #include <new>
+#include "TESFile.h"
 
 // @f4 0x140b70390
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -513,10 +514,6 @@ namespace UIUtils {
 void CreateManagedString(Scaleform::GFx::Movie& movie, Value* value, const char* string);
 }
 
-class TESFile {
-public:
-    bool GetChecked() const;
-};
 class TESDataHandler {
 public:
     TESFile* GetListFile(const char* name);

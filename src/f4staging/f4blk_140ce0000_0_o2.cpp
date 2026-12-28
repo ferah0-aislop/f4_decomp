@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140ce0020
 namespace f4m_140ce0020 {
@@ -496,12 +497,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 
 class HandleManager

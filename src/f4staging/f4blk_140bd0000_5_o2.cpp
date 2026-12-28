@@ -15,6 +15,9 @@
 #include "IKeywordFormBase.h"
 #include <type_traits>
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140bd5190
 namespace f4m_140bd5190 {
@@ -499,15 +502,7 @@ template <class TObject> struct BSTSmartPointerIntrusiveRefCount;
 template <class TObject, template <class> class TRefCount> class BSTSmartPointer;
 
 // src: PDB 1.10.155 (class, the nested class Stack, member; the size, 0x10)
-class BGSInventoryItem
-{
-public:
-    class Stack;
 
-private:
-    TESBoundObject* pObject;
-    unsigned char unknown008[0x8];
-};
 
 
 // src: PDB 1.10.155 (class template, member, GetBit)
@@ -521,13 +516,6 @@ private:
     TFlagBits Flags;
 };
 
-// src: PDB 1.10.155 (base; the size, 0x10)
-// src: PDB 1.10.155 (base; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base, APP_CULLED_MASK, member, GetAppCulled and GetBit; the size, 0x120)
 class NiAVObject : public NiObjectNET
@@ -861,7 +849,6 @@ int FUN_140bd5b30(void* unused, State_140bd5b30* object)
 namespace f4m_140bd5bf0 {
 // src: RTTI and matching handle specializations
 class TESObjectREFR;
-class NiAVObject;
 class SpellItem;
 
 extern const unsigned int DAT_1438cce04;
@@ -890,7 +877,6 @@ private:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 
-class NiAVObject : public NiRefObject {};
 
 
 // src: reasoned partial declaration of the reference's 3D interface

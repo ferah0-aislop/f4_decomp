@@ -8,6 +8,7 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
+#include "BSPointerHandle.h"
 
 class AIProcess;
 class Actor;
@@ -86,12 +87,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-template<class T0, class T1> class BSPointerHandle : public T1
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arRhs) : T1(arRhs) {}
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle_t;
 

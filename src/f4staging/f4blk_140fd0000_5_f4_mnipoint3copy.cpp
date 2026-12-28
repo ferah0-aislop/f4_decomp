@@ -13,6 +13,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140fd55f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -90,13 +91,6 @@ struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiTimeController;
 
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_pExtraData;
-};
 
 template <class T, class Owner>
 struct NiTFlags

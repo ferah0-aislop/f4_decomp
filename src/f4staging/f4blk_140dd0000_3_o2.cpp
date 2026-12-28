@@ -11,6 +11,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140dd3030
 namespace f4m_140dd3030 {
@@ -1087,11 +1088,6 @@ class TBO_InstanceData;
 // An equip slot form.  src: RTTI
 class BGSEquipSlot;
 
-// An object with its instance data.  src: modding community (CommonLibF4, name); layout src: reasoned
-struct BGSObjectInstance {
-    TESForm* object;
-    TBO_InstanceData* instanceData;
-};
 
 // The data an equipped item carries.  src: RTTI
 class EquippedItemData {
@@ -1142,7 +1138,7 @@ public:
 struct ReleaseSoundsBa68b3c5 {
     BSContainer::ForEachResult operator()(EquippedItem& item)
     {
-        if (item.item.object->cFormType == formType) {
+        if (item.item.pObject->cFormType == formType) {
             static_cast<EquippedWeaponData*>(item.data.get())->FUN_140e6f680(false);
         }
         return BSContainer::kContinue;
@@ -1285,7 +1281,6 @@ class TESBoundObject:public TESForm{};
 class BGSEquipSlot;
 template<class T>class BSTArrayConstIterator{const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T* p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T* end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
 template<class T,class A>class BSTArray:public A,public BSTArrayBase{public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}template<class F>BSContainer::ForEachResult ForEach(const F& functor)const{BSTArrayConstIterator<T> current=begin();const T* finish=end();BSContainer::ForEachResult result=BSContainer::Continue;for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}return result;}};
-class BGSObjectInstance{public:TESBoundObject* object;TBO_InstanceData* data;};
 class EquippedItem{public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;};
 class TESObjectWEAP:public TESBoundObject{public:class InstanceData{public:unsigned char precedingInstanceData[48];BGSSoundDescriptorForm* pIdleSound;};BGSSoundDescriptorForm* GetIdleSound()const{return *reinterpret_cast<BGSSoundDescriptorForm*const*>(reinterpret_cast<const char*>(this)+456);}};
 template<class T>class BGSObjectInstanceT:public BGSObjectInstance{};
@@ -1297,11 +1292,11 @@ struct WeaponSetupAction{Actor* actor;const bool& playIdle;
  const BGSObjectInstance& item=entry.Item;
  const BGSObjectInstanceT<TESObjectWEAP>& instance=static_cast<const BGSObjectInstanceT<TESObjectWEAP>&>(item);
  static_cast<EquippedWeaponData*>(entry.spData.m_pObject)->PreloadWeapon(actor,instance);static_cast<EquippedWeaponData*>(entry.spData.m_pObject)->SetupFireSounds(*actor,instance);
- if(playIdle){const TESObjectWEAP::InstanceData* data=static_cast<const TESObjectWEAP::InstanceData*>(static_cast<const void*>(item.data));BGSSoundDescriptorForm* sound=data?data->pIdleSound:static_cast<const TESObjectWEAP*>(item.object)->GetIdleSound();if(sound)ActorSounds::PlayWeaponIdleSound(*actor,index,*sound);}
+ if(playIdle){const TESObjectWEAP::InstanceData* data=static_cast<const TESObjectWEAP::InstanceData*>(static_cast<const void*>(item.spInstanceData));BGSSoundDescriptorForm* sound=data?data->pIdleSound:static_cast<const TESObjectWEAP*>(item.pObject)->GetIdleSound();if(sound)ActorSounds::PlayWeaponIdleSound(*actor,index,*sound);}
  }
 };
 struct WeaponSetupVisitor{const unsigned char& formType;WeaponSetupAction*const& setup;
- BSContainer::ForEachResult operator()(const EquippedItem& item)const{if(item.Item.object->cFormType==formType)(*setup)(item,item.EquipIndex);return BSContainer::Continue;}
+ BSContainer::ForEachResult operator()(const EquippedItem& item)const{if(item.Item.pObject->cFormType==formType)(*setup)(item,item.EquipIndex);return BSContainer::Continue;}
 };
 // src: PC_PDB_2019 0x140dd3c80
 // src: reasoned names for weapon preload and idle-sound captures

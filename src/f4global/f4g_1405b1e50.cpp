@@ -8,6 +8,8 @@
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"
 #include "NiPointer.h"
+#include "BSPointerHandleManager.h"
+#include "BGSInventoryItem.h"
 
 class BipedAnim;
 struct BipedPtr {
@@ -28,13 +30,6 @@ static inline BipedAnim *GetBiped(TESObjectREFR *ref, bool firstPerson) {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 
-template <class Handle> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];
 
@@ -71,12 +66,6 @@ template <class L> struct ReadPolicy {
   static void Unlock(L &l) { FUN_141b10bf0(&l); }
 };
 
-class BGSInventoryItem {
-public:
-  TESBoundObject *pObject;
-  void *spStackData;
-  bool IsEquipped(unsigned) const;
-};
 
 class BGSInventoryList {
 public:

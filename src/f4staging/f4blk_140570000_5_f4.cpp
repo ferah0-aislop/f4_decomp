@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSFixedString.h"
+#include "BGSLocation.h"
 
 // @f4 0x140575090
 namespace f4m_140575090 {
@@ -15,9 +16,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-class BGSLocation : public TESForm
-{
-};
 
 // The engine's intrusive smart pointer.
 template <class T>

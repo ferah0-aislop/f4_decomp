@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141242140
 namespace f4m_141242140 {
@@ -188,7 +189,6 @@ extern const NiMatrix3 DAT_143848810;
 struct NiQuaternion {
   float w, x, y, z;
 };
-class NiAVObject : public NiRefObject {};
 template <class T> struct NiPointer {
   T *ptr;
   NiPointer &operator=(T *p) {

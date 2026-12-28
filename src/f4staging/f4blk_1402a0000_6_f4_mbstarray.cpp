@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "CHUNK_ID.h"
 #include <new>
+#include "FORM.h"
 
 // @f4 0x1402a6c90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -17,15 +18,6 @@ enum TES_RETURN_CODE {
     kTESReturn_None = 0
 };
 
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t vcVersion;
-};
 
 struct TESFileHeader {
     float version;

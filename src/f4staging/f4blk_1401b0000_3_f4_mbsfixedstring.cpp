@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x1401b3520
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -40,13 +41,6 @@ namespace BGSLocalizedStrings {
     };
 }
 
-class TESFile {
-public:
-    int m_lastError;
-    TESFile* pThreadSafeParent;
-    char cPad10[0x60];
-    char m_Filename[260];
-};
 
 namespace {
 class StringFileInfo {

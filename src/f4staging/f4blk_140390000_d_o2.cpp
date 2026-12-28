@@ -7,6 +7,7 @@
 #include <new>
 #include "TESForm.h"
 #include "TESObjectCELL.h"
+#include "FORM.h"
 
 // @f4 0x14039d030
 namespace f4m_14039d030 {
@@ -61,10 +62,6 @@ bool FUN_14039d030(Holder* self, Value* value, bool flag)
 
 // @f4 0x14039d0a0
 namespace f4m_14039d0a0 {
-struct FORM {
-    unsigned form, length, flags, iFormID, iVersionControl;
-    unsigned short sFormVersion, sVCVersion;
-};
 struct FORM_GROUP {
     FORM GroupData;
     unsigned __int64 iGroupOffset;
@@ -96,13 +93,13 @@ void TESObjectLAND::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGr
     // Q14: The separate cell and ID reads and the group field store order affect code generation.
     TESObjectCELL* cell = pParentCell;
     const unsigned cellID = pParentCell->iFormID;
-    switch (apParentGroup->GroupData.iFormID) {
+    switch (apParentGroup->GroupData.formID) {
     case InteriorSubBlock:
     case ExteriorSubBlock:
         if (apParentGroup->GroupData.flags == cell->GetGroupSubBlockKey()) {
             apOutGroupFORM->form = DAT_1436d6810;
-            apOutGroupFORM->iFormID = CellChildren;
-            apOutGroupFORM->iVersionControl = 0;
+            apOutGroupFORM->formID = CellChildren;
+            apOutGroupFORM->versionControl = 0;
             apOutGroupFORM->flags = cellID;
             apOutGroupFORM->length = 0;
         }
@@ -110,9 +107,9 @@ void TESObjectLAND::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGr
     case CellChildren:
         if (apParentGroup->GroupData.flags == cellID) {
             apOutGroupFORM->form = DAT_1436d6810;
-            apOutGroupFORM->iFormID = TemporaryChildren;
+            apOutGroupFORM->formID = TemporaryChildren;
             apOutGroupFORM->flags = pParentCell->iFormID;
-            apOutGroupFORM->iVersionControl = 0;
+            apOutGroupFORM->versionControl = 0;
             apOutGroupFORM->length = 0;
         }
         break;

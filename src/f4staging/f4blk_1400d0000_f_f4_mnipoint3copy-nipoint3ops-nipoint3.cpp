@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include <windows.h>
+#include "HandleManager.h"
 
 // @f4 0x1400df500
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -58,7 +59,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<RefBits> {};
 extern "C" HandleManager::Entry DAT_1438cd030[];
 template<class T, class M> class BSPointerHandleManagerInterface
 {

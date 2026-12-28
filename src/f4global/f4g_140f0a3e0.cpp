@@ -5,6 +5,7 @@
 #include "BSTSingletonSDM.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "TESFaction.h"
 
 // Collects the crimes whose yield window has passed: each one is taken off
 // its global list and the victim's player crime list, the victim and the
@@ -29,11 +30,6 @@ public:
     BSSimpleList<Crime*>* GetPlayerCrimeList();
 };
 
-class TESFaction
-{
-public:
-    void SetPCAnEnemy(bool abEnemy, bool abResetCrime);
-};
 
 void FUN_140d87870(Actor* apActor, bool abAngry);
 void FUN_1400aa840(BSSimpleList<Crime*>* apNode);

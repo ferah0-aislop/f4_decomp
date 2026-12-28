@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140df8010
 namespace f4m_140df8010 {
@@ -172,14 +173,6 @@ void WeightTable::FUN_140df8330(void* first, void* second, float weight)
 
 // @f4 0x140df8900
 namespace f4m_140df8900 {
-class ActorValueInfo
-{
-public:
-    uint8_t pad000[0x78];
-    ActorValueInfo* dependentActorValues[15];
-    uint8_t pad0F0[0x84];
-    uint32_t numDependentActorValues;
-};
 
 enum class ACTOR_VALUE_MODIFIER : int32_t;
 
@@ -292,8 +285,8 @@ void Actor::SPECIALModifiedCallback(Actor* actor, const ActorValueInfo& actorVal
     if (delta >= 0.0f)
         return;
 
-    for (uint32_t index = 0; index < actorValue.numDependentActorValues; ++index) {
-        const ActorValueInfo* dependent = index < actorValue.numDependentActorValues ? actorValue.dependentActorValues[index] : nullptr;
+    for (uint32_t index = 0; index < actorValue.uiNumDependentActorValues; ++index) {
+        const ActorValueInfo* dependent = index < actorValue.uiNumDependentActorValues ? actorValue.pDependentActorValues[index] : nullptr;
         if (dependent == ActorValue::QInstance().health) {
             const ActorValueInfo& healthValue = *ActorValue::QInstance().health;
             delta = actor->GetActorValue(healthValue);

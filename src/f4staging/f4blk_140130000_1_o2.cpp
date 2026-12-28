@@ -8,6 +8,7 @@
 #include <errno.h>
 #include "CHUNK_ID.h"
 #include "TESForm.h"
+#include "FORM.h"
 
 // @f4 0x140131110
 namespace f4m_140131110 {
@@ -40,17 +41,6 @@ public:
     unsigned __int64 uiTrueFilePos;  // +0x180  // src: PDB 1.10.155
 };
 
-// src: PDB 1.10.155
-struct FORM
-{
-    unsigned int form;
-    unsigned int length;
-    unsigned int flags;
-    unsigned int iFormID;
-    unsigned int iVersionControl;
-    unsigned __int16 sFormVersion;
-    unsigned __int16 sVCVersion;
-};
 
 // src: PDB 1.10.155
 struct TESFile
@@ -223,16 +213,7 @@ public:
 };
 
 // src: CommonLibF4 TESFile.h
-struct FORM
-{
-    uint32_t form;            // 00
-    uint32_t length;          // 04
-    uint32_t flags;           // 08
-    uint32_t formID;          // 0C
-    uint32_t versionControl;  // 10
-    uint16_t formVersion;     // 14
-    uint16_t vcVersion;       // 16
-};
+
 
 // src: RTTI (TESFile); the members after CommonLibF4 TESFile.h
 class TESFile
@@ -460,14 +441,6 @@ public:
     }
     unsigned __int64 uiAbsoluteCurrentPos;   // 08
 };
-struct FORM {
-    uint32_t form;       // 00
-    uint32_t length;     // 04
-    uint32_t flags;      // 08
-    uint32_t formID;     // 0c
-    uint32_t vc1;        // 10
-    uint32_t vc2;        // 14
-};
 class TESFile {
 public:
     unsigned int CopyCurrentFormToBuffer(void* apBuffer, unsigned int aiBufferSize);
@@ -646,16 +619,7 @@ class BSFile : public NiFile
 };
 
 // src: CommonLibF4 TESFile.h
-struct FORM
-{
-    uint32_t form;            // 00
-    uint32_t length;          // 04
-    uint32_t flags;           // 08
-    uint32_t formID;          // 0C
-    uint32_t versionControl;  // 10
-    uint16_t formVersion;     // 14
-    uint16_t vcVersion;       // 16
-};
+
 
 // src: RTTI (TESFile); the members after CommonLibF4 TESFile.h
 class TESFile
@@ -1205,9 +1169,6 @@ class BSFile : public NiBinaryStream {
 class TESBitArrayFile;
 class TESObjectCELL;
 
-struct FORM {
-    uint32_t fields[6];
-};
 
 class TESFile {
 public:

@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x14284df50
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
@@ -66,14 +67,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template <class T> class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    unsigned short GetSize() const { return m_usSize; }
-    T& GetAt(unsigned i) const { return m_pBase[i]; }
-    T* m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 class NiNode : public NiAVObject {
 public:

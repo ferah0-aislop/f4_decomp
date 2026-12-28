@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x140b51f70
 namespace f4m_140b51f70 {
@@ -269,10 +270,6 @@ public:
     char cDataDir[1];
 };
 
-class TESFile {
-public:
-    bool GetChecked() const;
-};
 
 class TESDataHandler {
 public:

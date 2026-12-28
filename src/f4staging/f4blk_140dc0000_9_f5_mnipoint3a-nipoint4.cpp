@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include <xmmintrin.h>
+#include "NiTObjectArray.h"
 
 // @f4 0x140dc9b40
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -61,12 +62,6 @@ public:
     }
 };
 
-template<class T> class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    T *m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 class NiNode : public NiAVObject {
 public:

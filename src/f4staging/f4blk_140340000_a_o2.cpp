@@ -6,18 +6,15 @@
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
 #include "TESFullName.h"
+#include "TESFile.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x14034a2c0
 namespace f4m_14034a2c0 {
 // src: PC_PDB_2019 0x14034a2c0
 
-class TESFile {
-public:
-    uint8_t unk00[0x2b0];
-    uint16_t formVersion;
-
-    bool GetChunkData(void* data, uint32_t maxSize);
-};
 
 namespace TESObjectWEAP {
 
@@ -58,7 +55,7 @@ void Data::LoadCriticalData(TESFile* file) {
     r.unk28 = 0;
     r.ptr = r.buf;
     file->GetChunkData(r.buf, 0x20);
-    uint16_t ver = file->formVersion;
+    uint16_t ver = file->m_currentform.sFormVersion;
     bool oldVer = ver < 0x2e;
     if (ver < 0x75) {
         r.Skip(2);
@@ -95,7 +92,6 @@ class TESLevItem : public TESForm {};
 class BGSImpactDataSet : public TESForm {};
 class BGSAimModel : public TESForm {};
 class BGSZoomData : public TESForm {};
-class ActorValueInfo : public TESForm {};
 class BGSProjectile : public TESForm {};
 
 PluginFile* FUN_140153690(TESForm* form, int index);
@@ -278,17 +274,7 @@ public:
     uint64_t unk08, unk10;
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent
 {

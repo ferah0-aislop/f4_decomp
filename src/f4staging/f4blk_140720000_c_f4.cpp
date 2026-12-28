@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "HandleManager.h"
 
 // @f4 0x14072c530
 namespace f4m_14072c530 {
@@ -60,7 +61,6 @@ public:
     template<class OtherReferencedObject> BSPointerHandle(const BSPointerHandle<OtherReferencedObject, HandleType>& other) : HandleType(other) {}
 };
 
-class HandleManager {};
 
 template<class ReferencedObject, class ManagerType> class BSPointerHandleManagerInterface
 {

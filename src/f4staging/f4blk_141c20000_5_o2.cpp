@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141c25000
 namespace f4m_141c25000 {
@@ -142,13 +143,7 @@ namespace f4m_141c251e0 {
 
 // Private stand-ins until include/ has the types.
 // Gamebryo's base object (only its size matters here).
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
 class NiBinaryStream
@@ -251,13 +246,7 @@ namespace f4m_141c25250 {
 
 // Private stand-ins until include/ has the types.
 // Gamebryo's base object (only its size matters here).
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
 class NiBinaryStream

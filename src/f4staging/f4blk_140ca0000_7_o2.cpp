@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ca0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BGSOBJECTINSTANCE_COPY_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -9,6 +10,7 @@
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140ca7020
 namespace f4m_140ca7020 {
@@ -945,15 +947,6 @@ class TESForm;
 class TBO_InstanceData;
 class BGSEquipSlot;
 
-// src: PC_PDB_2019 (BGSObjectInstance; operator= is out of line, FUN_1402f7c20)
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance& operator=(const BGSObjectInstance& arOther);
-
-    TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
 // src: RTTI (EquippedItemData)
 class EquippedItemData : public NiRefObject

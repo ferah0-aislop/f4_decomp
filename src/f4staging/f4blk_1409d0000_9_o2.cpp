@@ -11,6 +11,7 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "TESDescription.h"
 
 // @f4 0x1409d9010
 namespace f4m_1409d9010 {
@@ -640,11 +641,6 @@ public:
     uint64_t uiUnknown10;  // meaning unknown
 };
 
-class TESDescription : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent {
 public:
@@ -1301,11 +1297,6 @@ public:
     uint64_t uiUnknown10;  // meaning unknown
 };
 
-class TESDescription : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent {
 public:

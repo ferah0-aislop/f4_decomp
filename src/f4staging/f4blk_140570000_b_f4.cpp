@@ -13,6 +13,8 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x14057b100
 namespace f4m_14057b100 {
@@ -55,8 +57,6 @@ public:
     unsigned handle;
 };
 
-template<class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
@@ -478,8 +478,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];
 

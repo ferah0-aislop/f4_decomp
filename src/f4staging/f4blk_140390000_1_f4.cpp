@@ -8,6 +8,8 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "TESObjectCELL.h"
+#include "TESFile.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140391390
 namespace f4m_140391390 {
@@ -33,11 +35,6 @@ private:
     const bool bPausable;
 };
 
-class TESFile
-{
-public:
-    bool GetMaster() const;
-};
 
 class TESForm
 {
@@ -532,7 +529,6 @@ void ExteriorCellLoader::GetQueuedCell(short aiCellX, short aiCellY, NiPointer<C
 // @f4 0x140391db0
 namespace f4m_140391db0 {
 class ExteriorCellLoader;
-class TESWorldSpace;
 class QueuedFile;
 class TESFileArray;
 struct GridCell { TESObjectCELL *pCell; };
@@ -546,12 +542,6 @@ class TESFileContainer { public: const TESFileArray *pArray; };
 // src: PC_PDB_2019 BaseFormComponent
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 
-class TESWorldSpace
-{
-public:
-    TESObjectCELL *GetCellFromKey(unsigned int) const;
-    void PrefetchCellData(int, int, unsigned int);
-};
 class TES
 {
     friend class ExteriorCellLoader;

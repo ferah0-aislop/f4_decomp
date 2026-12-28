@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140c10240
 namespace f4m_140c10240 {
@@ -17,10 +18,6 @@ class TESFileArray;
 
 
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* object;
-};
 
 int FormatTextBuffer(char* buffer, size_t capacity, const char* format, ...);
 
@@ -185,7 +182,7 @@ class PipboyInventoryData {
 PipboyArray* PipboyInventoryData::RetrievePipboyArrayFromItem(const BGSInventoryItem* item)
 {
     char formTypeText[10];
-    FormatTextBuffer(formTypeText, sizeof(formTypeText), "%d", item->object->GetFormType());
+    FormatTextBuffer(formTypeText, sizeof(formTypeText), "%d", item->pObject->GetFormType());
     const BSFixedString name(formTypeText);
     PipboyArray* array = inventory->GetMember<PipboyArray>(name);
     if (array == nullptr) {

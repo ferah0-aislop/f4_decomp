@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1410d0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BGSOBJECTINSTANCE_COPY_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410d22b0
 namespace f4m_1410d22b0 {
@@ -584,14 +586,6 @@ extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 class TESForm;
 class TBO_InstanceData;
 
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(const BGSObjectInstance& aRhs);
-
-    TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
 class CombatAcquireObject
 {

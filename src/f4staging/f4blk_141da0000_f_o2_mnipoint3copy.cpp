@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "NiNode.h"
 
 // @f4 0x141dafe70
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -136,14 +137,12 @@ static inline void copyRotation(NiMatrix3 &dest, const NiMatrix3 &src) {
     copyRow(dest.m_pEntry[i], src.m_pEntry[i]);
 }
 
-class NiNode;
 class NiAVObject {
 public:
   unsigned char objectNet[0x28];
   NiNode *m_pkParent;
   NiTransform m_kLocal, m_kWorld;
 };
-class NiNode : public NiAVObject {};
 
 // The closure holds the transform reference and receives the node as its first argument.
 struct lambda_2fc68331f553379646c9d22e042eb059 {

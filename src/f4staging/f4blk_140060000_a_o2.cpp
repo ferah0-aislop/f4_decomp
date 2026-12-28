@@ -9,6 +9,8 @@
 #include <string.h>
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
+#include "MagicItem.h"
 
 // @f4 0x14006a180
 namespace f4m_14006a180 {
@@ -107,11 +109,6 @@ void AlchemyData_14006a1d0::LoadFrom(LoadBuf_14006a1d0* buf) {
 namespace f4m_14006a330 {
 
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
 class BGSModelMaterialSwap : public BaseFormComponent
 {
@@ -161,14 +158,6 @@ public:
     uint64_t unk08;
 };
 
-class MagicItem :
-    public TESBoundObject,
-    public TESFullName,
-    public BGSKeywordForm
-{
-public:
-    uint64_t unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8;
-};
 
 // The first part of the class: up to the component this function returns.
 class AlchemyItem :

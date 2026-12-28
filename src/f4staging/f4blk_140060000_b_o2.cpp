@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include "TESForm.h"
+#include "TESFile.h"
 
 // @f4 0x14006b000
 namespace f4m_14006b000 {
@@ -1074,11 +1075,7 @@ bool BGSDualCastData::Load(TESFile* file)
 
 // @f4 0x14006b870
 namespace f4m_14006b870 {
-struct TESFile;
 
-struct TESFile
-{
-};
 
 extern unsigned char DAT_1436cb140[];
 extern unsigned char DAT_1436cef10[];

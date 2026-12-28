@@ -6,6 +6,9 @@
 #include <new>
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "TESFile.h"
+#include "TESFaction.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140385060
 namespace f4m_140385060 {
@@ -146,16 +149,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
-class BGSSaveGameBuffer {
-public:
-    // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void FUN_140d09a20(uint32_t formID, uint32_t flags);
-    // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void FUN_140d09aa0(TESForm* form, uint32_t flags);
-    // BGSSaveGameBuffer::SaveDataEndian  // src: modding community (Buffout 4 PDB)
-    void FUN_140d09eb0(void* data, uint32_t size, uint32_t elementSize, uint32_t flags);
-};
 
 // The data of a special reference.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (8 bytes)
 struct SpecialRefMetaData {
@@ -186,8 +179,8 @@ public:
 struct SaveSpecialRefs {
     BSContainer::ForEachResult operator()(uint32_t& formID, SpecialRefMetaData& data)
     {
-        buffer->FUN_140d09a20(formID, 0);
-        buffer->FUN_140d09eb0(&data, 8, 1, 0);
+        buffer->SaveFormID(formID, 0);
+        buffer->SaveDataEndian(&data, 8, 1, 0);
         return BSContainer::kContinue;
     }
 
@@ -1074,7 +1067,6 @@ bool FUN_140385ba0(PluginFile* file, LoadedEntry* entries, uint32_t count)
 
 // @f4 0x140385d30
 namespace f4m_140385d30 {
-struct TESFile;
 struct UniqueNPCData;
 bool FUN_140385d30(TESFile* self, UniqueNPCData* apData, unsigned int auiCount);
 
@@ -1090,13 +1082,6 @@ struct BSStreamer {
     };
 };
 
-struct TESFile {
-    uint8_t unk00[0x2b0];
-    uint16_t usChunkFlags;
-    uint8_t unk2b2[6];
-    uint32_t uiActualChunkSize;
-    bool GetChunkData(void* apBuffer, unsigned int auiSize);
-};
 
 struct UniqueNPCData {
     uint64_t first;
@@ -1127,11 +1112,11 @@ union StreamWord {
 bool FUN_140385d30(TESFile* self, UniqueNPCData* apData, unsigned int auiCount)
 {
     ChunkStream streamer;
-    streamer.uiSize = self->uiActualChunkSize;
+    streamer.uiSize = self->m_actualChunkSize;
     streamer.Allocate();
     streamer.pCursor = (const uint8_t*)streamer.pData;
-    streamer.usFlags = self->usChunkFlags;
-    bool ok = self->GetChunkData(streamer.pData, self->uiActualChunkSize);
+    streamer.usFlags = self->m_currentform.sFormVersion;
+    bool ok = self->GetChunkData(streamer.pData, self->m_actualChunkSize);
     if (ok) {
         for (unsigned int i = 0; i < auiCount; i++) {
             uint32_t a = 0;
@@ -1164,7 +1149,6 @@ union FormReference {
 
 #ifndef F4_FORM_REFERENCE_TESFaction_DEFINED
 #define F4_FORM_REFERENCE_TESFaction_DEFINED
-class TESFaction : public TESForm {};
 #endif
 
 extern TESFile* FUN_140153690(TESForm* owner, int index);

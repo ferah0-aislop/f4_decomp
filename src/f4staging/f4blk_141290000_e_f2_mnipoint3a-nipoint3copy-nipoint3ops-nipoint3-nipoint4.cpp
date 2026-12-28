@@ -11,6 +11,7 @@
 #include "NiTransform.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiNode.h"
 
 // @f4 0x14129e490
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -61,7 +62,6 @@ public:
   NiUpdateData() : fTime(0.f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 };
 extern void FUN_141ba3be0(NiAVObject *self, NiUpdateData &arData);
-class NiNode : public NiAVObject {};
 // The handle points to the resource entry. Only its node at offset 0x20 is read.
 struct PickModel {
   char resourceData[0x20];

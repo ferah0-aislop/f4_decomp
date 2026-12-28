@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "NiObject.h"
 
 // @f4 0x141c22060
 namespace f4m_141c22060 {
@@ -59,13 +60,7 @@ namespace f4m_141c22170 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).
@@ -126,13 +121,7 @@ namespace f4m_141c221a0 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).
@@ -224,13 +213,7 @@ namespace f4m_141c221f0 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).
@@ -291,13 +274,7 @@ namespace f4m_141c22220 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).
@@ -368,13 +345,7 @@ namespace f4m_141c22260 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).

@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "MagicItem.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140fcdaa0
 namespace f4m_140fcdaa0 {
@@ -211,9 +213,6 @@ struct BSSoundHandle {
   unsigned soundID;
   unsigned char assumeSuccess, state;
 };
-class BGSObjectInstance {
-  void *object, *instanceData;
-};
 class TESObjectWEAP;
 template <class T> struct BGSObjectInstanceT : BGSObjectInstance {
 };
@@ -221,7 +220,6 @@ class bhkNPCollisionObject;
 class NiLight;
 class ActorCause { public: char causeData[20]; long refCount; };
 class BGSExplosion : public TESForm {};
-class MagicItem : public TESForm {};
 class EffectSetting;
 class QueuedFile;
 class NiNode;

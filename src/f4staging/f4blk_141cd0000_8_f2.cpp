@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cd0000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTObjectArray.h"
 
 
 // @f4 0x141cd8890
@@ -62,17 +63,6 @@ public:
     uint64_t unk118;
 };
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;              // +0x8
-    uint16_t m_usMaxSize;    // +0x10
-    uint16_t m_usSize;       // +0x12
-    uint16_t m_usESize;      // +0x14
-    uint16_t m_usGrowBy;     // +0x16
-};
 
 class NiNode : public NiAVObject
 {

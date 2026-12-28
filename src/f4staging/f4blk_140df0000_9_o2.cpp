@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140df9000
 namespace f4m_140df9000 {
@@ -51,33 +52,7 @@ struct TESFormFlagBits {
 
 
 // An actor value and its metadata.  src: PC_PDB_2019 0x140df9070
-class ActorValueInfo : public TESForm {
-public:
-    void* fullName_a;
-    void* fullName_b;
-    void* description_a;
-    void* description_b;
-    void* pModifiedCallback_a;
-    void* pModifiedCallback_b;
-    void* cFormEditorID_a;
-    void* cFormEditorID_b;
-    void* pDependentActorValues_a;
-    void* pDependentActorValues_b;
-    void* pDerivationFunction_a;
-    void* pDerivationFunction_b;
-    void* sEnumNames_a;
-    void* sEnumNames_b;
-    void* strAbbreviation;
-    int iOldActorValue;
-    unsigned int uFlags;
-    int eAVType;
-    unsigned int uiNumDependentActorValues;
-    unsigned int uiEnumCount;
-    int iFullCacheIndex;
-    int iPermanentCacheIndex;
-    float fDefaultValue;
-    unsigned int uiSortIndex;
-};
+
 
 // One accumulated modifier on an actor value; the running total is the first member.
 struct Modifiers {

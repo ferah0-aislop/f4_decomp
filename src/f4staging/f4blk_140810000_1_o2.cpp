@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1408113d0
 namespace f4m_1408113d0 {
@@ -34,13 +35,6 @@ public:
     unsigned int iHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

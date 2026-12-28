@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x140028070
 namespace f4m_140028070 {
@@ -51,8 +52,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry
     DAT_1438cd030[];
@@ -295,7 +294,6 @@ public:
                                    bool abDiffZHeight) const throw();
 };
 
-class HandleManager;
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     RefrHandles;
 typedef BSPointerHandle<TESObjectREFR> RefrHandle;

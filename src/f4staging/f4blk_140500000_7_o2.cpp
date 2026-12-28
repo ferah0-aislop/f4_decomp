@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "TESFaction.h"
 
 // @f4 0x140507010
 namespace f4m_140507010 {
@@ -330,10 +331,6 @@ class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 
-class TESFaction {
-public:
-    void FUN_1405a55c0(bool playerEnemy, bool markChanged);  // sets or clears the faction's player-enemy flag
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool FUN_1404e37d0(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -352,7 +349,7 @@ bool Cmd_ClearFactionPlayerEnemyFlag_Execute(const SCRIPT_PARAMETER* parameters,
         return false;
     }
     if (faction) {
-        faction->FUN_1405a55c0(false, true);
+        faction->SetPCAnEnemy(false, true);
     }
     return true;
 }

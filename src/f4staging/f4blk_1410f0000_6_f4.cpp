@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1410f6070
 namespace f4m_1410f6070 {
@@ -160,7 +161,6 @@ public:
     void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
     bool LoadFormID(uint32_t& aruiFormID);
 };
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
 class CombatBehaviorContextBase {};

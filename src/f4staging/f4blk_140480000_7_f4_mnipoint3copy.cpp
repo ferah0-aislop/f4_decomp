@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x1404877b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -80,11 +81,6 @@ static __forceinline NiTransform worldWithoutScale(const NiTransform &world) {
   }
   return trans;
 }
-class NiAVObject : public NiRefObject {
-public:
-  char objectState[0x20];
-  NiTransform local, world;
-};
 class NiUpdateData;
 class bhkNPCollisionObject : public NiRefObject {
 public:
@@ -141,12 +137,12 @@ void TESObjectREFRSync::REFRSyncController::Update(NiUpdateData &arUpdateData) {
       *pos = _mm_load_ps(reinterpret_cast<const float *>(&converted));
       assignTransform(newTrans, rbTrans * ExtraTrans);
     } else if (spSourceObject.m_pObject) {
-      const NiTransform &world = spSourceObject.m_pObject->world;
+      const NiTransform &world = spSourceObject.m_pObject->m_kWorld;
       assignTransform(newTrans, worldWithoutScale(world) * ExtraTrans);
     }
     if (bSyncTranslation)
-      object->local.m_Translate = newTrans.m_Translate;
-    assignRotation(object->local.m_Rotate, newTrans.m_Rotate);
+      object->m_kLocal.m_Translate = newTrans.m_Translate;
+    assignRotation(object->m_kLocal.m_Rotate, newTrans.m_Rotate);
     FUN_14040c060(ref, newTrans.m_Translate);
     NiPoint3 rot;
     newTrans.m_Rotate.ToEulerAnglesXYZ(rot.x, rot.y, rot.z);

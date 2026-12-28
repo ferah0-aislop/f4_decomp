@@ -6,13 +6,12 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cc2a50
 namespace f4m_141cc2a50 {
 
-// src: RTTI (class key)
-class NiAVObject : public NiRefObject {
-};
 
 // A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
 
@@ -122,24 +121,6 @@ struct NiTransform {
     float scale;
 };
 struct NiBound { float center[3], radius; };
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
-class NiAVObject : public NiObjectNET {
-public:
-    class NiNode* parent;
-    NiTransform local, world;
-    NiBound worldBound;
-    NiTransform previousWorld;
-    class NiCollisionObject* collisionObject;
-    uint64_t flags;
-    uintptr_t userData;
-    float fadeAmount;
-    int8_t multType, meshLODFadingLevel, currentMeshLODLevel, previousMeshLODLevel;
-};
 
 class BSGeometry : public NiAVObject {
 public:

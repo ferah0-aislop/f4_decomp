@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include "TESObjectREFR.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140ca0070
 namespace f4m_140ca0070 {
@@ -1071,14 +1072,6 @@ class TESQuest : public TESForm
 {
 };
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // src: PC_PDB_2019
 class DialogueResponse

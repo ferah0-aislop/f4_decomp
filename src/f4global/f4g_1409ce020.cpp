@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BGSInventoryItem.h"
 enum IO_TASK_PRIORITY { Immediate = 0 };
 struct EngineAllocated {
     static void *operator new(size_t size) throw() {
@@ -133,12 +134,6 @@ class TESRace : public TESForm {
   public:
     char raceData[0x60 - sizeof(TESForm)];
     TESObjectARMO *pSkin;
-};
-class BGSInventoryItem {
-  public:
-    class TESBoundObject *pObject;
-    class Stack *spStackData;
-    static BGSInventoryItem &GetScratchItem() throw();
 };
 class BGSInventoryList {
   public:

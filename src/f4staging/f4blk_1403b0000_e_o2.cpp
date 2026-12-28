@@ -4,6 +4,7 @@
 #include "NiMatrix3.h"
 #include "TESForm.h"
 #include <xmmintrin.h>
+#include "TESFile.h"
 
 // @f4 0x1403be460
 namespace f4m_1403be460 {
@@ -77,12 +78,6 @@ void TESObjectCELL::GetVisibilityFilename(char * apOutBuffer, unsigned int auiBu
 
 // @f4 0x1403be530
 namespace f4m_1403be530 {
-class TESFile
-{
-public:
-    char pad00[0x70];
-    char filename[0x104];       // 0x70
-};
 
 class TESForm
 {
@@ -137,7 +132,7 @@ void VisibilityOwner_1403be530::FUN_1403be530()
             if (id == 0xFFFFFFFF)
                 id = formID;
             char path[0x104];
-            FormatTextBuffer(path, sizeof(path), "Data\\Vis\\%s\\%08X.uvd", file->filename, id & 0xFFFFFF);
+            FormatTextBuffer(path, sizeof(path), "Data\\Vis\\%s\\%08X.uvd", file->m_Filename, id & 0xFFFFFF);
             if (path[0] && FUN_1427b69c0(path, &visibility, 1) != 1)
                 return;
         }
@@ -148,12 +143,6 @@ void VisibilityOwner_1403be530::FUN_1403be530()
 
 // @f4 0x1403be5f0
 namespace f4m_1403be5f0 {
-class TESFile
-{
-public:
-    char pad00[0x70];
-    char filename[0x104];       // 0x70
-};
 
 class TESForm
 {
@@ -212,7 +201,7 @@ void VisibilityOwner_1403be5f0::FUN_1403be5f0()
             if (id == 0xFFFFFFFF)
                 id = formID;
             char path[0x104];
-            FormatTextBuffer(path, sizeof(path), "Data\\Vis\\%s\\%08X.uvd", file->filename, id & 0xFFFFFF);
+            FormatTextBuffer(path, sizeof(path), "Data\\Vis\\%s\\%08X.uvd", file->m_Filename, id & 0xFFFFFF);
             if (path[0])
                 FUN_1427b6b20(path, &visibility);
         }

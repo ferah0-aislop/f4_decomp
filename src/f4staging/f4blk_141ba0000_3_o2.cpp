@@ -14,6 +14,9 @@
 #include <stdint.h>
 #include <type_traits>
 #include "NiPointer.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiNode.h"
 
 // @f4 0x141ba3040
 namespace f4m_141ba3040 {
@@ -21,9 +24,6 @@ namespace f4m_141ba3040 {
 // bone name. Copying it copies every member in order.
 
 
-class NiNode : public NiRefObject
-{
-};
 
 
 
@@ -239,7 +239,6 @@ class NiNode;
 class NiTimeController;
 
 
-class NiObject : public NiRefObject {};
 
 class BSReadWriteLock {
 public:
@@ -1012,47 +1011,7 @@ void __fastcall FUN_141ba3a20(NiAVObject *thisObj, NiStream *stream)
 
 // @f4 0x141ba3ac0
 namespace f4m_141ba3ac0 {
-class NiObject : public NiRefObject
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual bool IsEqual(NiObject* pkObject);
-};
 
-class NiObjectNET : public NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pkObject);
-    char pad[0x18];
-};
 
 class NiTransform
 {

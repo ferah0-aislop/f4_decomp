@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1409cc610
 namespace f4m_1409cc610 {
@@ -214,11 +215,6 @@ void PowerArmor::HandleLeaveHigh(Actor &arWearer, PROCESS_TYPE aNewProcessType) 
 
 // @f4 0x1409ccb90
 namespace f4m_1409ccb90 {
-class TESWorldSpace
-{
-public:
-    bool GetHasBorderRegion() const;
-};
 
 
 template <class T>

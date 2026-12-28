@@ -10,6 +10,7 @@
 #include "TESFileContainer.h"
 #include <math.h>
 #include "TESForm.h"
+#include "ActorValueInfo.h"
 
 class BSBinarySerializer;
 class BGSKeyword;
@@ -30,9 +31,6 @@ namespace BSContainer
 }
 
 
-class ActorValueInfo : public TESForm
-{
-};
 
 // Private stand-in: IKeywordFormBase.h has unresolved virtual slots 1-2.
 class IKeywordFormBase

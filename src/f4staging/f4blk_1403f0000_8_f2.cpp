@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "NiAVObject.h"
 
 // @f4 0x1403f8480
 namespace f4m_1403f8480 {
@@ -117,7 +118,6 @@ void Reference_1403f84e0::FUN_1403f84e0()
 
 // @f4 0x1403f85b0
 namespace f4m_1403f85b0 {
-class NiAVObject;
 class TESObjectREFR;
 class TESForm;
 
@@ -138,13 +138,6 @@ extern float FUN_1403f8540(TESObjectREFR const* self) throw();                  
 extern void FUN_141ba3c40(NiAVObject* self, NiUpdateData& arData) throw();     // NiAVObject::UpdateSelected
 extern void FUN_141ba3be0(NiAVObject* self, NiUpdateData& arData) throw();     // NiAVObject::Update
 
-class NiAVObject
-{
-public:
-    void* vfptr;
-    char pad08[0x64];
-    float fLocalScale;   // 0x6c
-};
 
 class TESForm
 {
@@ -209,7 +202,7 @@ void TESObjectREFR::SetScale(float afNewscale)
             NiAVObject* p1st3D = DAT_145aa4388->methods->GetCurrent3D(DAT_145aa4388, true);
             if (p1st3D)
             {
-                p1st3D->fLocalScale = fabsf(fNewScale);
+                p1st3D->m_kLocal.m_fScale = fabsf(fNewScale);
                 NiUpdateData UpdateData(0.0f, 2);
                 FUN_141ba3c40(p1st3D, UpdateData);
             }
@@ -219,7 +212,7 @@ void TESObjectREFR::SetScale(float afNewscale)
             p3D = methods->Get3D(this);
         if (p3D)
         {
-            p3D->fLocalScale = fabsf(fNewScale);
+            p3D->m_kLocal.m_fScale = fabsf(fNewScale);
             if (bChanged)
             {
                 TESObjectREFR* pActor = cFormType == 0x41 ? this : 0;

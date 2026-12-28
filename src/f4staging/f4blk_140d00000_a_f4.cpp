@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x140d0a110
 namespace f4m_140d0a110 {
@@ -154,12 +155,6 @@ bool DecompressBuffer(void* source, unsigned int sourceSize, void* destination, 
 
 class ScrapHeap;
 
-class BGSSaveLoadScrapBuffer {
-public:
-    unsigned char* pBuffer;
-    ScrapHeap* pScrapHeap;
-    unsigned int uiAllocationSize;
-};
 
 class BGSLoadGameBuffer {
 public:

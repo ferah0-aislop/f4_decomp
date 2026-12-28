@@ -7,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
 #include "BSTEventSink.h"
+#include "HandleManager.h"
 
 // @f4 0x140c5b5d0
 namespace f4m_140c5b5d0 {
@@ -316,9 +317,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

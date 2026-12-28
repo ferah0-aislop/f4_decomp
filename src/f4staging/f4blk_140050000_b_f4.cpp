@@ -8,12 +8,10 @@
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x14005b030
 namespace f4m_14005b030 {
-struct NiAVObject : public NiRefObject
-{
-};
 
 
 struct BSFlattenedBoneRef

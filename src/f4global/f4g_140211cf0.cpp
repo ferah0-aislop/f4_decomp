@@ -3,12 +3,11 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BGSKeyword.h"
 
 class BGSConstructibleObject;
-class BGSKeyword;
 #include "TESForm.h"
 #include <string.h>
-class BGSKeyword : public TESForm {};
 class BGSListForm : public TESForm
 {
 public:

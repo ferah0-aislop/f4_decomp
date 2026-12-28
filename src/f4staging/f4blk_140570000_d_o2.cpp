@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSKeyword.h"
+#include "TESFaction.h"
 
 // @f4 0x14057d2f0
 namespace f4m_14057d2f0 {
@@ -41,9 +43,7 @@ class TESPackage : public TESForm {
     unsigned resolvedOwnerID();
 };
 class BGSMessage : public TESForm {};
-class BGSKeyword : public TESForm {};
 class SpellItem : public TESForm {};
-class TESFaction : public TESForm {};
 class TESLevItem : public TESForm {};
 class BGSVoiceType : public TESForm {};
 

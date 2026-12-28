@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410e37c0
 namespace f4m_1410e37c0 {
@@ -30,9 +31,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H
-{
-};
 
 class HandleManager;
 

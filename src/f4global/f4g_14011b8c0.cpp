@@ -23,6 +23,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "TESFullName.h"
+#include "FORM.h"
 
 inline void* operator new(size_t auiSize)
 {
@@ -1269,11 +1270,6 @@ public:
     enum OpenMode { Read = 0 };
 };
 
-struct FORM
-{
-    unsigned int form, length, flags, iFormID, iVersionControl;
-    unsigned short sFormVersion, sVCVersion;
-};
 
 struct FILE_HEADER
 {

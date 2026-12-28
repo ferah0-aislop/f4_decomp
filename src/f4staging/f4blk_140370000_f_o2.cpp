@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BGSLocation.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14037f080
 namespace f4m_14037f080 {
@@ -393,16 +395,6 @@ extern void FUN_1400244d0(BSSpinLock* apLock, const char* apId);
 // BGSLocation::HandleLocationLoad  // src: PDB 1.10.155
 extern void FUN_14037f800(void* apLocation);
 
-// src: PDB 1.10.155
-struct BGSLocation
-{
-    char pad0[0x50];
-    BGSLocation* pParentLoc;   // 0x50
-    char pad58[0xB0];
-    volatile int iLoadedCount; // 0x108
-    char pad10C[0x1C];
-    BSSpinLock LocLoadedLock;  // 0x128
-};
 
 // Holds the location's spin lock.
 struct LockHolder
@@ -449,12 +441,6 @@ namespace f4m_14037fc00 {
 
 class TESObjectCELL;
 
-class TESWorldSpace
-{
-public:
-    unsigned char pad00[0x14];
-    unsigned int formID;
-};
 
 class TESObjectCELL
 {
@@ -496,7 +482,7 @@ void FUN_14037fc00(TESObjectREFR* a_ref, RefLocation* a_location)
     TESWorldSpace* worldSpace = FUN_14040f290(a_ref);
     TESObjectCELL* cell = a_ref->parentCell;
     if (worldSpace) {
-        a_location->spaceID = worldSpace->formID;
+        a_location->spaceID = worldSpace->iFormID;
         if (cell && !cell->IsInterior()) {
             short x;
             short y;

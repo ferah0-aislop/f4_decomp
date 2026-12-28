@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESBoundObject.h"
+#include "BGSKeyword.h"
 
 
 // @f4 0x140b121b0
@@ -199,10 +200,6 @@ namespace f4m_140b125d0 {
 // src: PC_PDB_2019 0x140b125d0 (<lambda_a56343be926347fb7db98628a45fd6f6>::operator(), Game/Interface/Menus/CookingMenu.cpp)
 // Builds a Scaleform object {text, slotName, enabled} for one keyword entry and appends it to the captured array.
 
-class BGSKeyword {
-public:
-    const char* GetDisplayName() const;
-};
 
 namespace Scaleform {
 namespace GFx {

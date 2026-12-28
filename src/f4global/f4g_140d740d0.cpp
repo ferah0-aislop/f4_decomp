@@ -16,6 +16,7 @@
 #include "NiRefObject.h"
 #include "OBJ_REFR.h"
 #include "TESForm.h"
+#include "NiObjectNET.h"
 
 class BGSInventoryList;
 class BGSLocation;
@@ -50,13 +51,7 @@ struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; }
 struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 // Slot names follow the classes that override them (NiNode: IsNode, BSFadeNode: IsFadeNode at 0x30).
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraDataContainer* pExtraData;   // name is a guess
-};
+
 
 class NiAVObject : public NiObjectNET
 {

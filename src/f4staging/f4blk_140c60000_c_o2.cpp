@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x140c6c020
 namespace f4m_140c6c020 {
@@ -717,8 +718,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry
     DAT_1438cd030[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {

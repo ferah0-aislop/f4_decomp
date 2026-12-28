@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cc22c0
 namespace f4m_141cc22c0 {
@@ -300,9 +301,6 @@ void* NiMalloc(size_t size);
 void NiFree(void* pMemory);
 
 
-class NiAVObject : public NiObject
-{
-};
 
 
 template <class T>
@@ -466,9 +464,6 @@ void FUN_141cc2800(UnkPointerArray* self) {
 // @f4 0x141cc2860
 namespace f4m_141cc2860 {
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class NiPointer
 {
@@ -551,9 +546,6 @@ NiPointer NiTArrayAV::FUN_141cc2860(uint32_t index) throw()
 // @f4 0x141cc2930
 namespace f4m_141cc2930 {
 
-class NiAVObject : public NiRefObject
-{
-};
 
 template <class T> class NiPointer
 {

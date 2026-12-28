@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "TESFile.h"
 
 // src: PC_PDB_2019 0x14039b8f0
 // Shared/TESForms/World/TESImageSpaceModifier.cpp
@@ -89,11 +90,6 @@ public:
     unsigned int m_uiLastIdx;       // 0x30
 };
 
-class TESFile
-{
-public:
-    bool GetChunkData(void* apData, unsigned int auiSize);
-};
 
 namespace MemoryManager
 {

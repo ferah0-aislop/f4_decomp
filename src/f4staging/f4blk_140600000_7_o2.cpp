@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BGSKeyword.h"
 
 // @f4 0x1406072b0
 namespace f4m_1406072b0 {
@@ -712,9 +713,6 @@ public:
     static TESForm* GetFormByNumericID(uint32_t formID);
 };
 
-// A keyword form.  src: RTTI (BGSKeyword)
-class BGSKeyword : public TESForm {
-};
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* DAT_142c49db8[];

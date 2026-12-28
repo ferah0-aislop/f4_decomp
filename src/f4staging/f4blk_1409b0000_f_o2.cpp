@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1409bf5f0
 namespace f4m_1409bf5f0 {
@@ -409,13 +410,6 @@ void EyeTrackingService::KillSDM()
 namespace f4m_1409bfbf0 {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class NiAVObject
-{
-public:
-    virtual void v0();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
 
 
 extern BSSpinLock DAT_145a5d568;
@@ -432,9 +426,9 @@ void ChangePlayersEye(const NiPointer<NiAVObject>& aspFrom, const NiPointer<NiAV
             NiAVObject* old = DAT_145a5d570[i].m_pObject;
             if (old == aspFrom.m_pObject && old != aspTo.m_pObject) {
                 NiAVObject* n = aspTo.m_pObject;
-                if (n) _InterlockedIncrement(&n->refCount);
+                if (n) _InterlockedIncrement(reinterpret_cast<volatile long*>(&n->m_uiRefCount));
                 DAT_145a5d570[i].m_pObject = n;
-                if (old && AtomicDecrement(&old->refCount) == 0) old->DeleteThis();
+                if (old && AtomicDecrement(reinterpret_cast<volatile long*>(&old->m_uiRefCount)) == 0) old->DeleteThis();
             }
         }
     }

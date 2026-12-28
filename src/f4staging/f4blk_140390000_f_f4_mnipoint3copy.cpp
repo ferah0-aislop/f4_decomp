@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14039f810
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -181,10 +182,6 @@ BSTriShape *CreateTriShape(unsigned int auiNumTriangles, unsigned short *apIndic
 
 // Default height for an unloaded world cell.
 extern const float DAT_142c56184;
-class TESWorldSpace {
-public:
-  float GetDefaultLandHeight();
-};
 class TESObjectCELL {
 public:
   NiNode *Get3D() const;

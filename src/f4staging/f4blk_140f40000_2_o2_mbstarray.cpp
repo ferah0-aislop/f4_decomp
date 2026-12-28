@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <new>
+#include "BSPointerHandle.h"
 
 // @f4 0x140f42370
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -101,7 +102,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
 };
-template <class T, class H> class BSPointerHandle : public H {};
 class PlayerInputHandler;
 class HeldStateHandler;
 class PlayerControls : public BSInputEventReceiver,

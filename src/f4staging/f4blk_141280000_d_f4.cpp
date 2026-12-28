@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <float.h>
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x14128d350
 namespace f4m_14128d350 {
@@ -323,9 +324,6 @@ public:
 };
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class NiNode;
 

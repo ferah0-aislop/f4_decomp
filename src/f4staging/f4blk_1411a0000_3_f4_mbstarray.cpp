@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411a3180
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -48,9 +49,7 @@ public:
 };
 
 // src: PC_PDB_2019 BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > (flag-only copy of BSPointerHandle.h)
-template<class T0, class T1> class BSPointerHandle : public T1
-{
-};
+
 
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 

@@ -3,6 +3,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "TESFile.h"
 
 // src: PC_PDB_2019 0x140042ee0 (the parameter aSize)
 inline void* operator new[](size_t aSize)
@@ -47,7 +48,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-class TESFile;
 
 // src: PDB 1.10.155 (class, Allocate and Deallocate and their parameters)
 template <class T, int MAXLEN>
@@ -161,15 +161,6 @@ namespace BGSLocalizedStrings
     };
 }
 
-// src: PDB 1.10.155 (class, QDelocalized, GetThreadSafeFile, SetOffset, SetOffsetChunk and their parameters)
-class TESFile
-{
-public:
-    bool QDelocalized() const;
-    TESFile* GetThreadSafeFile(unsigned int auiBufferSize);
-    bool SetOffset(unsigned int newoffset);
-    bool SetOffsetChunk(unsigned int newoffset);
-};
 
 // src: PDB 1.10.155 (class, member and GetText and its parameter)
 class BGSLocalizedStringDL

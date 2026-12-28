@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x1402d2020
 namespace f4m_1402d2020 {
@@ -550,15 +551,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BGSKeywordForm, a BaseFormComponent; 0x20 bytes)
-class BGSKeywordForm : public BaseFormComponent
-{
-public:
-    void* pKeywords;
-    unsigned int uiNumKeywords;
-    unsigned int uiPad14;
-    void* pTypedKeywords;
-};
 
 // src: PC_PDB_2019 (BGSInstanceNamingRules, 304 bytes: pRuleSetA[10] at 0x28)
 class BGSInstanceNamingRules : public TESForm

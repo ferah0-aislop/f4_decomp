@@ -14,6 +14,9 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "BSPointerHandleManager.h"
+#include "TESFaction.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140e7ec20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -78,7 +81,6 @@ enum SIT_SLEEP_STATE
 class Actor;
 class TESObjectREFR;
 class TESBoundObject;
-class TESWorldSpace;
 class TESForm;
 class BGSLocation;
 class BGSScene;
@@ -199,21 +201,7 @@ public:
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the
 // bodies as the game's own copies of the 21 / 5 instance have them
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table:
 // one instance of a class-template static the shared map does not name, read through its placeholder
@@ -517,7 +505,6 @@ public:
 };
 
 class AIProcess;
-class TESFaction;
 class TESPackage;
 
 // src: PDB 1.10.155 (class, virtual slots 198 to 249, members, the size, 0x490)
@@ -621,17 +608,7 @@ public:
 };
 
 
-// src: PDB 1.10.155 (class)
-class TESWorldSpace
-{
-};
 
-// src: PDB 1.10.155 (class, SetPCAnEnemy)
-class TESFaction
-{
-public:
-    void SetPCAnEnemy(bool abPCEnemy, bool abGuard);
-};
 
 // src: PDB 1.10.155 (base, virtual slots 74 to 78, the size, 0xc8)
 class TESPackage : public TESForm

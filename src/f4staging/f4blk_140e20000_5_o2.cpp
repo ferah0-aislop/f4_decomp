@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140e25010
 namespace f4m_140e25010 {
@@ -911,13 +912,6 @@ struct AVArr : BSTArrayHeapAllocator, BSTArrayBase {
     AVIter end() const { return AVIter(!size ? 0 : (AVTuple*)data + size); }
 };
 struct ModArr : BSTArrayHeapAllocator, BSTArrayBase {};
-class ActorValueInfo {
-public:
-    char pad[0x14];
-    uint32_t formID;
-    char pad2[0x184 - 0x18];
-    float fDefaultValue;
-};
 class ActorValueStorage {
 public:
     AVArr BaseValuesA;
@@ -931,7 +925,7 @@ float ActorValueStorage::GetBaseActorValue(const ActorValueInfo& arInfo) const
     BSAutoReadLock lock(AVLock);
     float result = arInfo.fDefaultValue;
     for (auto& t : BaseValuesA) {
-        if (t.key == arInfo.formID) { result = t.value; break; }
+        if (t.key == arInfo.iFormID) { result = t.value; break; }
     }
     return result;
 }

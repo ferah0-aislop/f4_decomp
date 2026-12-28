@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140be2300
 namespace f4m_140be2300 {
@@ -570,9 +571,6 @@ namespace ActionPoints {  // src: PDB 1.10.155
 }
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class BGSBodyPart;
 

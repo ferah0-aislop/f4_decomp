@@ -7,6 +7,7 @@
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x140b6f2a0
 namespace f4m_140b6f2a0 {
@@ -654,10 +655,6 @@ extern void FUN_141b10d00(BSTArrayBase* self);
 extern void FUN_141b10fc0(BSTArrayBase* self);
 extern void FUN_141b11250(BSTArrayHeapAllocator* self);
 
-class TESFile {
-public:
-    bool GetChecked() const;
-};
 
 class TESDataHandler {
 public:

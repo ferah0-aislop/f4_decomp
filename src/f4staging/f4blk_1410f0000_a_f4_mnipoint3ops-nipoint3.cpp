@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410fae00
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -37,7 +38,6 @@ public:
   unsigned iBits;
   BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
 };
-template <class T, class Storage> class BSPointerHandle : public Storage {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 template <class T> class NiPointer {
 public:

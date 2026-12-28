@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x1405c6040
 namespace f4m_1405c6040 {
@@ -583,21 +584,6 @@ class BSGeometrySegmentData;
 class BGSBodyPartData;
 
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiObject : public NiRefObject
 {

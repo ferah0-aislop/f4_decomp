@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1408a0170
 namespace f4m_1408a0170 {
@@ -235,12 +236,6 @@ public:
     unsigned int bits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    bool HasValue() const { return this->bits != 0; }
-};
 
 
 template <class T, class Manager>

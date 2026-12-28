@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "TESForm.h"
+#include "TESFile.h"
 
 // @f4 0x140146090
 namespace f4m_140146090 {
@@ -416,18 +417,6 @@ struct FormTypeScope
     uint32_t m_saved;
 };
 
-// src: PC_PDB_2019
-class TESFile
-{
-public:
-    bool GetChunkData(void* apData, uint32_t auiSize);
-    bool NextChunk();
-
-    uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
-    uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
-};
 
 namespace BSStreamer
 {
@@ -499,9 +488,9 @@ void BGSPerkRankArray::Load(TESFile* apFile)
                 apFile->NextChunk();
                 PerkRankData& rank = pPerksA[i];
                 BSStreamer::ScrapStreamer stream;
-                stream.m_size = apFile->m_chunkSize;
+                stream.m_size = apFile->m_actualChunkSize;
                 stream.FUN_141b47f50();
-                stream.Start(apFile->m_formVersion);
+                stream.Start(apFile->m_currentform.sFormVersion);
                 if (apFile->GetChunkData(stream.m_data, stream.m_size))
                     rank.LoadFrom(stream);
                 stream.FUN_141b47fb0();

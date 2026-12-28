@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
+#include "HandleManager.h"
 
 // @f4 0x14138a0d0
 namespace f4m_14138a0d0 {
@@ -581,7 +582,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : handle(other.handle) {}
 };
 
-class HandleManager {};
 
 template<class T, class M>
 class BSPointerHandleManagerInterface {

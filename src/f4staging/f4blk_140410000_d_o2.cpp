@@ -10,6 +10,9 @@
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "ExtraDataList.h"
+#include "NiObjectNET.h"
+#include "BGSInventoryItem.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x14041d010
 namespace f4m_14041d010 {
@@ -152,12 +155,6 @@ public:
 
 struct TESBoundObject;  // src: PDB 1.10.155
 
-// One entry of a BGSInventoryList's item array.  src: PDB 1.10.155
-struct BGSInventoryItem
-{
-    TESBoundObject* pObject;
-    void* spStackData;  // BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>
-};
 
 // src: PDB 1.10.155
 struct GetBestLightFunctor
@@ -1075,13 +1072,6 @@ class TESForm;
 class NiTimeController;
 class NiExtraDataContainer;
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiNode;
 
@@ -1107,12 +1097,6 @@ class TESObjectARMA;
 class TESModel;
 class BGSTextureSet;
 
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
-};
 
 namespace BSModelDB
 {

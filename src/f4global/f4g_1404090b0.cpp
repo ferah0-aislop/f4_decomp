@@ -9,6 +9,9 @@
 #include <float.h>
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "NiTArray.h"
+#include "NiTObjectArray.h"
+#include "BGSInventoryItem.h"
 
 class NiCamera;
 class NiUpdateData {
@@ -59,13 +62,6 @@ public:
 };
 
 template<class T> class NiTNewInterface;
-template<class T, class Allocator> class NiTArray {
-public:
-  virtual ~NiTArray();
-  T *m_pBase;
-  unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
-template<class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {};
 class NiControllerManager : public NiTimeController {
 public:
   NiTObjectArray<NiPointer<NiControllerSequence> > m_kSequenceArray;
@@ -133,10 +129,6 @@ class BGSEquipIndex;
 class TrapData;
 class BGSObjectInstance;
 class BGSEquipSlot;
-class BGSInventoryItem {
-public:
-  class Stack;
-};
 enum BIPED_OBJECT : int;
 enum ITEM_REMOVE_REASON : int;
 enum IO_TASK_PRIORITY : int;

@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x141bce1e0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -113,11 +114,6 @@ public:
   unsigned int m_uiBones;
 };
 
-class NiAVObject {
-public:
-  char sceneState[0x70];
-  NiTransform m_kWorld;
-};
 
 class NiSkinPartition;
 

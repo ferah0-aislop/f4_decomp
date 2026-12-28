@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiTArray.h"
 
 // @f4 0x141ba2430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -105,20 +106,6 @@ public:
 	unsigned char pad108[0x120 - 0x108];
 };
 
-template <class T, class TAlloc>
-class NiTArray
-{
-public:
-	virtual ~NiTArray();
-	unsigned int GetSize() const { return m_usSize; }
-	T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-	T* m_pBase;
-	unsigned short m_usMaxSize;
-	unsigned short m_usSize;
-	unsigned short m_usESize;
-	unsigned short m_usGrowBy;
-};
 template <class T> class NiTNewInterface {};
 template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {};
 

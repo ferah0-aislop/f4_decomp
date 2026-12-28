@@ -4,6 +4,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "TESFile.h"
 
 // @f4 0x1401b3030
 namespace f4m_1401b3030 {
@@ -382,10 +383,6 @@ void KillSDM() {
 
 // @f4 0x1401b3db0
 namespace f4m_1401b3db0 {
-class TESFile {
-public:
-    char fileState[0x70], filename[260];
-};
 class BSFixedString {
 public:
     explicit BSFixedString(const char*) throw();
@@ -479,7 +476,7 @@ namespace BGSLocalizedStrings {
 // src: PC_PDB_2019 0x1401b3db0
 void Precache(const TESFile& arFile) {
     ScopedMemoryContext context(97);
-    BSFixedString filename(arFile.filename);
+    BSFixedString filename(arFile.m_Filename);
     PersistentStringInfo* ppsi;
     if (!DAT_1436d9538.GetAt(filename, ppsi) || !ppsi) {
         void* mem = AllocateStringInfo();

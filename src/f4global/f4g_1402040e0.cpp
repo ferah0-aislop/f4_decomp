@@ -4,11 +4,11 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSKeyword.h"
 
 class BGSPrimitiveBox;
 class ExtraDataList;
 extern void FUN_140080790(ExtraDataList *) throw();
-class BGSKeyword;
 class ExtraDataList {
 public:
   TESObjectREFR *GetLinkedRefChild(BGSKeyword *, TESObjectREFR *);
@@ -29,7 +29,6 @@ class BSPointerHandle : public Storage {
 public:
   BSPointerHandle() {}
 };
-class BGSKeyword : public TESForm {};
 class TESBoundObject : public TESForm {};
 class BGSAcousticSpace : public TESBoundObject {};
 class TESObjectCELL;

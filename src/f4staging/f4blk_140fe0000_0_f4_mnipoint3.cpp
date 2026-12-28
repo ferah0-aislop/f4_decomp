@@ -14,6 +14,8 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
+#include "NiAVObject.h"
 
 // @f4 0x140fe0780
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -60,14 +62,12 @@ public:
   };
   Methods &GetMethods() { return **reinterpret_cast<Methods **>(this); }
 };
-class NiAVObject : public NiRefObject {};
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   unsigned iBits;
   BSUntypedPointerHandle() : iBits(0) {}
   BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
 };
-template <class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {

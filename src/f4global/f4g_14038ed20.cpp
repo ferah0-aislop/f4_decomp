@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "TESTexture.h"
 
 class NiColorA
 {
@@ -799,12 +800,6 @@ namespace BSMaterialDB
     BSResource::ErrorCode Demand(const char* apMaterialPath, BSShaderData& arShaderData, bool abParam);
 }
 
-class TESTexture
-{
-public:
-    uint64_t unk00;   // +0x0 (vtable of the form component)
-    uint64_t unk08;   // +0x8 (texture name)
-};
 
 // src: PC_PDB_2019 (class layout: Data +0x20, rParticleTexture +0x38, MaterialName +0x48, size 0x50)
 class BGSShaderParticleGeometryData : public TESForm

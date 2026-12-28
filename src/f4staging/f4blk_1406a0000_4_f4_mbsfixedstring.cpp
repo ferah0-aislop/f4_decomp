@@ -10,6 +10,9 @@
 #include "NiPointer.h"
 #include "MemoryManager.h"
 #include "TESFullName.h"
+#include "BGSKeyword.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
 
 // @f4 0x1406a4140
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -349,9 +352,6 @@ class SpellItem : public TESForm
 {
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 class BGSEquipSlot : public TESForm
 {
@@ -390,12 +390,6 @@ public:
 };
 
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-};
 
 class TESSpellList : public BaseFormComponent
 {
@@ -415,13 +409,6 @@ public:
     uint64_t uiUnknown08;
 };
 
-class BGSKeywordForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-    uint64_t uiUnknown18;
-};
 
 class BGSAttackDataForm : public BaseFormComponent
 {

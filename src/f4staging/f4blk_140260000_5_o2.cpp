@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140265000
 namespace f4m_140265000 {
@@ -1136,12 +1137,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template<class T> class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 class NiNode : public NiAVObject {
 public:

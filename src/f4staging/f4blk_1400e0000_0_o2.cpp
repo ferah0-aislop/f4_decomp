@@ -14,6 +14,8 @@
 #include "TESFullName.h"
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
+#include "BSPointerHandle.h"
+#include "TESFile.h"
 
 // @f4 0x1400e00d0
 namespace f4m_1400e00d0 {
@@ -43,13 +45,6 @@ public:
 	unsigned int m_bits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-	BSPointerHandle() {}
-	BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 
 template <class T, class Manager>
@@ -531,24 +526,12 @@ public:
     unsigned int value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
 
 enum CHUNK_ID
 {
     CHUNK_XTEL = 'LETX'
 };
 
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apBuffer, unsigned int aSize);
-};
 
 class DoorTeleportData
 {
@@ -582,7 +565,7 @@ void DoorTeleportData::Load(TESFile* apFile)
         TeleportChunk data = {};
         apFile->GetChunkData(&data, sizeof(data));
 
-        hLinkedDoor.handle.value = data.linkedDoor;
+        hLinkedDoor.value = data.linkedDoor;
         if (DAT_1436d3fe8)
             pTransitionCell = reinterpret_cast<TESObjectCELL*>(static_cast<size_t>(data.transitionCell));
         position = data.position;
@@ -603,12 +586,6 @@ public:
     unsigned int value;
 };
 
-template <class Object, class Storage>
-class BSPointerHandle
-{
-public:
-    Storage handle;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -712,8 +689,8 @@ public:
 // src: PC_PDB_2019 0x1400e03d0
 bool DoorTeleportData::InitItem(TESForm* apOwner)
 {
-    unsigned int uitempint = hLinkedDoor.handle.value;
-    hLinkedDoor.handle.value = DAT_1438cce04;
+    unsigned int uitempint = hLinkedDoor.value;
+    hLinkedDoor.value = DAT_1438cce04;
 
     FUN_1401549f0(uitempint, FUN_140153690(apOwner, -1));
     TESObjectREFR* linkedDoor = dynamic_cast<TESObjectREFR*>(FUN_140152c90(uitempint));
@@ -828,12 +805,7 @@ public:
 };
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 

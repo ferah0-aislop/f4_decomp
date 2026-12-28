@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "ExtraDataList.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1402fb090
 namespace f4m_1402fb090 {
@@ -155,19 +156,13 @@ namespace f4m_1402fb1a0 {
 class TESForm;
 class TBO_InstanceData;
 
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;                   // 0x00
-    TBO_InstanceData* pInstanceData;    // 0x08
-};
 
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance
 {
 public:
     T* GetObject() const { return (T*)pObject; }
-    typename T::InstanceData* GetInstanceData() const { return (typename T::InstanceData*)pInstanceData; }
+    typename T::InstanceData* GetInstanceData() const { return (typename T::InstanceData*)spInstanceData; }
 };
 
 struct RangedData_1402fb1a0

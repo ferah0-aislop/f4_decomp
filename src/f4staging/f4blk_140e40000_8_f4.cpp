@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e48700
 namespace f4m_140e48700 {
@@ -24,10 +25,6 @@ class Actor;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
-};
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-    BSPointerHandle(const BSPointerHandle& other) throw() { this->value = other.value; }
 };
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fa8070
 namespace f4m_140fa8070 {
@@ -270,7 +271,6 @@ template <class T> struct NiPointer {
 template <unsigned IndexBits, unsigned AgeBits> struct BSUntypedPointerHandle {
     unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 extern bool FUN_14000ac90(ObjectRefHandle &handle, NiPointer<TESObjectREFR> &spSmartPointerOut) throw();
 class Projectile : public TESObjectREFR {

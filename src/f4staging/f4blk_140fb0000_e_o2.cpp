@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define BGSOBJECTINSTANCE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -15,6 +16,7 @@
 #include "BGSEquipIndex.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140fbe050
 namespace f4m_140fbe050 {
@@ -764,12 +766,6 @@ class TESObjectREFR;
 class TESObjectWEAP;
 class TESAmmo;
 class BGSExplosion;
-class BGSObjectInstance {
-public:
-  void *object;
-  void *data;
-  BGSObjectInstance &operator=(const BGSObjectInstance &);
-};
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
 
 class CombatFormulas {

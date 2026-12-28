@@ -5,6 +5,9 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "FORM.h"
+#include "TESFile.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x14072b0d0
 namespace f4m_14072b0d0 {
@@ -949,15 +952,7 @@ void FUN_14072bd60(Object* apArg1)
 // @f4 0x14072bd70
 namespace f4m_14072bd70 {
 // src: PC_PDB_2019 (TESFile::m_currentform)
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t sFormVersion;
-    uint16_t sVCVersion;
-};
+
 
 // The chunk ids this function reads.  src: chunk names in the plugin format
 enum CHUNK_ID {
@@ -966,18 +961,6 @@ enum CHUNK_ID {
     CHUNK_CIS2 = 0x32534943
 };
 
-// src: PC_PDB_2019 (field names and offsets)
-class TESFile {
-public:
-    CHUNK_ID GetTESChunk();
-    bool NextChunk();
-    bool GetChunkData(void* apData, uint32_t auiSize);
-
-    char pad000[0x29c];
-    FORM m_currentform;
-    CHUNK_ID m_currentchunkID;
-    uint32_t m_actualChunkSize;
-};
 
 // src: modding community (script parameter layout)
 struct SCRIPT_PARAMETER {
@@ -1005,11 +988,6 @@ struct SCRIPT_FUNCTION {
 // The condition function table (indexed by function id).
 extern SCRIPT_FUNCTION DAT_1436f6dd0[];
 
-class ActorValueInfo {
-public:
-    char pad00[0x14];
-    uint32_t formID;
-};
 
 class ActorValue {
 public:
@@ -1090,7 +1068,7 @@ void TESConditionItem::Load(TESFile* apFile)
         const SCRIPT_PARAMETER* pParams = DAT_1436f6dd0[Data.functionData.function].pParameters;
         if (pParams && pParams[0].eParamType == 5) {
             const ActorValueInfo* pInfo = ActorValue::RemapActorValueIndex((int)(uintptr_t)Data.functionData.pParam[0]);
-            Data.functionData.pParam[0] = (void*)(uintptr_t)(pInfo ? pInfo->formID : 0);
+            Data.functionData.pParam[0] = (void*)(uintptr_t)(pInfo ? pInfo->iFormID : 0);
         }
     }
 

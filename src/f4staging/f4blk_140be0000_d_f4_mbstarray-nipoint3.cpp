@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140bede90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -387,10 +388,6 @@ public:
     unsigned int uiBits;
 };
 
-template <class T, class THandle>
-class BSPointerHandle : public THandle
-{
-};
 
 class HandleManager;
 

@@ -24,6 +24,8 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
+#include "BGSKeyword.h"
+#include "ActorValueInfo.h"
 
 // src: PDB 1.10.155 0x1402172b0 (the target)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -221,12 +223,6 @@ public:
     unsigned char unknown10c[0x4];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x190)
-class ActorValueInfo : public TESForm
-{
-public:
-    uint8_t unknown020[0x170];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x490)
 class Actor : public TESObjectREFR
@@ -235,12 +231,6 @@ public:
     uint8_t unknown110[0x380];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x28)
-class BGSKeyword : public TESForm
-{
-public:
-    BSFixedString cFormEditorID; // 0x20
-};
 
 // src: PDB 1.10.155 (class template BSTSingletonImplicit and its QInstance)
 template <class T>

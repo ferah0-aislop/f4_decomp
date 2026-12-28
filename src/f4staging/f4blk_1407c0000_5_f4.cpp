@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "NiAVObject.h"
 
 // @f4 0x1407c51b0
 namespace f4m_1407c51b0 {
@@ -23,14 +24,6 @@ class BGSDistantObjectBlock;
 
 
 
-// src: PC_PDB_2019 (class name).  Reasoned: the culled flag is bit 0 of the flags word at +0x108.
-class NiAVObject {
-public:
-    bool GetAppCulled() const { return (uiFlags & 1) != 0; }
-
-    uint8_t unk00[0x108];
-    unsigned int uiFlags;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned: the culling setter is virtual slot 45.
 class NiAVObjectVirtuals {
@@ -532,14 +525,6 @@ class NiNode;
 class BGSTerrainNode;
 class BGSDistantObjectBlock;
 
-// src: PC_PDB_2019 (class name).  Reasoned: the culled flag is bit 0 of the flags word at +0x108.
-class NiAVObject {
-public:
-    bool GetAppCulled() const { return (uiFlags & 1) != 0; }
-
-    uint8_t unk00[0x108];
-    unsigned int uiFlags;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned: the culling setter is virtual slot 45.
 class NiAVObjectVirtuals {

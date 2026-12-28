@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
+#include "MagicItem.h"
 
 // @f4 0x140d131d0
 namespace f4m_140d131d0 {
@@ -16,8 +18,6 @@ public:
     unsigned value;
 };
 class TESObjectREFR;
-template<class Object, class Handle>
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 namespace {
@@ -437,8 +437,6 @@ public:
     unsigned value;
 };
 class TESObjectREFR;
-template<class Object, class Handle>
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 namespace {
@@ -730,7 +728,6 @@ BGSCreatedObjectManager::~BGSCreatedObjectManager() throw()
 
 // @f4 0x140d13b00
 namespace f4m_140d13b00 {
-class MagicItem : public TESForm {};
 class TESDataHandler {
 public:
   void ReleaseForm(TESForm *);
@@ -851,11 +848,6 @@ class BGSCreatedObjectManager;
 class BGSSaveGameBuffer;
 class EffectItem;
 
-class MagicItem : public TESForm {
-public:
-    uint8_t pad20[0x78];
-    BSTArray<EffectItem*, BSTArrayHeapAllocator> EffectListA;
-};
 
 class EffectItem {
 public:
@@ -1013,11 +1005,11 @@ static __forceinline void SaveCreatedItemInline(BGSSaveGameBuffer* apSaveGameBuf
     if (aData.pItem) {
         apSaveGameBuffer->SaveFormID(aData.pItem, 0);
         apSaveGameBuffer->SaveBufferValue<uint32_t>(aData.uiRefCount);
-        uint32_t uiEffectCount = aData.pItem->EffectListA.size;
+        uint32_t uiEffectCount = aData.pItem->listOfEffects.size;
         apSaveGameBuffer->SaveVariableSizedValue(uiEffectCount);
         for (uint32_t i = 0; i < uiEffectCount; ++i) {
-            if (i < aData.pItem->EffectListA.size) {
-                EffectItem* pEffect = static_cast<EffectItem* const*>(aData.pItem->EffectListA.data)[i];
+            if (i < aData.pItem->listOfEffects.size) {
+                EffectItem* pEffect = static_cast<EffectItem* const*>(aData.pItem->listOfEffects.data)[i];
                 if (pEffect) {
                     pEffect->SaveGame(apSaveGameBuffer);
                 }

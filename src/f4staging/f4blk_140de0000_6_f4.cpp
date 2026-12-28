@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140de65a0
 namespace f4m_140de65a0 {
@@ -182,10 +183,6 @@ public:
     uint32_t uiHandle; // 00
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

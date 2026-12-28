@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "TESBoundObject.h"
+#include "TESFile.h"
 
 // @f4 0x1404df030
 namespace f4m_1404df030 {
@@ -851,11 +852,6 @@ namespace f4m_1404df910 {
 // Loads a form record whose optional extra block (model, ranges, limits) is
 // created on first use by the chunks that fill it.
 
-struct TESFile
-{
-    uint64_t unk000[87];
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -964,7 +960,7 @@ bool ExtraForm::FUN_1404df910(TESFile* file)
             FUN_14072aa30(conditions, file);
             break;
         case 0x32444f4d:
-            if (file->chunkSize != 0) {
+            if (file->m_actualChunkSize != 0) {
                 if (!extra) {
                     void* mem = AllocateDefaultAlignedBytes(0x50);
                     extra = mem ? FUN_1404e0290(mem) : 0;
@@ -980,9 +976,9 @@ bool ExtraForm::FUN_1404df910(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                 char* text = buffer.data;
-                FUN_1401317f0(file, text, file->chunkSize);
+                FUN_1401317f0(file, text, file->m_actualChunkSize);
                 SetFormEditorID(text);
                 FUN_141b0ed40(&buffer);
                 context.Restore();

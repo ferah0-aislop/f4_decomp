@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141004670
 namespace f4m_141004670 {
@@ -14,10 +15,6 @@ class HandleManager;
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
   unsigned uiHandle;
-};
-template <class T, class Handle> class BSPointerHandle {
-public:
-  Handle hHandle;
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 template <class T> class NiPointer;
@@ -70,9 +67,9 @@ extern BSHandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
-  if (aHandle.hHandle.uiHandle) {
-    unsigned uiIndex = aHandle.hHandle.uiHandle & 0x1fffff;
-    unsigned uiAge = aHandle.hHandle.uiHandle & 0x3e00000;
+  if (aHandle.uiHandle) {
+    unsigned uiIndex = aHandle.uiHandle & 0x1fffff;
+    unsigned uiAge = aHandle.uiHandle & 0x3e00000;
     BSHandleEntry &rEntry = DAT_1438cd030[uiIndex];
     spSmartPointerOut.Set(static_cast<T *>(rEntry.pPointer));
     if (!(rEntry.uiEntryData & 0x4000000) || (rEntry.uiEntryData & 0x3e00000) != uiAge ||

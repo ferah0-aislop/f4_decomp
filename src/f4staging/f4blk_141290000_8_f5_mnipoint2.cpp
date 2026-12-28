@@ -8,14 +8,13 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include <math.h>
+#include "NiNode.h"
 
 // @f4 0x141298ed0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
 namespace f4m_141298ed0 {
 #define NIPOINT2_SPECIAL_MEMBERS
 
-class NiNode;
-class NiNode : public NiAVObject {};
 
 struct LoadingModelEntry {
   char NameID[12];

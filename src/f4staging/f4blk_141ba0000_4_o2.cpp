@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
+#include "NiObjectNET.h"
 
 // @f4 0x141ba4010
 namespace f4m_141ba4010 {
@@ -247,16 +248,6 @@ public:
     float m_fScale;
 };
 
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-
-    unsigned int m_uiRefCount;
-    const char* m_kName;
-    void* m_spControllers;
-    void* m_spExtraDataList;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -465,12 +456,6 @@ class PerformOpFunc;
 class NiAlphaProperty;
 class BSFixedString;
 
-// src: RTTI (NiObjectNET)
-class NiObjectNET : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-};
 
 // src: RTTI (NiAVObject); slots 28-30 and parent after CommonLibF4 NiAVObject.h
 class NiAVObject : public NiObjectNET

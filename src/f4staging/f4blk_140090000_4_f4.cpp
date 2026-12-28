@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x1400941b0
 namespace f4m_1400941b0 {
@@ -492,10 +493,6 @@ class NiAVObject : public NiObjectNET
 {
 };
 
-// src: PDB 1.10.155 (base)
-class NiNode : public NiAVObject
-{
-};
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, Acquire, Release and their parameters)
 template <class T>

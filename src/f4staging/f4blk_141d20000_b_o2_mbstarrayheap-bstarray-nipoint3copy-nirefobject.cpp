@@ -15,6 +15,7 @@
 #include "NiPoint3A.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141d2b550
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -254,28 +255,6 @@ public:
     static const NiRTTI ms_RTTI;
 };
 
-// src: PDB 1.10.155 (base, the destructor, the constructor, static members, the size, 0x28, gaps named by their offset)
-class NiObjectNET : public NiObject
-{
-public:
-    enum CopyType;
-
-protected:
-    NiObjectNET();
-
-public:
-    virtual ~NiObjectNET();
-
-    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
-
-    static const NiRTTI ms_RTTI;
-    static NiObjectNET::CopyType ms_eCopyType;
-    static char ms_cAppendCharacter;
-
-    BSFixedString m_kName;                              // 010
-    NiPointer<NiTimeController> m_spControllers;    // 018
-    NiExtraDataContainer* pExtra;                 // 020
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 40 to 57 (overload groups in descending slot order), parameter names, static members, the size, 0x120, gaps named by their offset)
 class NiAVObject : public NiObjectNET

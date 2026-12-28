@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "CHUNK_ID.h"
 #include "BSTArray_inst.h"
+#include "TESFile.h"
 
 // @f4 0x140314640
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -51,15 +52,6 @@ struct MemoryContext {
 
 extern void *AllocateDefaultAlignedBytes(size_t);
 
-class TESFile {
-public:
-  CHUNK_ID GetTESChunk();
-  bool GetChunkData(void *apData, unsigned auiMaxSize);
-  char fileState[0x2b0];
-  unsigned short formVersion;
-  char chunkHeader[6];
-  unsigned uiChunkSize;
-};
 
 class ContainerItemExtra {
 public:
@@ -246,7 +238,7 @@ void TESFurniture::LoadFurnitureData(TESFile *apFile) {
         MarkersArray.SetSize(uimarker + 1);
       break;
     case CHUNK_KNAM:
-      if (apFile->formVersion >= 0x25) {
+      if (apFile->m_currentform.sFormVersion >= 0x25) {
         LoadActivatorData(apFile);
         break;
       }
@@ -274,10 +266,10 @@ void TESFurniture::LoadFurnitureData(TESFile *apFile) {
       break;
     }
     case CHUNK_SNAM: {
-      unsigned uicount = apFile->uiChunkSize / (apFile->formVersion >= 0x7d ? (unsigned)sizeof(NewMarkerData)
+      unsigned uicount = apFile->m_actualChunkSize / (apFile->m_currentform.sFormVersion >= 0x7d ? (unsigned)sizeof(NewMarkerData)
                                                                             : (unsigned)sizeof(OldMarkerData));
       MarkersArray.SetSize(uicount);
-      if (apFile->formVersion < 0x7d) {
+      if (apFile->m_currentform.sFormVersion < 0x7d) {
         BSScrapArray<OldMarkerData> oldData(uicount);
         apFile->GetChunkData(oldData.QBuffer(), uicount * sizeof(OldMarkerData));
         for (unsigned i = 0; i < uicount; ++i) {
@@ -300,7 +292,7 @@ void TESFurniture::LoadFurnitureData(TESFile *apFile) {
       break;
     }
     case CHUNK_WBDT:
-      if (apFile->formVersion < 0x4e) {
+      if (apFile->m_currentform.sFormVersion < 0x4e) {
         WorkbenchData uitempint = {0, 0};
         apFile->GetChunkData(&uitempint, 2);
         WBData.eBenchType = uitempint.eBenchType;

@@ -7,6 +7,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141025280
 namespace f4m_141025280 {
@@ -378,12 +379,6 @@ public:
     BSUntypedPointerHandle() : handle(0) {}
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    Handle handle;
-    BSPointerHandle() {}
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -413,7 +408,7 @@ public:
 void CombatGroup::RemoveTarget(Actor* apActor) {
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
     if (apActor && (apActor->flags & 0x3FF) == 0) {
-        hActor.handle.handle = DAT_1438cce04;
+        hActor.handle = DAT_1438cce04;
     } else {
         BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > tmp =
             BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apActor);
@@ -422,7 +417,7 @@ void CombatGroup::RemoveTarget(Actor* apActor) {
 
     uint32_t count = TargetArray.size;
     for (uint32_t i = 0; i < count; ++i) {
-        if (TargetArray[i].targetHandle == hActor.handle.handle) {
+        if (TargetArray[i].targetHandle == hActor.handle) {
             RemoveTarget(i);
             return;
         }

@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "NiAVObject.h"
 
 // @f4 0x141ad11a0
 namespace f4m_141ad11a0 {
@@ -257,9 +258,6 @@ public:
     T* m_pObject;
 };
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class SoundMessageList;
 class SoundMessageStack;

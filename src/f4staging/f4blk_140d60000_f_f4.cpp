@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BaseExtraList.h"
+#include "BSPointerHandle.h"
 
 
 // @f4 0x140d6fa70
@@ -63,13 +64,6 @@ public:
 
 class Actor;
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle() {}
-	BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) {}
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

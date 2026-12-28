@@ -7,6 +7,9 @@
 #include <string.h>
 #include <new>
 #include <stddef.h>
+#include "MagicItem.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140075040
 namespace f4m_140075040 {
@@ -598,11 +601,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
-class BGSLoadGameBuffer {
-public:
-    bool LoadFormID(unsigned int& arFormID);
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiEndianSize);
-};
 
 class IngredientItem {
 public:
@@ -1019,14 +1017,6 @@ namespace f4m_140075b60 {
 
 // Private stand-ins until include/ has the types.
 
-// src: RTTI (BGSLoadFormBuffer); the two change-flag fields are named in our own words
-class BGSLoadFormBuffer
-{
-public:
-    unsigned char unknown000[0x40];
-    uint32_t changeFlags;           // 040: the changes this load restores
-    uint32_t revertedChangeFlags;   // 044: the changes a revert undoes
-};
 
 // src: RTTI (TESForm)
 class TESForm
@@ -1063,7 +1053,7 @@ public:
 void IngredientItem::FUN_140075b60(BGSLoadFormBuffer* buffer)
 {
     TESForm::FUN_140152bb0(buffer);
-    if (buffer->revertedChangeFlags & kIngredientUse)
+    if (buffer->iOldChangeFlags & kIngredientUse)
     {
         gamedata.knownEffectFlags = 0;
         gamedata.playerUses = 0;
@@ -1100,9 +1090,6 @@ namespace f4m_140075cd0 {
 struct TESFile;
 struct BaseFormComponent {
   virtual ~BaseFormComponent();
-};
-struct MagicItem : BaseFormComponent {
-  unsigned char magicItemState[0xc8];
 };
 struct BGSModelMaterialSwap : BaseFormComponent {
   void *modelData[5];

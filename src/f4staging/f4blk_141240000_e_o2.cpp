@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <cstdint>
+#include "BSPointerHandle.h"
 
 // @f4 0x14124e5e0
 namespace f4m_14124e5e0 {
@@ -452,11 +453,6 @@ struct BSUntypedPointerHandle
     uint32_t value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle
-{
-    Handle handle;
-};
 
 // src: PC_PDB_2019 layout through CameraStatesA
 class PlayerCamera : public TESCamera,

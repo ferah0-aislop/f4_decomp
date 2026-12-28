@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "BGSInventoryItem.h"
 
 class BGSWorldLocation
 {
@@ -355,14 +356,6 @@ public:
 
 extern BGSLoadedReferenceCollection* DAT_1459d64c8;
 
-class BGSInventoryItem
-{
-public:
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* pObject;
-    void* pStack;
-};
 
 class InventoryItemIterator
 {

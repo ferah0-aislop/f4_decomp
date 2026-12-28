@@ -1,6 +1,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include <new>
+#include "TESFile.h"
 
 // src: PC_PDB_2019 0x1400030d0
 inline void* operator new(size_t aSize)
@@ -17,14 +18,6 @@ inline void* operator new[](size_t aSize)
 // src: PC_PDB_2019 0x14039b6f0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts of the stand-in types)
 
-// src: PDB 1.10.155 (class, GetChunkData and its parameters, the size, 0x3c0)
-class TESFile
-{
-public:
-    bool GetChunkData(void* apData, unsigned int auiMaxSize);
-
-    uint8_t unknown000[0x3c0];
-};
 
 // src: PDB 1.10.155 (class, the constructors, member, KeyType with its enumerators)
 class NiAnimationKey

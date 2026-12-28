@@ -1,15 +1,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
+#include "FORM.h"
 
-struct FORM {
-	unsigned int form;
-	unsigned int length;
-	unsigned int flags;
-	unsigned int iFormID;
-	unsigned int iVersionControl;
-	unsigned short sFormVersion;
-	unsigned short sVCVersion;
-};
 
 extern unsigned int DAT_1436d6810;
 
@@ -34,7 +26,7 @@ bool TESTopicInfo::FUN_140620c10(FORM* apGroupFORM, bool abAllowParentGroups, bo
 		if (pTopic) {
 			if (abAllowParentGroups)
 				bBelongs = pTopic->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);
-			if (!bBelongs && apGroupFORM->iFormID == 7 && FUN_1401547e0(pTopic, apGroupFORM->flags))
+			if (!bBelongs && apGroupFORM->formID == 7 && FUN_1401547e0(pTopic, apGroupFORM->flags))
 				bBelongs = true;
 		}
 	}

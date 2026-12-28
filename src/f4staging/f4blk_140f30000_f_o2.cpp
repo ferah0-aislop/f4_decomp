@@ -6,6 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f3f050
 namespace f4m_140f3f050 {
@@ -790,7 +791,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     BSUntypedPointerHandle() : value(DAT_1438cce04) {}
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 class MovementTweenerAgentNodeFollower : public MovementTweenerAgent, public ITweenerNodeFollowerSetup {
     IMovementControllerRegisterInterface* pRegisterInterface;
     unsigned MyID;

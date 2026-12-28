@@ -5,6 +5,9 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14033c9b0
 namespace f4m_14033c9b0 {
@@ -184,10 +187,6 @@ namespace f4m_14033cd30 {
 class TESObjectREFR;
 extern const unsigned DAT_1438cce04;
 class TESObjectDOOR;
-class TESWorldSpace {
-public:
-  bool CantTravelFrom() const;
-};
 class TESObjectCELL : public TESForm {
 public:
   char cellData[0x20];
@@ -252,7 +251,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 
@@ -263,8 +261,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];
 

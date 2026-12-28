@@ -10,6 +10,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cd5100
 namespace f4m_141cd5100 {
@@ -942,8 +943,6 @@ uint64_t FUN_141cd5cf0(uint64_t arg1, uint64_t arg2)
 // @f4 0x141cd5d30
 namespace f4m_141cd5d30 {
 
-class NiAVObject : public NiRefObject {
-};
 
 
 struct NodeHolder {
@@ -1185,17 +1184,12 @@ struct MemoryContextScope {
 extern BSReadWriteLock DAT_14609a038;
 extern BSNonReentrantSpinLock DAT_14609a040;
 
-class NiAVObject {
-public:
-  virtual ~NiAVObject();
-  long refCount;
-};
 
 template <class T> struct NiPointer {
   T *ptr;
   NiPointer(T *p) throw() : ptr(p) {
     if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
+      _InterlockedIncrement(reinterpret_cast<long*>(&ptr->m_uiRefCount));
   }
 };
 

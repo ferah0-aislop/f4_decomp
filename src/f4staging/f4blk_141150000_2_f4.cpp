@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141152000
 namespace f4m_141152000 {
@@ -25,8 +26,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class Actor : public TESObjectREFR
 {
@@ -554,18 +553,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

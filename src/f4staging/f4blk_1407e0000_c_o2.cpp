@@ -9,6 +9,9 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSKeyword.h"
+#include "BGSLocation.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1407ec250
 namespace f4m_1407ec250 {
@@ -496,21 +499,9 @@ void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 
 // @f4 0x1407ec940
 namespace f4m_1407ec940 {
-class BGSLoadGameBuffer
-{
-public:
-	void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-	bool LoadFormID(uint32_t& formID);
-};
 
 
-class BGSKeyword : public TESForm
-{
-};
 
-class BGSLocation : public TESForm
-{
-};
 
 
 

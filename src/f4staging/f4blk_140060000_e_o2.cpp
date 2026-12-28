@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include "TESFullName.h"
+#include "TESFile.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x14006e150
 namespace f4m_14006e150 {
@@ -413,15 +415,6 @@ namespace f4m_14006e7f0 {
 // the plugin file: reads every chunk, converts old actor value indexes,
 // collects counter effects and the effect's sounds.
 
-class TESFile
-{
-public:
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -602,7 +595,7 @@ bool EffectSetting::FUN_14006e7f0(TESFile* file)
                 fileData.header = FileDataHeader();
                 FUN_1401317f0(file, &fileData, sizeof(fileData));
                 memset(&data, 0, sizeof(data));
-                if (file->version < 0x4e) {
+                if (file->m_currentform.sFormVersion < 0x4e) {
                     fileData.resistValue = ValueFormID(fileData.resistValue);
                     fileData.skillValue = ValueFormID(fileData.skillValue);
                     fileData.primaryValue = ValueFormID(fileData.primaryValue);
@@ -617,7 +610,7 @@ bool EffectSetting::FUN_14006e7f0(TESFile* file)
             break;
         case 'DDNS':
             {
-                uint32_t count = file->chunkSize >> 3;
+                uint32_t count = file->m_actualChunkSize >> 3;
                 if (DAT_1438cce00 != 2)
                     FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
                 SoundPair* pairs = (SoundPair*)FUN_141b13f70(DAT_1438cc980.GetThreadScrapHeap(), uint64_t(count) << 4, 8);
@@ -645,9 +638,9 @@ bool EffectSetting::FUN_14006e7f0(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                 char* text = buffer.data;
-                FUN_1401317f0(file, text, file->chunkSize);
+                FUN_1401317f0(file, text, file->m_actualChunkSize);
                 SetFormEditorID(text);
                 FUN_141b0ed40(&buffer);
                 context.Restore();
@@ -751,7 +744,6 @@ class BGSReferenceEffect : public TESForm {};
 class SpellItem : public TESForm {};
 class BGSPerk : public TESForm {};
 class TESImageSpaceModifier : public TESForm {};
-class ActorValueInfo : public TESForm {};
 class BGSProjectile : public TESForm {
 public:
     char projectileData[0xa0];

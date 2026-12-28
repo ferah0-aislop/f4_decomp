@@ -9,6 +9,7 @@
 #include <float.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c11060
 namespace f4m_141c11060 {
@@ -434,9 +435,6 @@ void* FUN_141c114a0(void* apArg1, void* apArg2)
 // @f4 0x141c114c0
 namespace f4m_141c114c0 {
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class NiPointer
 {

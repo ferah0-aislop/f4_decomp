@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 
 // @f4 0x141c15000
 namespace f4m_141c15000 {
@@ -539,13 +540,6 @@ class NiStringPalette;
 class BSAnimNote;
 
 
-// src: PC_PDB_2019 (class name)
-class NiObject {
-public:
-    virtual ~NiObject();
-
-    uint32_t m_uiRefCount;
-};
 
 // src: PC_PDB_2019 (class layout)
 class NiControllerSequence : public NiObject {

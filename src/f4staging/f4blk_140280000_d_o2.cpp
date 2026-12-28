@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "BSFixedString.h"
+#include "TESTexture.h"
 
 // @f4 0x14028d0a0
 namespace f4m_14028d0a0 {
@@ -75,14 +76,6 @@ namespace f4m_14028d300 {
 // Private stand-ins until include/ has the types.
 
 
-// src: RTTI (TESTexture), textureName after CommonLibF4 FormComponents.h
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-
-    BSFixedString textureName;   // 08
-};
 
 // src: RTTI (TESRegionData)
 class TESRegionData
@@ -103,7 +96,7 @@ public:
 
 bool TESRegionDataLandscape::FUN_14028d300() const
 {
-    if (unknown010 && unknown010->textureName.QLength())
+    if (unknown010 && unknown010->TextureName.QLength())
         return true;
     return false;
 }

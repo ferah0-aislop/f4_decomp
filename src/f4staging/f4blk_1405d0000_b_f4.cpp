@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocation.h"
 
 // @f4 0x1405db3c0
 namespace f4m_1405db3c0 {
@@ -540,11 +541,6 @@ public:
     BSReadWriteLock* lock;
 };
 
-class BGSLocation {
-public:
-    uint8_t unk00[0x14];
-    uint32_t uiFormID;
-};
 
 class TESQuest;
 
@@ -619,9 +615,9 @@ void TESQuest::ForceLocIntoAlias(unsigned int auiAliasID, BGSLocation* apLoc)
         OnLocAliasRemoved(pOldLoc, *static_cast<BGSLocAlias*>(pAlias));
         pAliasedLocMap.SetAt(auiAliasID, apLoc);
         if (pAlias->TestBoolFlag(0)) {
-            DAT_143715a20.GetAt(apLoc->uiFormID, uicount);
+            DAT_143715a20.GetAt(apLoc->iFormID, uicount);
             ++uicount;
-            DAT_143715a20.SetAtVal(apLoc->uiFormID, uicount);
+            DAT_143715a20.SetAtVal(apLoc->iFormID, uicount);
         }
         if (pAlias->TestBoolFlag(8)) {
             BGSQuestInstanceText* pInstance = GetInstanceData(uiCurrentInstanceID);
@@ -1012,11 +1008,6 @@ public:
     BSReadWriteLock* lock;
 };
 
-class BGSLocation {
-public:
-    uint8_t unk00[0x14];
-    uint32_t uiFormID;
-};
 
 class BGSBaseAlias {
 public:
@@ -1095,7 +1086,7 @@ void TESQuest::ReserveAliasedForms(bool abReserve) const
             } else if (aliases[i] && aliases[i]->GetType()->pType == DAT_1459da588) {
                 BGSLocation* pLoc;
                 if (pAliasedLocMap.GetAt(aliases[i]->uiAliasID, pLoc) && pLoc)
-                    reserver.FUN_1405e32d0(pLoc->uiFormID);
+                    reserver.FUN_1405e32d0(pLoc->iFormID);
             }
         }
     }

@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <type_traits>
+#include "BSPointerHandle.h"
 
 // @f4 0x140792700
 namespace f4m_140792700 {
@@ -24,11 +25,6 @@ class BSUntypedPointerHandle
     uint32_t value;
 };
 
-template <class T, class Handle>
-class BSPointerHandle
-{
-    Handle handle;
-};
 
 // src: reasoned name (the handle resolver writes an owned reference)
 template <class T>

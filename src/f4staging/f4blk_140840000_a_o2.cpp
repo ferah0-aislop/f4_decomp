@@ -9,6 +9,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x14084a500
 namespace f4m_14084a500 {
@@ -493,7 +494,6 @@ void FUN_14084ac10(CombatBehaviorChargePast* self, const void* /*event*/)
 // @f4 0x14084ad10
 namespace f4m_14084ad10 {
 struct CombatBehaviorChargePast;
-struct BGSSaveFormBuffer;
 
 struct CombatBehaviorChargePast
 {
@@ -507,13 +507,6 @@ struct CombatBehaviorChargePast
     unsigned char m32; // +0x32
 };
 
-struct BGSSaveFormBuffer
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-    unsigned int m10; // +0x10
-    int m14; // +0x14
-};
 
 void* FUN_140d09fd0(void*, void*, int, int);
 void* FUN_140d0a110(void*, int);
@@ -523,41 +516,41 @@ void FUN_14084ad10(CombatBehaviorChargePast* apThis, BGSSaveFormBuffer* apSaveGa
 {
     FUN_14108bbf0(apSaveGameBuffer, apThis->m20);
     FUN_14108bbf0(apSaveGameBuffer, apThis->m28);
-    int value6 = apSaveGameBuffer->m14 + 1;
+    int value6 = apSaveGameBuffer->iBufferPosition + 1;
     int value7 = apThis->m30;
-    if (((unsigned int)(apSaveGameBuffer->m14 + 1)) > apSaveGameBuffer->m10)
+    if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 1)) > apSaveGameBuffer->iBufferSize)
     {
-        int value3 = apSaveGameBuffer->m14 + 1;
+        int value3 = apSaveGameBuffer->iBufferPosition + 1;
         int value4 = apThis->m30;
-        FUN_140d0a110(apSaveGameBuffer, apSaveGameBuffer->m14 + 1);
+        FUN_140d0a110(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition + 1);
         value6 = value3;
         value7 = value4;
     }
-    void* value8 = apSaveGameBuffer->m8;
-    ((unsigned char*)apSaveGameBuffer->m8)[(unsigned int)apSaveGameBuffer->m14] = value7;
-    apSaveGameBuffer->m14 = value6;
+    void* value8 = apSaveGameBuffer->m_buffer;
+    ((unsigned char*)apSaveGameBuffer->m_buffer)[(unsigned int)apSaveGameBuffer->iBufferPosition] = value7;
+    apSaveGameBuffer->iBufferPosition = value6;
     int value12 = apThis->m31;
-    if (((unsigned int)(value6 + 1)) > apSaveGameBuffer->m10)
+    if (((unsigned int)(value6 + 1)) > apSaveGameBuffer->iBufferSize)
     {
         int value10 = apThis->m31;
         FUN_140d0a110(apSaveGameBuffer, value6 + 1);
         value12 = value10;
     }
-    ((unsigned char*)apSaveGameBuffer->m8)[(unsigned int)apSaveGameBuffer->m14] = value12;
-    apSaveGameBuffer->m14 = value6 + 1;
+    ((unsigned char*)apSaveGameBuffer->m_buffer)[(unsigned int)apSaveGameBuffer->iBufferPosition] = value12;
+    apSaveGameBuffer->iBufferPosition = value6 + 1;
     FUN_140d09fd0(apSaveGameBuffer, &apThis->m10, 0 + 0x10, 0);
     int value17 = apThis->m32;
-    int value18 = apSaveGameBuffer->m14 + 1;
-    if (((unsigned int)(apSaveGameBuffer->m14 + 1)) > apSaveGameBuffer->m10)
+    int value18 = apSaveGameBuffer->iBufferPosition + 1;
+    if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 1)) > apSaveGameBuffer->iBufferSize)
     {
         int value14 = apThis->m32;
-        int value15 = apSaveGameBuffer->m14 + 1;
-        FUN_140d0a110(apSaveGameBuffer, apSaveGameBuffer->m14 + 1);
+        int value15 = apSaveGameBuffer->iBufferPosition + 1;
+        FUN_140d0a110(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition + 1);
         value17 = value14;
         value18 = value15;
     }
-    ((unsigned char*)apSaveGameBuffer->m8)[(unsigned int)apSaveGameBuffer->m14] = value17;
-    apSaveGameBuffer->m14 = value18;
+    ((unsigned char*)apSaveGameBuffer->m_buffer)[(unsigned int)apSaveGameBuffer->iBufferPosition] = value17;
+    apSaveGameBuffer->iBufferPosition = value18;
 }
 }   // namespace f4m_14084ad10
 

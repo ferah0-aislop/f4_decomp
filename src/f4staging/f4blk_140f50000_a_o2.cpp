@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BGSSaveLoadFormHeader.h"
 
 // @f4 0x140f5a280
 namespace f4m_140f5a280 {
@@ -398,13 +399,6 @@ public:
 
 
 #pragma pack(push, 1)
-// src: PC_PDB_2019 (BGSSaveLoadFormHeader)
-struct BGSSaveLoadFormHeader
-{
-    uint8_t cFormID[3];         // 00
-    uint32_t uiChangeFlags;     // 03
-    uint8_t pad07[0x10 - 0x07];
-};
 #pragma pack(pop)
 
 // src: PC_PDB_2019 (BGSSaveFormBuffer)

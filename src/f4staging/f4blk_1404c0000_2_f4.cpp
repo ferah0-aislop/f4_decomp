@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
+#include "TESTexture.h"
 
 // @f4 0x1404c2d70
 namespace f4m_1404c2d70 {
@@ -69,14 +70,6 @@ public:
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
-};
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
 };
 // A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSPropertySheet : public BaseFormComponent {
@@ -244,11 +237,6 @@ public:
 	virtual void ClearDataComponent();
 };
 
-class TESTexture : public BaseFormComponent
-{
-public:
-	BSFixedString TextureName;
-};
 
 class DecalData
 {

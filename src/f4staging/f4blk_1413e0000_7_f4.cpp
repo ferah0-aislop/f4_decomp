@@ -13,6 +13,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "MagicItem.h"
 
 // @f4 0x1413e73d0
 #pragma push_macro("VSLOT")
@@ -332,9 +333,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != 0;
 }
 
-class MagicItem : public TESForm
-{
-};
 
 namespace GameScript
 {

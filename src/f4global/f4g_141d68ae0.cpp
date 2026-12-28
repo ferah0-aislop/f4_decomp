@@ -10,15 +10,8 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include <string.h>
+#include "NiObjectNET.h"
 
-class NiObjectNET : public NiRefObject
-{
-  public:
-    BSFixedString m_kName;
-    class NiTimeController* m_spControllers;
-    class NiExtraDataContainer* pExtra;
-    NiExtraData* GetExtraData(const BSFixedString&) const;
-};
 class NiAVObject : public NiObjectNET
 {
   public:

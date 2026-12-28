@@ -11,6 +11,8 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140bde3c0
 namespace f4m_140bde3c0 {
@@ -138,11 +140,6 @@ void FUN_140bde410(void* apArg1, Object2* apArg2, Object* apArg3, unsigned char 
 // @f4 0x140bde4a0
 namespace f4m_140bde4a0 {
 namespace BGSBodyPartDefs { enum LIMB_ENUM { Torso, LimbCount = 26 }; }
-class ActorValueInfo {
-public:
-    char valueData[0x170];
-    int eAVType;
-};
 class BGSBodyPart {
 public:
     char nodeAndPartData[0x100];
@@ -651,12 +648,6 @@ extern int DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager*, int*) throw();
 extern void FUN_141b0f2e0(MemoryManager*, void*, bool) throw();
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject() throw();
-    virtual void DeleteThis();
-    long refCount;
-};
 
 
 class TESForm;

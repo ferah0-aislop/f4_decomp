@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeyword.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140b272e0
 namespace f4m_140b272e0 {
@@ -21,13 +23,7 @@ public:
     unsigned int capacity;
 };
 
-class BGSKeyword {};
 
-class BGSInventoryItem {
-public:
-    class Stack;
-    Stack const* GetStackAt(unsigned int index) const;
-};
 
 namespace UIUtils {
 bool ShouldShowModSlot(BGSKeyword const* keyword, BGSInventoryItem const* item,
@@ -252,10 +248,6 @@ enum ForEachResult { kStop, kContinue };
 }
 
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* pObject;
-};
 
 struct lambda_97e1174ecee85f203e836bde3cd9e043 {
     BGSInventoryItem* const& item;

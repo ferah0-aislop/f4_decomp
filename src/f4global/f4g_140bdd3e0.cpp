@@ -28,6 +28,7 @@
 #include "BGSLocalizedString.h"
 #include "BGSEquipIndex.h"
 #include "TESBoundObject.h"
+#include "ActorValueInfo.h"
 
 extern const __m128 DAT_142c4a520;   // infinity in every lane
 
@@ -62,7 +63,6 @@ inline void operator delete(void* apPtr)
 // the stand-in types; untouched ranges are gaps named by their offset)
 
 class ActorCause;
-class ActorValueInfo;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
 class BGSEquipSlot;
@@ -882,13 +882,6 @@ public:
     uint8_t unknown0e0[0x398];
 };
 
-// src: PDB 1.10.155 (base, member at 0x170; the size, 0x190)
-class ActorValueInfo : public TESForm
-{
-public:
-    uint8_t unknown020[0x150];
-    ActorValue::AVType eAVType;  // 170
-};
 
 class BGSPerk;
 

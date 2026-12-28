@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x14041c2b0
 namespace f4m_14041c2b0 {
@@ -42,10 +43,6 @@ public:
     TBO_InstanceData* spInstanceData;   // a BSTSmartPointer in the game; its release is written out in the destructor
 };
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* pObject;
-};
 // Class name from RTTI. Slot 0 name is a guess (an operator() overload next to the one-argument operator());
 // slot 1 is pure here and GetBestWeaponFunctor overrides it as ItemQualifies.
 class InventoryScoringFunctor {

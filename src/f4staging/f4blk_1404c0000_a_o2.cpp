@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESObjectCELL.h"
+#include "TESFaction.h"
 
 // @f4 0x1404ca010
 namespace f4m_1404ca010 {
@@ -1340,7 +1341,6 @@ bool FUN_1404cac90(ConditionContext* context, void*, void*, float* result)
 // @f4 0x1404cad70
 namespace f4m_1404cad70 {
 class Actor;
-class TESFaction;
 
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
@@ -1352,7 +1352,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-class TESFaction : public TESForm {};
 
 // stand-in: TESObjectREFR (virtuals up to Actor's faction query; only the form type is used here)
 class TESObjectREFR {

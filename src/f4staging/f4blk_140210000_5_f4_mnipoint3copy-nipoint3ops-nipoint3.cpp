@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140215050
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -29,12 +30,7 @@ extern NiPoint3 DAT_145c08da0;            // default placement angle
 extern TESDataHandler* DAT_1458cf080;     // TESDataHandler singleton
 
 // src: PC_PDB_2019 (class name). Typed wrapper over BSUntypedPointerHandle<21, 5>.
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
+
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

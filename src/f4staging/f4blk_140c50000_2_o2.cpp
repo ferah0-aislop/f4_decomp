@@ -459,7 +459,6 @@ struct BSSoundHandle{unsigned int soundID;bool assumeSuccess;unsigned int state;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class P=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer{public:T* pPtr;};
 template<unsigned int A,unsigned int B>class BSUntypedPointerHandle{public:unsigned int value;};
-template<class T,class H>class BSPointerHandle:public H{};
 // src: modding community, CommonLibF4 MagicCaster virtual interface
 class MagicCaster{
 public:virtual ~MagicCaster();virtual void Unk01();virtual void CastSpellImmediate(MagicItem*,bool,TESObjectREFR*,float,bool,float,Actor*);virtual void Unk03();virtual void Unk04();virtual bool StartChargeImpl();virtual void Unk06();virtual void Unk07();virtual void Unk08();virtual void Unk09();virtual void Unk0A();virtual bool CheckCast(MagicItem*,bool,float*,MagicSystem::CannotCastReason*,bool);virtual TESObjectREFR* GetCasterStatsObject()const;virtual Actor* GetCasterAsActor()const;

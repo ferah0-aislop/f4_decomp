@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSInventoryList.h"
 
 // @f4 0x140beb060
 namespace f4m_140beb060 {
@@ -351,11 +352,6 @@ public:
 void FUN_14128a440(Inventory3DManager* mgr); // Inventory3DManager::Begin3D
 void FUN_14128b630(Inventory3DManager* mgr, NiPoint3* pos, bool b); // Inventory3DManager::SetModelScreenPosition
 
-class BGSInventoryList
-{
-public:
-	unsigned char pad[0x80];
-};
 
 class ExtraDataList;
 template <class T, class RefCount>

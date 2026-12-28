@@ -8,6 +8,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1400c4640
 namespace f4m_1400c4640 {
@@ -64,10 +66,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -247,13 +245,6 @@ void ExtraScriptedAnimDependence::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) 
 
 // @f4 0x1400c4f20
 namespace f4m_1400c4f20 {
-class BGSKeyword {
-public:
-    virtual ~BGSKeyword();
-    void* pSourceFiles;
-    uint32_t uiFormFlags;
-    uint32_t uiFormID;
-};
 
 template <class T1, class T2>
 struct BSTTuple {
@@ -305,8 +296,8 @@ int FUN_1400c99c0(const BGSKeyword* apKeyword, const KeywordOverride& arOverride
 {
     int iResult = 0;
     if (arOverride.first && apKeyword) {
-        uint32_t uiOther = arOverride.first->uiFormID;
-        uint32_t uiThis = apKeyword->uiFormID;
+        uint32_t uiOther = arOverride.first->iFormID;
+        uint32_t uiThis = apKeyword->iFormID;
         if (uiOther > uiThis) {
             return -1;
         }
@@ -322,10 +313,10 @@ int FUN_1400c9980(const KeywordOverride& arLeft, const KeywordOverride& arRight)
 {
     int iResult = 0;
     if (arRight.first && arLeft.first) {
-        if (arRight.first->uiFormID > arLeft.first->uiFormID) {
+        if (arRight.first->iFormID > arLeft.first->iFormID) {
             return -1;
         }
-        if (arRight.first->uiFormID < arLeft.first->uiFormID) {
+        if (arRight.first->iFormID < arLeft.first->iFormID) {
             iResult = 1;
         }
     }

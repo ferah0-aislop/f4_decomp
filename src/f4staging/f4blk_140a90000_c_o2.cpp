@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BGSInventoryItem.h"
 
 // @f4 0x140a9c060
 namespace f4m_140a9c060 {
@@ -557,11 +558,6 @@ struct BSTTuple
     T2 second;
 };
 
-class BGSInventoryItem
-{
-public:
-    class Stack;
-};
 
 template class BSTArray<BSTTuple<const BGSInventoryItem::Stack*, BSTSmallArray<unsigned short, 4> >, BSScrapArrayAllocator>;
 }   // namespace f4m_140a9c560

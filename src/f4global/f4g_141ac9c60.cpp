@@ -7,6 +7,7 @@
 #include "NiPointer_NiTexture.h"
 #include "BSTSingletonImplicit.h"
 #include "NiPoint3.h"
+#include "NiAVObject.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -76,7 +77,6 @@ extern int DAT_145b0d218;
 // The null audio system supplies an interned name by reference.
 extern const BSFixedString &FUN_141af1150();
 
-class NiAVObject : public NiRefObject {};
 template<> class NiPointer<NiAVObject> {
 public:
   NiAVObject *m_pObject;

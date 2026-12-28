@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140d8dd60
 namespace f4m_140d8dd60 {
@@ -34,11 +35,6 @@ namespace BSContainer {
     };
 }
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* pObject;
-    void* spStackData;
-};
 
 class BSReadWriteLock {
 public:

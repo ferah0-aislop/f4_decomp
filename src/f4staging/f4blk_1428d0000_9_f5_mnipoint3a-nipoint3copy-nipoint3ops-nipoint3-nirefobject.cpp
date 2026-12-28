@@ -19,6 +19,7 @@
 #include <new>
 #include <math.h>
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1428d9820
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -62,12 +63,6 @@ class NiUpdateData {
     float time;
     NiCamera* camera;
     unsigned int flags, renderObjects, fadeNodeDepth;
-};
-class NiObjectNET : public NiObject {
-  public:
-    BSFixedString name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extra;
 };
 class NiBound {
   public:

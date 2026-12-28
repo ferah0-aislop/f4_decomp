@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140be6270
 namespace f4m_140be6270 {
@@ -140,7 +141,6 @@ IMenu* TMenuFactory<VATSMenu, &VATSMenuPrivate::VATSMenuName>::CreateMenu(UIMess
 namespace f4m_140be6580 {
 
 
-class NiAVObject : public NiRefObject {};
 
 class BGSBodyPart;
 namespace ActionPoints { enum Action : int; }

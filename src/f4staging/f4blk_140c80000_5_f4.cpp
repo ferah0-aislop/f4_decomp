@@ -6,6 +6,7 @@
 #include <math.h>
 #include <new>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c85af0
 namespace f4m_140c85af0 {
@@ -37,10 +38,6 @@ public:
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned value;
-};
-template<class T, class Storage> class BSPointerHandle : public Storage {
-public:
-    BSPointerHandle() {}
 };
 class TESObjectREFR;
 class Actor;

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140630040
 namespace f4m_140630040 {
@@ -286,12 +287,6 @@ public:
 	uint32_t handle;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-public:
-	BSPointerHandle(const BSPointerHandle& other) throw() : U(other) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > REFRHandle;
 
@@ -615,12 +610,6 @@ public:
 	uint32_t iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& rhs) throw() : H(rhs) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > REFRHandle;
 
@@ -705,12 +694,6 @@ public:
 	uint32_t handle;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-public:
-	BSPointerHandle(const BSPointerHandle& other) throw() : U(other) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > REFRHandle;
 

@@ -19,6 +19,11 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "LOADED_REF_DATA.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormData.h"
+#include "BGSLoadFormBuffer.h"
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -41,11 +46,9 @@ public:
     unsigned char unknown020[0x48];
 };
 
-class NiAVObject;
 class NiCamera;
 class NiControllerManager;
 class NiControllerSequence;
-class NiObjectNET;
 class NiRTTI;
 class NiStream;
 class NiCloningProcess;
@@ -202,23 +205,7 @@ public:
     unsigned char unknown070[0x58];
 };
 
-// src: PDB 1.10.155 (class, the base, the member at its offset, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;  // 10
-    unsigned char unknown018[0x10];
-};
 
-// src: PDB 1.10.155 (class, the base, the methods used, the size, 0x120)
-class NiAVObject : public NiObjectNET
-{
-public:
-    void Update(NiUpdateData& arData);
-    void UpdateSelected(NiUpdateData& arData);
-
-    unsigned char unknown028[0xf8];
-};
 
 
 // src: PDB 1.10.155 (enum OBJECT_ACTION: the enumerators used)
@@ -276,40 +263,8 @@ extern BSFixedString DAT_1459d7550;
 extern unsigned int DAT_1459d7558;
 void __cdecl FUN_142b6a2b0();
 
-// src: PDB 1.10.155 (class, the methods used, the members, the size, 0x28)
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion();
 
-    unsigned int LoadVariableSizedValue();
 
-    // BGSLoadGameBuffer::LoadStringA(BSFixedString &) (src: PDB 1.10.155): the shared map has no name for this copy.
-    void FUN_140d06d40(BSFixedString& arString);
-
-    unsigned char unknown008[0x18];
-    unsigned int iBufferSize;      // 20
-    unsigned int iBufferPosition;  // 24
-};
-
-// src: PDB 1.10.155 (class, the method used, the members, the size, 0x28)
-class BGSLoadFormData
-{
-public:
-    TESObjectREFR* GetReference();
-
-    unsigned int iFormID;            // 00
-    unsigned int uiDataSize;         // 04
-    unsigned int uiUncompressedSize; // 08
-    TESForm* pForm;                  // 10
-    unsigned char unknown018[0x10];
-};
-
-// src: PDB 1.10.155 (bases, the size, 0x50)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
 
 // src: PDB 1.10.155 (class, the first eight bases, the members at their offsets, the statics, the size, 0x110; the flag-only kit header declares no new virtuals)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner

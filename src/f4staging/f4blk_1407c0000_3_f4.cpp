@@ -5,6 +5,7 @@
 #include "NiMatrix3.h"
 #include <xmmintrin.h>
 #include <new>
+#include "NiAVObject.h"
 
 // @f4 0x1407c3590
 namespace f4m_1407c3590 {
@@ -37,13 +38,6 @@ struct NiUpdateData
     void* pCamera;
     unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
     NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-};
-class NiAVObject
-{
-  public:
-    char objectState[0x30];
-    NiMatrix3 m_kLocalRotate;
-    char transformState[0x120 - 0x60];
 };
 class NiDirectionalLight : public NiAVObject
 {
@@ -150,7 +144,7 @@ void BGSTerrainManager::UpdateLODLighting()
                          (xPart + row.splat<1>() * basisY + row.splat<2>() * basisZ).lanes);
         }
         for (int i = 0; i < 3; ++i)
-            CopyRow(light->m_kLocalRotate.m_pEntry[i], lightDir.m_pEntry[i]);
+            CopyRow(light->m_kLocal.m_Rotate.m_pEntry[i], lightDir.m_pEntry[i]);
         NiColor kcolor;
         FUN_1403b01c0(cell, kcolor);
         light->m_kDiff = kcolor;

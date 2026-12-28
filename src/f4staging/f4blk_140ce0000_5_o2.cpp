@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <stdlib.h>
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140ce5130
 namespace f4m_140ce5130 {
@@ -627,11 +628,6 @@ void BGSSaveLoadGlobalData::SaveLocationData(BGSSaveGameBuffer *apSaveGameBuffer
 // @f4 0x140ce5ee0
 namespace f4m_140ce5ee0 {
 struct Position { float x, y, z; };
-class TESWorldSpace : public TESForm {
-public:
-    char worldData[0x88 - sizeof(TESForm)];
-    unsigned char worldFlags;
-};
 class TESObjectREFR : public TESForm {
 public:
     char referenceData[0x28 - sizeof(TESForm)];
@@ -730,7 +726,7 @@ void FUN_140ce5ee0(LoadBuffer* buffer)
             if (savedWorld) {
                 FUN_1400f7a90(DAT_145aa4288, savedWorld, true);
                 DAT_145aa4288->bufferedCell = 0;
-                if (savedWorld->worldFlags & 0x40) {
+                if (savedWorld->cFlags & 0x40) {
                     DAT_145aa4288->gridX = 0x7fffffff;
                     DAT_145aa4288->gridY = 0x7fffffff;
                 }

@@ -10,6 +10,8 @@
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x140208430
 namespace f4m_140208430 {
@@ -85,7 +87,6 @@ public:
   BSUntypedPointerHandle(unsigned v = DAT_1438cce04) : value(v) {}
   BSUntypedPointerHandle(const BSUntypedPointerHandle &h) : value(h.value) {}
 };
-template <class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 class HandleRef {
 public:
@@ -529,9 +530,7 @@ public:
 };
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
+
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -544,9 +543,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
@@ -631,8 +627,6 @@ namespace f4m_140208b30 {
 template <uint32_t A, uint32_t B>
 class BSUntypedPointerHandle { public: uint32_t m_uiHandleValue; };
 
-template <class T, class U>
-class BSPointerHandle { public: U m_Handle; };
 
 class HandleManager;
 

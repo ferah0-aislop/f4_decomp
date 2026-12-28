@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1401c5350
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -127,11 +128,6 @@ static inline void InvertTransform(NiTransform &dest, const NiTransform &world) 
     _mm_store_ps(&dest.m_Translate.x, _mm_shuffle_ps(offset, offset, 0x27));
 }
 
-class NiObjectNET : public NiRefObject {
-public:
-    BSFixedString name;
-    char controllerAndExtraData[0x30 - 0x18];
-};
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -177,8 +173,8 @@ int FUN_1401c5350(Closure* self, NiAVObject*& apBone)
 {
     if (apBone) {
         BSFlattenedBoneRef foundBone;
-        if (!BSFlattenedBoneTree::GetBoneByName(*self->root, apBone->name, foundBone) &&
-            BSFlattenedBoneTree::GetBoneByName(*self->otherRoot, apBone->name, foundBone)) {
+        if (!BSFlattenedBoneTree::GetBoneByName(*self->root, apBone->m_kName, foundBone) &&
+            BSFlattenedBoneTree::GetBoneByName(*self->otherRoot, apBone->m_kName, foundBone)) {
             NiTransform colObjTransfInv;
             colObjTransfInv.m_fScale = 1.0f;
             InvertTransform(colObjTransfInv, (*self->root)->world);
@@ -187,7 +183,7 @@ int FUN_1401c5350(Closure* self, NiAVObject*& apBone)
             void* mem = MemoryManager::Instance().Allocate(0x140, 16, true);
             NiNode* node = mem ? new (mem) NiNode(0) : 0;
             node->local = limbTransfLS;
-            FUN_141b97810(node, static_cast<BSFixedString&&>(apBone->name));
+            FUN_141b97810(node, static_cast<BSFixedString&&>(apBone->m_kName));
             void** vt = *reinterpret_cast<void***>(*self->root);
             reinterpret_cast<void (*)(NiAVObject*, NiNode*, bool)>(vt[0x3a])(*self->root, node, true);
         }

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x14055c1b0
 namespace f4m_14055c1b0 {
@@ -158,7 +159,6 @@ class BGSImpactDataSet : public TESForm {};
 class BGSMaterialType : public TESForm {};
 class BGSArtObject : public TESForm {};
 class BGSTextureSet : public TESForm {};
-class ActorValueInfo : public TESForm {};
 
 struct PluginFile;
 struct FormSource {

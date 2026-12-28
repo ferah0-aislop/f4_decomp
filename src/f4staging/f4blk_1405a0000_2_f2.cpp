@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "TESFullName.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x1405a26e0
 namespace f4m_1405a26e0 {
@@ -70,15 +71,6 @@ public:
     void* pFormSkin;
 };
 
-class BGSKeywordForm
-{
-public:
-    virtual ~BGSKeywordForm();
-    void* pKeywords;
-    uint32_t uiNumKeywords;
-    uint32_t uiUnused14;
-    void* pUnused18;
-};
 
 class BGSAttackDataForm
 {

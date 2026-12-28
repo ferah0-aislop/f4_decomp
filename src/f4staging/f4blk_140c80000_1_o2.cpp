@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
+#include "NiNode.h"
 
 // @f4 0x140c81140
 namespace f4m_140c81140 {
@@ -608,7 +609,6 @@ done:
 
 // @f4 0x140c81af0
 namespace f4m_140c81af0 {
-struct NiNode;
 struct NiTexture;
 
 struct RootNode;
@@ -625,13 +625,6 @@ struct Handle {
 
 __declspec(noalias) void FUN_14000ab60(Handle& handle, TargetPointer& result);
 
-struct NiNode {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual NiNode* unk20();
-};
 
 struct BSMagicParticles {
     uint8_t unk00[0x10];                        

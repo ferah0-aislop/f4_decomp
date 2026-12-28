@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x14103c0a0
 namespace f4m_14103c0a0 {
@@ -343,11 +344,6 @@ void* FUN_14103c4f0(Queue* q) {
 
 // @f4 0x14103c580
 namespace f4m_14103c580 {
-// The save buffer.  src: traced callee header
-class BGSSaveGameBuffer {
-public:
-    void SaveVariableSizedValue(unsigned int auiSize);
-};
 
 // Saves each element of the set.  src: traced callee
 extern "C" void FUN_141036440(void* set, void* context);

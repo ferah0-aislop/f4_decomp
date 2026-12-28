@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "TESFile.h"
 
 // @f4 0x1404b8000
 namespace f4m_1404b8000 {
@@ -736,13 +737,7 @@ namespace f4m_1404b8910 {
 
 
 // Private stand-ins until include/ has the types.
-class TESFile
-{
-public:
-    uint32_t FUN_1401316e0();            // TESFile::GetTESChunk (src: CommonLibF4 TESFile.h, id 641361)
-    bool FUN_140131730();                // moves to the next subrecord
-    void FUN_1401317f0(void* data, uint32_t size);
-};
+
 
 // src: RTTI (BGSMusicTrack)
 class BGSMusicTrack
@@ -765,16 +760,16 @@ public:
 
 void BGSMusicSilenceTrack::FUN_1404b8910(TESFile* file)
 {
-    uint32_t type = file->FUN_1401316e0();
+    uint32_t type = file->GetTESChunk();
     while (type)
     {
         if (FUN_1404ba2a0(type))
             FUN_1404ba2b0(file);
         else if (type == 0x56544C46)     // 'FLTV'
-            file->FUN_1401317f0(&duration, sizeof(duration));
-        if (!file->FUN_140131730())
+            file->GetChunkData(&duration, sizeof(duration));
+        if (!file->NextChunk())
             break;
-        type = file->FUN_1401316e0();
+        type = file->GetTESChunk();
     }
 }
 }   // namespace f4m_1404b8910

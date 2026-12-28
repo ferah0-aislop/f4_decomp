@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1407d7f90
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -56,13 +57,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

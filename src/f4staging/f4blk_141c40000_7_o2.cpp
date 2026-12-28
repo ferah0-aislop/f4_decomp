@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
+#include "NiObject.h"
 
 // @f4 0x141c47000
 namespace f4m_141c47000 {
@@ -618,11 +619,6 @@ public:
     float m_fValue;
 };
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    unsigned int m_uiRefCount;
-};
 
 class NiUVData : public NiObject {
 public:

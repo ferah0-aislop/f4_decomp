@@ -16,6 +16,8 @@
 #include <new>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1427b0290
 namespace f4m_1427b0290 {
@@ -270,13 +272,6 @@ public:
     T uiUnknown00;  // meaning unknown
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiBound
 {
@@ -285,23 +280,6 @@ public:
     float m_fRadius;
 };
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
 class NiFrustum
 {
@@ -518,8 +496,6 @@ int FUN_1427b09d0(Closure* self, Object* obj)
 
 // @f4 0x1427b0aa0
 namespace f4m_1427b0aa0 {
-// src: reasoned
-class NiAVObject { public: char pad[0x108]; unsigned __int64 flags; };
 struct Lam {
     void** p0; void** p1; unsigned char* p2; void** p3; void** p4;
 };
@@ -535,9 +511,9 @@ int FUN_1427b0aa0(Lam* self, NiAVObject* obj)
     bool r = FUN_1427b28d0(p0, obj, p1, b, d, e);
     if (b) {
         if (r) {
-            obj->flags |= 0x40000000000ULL;
+            obj->m_uFlags |= 0x40000000000ULL;
         } else {
-            obj->flags &= 0xfffffbffffffffffULL;
+            obj->m_uFlags &= 0xfffffbffffffffffULL;
             return 1;
         }
     }

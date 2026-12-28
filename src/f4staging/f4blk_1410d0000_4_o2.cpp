@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1410d4070
 namespace f4m_1410d4070 {
@@ -743,10 +744,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
-struct BGSInventoryItem {
-    uint8_t storage[0x10];
-};
 
 namespace ActorUtils {
 // Adds up the armor rating of inventory items.  src: modding community (Buffout 4 PDB)

@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140c11300
 namespace f4m_140c11300 {
@@ -20,10 +21,6 @@ class TESFileArray;
 
 
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* object;
-};
 
 int FormatTextBuffer(char* buffer, size_t capacity, const char* format, ...);
 
@@ -342,7 +339,7 @@ class PipboyInventoryData {
 // src: PC_PDB_2019 0x140c11300
 void PipboyInventoryData::RemoveItem(const BGSInventoryItem* item)
 {
-    const int formId = item->object->GetFormID();
+    const int formId = item->pObject->GetFormID();
     ItemEntry* entry = nullptr;
     if (!itemEntries.GetAt(formId, entry))
         return;
@@ -362,7 +359,7 @@ void PipboyInventoryData::RemoveItem(const BGSInventoryItem* item)
     delete entry;
 
     char formTypeText[10];
-    FormatTextBuffer(formTypeText, sizeof(formTypeText), "%d", item->object->GetFormType());
+    FormatTextBuffer(formTypeText, sizeof(formTypeText), "%d", item->pObject->GetFormType());
     const BSFixedString name(formTypeText);
     PipboyArray* array = inventory->GetMember<PipboyArray>(name);
     if (array) {
@@ -374,9 +371,9 @@ void PipboyInventoryData::RemoveItem(const BGSInventoryItem* item)
         }
     }
 
-    if (item->object->GetFormID() == stimpak_DAT_1459dcbb0->GetFormID())
+    if (item->pObject->GetFormID() == stimpak_DAT_1459dcbb0->GetFormID())
         inventory->GetMember<PipboyPrimitiveValue<bool>>(hasStimpakKey_DAT_145a694b8)->SetValue(false);
-    if (item->object->GetFormID() == radAway_DAT_1459dcc20->GetFormID())
+    if (item->pObject->GetFormID() == radAway_DAT_1459dcc20->GetFormID())
         inventory->GetMember<PipboyPrimitiveValue<bool>>(hasRadAwayKey_DAT_145a694c0)->SetValue(false);
     IncrementVersion();
 }

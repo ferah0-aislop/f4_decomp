@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1412b6690
 namespace f4m_1412b6690 {
@@ -593,16 +594,6 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-
-    unsigned int m_uiRefCount;
-    const char* m_kName;
-    void* m_spControllers;
-    void* m_spExtraDataList;
-};
 
 class NiAVObject : public NiObjectNET
 {

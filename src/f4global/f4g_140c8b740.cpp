@@ -1,17 +1,12 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "MagicTarget.h"
+#include "ActorValueInfo.h"
 
 // MagicTarget::GetTargetAsActor (0x140c6cc60); the shared MagicTarget header does not declare it.
 Actor* FUN_140c6cc60(MagicTarget* pThis);
 inline Actor* GetTargetAsActor(MagicTarget* pTarget) { return FUN_140c6cc60(pTarget); }
 
-class ActorValueInfo
-{
-public:
-    unsigned char pad_0000[0x170];
-    unsigned int uiType;            // +0x170 the value's kind; only kinds 0 and 2 are clamped at zero
-};
 
 // The engine's table of built-in actor values (a pointer per value).
 class ActorValue
@@ -71,7 +66,7 @@ float ValueModifierEffect::CheckAdjustNoNegativeMagnitude(float afMagnitude, Act
         }
         if (pActor)
         {
-            if (!(pWhichActorValue->uiType & ~2))
+            if (!(pWhichActorValue->eAVType & ~2))
             {
                 const ActorValue& rActorValues = BSTSingletonImplicit<ActorValue>::QInstance();
                 if (pWhichActorValue != rActorValues.pHealth && !(afMagnitude > 0.0f))

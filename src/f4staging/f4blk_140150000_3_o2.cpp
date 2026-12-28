@@ -6,6 +6,9 @@
 #include <windows.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "TESFile.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140153120
 namespace f4m_140153120 {
@@ -15,11 +18,6 @@ public:
     void UnlockRead();
 };
 
-class BGSSaveGameBuffer {
-public:
-    void SaveFormID(unsigned int auiFormID, unsigned int auiVersion);
-    void SaveVariableSizedValue(unsigned int auiValue);
-};
 
 template <class Key>
 struct BSTSetEntry {
@@ -117,13 +115,6 @@ public:
     volatile int32_t iLock;
 };
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-};
 
 // src: symbol map (BGSSaveLoadGame)
 class BGSSaveLoadGame
@@ -475,12 +466,6 @@ void FUN_1401536f0(unsigned __int64 auiArg0)
 
 // @f4 0x140153710
 namespace f4m_140153710 {
-class TESFile
-{
-public:
-	TESFile* GetThreadSafeParent();
-	bool GetMaster() const;
-};
 
 class TESForm;
 

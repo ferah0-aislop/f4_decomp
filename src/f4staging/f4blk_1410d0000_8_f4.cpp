@@ -10,6 +10,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410d8860
 namespace f4m_1410d8860 {
@@ -299,12 +300,6 @@ public:
 class TESForm;
 class TBO_InstanceData;
 
-// An object with its instance data.  src: PC_PDB_2019 BGSObjectInstance
-class BGSObjectInstance {
-public:
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 
 // An object an actor is trying to reach and use.  src: PC_PDB_2019 CombatAcquireObject
 class CombatAcquireObject {
@@ -479,12 +474,6 @@ public:
 class TESForm;
 class TBO_InstanceData;
 
-// An object with its instance data.  src: PC_PDB_2019 BGSObjectInstance
-class BGSObjectInstance {
-public:
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 
 // An object an actor is trying to reach and use.  src: PC_PDB_2019 CombatAcquireObject
 class CombatAcquireObject {

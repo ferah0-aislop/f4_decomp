@@ -10,6 +10,7 @@
 #include "NiTransform.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1401dc060
 namespace f4m_1401dc060 {
@@ -575,13 +576,6 @@ class TESCameraState;
 class NiUpdateData;
 
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiAVObject : public NiObjectNET
 {

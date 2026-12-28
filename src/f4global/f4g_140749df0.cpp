@@ -1,15 +1,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
+#include "FORM.h"
 
-struct FORM {
-    unsigned int form;
-    unsigned int length;
-    unsigned int flags;
-    unsigned int iFormID;
-    unsigned int iVersionControl;
-    unsigned short sFormVersion;
-    unsigned short sVCVersion;
-};
 
 extern unsigned int DAT_1436d6810;
 
@@ -32,11 +24,11 @@ bool NavMesh::BelongsInGroup(FORM* apGroupFORM, bool abAllowParentGroups, bool a
     bool result = false;
     if (apGroupFORM && apGroupFORM->form == DAT_1436d6810) {
         TESObjectCELL* cell = FUN_14073dab0();
-        unsigned int groupType = apGroupFORM->iFormID;
+        unsigned int groupType = apGroupFORM->formID;
         if (groupType == 6 || groupType - 8 <= 1) {
             if (groupType != 6 || abAllowParentGroups) {
                 if (cell->FUN_1401547e0(apGroupFORM->flags))
-                    result = apGroupFORM->iFormID != 8;
+                    result = apGroupFORM->formID != 8;
             }
         } else if (abAllowParentGroups) {
             result = cell->BelongsInGroup(apGroupFORM, abAllowParentGroups, abCurrentOnly);

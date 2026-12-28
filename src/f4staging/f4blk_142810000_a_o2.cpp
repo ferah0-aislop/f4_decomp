@@ -10,6 +10,10 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiTObjectArray.h"
+#include "NiNode.h"
 
 // @f4 0x14281a010
 namespace f4m_14281a010 {
@@ -736,11 +740,6 @@ extern "C" int FUN_14281a9f0()
 
 // @f4 0x14281aaa0
 namespace f4m_14281aaa0 {
-struct NiAVObject
-{
-    uint8_t pad00[0x108];
-    uint64_t m_uFlags;
-};
 
 struct ShadowFlagResult
 {
@@ -793,7 +792,6 @@ void FUN_14281ab00(void* a_first, void* a_second, Record_14281ab00* a_record)
 
 // @f4 0x14281ab10
 namespace f4m_14281ab10 {
-class NiNode;
 class NiRTTI;
 class NiCloningProcess;
 class NiStream;
@@ -846,13 +844,6 @@ public:
 };
 
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiTimeController* pControllers;
-    NiExtraDataContainer* pExtraData;
-};
 
 class NiBound
 {
@@ -861,44 +852,9 @@ public:
     float fRadius;
 };
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiCollisionObject* m_spCollisionObject;
-    unsigned __int64 m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* pBase;
-    unsigned short usMaxSize;
-    unsigned short usSize;
-    unsigned short usUnknown14; // meaning unknown
-    unsigned short usUnknown16; // meaning unknown
-};
 
-class NiNode : public NiAVObject
-{
-public:
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
-    unsigned int DirtyState;
-    float fMeshLODFadeAmount;
-};
 
 class NiCamera : public NiAVObject
 {

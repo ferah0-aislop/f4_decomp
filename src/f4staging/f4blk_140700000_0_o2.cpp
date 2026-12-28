@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140700000
 namespace f4m_140700000 {
@@ -418,12 +419,7 @@ public:
 };
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class TESObjectREFR;
 

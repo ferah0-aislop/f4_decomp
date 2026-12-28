@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "TESFile.h"
 
 // @f4 0x140705010
 namespace f4m_140705010 {
@@ -1042,11 +1043,7 @@ namespace f4m_140705960 {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 // Private stand-ins until include/ has the types.
-class TESFile
-{
-public:
-    void FUN_140131730();   // moves to the next chunk (Skyrim SE counterpart: TESFile::NextChunk, skyrim_decomp)
-};
+
 
 // src: CommonLibF4 TESCondition.h
 class TESCondition
@@ -1070,7 +1067,7 @@ public:
 void BGSProcedureTreeConditionalItem::FUN_140705960(TESFile* file)
 {
     conditions.FUN_14072ab20(file);
-    file->FUN_140131730();
+    file->NextChunk();
 }
 }   // namespace f4m_140705960
 
@@ -1361,14 +1358,6 @@ enum CHUNK_ID
     CHUNK_PNAM = 0x4D414E50,
 };
 
-// src: PC_PDB_2019
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(char* apBuffer);
-    bool NextChunk();
-};
 
 // src: PC_PDB_2019
 class TESCondition

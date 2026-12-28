@@ -2,16 +2,8 @@
 #include "TESForm.h"
 #include "MemoryManager.h"
 #include <stddef.h>
+#include "TESFile.h"
 
-class TESFile {
-public:
-  char fileState[0x2b8];
-  unsigned uiChunkSize;
-  ENUM_FORM_ID GetTESForm();
-  CHUNK_ID GetTESChunk();
-  bool GetChunkData(void *, unsigned);
-  bool NextChunk();
-};
 
 namespace BGSMod {
 namespace Template {
@@ -210,9 +202,9 @@ bool NavMesh::Load(TESFile *apFile) {
         break;
       case 'DIDE': {
         MemoryContext editor(98);
-        MemoryManager::AutoScrapBuffer autoBuffer(apFile->uiChunkSize, 8);
+        MemoryManager::AutoScrapBuffer autoBuffer(apFile->m_actualChunkSize, 8);
         char *buffer = static_cast<char *>(autoBuffer.pPtr);
-        apFile->GetChunkData(buffer, apFile->uiChunkSize);
+        apFile->GetChunkData(buffer, apFile->m_actualChunkSize);
         SetFormEditorID(buffer);
         break;
       }
@@ -237,7 +229,7 @@ bool NavMesh::Load(TESFile *apFile) {
         FUN_14074a430(apFile, Precuts);
         break;
       case 'MNVN': {
-        unsigned size = apFile->uiChunkSize;
+        unsigned size = apFile->m_actualChunkSize;
         MemoryManager::AutoScrapBuffer autoBuffer(size, 8);
         char *buffer = static_cast<char *>(autoBuffer.pPtr);
         apFile->GetChunkData(buffer, size);

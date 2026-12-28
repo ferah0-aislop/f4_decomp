@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "BGSSaveLoadFormHeader.h"
 
 // @f4 0x1400bf040
 namespace f4m_1400bf040 {
@@ -1039,10 +1040,6 @@ protected:
     void ExpandBuffer(uint32_t auiNewSize);
 };
 
-struct BGSSaveLoadFormHeader {
-    uint64_t unk00;
-    uint64_t unk08;
-};
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:

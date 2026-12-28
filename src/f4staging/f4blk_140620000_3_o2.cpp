@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140623100
 namespace f4m_140623100 {
@@ -214,12 +215,6 @@ public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
-class BGSLoadGameBuffer {
-public:
-    unsigned int LoadVariableSizedValue();
-    bool LoadFormID(unsigned int& arFormID);
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiEndianSize);
-};
 
 class TESTopicInfo : public TESForm {
 public:

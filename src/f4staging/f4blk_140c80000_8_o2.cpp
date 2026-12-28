@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x140c880d0
 namespace f4m_140c880d0 {
@@ -605,7 +606,6 @@ public:
 template <int Bits1, int Bits2>
 class BSUntypedPointerHandle {};
 
-class HandleManager {};
 
 
 template <class T, class Manager>

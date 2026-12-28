@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140b828a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -333,28 +334,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 0x1401a5f80 (GetScratchItem); src: PDB 1.10.155 (members, the nested stack data class with its members)
-class BGSInventoryItem
-{
-public:
-    class Stack
-    {
-    public:
-        virtual ~Stack();
-
-        unsigned int uiRefCount;
-        uint8_t unknown00C[4];
-        BSTSmartPointer<Stack> spNextStack;
-        BSTSmartPointer<ExtraDataList> spExtra;
-        unsigned int uiCount;
-        unsigned short usFlags;
-    };
-
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* pObject;
-    BSTSmartPointer<Stack> spStackData;
-};
 
 class ContainerItemExtra;
 

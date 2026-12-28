@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140ae8110
 namespace f4m_140ae8110 {
@@ -18,16 +19,6 @@ struct ImageSpaceBaseData;
 struct RenderTargetManager;
 struct GraphicsRenderer;
 
-class NiAVObject {
-public:
-    virtual void Reserved00();
-    virtual void Reserved01();
-    virtual void Reserved02();
-    virtual void Reserved03();
-    virtual void Reserved04();
-    virtual void Reserved05();
-    virtual NiAVObject *IsFadeNode();
-};
 
 struct NiColorA {
     float r, g, b, a;

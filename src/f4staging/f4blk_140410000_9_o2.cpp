@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 
 // @f4 0x140419010
@@ -684,15 +685,6 @@ struct CountInventoryFunctor {
     bool bOnlyCountEquipped;
 };
 
-struct BGSInventoryItem {
-    struct Stack {
-        char pad0[0x20];
-        unsigned int uiCount;
-    };
-
-    TESBoundObject* pObject;
-    Stack* spStackData;
-};
 
 int FUN_140421870(BGSInventoryItem* item, CountInventoryFunctor* functor);
 
@@ -712,7 +704,7 @@ int ForEachContainerObjectLambda::operator()(ContainerObject* apContObj)
         TESBoundObject* object = apContObj->obj;
         unsigned int count = apContObj->count;
         item->pObject = object;
-        BGSInventoryItem::Stack* stack = item->spStackData;
+        BGSInventoryItem::Stack* stack = item->pStackData;
         if (stack != nullptr) {
             if (count < 1)
                 count = 1;

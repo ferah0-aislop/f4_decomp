@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <float.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x1411f8180
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -27,7 +28,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &h) : iBits(h.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 class Actor {
 public:

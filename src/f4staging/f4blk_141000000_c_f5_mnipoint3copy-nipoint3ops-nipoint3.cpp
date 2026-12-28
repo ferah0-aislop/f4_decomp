@@ -9,6 +9,7 @@
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <float.h>
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14100c530
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -25,12 +26,6 @@ public:
     BSUntypedPointerHandle() : iBits(0) {}
     BSUntypedPointerHandle(const BSUntypedPointerHandle& akOther) : iBits(akOther.iBits) {}
     unsigned int iBits;
-};
-template<class T0, class T1> class BSPointerHandle : public T1
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& akOther) : T1(akOther) {}
 };
 
 extern const float DAT_145ad7400;

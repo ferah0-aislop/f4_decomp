@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <xmmintrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x14083e0a0
 namespace f4m_14083e0a0 {
@@ -527,12 +528,6 @@ public:
     float m_afData[12];
 };
 
-class NiAVObject
-{
-public:
-    char acPad[0xa0];
-    NiPoint3 kWorldTranslation;
-};
 
 class NiPointerNiAVObject
 {
@@ -582,9 +577,9 @@ extern "C" void FUN_14083e830(StateOutput& arOutput, const NiPointerNiAVObject& 
     if (pkObject == 0)
         return;
 
-    float fDx = pkObject->kWorldTranslation.x - arOutput.kTranslation.x;
-    float fDz = pkObject->kWorldTranslation.z - arOutput.kTranslation.z;
-    float fDy = pkObject->kWorldTranslation.y - arOutput.kTranslation.y;
+    float fDx = pkObject->m_kWorld.m_Translate.x - arOutput.kTranslation.x;
+    float fDz = pkObject->m_kWorld.m_Translate.z - arOutput.kTranslation.z;
+    float fDy = pkObject->m_kWorld.m_Translate.y - arOutput.kTranslation.y;
     NiPoint3 kPartDir;
     kPartDir.x = fDx;
     kPartDir.y = fDy;

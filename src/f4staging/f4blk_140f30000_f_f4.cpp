@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140f3f1a0
 namespace f4m_140f3f1a0 {
@@ -103,13 +104,6 @@ public:
     float m_fScale;
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-};
 
 class NiNode;
 

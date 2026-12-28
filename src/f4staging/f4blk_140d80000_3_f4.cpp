@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "TESFaction.h"
 
 // @f4 0x140d83c20
 namespace f4m_140d83c20 {
@@ -17,7 +19,6 @@ class Crime;
 class ExtraDataList;
 class PlayerCharacter;
 class ProcessLists;
-class TESFaction;
 class TESNPC;
 class TESObjectREFR;
 class TESForm;
@@ -55,21 +56,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  template <class U> BSPointerHandle(const BSPointerHandle<U, Handle> &aRhs) {
-    this->iBits = aRhs.iBits;
-  }
-  template <class U>
-  bool operator==(const BSPointerHandle<U, Handle> &aRhs) const {
-    return this->iBits == aRhs.iBits;
-  }
-  template <class U>
-  bool operator!=(const BSPointerHandle<U, Handle> &aRhs) const {
-    return this->iBits != aRhs.iBits;
-  }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
@@ -248,11 +234,6 @@ public:
 };
 
 
-class TESFaction {
-public:
-  char form[0x94];
-  unsigned short usCrimeGold;
-};
 
 class TESNPC {
 public:
@@ -552,7 +533,7 @@ void Actor::AttackAlarm(Actor *apAttacker, bool abMinor) {
     return;
   if (FUN_140d906e0(this, apAttacker, 0))
     return;
-  if (pFaction && !FUN_140d75700(this, PackageNS::CRIME_ATTACK, apAttacker, this, pFaction->usCrimeGold)) {
+  if (pFaction && !FUN_140d75700(this, PackageNS::CRIME_ATTACK, apAttacker, this, pFaction->CrimeData.Crimevalues.iAssaultCrimeGold)) {
     Crime *pCrime = new Crime(PackageNS::CRIME_ATTACK, RefManager::GetHandle(this), ActorManager::GetHandle(apAttacker), 0, 0, 0);
     ++DAT_145aa4388->iAssaults;
     bool bGuardSaw = false;
@@ -577,7 +558,7 @@ void Actor::AttackAlarm(Actor *apAttacker, bool abMinor) {
                 FUN_140daa580(spactor, DAT_145aa4388, 3) > 0) {
               bAlarm = true;
               TESFaction *pActorFaction = FUN_140d7ed10(spactor);
-              if (!pOtherFaction && pActorFaction && pFaction != pActorFaction && pActorFaction->usCrimeGold > 0) {
+              if (!pOtherFaction && pActorFaction && pFaction != pActorFaction && pActorFaction->CrimeData.Crimevalues.iAssaultCrimeGold > 0) {
                 if (spactor->GetFlag(30)) {
                   pFaction = FUN_140d7ed10(spactor);
                   bGuardFaction = true;

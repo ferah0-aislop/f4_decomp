@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "ENUM_FORM_ID.h"
 #include <string.h>
+#include "TESWorldSpace.h"
 
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -401,8 +402,6 @@ void SaveGameWarning(const char* apFormat, ...);
 
 // ---- forms
 
-class TESWorldSpace : public TESForm {
-};
 
 class TESObjectCELL : public TESForm {
 public:

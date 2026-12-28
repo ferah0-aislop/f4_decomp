@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <float.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140ff7740
 namespace f4m_140ff7740 {
@@ -50,10 +51,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 class AITimeStamp
 {

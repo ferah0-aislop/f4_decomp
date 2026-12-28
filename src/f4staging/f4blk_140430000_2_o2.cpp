@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140432170
 namespace f4m_140432170 {
@@ -276,19 +277,6 @@ public:
     NiTimeController* next;
 };
 
-// src: modding community, Gamebryo object array layout
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* entries;
-    unsigned short capacity;
-    unsigned short size;
-    unsigned short count;
-    unsigned short growBy;
-};
 
 class NiControllerManager : public NiTimeController
 {
@@ -332,7 +320,7 @@ void GetAnimationSaveDetails(const TESObjectREFR& arRefr, bool& arbHasGraph, boo
             if (manager)
             {
                 const unsigned char shiftedFlags = static_cast<unsigned char>(manager->flags >> NiTimeController::ActiveBit);
-                count = (shiftedFlags & 1) != 0 ? manager->sequences.size : 0;
+                count = (shiftedFlags & 1) != 0 ? manager->sequences.m_usSize : 0;
             }
             else
             {
@@ -340,7 +328,7 @@ void GetAnimationSaveDetails(const TESObjectREFR& arRefr, bool& arbHasGraph, boo
             }
             for (unsigned int index = 0; index < count && !arbShouldSaveControllers; ++index)
             {
-                const NiControllerSequence* sequence = manager->sequences.entries[index];
+                const NiControllerSequence* sequence = manager->sequences.m_pBase[index];
                 if (sequence && sequence->state != NiControllerSequence::Inactive)
                 {
                     const BSFixedString& name = sequence->name;

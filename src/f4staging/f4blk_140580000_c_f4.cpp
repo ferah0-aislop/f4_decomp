@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14058ce60
 namespace f4m_14058ce60 {
@@ -69,11 +70,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class THandle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    THandle kHandle;
-};
 
 struct TESCondition {
     TESConditionItem* pHead;

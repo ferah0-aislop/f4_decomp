@@ -13,6 +13,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cbc080
 namespace f4m_141cbc080 {
@@ -697,12 +698,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // DAT_146098c00: spin lock serializing the always-render queues.  src: reasoned
 extern "C" unsigned DAT_146098c00;
 
-// NiAVObject: only the refcount member is needed here.  src: PDB 1.10.155
-struct NiAVObject
-{
-    void* vftable;                  // +0x00  NiRefObject vftable
-    unsigned int m_uiRefCount;      // +0x08  NiRefObject::m_uiRefCount
-};
 
 // NiPointer<T>: intrusive smart pointer; construction attaches the object.  src: PDB 1.10.155
 template <class T>

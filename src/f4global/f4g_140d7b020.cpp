@@ -12,6 +12,9 @@
 #include "LOADED_REF_DATA.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
+#include "NiAVObject.h"
 // src: PC_PDB_2019 0x140e2a2a0. The shared layout lacks the by-value handle copy constructor.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
 {
@@ -171,12 +174,10 @@ class TESPackage;
 class TESProgress;
 class TESRace;
 class TESWaterForm;
-class HandleManager;
 class TBO_InstanceData;
 class BSISoundDescriptor;
 
 
-class NiAVObject;
 class PlayerCharacter;
 class SpellItem;
 
@@ -205,17 +206,6 @@ inline void** GetVtable(T* apObject)
 
 #include "NiPointer.h"
 
-template<class Handle>
-class BSPointerHandleManager
-{
-public:
-    struct Entry
-    {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern HandleManager::Entry DAT_1438cd030[];
 
 // BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer (const handle); proven body, kept copy 0x140023870
@@ -604,17 +594,6 @@ class TES
 };
 
 
-// src: PC_PDB_2019 (NiAVObject: its world bound radius at 0xbc)
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    virtual void unresolved_vfunc_1(); virtual void unresolved_vfunc_2(); virtual void unresolved_vfunc_3();
-    virtual NiNode* IsNode();   // slot 4 (+0x20)
-
-    char cObject[0xbc - 0x8];
-    float fWorldBoundRadius;
-};
 
 // src: PC_PDB_2019 (TESRace: the biped slot of its weapon at 0x1c0)
 class TESRace
@@ -1463,7 +1442,7 @@ void Actor::Update(float afDelta)
                                     _mm_store_ps(rotation.m_pEntry[1].m_pt, M.r[1]);
                                     _mm_store_ps(rotation.m_pEntry[2].m_pt, M.r[2]);
                                     FUN_140734770(pcell, 1.0f, DAT_14372b550, &rotation, &location, DAT_14372b568, 1, 0);
-                                    FUN_1407d6760(((NiAVObject* (__fastcall*)(Actor*))GetVtable(this)[0x460 / 8])(this)->fWorldBoundRadius,
+                                    FUN_1407d6760(((NiAVObject* (__fastcall*)(Actor*))GetVtable(this)[0x460 / 8])(this)->m_kWorldBound.m_fRadius,
                                                   &rlocation);
                                 }
                             }

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x1411a3ca0
 namespace f4m_1411a3ca0 {
@@ -22,7 +23,6 @@ template<int IndexBits,int GenerationBits> class BSUntypedPointerHandle {
 public:
     unsigned int value;
 };
-template<class T,class Handle> class BSPointerHandle : public Handle {};
 struct BSTSmartPointerIntrusiveRefCount {};
 class BSPathingLOSGridMap {
 public:

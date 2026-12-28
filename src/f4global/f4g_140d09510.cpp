@@ -3,6 +3,7 @@
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 #include <pshpack1.h>
+#include "BGSSaveGameBuffer.h"
 
 enum ENUM_FORM_ID;
 class TESForm;
@@ -35,11 +36,6 @@ public:
     uint8_t Version;
 };
 
-class BGSSaveGameBuffer
-{
-public:
-    uint8_t unknown000[0x18];
-};
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {

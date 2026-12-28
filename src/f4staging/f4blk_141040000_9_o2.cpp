@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x141049040
 namespace f4m_141049040 {
@@ -725,12 +726,6 @@ void* FUN_141049a80(void* apThis)
 
 // @f4 0x141049ae0
 namespace f4m_141049ae0 {
-class BGSObjectInstance
-{
-public:
-    void* pForm;
-    void* pInstanceData;
-};
 
 struct BSTScatterTableDefaultKVStorage
 {

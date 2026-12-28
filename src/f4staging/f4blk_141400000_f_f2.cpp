@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "TESDescription.h"
 
 // @f4 0x14140fdb0
 namespace f4m_14140fdb0 {
@@ -19,16 +20,6 @@ class TESFile;
 
 
 
-class TESDescription
-{
-public:
-    virtual ~TESDescription();
-
-private:
-    unsigned int fileOffset;
-    unsigned int chunkOffset;
-    BGSLocalizedString description;
-};
 
 // src: PC_PDB_2019 (memory manager members)
 extern char DAT_1438cc980[];

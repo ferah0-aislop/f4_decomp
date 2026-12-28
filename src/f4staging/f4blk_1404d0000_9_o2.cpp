@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "Actor.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x1404d9070
 namespace f4m_1404d9070 {
@@ -1054,7 +1055,6 @@ bool Cmd_IsMidAction_Eval(ConditionCheckParams& params, void* param1, void* para
 
 // @f4 0x1404d9ba0
 namespace f4m_1404d9ba0 {
-class ActorValueInfo;
 
 // stand-in: TESForm (virtuals up to the editor ID getter)
 class TESForm {
@@ -1081,7 +1081,6 @@ public:
     uint32_t m_formID;                  // 14
 };
 
-class ActorValueInfo : public TESForm {};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR : public TESForm {};

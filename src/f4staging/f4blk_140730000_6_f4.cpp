@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140736450
 namespace f4m_140736450 {
@@ -98,7 +99,6 @@ void BSResource_140736450::FUN_140736450(RHandle_140736450& arDest, const RHandl
 namespace f4m_1407368e0 {
 
 class NiNode;
-class NiAVObject : public NiRefObject {};
 
 
 namespace BSModelDB {

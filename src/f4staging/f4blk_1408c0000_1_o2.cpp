@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "BGSLoadGameBuffer.h"
 
 
 // @f4 0x1408c1790
@@ -259,12 +260,6 @@ public:
 
 typedef BSPointerHandle<Actor> ActorHandle;
 
-class BGSLoadGameBuffer {
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 inline ActorHandle LoadActorHandle(BGSLoadGameBuffer* apBuffer)
 {

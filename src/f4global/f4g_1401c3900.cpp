@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "NiObjectNET.h"
 
 // src: PC_PDB_2019 0x1401c3900 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -273,13 +274,6 @@ enum BIPED_OBJECT
 {
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject; the size, 0x10)
-// src: PDB 1.10.155 (base; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    unsigned char unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x120)
 class NiAVObject : public NiObjectNET

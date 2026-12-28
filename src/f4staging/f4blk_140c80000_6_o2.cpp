@@ -10,6 +10,9 @@
 #include <new>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140c86750
 namespace f4m_140c86750 {
@@ -634,12 +637,7 @@ public:
 };
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 // src: PC_PDB_2019
 class TESForm
@@ -920,16 +918,6 @@ void SummonPlacementEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x140c86d80
 namespace f4m_140c86d80 {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer() throw();
-    bool LoadFormID(uint32_t& formID) throw();
-    void LoadDataEndian(void* data, uint32_t size, uint32_t endianSize) throw();
-
-    uint8_t Buffer[24];
-    uint32_t iBufferSize;
-    uint32_t iBufferPosition;
-};
 
 class BGSLoadGameSubBuffer {
 public:
@@ -949,8 +937,6 @@ public:
 };
 
 
-class NiNode {};
-class NiAVObject {};
 class BGSArtObjectCloneTask {};
 
 class TESModel {

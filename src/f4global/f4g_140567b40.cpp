@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BGSKeywordForm.h"
 
 enum ChunkID
 {
@@ -162,14 +163,6 @@ public:
 };
 
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void FUN_140169570(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
 
 
 class TESIdleForm;
@@ -192,17 +185,6 @@ public:
     uint8_t pad20[0x68 - 0x20];
 };
 
-// src: symbol map (BGSKeywordForm::Load)
-class BGSKeywordForm
-{
-public:
-    virtual ~BGSKeywordForm();
-    void Load(TESFile* file);
-
-    BGSKeyword** m_keywords;    // 08
-    uint32_t m_numKeywords;     // 10
-    uint8_t pad14[0x20 - 0x14];
-};
 
 // src: RTTI (BGSIdleCollection)
 class BGSIdleCollection

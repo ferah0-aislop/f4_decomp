@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <cstring>
 #include "NiRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d5f120
 namespace f4m_140d5f120 {
@@ -164,11 +165,6 @@ public:
     unsigned int handle;
 };
 
-template <typename T, typename U>
-class BSPointerHandle {
-public:
-    U handle;
-};
 
 class TESObjectREFR {
 public:
@@ -445,11 +441,6 @@ public:
     unsigned int handle;
 };
 
-template <typename T, typename U>
-class BSPointerHandle {
-public:
-    U handle;
-};
 
 class Actor {
 public:

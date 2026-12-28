@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "TESFaction.h"
 
 // @f4 0x140e64090
 namespace f4m_140e64090 {
@@ -789,10 +790,6 @@ public:
     T m_uFlags;
 };
 
-class TESFaction {
-public:
-    bool GetPCAnEnemy();
-};
 
 // Only the members this function uses are named. Virtual slots 0x00-0xBF, 0xC1-0xD8, 0xDA-0xFD and 0xFF-0x133 are
 // unnamed placeholders: they only put the named virtuals at their real vtable offsets (checked against the

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140bfc030
 namespace f4m_140bfc030 {
@@ -1031,13 +1032,6 @@ void FUN_140bfcb40(Container_140bfcb40* container, Context_140bfcb40* context)
 namespace f4m_140bfcc80 {
 // src: PC_PDB_2019 0x140bfcc80
 
-class BGSKeyword {
-public:
-    enum KeywordType {
-        kKeywordTypeNone = 0
-    };
-    static BGSKeyword* GetTypedKeywordByIndex(KeywordType type, unsigned short index);
-};
 
 class KeywordElement {
 public:

@@ -26,7 +26,6 @@ namespace f4m_1405b2380 {
 // The body builds on another contributor's attempt at this row, rewritten with the PDB's names and layouts.
 
 class NiAVObject;
-class NiNode;
 class NiObjectNET;
 class TESNPC;
 
@@ -171,9 +170,6 @@ public:
     int iBone;                          // 08
 };
 
-class NiNode : public NiAVObject
-{
-};
 
 // a .data global with no name in the shared map: the neck bone's name (cneckBoneName, src: PDB 1.10.155)
 extern BSFixedString DAT_1459daf28;

@@ -13,6 +13,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <stddef.h>
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
 
 // @f4 0x140e6ee50
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -102,24 +103,6 @@ public:
     }
 };
 
-class NiAVObject {
-public:
-    unsigned long long unk000;
-    unsigned long long unk008;
-    unsigned long long unk010;
-    unsigned long long unk018;
-    unsigned long long unk020;
-    unsigned long long unk028;
-    unsigned long long unk030;
-    unsigned long long unk038;
-    unsigned long long unk040;
-    unsigned long long unk048;
-    unsigned long long unk050;
-    unsigned long long unk058;
-    unsigned long long unk060;
-    unsigned long long unk068;
-    NiTransform m_World;
-};
 
 class IAnimationStanceData : public BSIntrusiveRefCounted {
 public:
@@ -592,8 +575,8 @@ void EquippedWeaponData::GenerateFireLocationData(
         }
         pFireNode = pFire;
         if (pWeaponNode && pFireNode) {
-            NiPoint3 kDelta = pFireNode->m_World.m_Translate - pWeaponNode->m_World.m_Translate;
-            fireLocationOffset = MultiplyTranspose(pWeaponNode->m_World.m_Rotate, kDelta);
+            NiPoint3 kDelta = pFireNode->m_kWorld.m_Translate - pWeaponNode->m_kWorld.m_Translate;
+            fireLocationOffset = MultiplyTranspose(pWeaponNode->m_kWorld.m_Rotate, kDelta);
         }
         WEAPON_ATTACK_TYPE eAttackType = arWeapon.pObject->GetWeaponAttackType(arWeapon.pInstanceData);
         unsigned int uiKey = GetStanceFireLocationKey(0, eAttackType, aEquipIndex.uiIndex);
@@ -611,7 +594,7 @@ bool AIProcess::GetStanceData(BSTSmartPointer<IAnimationStanceData, BSTSmartPoin
 
 static_assert(offsetof(Actor, pCurrentProcess) == 0x300, "Actor::pCurrentProcess");
 static_assert(offsetof(TESObjectWEAP, eWeaponType) == 0x2cf, "TESObjectWEAP::eWeaponType");
-static_assert(offsetof(NiAVObject, m_World) == 0x70, "NiAVObject::m_World");
+static_assert(offsetof(NiAVObject, m_kWorld) == 0x70, "NiAVObject::m_World");
 static_assert(offsetof(EquippedWeaponData, pFireNode) == 0x30, "EquippedWeaponData::pFireNode");
 static_assert(offsetof(EquippedWeaponData, FireLocationArray) == 0x40, "EquippedWeaponData::FireLocationArray");
 static_assert(offsetof(MiddleHighProcessData, spStanceData) == 0x350, "MiddleHighProcessData::spStanceData");

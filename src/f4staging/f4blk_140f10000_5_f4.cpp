@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140f15030
 namespace f4m_140f15030 {
@@ -37,7 +38,6 @@ class bhkNPCollisionObject;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
 
-class NiAVObject;
 class TESObjectCELL;
 class NiUpdateData;
 class PerformOpFunc;
@@ -63,15 +63,6 @@ public:
     unsigned uiEffectID;
 };
 
-class NiAVObject : public NiObject {
-public:
-    virtual void UpdateControllers(NiUpdateData&);
-    virtual void PerformOp(PerformOpFunc&);
-    virtual void AttachProperty(NiAlphaProperty*);
-    virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
-    virtual void unresolved_vfunc_44();
-    virtual void SetAppCulled(bool);
-};
 
 
 class NiPoint4 { public: float x, y, z, w; };

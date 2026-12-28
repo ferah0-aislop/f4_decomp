@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
+#include "TESFaction.h"
 
 // @f4 0x140149dc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -59,7 +60,6 @@ extern BGSSaveLoadGame* DAT_145a73360;
 
 TESForm* FUN_140152c90(unsigned int auiFormID);   // TESForm::GetFormByNumericID
 
-class TESFaction : public TESForm {};
 class TESLevItem;
 class BGSVoiceType;
 class TESGlobal;

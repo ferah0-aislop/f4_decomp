@@ -2,6 +2,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 class Actor;
 class AIProcess;
@@ -50,10 +51,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
       : iBits(aRhs.iBits) {}
   unsigned iBits;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;

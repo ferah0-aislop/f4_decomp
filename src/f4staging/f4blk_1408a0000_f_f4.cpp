@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1408af000
 namespace f4m_1408af000 {
@@ -173,15 +174,6 @@ namespace f4m_1408af0f0 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
 
 
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-    uint32_t LoadVariableSizedValue();
-
-    // Reads a pooled string.  src: PC_PDB_2019 0x140d06d40 (BGSLoadGameBuffer::LoadStringA)
-    void FUN_140d06d40(BSFixedString& arFixedString);
-};
 
 class BGSSaveGameBuffer;
 

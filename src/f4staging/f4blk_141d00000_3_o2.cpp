@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <string.h>
+#include "NiNode.h"
 
 // @f4 0x141d03010
 namespace f4m_141d03010 {
@@ -351,17 +352,12 @@ struct NiColorA {
     float r, g, b, a;
 };
 
-class NiNode {
-public:
-    void* vtable;
-    volatile long uiRefCount;
-};
 
 struct NiPointerNode {
     NiNode* ptr;
     NiPointerNode(NiNode* node) : ptr(node) {
         if (node)
-            _InterlockedIncrement(&node->uiRefCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&node->m_uiRefCount));
     }
 };
 

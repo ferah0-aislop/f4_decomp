@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t uiSize)
@@ -20,7 +21,6 @@ inline void operator delete(void* apPtr)
 // untouched ranges are gaps named by their offset)
 
 class BGSArtObject;
-class NiAVObject;
 class ReferenceEffectController;
 class TESEffectShader;
 class TESObjectREFR;
@@ -50,12 +50,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base, the size, 0x120)
-class NiAVObject : public NiRefObject
-{
-private:
-    uint8_t unknown010[0x110];
-};
 
 // src: PDB 1.10.155 (the virtual destructor, the size, 0x8)
 class ReferenceEffectController

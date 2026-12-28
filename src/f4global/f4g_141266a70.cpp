@@ -4,6 +4,8 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 class TESAmmo;
 class BGSProjectile;
@@ -84,16 +86,7 @@ extern Actor *DAT_145aa4388;
 extern SettingT<GameSettingCollection> sActiveExplosiveDescription;
 
 
-template <class Handle> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];

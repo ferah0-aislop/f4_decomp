@@ -7,6 +7,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1401770f0
 namespace f4m_1401770f0 {
@@ -527,7 +528,6 @@ public:
 };
 
 class TESObjectREFR;
-class TESWorldSpace;
 
 
 class TESObjectREFR : public TESForm {
@@ -535,8 +535,6 @@ public:
     bool GetPermanentlyPersistent() const;
 };
 
-class TESWorldSpace : public TESForm {
-};
 
 class TESObjectCELL : public TESForm {
 public:
@@ -779,7 +777,6 @@ public:
 };
 
 class TESObjectREFR;
-class TESWorldSpace;
 
 
 class TESObjectREFR : public TESForm {
@@ -787,8 +784,6 @@ public:
     bool GetPermanentlyPersistent() const;
 };
 
-class TESWorldSpace : public TESForm {
-};
 
 class BGSConstructFormsMap;
 
@@ -1025,7 +1020,6 @@ public:
 class TESForm;
 class TESObjectREFR;
 class TESObjectCELL;
-class TESWorldSpace;
 
 bool GetLocationCellOrWorld(TESForm* apForm, TESObjectCELL*& apCell, TESWorldSpace*& apWorld);
 
@@ -1130,8 +1124,6 @@ public:
     NiPoint3 location;
 };
 
-class TESWorldSpace : public TESForm {
-};
 
 class TESObjectCELL : public TESForm {
 public:

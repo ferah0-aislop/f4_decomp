@@ -9,6 +9,7 @@
 #include <string.h>
 #include <new>
 #include "NiPointer.h"
+#include "BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x14064c030
 namespace f4m_14064c030 {
@@ -82,12 +83,7 @@ struct BGSSaveLoadBuffer
 };
 
 // The same for the scrap heap; only its layout matters here (BGSLoadGameBuffer::CopyBuffer fills it).
-struct BGSSaveLoadScrapBuffer
-{
-    char* pBuffer;
-    ScrapHeap* pHeap;
-    uint32_t uiSize;
-};
+
 
 class BGSSaveGameBuffer
 {

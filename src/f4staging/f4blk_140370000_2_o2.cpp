@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "TESForm.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140372060
 namespace f4m_140372060 {
@@ -1296,12 +1297,7 @@ namespace f4m_140372fe0 {
 
 
 // Private stand-ins until include/ has the types; the change type and the game data after CommonLibF4 TESForms.h.
-class BGSLoadFormBuffer
-{
-public:
-    unsigned char unknown000[0x44];
-    uint32_t revertedChangeFlags;   // the change flags this revert undoes
-};
+
 
 struct ENCOUNTER_ZONE_GAME_DATA
 {
@@ -1339,7 +1335,7 @@ public:
 void BGSEncounterZone::FUN_140372fe0(BGSLoadFormBuffer* buffer)
 {
     TESForm::FUN_140152bb0(buffer);
-    if (buffer->revertedChangeFlags & kEncounterZoneGameData)
+    if (buffer->iOldChangeFlags & kEncounterZoneGameData)
         memset(&gameData, 0, sizeof(gameData));
 }
 }   // namespace f4m_140372fe0

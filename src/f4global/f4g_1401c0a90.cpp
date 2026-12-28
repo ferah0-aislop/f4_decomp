@@ -8,6 +8,8 @@
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
+#include "BGSInventoryItem.h"
+#include "BGSObjectInstance.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 typedef NiPointer<TESObjectREFR> RefPointer;
@@ -53,7 +55,6 @@ class ExtraDataList;
 class BGSEquipIndex;
 class TrapData;
 class TESBoundObject;
-class BGSObjectInstance;
 class BGSEquipSlot;
 class MagicCaster;
 class MagicTarget;
@@ -65,10 +66,6 @@ enum ITEM_REMOVE_REASON : int;
 namespace MagicSystem {
 enum CastingSource : int;
 }
-class BGSInventoryItem {
-public:
-  struct Stack;
-};
 
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>
     BipedPointer;
@@ -163,11 +160,6 @@ public:
 };
 class TESModel;
 class TBO_InstanceData;
-class BGSObjectInstance {
-public:
-  TESForm *pObject;
-  TBO_InstanceData *spInstanceData;
-};
 class NiObjectNET : public NiRefObject {};
 class NiAVObject : public NiObjectNET {};
 struct BIPOBJECT {

@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "NiAVObject.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -29,15 +31,6 @@ namespace BGSInventoryListEvent
     struct Event;
 }
 
-// src: PDB 1.10.155 (base, the copy constructor and the default constructor): a private stand-in
-// because the shared header declares the layout only, with no constructors
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 template <class T> class BSScrapArray;
 
 
@@ -51,18 +44,6 @@ public:
     TFlagsType Flags;
 };
 
-// src: PDB 1.10.155 (base, the app-culled mask and GetAppCulled, members at their offsets; the size, 0x120)
-class NiAVObject : public NiRefObject
-{
-public:
-    static const unsigned __int64 APP_CULLED_MASK = 1;
-
-    bool GetAppCulled() const { return m_uFlags.GetBit(APP_CULLED_MASK); }
-
-    uint8_t unknown010[0xf8];
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;  // 108
-    uint8_t unknown110[0x10];
-};
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted

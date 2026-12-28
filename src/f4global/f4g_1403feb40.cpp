@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "BSTArray_inst.h"
+#include "BGSObjectInstance.h"
 
 class TESRace;
 class TESObjectARMO;
@@ -23,13 +24,6 @@ enum SEX
 };
 
 
-// src: PC_PDB_2019 (BGSObjectInstance: an object and its instance data)
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;          // 0x00
-    void* spInstanceData;      // 0x08
-};
 
 // src: PC_PDB_2019 (BipedAnim)
 class BipedAnim

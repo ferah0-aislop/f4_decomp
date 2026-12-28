@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiTArray.h"
 
 // @f4 0x1401ce0a0
 namespace f4m_1401ce0a0 {
@@ -797,10 +799,6 @@ struct NiTimeController;
 
 extern "C" NiTimeController* FUN_141b97e00(void* obj, const void* type);
 
-struct NiAVObject
-{
-	uint8_t pad00[0x120];
-};
 
 struct PriorityEntry
 {
@@ -1260,19 +1258,6 @@ class NiAVObject : public NiObjectNET {
 };
 
 template <class T> class NiTNewInterface;
-template <class T, class Allocator> class NiTArray {
-public:
-    virtual ~NiTArray();
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int index) const { return m_pBase[index]; }
-
-private:
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-};
 
 template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>> {};
 

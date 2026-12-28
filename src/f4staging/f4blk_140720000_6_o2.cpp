@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "TESFaction.h"
 
 // @f4 0x140726010
 namespace f4m_140726010 {
@@ -1623,9 +1624,6 @@ public:
 };
 
 
-class TESFaction : public TESForm
-{
-};
 
 class BGSListForm : public TESForm
 {

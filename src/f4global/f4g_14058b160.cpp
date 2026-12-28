@@ -6,6 +6,7 @@
 #include "IKeywordFormBase.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "TESFile.h"
 
 static inline void *HeapAllocate(size_t size) {
   return MemoryManager::Instance().Allocate(size, 0, false);
@@ -19,11 +20,6 @@ struct MemoryContext {
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-class TESFile {
-public:
-  char fileData[0x2b8];
-  unsigned m_actualChunkSize;
-};
 
 class BGSKeywordForm {
 public:

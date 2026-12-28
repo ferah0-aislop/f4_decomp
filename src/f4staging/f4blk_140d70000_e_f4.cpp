@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d7e0e0
 namespace f4m_140d7e0e0 {
@@ -473,9 +474,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle
-{
-};
 
 // src: PC_PDB_2019 (TESObjectREFR)
 class TESObjectREFR : public TESForm, public TESObjectREFRBases, public IAnimationGraphManagerHolder

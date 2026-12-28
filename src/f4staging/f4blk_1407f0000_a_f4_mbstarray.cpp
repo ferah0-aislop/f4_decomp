@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1407fa000
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -48,12 +49,6 @@ struct QuestArray : BSTArrayHeapAllocator, BSTArrayBase {
         *out = value;
     }
   }
-};
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *, unsigned, unsigned);
-  unsigned LoadVariableSizedValue();
-  bool LoadFormID(unsigned &);
 };
 class BGSStoryEvent {
   char eventData[56];

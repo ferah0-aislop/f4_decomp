@@ -7,6 +7,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1406f96a0
 namespace f4m_1406f96a0 {
@@ -164,16 +165,6 @@ public:
     bool IsReferenceRestored() const { return (static_cast<uint8_t>(flags >> 5) & 1) != 0; }
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    void* vtable;
-    char* data;
-    uint32_t capacity;
-    uint32_t position;
-    void* reserved18;
-    void* reserved20;
-};
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
 {

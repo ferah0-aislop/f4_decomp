@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "TESDescription.h"
 
 // @f4 0x1404a70c0
 namespace f4m_1404a70c0 {
@@ -88,15 +89,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// The description component.  src: PC_PDB_2019 TESDescription
-class TESDescription {
-public:
-    virtual ~TESDescription();
-
-    uint32_t uiFileOffset;
-    uint32_t uiChunkOffset;
-    uint32_t uiDescriptionText;
-};
 
 struct NoOpPreviousValueFunctor {
 };

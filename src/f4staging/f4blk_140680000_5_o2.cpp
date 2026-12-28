@@ -9,6 +9,8 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x140685000
 namespace f4m_140685000 {
@@ -301,13 +303,6 @@ public:
 class NiCloningProcess;
 class NiNode;
 
-class NiObjectNET : public NiRefObject
-{
-public:
-    const char* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-};
 
 class NiBound
 {
@@ -316,23 +311,6 @@ public:
     float m_fRadius;
 };
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
-    unsigned __int64 m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
 // NiTObjectArray<NiPointer<NiAVObject> >
 class NiAVObjectArray

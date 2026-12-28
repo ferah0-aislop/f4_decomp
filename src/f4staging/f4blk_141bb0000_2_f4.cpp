@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "NiObject.h"
 
 // @f4 0x141bb2e20
 namespace f4m_141bb2e20 {
@@ -36,11 +37,6 @@ struct MemAccess {
     static void Update() { MemoryManager::UpdateInitState(&DAT_1438cc980, &DAT_1438cce00); }
 };
 class BSSkin;
-class NiObject {
-public:
-    virtual void Slot0();
-    char pad[8];
-};
 
 class BSSkin {
 public:

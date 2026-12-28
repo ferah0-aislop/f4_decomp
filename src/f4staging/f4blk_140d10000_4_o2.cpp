@@ -8,13 +8,10 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <intrin.h>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140d14030
 namespace f4m_140d14030 {
-class BGSLoadGameBuffer {
-public:
-  unsigned int LoadVariableSizedValue();
-};
 class MagicItem;
 
 namespace BSCRC32 {

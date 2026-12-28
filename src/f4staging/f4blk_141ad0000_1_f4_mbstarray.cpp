@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141ad1380
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -37,7 +38,6 @@ public:
     virtual void Release(BSGameSound *);
 };
 extern SoundReleaser *DAT_145b0d210;
-class NiAVObject : public NiRefObject {};
 class NiObjectGarbage {
 public:
     static bool Add(const NiPointer<NiRefObject> &);

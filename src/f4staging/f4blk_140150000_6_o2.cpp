@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include <string.h>
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140156080
 namespace f4m_140156080 {
@@ -504,11 +505,6 @@ namespace f4m_140156740 {
 // Shared/FormComponents/TESForm.cpp
 // Visits the used slots of a scatter table and saves each key as a form ID.
 
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(unsigned int aFormID, unsigned int aUnk);
-};
 
 struct BSTScatterTableEntry
 {

@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSLocalizedString.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c4f010
 namespace f4m_140c4f010 {
@@ -951,8 +952,6 @@ class BSUntypedPointerHandle {
     uint32_t handle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 
 template <class T, class Manager>

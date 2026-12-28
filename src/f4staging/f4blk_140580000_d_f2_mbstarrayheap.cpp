@@ -8,6 +8,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14058d1b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -50,11 +51,6 @@ public:
   unsigned value;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  explicit BSPointerHandle(unsigned bits = 0) throw() { this->value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
-};
 
 struct HandleEntry {
   unsigned state;

@@ -26,6 +26,8 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "MagicTarget.h"
 #include "Modifiers.h"
+#include "TESFaction.h"
+#include "TESWorldSpace.h"
 
 // Private copies of NiPoint3A, OBJ_REFR, TESObjectREFR and Actor (include/NiPoint3A.h has no 16-byte alignment; the
 // PDB layouts align it: OBJ_REFR is 16-aligned and PlayerCharacter pads before each NiPoint3A member).
@@ -97,7 +99,6 @@ class MovementControllerNPC;
 class MovementMessageUpdateRequestImmediate;
 class Perks;
 class SpellItem;
-class TESFaction;
 class TESForm;
 class TESPackage;
 class TESRace;
@@ -207,8 +208,6 @@ class TESClass : public TESForm {};
 class TESQuest;
 class TESQuestStage;
 class TESQuestStageItem;
-class TESFaction : public TESForm {};
-class TESWorldSpace : public TESForm {};
 class TESRace;
 class BGSTextureSet : public TESForm {};
 class BGSScene : public TESForm {};

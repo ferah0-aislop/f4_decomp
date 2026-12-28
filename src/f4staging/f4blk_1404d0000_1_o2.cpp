@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "TESFullName.h"
+#include "BGSLocation.h"
 
 // @f4 0x1404d1050
 namespace f4m_1404d1050 {
@@ -1092,12 +1093,6 @@ bool HasRefType(TESObjectREFR** apRefObject, void* apParam1, void* apParam2, flo
 
 // @f4 0x1404d1d20
 namespace f4m_1404d1d20 {
-// stand-in: BGSLocation
-class BGSLocation {
-public:
-    uint8_t pad00[0x134];
-    bool m_cleared;                     // 134
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -1125,7 +1120,7 @@ bool Cmd_GetCurrentLocationCleared_Eval(ConditionCheckParams& params, void* para
     result = 0;
     if (params.m_actionRef) {
         BGSLocation* location = params.m_actionRef->FUN_14040eff0();
-        if (location && location->m_cleared)
+        if (location && location->bCleared)
             result = 1.0f;
     }
     if (DAT_146a8c830)

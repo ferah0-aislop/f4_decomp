@@ -12,6 +12,8 @@
 #include "TESObject.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
 
 // @f4 0x14123f090
 namespace f4m_14123f090 {
@@ -787,12 +789,6 @@ public:
 };
 
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class TESSpellList : public BaseFormComponent
 {
@@ -812,12 +808,6 @@ public:
     uint64_t uiUnknown8;  // meaning unknown
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-};
 
 class BGSAttackDataForm : public BaseFormComponent
 {

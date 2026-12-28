@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401e9080
 namespace f4m_1401e9080 {
@@ -244,8 +245,6 @@ struct NiPointer {
     }
 };
 
-class NiAVObject : public NiRefObject {
-};
 
 extern void FUN_141b41e60(BSFixedString*) throw();
 

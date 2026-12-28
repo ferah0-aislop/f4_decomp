@@ -10,6 +10,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x141058000
 namespace f4m_141058000 {
@@ -597,10 +598,6 @@ public:
     unsigned int iBits;  // 0x00
 };
 
-// src: PDB 1.10.155
-class HandleManager
-{
-};
 
 // src: PDB 1.10.155
 template <class T, class Handle = BSUntypedPointerHandle<21, 3> >

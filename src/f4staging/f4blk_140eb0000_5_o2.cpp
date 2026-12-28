@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
+#include "TESFaction.h"
 
 // @f4 0x140eb5440
 namespace f4m_140eb5440 {
@@ -131,10 +133,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 
 class TESForm;
 class TESFaction;
@@ -647,7 +645,6 @@ class Actor;
 class BGSStoryEventManager;
 class PlayerCharacter;
 class ProcessLists;
-class TESFaction;
 class TESObjectREFR;
 int BSsprintf(char *, unsigned __int64, char const *, ...);
 namespace SendHUDMessage { void ShowHUDMessage(char const *, char const *, bool, bool); }
@@ -671,11 +668,6 @@ public:
 class ProcessLists {
 public:
     void MoveActorsToJailMarker(TESObjectREFR *, TESObjectREFR *, bool);
-};
-class TESFaction {
-public:
-    void SetPCAnEnemy(bool, bool);
-    void SetUpResistArrestTimeStamp();
 };
 
 extern uint8_t * DAT_1437321e8;
@@ -775,10 +767,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 
 struct HandleEntry {
   unsigned iHandleEntryBits;

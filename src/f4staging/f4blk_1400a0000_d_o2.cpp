@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1400ad110
 namespace f4m_1400ad110 {
@@ -1095,7 +1096,6 @@ TESObjectREFR* LookupObjectReference(void* context, const uint32_t* formID)
 
 // @f4 0x1400ad760
 namespace f4m_1400ad760 {
-class TESWorldSpace : public TESForm {};
 extern TESForm* FUN_140152c90(uint32_t formID);
 
 // src: RTTI for TESForm and TESWorldSpace; looks up a form and checks the requested type.

@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <string.h>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140ce64e0
 namespace f4m_140ce64e0 {
@@ -101,12 +102,6 @@ class BSTScrapHashMap
           BSTScatterTableScrapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > {
 };
 
-class BGSLoadGameBuffer {
-public:
-    bool LoadFormID(unsigned int& arFormID);
-    unsigned int LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
-};
 
 class BGSConstructFormsInAllFilesMap {
 public:

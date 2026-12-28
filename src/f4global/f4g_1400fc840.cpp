@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include <new>
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
@@ -22,7 +23,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 class BGSLoadGameBuffer;
 class GridDistantArray;
 class PositionPlayerEvent;
-class TESWorldSpace;
 namespace BSResource { namespace Archive2 {
     struct StreamOpenedEvent;
 }}
@@ -74,11 +74,6 @@ public:
     void Clear(); // 0x140637140
 };
 
-// src: PC_PDB_2019 TESWorldSpace (0x2d0 bytes)
-class TESWorldSpace {
-public:
-    TESObjectCELL* GetSkyCell(); // 0x1404968a0
-};
 
 namespace TESObjectREFR_Events {
     void SendInitScript(const NiPointer<TESObjectREFR>& arRef);

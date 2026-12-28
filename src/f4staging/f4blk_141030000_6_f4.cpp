@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x141036440
 namespace f4m_141036440 {
@@ -58,12 +59,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
     return spref;
 }
 
-class BGSSaveGameBuffer
-{
-public:
-
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 struct lambda_7ac1b1199dc419738dd9bbac4837f23e
 {

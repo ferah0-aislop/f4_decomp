@@ -2,6 +2,7 @@
 #include "Setting.h"
 #include "ActorValueOwner.h"
 #include "TESObjectREFR.h"
+#include "BGSObjectInstance.h"
 
 class ActorValueInfo;
 
@@ -45,13 +46,6 @@ public:
     char kWeaponData[0x10];   // 0x198 (TESObjectWEAP::InstanceData)
 };
 
-// src: PC_PDB_2019 (BGSObjectInstance: the object and its instance data, 0x10 bytes)
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;                    // 0x00
-    TBO_InstanceData* spInstanceData;    // 0x08 (a BSTSmartPointer<TBO_InstanceData>; only its pointer is read here)
-};
 
 float GetObjectBaseAndInstanceMagnitude(const void* apBase, const void* apInstance);
 

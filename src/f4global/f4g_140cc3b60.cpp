@@ -10,10 +10,10 @@
 #include <limits>
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
-class TESWorldSpace : public TESForm {};
 static inline bool IsDisabled(const TESObjectREFR &ref) {
   return ((ref.iFormFlags >> 11) & 1) != 0;
 }

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BGSLocation.h"
 
 // @f4 0x1405d8f80
 namespace f4m_1405d8f80 {
@@ -34,12 +35,6 @@ public:
     virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
-class BGSLocation
-{
-public:
-    char pad00[0x108];
-    volatile int iLoadedCount;   // +0x108
-};
 
 class BGSBaseAlias
 {

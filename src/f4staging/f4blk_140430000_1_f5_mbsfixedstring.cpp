@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <string.h>
+#include "NiAVObject.h"
 
 // @f4 0x140431d00
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -75,64 +76,6 @@ public:
     float m_fStartTime;
 };
 
-// src: PC_PDB_2019 NiAVObject (m_kWorld.m_Translate at 0xa0, m_uFlags.Flags at 0x108;
-// GetObjectByName is virtual slot 46, as in Gamebryo 2.6 NiAVObject)
-class NiAVObject
-{
-public:
-    virtual void v000();
-    virtual void v001();
-    virtual void v002();
-    virtual void v003();
-    virtual void v004();
-    virtual void v005();
-    virtual void v006();
-    virtual void v007();
-    virtual void v008();
-    virtual void v009();
-    virtual void v010();
-    virtual void v011();
-    virtual void v012();
-    virtual void v013();
-    virtual void v014();
-    virtual void v015();
-    virtual void v016();
-    virtual void v017();
-    virtual void v018();
-    virtual void v019();
-    virtual void v020();
-    virtual void v021();
-    virtual void v022();
-    virtual void v023();
-    virtual void v024();
-    virtual void v025();
-    virtual void v026();
-    virtual void v027();
-    virtual void v028();
-    virtual void v029();
-    virtual void v030();
-    virtual void v031();
-    virtual void v032();
-    virtual void v033();
-    virtual void v034();
-    virtual void v035();
-    virtual void v036();
-    virtual void v037();
-    virtual void v038();
-    virtual void v039();
-    virtual void v040();
-    virtual void v041();
-    virtual void v042();
-    virtual void v043();
-    virtual void v044();
-    virtual void v045();
-    virtual NiAVObject* GetObjectByName(const BSFixedString& kName);
-
-    unsigned char pad_0008[0x98];
-    NiPoint3 kWorldPosition;
-    unsigned char pad_00ac[0x5c];
-    unsigned long long m_uFlags;
-};
 
 class TESObjectREFR
 {
@@ -410,14 +353,14 @@ bool PlaySequenceSounds(NiControllerSequence* apSequence, TESObjectREFR* apRef)
                     if (pkFoundObject == nullptr)
                         pkFoundObject = pkObject;
 
-                    if (TESAudio::SoundDistanceTest(*pkDescriptor, *apRef, &pkFoundObject->kWorldPosition))
+                    if (TESAudio::SoundDistanceTest(*pkDescriptor, *apRef, &pkFoundObject->m_kWorld.m_Translate))
                     {
                         pkFoundObject->m_uFlags |= 0x2000000000000ULL;
                         if (pkFoundObject != pkObject)
                             pkObject->m_uFlags |= 0x2000000000000ULL;
 
                         BSSoundHandle kSoundHandle;
-                        float fDistance = FUN_141ac9a70()->GetListenerDistance(pkFoundObject->kWorldPosition);
+                        float fDistance = FUN_141ac9a70()->GetListenerDistance(pkFoundObject->m_kWorld.m_Translate);
                         FUN_141ac9a70()->GetSoundHandle(kSoundHandle, *pkDescriptor, fDistance, 0x10, nullptr);
                         kSoundHandle.SetObjectToFollow(pkFoundObject);
                         kSoundHandle.Play();

@@ -7,6 +7,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "TESFile.h"
 
 // @f4 0x1401791d0
 namespace f4m_1401791d0 {
@@ -394,7 +395,6 @@ void BGSConstructFormsInAllFilesMap::ConstructForms(bool abStillLoading)
 namespace f4m_140179780 {
 // src: PC_PDB_2019 0x140179780
 
-class TESFile;
 
 // Form lookup and the file that owns a form.  src: PC_PDB_2019 (callees)
 class TESForm {
@@ -403,11 +403,6 @@ public:
     TESFile* GetFile(int32_t aiFileIndex);
 };
 
-// A loaded plugin file.  src: PC_PDB_2019 (callees)
-class TESFile {
-public:
-    static TESFile* GetFileForTempID(uint32_t aiFormID);
-};
 
 // One dynamic array of TESFile pointers as TESDataHandler stores it: the
 // allocator's block first, the element count after it.

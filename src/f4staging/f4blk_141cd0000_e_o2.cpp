@@ -8,6 +8,9 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x141cde010
 namespace f4m_141cde010 {
@@ -334,12 +337,6 @@ class bhkRigidBody; class bhkLimitedHingeConstraint; class bhkNPCollisionObject;
 class NiStream; class NiObjectGroup; class NiControllerManager; class NiTimeController; class NiExtraDataContainer;
 class PerformOpFunc; class NiAlphaProperty; class NiCullingProcess; class NiCollisionObject; class NiCamera;
 class NiUpdateData;
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 struct NiPoint4 { float x, y, z, w; };
 struct NiMatrix3 { NiPoint4 m_pEntry[3]; };
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
@@ -376,13 +373,6 @@ public:
     unsigned long long uiUserData;
     float fFadeAmount;
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
-template<class T> class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-    NiAVObject* GetAt(unsigned int index) const { return index >= m_usSize ? 0 : m_pBase[index].m_pObject; }
 };
 class NiNode : public NiAVObject {
 public:
@@ -547,11 +537,6 @@ public:
     NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
 };
 
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-};
 
 extern "C" NiAVObject* FUN_141cdef00(const NiPoint3& arMin, const NiPoint3& arMax, float afBottom, float afTop,
                                      float afLeft, float afRight, const NiColorA* apColor, const NiColorA* apColor2);

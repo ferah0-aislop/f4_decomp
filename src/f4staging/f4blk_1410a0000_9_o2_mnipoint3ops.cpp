@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410a9df0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -37,14 +38,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-// src: PC_PDB_2019 (BSPointerHandle: a typed handle)
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Untyped(arOther) {}
-};
 
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

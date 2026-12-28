@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140b211b0
 namespace f4m_140b211b0 {
@@ -236,14 +237,6 @@ public:
 
 class BGSKeyword;
 
-// An item in an inventory.  src: PC_PDB_2019 (class name)
-class BGSInventoryItem {
-public:
-    // One stack of the item.  src: PC_PDB_2019 (class name)
-    class Stack;
-    // src: PC_PDB_2019 (bound name)
-    const Stack* GetStackAt(unsigned int index) const;
-};
 
 // The interface helpers.  src: PC_PDB_2019 (namespace name)
 namespace UIUtils {
@@ -636,20 +629,7 @@ public:
 };
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> RecipeComponentArray;
 
-// An item in an inventory.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSInventoryItem {
-public:
-    TESBoundObject* object;
-    void* stacks;
-};
 
-// The items of a reference.  src: PC_PDB_2019 (class name and layout)
-class BGSInventoryList {
-public:
-    uint8_t pad00[0x58];
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;   // +58
-    uint8_t pad70[0x10];
-};
 
 namespace Scaleform {
 namespace GFx {

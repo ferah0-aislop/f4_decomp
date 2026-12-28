@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "ActorValueInfo.h"
 struct FixedString {
   const char *entry;
   void FUN_141b41d40(const char *) throw();
@@ -18,9 +19,6 @@ struct BSString {
 extern void FUN_1400431d0(char *, unsigned, const char *, ...);
 extern const char *DAT_143731330;
 extern const char *DAT_1437312d0;
-struct ActorValueInfo {
-  const char *FUN_14069f7f0() const;
-};
 struct ActorValueOwner {
   virtual ~ActorValueOwner();
   virtual float GetActorValue(const ActorValueInfo &) const;
@@ -85,7 +83,7 @@ void BGSPerk::FUN_140571290(BSString &out) const {
     ActorValueInfo *value = condition->value;
     if (!value)
       continue;
-    const char *name = value->FUN_14069f7f0();
+    const char *name = value->QAbbreviation();
     if (!name)
       continue;
     bool met = (condition->function == GetBaseAV &&

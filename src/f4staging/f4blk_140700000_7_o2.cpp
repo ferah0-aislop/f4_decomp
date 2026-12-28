@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x1407072d0
 namespace f4m_1407072d0 {
@@ -864,17 +865,9 @@ void Deck_140707cc0::FUN_140707cc0() {
 
 // @f4 0x140707d50
 namespace f4m_140707d50 {
-struct BGSSaveFormBuffer;
 struct BGSProcedureTreeRandomExecState;
 struct Object3;
 
-struct BGSSaveFormBuffer
-{
-    uint8_t pad0[0x8];
-    void* m8; // +0x8
-    unsigned int m10; // +0x10
-    int m14; // +0x14
-};
 
 struct BGSProcedureTreeRandomExecState
 {
@@ -898,18 +891,18 @@ void* FUN_140d0a110(void*, int);
 void FUN_140707d50(BGSProcedureTreeRandomExecState* apThis, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     FUN_1407066a0(apThis, apSaveGameBuffer);
-    int value5 = apSaveGameBuffer->m14 + 4;
+    int value5 = apSaveGameBuffer->iBufferPosition + 4;
     int value6 = apThis->iPermutationArrayIndex;
-    if (((unsigned int)(apSaveGameBuffer->m14 + 4)) > apSaveGameBuffer->m10)
+    if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 4)) > apSaveGameBuffer->iBufferSize)
     {
-        int value2 = apSaveGameBuffer->m14 + 4;
+        int value2 = apSaveGameBuffer->iBufferPosition + 4;
         int value3 = apThis->iPermutationArrayIndex;
-        FUN_140d0a110(apSaveGameBuffer, apSaveGameBuffer->m14 + 4);
+        FUN_140d0a110(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition + 4);
         value5 = value2;
         value6 = value3;
     }
-    (*(int*)((uint8_t*)apSaveGameBuffer->m8 + ((unsigned int)apSaveGameBuffer->m14))) = value6;
-    apSaveGameBuffer->m14 = value5;
+    (*(int*)((uint8_t*)apSaveGameBuffer->m_buffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value6;
+    apSaveGameBuffer->iBufferPosition = value5;
     int value9;
     if (&apThis->m18 != 0)
     {
@@ -932,18 +925,18 @@ void FUN_140707d50(BGSProcedureTreeRandomExecState* apThis, BGSSaveFormBuffer* a
         do
         {
             Object3* sub = (Object3*)&apThis->m18;
-            value17 = apSaveGameBuffer->m14 + 4;
+            value17 = apSaveGameBuffer->iBufferPosition + 4;
             value18 = (*(int*)((uint8_t*)sub->m0 + cur2));
-            if (((unsigned int)(apSaveGameBuffer->m14 + 4)) > apSaveGameBuffer->m10)
+            if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 4)) > apSaveGameBuffer->iBufferSize)
             {
-                int value14 = apSaveGameBuffer->m14 + 4;
+                int value14 = apSaveGameBuffer->iBufferPosition + 4;
                 int value15 = (*(int*)((uint8_t*)sub->m0 + cur2));
-                FUN_140d0a110(apSaveGameBuffer, apSaveGameBuffer->m14 + 4);
+                FUN_140d0a110(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition + 4);
                 value17 = value14;
                 value18 = value15;
             }
-            (*(int*)((uint8_t*)apSaveGameBuffer->m8 + ((unsigned int)apSaveGameBuffer->m14))) = value18;
-            apSaveGameBuffer->m14 = value17;
+            (*(int*)((uint8_t*)apSaveGameBuffer->m_buffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value18;
+            apSaveGameBuffer->iBufferPosition = value17;
             cur = cur - 1;
             cur2 = cur2 + 4;
         } while ((cur) != 0);

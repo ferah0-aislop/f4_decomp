@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "TESFullName.h"
+#include "TESTexture.h"
 
 // @f4 0x14068b6e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -20,10 +21,6 @@ public:
     char resources[32];
 };
 class TESModelTri : public TESModel {};
-class TESTexture : public BaseFormComponent {
-public:
-    BSFixedString TextureName;
-};
 class BSLightingShaderProperty;
 class BSShaderData {
 public:

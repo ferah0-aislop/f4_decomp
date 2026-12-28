@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "TESFile.h"
 
 // @f4 0x1406c0040
 namespace f4m_1406c0040 {
@@ -533,14 +534,6 @@ enum CHUNK_ID
     CHUNK_FNAM = 0x4D414E46,
 };
 
-// src: PC_PDB_2019
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apData, uint32_t auiSize);
-    bool NextChunk();
-};
 
 // src: PC_PDB_2019
 class BGSPackageFlagOverrides

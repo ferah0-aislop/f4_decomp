@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1400e1500
 namespace f4m_1400e1500 {
@@ -299,7 +300,6 @@ public:
 };
 
 
-class NiAVObject : public NiRefObject {};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 

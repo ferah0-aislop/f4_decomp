@@ -28,6 +28,11 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
+#include "BSPointerHandleManager.h"
+#include "NiObjectNET.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -41,39 +46,9 @@ inline void operator delete(void* apPtr)
 
 
 
-// src: PDB 1.10.155 (class template, base, the constructors and assignments; a private stand-in because the shared header declares no constructors)
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const Handle& ahThat) : Handle(ahThat) {}
-    BSPointerHandle(const BSPointerHandle& ahThat) : Handle(ahThat) {}
-    BSPointerHandle(unsigned int aiVal) : Handle()
-    {
-        this->iBits = aiVal;
-    }
-
-    const BSPointerHandle& operator=(const Handle& ahThat)
-    {
-        this->iBits = ahThat.iBits;
-        return *this;
-    }
-    const BSPointerHandle& operator=(const BSPointerHandle& ahThat)
-    {
-        this->iBits = ahThat.iBits;
-        return *this;
-    }
-    const BSPointerHandle& operator=(unsigned int aiBits)
-    {
-        this->iBits = aiBits;
-        return *this;
-    }
-};
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
-class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
 class BSReadWriteLock;
 class BaseFormComponent;
@@ -267,21 +242,7 @@ extern const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > DAT_
 
 // src: PDB 1.10.155 (class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the bodies as the game's own copies
 // of the 21 / 5 instance have them
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;          // 00
-        NiPointer<BSHandleRefObject> spPointer;  // 08
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: one
 // instance of a class-template static the shared map does not name, read through its placeholder
@@ -613,8 +574,6 @@ namespace BGSBodyPartDefs
 }
 
 
-class BGSSaveGameBuffer;
-class BGSSaveFormBuffer;
 class BGSImpactDataSet;
 class BGSMaterialType;
 class TESAmmo;
@@ -657,74 +616,7 @@ public:
     char* pBuffer;
 };
 
-// src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overloads used here
-// and SaveSimpleData, SaveFormID and SaveVariableSizedValue, with their parameters); SaveData writes a value of its own
-// size directly and hands any other size to SaveDataEndian, and SaveSimpleData grows the buffer when needed, as the
-// game's own copies of them do
-class BGSSaveGameBuffer
-{
-public:
-    virtual ~BGSSaveGameBuffer();
 
-    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize,
-                        unsigned int aiUnusuedMetaDataArg);
-
-    void SaveData(const float* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
-    {
-        if (auiSize == sizeof(float))
-            SaveSimpleData(*apData);
-        else
-            SaveDataEndian(apData, auiSize, sizeof(float), aiUnusuedMetaDataArg);
-    }
-    void SaveData(const int* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
-    {
-        if (auiSize == sizeof(int))
-            SaveSimpleData(*apData);
-        else
-            SaveDataEndian(apData, auiSize, sizeof(int), aiUnusuedMetaDataArg);
-    }
-    void SaveData(const unsigned __int64* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
-    {
-        if (auiSize == sizeof(unsigned __int64))
-            SaveSimpleData(*apData);
-        else
-            SaveDataEndian(apData, auiSize, sizeof(unsigned __int64), aiUnusuedMetaDataArg);
-    }
-    void SaveData(const NiPoint3* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
-    {
-        if (auiSize == sizeof(NiPoint3))
-            SaveSimpleData(*apData);
-        else
-            SaveDataEndian(apData, auiSize, sizeof(float), aiUnusuedMetaDataArg);
-    }
-    void SaveData(const NiMatrix3* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg);
-
-    template <class T>
-    void SaveSimpleData(T aData)
-    {
-        unsigned int newPosition = iBufferPosition + sizeof(T);
-        if (newPosition > iBufferSize)
-            ExpandBuffer(newPosition);
-        *reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = aData;
-        iBufferPosition = newPosition;
-    }
-
-    void SaveFormID(const TESForm* apForm, unsigned int aiUnusuedMetaDataArg);
-    void SaveVariableSizedValue(unsigned int aiVariableValue);
-
-protected:
-    void ExpandBuffer(unsigned int);
-
-    BGSSaveLoadBuffer Buffer;
-    unsigned int iBufferSize;
-    unsigned int iBufferPosition;
-};
-
-// src: PDB 1.10.155 (class, the base, the size, 0x30)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-    uint8_t unknown018[0x18];
-};
 
 // src: PDB 1.10.155 (class, the member at its offset, the size, 0x8)
 struct bhkCollisionQueryResultHandle
@@ -825,14 +717,6 @@ class hknpBSWorld;
 class NiExtraDataContainer;
 class NiTimeController;
 
-// src: PDB 1.10.155 (class, base, members at their offsets, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 // src: PDB 1.10.155 (class, base, m_pkParent and m_kWorld at their offsets, the size, 0x120)
 class NiAVObject : public NiObjectNET

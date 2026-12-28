@@ -16,10 +16,11 @@
 #include <type_traits>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x142811510
 namespace f4m_142811510 {
-class NiNode;
 class NiTimeController;
 class NiExtraData;
 class NiCollisionObject;
@@ -42,16 +43,6 @@ class NiBound {
     float m_fRadius;
 };
 
-class NiAVObject : public NiObjectNET {
-    NiNode* m_pkParent;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiTransform m_kPreviousWorld;
-    NiBound m_kWorldBound;
-    unsigned int m_uFlags;
-    void* m_pUserData;
-};
 
 template <class T>
 class NiTObjectArray {
@@ -67,9 +58,6 @@ private:
     unsigned int m_uiGrowBy;
 };
 
-class NiNode : public NiAVObject {
-    NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
-};
 
 static_assert(sizeof(NiAVObject) == 0x120, "NiAVObject layout");
 static_assert(sizeof(NiNode) == 0x140, "NiNode layout");

@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1401af000
 namespace f4m_1401af000 {
@@ -39,11 +40,6 @@ struct InventoryReadLock {
     }
 };
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* object;
-    InventoryStack* stack;
-};
 
 void FUN_1401a6990(void*, void*);
 
@@ -472,12 +468,6 @@ enum ForEachResult {
 };
 }
 
-// One entry of an inventory list: the stored object and the data that follows it.
-// src: PDB 1.10.155
-struct BGSInventoryItem {
-    void* pObject;    // +0x00
-    char pad08[8];    // +0x08
-};
 
 // What the name lookup lambda captures: where the found name is written, the
 // stack id to look the item up under, and the object the item has to hold.
@@ -1326,11 +1316,6 @@ enum ForEachResult {
 };
 }
 
-// class key unknown (no RTTI)
-class BGSInventoryItem {
-public:
-    uint8_t bytes[0x10];
-};
 
 namespace BGSInventoryList {
 // src: RTTI (class key)

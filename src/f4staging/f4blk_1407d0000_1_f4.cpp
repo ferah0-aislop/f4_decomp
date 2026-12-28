@@ -9,6 +9,9 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x1407d1080
 namespace f4m_1407d1080 {
@@ -24,15 +27,7 @@ struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 
 
-class NiObject : public NiRefObject {};
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pkExtraData;
-};
 
 template <class T, class Owner>
 struct NiTFlags
@@ -56,13 +51,6 @@ public:
 };
 
 
-template <class T>
-struct NiTObjectArray
-{
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize, m_usSize, m_usESize;
-};
 
 class NiNode : public NiAVObject
 {

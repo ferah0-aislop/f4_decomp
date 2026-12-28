@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1403fac60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -114,13 +115,6 @@ public:
 class ExtraDataList;
 
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 // src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
 class BGSInventoryList

@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 class ScrapHeap {
 public:
@@ -86,18 +87,6 @@ public:
     virtual BSGeometry* IsGeometry();   // slot 8 (+0x40)
 };
 
-// src: PC_PDB_2019 NiTObjectArray
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 // src: PC_PDB_2019 NiNode (m_kChildren at 0x120)
 class NiNode : public NiAVObject

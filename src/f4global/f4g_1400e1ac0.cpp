@@ -14,6 +14,7 @@
 #include "TESFullName.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
@@ -196,12 +197,6 @@ class BGSOpenCloseForm : public BaseFormComponent
 {
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywordsA;
-    unsigned int uiNumKeywords;
-};
 
 class TESFurniture : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm
 {

@@ -24,7 +24,6 @@
 #include <math.h>
 #include <float.h>
 
-class NiNode;
 class Actor;
 class PlayerCharacter;
 class Projectile;
@@ -211,8 +210,6 @@ public:
     unsigned int eMode;
 };
 
-class NiNode : public NiAVObject {
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include <stdlib.h>
+#include "NiObject.h"
 
 // @f4 0x141bcc080
 namespace f4m_141bcc080 {
@@ -667,19 +668,6 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-class NiObject : public NiRefObject
-{
-public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-};
 
 class NiSkinData : public NiObject
 {

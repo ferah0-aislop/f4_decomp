@@ -9,6 +9,7 @@
 #include <new>
 #include <string.h>
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140b1c160
 namespace f4m_140b1c160 {
@@ -1128,18 +1129,6 @@ public:
 };
 // An object of the scene graph.  src: PC_PDB_2019 (class name)
 class NiAVObject : public NiObjectNET {
-};
-// An array of Gamebryo objects.  src: PC_PDB_2019 (class name); layout src: modding community (Gamebryo NiTArray)
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int i) const { return m_pBase[i]; }
-
-    T* m_pBase;                // +08
-    uint16_t m_usMaxSize;      // +10
-    uint16_t m_usSize;         // +12
 };
 // A smart pointer to an object with a reference count.  src: PC_PDB_2019 (class name)
 

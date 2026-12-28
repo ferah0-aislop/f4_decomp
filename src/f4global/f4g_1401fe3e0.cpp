@@ -3,6 +3,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -25,23 +27,7 @@ namespace BSStringPool
 
 class NiExtraData;
 
-// src: PDB 1.10.155 (class): its virtual list is partial here, the vtable is not compared
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
 
-    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
-
-    uint8_t unknown008[0x20];
-};
-
-// src: PDB 1.10.155 (base; the size, 0x120)
-class NiAVObject : public NiObjectNET
-{
-public:
-    uint8_t unknown028[0xF8];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x18)
 class NiExtraData

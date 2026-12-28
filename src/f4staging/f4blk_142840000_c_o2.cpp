@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x14284c180
 namespace f4m_14284c180 {
@@ -178,9 +179,6 @@ void Array::FUN_14284c3d0(uint32_t count)
 // @f4 0x14284c410
 namespace f4m_14284c410 {
 
-class NiNode : public NiRefObject
-{
-};
 
 template <class T> class NiPointer
 {

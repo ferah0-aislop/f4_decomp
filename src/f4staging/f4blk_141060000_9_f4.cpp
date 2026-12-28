@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141060000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410690f0
 namespace f4m_1410690f0 {
@@ -206,12 +208,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-class BGSObjectInstance {
-public:
-    BGSObjectInstance(TESForm* object, TBO_InstanceData* instanceData);
-    TESForm* object;
-    TBO_InstanceData* instanceData;
-};
 
 class CombatInventoryItem : public NiRefObject {
 public:

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1403eb950
 namespace f4m_1403eb950 {
@@ -31,9 +32,6 @@ class PlayerCharacter { public: void RemoveAllActionsForObject(TESObjectREFR*); 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 struct REF_ACTIVATE_DATA { Handle hRef; float fDelay; };

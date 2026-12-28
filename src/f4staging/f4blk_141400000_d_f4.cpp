@@ -13,6 +13,9 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x14140d0d0
 namespace f4m_14140d0d0 {
@@ -667,11 +670,6 @@ bool FUN_14140dbb0(RefObject_14140dbb0 *object, int32_t value, void *firstSource
 // @f4 0x14140dee0
 namespace f4m_14140dee0 {
 
-class ActorValueInfo {
-public:
-    uint8_t pad00[0x16c];
-    uint32_t uFlags;
-};
 
 class ActorValueOwner {
 public:
@@ -1083,9 +1081,7 @@ public:
 };
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
+
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
 template <class Handle>
@@ -1098,9 +1094,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1403e1000
 namespace f4m_1403e1000 {
@@ -1059,7 +1060,6 @@ public:
     BSUntypedPointerHandle() {}
     BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
 };
-template<class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 typedef BSSimpleList<RefHandle> RefList;
 struct RefNode : RefList {

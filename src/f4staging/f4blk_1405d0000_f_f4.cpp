@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1405df6f0
 namespace f4m_1405df6f0 {
@@ -39,11 +40,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T0, class T1>
-class BSPointerHandle : public T1
-{
-public:
-};
 
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

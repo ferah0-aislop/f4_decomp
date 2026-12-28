@@ -9,6 +9,8 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiAVObject.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x1402b80d0
 namespace f4m_1402b80d0 {
@@ -64,11 +66,6 @@ bool ScatterTable_Remove_1402b80d0(ScatterTable1402b80d0* table, ScatterTableEnt
 
 // @f4 0x1402b8200
 namespace f4m_1402b8200 {
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    volatile long refCount;
-};
 
 template<class T> class NiPointer {
     T* ptr;
@@ -76,7 +73,7 @@ public:
     NiPointer(const NiPointer& other) : ptr(other.ptr) {
         T* object = other.ptr;
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&object->m_uiRefCount));
         ptr = object;
     }
 };
@@ -1043,21 +1040,7 @@ public:
 
 
 // src: PC_PDB_2019 (NiTObjectArray<NiPointer<NiAVObject> > at NiNode +0x120)
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
 
-    unsigned short GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int auiIndex) const { return m_pBase[auiIndex]; }
-
-    T* m_pBase;                // 0x08
-    unsigned short m_usMaxSize;   // 0x10
-    unsigned short m_usSize;      // 0x12
-    unsigned short m_usESize;     // 0x14
-    unsigned short m_usGrowBy;    // 0x16
-};
 
 namespace BSContainer
 {
@@ -1207,19 +1190,6 @@ public:
     NiPointer<NiCollisionObject> collisionObject;  // src: modding community (CommonLibF4, +0x100)
 };
 
-// An array of scene-graph pointers.  src: modding community (Buffout 4 PDB, name); layout src: modding community
-// (CommonLibF4 NiTArray)
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-
-    T* data;
-    uint16_t capacity;
-    uint16_t freeIndex;
-    uint16_t size;
-    uint16_t growBy;
-};
 
 // A scene-graph node with children.  src: RTTI; layout src: reasoned (children at +0x120)
 class NiNode : public NiAVObject {
@@ -1257,8 +1227,8 @@ template <>
 BSContainer::ForEachResult NiNode::FUN_1402b8eb0<RemovePhysicsBa8e1b11>(RemovePhysicsBa8e1b11& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.freeIndex; ++i) {
-        NiAVObject* child = children.data[i].get();
+    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.m_usSize; ++i) {
+        NiAVObject* child = children.m_pBase[i].get();
         if (child) {
             result = functor(child);
         }
@@ -1402,19 +1372,6 @@ public:
 };
 
 
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-
-    uint16_t GetSize() const { return m_usSize; }
-    const T& GetAt(uint32_t i) const { return m_pBase[i]; }
-};
 
 class NiNode;
 

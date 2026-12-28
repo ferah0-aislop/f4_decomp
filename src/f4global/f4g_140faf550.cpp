@@ -6,6 +6,7 @@
 #include "BSPointerHandle.h"
 #include <math.h>
 #include "TESObjectCELL.h"
+#include "NiObjectNET.h"
 
 class NiAVObject;
 class Explosion;
@@ -22,13 +23,6 @@ struct NiMatrix3 { float m_entry[3][4]; };   // three rows of four floats
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 struct NiBound { NiPoint3 m_kCenter; int m_iRadiusAsInt; };
 
-class NiObjectNET : public NiRefObject
-{
-public:
-    const char* m_kName;
-    void* m_spControllers;
-    void* m_pExtraData;
-};
 
 class NiAVObject : public NiObjectNET
 {

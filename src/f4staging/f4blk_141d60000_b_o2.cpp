@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x141d6b070
 namespace f4m_141d6b070 {
@@ -1987,7 +1988,6 @@ public:
   bool AddExtraData(NiExtraData *pkExtra) throw();
 };
 
-class NiNode : public NiObjectNET {};
 
 extern BSFixedString DAT_146542bd8;
 

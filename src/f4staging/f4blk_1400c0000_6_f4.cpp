@@ -7,6 +7,8 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "NiAVObject.h"
 
 // @f4 0x1400c60c0
 namespace f4m_1400c60c0 {
@@ -63,10 +65,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -248,10 +246,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-};
 
 // src: PDB 1.10.155 (Entry with its members, IsValid, IsInUse, QAge)
 template <class Handle>
@@ -467,57 +461,6 @@ extern const BSFixedString DAT_1458d0708;  // the node name breakable objects ne
 
 void* AllocateDefaultAlignedBytes(size_t stSize);
 
-// src: PC_PDB_2019 (class and member names).  Reasoned virtual slot.
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void Virtual001();
-    virtual void Virtual002();
-    virtual void Virtual003();
-    virtual void Virtual004();
-    virtual void Virtual005();
-    virtual void Virtual006();
-    virtual void Virtual007();
-    virtual void Virtual008();
-    virtual void Virtual009();
-    virtual void Virtual010();
-    virtual void Virtual011();
-    virtual void Virtual012();
-    virtual void Virtual013();
-    virtual void Virtual014();
-    virtual void Virtual015();
-    virtual void Virtual016();
-    virtual void Virtual017();
-    virtual void Virtual018();
-    virtual void Virtual019();
-    virtual void Virtual020();
-    virtual void Virtual021();
-    virtual void Virtual022();
-    virtual void Virtual023();
-    virtual void Virtual024();
-    virtual void Virtual025();
-    virtual void Virtual026();
-    virtual void Virtual027();
-    virtual void Virtual028();
-    virtual void Virtual029();
-    virtual void Virtual030();
-    virtual void Virtual031();
-    virtual void Virtual032();
-    virtual void Virtual033();
-    virtual void Virtual034();
-    virtual void Virtual035();
-    virtual void Virtual036();
-    virtual void Virtual037();
-    virtual void Virtual038();
-    virtual void Virtual039();
-    virtual void Virtual040();
-    virtual void Virtual041();
-    virtual void Virtual042();
-    virtual void Virtual043();
-    virtual void Virtual044();
-    virtual void Virtual045();
-    virtual NiAVObject* GetObjectByName(const BSFixedString& arName);
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class BSExtraData {

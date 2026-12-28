@@ -9,6 +9,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiObject.h"
 
 // A filler virtual named by its slot number: the slots the function does not use, so the called slots sit at the game's positions.
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -65,12 +66,6 @@ public:
 
 class NiCloningProcess;
 
-// src: PDB 1.10.155 (the base object and its Clone)
-class NiObject : public NiRefObject
-{
-public:
-    NiObject* Clone(NiCloningProcess& arProcess);
-};
 
 // src: PDB 1.10.155 (the extra data base: the name member)
 class NiExtraData : public NiRefObject

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BSSimpleList.h"
+#include "TESFile.h"
 
 // @f4 0x140b56b80
 #pragma push_macro("SF_INLINE")
@@ -621,11 +622,6 @@ public:
 }
 }
 
-class TESFile
-{
-public:
-    bool GetChecked() const;
-};
 
 class TESDataHandler
 {

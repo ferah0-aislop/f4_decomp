@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "HandleManager.h"
 
 // @f4 0x140c69390
 namespace f4m_140c69390 {
@@ -11,7 +12,6 @@ namespace f4m_140c69390 {
 extern "C" long _InterlockedIncrement(long volatile*);
 extern "C" long _InterlockedDecrement(long volatile*);
 
-class HandleManager {};
 class ProjectileLaunchData {};
 
 class NiRefObject_140c69390 {

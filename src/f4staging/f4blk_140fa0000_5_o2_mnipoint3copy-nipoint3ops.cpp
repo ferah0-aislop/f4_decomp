@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140fa5c00
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -53,13 +54,6 @@ public:
     };                    // 0xc
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;      // 0x10
-    void* m_spControllers;      // 0x18
-    void* m_spExtra;            // 0x20
-};
 
 // src: PC_PDB_2019 (NiAVObject; only the members used here are named)
 class NiAVObject : public NiObjectNET

@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
 
 // @f4 0x140e2c3e0
 namespace f4m_140e2c3e0 {
@@ -143,7 +144,6 @@ void AIProcess::SetEquippedItem(Actor* apActor, const BGSObjectInstance& arItem,
 
 // @f4 0x140e2ca00
 namespace f4m_140e2ca00 {
-class NiAVObject { public: char pad[0xa0]; NiPoint3 worldTranslate; };
 class BSISoundDescriptor { public: struct ExtraResolutionData; virtual ~BSISoundDescriptor(); };
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class TESAmmo;
@@ -357,7 +357,7 @@ void AIProcess::NotifyItemEquipped(Actor* apActor, const EquippedItem& arEquippe
 {
     if (arEquippedItem.Item.pObject->cFormType == 0x2b) {
         SetCurrentAmmo(arEquippedItem.EquipIndex, static_cast<TESObjectWEAP*>(arEquippedItem.Item.pObject)->GetAmmo(arEquippedItem.Item.pInstanceData));
-        float fDistance = apActor->Get3D() ? GetListenerDistance(apActor->Get3D()->worldTranslate) : 0.0f;
+        float fDistance = apActor->Get3D() ? GetListenerDistance(apActor->Get3D()->m_kWorld.m_Translate) : 0.0f;
         if (static_cast<TESObjectWEAP*>(arEquippedItem.Item.pObject)->GetAttackSound(arEquippedItem.Item.pInstanceData)) {
             FUN_141ac9a70().PrecacheDescriptor(*static_cast<TESObjectWEAP*>(arEquippedItem.Item.pObject)->GetAttackSound(arEquippedItem.Item.pInstanceData), fDistance, 0x11, 0);
         }

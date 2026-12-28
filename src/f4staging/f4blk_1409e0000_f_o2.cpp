@@ -16,6 +16,7 @@
 #include "NiPointer.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "TESDescription.h"
 
 // @f4 0x1409ef090
 namespace f4m_1409ef090 {
@@ -1488,11 +1489,6 @@ public:
 };
 
 class BGSLocalizedStringDL { unsigned uiID; };
-class TESDescription : public BaseFormComponent {
-    unsigned uiFileOffset;
-    unsigned uiChunkOffset;
-    BGSLocalizedStringDL DescriptionText;
-};
 namespace BSResource { class ID; }
 class TESModel : public BaseFormComponent {
     BSFixedString cModel;

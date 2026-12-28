@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140624070
 namespace f4m_140624070 {
@@ -790,16 +791,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
-class BGSSaveGameBuffer {
-public:
-    // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void FUN_140d09a20(uint32_t formID, uint32_t flags);
-    // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void FUN_140d09aa0(TESForm* form, uint32_t flags);
-    // BGSSaveGameBuffer::SaveDataEndian  // src: modding community (Buffout 4 PDB)
-    void FUN_140d09eb0(void* data, uint32_t size, uint32_t elementSize, uint32_t flags);
-};
 
 // A dialogue line.  src: RTTI
 class TESTopicInfo : public TESForm {
@@ -834,8 +825,8 @@ public:
 struct SaveChallenges {
     BSContainer::ForEachResult operator()(TESTopicInfo*& info, CHARISMA_CHALLENGE_SUCCESS& success)
     {
-        buffer->FUN_140d09aa0(info, 0);
-        buffer->FUN_140d09eb0(&success, 4, 4, 0);
+        buffer->SaveFormID(info, 0);
+        buffer->SaveDataEndian(&success, 4, 4, 0);
         return BSContainer::kContinue;
     }
 

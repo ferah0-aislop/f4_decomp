@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x1403f62f0
 namespace f4m_1403f62f0 {
@@ -532,22 +533,6 @@ class NiRTTI;
 // src: PDB 1.10.155
 
 
-// src: PDB 1.10.155 (NiTObjectArray over NiTArray: member names and accessors)
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int index) const { return m_pBase[index]; }
-
-    T*       m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-};
 
 // src: RTTI; slots from PDB 1.10.155
 class NiObject : public NiRefObject

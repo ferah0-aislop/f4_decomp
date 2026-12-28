@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESObjectCELL.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140e9f180
 namespace f4m_140e9f180 {
@@ -139,17 +140,6 @@ public:
     unsigned char updateData[0x10];
 };
 
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-
-    T* data;
-    uint16_t capacity;
-    uint16_t freeIndex;
-    uint16_t size;
-    uint16_t growBy;
-};
 
 namespace BSContainer {
 enum class ForEachResult {
@@ -163,8 +153,8 @@ public:
     template <class Func>
     BSContainer::ForEachResult ForEachChild(const Func& visit) const {
         auto result = BSContainer::ForEachResult::kContinue;
-        for (uint32_t index = 0; result == BSContainer::ForEachResult::kContinue && index < children.freeIndex; ++index) {
-            NiAVObject* child = children.data[index].get();
+        for (uint32_t index = 0; result == BSContainer::ForEachResult::kContinue && index < children.m_usSize; ++index) {
+            NiAVObject* child = children.m_pBase[index].get();
             if (child) {
                 result = visit(child);
             }

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f4a130
 namespace f4m_140f4a130 {
@@ -257,10 +258,6 @@ public:
     unsigned iBits;
 };
 
-template<class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;

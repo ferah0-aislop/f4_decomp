@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1401c0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -7,6 +8,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "NiObjectNET.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1401c0640
 namespace f4m_1401c0640 {
@@ -157,13 +160,6 @@ public:
     void SetMotionType(hknpMotionPropertiesId::Preset aePreset) const;
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -232,12 +228,6 @@ public:
 };
 
 class TBO_InstanceData;
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 class BGSObjectInstanceExtra;
 struct BIPOBJECT
 {

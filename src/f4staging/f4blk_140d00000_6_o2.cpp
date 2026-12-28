@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x140d06080
 namespace f4m_140d06080 {
@@ -699,15 +700,6 @@ void FUN_140d06af0(char* arg0, char* arg1, uint32_t arg2, uint32_t arg3)
 
 // @f4 0x140d06b20
 namespace f4m_140d06b20 {
-class BGSSaveLoadScrapBuffer
-{
-public:
-    void AllocateBuffer(unsigned int auiSize);
-
-    void* data;
-    void* heap;
-    unsigned int capacity;
-};
 
 void FUN_141b14580(void* heap, void* pData);
 
@@ -726,14 +718,14 @@ public:
 void BGSLoadGameBuffer::SetBufferSize(unsigned int auiSize)
 {
     BGSSaveLoadScrapBuffer* buffer = &Buffer;
-    if (buffer->capacity < auiSize)
+    if (buffer->uiSize < auiSize)
     {
-        if (buffer->data)
+        if (buffer->pBuffer)
         {
-            FUN_141b14580(buffer->heap, buffer->data);
-            buffer->data = 0;
-            buffer->heap = 0;
-            buffer->capacity = 0;
+            FUN_141b14580(buffer->pScrapHeap, buffer->pBuffer);
+            buffer->pBuffer = 0;
+            buffer->pScrapHeap = 0;
+            buffer->uiSize = 0;
         }
 
         buffer->AllocateBuffer(auiSize);
@@ -973,13 +965,6 @@ float FUN_141c94520(unsigned short half); // ConvertHalfToFloat
 
 class ScrapHeap;
 
-class BGSSaveLoadScrapBuffer
-{
-public:
-    unsigned char* pBuffer;
-    ScrapHeap* pScrapHeap;
-    unsigned int uiAllocationSize;
-};
 
 class BGSLoadGameBuffer
 {

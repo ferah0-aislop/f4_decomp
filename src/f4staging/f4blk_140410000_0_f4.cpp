@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140410740
 namespace f4m_140410740 {
@@ -51,18 +52,6 @@ public:
     char pad11c[0x4];
 };
 
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;                // 0x08
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;   // 0x12
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {

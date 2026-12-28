@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESFile.h"
 
 enum LandChunk {
   CHUNK_ATXT = 0x54585441,
@@ -30,11 +31,6 @@ struct MemoryContext {
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-class TESFile {
-public:
-  char fileState[0x2b8];
-  unsigned uiChunkSize;
-};
 extern ENUM_FORM_ID FUN_1401312a0(TESFile *self);
 extern bool FUN_1401320c0(const TESFile *self);
 extern CHUNK_ID FUN_1401316e0(TESFile *self);
@@ -317,7 +313,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
     case CHUNK_VTXT:
       if (bcreate) {
         if (iquad >= 0 && ilayer >= 0) {
-          unsigned uisize = pFile->uiChunkSize;
+          unsigned uisize = pFile->m_actualChunkSize;
           if (!(uisize & 7)) {
             MemoryManager::AutoScrapBuffer buffer(uisize, 8);
             VTXT_DATA *ptex = reinterpret_cast<VTXT_DATA *>(buffer.pPtr);

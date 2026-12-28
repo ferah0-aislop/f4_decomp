@@ -6,6 +6,8 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "Actor.h"
+#include "NiAVObject.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140d3d590
 namespace f4m_140d3d590 {
@@ -14,7 +16,6 @@ class NiCamera;
 class BSTriShape;
 class BSShaderAccumulator;
 class BSGeometryListCullingProcess;
-class TESWorldSpace;
 class PositionPlayerEvent;
 
 template <class T>
@@ -61,14 +62,6 @@ static inline NiPointer<Actor> GetActorFromHandle(ActorHandle& arHandle)
     return NiPointer<Actor>(pActor, 0);
 }
 
-// src: PC_PDB_2019 (NiAVObject)
-class NiAVObject
-{
-public:
-    void* pVtable;
-    unsigned char pad_008[0x100];
-    unsigned long long uiFlags;   // 0x108
-};
 
 // The animation graph holder's variable lookups, read through its vtable.  src: PC_PDB_2019 (IAnimationGraphManagerHolder)
 class GraphVariableReader
@@ -184,7 +177,7 @@ struct AnyActorVisibleFunctor
         ActorHandle handle = arHandle;
         NiPointer<Actor> spActor = GetActorFromHandle(handle);
         rbVisible = spActor && static_cast<PlayerCharacter*>(spActor.pObject)->Get3D() &&
-                    !static_cast<bool>((static_cast<PlayerCharacter*>(spActor.pObject)->Get3D()->uiFlags >> 39) & 1);
+                    !static_cast<bool>((static_cast<PlayerCharacter*>(spActor.pObject)->Get3D()->m_uFlags >> 39) & 1);
         return rbVisible ? BSContainer::FER_STOP : BSContainer::FER_CONTINUE;
     }
 
@@ -232,14 +225,6 @@ public:
     unsigned short sCellFlags;   // 0x40
 };
 
-class TESWorldSpace
-{
-public:
-    bool GetNoSky() const;
-
-    unsigned char pad_000[0x88];
-    unsigned char cFlags;   // 0x88
-};
 
 // src: PC_PDB_2019 (TES)
 class TES
@@ -537,7 +522,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
     bool bfirstPersonInWorld = false;
     DAT_145aa4388->GetGraphVariableBool(0x11, bfirstPersonInWorld);
 
-    bool bUpdateCameraFOV = !(DAT_145aa4388->Get3D(true)->uiFlags & 1) &&
+    bool bUpdateCameraFOV = !(DAT_145aa4388->Get3D(true)->m_uFlags & 1) &&
                             !UI::QInstance()->GetMenuOpen(InterfaceStrings::QMainMenu()) &&
                             !DAT_1458ceb28->QCameraEquals(3);
 
@@ -562,7 +547,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
 
     bool anyActorsVisible;
     NiAVObject* pPlayer3D = DAT_145aa4388->Get3D(false);
-    if (pPlayer3D && !static_cast<bool>(pPlayer3D->uiFlags & 1) && !static_cast<bool>((pPlayer3D->uiFlags >> 39) & 1)) {
+    if (pPlayer3D && !static_cast<bool>(pPlayer3D->m_uFlags & 1) && !static_cast<bool>((pPlayer3D->m_uFlags >> 39) & 1)) {
         anyActorsVisible = true;
     } else {
         anyActorsVisible = false;

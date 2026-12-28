@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "MagicItem.h"
 
 // @f4 0x140f48930
 namespace f4m_140f48930 {
@@ -557,10 +558,6 @@ namespace MagicSystem {
 enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
 }
 
-class MagicItem {
-public:
-  bool IsSelfTargetedOnly();
-};
 
 class MagicCaster {
 public:

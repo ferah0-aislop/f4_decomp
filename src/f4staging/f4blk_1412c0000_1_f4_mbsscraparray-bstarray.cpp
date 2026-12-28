@@ -9,6 +9,9 @@
 #include "TESObjectREFR.h"
 #include <new>
 #include "NiPointer.h"
+#include "BGSKeyword.h"
+#include "BGSLocation.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1412c1e00
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,8 +21,6 @@ namespace f4m_1412c1e00 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BGSKeyword;
-class BGSLocation;
 
 
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
@@ -43,30 +44,12 @@ public:
     }
 };
 
-class BGSKeyword
-{
-public:
-    enum KeywordType {};
-    static BGSKeyword* GetTypedKeywordByIndex(KeywordType eType, unsigned short usIndex);
-};
 
-class BGSLocation
-{
-public:
-    BGSLocation* FindLocationWithKeyword(const BGSKeyword* apKeyword);
-};
 
 template <int N> class BGSTypedKeywordValue { public: unsigned short usIndex; };
 template <int N> class BGSTypedKeywordValueArray { public: BGSTypedKeywordValue<N>* pArray; uint32_t uiSize; };
 class BGSAttachParentArray : public BaseFormComponent, public BGSTypedKeywordValueArray<2> {};
 
-class BGSInventoryItem
-{
-public:
-    class Stack;
-    TESBoundObject* pObject;
-    Stack* pStackData;
-};
 
 namespace Workshop {
     TESObjectREFR* GetWorkshop(TESObjectREFR& arRef);

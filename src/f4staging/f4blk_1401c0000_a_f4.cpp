@@ -13,6 +13,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401ca070
 namespace f4m_1401ca070 {
@@ -201,12 +202,6 @@ extern void *FUN_141b0efd0(MemoryManager *self, unsigned __int64 aSize,
                            unsigned int auiAlignment, bool abAlignmentRequired);
 extern char DAT_1438cc980[];
 extern unsigned DAT_1438cce00;
-class NiAVObject {
-public:
-  virtual ~NiAVObject();
-  virtual void DeleteThis();
-  long refCount;
-};
 
 template <class T, template <class> class Policy> class BSTSmartPointer {
 public:

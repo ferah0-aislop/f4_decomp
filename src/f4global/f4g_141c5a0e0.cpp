@@ -15,6 +15,9 @@
 #include "NiPointer.h"
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
+#include "NiObjectNET.h"
+#include "NiTArray.h"
+#include "NiTObjectArray.h"
 
 class NiBound
 {
@@ -31,14 +34,6 @@ class NiBinaryExtraData : public NiExtraData
 public:
     char* m_pcBinaryData;
     unsigned int m_uiSize;
-};
-class NiObjectNET : public NiObject
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
 };
 class NiNode;
 class NiCollisionObject;
@@ -106,17 +101,6 @@ public:
     float m_fScale;
 };
 template<class T> class NiTNewInterface {};
-template<class T, class Policy> class NiTArray
-{
-public:
-    virtual ~NiTArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
-template<class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {};
 class NiGeometry;
 class NiPSysMeshEmitter : public NiPSysEmitter
 {

@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x14140c540
 namespace f4m_14140c540 {
@@ -37,9 +38,6 @@ protected:
 
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
 
 // src: PC_PDB_2019 (BSUtilities)

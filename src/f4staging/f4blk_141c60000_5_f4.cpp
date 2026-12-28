@@ -8,6 +8,9 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x141c65420
 namespace f4m_141c65420 {
@@ -65,21 +68,6 @@ class NiObjectNET : public NiObject {
 class NiAVObject : public NiObjectNET {
 };
 
-// Gamebryo array: vtable, element block, max size, size, first empty slot, grow-by.
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-
-    unsigned short GetSize() const { return m_usSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiPSysModifier : public NiObject {
 public:
@@ -118,12 +106,6 @@ void NiPSysMeshUpdateModifier::CopyMembers(NiPSysMeshUpdateModifier* pkDest, NiC
 // @f4 0x141c65500
 namespace f4m_141c65500 {
 
-// src: RTTI (NiObject)
-class NiObject : public NiRefObject {
-};
-// src: RTTI (NiAVObject)
-class NiAVObject : public NiObject {
-};
 
 // src: RTTI (NiTNewInterface)
 template <class T>

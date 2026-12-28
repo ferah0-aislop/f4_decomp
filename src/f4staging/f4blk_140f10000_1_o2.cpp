@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <cstdint>
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f11020
 namespace f4m_140f11020 {
@@ -352,12 +353,6 @@ public:
     uint32_t value;
 };
 
-// A handle to an object of type T.  src: PDB 1.10.155
-template <class T, class HandleType>
-class BSPointerHandle {
-public:
-    HandleType handle;
-};
 
 // A counted pointer.  src: PDB 1.10.155
 

@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "BGSLocation.h"
 
 // @f4 0x140388460
 namespace f4m_140388460 {
@@ -245,10 +246,6 @@ public:
 
 class BGSLocationRefType;
 
-class BGSLocation {
-public:
-    static bool IsRefDisabled(unsigned int auiRefID);
-};
 
 class BGSListForm {
 public:

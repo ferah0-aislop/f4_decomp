@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141bba480
 namespace f4m_141bba480 {
@@ -18,8 +19,6 @@ extern "C" {
 void FUN_141b0f450(char* cbuffer, unsigned int* fence);
 void* NiMalloc(size_t size);
 
-class NiObject {
-};
 
 class NiStream;
 

@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
+#include "TESDescription.h"
 
 // @f4 0x140dfa1f0
 namespace f4m_140dfa1f0 {
@@ -183,13 +184,6 @@ public:
 };
 
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    unsigned int uiFileOffset;     // +08 guess
-    unsigned int uiChunkOffset;    // +0C guess
-    unsigned int uiUnknown10;      // DescriptionText (BGSLocalizedStringDL), not used here
-};
 
 class ActorValueInfo : public TESForm, public TESFullName, public TESDescription
 {

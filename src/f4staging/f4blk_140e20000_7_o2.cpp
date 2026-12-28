@@ -6,12 +6,10 @@
 #include <new>
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140e27370
 namespace f4m_140e27370 {
-// src: RTTI
-class ActorValueInfo : public TESForm {
-};
 
 struct Reader;
 bool FUN_140d06bc0(Reader* reader, uint32_t* formID);

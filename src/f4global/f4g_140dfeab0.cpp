@@ -18,6 +18,8 @@
 #include "BGSEquipIndex.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "TESDescription.h"
+#include "TESTexture.h"
 
 class AIProcess;
 class Actor;
@@ -249,10 +251,6 @@ public:
     float fColorRemappingIndex;
 };
 
-class TESTexture : public BaseFormComponent {
-public:
-    BSFixedString TextureName;
-};
 
 class TESIcon : public TESTexture {};
 
@@ -298,12 +296,6 @@ public:
     uint32_t uiNumKeywords;
 };
 
-class TESDescription : public BaseFormComponent {
-public:
-    uint32_t uiFileOffset;
-    uint32_t uiChunkOffset;
-    BGSLocalizedStringDL DescriptionText;
-};
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent {
 public:

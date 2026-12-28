@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BGSLocalizedString.h"
 #include "TESBoundObject.h"
+#include "TESFile.h"
 
 // @f4 0x1407f1a30
 namespace f4m_1407f1a30 {
@@ -103,14 +104,6 @@ public:
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
-};
-// A form with keywords.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSKeywordForm();
-    virtual ~BGSKeywordForm();
-    uint8_t pad10[0x10];
 };
 // A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSPropertySheet : public BaseFormComponent {
@@ -252,12 +245,6 @@ template void ConcreteFormFactory<BGSStoryManagerEventNode, 118>::FUN_1407f1b20(
 
 // @f4 0x1407f1e10
 namespace f4m_1407f1e10 {
-class TESFile {
-public:
-    bool NextChunk();
-    char header[0x2b8];
-    unsigned chunkSize;
-};
 
 struct ChunkedForm {
     void** vtable;
@@ -345,9 +332,9 @@ bool LoadFormChunks(ChunkedForm* form, TESFile* file)
                 break;
             case 'DIDE': {
                 ScopedMemoryCategory scope(0x62);
-                EditorIDBuffer buffer(file->chunkSize);
+                EditorIDBuffer buffer(file->m_actualChunkSize);
                 const char* const value = buffer.data;
-                FUN_1401317f0(file, buffer.data, file->chunkSize);
+                FUN_1401317f0(file, buffer.data, file->m_actualChunkSize);
                 form->SetEditorID(value);
                 break;
             }

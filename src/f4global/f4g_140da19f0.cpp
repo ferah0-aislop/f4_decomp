@@ -9,6 +9,9 @@
 #include "TESFullName.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormData.h"
+#include "BGSLoadFormBuffer.h"
 
 class TESObjectREFR;
 
@@ -97,31 +100,8 @@ public:
     bool RevertAnimationGraphManager(bool abPreserveVariables);
 };
 
-// src: PDB 1.10.155 (the load buffer of one form: the game buffer, then the form's load data with its change flags)
-class BGSLoadGameBuffer
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
 
-class BGSLoadFormData
-{
-public:
-    unsigned int iFormID;
-    TESForm* pForm;
-    uint64_t unk10;
-    unsigned int iChangeFlags;
-    unsigned int iLoadedChangeFlags;
-    unsigned short ucLoadFlags;
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
 
 
 class TESBoundAnimObject : public TESBoundObject
@@ -397,7 +377,7 @@ class BGSInventoryList;
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, T1, T2, T3) are ours; bytes no
 // member names are gaps named by their offset)
-class BGSLoadGameBuffer;
+
 class BGSSaveGameBuffer;
 class BSNavmeshInfo;
 class BSPathingLocation;
@@ -1354,7 +1334,7 @@ void Actor::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
         Actor* pactor = this;
         pCurrentProcess->ForEachEquippedItem(FORM_TYPE_WEAP, Unknown140dd7b00Lambda(pactor));
 
-        if ((apLoadGameBuffer->iChangeFlags & 0x8000020) || (apLoadGameBuffer->iLoadedChangeFlags & 0x8000020))
+        if ((apLoadGameBuffer->iChangeFlags & 0x8000020) || (apLoadGameBuffer->iOldChangeFlags & 0x8000020))
         {
             AIProcess* pprocess = pCurrentProcess;
             BSAutoLock<BSSpinLock> locker(pprocess->FUN_140e7ace0());
@@ -1386,7 +1366,7 @@ void Actor::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
             pCurrentProcess->Set3DUpdateFlag(RESET_3D_FLAGS_POWER_ARMOR);
     }
 
-    if (TestBit(apLoadGameBuffer->iLoadedChangeFlags, 17) && !TestBit(apLoadGameBuffer->iChangeFlags, 17))
+    if (TestBit(apLoadGameBuffer->iOldChangeFlags, 17) && !TestBit(apLoadGameBuffer->iChangeFlags, 17))
         ClearDismemberedLimbs();
 
     BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> spbiped(GetBiped());
@@ -1432,7 +1412,7 @@ void Actor::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
     pExclusiveBranch = 0;
 
     bool bclearedDeathState = false;
-    if (TestBit(apLoadGameBuffer->iLoadedChangeFlags, 10) && GetLifeState() != ACTOR_LIFE_STATE_ALIVE)
+    if (TestBit(apLoadGameBuffer->iOldChangeFlags, 10) && GetLifeState() != ACTOR_LIFE_STATE_ALIVE)
     {
         ClearDeathState();
         bclearedDeathState = true;
@@ -1491,6 +1471,6 @@ void Actor::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
     fVoiceTimer = 0.0f;
     iLastSeenTime = 0;
 
-    if (TestBit(apLoadGameBuffer->ucLoadFlags, 2) && bclearedDeathState && ShouldPerformRevert())
+    if (TestBit(apLoadGameBuffer->usFlags, 2) && bclearedDeathState && ShouldPerformRevert())
         RevertAnimationGraphManager(true);
 }

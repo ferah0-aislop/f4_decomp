@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "FORM.h"
 
 // @f4 0x14048e3f0
 namespace f4m_14048e3f0 {
@@ -202,15 +203,6 @@ public:
     };
 };
 
-struct FORM {
-    uint32_t form;          // 0x00
-    uint32_t length;        // 0x04
-    uint32_t flags;         // 0x08
-    uint32_t formID;        // 0x0c
-    uint32_t versionControl;// 0x10
-    uint16_t formVersion;   // 0x14
-    uint16_t vcVersion;     // 0x16
-};
 
 class TESFile {
 public:
@@ -229,7 +221,7 @@ public:
 template <>
 bool TESFile::GetChunkDataStructStream<TESWeather::WeatherSound>(TESWeather::WeatherSound& aStruct)
 {
-    ChunkStream buffer(m_actualChunkSize, m_currentform.formVersion);
+    ChunkStream buffer(m_actualChunkSize, m_currentform.sFormVersion);
     bool result = GetChunkData(buffer.pBuffer, buffer.uiSize);
     if (result) {
         uint32_t formID = 0;

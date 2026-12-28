@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140c120f0
 namespace f4m_140c120f0 {
@@ -193,7 +194,6 @@ struct BGSComponent {
   char pad[0x68 - 0x18];
   TESFullName fullName;
 };
-struct BGSInventoryItem {};
 struct FavoritesManager {};
 struct MemoryManager {
   void *Allocate(unsigned __int64 size, unsigned alignment, bool aligned);

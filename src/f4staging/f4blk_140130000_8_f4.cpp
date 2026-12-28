@@ -8,6 +8,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "TESFullName.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
 
 // @f4 0x140138260
 namespace f4m_140138260 {
@@ -95,12 +97,6 @@ public:
 // TESRace bases before BGSAttackDataForm (pdb offsets 0x20..0x98); their fields are not used here
 
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
 class TESSpellList : public BaseFormComponent
 {
@@ -120,13 +116,6 @@ public:
     uint64_t uiUnknown08;   // meaning unknown
 };
 
-class BGSKeywordForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
 
 class TESRace : public TESForm, public TESFullName, public TESDescription, public TESSpellList,
                 public BGSSkinForm, public BGSBipedObjectForm, public BGSKeywordForm, public BGSAttackDataForm

@@ -8,6 +8,8 @@
 #include "LOADED_REF_DATA.h"
 #include "BaseExtraList.h"
 #include "TESBoundObject.h"
+#include "BGSKeyword.h"
+#include "BGSLocation.h"
 extern const float DAT_142c66a48;
 extern const float DAT_142c66a4c;
 extern const float DAT_142c66a5c;
@@ -50,9 +52,7 @@ struct BGSDecalManager;
 class BGSDialogueBranch;
 struct BGSEncounterZone;
 class BGSInventoryList;
-class BGSKeyword;
 struct BGSLightingTemplate;
-class BGSLocation;
 struct BGSLocationRefType;
 struct BGSMod__Template__Items;
 struct BGSMusicType;
@@ -366,17 +366,6 @@ struct BGSDecalManager {
     uint8_t pad_22ec[20];
 };
 static_assert(sizeof(BGSDecalManager) == 8960, "size of BGSDecalManager");
-class BGSKeyword {
-public:
-    uint8_t pad_0[8];
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t pad_1b[5];
-    BSFixedString cFormEditorID;
-};
 static_assert(sizeof(BGSKeyword) == 40, "size of BGSKeyword");
 static_assert(offsetof(BGSKeyword, iFormID) == 20, "iFormID offset");
 static_assert(offsetof(BGSKeyword, cFormType) == 26, "cFormType offset");
@@ -412,45 +401,6 @@ struct BSTArray_BGSLocation__KEYWORD_DATA_BSTArrayHeapAllocator_ {
     BSTArrayHeapAllocator base_BSTArrayHeapAllocator;
     BSTArrayBase base_BSTArrayBase;
     uint8_t pad_14[4];
-};
-class BGSLocation {
-public:
-    uint8_t pad_0[8];
-    TESFileContainer SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t pad_1b[13];
-    BGSLocalizedString strFullName;
-    uint8_t pad_30[16];
-    BGSKeyword **pKeywordsA;
-    uint32_t uiNumKeywords;
-    uint8_t pad_4c[4];
-    BGSLocation *pParentLoc;
-    TESFaction *pUnreportedCrimeFaction;
-    BGSMusicType *pMusicType;
-    BGSEncounterZone *pZone;
-    BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5___ hWorldLocMarker;
-    float fWorldLocRadius;
-    float fActorFadeMult;
-    BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5___ hHorseLocMarker;
-    BSTArray_SpecialRefData_BSTArrayHeapAllocator_ SpecialRefsA;
-    BSTArray_UniqueNPCData_BSTArrayHeapAllocator_ UniqueNPCsA;
-    OverrideData *pOverrideData;
-    BSTArray_unsigned_int_BSTArrayHeapAllocator_ NewUnloadedRefsA;
-    BSTArray_BSTTuple_BGSLocationRefType___unsigned_int__BSTArrayHeapAllocator_ NewSpecialRefsA;
-    NiPointer_QueuedPromoteLocationReferencesTask_ spPromoteRefsTask;
-    BSTArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5____BSTArrayHeapAllocator_ PromotedRefsArray;
-    int32_t iLoadedCount;
-    uint32_t uiFileOffset;
-    BSTArray_BGSLocation__KEYWORD_DATA_BSTArrayHeapAllocator_ KeywordDataA;
-    BSSpinLock LocLoadedLock;
-    uint32_t uiLastChecked;
-    bool bCleared;
-    bool bEverCleared;
-    uint8_t pad_136[2];
-    BSReadWriteLock kLocker;
 };
 static_assert(sizeof(BGSLocation) == 320, "size of BGSLocation");
 static_assert(offsetof(BGSLocation, iFormID) == 20, "iFormID offset");

@@ -8,16 +8,12 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "TESBoundObject.h"
+#include "NiObject.h"
 
 // Scene graph
 
 
 class NiCloningProcess;
-class NiObject : public NiRefObject {
-public:
-  NiObject *Clone();
-  NiObject *Clone(NiCloningProcess &kCloning);
-};
 
 
 

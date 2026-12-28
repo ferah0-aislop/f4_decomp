@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x140eba5f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -56,14 +57,6 @@ public:
     float m_fScale;          // 3C
 };
 
-// src: PDB 1.10.155 (member)
-class NiAVObject
-{
-public:
-    uint8_t unknown000[0x70];
-    NiTransform m_kWorld;    // 70
-    uint8_t unknown0B0[0x70];
-};
 
 // src: PDB 1.10.155 (enumerators)
 enum ACTOR_LOS_LOCATION

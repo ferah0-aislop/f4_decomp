@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411de1e0
 namespace f4m_1411de1e0 {
@@ -21,10 +22,6 @@ public:
     uint32_t iHandle;
 };
 
-// A handle to a reference of type T.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
 class BGSLoadGameBuffer {

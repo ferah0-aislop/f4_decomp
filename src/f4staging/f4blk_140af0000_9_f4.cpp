@@ -8,6 +8,7 @@
 #include <memory>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140af9200
 namespace f4m_140af9200 {
@@ -101,7 +102,6 @@ void MapMarker::CreatePlayerMarker()
 // @f4 0x140af9300
 namespace f4m_140af9300 {
 class HandleManager;
-class TESWorldSpace;
 
 
 class TESObjectREFR
@@ -122,11 +122,6 @@ public:
 
 extern PlayerCharacter* DAT_145aa4388;
 
-class TESWorldSpace
-{
-public:
-    TESWorldSpace* GetParentWorldSimple() const;
-};
 
 template <class T>
 class NiPointer

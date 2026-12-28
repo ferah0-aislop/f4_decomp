@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "MagicItem.h"
 
 // @f4 0x140c65ca0
 namespace f4m_140c65ca0 {
@@ -149,11 +150,6 @@ public:
     };
     char formComponents[0x70 - sizeof(TESForm)];
     EffectSettingData data;
-};
-class MagicItem : public TESForm {
-public:
-    char spellComponents[0xb0 - sizeof(TESForm)];
-    int iHostileCount;
 };
 class ActiveEffect {
 public:

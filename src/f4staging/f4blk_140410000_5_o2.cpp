@@ -8,6 +8,7 @@
 #include <float.h>
 #include <stdlib.h>
 #include <string.h>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1404150e0
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -729,11 +730,6 @@ void FUN_140415660(const NiControllerSequence& arSequence, BGSSaveGameBuffer* ap
 
 // @f4 0x140415770
 namespace f4m_140415770 {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* dest, unsigned int size, unsigned int elementSize);
-};
 
 class NiControllerSequence
 {

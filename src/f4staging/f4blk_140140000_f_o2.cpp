@@ -21,6 +21,8 @@
 #include "BGSPreviewTransform.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "BGSKeywordForm.h"
+#include "TESTexture.h"
 
 // @f4 0x14014f040
 namespace f4m_14014f040 {
@@ -273,7 +275,6 @@ class BGSModelMaterialSwap : public TESModel {
     BGSMaterialSwap* materialSwap;
     float colorRemappingIndex;
 };
-class TESTexture : public BaseFormComponent { BSFixedString textureName; };
 class TESIcon : public TESTexture {};
 class BGSMessageIcon : public BaseFormComponent { TESIcon icon; };
 class TESWeightForm : public BaseFormComponent { float weight; };
@@ -295,10 +296,6 @@ class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-    BGSKeyword** pKeywordsA;
-    uint32_t uiNumKeywords;
 };
 
 struct OBJ_LIGH {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140430d30
 namespace f4m_140430d30 {
@@ -36,17 +37,7 @@ public:
 };
 
 // Child array stored inside NiNode; m_usSize counts active slots.  // src: PC_PDB_2019
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T *m_pBase;                   // 0x08
-    unsigned short m_usMaxSize;   // 0x10
-    unsigned short m_usSize;      // 0x12
-    unsigned short m_usESize;     // 0x14
-    unsigned short m_usGrowBy;    // 0x16
-};
+
 
 // Scene graph base object; virtual type queries sit at fixed vtable slots.  // src: CommonLibF4
 class NiAVObject : public NiRefObject

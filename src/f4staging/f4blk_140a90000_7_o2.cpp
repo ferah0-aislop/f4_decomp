@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSmallArrayHeapAllocator_8.h"
 #include "BSFixedString.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140a97280
 namespace f4m_140a97280 {
@@ -119,10 +120,6 @@ void FUN_140a97310(PointerSlotArray* array, uint32_t index, uint32_t count, cons
 
 // @f4 0x140a97340
 namespace f4m_140a97340 {
-class BGSInventoryItem {
-public:
-    class Stack;
-};
 class ScrapHeap;
 template<class T, unsigned N>
 class BSTSmallArray {

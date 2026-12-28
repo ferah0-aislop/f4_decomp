@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "BSPointerHandle.h"
 
 // @f4 0x1404870c0
 namespace f4m_1404870c0 {
@@ -680,7 +681,6 @@ public:
       : iBits(rhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct hknpBodyIdBaseDiscriminant;
 struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, hknpBodyIdBaseDiscriminant> {

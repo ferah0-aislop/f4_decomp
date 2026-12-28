@@ -1,5 +1,7 @@
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "BSPointerHandleManager.h"
+#include "TESWorldSpace.h"
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
@@ -90,11 +92,6 @@ public:
 
 class NiCamera : public NiAVObject {};
 
-class TESWorldSpace;
-class TESWorldSpace {
-public:
-  TESObjectCELL *FUN_140493df0(const NiPoint3 &aCoord) const;
-};
 
 // The reference and actor queries take the receiver as their first argument.
 extern class TESObjectREFR *FUN_140408580(class NiAVObject *apAVObjectIn);
@@ -110,13 +107,6 @@ extern bool FUN_140e3a4d0(AIProcess *self, class Actor *apActor, int aeType, int
 extern void FUN_140e39090(AIProcess *self, bool abLineFired);
 
 extern void FUN_1405f3550(ObjectRefHandle &aHandle);
-template <class H> class BSPointerHandleManager {
-public:
-  struct Entry {
-    unsigned int iHandleEntryBits;
-    NiPointer<BSHandleRefObject> spPointer;
-  };
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 
@@ -446,7 +436,7 @@ ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
       } else if (!FUN_14040f230(this)) {
         pWorldSpace = FUN_14040f290(this);
         if (pWorldSpace)
-          pCell = pWorldSpace->FUN_140493df0(targetLocation);
+          pCell = pWorldSpace->GetCellFromWorldCoord(targetLocation);
         else
           pCell = pParentCell;
       } else

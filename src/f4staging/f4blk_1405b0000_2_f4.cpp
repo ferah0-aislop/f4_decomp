@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "NiObjectNET.h"
+#include "NiTArray.h"
 
 // @f4 0x1405b2250
 namespace f4m_1405b2250 {
@@ -268,17 +270,6 @@ public:
     float m_fScale;
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, virtual slots 2 to 39)
-// src: PDB 1.10.155 (base, the destructor, members; the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    virtual ~NiObjectNET();
-
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 // src: PDB 1.10.155 (base, virtual slots 40 to 57, members m_pkParent, m_kLocal and m_kWorld; the size, 0x120)
 class NiAVObject : public NiObjectNET
@@ -310,23 +301,6 @@ public:
     unsigned char unknown0b0[0x70];
 };
 
-// src: PDB 1.10.155 (members, the destructor, GetSize and GetAt and its parameter)
-template <class T, class TInterface>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
-
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-protected:
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 template <class T>
 class NiTNewInterface;

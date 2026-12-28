@@ -16,6 +16,7 @@
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140be60a0
 namespace f4m_140be60a0 {
@@ -629,7 +630,6 @@ public:
 
 
 
-class NiAVObject : public NiRefObject {};
 class BGSBodyPart;
 class VATSMenuPrivate {
 public:

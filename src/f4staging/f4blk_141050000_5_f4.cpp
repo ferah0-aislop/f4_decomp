@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "MagicItem.h"
 
 // @f4 0x141055050
 namespace f4m_141055050 {
@@ -843,45 +844,7 @@ enum Delivery
 }
 
 // src: PC_PDB_2019 (MagicItem: the TESBoundObject slots after TESForm's are placeholders, IsAutoCalc at 76 and the pure
-// GetDelivery at 107 from the vftable)
-class MagicItem : public TESForm
-{
-public:
-    virtual void Unk_4A();
-    virtual void Unk_4B();
-    virtual bool IsAutoCalc() const;   // slot 76 (+0x260)
-    virtual void Unk_4D();
-    virtual void Unk_4E();
-    virtual void Unk_4F();
-    virtual void Unk_50();
-    virtual void Unk_51();
-    virtual void Unk_52();
-    virtual void Unk_53();
-    virtual void Unk_54();
-    virtual void Unk_55();
-    virtual void Unk_56();
-    virtual void Unk_57();
-    virtual void Unk_58();
-    virtual void Unk_59();
-    virtual void Unk_5A();
-    virtual void Unk_5B();
-    virtual void Unk_5C();
-    virtual void Unk_5D();
-    virtual void Unk_5E();
-    virtual void Unk_5F();
-    virtual void Unk_60();
-    virtual void Unk_61();
-    virtual void Unk_62();
-    virtual void Unk_63();
-    virtual void Unk_64();
-    virtual void Unk_65();
-    virtual void Unk_66();
-    virtual void Unk_67();
-    virtual void Unk_68();
-    virtual void Unk_69();
-    virtual void Unk_6A();
-    virtual MagicSystem::Delivery GetDelivery() const = 0;   // slot 107 (+0x358)
-};
+
 
 // src: PC_PDB_2019 (EffectSetting: its primary actor value at 0xd8)
 class EffectSetting

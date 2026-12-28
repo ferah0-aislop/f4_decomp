@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <type_traits>
 #include "TESForm.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140c11040
 namespace f4m_140c11040 {
@@ -663,10 +664,6 @@ enum ENUM_FORM_ID {
     kFormTypeNote = 0x32
 };
 
-class BGSInventoryItem {
-public:
-    class Stack;
-};
 
 template <class Key>
 struct ScatterTableSetStorage {

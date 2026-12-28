@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x1412943a0
 namespace f4m_1412943a0 {
@@ -868,18 +869,6 @@ public:
     }
 };
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    long refCount;
-
-    void DecRefCount() {
-        const long newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
 
 struct BaseLoadedInventoryModel {
     BSTSmartPointer<TESForm, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy> spItemBase;

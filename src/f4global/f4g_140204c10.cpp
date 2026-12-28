@@ -19,6 +19,7 @@
 #include <new>
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
+#include "BGSKeyword.h"
 
 // src: PDB 1.10.155 0x140204c10 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -274,12 +275,6 @@ public:
     unsigned char unknown10c[0x4];
 };
 
-// src: PDB 1.10.155 (base; the size, 0x28)
-class BGSKeyword : public TESForm
-{
-public:
-    BSFixedString cFormEditorID; // 0x20
-};
 
 template <class T>
 class BSTSingletonImplicit

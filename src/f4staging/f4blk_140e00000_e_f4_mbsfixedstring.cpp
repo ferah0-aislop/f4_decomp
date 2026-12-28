@@ -20,6 +20,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "BSPointerHandleManager.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140e0eaa0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -105,7 +107,6 @@ class BGSDecalGroup;
 class BGSDialogueBranch;
 class BGSEquipIndex;
 class BGSEquipSlot;
-class BGSKeyword;
 class BGSLoadFormBuffer;
 class BGSLocation;
 class BGSObjectInstance;
@@ -331,21 +332,7 @@ public:
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the bodies
 // as the game's own copies of the 21 / 5 instance have them
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;          // 00
-        NiPointer<BSHandleRefObject> spPointer;  // 08
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: one
 // instance of a class-template static the shared map does not name, read through its placeholder
@@ -1001,12 +988,6 @@ extern NiPointer<PlayerCharacter> DAT_145aa4388;
 // a .data global with no name in the shared map: TESObjectREFR::pPlayerRefr (PDB name in this comment)
 extern TESObjectREFR* DAT_1459d6fd0;
 
-// src: PDB 1.10.155 (class BGSKeyword, base, the size, 0x28)
-class BGSKeyword : public TESForm
-{
-public:
-    unsigned char unknown020[0x8];
-};
 
 // src: PDB 1.10.155 (class BGSAction, base, member uiIndex, the size, 0x30)
 class BGSAction : public BGSKeyword

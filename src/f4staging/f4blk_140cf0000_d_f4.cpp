@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "BSTArray.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140cfd030
 namespace f4m_140cfd030 {
@@ -18,10 +19,6 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& a_crc, uint32_t a_data, uint32_t a_seed);
 }
 
-class TESWorldSpace {
-public:
-    static int32_t GetKeyForWorldCoord(const NiPoint3& a_coord);
-};
 
 class BGSCellNumericIDArrayMap {
 public:
@@ -263,8 +260,6 @@ public:
     char pad18[0x18];      // 18
 };
 
-class TESWorldSpace : public TESForm {
-};
 
 class TESObjectCELL : public TESForm {
 public:

@@ -7,6 +7,7 @@
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x140052060
 namespace f4m_140052060 {
@@ -993,11 +994,6 @@ void FUN_140052d30(uint64_t arg1)
 namespace f4m_140052d90 {
 // src: PC_PDB_2019 0x140052d90
 
-class TESFile
-{
-public:
-    bool GetChunkData(void* pData, unsigned int size); // 0x1401317f0
-};
 
 class BGSMaterialSwap;
 

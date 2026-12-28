@@ -4,16 +4,13 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 
 // @f4 0x140c18df0
 namespace f4m_140c18df0 {
 
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* object;
-};
 
 class BGSInventoryInterface {
 public:
@@ -95,8 +92,8 @@ inline int ComparePtrPresence(const void* a, const void* b) {
 
 inline int CompareFormID(const BGSInventoryItem* item0, const BGSInventoryItem* item1) {
     int res = 0;
-    uint32_t formId0 = item0->object->iFormID;
-    uint32_t formId1 = item1->object->iFormID;
+    uint32_t formId0 = item0->pObject->iFormID;
+    uint32_t formId1 = item1->pObject->iFormID;
     if (formId0 < formId1) {
         res = -1;
     } else if (formId0 > formId1) {

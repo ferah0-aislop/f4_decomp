@@ -10,6 +10,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiObject.h"
 
 // @f4 0x141c132b0
 namespace f4m_141c132b0 {
@@ -654,17 +655,6 @@ public:
   ~BSFixedString();
   BSFixedString &FUN_141b41ed0(const BSFixedString &);
   BSFixedString &operator=(const BSFixedString &s) { return FUN_141b41ed0(s); }
-};
-class NiObject {
-public:
-  virtual ~NiObject();
-  virtual void DeleteThis();
-  volatile long m_uiRefCount;
-  void DecRefCount() {
-    unsigned long newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (newRefCount == 0)
-      DeleteThis();
-  }
 };
 extern const unsigned char DAT_142e1ee78;
 class NiControllerSequence : public NiObject {

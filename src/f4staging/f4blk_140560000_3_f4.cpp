@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "BSTArray.h"
+#include "FORM.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140563000
 namespace f4m_140563000 {
@@ -147,16 +149,6 @@ enum CHUNK_ID {
     CHUNK_ANAM = 0x4d414e41
 };
 
-// The header of the form being read.  src: PC_PDB_2019 FORM
-struct FORM {
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-    uint32_t iVersionControl;
-    uint16_t sFormVersion;
-    uint16_t sVCVersion;
-};
 
 // The plugin file being read.  src: f4decomp_symbols.json (TESFile), PC_PDB_2019 (m_actualChunkSize)
 class TESFile {
@@ -543,7 +535,6 @@ public:
 };
 extern void FUN_140153d70(TESForm *self, bool abInit);
 
-class ActorValueInfo : public TESForm {};
 
 class BGSEquipSlot : public TESForm {
 public:

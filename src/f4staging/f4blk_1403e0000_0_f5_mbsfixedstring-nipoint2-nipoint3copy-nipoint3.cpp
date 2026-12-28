@@ -18,6 +18,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include "BSTArray.h"
 #include "LOADED_REF_DATA.h"
+#include "HandleManager.h"
 
 // @f4 0x1403e0090
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -103,7 +104,6 @@ public:
     BSPointerHandle(const HandleType& arOther) : HandleType(arOther) {}
 };
 
-class HandleManager {};
 class TESObjectREFR;
 class TESObjectCELL;
 class Actor;

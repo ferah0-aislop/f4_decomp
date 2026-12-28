@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x14060a0a0
 namespace f4m_14060a0a0 {
@@ -291,13 +292,6 @@ int32_t FUN_14060a280(const VisitorNodes* nodes, const VisitContext* context)
 
 // @f4 0x14060a300
 namespace f4m_14060a300 {
-class ActorValueInfo
-{
-	public:
-		uint8_t unk000[0x16c];   // 000
-		uint32_t uiFlags;        // 16c
-		uint32_t eType;          // 170
-};
 
 class BGSPropertySheet
 {
@@ -373,7 +367,7 @@ void FUN_14060a300( const ResetRacePropertyFunctor& arFunctor, ActorValue::AVTyp
 		for ( ActorValueInfo** p = pBegin; p != pEnd; ++p )
 		{
 			ActorValueInfo* pInfo = *p;
-			if ( pInfo && ( aeType == ActorValue::AVTYPE_ALL || pInfo->eType == aeType ) && ( (uint8_t)( pInfo->uiFlags >> 1 ) & 1 ) == 0 )
+			if ( pInfo && ( aeType == ActorValue::AVTYPE_ALL || pInfo->eAVType == aeType ) && ( (uint8_t)( pInfo->uFlags >> 1 ) & 1 ) == 0 )
 			{
 				arFunctor( pInfo );
 			}

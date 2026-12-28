@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include <stddef.h>
+#include "MagicItem.h"
 
 // @f4 0x141054010
 namespace f4m_141054010 {
@@ -949,38 +950,6 @@ uint64_t FUN_141054670(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141054980
 namespace f4m_141054980 {
-class MagicItem
-{
-public:
-    virtual ~MagicItem();
-    virtual void vfn01() = 0; virtual void vfn02() = 0; virtual void vfn03() = 0; virtual void vfn04() = 0;
-    virtual void vfn05() = 0; virtual void vfn06() = 0; virtual void vfn07() = 0; virtual void vfn08() = 0;
-    virtual void vfn09() = 0; virtual void vfn0a() = 0; virtual void vfn0b() = 0; virtual void vfn0c() = 0;
-    virtual void vfn0d() = 0; virtual void vfn0e() = 0; virtual void vfn0f() = 0; virtual void vfn10() = 0;
-    virtual void vfn11() = 0; virtual void vfn12() = 0; virtual void vfn13() = 0; virtual void vfn14() = 0;
-    virtual void vfn15() = 0; virtual void vfn16() = 0; virtual void vfn17() = 0; virtual void vfn18() = 0;
-    virtual void vfn19() = 0; virtual void vfn1a() = 0; virtual void vfn1b() = 0; virtual void vfn1c() = 0;
-    virtual void vfn1d() = 0; virtual void vfn1e() = 0; virtual void vfn1f() = 0; virtual void vfn20() = 0;
-    virtual void vfn21() = 0; virtual void vfn22() = 0; virtual void vfn23() = 0; virtual void vfn24() = 0;
-    virtual void vfn25() = 0; virtual void vfn26() = 0; virtual void vfn27() = 0; virtual void vfn28() = 0;
-    virtual void vfn29() = 0; virtual void vfn2a() = 0; virtual void vfn2b() = 0; virtual void vfn2c() = 0;
-    virtual void vfn2d() = 0; virtual void vfn2e() = 0; virtual void vfn2f() = 0; virtual void vfn30() = 0;
-    virtual void vfn31() = 0; virtual void vfn32() = 0; virtual void vfn33() = 0; virtual void vfn34() = 0;
-    virtual void vfn35() = 0; virtual void vfn36() = 0; virtual void vfn37() = 0; virtual void vfn38() = 0;
-    virtual void vfn39() = 0; virtual void vfn3a() = 0; virtual void vfn3b() = 0; virtual void vfn3c() = 0;
-    virtual void vfn3d() = 0; virtual void vfn3e() = 0; virtual void vfn3f() = 0; virtual void vfn40() = 0;
-    virtual void vfn41() = 0; virtual void vfn42() = 0; virtual void vfn43() = 0; virtual void vfn44() = 0;
-    virtual void vfn45() = 0; virtual void vfn46() = 0; virtual void vfn47() = 0; virtual void vfn48() = 0;
-    virtual void vfn49() = 0; virtual void vfn4a() = 0; virtual void vfn4b() = 0; virtual void vfn4c() = 0;
-    virtual void vfn4d() = 0; virtual void vfn4e() = 0; virtual void vfn4f() = 0; virtual void vfn50() = 0;
-    virtual void vfn51() = 0; virtual void vfn52() = 0; virtual void vfn53() = 0; virtual void vfn54() = 0;
-    virtual void vfn55() = 0; virtual void vfn56() = 0; virtual void vfn57() = 0; virtual void vfn58() = 0;
-    virtual void vfn59() = 0; virtual void vfn5a() = 0; virtual void vfn5b() = 0; virtual void vfn5c() = 0;
-    virtual void vfn5d() = 0; virtual void vfn5e() = 0; virtual void vfn5f() = 0; virtual void vfn60() = 0;
-    virtual void vfn61() = 0; virtual void vfn62() = 0; virtual void vfn63() = 0; virtual void vfn64() = 0;
-    virtual void vfn65() = 0; virtual void vfn66() = 0; virtual void vfn67() = 0; virtual void vfn68() = 0;
-    virtual int GetCastingType() const = 0;
-};
 
 struct ActiveEffect
 {

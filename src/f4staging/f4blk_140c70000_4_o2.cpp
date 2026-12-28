@@ -14,6 +14,7 @@
 #include <utility>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c74070
 namespace f4m_140c74070 {
@@ -923,10 +924,6 @@ class BSUntypedPointerHandle {
     unsigned int handle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-    Handle handle;
-};
 
 class HandleManager;
 

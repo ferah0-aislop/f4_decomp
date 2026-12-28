@@ -13,6 +13,8 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSPointerHandle.h"
+#include "BGSSaveLoadFormHeader.h"
 
 // @f4 0x1400c9030
 namespace f4m_1400c9030 {
@@ -310,15 +312,6 @@ public:
     unsigned int m_handle;
 };
 
-// The typed pointer handle.  src: PC_PDB_2019
-template <class T, class H>
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) : m_handle(o.m_handle) {}
-    H m_handle;
-};
 
 // The activate data attached to a reference.  src: PC_PDB_2019
 struct REF_ACTIVATE_DATA
@@ -350,7 +343,7 @@ REF_ACTIVATE_DATA* GetActivateDataFromList_1400c9800(TESObjectREFR* apRef, BSSim
     while (node && (node->m_pkNext || node->m_item))
     {
         REF_ACTIVATE_DATA* item = node->m_item;
-        if (item->hActivateRef.m_handle.m_handle == href.m_handle.m_handle)
+        if (item->hActivateRef.m_handle == href.m_handle)
             return item;
         node = node->m_pkNext;
     }
@@ -551,14 +544,6 @@ struct BGSSaveLoadFormInfo
     unsigned char cData;
 };
 
-// src: PDB 1.10.155 (members): the form header is packed, as the PDB lays it out (the change flags at 3)
-struct BGSSaveLoadFormHeader
-{
-    BGSNumericIDIndex FormIDIndex;
-    BGSChangeFlags iChangeFlags;
-    BGSSaveLoadFormInfo FormInfo;
-    unsigned char cVersion;
-};
 
 // src: PDB 1.10.155 (base, the virtual destructor, SaveString and its parameters, the SaveSimpleData template,
 // ExpandBuffer and its parameter, members at their offsets, the size, 0x18); SaveSimpleData grows the buffer

@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BGSObjectInstance.h"
 
 // @f4 0x140e33040
 namespace f4m_140e33040 {
@@ -119,10 +120,6 @@ class TESBoundObject;
 class TBO_InstanceData;
 class BGSEquipSlot;
 class EquippedItemData;
-struct BGSObjectInstance {
-    TESBoundObject* object;
-    TBO_InstanceData* instanceData;
-};
 class EquippedItem {
     BGSObjectInstance Item;
     const BGSEquipSlot* pEquipSlot;

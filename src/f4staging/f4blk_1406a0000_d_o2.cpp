@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <new>
 #include <string.h>
+#include "TESFile.h"
 
 // @f4 0x1406ad100
 namespace f4m_1406ad100 {
@@ -1090,12 +1091,6 @@ enum CHUNK_ID {
     CHUNK_CNAM = 0x4d414e43
 };
 
-class TESFile {
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apBuffer, uint32_t aiSize);
-    bool NextChunk();
-};
 
 class PackageDataInt {
 public:

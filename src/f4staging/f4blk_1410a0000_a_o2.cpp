@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiPointer.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x1410aa020
 namespace f4m_1410aa020 {
@@ -867,12 +868,6 @@ struct ArrayElementDeleter {
 
 
 
-// The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
-class BGSSaveGameBuffer {
-public:
-    // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void FUN_140d09a20(uint32_t formID, uint32_t flags);
-};
 
 // A combat object that can be saved.  src: modding community (Buffout 4 PDB, name)
 class CombatObject {
@@ -914,7 +909,7 @@ struct SaveThreats {
 
     BSContainer::ForEachResult operator()(uint32_t& id, NiPointer<CombatThreat>& threat)
     {
-        buffer->FUN_140d09a20(id, 0);
+        buffer->SaveFormID(id, 0);
         CombatObjectSaver::FUN_14108bbf0(buffer, threat);
         return BSContainer::kContinue;
     }

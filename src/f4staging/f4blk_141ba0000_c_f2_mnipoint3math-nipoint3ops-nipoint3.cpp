@@ -7,6 +7,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141bac740
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -79,13 +80,6 @@ public:
     unsigned int m_uiFadeNodeDepth;
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString* m_pName;
-    NiTimeController* m_spControllers;
-    NiExtraData* m_ppkExtra;
-};
 
 class NiAVObject : public NiObjectNET
 {

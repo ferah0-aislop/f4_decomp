@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <string.h>
+#include "BGSInventoryItem.h"
 
 class TESBoundObject;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
@@ -18,21 +19,6 @@ public:
 };
 extern bool DAT_140afd7b0(const BSExtraData *);
 
-class BGSInventoryItem {
-public:
-    class Stack {
-    public:
-        uint8_t referenceState[0x10];
-        Stack *spNextStack;
-        ExtraDataList *spExtra;
-        uint32_t uiCount;
-        uint16_t usFlags;
-    };
-    static BGSInventoryItem &GetScratchItem();
-    const Stack *GetStackAt(unsigned auiIndex) const;
-    TESBoundObject *pObject;
-    Stack *spStackData;
-};
 class TESContainer;
 class BGSInventoryList {
 public:
@@ -543,7 +529,7 @@ int lambda_4dacbd488d03addc31733c2f876cb7be::operator()(unsigned aStackID, unsig
                             if (ctx.pobj == it.p->pObject) {
                                 BGSInventoryItem &entry = *it.p;
                                 StackLookup lookup = {ctx.pobj, ctx.pstack, ctx.bfound, ctx.data};
-                                const BGSInventoryItem::Stack *s = entry.spStackData;
+                                const BGSInventoryItem::Stack *s = entry.pStackData;
                                 do {
                                     if (!s)
                                         break;

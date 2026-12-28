@@ -10,6 +10,7 @@
 #include <DirectXMath.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x14285b250
 namespace f4m_14285b250 {
@@ -159,17 +160,6 @@ public:
     unsigned __int64 m_uFlags;   // 108
 };
 
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-
-    T* m_pBase;                  // 08
-    unsigned short m_usMaxSize;  // 10
-    unsigned short m_usSize;     // 12
-    unsigned short m_usESize;    // 14
-    unsigned short m_usGrowBy;   // 16
-};
 
 template <class T>
 class NiPointer {

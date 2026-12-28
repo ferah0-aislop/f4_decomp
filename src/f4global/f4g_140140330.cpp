@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "TESFile.h"
 void *operator new[](size_t);
 void operator delete[](void *);
 
@@ -11,11 +12,6 @@ enum IdleChunk {
   IDLT = 'TLDI'
 };
 class TESIdleForm;
-class TESFile {
-public:
-  char fileState[0x2b8];
-  unsigned iChunkSize;
-};
 extern int FUN_1401316e0(TESFile *self);
 extern bool FUN_1401317f0(TESFile *self, void *apData, unsigned auiMaxSize);
 extern void FUN_140140ab0(TESFile *apFile, unsigned char count,
@@ -61,7 +57,7 @@ void BGSIdleCollection::Load(TESFile *apFile) {
       break;
     case IDLC: {
       MemoryContext context(0x62);
-      if (apFile->iChunkSize == 1) {
+      if (apFile->m_actualChunkSize == 1) {
         FUN_1401317f0(apFile, &cIdleCount, sizeof(cIdleCount));
       } else {
         unsigned icount = 0;

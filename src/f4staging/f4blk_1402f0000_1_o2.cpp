@@ -14,6 +14,9 @@
 #include "BaseExtraList.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeyword.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
 
 // @f4 0x1402f1160
 namespace f4m_1402f1160 {
@@ -75,11 +78,6 @@ public:
     uint64_t unk08;
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
 // The first part of the class: up to the components this function returns.
 class BGSMovableStatic :
@@ -1172,12 +1170,6 @@ public:
 };
 
 
-class TESDescription : public BaseFormComponent {
-public:
-    unsigned int uiFileOffset;
-    unsigned int uiChunkOffset;
-    void* pText;
-};
 
 class BGSModelMaterialSwap {
 public:
@@ -1293,15 +1285,6 @@ bool BGSMod::Attachment::Mod::CanBeUsedOnForm(TESForm* apForm, const ExtraDataLi
 
 // @f4 0x1402f1ce0
 namespace f4m_1402f1ce0 {
-// src: PC_PDB_2019 class and member names
-class BGSKeyword : public TESForm {
-public:
-    enum KeywordType {
-        kObjectModAssociation = 4 // src: reasoned from the mod filter's keyword type
-    };
-
-    static BGSKeyword* GetTypedKeywordByIndex(KeywordType type, unsigned short index);
-};
 
 struct INSTANCE_FILTER {
     unsigned int GetKeywordChance(BGSKeyword* keyword) const;
@@ -1310,11 +1293,6 @@ struct INSTANCE_FILTER {
 // src: PC_PDB_2019 component types
 
 
-class TESDescription : public BaseFormComponent {
-    unsigned int fileOffset;
-    unsigned int chunkOffset;
-    BSFixedString descriptionText;
-};
 
 namespace BSResource {
     struct ID;

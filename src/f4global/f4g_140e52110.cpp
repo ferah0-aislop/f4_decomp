@@ -32,6 +32,7 @@
 #include <DirectXMath.h>
 #include "LOADED_REF_DATA.h"
 #include "BGSEquipIndex.h"
+#include "NiNode.h"
 
 void* AllocateDefaultAlignedBytes(uint64_t auiSize);
 
@@ -281,7 +282,6 @@ class MovementControllerNPC;
 class MovementMessageActorCollision;
 class MovementMessageNewPath;
 class MovementMessageUpdateRequestImmediate;
-class NiNode;
 class NiPoint3;
 class NiPoint3A;
 class NiTransform;
@@ -608,10 +608,6 @@ public:
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
-// src: PDB 1.10.155 (the scene graph object: world transform and flags)
-class NiNode : public NiAVObject
-{
-};
 
 // src: PDB 1.10.155 (the weapon form: the weapon type in its data)
 class TESObjectWEAP

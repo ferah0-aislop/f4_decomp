@@ -13,6 +13,7 @@
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x14005a250
 namespace f4m_14005a250 {
@@ -158,8 +159,6 @@ inline long AtomicDecrement(volatile long* v)
 }
 
 
-class NiAVObject : public NiRefObject {
-};
 
 
 class BSFlattenedBoneRef {
@@ -275,7 +274,6 @@ unsigned int FanMotor::OnDetach(TESObjectREFR& arReference)
 
 // @f4 0x14005ae00
 namespace f4m_14005ae00 {
-class NiAVObject : public NiRefObject {};
 class hknpBSWorld;
 struct hknpBodyId {
     unsigned int value;

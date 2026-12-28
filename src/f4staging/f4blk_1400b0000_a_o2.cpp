@@ -6,6 +6,9 @@
 #include "BSSimpleList.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSPointerHandle.h"
+#include "TESFile.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1400ba1d0
 namespace f4m_1400ba1d0 {
@@ -111,7 +114,6 @@ public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
-class BGSKeyword : public TESForm {};
 class TESObjectREFR : public TESForm {};
 
 class BGSLoadGameBuffer {
@@ -385,44 +387,6 @@ class BSFile;
 class TESBitArrayFile;
 class TESObjectCELL;
 
-// Only the fields up to the chunk size are modelled.  src: PC_PDB_2019
-class TESFile {
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apBuffer, uint32_t auiSize);
-
-    uint32_t m_lastError;
-    TESFile* pThreadSafeParent;
-    uint64_t uiUnknown10; // the file map: meaning of its parts unknown here
-    uint64_t uiUnknown18;
-    uint64_t uiUnknown20;
-    uint64_t uiUnknown28;
-    uint64_t uiUnknown30;
-    uint64_t uiUnknown38;
-    void* spPageCache;
-    BSFile* m_pLockedFile;
-    BSFile* m_pFile;
-    TESBitArrayFile* pFormUserDataBitArray;
-    TESBitArrayFile* pFormVersionBitArray;
-    TESBitArrayFile* pFormIDBitArray;
-    char m_Filename[260]; // fixed-size path buffers in the real class
-    char m_Path[260];
-    char* m_pBuffer;
-    uint32_t m_uiBufferAllocSize;
-    uint32_t m_firstCellOffset;
-    uint32_t m_currCellOffset;
-    TESObjectCELL* m_pCurrCell;
-    uint32_t m_currRefOffset;
-    // m_currentform (FORM, 24 bytes): parts unknown
-    uint32_t uiUnknown29C;
-    uint32_t uiUnknown2A0;
-    uint32_t uiUnknown2A4;
-    uint32_t uiUnknown2A8;
-    uint32_t uiUnknown2AC;
-    uint32_t uiUnknown2B0;
-    CHUNK_ID m_currentchunkID;
-    uint32_t m_actualChunkSize;
-};
 
 class BSExtraData {
 public:
@@ -528,15 +492,6 @@ public:
     unsigned int m_handle;
 };
 
-// The typed pointer handle.  src: PC_PDB_2019
-template <class T, class H>
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) : m_handle(o.m_handle) {}
-    H m_handle;
-};
 
 // The activate data attached to a reference.  src: PC_PDB_2019
 struct REF_ACTIVATE_DATA
@@ -568,7 +523,7 @@ REF_ACTIVATE_DATA* GetActivateDataFromList(TESObjectREFR* apRef, BSSimpleList<RE
     while (node && (node->m_pkNext || node->m_item))
     {
         REF_ACTIVATE_DATA* item = node->m_item;
-        if (item->hActivateRef.m_handle.m_handle == href.m_handle.m_handle)
+        if (item->hActivateRef.m_handle == href.m_handle)
             return item;
         node = node->m_pkNext;
     }

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "TESForm.h"
+#include "TESFile.h"
 
 // @f4 0x140069000
 namespace f4m_140069000 {
@@ -910,10 +911,6 @@ enum CHUNK_ID {
   MODS = 'SDOM',
   MODT = 'TDOM',
   DEST = 'TSED'
-};
-class TESFile {
-public:
-  bool GetChunkData(void *, unsigned);
 };
 class TESForm {
 public:

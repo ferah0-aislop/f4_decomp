@@ -11,6 +11,11 @@
 #include "NiObject.h"
 #include "NiPointer.h"
 
+class BSFixedString;
+class NiCloningProcess;
+class NiExtraData;
+struct NiRTTI;
+
 class NiExtraDataContainer;
 class NiTimeController;
 
@@ -33,6 +38,23 @@ public:
     BSFixedString m_kName;                          // 0x10
     NiPointer<NiTimeController> m_spControllers;    // 0x18
     NiExtraDataContainer* pExtra;                   // 0x20
+
+    // Named by the units: address, units that write it so, and those that don't.
+    bool AddExtraData(BSFixedString const &,NiExtraData *);   // 0x141b97830: 4
+    bool AddExtraData(NiExtraData *);   // 0x141b978c0: 20
+    void CopyMembers(NiObjectNET *,NiCloningProcess &);   // 0x141b97360: 1
+    NiTimeController * GetController(NiRTTI const *) const;   // 0x141b97e00: 19
+    NiExtraData * GetExtraData(BSFixedString const &) const;   // 0x141b97a10: 82
+    NiExtraData * GetExtraDataAt(unsigned short) const;   // 0x140693e90: 2
+    BSFixedString const & GetName() const;   // 0x140043770: 1
+    bool InsertExtraData(NiExtraData *);   // 0x141b97d50: 2
+    void MoveExtraDataFrom(NiObjectNET &);   // 0x141b97ec0: 2
+    void PrependController(NiTimeController *);   // 0x141b97b70: 1
+    void RemoveAllControllers();   // 0x141b97d20: 2
+    void RemoveAllExtraData();   // 0x141b97ae0: 1
+    void RemoveController(NiTimeController *);   // 0x141b97c30: 10
+    bool RemoveExtraData(BSFixedString const &);   // 0x141b97a60: 17
+    void SetControllers(NiTimeController *);   // 0x141b97bf0: 1
 };
 
 // Layout verification (4 PC_PDB_2019 sizeof/offsetof static_asserts; offsetof comes from f4_common.h)

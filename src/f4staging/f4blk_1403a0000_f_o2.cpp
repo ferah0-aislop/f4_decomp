@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1403af3f0
 namespace f4m_1403af3f0 {
@@ -677,7 +678,6 @@ bool FUN_1403af940(ActorBase* actor, Form* criterion, int32_t minimumRank)
 namespace f4m_1403afa20 {
 class TESFileArray;
 
-class TESWorldSpace : public TESForm {};
 
 struct ExteriorCellData {
     int gridX;

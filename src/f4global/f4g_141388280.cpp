@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "BGSInventoryList.h"
 
 class BGSInventoryInterface;
 class FavoritesManager;
@@ -31,14 +32,7 @@ class CachedErrorMessageImpl;
 class TESContainer;
 
 // src: PDB 1.10.155  BGSInventoryList: the owner's items, guarded by RWLock; DataA holds the BGSInventoryItem array
-class BGSInventoryList
-{
-public:
-    unsigned char pad00[0x58];
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;   // 0x58
-    unsigned char pad70[0x8];
-    BSReadWriteLock RWLock;   // 0x78
-};
+
 
 namespace InventoryInterface
 {

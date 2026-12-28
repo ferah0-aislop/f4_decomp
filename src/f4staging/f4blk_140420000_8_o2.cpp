@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include <stdint.h>
+#include "BGSKeywordForm.h"
 
 // @f4 0x140428020
 namespace f4m_140428020 {
@@ -400,10 +401,6 @@ namespace BSContainer {
 enum ForEachResult { kContinue = 1, kStop = 0 };
 }
 
-class BGSKeywordForm {
-public:
-    static BGSKeywordForm* GetFormAsKeywordForm(TESForm* aForm);
-};
 
 class BGSInventoryItem {
 public:

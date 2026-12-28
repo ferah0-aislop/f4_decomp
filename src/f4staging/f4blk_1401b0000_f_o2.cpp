@@ -1,12 +1,12 @@
 // src/f4staging/f4blk_1401b0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiNode.h"
 
 
 // @f4 0x1401bfe50
 namespace f4m_1401bfe50 {
 class BSFadeNode;
-class NiNode;
 
 struct NiTransform
 {
@@ -45,9 +45,6 @@ public:
     uint64_t m_uFlags;
 };
 
-class NiNode : public NiAVObject
-{
-};
 
 class BipedAnim
 {

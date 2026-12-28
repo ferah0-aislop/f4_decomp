@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "NiObject.h"
 
 // @f4 0x141cac0d0
 namespace f4m_141cac0d0 {
@@ -30,9 +31,6 @@ public:
 };
 
 
-class NiObject : public NiRefObject
-{
-};
 
 class BSMultiBoundShape : public NiObject
 {
@@ -120,7 +118,6 @@ struct __declspec(align(16)) XMFLOAT4A {
 };
 }
 
-class NiObject : public NiRefObject {};
 
 class BSMultiBoundShape : public NiObject {
 public:

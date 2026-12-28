@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141030610
 namespace f4m_141030610 {
@@ -189,10 +190,6 @@ template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
     unsigned uiHandle;
 };
-template <class T, class Handle> class BSPointerHandle {
-public:
-    Handle hHandle;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 
@@ -322,7 +319,7 @@ extern BSHandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-    unsigned uiHandle = aHandle.hHandle.uiHandle;
+    unsigned uiHandle = aHandle.uiHandle;
     if (uiHandle) {
         unsigned uiIndex = uiHandle & 0x1fffff;
         unsigned uiAge = uiHandle & 0x3e00000;
@@ -331,7 +328,7 @@ inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
         unsigned uiEntryData = rEntry.uiEntryData;
         if (!((uiEntryData >> 26) & 1) || (uiEntryData & 0x3e00000) != uiAge ||
             ((unsigned)spSmartPointerOut.m_pObject->handleRef.m_uiRefCount >> 11) != uiIndex) {
-            aHandle.hHandle.uiHandle = 0;
+            aHandle.uiHandle = 0;
             spSmartPointerOut = 0;
         }
     } else

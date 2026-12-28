@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "TESFaction.h"
 
 // @f4 0x14009d540
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -27,7 +28,7 @@ namespace f4m_14009d540 {
 
 class Actor; class ActorCause; class AlchemyItem; class BGSDialogueBranch; class BGSEncounterZone; class BGSLocation;
 class BGSLocationRefType; class BGSMessage; class BGSScene; class BGSSoundCategory; class BGSSoundOutput; class Crime;
-class EnchantmentItem; class TESActorBase; class TESCombatStyle; class TESFaction; class TESForm; class TESGlobal;
+class EnchantmentItem; class TESActorBase; class TESCombatStyle;  class TESForm; class TESGlobal;
 class TESKey; class TESModel; class TESObjectREFR; class TESPackage; class TESQuest; class TESTopic; class TESTopicInfo;
 class TBO_InstanceData; class TESBoundObject;
 
@@ -359,7 +360,6 @@ public:
     unsigned char unknown018[0x8];
 };
 class TESBoundObject : public TESForm {};
-class TESFaction : public TESForm {};
 class AlchemyItem : public TESForm {};
 class BGSLocationRefType : public TESForm {};
 template <class T> __forceinline T* BGSLoadGameBuffer::LoadForm()

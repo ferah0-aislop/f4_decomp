@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "TESForm.h"
+#include "NiObjectNET.h"
 
 // @f4 0x14128bf60
 namespace f4m_14128bf60 {
@@ -121,13 +122,6 @@ public:
     T* m_pObject;
 };
 namespace BSStringPool { class Entry; }
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 template<class T,class Owner> class NiTFlags
 {
 public:

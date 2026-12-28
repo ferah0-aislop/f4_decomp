@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x142858050
 namespace f4m_142858050 {
@@ -168,19 +169,6 @@ public:
     NiPointer<NiCollisionObject> collisionObject;  // src: modding community (CommonLibF4, +0x100)
 };
 
-// An array of scene-graph pointers.  src: modding community (Buffout 4 PDB, name); layout src: modding community
-// (CommonLibF4 NiTArray)
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-
-    T* data;
-    uint16_t capacity;
-    uint16_t freeIndex;
-    uint16_t size;
-    uint16_t growBy;
-};
 
 // A scene-graph node with children.  src: RTTI; layout src: reasoned (children at +0x120)
 class NiNode : public NiAVObject {
@@ -216,8 +204,8 @@ template <>
 BSContainer::ForEachResult NiNode::FUN_1428580f0<AddToGroupE531183c>(AddToGroupE531183c& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.freeIndex; ++i) {
-        NiAVObject* child = children.data[i].get();
+    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.m_usSize; ++i) {
+        NiAVObject* child = children.m_pBase[i].get();
         if (child) {
             result = functor(child);
         }

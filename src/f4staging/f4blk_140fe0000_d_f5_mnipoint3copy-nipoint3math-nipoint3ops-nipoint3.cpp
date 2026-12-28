@@ -16,6 +16,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
 
 // @f4 0x140fedea0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -94,11 +95,6 @@ public:
   unsigned char ucFlags0;
   unsigned char ucFlags1; // 0x121: bit 3 = the hit-frame flag, bit 4 = keeps the calculate flag
   unsigned char ucFlags2; // 0x122: bit 2 = synced animation
-};
-class NiAVObject : public NiRefObject {
-public:
-  char sceneData[0x90];
-  NiPoint3 worldTranslate; // 0xa0
 };
 
 // The indirect call takes the reference and a first-person flag through slot 0x458.
@@ -406,7 +402,7 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
       FUN_141249d70(DAT_1458ceb28, cameraPos, true);
       NiPointer<NiAVObject> spTarget(FUN_1404a54a0(pCamera));
       if (spTarget) {
-        if (!((spTarget->worldTranslate - cameraPos).Length() > fVATSCameraCutAwayDistance.Float()) &&
+        if (!((spTarget->m_kWorld.m_Translate - cameraPos).Length() > fVATSCameraCutAwayDistance.Float()) &&
             aspCurrentCommand.pPtr->eAction != 9 && pCamera->eCamAction != 1) {
           FUN_1404a5600(false);
           FUN_14124a230(DAT_1458ceb28);

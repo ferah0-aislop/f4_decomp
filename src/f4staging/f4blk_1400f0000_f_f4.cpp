@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1400ff970
 namespace f4m_1400ff970 {
@@ -277,11 +278,6 @@ void TES::ReloadGridCells(bool abFullreload)
 
 // @f4 0x1400ffca0
 namespace f4m_1400ffca0 {
-class TESWorldSpace {
-public:
-    char formHeader[20];
-    unsigned formID;
-};
 class TESDataHandler;
 class ProcessLists;
 class BGSSaveLoadGame {
@@ -381,7 +377,7 @@ void TES::GridArrayLoad()
     if (DAT_1458d08b3) combined = true;
     DAT_145a73360->flags |= 0x10;
     if (DAT_1458d08b3 && DAT_1436d4de0)
-        FUN_14035db90(pWorldSpace->formID, startX, startY, pWorldSpace, 0);
+        FUN_14035db90(pWorldSpace->iFormID, startX, startY, pWorldSpace, 0);
     short gridSize = short(DAT_1436d9b50);
     for (short x = 0; x < gridSize; ++x) {
         for (short y = 0; y < gridSize; ++y) {

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "NiRefObject.h"
+#include "NiObject.h"
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -53,41 +54,6 @@ class NiSwitchNode;
 class BSFadeNode;
 class NiCloningProcess;
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual class BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    // Intervening virtual entries in the NiObject interface (not used here).
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual60();
-    virtual void UnknownVirtual68();
-    virtual void UnknownVirtual70();
-    virtual void UnknownVirtual78();
-    virtual void UnknownVirtual80();
-    virtual void UnknownVirtual88();
-    virtual void UnknownVirtual90();
-    virtual void UnknownVirtual98();
-    virtual void UnknownVirtualA0();
-    virtual void UnknownVirtualA8();
-    virtual void UnknownVirtualB0();
-    virtual void UnknownVirtualB8();
-    virtual void UnknownVirtualC0();
-    virtual void UnknownVirtualC8();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-
-    void CopyMembers(NiObject* pkDest, NiCloningProcess& kCloning);
-
-protected:
-    NiObject();
-};
 
 class NiBSplineData;
 class NiBSplineBasisData;

@@ -7,6 +7,7 @@
 #include <string.h>
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "MagicItem.h"
 
 // @f4 0x140d16020
 namespace f4m_140d16020 {
@@ -465,9 +466,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// A spell, enchantment or other magic item.  src: RTTI
-class MagicItem : public TESForm {
-};
 
 // The data handler.  src: RTTI
 class TESDataHandler {
@@ -601,9 +599,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// A spell, enchantment or other magic item.  src: RTTI
-class MagicItem : public TESForm {
-};
 
 // The data handler.  src: RTTI
 class TESDataHandler {

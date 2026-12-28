@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "TESBoundObject.h"
+#include "TESTexture.h"
 
 // @f4 0x1404c3470
 namespace f4m_1404c3470 {
@@ -594,7 +595,6 @@ struct MemoryContext {
     ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 namespace BSResource { struct ID { unsigned uiFile, uiExt, uiDir; }; }
-struct TESTexture { void *vtable; BSFixedString filename; };
 extern const char *FUN_141b41fe0(const BSFixedString *);
 extern BSTSmartPointer<BSTextureDB::QueuedHandles> const &FUN_1400eb450(void *);
 extern void FUN_141c97b30(void *, const BSResource::ID &, bool, bool, unsigned, bool, bool, bool);
@@ -620,7 +620,7 @@ void BGSTextureSet::QueueTextureSet(IO_TASK_PRIORITY aePriority, QueuedFile *apP
             unsigned level = DAT_146a8c6d4;
             FUN_141c97b30(queuedTextures.operator->(), TextureFileIDA[i], false, i == 4, level, false, srgb, true);
         } else {
-            const char *pfilename = FUN_141b41fe0(&TexturesA[i].filename);
+            const char *pfilename = FUN_141b41fe0(&TexturesA[i].TextureName);
             if (pfilename && *pfilename) {
                 char path[260];
                 strcpy_s(path, sizeof(path), "Data\\Textures\\");

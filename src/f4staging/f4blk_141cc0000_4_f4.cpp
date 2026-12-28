@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSSpinLock.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141cc4270
 namespace f4m_141cc4270 {
@@ -90,12 +91,6 @@ struct NiTransform {
     float scale;
 };
 struct NiBound { float center[3], radius; };
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
 class NiAVObject : public NiObjectNET {
 public:
     class NiNode* parent;

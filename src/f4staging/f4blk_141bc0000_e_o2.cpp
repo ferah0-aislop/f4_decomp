@@ -8,6 +8,9 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x141bce5f0
 namespace f4m_141bce5f0 {
@@ -168,63 +171,7 @@ class NiControllerManager;
 class NiObjectGroup;
 class NiStream;
 
-// src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39
-// (overload groups in descending slot order), static members, the size, 0x10)
-class NiObject : public NiRefObject
-{
-protected:
-    NiObject(const NiObject&);
-    NiObject();
-public:
-    NiObject& operator=(const NiObject&);
 
-    virtual ~NiObject();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess&);
-    virtual void LoadBinary(NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject* pObject);
-    virtual void ProcessClone(NiCloningProcess& kCloning);
-    virtual void PostLinkObject(NiStream&);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual NiObjectGroup* GetGroup() const;
-    virtual void SetGroup(NiObjectGroup*);
-    virtual NiControllerManager* IsNiControllerManager();
-
-    static const NiRTTI ms_RTTI;
-};
-
-// src: PDB 1.10.155 (class NiAVObject, base)
-class NiAVObject : public NiObject
-{
-};
 
 
 class NiSkinPartition;
@@ -508,9 +455,6 @@ public:
     float m_fScale;
 };
 
-class NiObject : public NiRefObject
-{
-};
 
 
 class NiAVObject : public NiObject
@@ -728,17 +672,6 @@ public:
     T* m_pObject;
 };
 
-template <class T> class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray() throw();
-    unsigned short GetSize() const throw() { return m_usSize; }
-    T& GetAt(unsigned int uiIndex) throw() { return m_pBase[uiIndex]; }
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiNode : public NiAVObject {
 public:

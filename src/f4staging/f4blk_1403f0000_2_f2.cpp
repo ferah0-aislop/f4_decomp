@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x1403f2c70
 namespace f4m_1403f2c70 {
@@ -106,20 +107,7 @@ public:
 };
 
 // src: PC_PDB_2019 (NiTObjectArray<NiPointer<NiControllerSequence> >); the element is the pointer the NiPointer holds
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
 
-    unsigned short GetSize() const { return m_usSize; }
-    T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-    T* m_pBase;                 // 0x08
-    unsigned short m_usMaxSize; // 0x10
-    unsigned short m_usSize;    // 0x12
-    unsigned short m_usESize;   // 0x14
-    unsigned short m_usGrowBy;  // 0x16
-};
 
 // src: PC_PDB_2019 (NiTPrimitiveSet<NiControllerSequence *>)
 template <class T>

@@ -12,6 +12,7 @@
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1409e8210
 namespace f4m_1409e8210 {
@@ -372,12 +373,6 @@ extern TESDataHandler* DAT_1458cf080;  // TESDataHandler singleton
 
 namespace BGSMod { namespace Attachment { class Mod; } }
 
-// src: PC_PDB_2019 (class BGSKeyword)
-class BGSKeyword
-{
-public:
-    const char* GetDisplayName() const;
-};
 
 void FUN_141b10fd0(BSTArrayHeapAllocator* apAllocator) throw();  // BSTArrayHeapAllocator()
 void FUN_141b10d00(BSTArrayBase* apBase) throw();                // BSTArrayBase()

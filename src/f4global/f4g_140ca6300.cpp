@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "ActorValue.h"
 #include "BSSpinLock.h"
+#include "BGSInventoryItem.h"
 
 // BSReadWriteLock.h declares the layout without its out-of-line lock methods.
 void FUN_141b10930(BSReadWriteLock* apLock); // BSReadWriteLock::LockForRead
@@ -128,16 +129,6 @@ public:
     uint16_t usRating; // 0x2a4
 };
 
-// src: PC_PDB_2019 (class BGSInventoryItem, size 0x10)
-class BGSInventoryItem
-{
-public:
-    bool IsEquipped(unsigned int auiIndex) const; // 0x1401a6c20
-    TBO_InstanceData* GetInstanceData(unsigned int auiIndex) const; // 0x1401a61f0
-
-    TESBoundObject* pObject; // 0x00
-    void* pStackData; // 0x08
-};
 
 // src: PC_PDB_2019 (class BGSInventoryList, size 0x80)
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>

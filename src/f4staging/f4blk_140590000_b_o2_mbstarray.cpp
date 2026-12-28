@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "CHUNK_ID.h"
 #include <new>
+#include "TESFile.h"
 
 // @f4 0x14059ba40
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -14,14 +15,6 @@ namespace f4m_14059ba40 {
 
 class TESPackage;
 
-// src: PC_PDB_2019 0x1401316e0, 0x140131730, 0x1401317f0
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool NextChunk();
-    bool GetChunkData(void* data, unsigned int size);
-};
 
 // src: RTTI and symbols for the array and its insertion members
 template <class T, class Allocator>

@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <new>
 #include "BSSimpleList.h"
+#include "MagicItem.h"
 
 // @f4 0x140c4f1b0
 namespace f4m_140c4f1b0 {
@@ -121,7 +122,6 @@ public:
   virtual ~TESForm();
 };
 class TESBoundObject : public TESForm {};
-class MagicItem : public TESBoundObject {};
 class BGSLoadGameBuffer {
 public:
   template <class T> void Read(T &field) {

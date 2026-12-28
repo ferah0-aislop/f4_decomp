@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140af4380
 namespace f4m_140af4380 {
@@ -438,13 +439,6 @@ public:
     }
 };
 
-class BGSInventoryItem
-{
-public:
-    class Stack;
-    TESBoundObject* pObject;
-    BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStackData;
-};
 
 class BSReadWriteLock
 {
@@ -706,13 +700,6 @@ public:
     }
 };
 
-class BGSInventoryItem
-{
-public:
-    class Stack;
-    TESBoundObject* pObject;
-    BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStackData;
-};
 
 class BSReadWriteLock
 {

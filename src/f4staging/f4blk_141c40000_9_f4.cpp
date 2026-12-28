@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <new>
+#include "NiObject.h"
 
 // @f4 0x141c49010
 namespace f4m_141c49010 {
@@ -203,7 +204,6 @@ public:
 };
 class MemoryManager;
 class NiKeyBasedInterpolator;
-class NiObject;
 class NiQuatTransform;
 class NiStream;
 extern void FUN_141c2c980(NiKeyBasedInterpolator *self, class NiStream & kStream);
@@ -215,16 +215,6 @@ extern class NiObject * FUN_141bba130(NiStream *self);
 
 extern char DAT_1438cc980[];
 extern unsigned DAT_1438cce00;
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (!newRefCount) DeleteThis();
-    }
-};
 class NiFloatData : public NiObject {};
 class NiKeyBasedInterpolator {
     char interpolationState[24];
@@ -266,7 +256,7 @@ void BSTreadTransfInterpolator::LoadBinary(NiStream& arStream)
     NiFloatData* data = static_cast<NiFloatData*>(FUN_141bba130(&arStream));
     NiFloatData* old = spLerpData;
     if (old != data) {
-        if (data) _InterlockedIncrement(&data->refCount);
+        if (data) _InterlockedIncrement(reinterpret_cast<long*>(&data->m_uiRefCount));
         spLerpData = data;
         if (old) old->DecRefCount();
     }

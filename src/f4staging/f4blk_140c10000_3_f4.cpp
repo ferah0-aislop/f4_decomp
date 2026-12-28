@@ -9,6 +9,7 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x140c13930
 namespace f4m_140c13930 {
@@ -90,12 +91,6 @@ public:
     virtual ~IKeywordFormBase();
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywords;      // +10 guess
-    unsigned int uiNumKeywords;  // +18 guess
-};
 
 class EffectItem;
 class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordForm {

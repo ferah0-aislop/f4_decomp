@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stddef.h>
+#include "TESFile.h"
 
 // @f4 0x1403bc430
 namespace f4m_1403bc430 {
@@ -128,11 +129,6 @@ public:
     bool Set(const char* apString, size_t auiSize);
 };
 
-class TESFile {
-public:
-    char pad00[0x70];
-    char cFilename[260];
-};
 
 class TESForm {
 public:
@@ -152,7 +148,7 @@ void TESObjectCELL::GetLocalMapTexturePath(BSStringT<char, -1, DynamicMemoryMana
     char ppath[260];
     TESFile* pFile = GetFile(0);
     if (pFile) {
-        FormatTextBuffer(ppath, 260, "%s%s", ".\\Data\\Textures\\Maps\\", pFile->cFilename);
+        FormatTextBuffer(ppath, 260, "%s%s", ".\\Data\\Textures\\Maps\\", pFile->m_Filename);
         ppath[strlen(ppath) - 4] = '\0';
         strcat_s(ppath, 260, DAT_142c4bc50);
     } else {

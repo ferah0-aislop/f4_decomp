@@ -21,6 +21,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1404f56d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -42,7 +43,6 @@ public:
     ~BSPointerHandle() {}
 };
 
-class TESWorldSpace;
 class DoorTeleportData;
 struct REFR_LOCK;
 class BSPathingLocation;
@@ -94,9 +94,6 @@ static_assert(offsetof(TESForm, iFormID) == 0x14, "form id");
 static_assert(offsetof(TESObjectREFR, data) + offsetof(OBJ_REFR, Location) == 0xD0, "reference position");
 static_assert(sizeof(((NiPoint3*)nullptr)->x) == 4 && offsetof(NiPoint3, y) == 4 && offsetof(NiPoint3, z) == 8, "coordinate layout");
 
-class TESWorldSpace : public TESForm
-{
-};
 
 
 class Actor : public TESObjectREFR

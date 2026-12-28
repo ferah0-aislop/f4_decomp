@@ -7,6 +7,9 @@
 #include "TESForm.h"
 #include <stddef.h>
 #include "BSSpinLock.h"
+#include "NiAVObject.h"
+#include "BGSSaveLoadFormHeader.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x140fbb120
 namespace f4m_140fbb120 {
@@ -654,8 +657,6 @@ extern "C" unsigned char DAT_f4d_fold[];
 class TESForm;
 struct Actor;
 struct BGSSaveGameBuffer;
-struct BGSSaveFormBuffer;
-struct BGSSaveLoadFormHeader;
 struct TESObjectREFR;
 struct Hazard;
 
@@ -720,14 +721,7 @@ struct BGSSaveGameBuffer {
     }
 };
 
-struct BGSSaveFormBuffer : BGSSaveGameBuffer {
-    BGSSaveLoadFormHeader* Header;
-    TESForm* pForm;
-};
 
-struct BGSSaveLoadFormHeader {
-    uint8_t data[16];
-};
 
 struct TESObjectREFR {
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
@@ -1171,13 +1165,6 @@ void Hazard::FUN_140fbbec0(ActorCause* cause)
 namespace f4m_140fbbef0 {
 // src: PC_PDB_2019 0x140fbbef0
 
-class NiAVObject {
-public:
-    virtual void Unk0();
-    virtual void Unk1();
-    volatile long refCount;
-    uint8_t pad[8];
-};
 extern "C" NiAVObject* FUN_140320a60(void* self, void* refr, void* parent, bool a, bool b, bool c, void* light, float f, bool d);
 
 class Hazard {
@@ -1338,10 +1325,10 @@ void Hazard::AttachLight()
     NiAVObject* result = FUN_140320a60(lightdata, this, obj, true, true, false, nullptr, 0.0f, false);
     NiAVObject* old = field138;
     if (old != result) {
-        if (result) _InterlockedIncrement(&result->refCount);
+        if (result) _InterlockedIncrement(reinterpret_cast<volatile long*>(&result->m_uiRefCount));
         field138 = result;
         if (old) {
-            if (_InterlockedDecrement(&old->refCount) == 0) {
+            if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&old->m_uiRefCount)) == 0) {
                 void* ovt = *(void**)old;
                 ((void (*)(NiAVObject*))((void**)ovt)[1])(old);
             }

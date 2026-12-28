@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 
 // @f4 0x141c121f0
 namespace f4m_141c121f0 {
@@ -41,7 +42,6 @@ public:
     T* m_pObject;
 };
 
-class NiObject;
 
 class NiBinaryStream {
 public:
@@ -118,8 +118,6 @@ inline void NiStreamLoadBinary(NiStream& kStream, T& kValue)
     kStream.Istr().BinaryRead(&kValue, sizeof(T));
 }
 
-class NiObject : public NiRefObject {
-};
 class NiInterpolator : public NiObject {
 };
 class NiBlendInterpolator : public NiInterpolator {

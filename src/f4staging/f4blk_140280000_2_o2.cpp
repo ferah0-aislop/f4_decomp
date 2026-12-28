@@ -8,6 +8,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "BSFixedString.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140282020
 namespace f4m_140282020 {
@@ -733,12 +734,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : handle(o.handle) {}
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const Handle& o) : Handle(o) {}
-};
 
 class TESObjectREFR {
 public:

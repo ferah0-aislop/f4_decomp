@@ -7,6 +7,7 @@
 #include <new>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x1401b3400
 namespace f4m_1401b3400 {
@@ -137,44 +138,6 @@ public:
     };
 };
 
-// Layout reduced to what this function reaches.
-class TESFile
-{
-public:
-    bool GetChunkData(void* apBuffer, uint32_t auiSize);
-    bool GetChunkData(char* apBuffer);
-
-    unsigned long long uiUnknown0;   // m_lastError, meaning unknown
-    TESFile* pThreadSafeParent;
-    unsigned long long uiUnknown10;   // ThreadSafeFileMap, meaning unknown
-    unsigned long long uiUnknown18;   // ThreadSafeFileMap, meaning unknown
-    unsigned long long uiUnknown20;   // ThreadSafeFileMap, meaning unknown
-    unsigned long long uiUnknown28;   // ThreadSafeFileMap, meaning unknown
-    unsigned long long uiUnknown30;   // ThreadSafeFileMap, meaning unknown
-    unsigned long long uiUnknown38;   // ThreadSafeFileMap, meaning unknown
-    unsigned long long uiUnknown40;   // spPageCache, meaning unknown
-    BSFile* m_pLockedFile;
-    BSFile* m_pFile;
-    TESBitArrayFile* pFormUserDataBitArray;
-    TESBitArrayFile* pFormVersionBitArray;
-    TESBitArrayFile* pFormIDBitArray;
-    char m_Filename[260];
-    char m_Path[260];
-    char* m_pBuffer;
-    unsigned int m_uiBufferAllocSize;
-    unsigned int m_firstCellOffset;
-    unsigned int m_currCellOffset;
-    TESObjectCELL* m_pCurrCell;
-    unsigned int m_currRefOffset;
-    unsigned int uiCurrentFormType;   // m_currentform
-    unsigned int uiUnknown2A0;   // m_currentform, meaning unknown
-    unsigned int uiCurrentFormFlags;   // m_currentform
-    unsigned int uiUnknown2A8;   // m_currentform, meaning unknown
-    unsigned int uiUnknown2AC;   // m_currentform, meaning unknown
-    unsigned int uiUnknown2B0;   // m_currentform, meaning unknown
-    unsigned int m_currentchunkID;
-    unsigned int m_actualChunkSize;
-};
 
 class BGSLocalizedStringIL
 {
@@ -233,12 +196,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed) throw();
 }
 
-class TESFile
-{
-public:
-    unsigned char pad00[0x70];
-    char cFilename[0x104];   // 70
-};
 
 class BGSLocalizedStringFileMgr;
 // looks auiID up in the manager's string file and stores the text in arString
@@ -353,7 +310,7 @@ void BGSLocalizedStringIL::ResolveID(const TESFile& arFile, unsigned int auiID)
     }
     else
     {
-        BSFixedString kfilename(arFile.cFilename);
+        BSFixedString kfilename(arFile.m_Filename);
         BGSLocalizedStringFileMgr* pmgr;
         unsigned int uiCRC;
         if (!DAT_1436d9598.GetAt(kfilename, pmgr, uiCRC) || !pmgr)

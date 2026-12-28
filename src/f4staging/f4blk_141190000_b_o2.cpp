@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14119b900
 namespace f4m_14119b900 {
@@ -33,8 +34,6 @@ public:
     uint32_t uiHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {};
 
 class Actor;
 class BSPathingLOSGridMap;

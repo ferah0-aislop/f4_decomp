@@ -3,6 +3,7 @@
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BGSLoadGameBuffer.h"
 
 class BGSSynchronizedAnimationInstance;
 
@@ -25,12 +26,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer, 0x28 bytes)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
-};
 
 // src: PC_PDB_2019 (BGSSynchronizedAnimationInstance: reference counted, the count at 0x8)
 class BGSSynchronizedAnimationInstance

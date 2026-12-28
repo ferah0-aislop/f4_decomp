@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140b27840
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -97,13 +98,6 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-class BGSInventoryItem {
-public:
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* pObject;
-    void* spStackData;
-};
 
 class BGSInventoryList {
 public:

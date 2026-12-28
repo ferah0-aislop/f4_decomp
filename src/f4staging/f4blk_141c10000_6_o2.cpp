@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141c16430
 namespace f4m_141c16430 {
@@ -249,7 +250,6 @@ void Sequence_141c16910::FUN_141c16910(BinaryStream* stream)
 namespace f4m_141c169a0 {
 class NiRTTI {};
 class NiTimeController;
-class NiAVObject;
 class NiInterpolator;
 struct IDTag;
 struct InterpArrayItem;
@@ -260,7 +260,6 @@ struct NiObjectNET
     volatile long refCount;
 };
 
-class NiAVObject : public NiObjectNET {};
 
 struct BlendItem
 {

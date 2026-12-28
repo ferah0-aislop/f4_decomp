@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <type_traits>
+#include "NiTObjectArray.h"
 
 // @f4 0x14284a0b0
 namespace f4m_14284a0b0 {
@@ -327,18 +328,6 @@ public:
     unsigned char ucPreviousMeshLODLevel;
 };
 
-// src: modding community
-template <class T>
-class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {

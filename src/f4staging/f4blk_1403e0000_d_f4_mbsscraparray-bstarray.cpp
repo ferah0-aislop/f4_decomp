@@ -11,6 +11,7 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "TESForm.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1403edf30
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -59,9 +60,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 BGSKeyword (TESForm base)
-class BGSKeyword : public TESForm {
-};
 
 // shared/formcomponents/ikeywordformbase.h:20 (flag-only copy of IKeywordFormBase.h)
 class IKeywordFormBase {

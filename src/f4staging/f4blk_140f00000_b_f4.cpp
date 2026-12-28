@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x140f0b0d0
 namespace f4m_140f0b0d0 {
@@ -156,7 +158,6 @@ public:
   unsigned int iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -166,8 +167,6 @@ public:
   };
 };
 
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];
@@ -353,7 +352,6 @@ class PackageLocation;
 class PackageTarget;
 class TESPackage;
 class TESObjectREFR;
-class HandleManager;
 
 inline bool IsBitSet(unsigned int auiFlags, unsigned int auiBit)
 {
@@ -401,10 +399,6 @@ public:
     unsigned int iBits;
 };
 
-// src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -419,8 +413,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 extern ObjectRefHandle DAT_1438cce04;

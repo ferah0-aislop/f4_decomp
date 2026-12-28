@@ -18,6 +18,8 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 
+template<class T0> class NiPointer;
+
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
 class bhkNiCollisionObject;
@@ -89,4 +91,14 @@ public:
     virtual NiObjectGroup* GetGroup() const;                           // slot 37 (+0x128)
     virtual void SetGroup(NiObjectGroup* apGroup);                     // slot 38 (+0x130)
     virtual NiControllerManager* IsNiControllerManager();              // slot 39 (+0x138)
+
+    // Named by the units: address, units that write it so, and those that don't.
+    NiObject * Clone();   // 0x141b94b00: 20
+    NiObject * Clone(NiCloningProcess &);   // 0x141b94be0: 22
+    void CopyMembers(NiObject *,NiCloningProcess &);   // 0x141b949a0: 10
+    void CreateDeepCopy(NiPointer<NiObject> &);   // 0x141b94d80: 1
+    NiObject * CreateSharedClone(NiCloningProcess &);   // 0x141b94c30: 3
+    static NiObject * DynamicCast(NiRTTI const *,NiObject const *);   // 0x1401c8980: 3
+    bool IsSameAs(NiObject const *);   // 0x142649b80: 1
+    bool IsValid();   // 0x1425fcc00: 1
 };

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1400b9000
 namespace f4m_1400b9000 {
@@ -1003,7 +1004,6 @@ public:
     virtual void Func50();
     virtual TESObjectREFR* AsReference();   // 0x198
 };
-class BGSKeyword : public TESForm {};
 
 extern BGSKeyword* DAT_1458df790;
 extern BGSKeyword* DAT_1458df6b0;

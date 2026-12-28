@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiObject.h"
 
 // @f4 0x141c17040
 namespace f4m_141c17040 {
@@ -108,40 +109,6 @@ private:
     T* m_pObject;
 };
 
-// src: PDB 1.10.155 (base, slot 26 CreateClone, CopyMembers, CreateSharedClone and their parameters); the slots this
-// function does not call are named by their vtable offsets
-class NiObject : public NiRefObject
-{
-public:
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-
-    void CopyMembers(NiObject* pkDest, NiCloningProcess& kCloning);
-    NiObject* CreateSharedClone(NiCloningProcess& kCloning);
-};
 
 // src: PDB 1.10.155 (base)
 class NiInterpolator : public NiObject

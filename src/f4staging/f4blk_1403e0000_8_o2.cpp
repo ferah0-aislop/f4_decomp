@@ -8,6 +8,8 @@
 #include <stdint.h>
 #include <memory>
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
+#include "NiNode.h"
 
 // @f4 0x1403e80b0
 namespace f4m_1403e80b0 {
@@ -25,11 +27,6 @@ struct BSUntypedPointerHandle
     unsigned value;
 };
 
-template <class T, class H>
-struct BSPointerHandle
-{
-    H handle;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 typedef BSSimpleList<RefHandle> RefList;
@@ -46,7 +43,7 @@ static inline RefList* InitRefListNode(RefList* node, const RefHandle& item)
 // src: PC_PDB_2019 0x1403e80b0
 void FUN_1403e80b0(RefList* self, const RefHandle& item, RefAllocFn apAllocateFn, void* apArg)
 {
-    if (item.handle.value != 0)
+    if (item.value != 0)
     {
         RefList* last = self;
         RefList** next = &self->m_pkNext;
@@ -59,7 +56,7 @@ void FUN_1403e80b0(RefList* self, const RefHandle& item, RefAllocFn apAllocateFn
             } while (*next);
         }
 
-        if (last->m_item.handle.value != 0)
+        if (last->m_item.value != 0)
         {
             if (apAllocateFn)
             {
@@ -718,18 +715,6 @@ extern void FUN_141b0f450(MemoryManager*, int*);
 extern void FUN_141b0f2e0(MemoryManager*, void*, bool);
 extern void FUN_1403e7410(void*);
 
-class NiNode {
-public:
-    virtual ~NiNode();
-    virtual void DeleteThis();
-    long refCount;
-    void DecRefCount()
-    {
-        unsigned newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0)
-            DeleteThis();
-    }
-};
 
 namespace {
 class QueuedNodeAttaches {

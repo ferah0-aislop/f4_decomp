@@ -12,6 +12,7 @@
 #include <float.h>
 #include <new>
 #include <stdlib.h>
+#include "TESWorldSpace.h"
 
 // @f4 0x1403ba3c0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -25,7 +26,6 @@ namespace f4m_1403ba3c0 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class DoorTeleportData;
-class TESWorldSpace;
 typedef bool (*ReferenceVisitor)(TESObjectREFR *, __int64);
 
 class TESObjectCELL {
@@ -48,11 +48,6 @@ class DoorTeleportData {
 public:
   const NiPoint3 &GetTeleportPosition();
   TESObjectCELL *GetTeleportCell();
-};
-class TESWorldSpace {
-public:
-  void EnumReferencesCloseToPoint(const NiPoint3 &, float, const NiPoint3 &,
-                                  float, ReferenceVisitor, __int64);
 };
 struct VisitedCells {
   struct Node {

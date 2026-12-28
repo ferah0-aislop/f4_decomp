@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <stdlib.h>
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1400f52e0
 namespace f4m_1400f52e0 {
@@ -366,18 +367,11 @@ class TESDataHandler
   public:
     void UnloadCell(TESObjectCELL*);
 };
-class TESWorldSpace;
 class ExteriorCellLoader
 {
   public:
     void QueueCellLoad(TESWorldSpace*, short, short, bool);
     unsigned QueuedCellCount() const;
-};
-class TESWorldSpace
-{
-  public:
-    char worldData[0x88];
-    unsigned char cFlags;
 };
 class BGSSaveLoadGame
 {

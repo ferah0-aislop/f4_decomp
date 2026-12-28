@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include <new>
+#include "NiAVObject.h"
 
 // @f4 0x14026bb10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -26,8 +27,6 @@ namespace f4m_14026bb10 {
 
 
 class TESObjectCELL;
-class NiAVObject : public NiRefObject {
-};
 
 class PlayerCharacter {
 public:

@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14080d000
 namespace f4m_14080d000 {
@@ -79,10 +80,6 @@ public:
     uint32_t iHandle;
 };
 
-// A typed handle.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Unknown14080d000Handle;
 

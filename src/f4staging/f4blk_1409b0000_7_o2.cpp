@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1409b7020
 namespace f4m_1409b7020 {
@@ -147,12 +148,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class T_HANDLE>
-class BSPointerHandle
-{
-public:
-    T_HANDLE kHandle;
-};
 
 template <class T1, class T2>
 struct BSTTuple
@@ -267,9 +262,6 @@ template <unsigned int A, unsigned int B>
 class BSUntypedPointerHandle {
 public:
     uint32_t iBits;
-};
-template <class T, class H>
-class BSPointerHandle : public H {
 };
 
 template <class A, class B>

@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiObject.h"
 
 // @f4 0x141c34010
 namespace f4m_141c34010 {
@@ -398,13 +399,7 @@ namespace f4m_141c343e0 {
 extern bool DAT_142e1f308;   // the value that marks an interpolator's bool as invalid
 
 // Private stand-ins until include/ has the types; fields named in our own words.
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiBoolData)
 class NiBoolData : public NiObject

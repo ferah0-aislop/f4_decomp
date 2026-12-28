@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140856050
 namespace f4m_140856050 {
@@ -316,7 +317,6 @@ extern bool FUN_140023740(const unsigned &handle, Actor *&reference);
 template <unsigned A, unsigned B> struct BSUntypedPointerHandle {
   unsigned handle;
 };
-template <class T, class H> struct BSPointerHandle : H {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 template <class T, class Allocator> class BSTArray;
 typedef BSTArray<ActorHandle, BSTArrayHeapAllocator> HandleList;

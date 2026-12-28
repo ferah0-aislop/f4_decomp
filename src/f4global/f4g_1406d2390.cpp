@@ -8,10 +8,11 @@
 #include "BSHandleRefObject.h"
 #include "OBJ_REFR.h"
 #include "ExtraDataList.h"
+#include "TESFaction.h"
+#include "BGSInventoryItem.h"
 
 class Actor;
 extern TESObjectREFR* DAT_1459d6fd0;
-class BGSInventoryItem;
 class BGSInventoryList;
 class BGSPackageDataObjectList;
 class BGSKeyword;
@@ -53,9 +54,6 @@ class TESActorBase : public TESBoundObject
 {
 };
 
-class TESFaction : public TESBoundObject
-{
-};
 
 
 template<> class BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>
@@ -382,14 +380,6 @@ public:
     void SortedInsert(ObjectListItem& rItem);
 };
 
-class BGSInventoryItem
-{
-public:
-    bool IsEquipped(unsigned int uiCount) const;
-    static BGSInventoryItem& GetScratchItem();
-    TESBoundObject* pObject; // 0x0
-    uint8_t unknown008[0x8];
-};
 
 class BGSInventoryList
 {

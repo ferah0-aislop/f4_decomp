@@ -10,6 +10,8 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "TESFile.h"
 
 // @f4 0x1406a9030
 namespace f4m_1406a9030 {
@@ -454,13 +456,6 @@ bool BGSPackageDataBool::Compare(const IPackageData* apCompare) const {
 namespace f4m_1406a9640 {
 enum CHUNK_ID { CHUNK_CNAM = 0x4d414e43 };
 
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apBuffer, unsigned int auiSize);
-    bool NextChunk();
-};
 
 class IPackageData
 {
@@ -1002,7 +997,6 @@ public:
 	unsigned int handle;
 };
 
-template <class T, class U> class BSPointerHandle : public U {};
 
 
 template <class T, class M> class BSPointerHandleManagerInterface {
@@ -1131,13 +1125,6 @@ void BGSPackageDataRefOLD::GetDescription(BSStringDyn& arBuf, TESForm*) const
 namespace f4m_1406a9c70 {
 enum CHUNK_ID { kCNAM = 'MANC' };
 
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* data, unsigned int size);
-    bool NextChunk();
-};
 
 class BGSPackageDataRefOLD
 {
@@ -1353,13 +1340,6 @@ namespace f4m_1406a9e80 {
 enum CHUNK_ID { CHUNK_PLDT = 0x54444c50 };
 struct PACK_LOC_FILE { uint64_t a; uint64_t b; };
 
-class TESFile
-{
-public:
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void* apBuffer, unsigned int auiSize);
-    bool NextChunk();
-};
 
 class PackageLocation
 {

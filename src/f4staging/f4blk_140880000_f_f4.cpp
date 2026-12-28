@@ -17,6 +17,8 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
 
 // @f4 0x14088f6e0
 namespace f4m_14088f6e0 {
@@ -320,12 +322,6 @@ public:
     DestructibleObjectData* pData;  // +08 guess
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    BGSKeyword** pKeywords;      // +10 guess
-    unsigned int uiNumKeywords;  // +18 guess
-};
 
 // Component names follow the weapon's vtables. Member names below are inferred.
 class TESIcon : public BaseFormComponent { BSFixedString textureName; };
@@ -348,12 +344,6 @@ class BGSBlockBashData : public BaseFormComponent
     class BGSMaterialType* material;
 };
 class BGSLocalizedStringDL { uint32_t stringID; };
-class TESDescription : public BaseFormComponent
-{
-    uint32_t uiUnknown08; // meaning unknown
-    uint32_t uiUnknown0C; // meaning unknown
-    BGSLocalizedStringDL description;
-};
 class BGSInstanceNamingRulesForm : public BaseFormComponent { class BGSInstanceNamingRules* rules; };
 class TBO_InstanceData
 {

@@ -9,6 +9,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "TESFullName.h"
+#include "TESFile.h"
 
 // @f4 0x1405d4500
 namespace f4m_1405d4500 {
@@ -205,7 +206,6 @@ class BGSRefAlias;
 class BGSRefCollectionAlias;
 class MemoryManager;
 class TESCondition;
-class TESFile;
 class TESForm;
 class TESQuest;
 class TESQuestStage;
@@ -230,13 +230,6 @@ public:
   };
 };
 
-class TESFile {
-public:
-  char fileState[0x2b0];
-  unsigned short formVersion;
-  char chunkHeader[6];
-  unsigned uiChunkSize, fileSize, fileOffset;
-};
 extern int FUN_1401312a0(TESFile *self);
 extern void FUN_140154520(TESForm *self, class TESFile *apFile);
 extern void FUN_140153d70(TESForm *self, bool abInit);
@@ -474,7 +467,7 @@ bool TESQuest::Load(TESFile *apFile) {
   MemoryContext questContext(0x62);
   bool persistent = (data.flags & 0x8000) != 0;
   unsigned char itemIndex = 0;
-  FUN_1405d5e60(this, apFile, apFile->fileOffset);
+  FUN_1405d5e60(this, apFile, apFile->m_fileoffset);
   if (DAT_143715ad8) {
     unsigned index =
         static_cast<unsigned>(reinterpret_cast<size_t>(this) >> 3) &
@@ -506,9 +499,9 @@ bool TESQuest::Load(TESFile *apFile) {
     switch (chunk) {
     case 'DIDE': {
       MemoryContext editorContext(0x62);
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
-      FUN_1401317f0(apFile, buffer, apFile->uiChunkSize);
+      FUN_1401317f0(apFile, buffer, apFile->m_actualChunkSize);
       SetFormEditorID(buffer);
       break;
     }

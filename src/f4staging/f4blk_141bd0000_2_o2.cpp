@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiObject.h"
 
 // @f4 0x141bd2030
 namespace f4m_141bd2030 {
@@ -527,7 +528,6 @@ struct NiBinaryStream {
     }
 };
 
-class NiObject;
 struct NiStream {
     struct Methods {
         void* preceding[11];
@@ -540,10 +540,6 @@ struct NiStream {
     void SaveLink(const NiObject* object) { methods->saveLink(this, object); }
 };
 
-class NiObject {
-public:
-    uint8_t objectData[0x10];
-};
 struct NiPoint4 { float x, y, z, w; };
 struct NiBound { NiPoint3 center; float radius; };
 struct NiColorA { float r, g, b, a; };

@@ -10,6 +10,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x14073b180
 namespace f4m_14073b180 {
@@ -25,7 +27,6 @@ class BSPointerHandle : private Handle {};
 
 
 
-class NiAVObject : public NiRefObject {};
 
 
 template <class T, class Manager>
@@ -155,7 +156,7 @@ namespace f4m_14073b670 {
 // src: PC_PDB_2019 0x14073b670
 class BGSLoadGameBuffer{public:void FUN_140d06e20(void*,unsigned,unsigned);void FUN_140d06bc0(unsigned*);void FUN_140d06c40(char*);};void FUN_140009f10(BGSLoadGameBuffer*,unsigned*);
 class TESForm{public:virtual~TESForm();};TESForm*FUN_140152c90(unsigned);
-class NiAVObject{public:virtual void slot0();virtual void DeleteThis();long refs;};class NiNode:public NiAVObject{};
+class NiAVObject{public:virtual void slot0();virtual void DeleteThis();long refs;};
 template<class T>class NiPointer{public:T*p;void Assign(T*value){T*old=p;if(old!=value){if(value)_InterlockedIncrement(&value->refs);p=value;if(old&&_InterlockedDecrement(&old->refs)==0)old->DeleteThis();}}};
 class BSFixedString{public:const char*data;BSFixedString(const char*);~BSFixedString();};NiAVObject*FUN_141c93980(NiNode*,const BSFixedString&,bool,bool);
 struct ArrayStorage:BSTArrayHeapAllocator,BSTArrayBase{};

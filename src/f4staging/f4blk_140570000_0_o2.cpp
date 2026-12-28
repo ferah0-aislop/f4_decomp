@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSPointerHandle.h"
+#include "TESFile.h"
 
 // @f4 0x140570230
 namespace f4m_140570230 {
@@ -187,11 +189,6 @@ public:
     uint32_t m_uHandle;
 };
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-    H m_handle;
-};
 
 class Actor;
 class BGSEntryPointPerkEntry;
@@ -760,11 +757,6 @@ namespace f4m_140570900 {
 // Loads a form record from the plugin file: reads every chunk (bounds, name,
 // description, icon, colour data, perk-style entries, conditions).
 
-struct TESFile
-{
-    uint64_t unk000[87];
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -902,7 +894,7 @@ bool EntryForm::FUN_140570900(TESFile* file)
             break;
         case 0x41544144:
             {
-                uint32_t size = file->chunkSize;
+                uint32_t size = file->m_actualChunkSize;
                 if (size != 5) {
                 if (size == 3) {
                     Bytes3 value;
@@ -939,9 +931,9 @@ bool EntryForm::FUN_140570900(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                 char* text = buffer.data;
-                FUN_1401317f0(file, text, file->chunkSize);
+                FUN_1401317f0(file, text, file->m_actualChunkSize);
                 SetFormEditorID(text);
                 FUN_141b0ed40(&buffer);
                 context.Restore();
@@ -952,7 +944,7 @@ bool EntryForm::FUN_140570900(TESFile* file)
             break;
         case 0x454b5250:
             {
-                if (file->chunkSize != 3)
+                if (file->m_actualChunkSize != 3)
                     return false;
                 Bytes3 value;
                 FUN_1401317f0(file, &value, 3);

@@ -7,6 +7,9 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiTArray.h"
+#include "NiTObjectArray.h"
 
 // src: PC_PDB_2019 0x14280eda0 (function name and the parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumerator and parameter names, bases, layouts and virtual slots of the
@@ -37,7 +40,6 @@ class NiGeometry;
 class NiLight;
 class NiNode;
 class NiObjectGroup;
-class NiObjectNET;
 class NiParticleSystem;
 class NiParticles;
 class NiRTTI;
@@ -108,25 +110,6 @@ public:
     float m_fRadius;
 };
 
-// src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39 (overload groups in descending slot order), static members, the size, 0x10)
-// src: PDB 1.10.155 (base, the destructor, the constructor, static members, the size, 0x28, gaps named by their offset)
-class NiObjectNET : public NiObject
-{
-public:
-    enum CopyType;
-
-protected:
-    NiObjectNET();
-
-public:
-    virtual ~NiObjectNET();
-
-    static const NiRTTI ms_RTTI;
-    static NiObjectNET::CopyType ms_eCopyType;
-    static char ms_cAppendCharacter;
-
-    unsigned char unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 40 to 57 (overload groups in descending slot order), parameter names, Cull and its parameter, static members, the members used, at their offsets, the size, 0x120, gaps named by their offset)
 class NiAVObject : public NiObjectNET
@@ -222,33 +205,13 @@ public:
 };
 
 // src: PDB 1.10.155 (the class template, from its instance NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > > (the parameter names are ours), the destructor, the constructors, the copy assignment, the members, the size, 0x18)
-template <class T, class TAllocator>
-class NiTArray
-{
-public:
-    NiTArray(const NiTArray<T, TAllocator>&);
-    NiTArray(unsigned int uiMaxSize, unsigned int uiGrowBy);
-    NiTArray<T, TAllocator>& operator=(const NiTArray<T, TAllocator>&);
 
-    virtual ~NiTArray();
-
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 template <class T>
 class NiTNewInterface;
 
 // src: PDB 1.10.155 (the class template, from its instance NiTObjectArray<NiPointer<NiAVObject> >, base, the constructor, the size, 0x18)
-template <class T>
-class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
-{
-public:
-    NiTObjectArray(unsigned int uiMaxSize, unsigned int uiGrowBy);
-};
+
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 58 to 66 (overload groups in descending slot order), parameter names, the member, static members, the size, 0x140, gaps named by their offset)
 class NiNode : public NiAVObject

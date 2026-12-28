@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140bcf890
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -34,19 +35,6 @@ public:
     unsigned int iBits;
 };
 
-// src: PDB 1.10.155 (base, the copy constructor and the assignment); the copy constructor member-wise
-template <class T, class HandleBase>
-class BSPointerHandle : public HandleBase
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& aHandle) : HandleBase(aHandle) {}
-    const BSPointerHandle& operator=(const BSPointerHandle& aHandle)
-    {
-        this->iBits = aHandle.iBits;
-        return *this;
-    }
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;

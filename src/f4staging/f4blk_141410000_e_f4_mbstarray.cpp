@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandleManager.h"
 
 // @f4 0x14141e210
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -75,23 +76,6 @@ public:
     BSPointerHandle(const BSPointerHandle& ahThat) : Handle(ahThat) {}
 };
 
-// src: PDB 1.10.155 (the nested entry with its members, IsInUse, QAge and IsValid)
-template <class Handle>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        // In use: the bit above the index and age bits.
-        unsigned int IsInUse() const { return iHandleEntryBits & (1 << 26); }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3E00000; }
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[0x200000];

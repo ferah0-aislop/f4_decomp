@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <string.h>
+#include "BGSKeyword.h"
 
 // @f4 0x1402e7160
 namespace f4m_1402e7160 {
@@ -961,14 +962,6 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void FUN_140169570(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 
 class BGSSoundDescriptorForm;
@@ -1147,7 +1140,6 @@ public:
   bool IsInitialized() const { return ((formFlags >> 3) & 1) != 0; }
   bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
 };
-class BGSKeyword : public TESForm {};
 class BGSArtObject : public TESForm {};
 class BGSListForm : public TESForm {
 public:

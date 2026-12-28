@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BGSObjectInstance.h"
 
 extern "C" unsigned __int64 DAT_1459d75c8;       // ActorEquipManager singleton
 extern "C" const unsigned char DAT_142c52e70[];  // the array functor's vtable for a 16-byte inline buffer
@@ -21,12 +22,6 @@ public:
     volatile long uiRefCount;         // 0x8
 };
 
-// src: PDB 1.10.155  BGSObjectInstance
-struct BGSObjectInstance
-{
-    TESForm *pObject;                 // 0x0
-    TBO_InstanceData *spInstanceData; // 0x8
-};
 
 // ActorEquipManager::EquipObject  // src: PDB 1.10.155
 bool FUN_140e1bcd0(void *apManager, TESForm *apActor, BGSObjectInstance *apInstance, int aiStackID,

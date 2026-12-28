@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140b266d0
 namespace f4m_140b266d0 {
@@ -124,7 +125,6 @@ struct BSTTuple {
 class TESForm;
 class TESBoundObject;
 class TESContainer;
-class BGSInventoryItem;
 
 class TESFullName {
 public:
@@ -175,10 +175,6 @@ public:
     BSReadWriteLock* lock;
 };
 
-class BGSInventoryItem {
-public:
-    static BGSInventoryItem& GetScratchItem();
-};
 
 // Adds up how many of one form the inventory holds.
 struct CountFormFunctor {

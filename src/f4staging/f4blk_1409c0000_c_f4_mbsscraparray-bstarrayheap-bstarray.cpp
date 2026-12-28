@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x1409ccfd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -140,10 +141,6 @@ public:
     uint32_t uiValue;
 };
 
-template <class T0, class T1 = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public T1 {
-public:
-};
 
 typedef BSPointerHandle<class TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<class Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

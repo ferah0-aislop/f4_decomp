@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "TESFullName.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140332610
 namespace f4m_140332610 {
@@ -1112,12 +1113,6 @@ void* FUN_140332e80()
 
 // @f4 0x140332ea0
 namespace f4m_140332ea0 {
-class ActorValueInfo
-{
-public:
-    char pad00[0x170];
-    int eAVType;            // 0x170
-};
 
 class TESRace
 {

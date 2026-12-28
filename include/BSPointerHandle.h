@@ -5,7 +5,8 @@
 #include "f4_common.h"
 #include "BSUntypedPointerHandle_21_5.h"
 
-template<class T0, class T1> class BSPointerHandle;
+// The default is that of most private copies.
+template<class T0, class T1 = BSUntypedPointerHandle<21,5> > class BSPointerHandle;
 
 // generic: one definition for 2 instance(s) here (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >; BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 // bsmain/bspointerhandle.h:231  (size 0x4)

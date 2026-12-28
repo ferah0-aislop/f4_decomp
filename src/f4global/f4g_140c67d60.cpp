@@ -29,6 +29,8 @@
 #include <xmmintrin.h>
 #include <DirectXMath.h>
 #include "TESObjectCELL.h"
+#include "NiNode.h"
+#include "TESWorldSpace.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -44,13 +46,11 @@ inline void operator delete(void* apPtr)
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class MagicTarget;
-class NiNode;
 class TBO_InstanceData : public BSIntrusiveRefCounted
 {
 public:
     virtual ~TBO_InstanceData();
 };
-class TESWorldSpace;
 
 // NiPoint3A is in the kit; the transform's player adjust point is named in the PDB.
 extern NiPoint3A DAT_145c08e30;  // NiTransform::PlayerAdjust (src: PDB 1.10.155)
@@ -152,11 +152,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class NiAVObject: the parent and the world transform at their offsets, the size, 0x120)
-class NiNode : public NiAVObject
-{
-public:
 
-};
 
 // src: PDB 1.10.155 (TESObjectREFR bases, virtual slots, and members; size 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -509,12 +505,6 @@ public:
 NiPoint3& FUN_140243ab0(NiPoint3& arNiP, const hkVector4f& arhkV);
 
 
-// src: PDB 1.10.155 (class TESWorldSpace, GetCellFromWorldCoord)
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetCellFromWorldCoord(const NiPoint3& arPoint) const;
-};
 
 // src: PDB 1.10.155 (struct hknpCollisionResult and the ray cast result: the hit position at its offset, the size, 0x60)
 struct hknpCollisionResult

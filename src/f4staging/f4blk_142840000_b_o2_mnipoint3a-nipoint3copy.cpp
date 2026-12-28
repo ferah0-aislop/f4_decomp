@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x14284b220
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -14,11 +15,6 @@ namespace f4m_14284b220 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-class NiAVObject {
-public:
-    unsigned char objectState[0x70];
-    NiTransform m_kWorld;
-};
 
 
 namespace BSRandom {

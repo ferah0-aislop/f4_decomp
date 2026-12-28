@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiObjectNET.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x141c60ab0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -64,13 +66,6 @@ public:
 class NiTransform { public: NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 class __declspec(align(16)) NiBound { public: NiPoint3 m_kCenter; float m_fRadius; };
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
 class NiAVObject : public NiObjectNET
 {
@@ -87,13 +82,6 @@ public:
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
-template<class T> class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    T* m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
 
 class NiNode : public NiAVObject
 {

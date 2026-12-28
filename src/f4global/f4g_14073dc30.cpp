@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include <string.h>
 #include "ExtraDataList.h"
+#include "BSPointerHandleManager.h"
 
 class NavMesh;
 struct NAVMESH_PORTAL {
@@ -24,13 +25,6 @@ public:
     DoorHandle QDoor() const;
 };
 
-template <class H> class BSPointerHandleManager {
-  public:
-    struct Entry {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry DAT_1438cd030[];
 

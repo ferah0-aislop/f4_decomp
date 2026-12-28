@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "TESFullName.h"
+#include "TESTexture.h"
 
 // @f4 0x140493070
 namespace f4m_140493070 {
@@ -105,11 +106,6 @@ private:
 };
 
 
-class TESTexture : public BaseFormComponent
-{
-public:
-    BSFixedString name;  // 0x08
-};
 
 
 struct WORLD_MAP_DATA
@@ -204,7 +200,7 @@ void TESWorldSpace::ClearSharableData()
 
     {
         BSMemoryContext context(0x62);
-        TESTexture::name = 0;
+        TESTexture::TextureName = 0;
     }
 
     memset(&WorldMapData, 0, sizeof(WorldMapData));

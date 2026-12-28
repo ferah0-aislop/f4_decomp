@@ -14,6 +14,8 @@
 #include "NiTransform.h"
 #include <xmmintrin.h>
 #include "BGSPreviewTransform.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 namespace DirectX {
 void XMScalarSinCos(float *pSin, float *pCos, float Value);
@@ -88,11 +90,6 @@ static inline void CopyRotation(NiMatrix3 &rot, const NiMatrix3 &original) {
 }
 
 class NiExtraData;
-class NiObjectNET {
-public:
-  NiExtraData *GetExtraData(const BSFixedString &kKey) const;
-  char objectNet[0x30];
-};
 
 class NiUpdateData;
 struct __declspec(align(16)) AlignedPoint : NiPoint3A {
@@ -126,12 +123,6 @@ AlignedPoint &FUN_14000a540(const NiTransform *self, AlignedPoint &out,
   return out;
 }
 
-class NiAVObject : public NiObjectNET {
-public:
-  void Update(NiUpdateData &arData);
-  NiTransform local, world;
-  NiPoint3 worldBoundCenter;
-};
 
 class NiUpdateData {
 public:
@@ -257,20 +248,20 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
         position.y += dy;
         NiPoint2 screenPoint = {(width / 1920.f) * position.x, (height / 1080.f) * position.y};
         NiPoint3 worldLoc;
-        NiPoint3 translation = pobj->local.m_Translate;
+        NiPoint3 translation = pobj->m_kLocal.m_Translate;
         Interface3D::Renderer *renderer = Interface3D::Renderer::GetByName(DAT_145a69168);
         if (renderer)
           renderer->GetWorldPointFromScreenPoint(worldLoc, screenPoint,
                                                  translation.Length() * DAT_143783680, true);
-        pobj->local.m_Translate = worldLoc;
+        pobj->m_kLocal.m_Translate = worldLoc;
         pobj->Update(updateData);
         NiMatrix3 rot, addedRot;
-        CopyRotation(rot, pobj->local.m_Rotate);
+        CopyRotation(rot, pobj->m_kLocal.m_Rotate);
 
         MakeZRotation(addedRot, -afItemRotation);
-        pobj->local.m_Rotate = multiply(rot, addedRot);
+        pobj->m_kLocal.m_Rotate = multiply(rot, addedRot);
         pobj->Update(updateData);
-        NiPoint3 center = pobj->worldBoundCenter;
+        NiPoint3 center = pobj->m_kWorldBound.m_kCenter;
         const BSConnectPoint::Parents *parents =
             reinterpret_cast<const BSConnectPoint::Parents *>(
                 pobj->GetExtraData(DAT_146542bc0));
@@ -278,16 +269,16 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
           BSConnectPoint::ParentPtr ppoint = parents->FUN_141d67a30(DAT_1458d5458, 0);
           if (ppoint.pPtr) {
             AlignedPoint location;
-            center = FUN_14000a540(&pobj->world, location, ppoint.pPtr->kTranslation);
+            center = FUN_14000a540(&pobj->m_kWorld, location, ppoint.pPtr->kTranslation);
           }
         }
-        worldLoc += pobj->world.m_Translate - center;
-        pobj->local.m_Translate = worldLoc;
+        worldLoc += pobj->m_kWorld.m_Translate - center;
+        pobj->m_kLocal.m_Translate = worldLoc;
         return;
       }
-      pobj->local.m_Translate = NiPoint3(10000, 10000, 10000);
+      pobj->m_kLocal.m_Translate = NiPoint3(10000, 10000, 10000);
       return;
     }
   }
-  pobj->local.m_Translate = NiPoint3(10000, 10000, 10000);
+  pobj->m_kLocal.m_Translate = NiPoint3(10000, 10000, 10000);
 }

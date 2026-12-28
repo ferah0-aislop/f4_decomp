@@ -4,6 +4,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x14080a010
 namespace f4m_14080a010 {
@@ -682,10 +683,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class HANDLE>
-class BSPointerHandle : public HANDLE
-{
-};
 
 class hkbSpatialQueryInterface
 {
@@ -808,12 +805,6 @@ public:
     uint32_t handle;
 };
 
-// src: PC_PDB_2019
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    Handle handle;
-};
 
 // src: PC_PDB_2019
 template <class T1, class T2>

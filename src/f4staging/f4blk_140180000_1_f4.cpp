@@ -3,14 +3,12 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140181900
 namespace f4m_140181900 {
 // BGSDecalManager::ProcessQueuedSkinnedDecals
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class BSTempEffectGeometryDecal : public NiRefObject
 {

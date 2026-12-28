@@ -9,6 +9,8 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
+#include "TESDescription.h"
 
 // @f4 0x140bd5720
 namespace f4m_140bd5720 {
@@ -98,11 +100,6 @@ class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
     uint64_t uiUnknown18; // meaning unknown
 };
 
-class TESDescription : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-    uint64_t uiUnknown10; // meaning unknown
-};
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent
 {
@@ -259,7 +256,6 @@ public:
   BSUntypedPointerHandle() {}
   BSUntypedPointerHandle(const BSUntypedPointerHandle &o) : value(o.value) {}
 };
-template <class T, class Base> class BSPointerHandle : public Base {};
 
 class BSHandleRefObject {
 public:

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140d255b0
 namespace f4m_140d255b0 {
@@ -76,9 +77,6 @@ struct ScopedMemoryContext_140d256e0
 };
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 

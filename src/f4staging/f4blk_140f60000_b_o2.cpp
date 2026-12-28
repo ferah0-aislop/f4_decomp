@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f60000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -9,6 +10,9 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140f6b180
 namespace f4m_140f6b180 {
@@ -1271,20 +1275,6 @@ public:
     long iRefCount;
 };
 
-// An object form and its instance data.
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
-    ~BGSObjectInstance()
-    {
-        if (pInstanceData && --pInstanceData->iRefCount == 0)
-            delete pInstanceData;
-    }
-
-    TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance
@@ -1617,10 +1607,6 @@ public:
       : iBits(aRhs.iBits) {}
   unsigned iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 extern const ObjectRefHandle DAT_1438cce04;
@@ -1680,8 +1666,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];
 

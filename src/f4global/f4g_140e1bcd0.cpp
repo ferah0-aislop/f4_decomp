@@ -6,6 +6,8 @@
 #include "BSTEventSource.h"
 #include "TESForm.h"
 #include "Actor.h"
+#include "BGSInventoryItem.h"
+#include "BGSInventoryList.h"
 
 // src: PDB 1.10.155  TBO_InstanceData, a form instance's data (an intrusive refcount at 0x8)
 class TBO_InstanceData;
@@ -58,25 +60,12 @@ public:
     }
 };
 
-// src: PDB 1.10.155  BGSInventoryItem
-class BGSInventoryItem
-{
-};
 
 namespace BGSInventoryListEvent
 {
     struct Event;
 }
 
-// src: PDB 1.10.155  BGSInventoryList
-class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
-{
-public:
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;  // 0x58
-    float fCachedWeight;                                      // 0x70
-    unsigned int hOwner;                                      // 0x74
-    BSReadWriteLock RWLock;                                   // 0x78
-};
 
 namespace ActorEquipManagerEvent
 {

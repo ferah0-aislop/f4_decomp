@@ -5,6 +5,7 @@
 #include <math.h>
 #include <type_traits>
 #include <intrin.h>
+#include "TESWorldSpace.h"
 
 // @f4 0x14065c0c0
 namespace f4m_14065c0c0 {
@@ -88,14 +89,6 @@ public:
     unsigned short sCellFlags;
 };
 
-// src: reasoned layout, with the lighting template used for interior lighting.
-class TESWorldSpace
-{
-    std::aligned_storage<0x190, 8>::type worldSpaceData;
-
-public:
-    BGSLightingTemplate* pLightingTemplate;
-};
 
 // src: PDB 1.10.155
 enum RACE_SIZE : int;

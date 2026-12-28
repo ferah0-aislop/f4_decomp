@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140d2a020
 namespace f4m_140d2a020 {
@@ -432,9 +433,6 @@ class NiObjectNET : public NiObject
 {
 };
 
-class NiAVObject : public NiObjectNET
-{
-};
 
 
 
@@ -886,9 +884,6 @@ template class QueueWithOverflow<NiPointer<BSTempEffect>, 2048>;
 // @f4 0x140d2ad00
 namespace f4m_140d2ad00 {
 
-class NiAVObject : public NiRefObject
-{
-};
 
 
 struct BSTObjectArenaHeapAlloc;

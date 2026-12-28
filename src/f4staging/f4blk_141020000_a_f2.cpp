@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x14102a0c0
 namespace f4m_14102a0c0 {
@@ -19,9 +20,6 @@ public:
     unsigned int m_handle;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U {
-};
 
 template <class T>
 class NiPointer {

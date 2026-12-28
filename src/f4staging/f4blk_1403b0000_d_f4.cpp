@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BaseExtraList.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1403bd370
 namespace f4m_1403bd370 {
@@ -129,7 +130,6 @@ class IOManager;
 class TESFile;
 class TESForm;
 class TESObjectCELL;
-class TESWorldSpace;
 extern class TESFile *FUN_140153690(TESForm const *self, int aiIndex);
 extern bool FUN_140131f50(TESFile const *self);
 extern void FUN_141ca40a0(IOManager *self);
@@ -186,11 +186,6 @@ public:
   BGSLocation *location;
 };
 extern BGSEncounterZone *DAT_1459d6470;
-class TESWorldSpace {
-public:
-  char worldData[0x258];
-  char largeRefs;
-};
 struct LoadedCellData {
   char objects[0x1f0];
   BGSEncounterZone *zone;
@@ -272,7 +267,7 @@ bool TESObjectCELL::LoadAllTempData() {
       FUN_14037f750(location);
     if (!(sCellFlags & 1) && pWorldSpace)
       FUN_1403754a0(
-          reinterpret_cast<BGSLargeRefData *>(&pWorldSpace->largeRefs), this);
+          reinterpret_cast<BGSLargeRefData *>(&pWorldSpace->LargeRefData), this);
   }
   return success;
 }

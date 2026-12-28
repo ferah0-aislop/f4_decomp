@@ -4,6 +4,10 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BSPointerHandle.h"
+#include "BGSKeyword.h"
+#include "BGSLocation.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x140381030
 namespace f4m_140381030 {
@@ -171,10 +175,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -243,7 +243,6 @@ template <class Key, class Value> struct BSTHashMap {
 };
 extern BSTHashMap<unsigned, LinkArray *> DAT_1436e8ce0;
 
-class BGSKeyword : public TESForm {};
 class BGSLocation : public TESForm {
 public:
   static void RemoveLocationLink(const BGSLocation &arLoc1,
@@ -354,13 +353,7 @@ struct TESForm {
     uint32_t iFormID;               // +0x14
 };
 
-// BGSLocation  // src: PDB 1.10.155
-struct BGSLocation : TESForm {
-};
 
-// BGSKeyword  // src: PDB 1.10.155
-struct BGSKeyword : TESForm {
-};
 
 // BSTTuple<unsigned int, unsigned int>  // src: PDB 1.10.155
 struct LocPair {
@@ -462,14 +455,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& aruiCRC, uint32_t auiValue, uint32_t auiSeed);
 }
 
-class BGSKeyword
-{
-public:
-    void* pVTable;
-    uint64_t uiSourceFiles;
-    uint32_t uiFlags;
-    uint32_t uiFormID;
-};
 
 // BSTArray<BSTTuple<unsigned int, unsigned int>>: pairs of location form ids.
 class LinkedLocationArray
@@ -552,7 +537,7 @@ void BGSLocation::GetLinkedLocations(const BGSKeyword& arKey, LinkedLocationArra
 {
     arOutArray.Clear();
     LinkedLocationArray* pLocations;
-    if (DAT_1436e8ce0.GetAt(arKey.uiFormID, pLocations) && pLocations)
+    if (DAT_1436e8ce0.GetAt(arKey.iFormID, pLocations) && pLocations)
         pLocations->FUN_140384380(arOutArray);
 }
 }   // namespace f4m_1403818a0
@@ -564,11 +549,6 @@ extern BSReadWriteLock DAT_1459d6538;
 extern void FUN_141b10930(BSReadWriteLock *);
 extern void FUN_141b10bf0(BSReadWriteLock *);
 
-class BGSSaveGameBuffer {
-public:
-  void SaveVariableSizedValue(unsigned aiVariableValue);
-  void SaveFormID(unsigned aiFormID, unsigned aiUnusuedMetaDataArg);
-};
 
 template <class T> struct Slot {
   unsigned key;

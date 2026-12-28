@@ -7,6 +7,8 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1403cc0d0
 namespace f4m_1403cc0d0 {
@@ -487,7 +489,6 @@ BSVisit::BSVisitControl FUN_1403cc930_Lambda::FUN_1403cc930(NiAVObject*& arNode)
 
 // @f4 0x1403cca00
 namespace f4m_1403cca00 {
-class NiAVObject;
 class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
@@ -503,25 +504,8 @@ class BSFadeNode;
 
 // Slot names follow which classes override them in the vtables
 // (NiNode: IsNode, NiSwitchNode: IsSwitchNode, BSFadeNode: IsFadeNode at 0x30).
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_pExtraData;
-};
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiCollisionObject* m_spCollisionObject;
-    uint64_t m_uFlags;
-};
+
 
 namespace BSPreCulledObjects
 {

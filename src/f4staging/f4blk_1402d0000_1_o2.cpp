@@ -5,12 +5,14 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "ActorValueInfo.h"
+#include "MagicItem.h"
 
 // @f4 0x1402d1170
 namespace f4m_1402d1170 {
 // src: PC_PDB_2019 0x1402d1170
 class TESForm{public:virtual~TESForm();unsigned field8,fieldc,flags,field14;void*field18;bool IsDeleted()const{return(flags>>3)&1;}void*FUN_140153690(int);void FUN_140153d70(bool);};
-class MagicItem:public TESForm{};class ActorValueInfo:public TESForm{};void FUN_1401549f0(unsigned&,void*);TESForm*FUN_140152c90(unsigned);
+void FUN_1401549f0(unsigned&,void*);TESForm*FUN_140152c90(unsigned);
 class BGSDamageType:public TESForm{public:struct Data{ActorValueInfo*actorValue;MagicItem*spell;}kData;virtual void InitItemImpl();};
 void BGSDamageType::InitItemImpl(){if(IsDeleted())return;unsigned id=0;if(kData.spell){id=(unsigned)(uintptr_t)kData.spell;if(id){FUN_1401549f0(id,FUN_140153690(-1));kData.spell=dynamic_cast<MagicItem*>(FUN_140152c90(id));}}if(kData.actorValue){id=(unsigned)(uintptr_t)kData.actorValue;if(id){FUN_1401549f0(id,FUN_140153690(-1));kData.actorValue=dynamic_cast<ActorValueInfo*>(FUN_140152c90(id));}}FUN_140153d70(true);}
 }   // namespace f4m_1402d1170

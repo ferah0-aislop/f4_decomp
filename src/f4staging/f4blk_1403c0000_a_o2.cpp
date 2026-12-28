@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
 #include "BSPointerHandle.h"
+#include "NiNode.h"
 
 // @f4 0x1403ca090
 namespace f4m_1403ca090 {
@@ -340,7 +341,6 @@ uint32_t FUN_1403ca640(uint64_t arg1)
 
 // @f4 0x1403ca6b0
 namespace f4m_1403ca6b0 {
-class NiNode : public NiRefObject {};
 struct NodeRef {
     NiNode* ptr;
     NodeRef(NiNode* p) : ptr(p) { if (p) p->IncRefCount(); }

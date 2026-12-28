@@ -7,6 +7,8 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "FORM.h"
+#include "TESFile.h"
 
 // @f4 0x1403071f0
 namespace f4m_1403071f0 {
@@ -200,24 +202,7 @@ BGSTerminal::~BGSTerminal(){FUN_140307570();}
 namespace f4m_140307650 {
 // Partial layouts and member names: src: PDB 1.10.155
 enum CHUNK_ID : int {};
-struct FORM {
-    char recordHeader[0x14];
-    uint16_t sFormVersion;
-    uint16_t versionControl;
-};
 
-class TESFile {
-public:
-    CHUNK_ID GetTESChunk();
-    bool NextChunk();
-    void TESRewindChunk();
-    bool GetChunkData(void*, unsigned int);
-
-    char fileState[0x29c];
-    FORM m_currentform;
-    CHUNK_ID m_currentchunkID;
-    unsigned int m_actualChunkSize;
-};
 
 namespace BGSMod {
 namespace Template {

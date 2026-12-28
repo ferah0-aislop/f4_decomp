@@ -15,6 +15,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include <string.h>
+#include "TESWorldSpace.h"
 
 // @f4 0x14018ff20
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -124,11 +125,6 @@ public:
   int GetGrassParameters(int aiBlock, int aiVertIndex, TESGrassAreaParam *apParam, unsigned auiSize) const;
 };
 
-class TESWorldSpace {
-public:
-  VPAD32(SlotA) VPAD16(SlotB) VPAD8(SlotC) VPAD2(SlotD) // slots 0 to 57
-  virtual const char *GetFormEditorID();                // slot 58 (+0x1d0)
-};
 
 class TESGrass {
 public:

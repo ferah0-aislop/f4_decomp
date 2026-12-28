@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e6ad20
 namespace f4m_140e6ad20 {
@@ -44,10 +45,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-template <class T, class H>
-class BSPointerHandle : public H
-{
-};
 
 // One slot of the global reference handle table (names are reasoned).
 struct HandleEntry

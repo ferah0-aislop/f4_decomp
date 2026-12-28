@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include <string.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140d5d0c0
 namespace f4m_140d5d0c0 {
@@ -453,11 +454,6 @@ public:
     unsigned int handle;
 };
 
-template <typename T, typename U>
-class BSPointerHandle {
-public:
-    U handle;
-};
 
 class TESObjectREFR {
 public:

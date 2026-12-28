@@ -17,6 +17,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "NiAVObject.h"
 
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
@@ -31,7 +32,6 @@ namespace ActorValueEvents
 {
     struct ActorValueChangedEvent;
 }
-class NiAVObject;
 class BGSInventoryList;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
@@ -91,12 +91,6 @@ public:
     BSPointerHandleSmartPointer(const H& ahHandle) { TManagerInterface::GetSmartPointer(ahHandle, *this); }
 };
 
-// src: PDB 1.10.155 (class NiAVObject: base; the size, 0x120)
-class NiAVObject : public NiRefObject
-{
-public:
-    uint8_t unknown010[0x120 - 0x10];
-};
 
 // src: PDB 1.10.155 (struct hknpBodyId: the base's member m_value; the size, 0x4)
 struct hknpBodyId

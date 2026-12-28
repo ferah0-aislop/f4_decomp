@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESFaction.h"
 
 // @f4 0x14047f260
 namespace f4m_14047f260 {
@@ -111,7 +112,6 @@ void TESObjectREFR::SetRank(int aiRank)
 namespace f4m_14047f770 {
 class TESBoundObject : public TESForm {};
 class TESNPC : public TESBoundObject {};
-class TESFaction : public TESForm {};
 class BGSKeyword;
 class Actor;
 class PlayerCharacter;

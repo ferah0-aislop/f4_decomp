@@ -10,6 +10,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1407b00b0
 namespace f4m_1407b00b0 {
@@ -722,70 +723,6 @@ struct BSResourceNiBinaryStream
     char data[0x30];
 };
 
-// TESWorldSpace vtable order through slot 58  // src: PDB 1.10.155
-class TESWorldSpace
-{
-public:
-    virtual void v00() = 0; // +0x000
-    virtual void v01() = 0; // +0x008
-    virtual void v02() = 0; // +0x010
-    virtual void v03() = 0; // +0x018
-    virtual void v04() = 0; // +0x020
-    virtual void v05() = 0; // +0x028
-    virtual void v06() = 0; // +0x030
-    virtual void v07() = 0; // +0x038
-    virtual void v08() = 0; // +0x040
-    virtual void v09() = 0; // +0x048
-    virtual void v10() = 0; // +0x050
-    virtual void v11() = 0; // +0x058
-    virtual void v12() = 0; // +0x060
-    virtual void v13() = 0; // +0x068
-    virtual void v14() = 0; // +0x070
-    virtual void v15() = 0; // +0x078
-    virtual void v16() = 0; // +0x080
-    virtual void v17() = 0; // +0x088
-    virtual void v18() = 0; // +0x090
-    virtual void v19() = 0; // +0x098
-    virtual void v20() = 0; // +0x0a0
-    virtual void v21() = 0; // +0x0a8
-    virtual void v22() = 0; // +0x0b0
-    virtual void v23() = 0; // +0x0b8
-    virtual void v24() = 0; // +0x0c0
-    virtual void v25() = 0; // +0x0c8
-    virtual void v26() = 0; // +0x0d0
-    virtual void v27() = 0; // +0x0d8
-    virtual void v28() = 0; // +0x0e0
-    virtual void v29() = 0; // +0x0e8
-    virtual void v30() = 0; // +0x0f0
-    virtual void v31() = 0; // +0x0f8
-    virtual void v32() = 0; // +0x100
-    virtual void v33() = 0; // +0x108
-    virtual void v34() = 0; // +0x110
-    virtual void v35() = 0; // +0x118
-    virtual void v36() = 0; // +0x120
-    virtual void v37() = 0; // +0x128
-    virtual void v38() = 0; // +0x130
-    virtual void v39() = 0; // +0x138
-    virtual void v40() = 0; // +0x140
-    virtual void v41() = 0; // +0x148
-    virtual void v42() = 0; // +0x150
-    virtual void v43() = 0; // +0x158
-    virtual void v44() = 0; // +0x160
-    virtual void v45() = 0; // +0x168
-    virtual void v46() = 0; // +0x170
-    virtual void v47() = 0; // +0x178
-    virtual void v48() = 0; // +0x180
-    virtual void v49() = 0; // +0x188
-    virtual void v50() = 0; // +0x190
-    virtual void v51() = 0; // +0x198
-    virtual void v52() = 0; // +0x1a0
-    virtual void v53() = 0; // +0x1a8
-    virtual void v54() = 0; // +0x1b0
-    virtual void v55() = 0; // +0x1b8
-    virtual void v56() = 0; // +0x1c0
-    virtual unsigned int GetFormEditorIDLength() = 0; // +0x1d0 - 8 = slot 57
-    virtual const char* GetFormEditorID() = 0;         // +0x1d0 slot 58
-};
 
 // BGSDistantTreeBlock  // src: PDB 1.10.155
 class BGSDistantTreeBlock

@@ -13,6 +13,7 @@
 #include "TESObjectREFR.h"
 #include <float.h>
 #include <math.h>
+#include "NiObjectNET.h"
 
 class NiNode;
 class NiSwitchNode;
@@ -22,12 +23,6 @@ class bhkWorld;
 struct bhkIAddToWorld;
 class NiControllerSequence;
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    void* m_spControllers;
-    void* pExtra;
-};
 
 class NiAVObject : public NiObjectNET {
 public:

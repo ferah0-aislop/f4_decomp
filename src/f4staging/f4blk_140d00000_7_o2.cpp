@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x140d07000
 namespace f4m_140d07000 {
@@ -69,13 +70,6 @@ float FUN_141c94520(unsigned short half); // ConvertHalfToFloat
 
 class ScrapHeap;
 
-class BGSSaveLoadScrapBuffer
-{
-public:
-    unsigned char* pBuffer;
-    ScrapHeap* pScrapHeap;
-    unsigned int uiAllocationSize;
-};
 
 class NiQuaternion
 {

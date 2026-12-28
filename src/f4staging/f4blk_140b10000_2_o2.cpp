@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140b12070
 namespace f4m_140b12070 {
@@ -552,10 +553,6 @@ namespace f4m_140b12eb0 {
 
 class NiAVObject;
 
-class BGSKeyword {
-public:
-	const char* GetDisplayName() const;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

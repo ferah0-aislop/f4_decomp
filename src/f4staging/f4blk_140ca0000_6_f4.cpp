@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140ca6040
 namespace f4m_140ca6040 {
@@ -236,15 +237,6 @@ namespace BSContainer
 class TESBoundObject;
 class Actor;
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    bool FUN_1401a6c20(unsigned int auiStackID) const;   // BGSInventoryItem::IsEquipped
-
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 // src: PC_PDB_2019 (BGSInventoryList: data at 0x58, rwLock at 0x78)
 class BGSInventoryList
@@ -290,7 +282,7 @@ void ActorUtils::ModifyEquippedItemActorValueProperties(Actor& arActor)
         BSAutoReadLock kLock(pList->rwLock);
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
-            if ((*it).FUN_1401a6c20(0) && kLambda.FUN_140ca7670(*it) != BSContainer::Continue)
+            if ((*it).IsEquipped(0) && kLambda.FUN_140ca7670(*it) != BSContainer::Continue)
                 break;
         }
     }

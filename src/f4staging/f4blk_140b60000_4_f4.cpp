@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <functional>
+#include "TESFile.h"
 
 // @f4 0x140b64670
 namespace f4m_140b64670 {
@@ -323,11 +324,6 @@ public:
     char cDataPath[260];     // name guessed: folder the manifest paths are relative to
 };
 
-class TESFile {
-public:
-    void SetChecked(bool abChecked);
-    bool CloseTES(bool abForce);
-};
 
 class TESDataHandler {
 public:

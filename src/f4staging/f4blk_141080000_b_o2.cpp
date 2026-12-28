@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BGSSaveFormBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x14108b010
 namespace f4m_14108b010 {
@@ -15,7 +17,6 @@ class BGSLoadGameBuffer {
 public:
   void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
 };
-class BGSLoadFormData {};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -141,8 +142,6 @@ class BGSLoadGameBuffer {
 public:
   void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
 };
-class BGSLoadFormData {};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -412,8 +411,6 @@ class BGSLoadGameBuffer {
 public:
   void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
 };
-class BGSLoadFormData {};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -573,7 +570,6 @@ class BGSLoadGameBuffer {
 public:
   void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
 };
-class BGSLoadFormData {};
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
@@ -694,8 +690,6 @@ class BGSLoadGameBuffer {
 public:
   void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
 };
-class BGSLoadFormData {};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -960,8 +954,6 @@ class BGSLoadGameBuffer {
 public:
   void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
 };
-class BGSLoadFormData {};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -1377,10 +1369,6 @@ protected:
 class BGSLoadGameBuffer;
 class BGSLoadFormBuffer;
 
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-public:
-    char pad18[0x18];
-};
 
 template <class T1, class T2, class T3, class T4>
 class CombatObjectT : public CombatObjectBase {

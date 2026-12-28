@@ -27,6 +27,8 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "NiObjectNET.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x1404a4050
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -108,13 +110,6 @@ class NiNode;
 class NiCollisionObject;
 class NiTimeController;
 class NiExtraDataContainer;
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;                  // 0x10
-    NiTimeController* m_spControllers;      // 0x18
-    NiExtraDataContainer* pExtra;           // 0x20
-};
 struct NiBound
 {
     NiPoint3 m_kCenter;
@@ -156,18 +151,7 @@ public:
 };
 
 // src: PDB 1.10.155 (NiNode, NiTObjectArray, their members)
-template <class T> class NiTObjectArray
-{
-public:
-    virtual ~NiTObjectArray();
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
 
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 class NiNode : public NiAVObject
 {
 public:

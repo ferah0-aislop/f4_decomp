@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x1402b4090
 namespace f4m_1402b4090 {
@@ -88,9 +89,6 @@ public:
     };
 };
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 

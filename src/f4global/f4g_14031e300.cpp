@@ -3,6 +3,7 @@
 // no guard bit, construction or registration to write: the function reads and writes its placeholder.
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "FORM.h"
 
 // src: PC_PDB_2019 0x14031e300 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and enumerator names, the function-local static's name, slots, bases,
@@ -109,13 +110,6 @@ inline void* operator new(unsigned __int64 aSize)
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
-// src: PDB 1.10.155 (members)
-struct FORM
-{
-    uint8_t unknown000[0x14];
-    unsigned short sFormVersion;
-    uint8_t unknown016[0x2];
-};
 
 // src: PDB 1.10.155 (members, GetTESForm, GetTESChunk, NextChunk, GetChunkSize, GetChunkData, GetFormVersion; the two
 // accessors as the game's code reads them, GetFormVersion as its own copy 0x140052970); a private stand-in until

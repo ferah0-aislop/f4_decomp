@@ -9,6 +9,8 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BGSKeyword.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140ca5050
 namespace f4m_140ca5050 {
@@ -927,12 +929,6 @@ namespace f4m_140ca5c10 {
 class TESForm;
 class TBO_InstanceData;
 
-class BGSObjectInstance
-{
-public:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
-};
 
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance
@@ -1064,10 +1060,10 @@ namespace ActorUtils
 {
     inline bool HasWeaponFlag(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, uint32_t aBit)
     {
-        const TESObjectWEAP::InstanceData* data = (const TESObjectWEAP::InstanceData*)arWeapon.instanceData;
+        const TESObjectWEAP::InstanceData* data = (const TESObjectWEAP::InstanceData*)arWeapon.spInstanceData;
         if (data)
             return ((data->flags >> aBit) & 1) != 0;
-        return ((((const TESObjectWEAP*)arWeapon.object)->weaponData.flags >> aBit) & 1) != 0;
+        return ((((const TESObjectWEAP*)arWeapon.pObject)->weaponData.flags >> aBit) & 1) != 0;
     }
 
     int GetAttackAction(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon);
@@ -1077,7 +1073,7 @@ namespace ActorUtils
 int ActorUtils::GetAttackAction(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon)
 {
     int action = 0x25;
-    const TESObjectWEAP* weapon = (const TESObjectWEAP*)arWeapon.object;
+    const TESObjectWEAP* weapon = (const TESObjectWEAP*)arWeapon.pObject;
     if (weapon)
     {
         int8_t type = weapon->weaponData.type;
@@ -1125,7 +1121,6 @@ extern "C" void* FUN_140ca5cc0(void* self, int index)
 
 // @f4 0x140ca5d20
 namespace f4m_140ca5d20 {
-class BGSKeyword : public TESForm {};
 
 // The value AIProcess::SetArchetypeChangeType takes; 2 = the anim archetype changed.
 enum ArchetypePendingChangeType : unsigned char {};
@@ -1252,7 +1247,6 @@ class Actor;
 class AIProcess;
 class TBO_InstanceData;
 
-class BGSKeyword : public TESForm {};
 
 class IKeywordFormBase {
 public:

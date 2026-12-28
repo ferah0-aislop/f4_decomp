@@ -4,6 +4,8 @@
 #include "TESForm.h"
 #include <string.h>
 #include <intrin.h>
+#include "TESFile.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140bf79b0
 namespace f4m_140bf79b0 {
@@ -28,13 +30,6 @@ void *InitializeTrailingWordRecord(void *object, void *first, void *second,
 
 // @f4 0x140bf7a10
 namespace f4m_140bf7a10 {
-// src: PC_PDB_2019 (TESFile: the file name at 0x70)
-class TESFile
-{
-public:
-    char cData00[0x70];
-    char cFilename[0x104];   // 0x70
-};
 
 // src: PC_PDB_2019 (TESDataHandler)
 class TESDataHandler
@@ -54,9 +49,7 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSKeyword, BGSConstructibleObject)
-class BGSKeyword : public TESForm
-{
-};
+
 
 class BGSConstructibleObject : public TESForm
 {
@@ -130,7 +123,7 @@ struct GetIsFormNew
         unsigned int uiIndex = ORIGIN_BASE_GAME;
         if (apForm && (apForm->iFormID & 0xff000000) > 0)
         {
-            const char* pFilename = DAT_1458cf080->GetCompiledFileForFormID(apForm->iFormID)->cFilename;
+            const char* pFilename = DAT_1458cf080->GetCompiledFileForFormID(apForm->iFormID)->m_Filename;
             if (BSGameDataSystemUtility::IsCCFile(pFilename))
             {
                 uiIndex = ORIGIN_CREATION_CLUB;

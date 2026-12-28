@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140f8e370
 namespace f4m_140f8e370 {
@@ -28,18 +30,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-// src: PC_PDB_2019 (BGSSaveGameBuffer, 0x18 bytes)
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-    void SaveFormID(unsigned int auiFormID, unsigned int auiFlags);
-
-    void* pVTable;                // 0x00
-    void* pBuffer;                // 0x08 (BGSSaveLoadBuffer)
-    unsigned int iBufferSize;     // 0x10
-    unsigned int iBufferPosition; // 0x14
-};
 
 // src: PC_PDB_2019 (IAnimationStreamWrite: the writer the animation graphs save through)
 class IAnimationStreamWrite
@@ -226,13 +216,6 @@ inline BSPointerHandle<TESObjectREFR> GetHandle(TESObjectREFR* apRef)
     return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apRef);
 }
 
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion() const;
-
-    bool LoadFormID(unsigned int& arFormID);
-};
 
 struct IAnimationStreamRead_FUN_140f8f910 {
     virtual void Unk00();

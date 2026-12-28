@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1406eb2d0
 namespace f4m_1406eb2d0 {
@@ -53,15 +54,6 @@ public:
 // Actor::GetCurrentPathingSolution; not bound in the symbol map.
 void FUN_140dae8e0(Actor* apActor, BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>& arRequest);
 
-class BGSLoadGameBuffer
-{
-public:
-    void* pUnknown00;
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-};
 
 class BGSLoadFormData
 {

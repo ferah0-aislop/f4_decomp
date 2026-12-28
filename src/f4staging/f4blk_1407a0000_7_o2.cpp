@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiNode.h"
 
 // @f4 0x1407a7210
 namespace f4m_1407a7210 {
@@ -399,10 +400,6 @@ int FUN_1407a75b0(void* arg1, Source_1407a75b0* arg2, uint32_t arg3, uint16_t ar
 
 // @f4 0x1407a7900
 namespace f4m_1407a7900 {
-struct NiNode {
-    void* __vftable;
-    unsigned int m_uiRefCount;
-};
 struct BGSDistantObjectBlock;
 
 struct NiPointer_NiNode {

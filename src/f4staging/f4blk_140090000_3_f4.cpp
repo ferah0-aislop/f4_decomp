@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140093100
 namespace f4m_140093100 {
@@ -87,13 +88,6 @@ public:
     unsigned int uiHandle;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

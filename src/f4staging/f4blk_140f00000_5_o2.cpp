@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f05030
 namespace f4m_140f05030 {
@@ -651,7 +652,6 @@ template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
     unsigned iBits;
 };
-template<class T, class Handle> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 
 class BSTArrayIteratorBase {

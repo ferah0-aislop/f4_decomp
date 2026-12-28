@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "TESObjectCELL.h"
+#include "FORM.h"
+#include "TESFile.h"
 
 
 // @f4 0x1401186f0
@@ -36,23 +38,7 @@ extern "C" void FUN_1401186f0(void* self, uint8_t flag)
 
 // @f4 0x140118750
 namespace f4m_140118750 {
-// Record header of a file being read.  src: CommonLibF4
-struct FORM {
-    unsigned int form;              // 00
-    unsigned int length;            // 04
-    unsigned int flags;             // 08
-    unsigned int iFormID;           // 0C
-    unsigned int versionControl;    // 10
-    unsigned short formVersion;     // 14
-    unsigned short vcVersion;       // 16
-};
 
-struct TESFile {
-    char pad_0000[0x29C];
-    FORM m_currentform;             // 29C  src: CommonLibF4
-    char pad_02B4[0x0C];
-    unsigned int m_fileoffset;      // 2C0  src: CommonLibF4
-};
 
 struct TESWorldSpace;
 
@@ -189,7 +175,7 @@ unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExi
         if ( FUN_1401312a0(pFile) == 2 )
         {
             FORM* pCurrentForm = &pFile->m_currentform;
-            if ( pCurrentForm->iFormID == 0 && pCurrentForm->flags == DAT_1436d6f60 )
+            if ( pCurrentForm->formID == 0 && pCurrentForm->flags == DAT_1436d6f60 )
             {
                 DAT_1458d3070 = nullptr;
                 DAT_1458d3078 = nullptr;
@@ -203,7 +189,7 @@ unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExi
         }
         else if ( FUN_1401312a0(pFile) == 0x59 )
         {
-            iFormID = pFile->m_currentform.iFormID;
+            iFormID = pFile->m_currentform.formID;
             if ( iFormID == -1 )
             {
                 abAdvanceForm = 0;
@@ -230,7 +216,7 @@ unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExi
         }
         else
         {
-            pForm = FUN_140152c90(pFile->m_currentform.iFormID);
+            pForm = FUN_140152c90(pFile->m_currentform.formID);
             pCreated = pForm;
             if ( pForm != nullptr )
             {

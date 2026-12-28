@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "MagicItem.h"
 
 // @f4 0x140ec8730
 namespace f4m_140ec8730 {
@@ -39,7 +40,6 @@ extern const char* DAT_14372ee88;
 extern const char DAT_142c4bb83[];
 extern PlayerCharacter* DAT_145aa4388;
 
-class MagicItem;
 
 class TESFullName
 {
@@ -47,9 +47,6 @@ public:
     static const char* GetFullName(TESForm const* apForm);
 };
 
-class MagicItem : public TESForm
-{
-};
 
 class MagicTarget
 {

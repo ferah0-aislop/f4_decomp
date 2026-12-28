@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include <new>
 #include <xmmintrin.h>
+#include "NiAVObject.h"
+#include "BGSKeyword.h"
 extern __declspec(align(16)) const float DAT_142c48f50[4];
 extern const __m128 DAT_142c48f60;
 extern const __m128 DAT_142c49380;
@@ -150,11 +152,6 @@ static __forceinline void MakeZRotation(NiMatrix3 &rotation, float angle) {
     _mm_store_ps(rotation.m_pEntry[2].m_pt, _mm_set_ps(0.0f, 1.0f, 0.0f, 0.0f));
 }
 class TESObjectREFR;
-class NiAVObject {
-  public:
-    char data[0x108];
-    uint64_t flags;
-};
 struct ReferenceMethods {
     void *formQueries[140];
     NiAVObject *(*Get3D)(TESObjectREFR *);
@@ -171,7 +168,6 @@ static inline const ObjectHandle &ReadHandle(TESObjectREFR &child, ObjectHandle 
 static inline ReferenceMethods &Methods(TESObjectREFR &ref) {
     return **reinterpret_cast<ReferenceMethods **>(&ref);
 }
-class BGSKeyword : public TESForm {};
 class TESBoundObject : public TESForm {};
 class NavMeshObstacleManager;
 extern NavMeshObstacleManager *DAT_1458d0af8;
@@ -246,7 +242,7 @@ void AddMovingStackedItem(TESObjectREFR &arChild, const NiPoint3 &arParentLocati
     }
     FUN_141d70d60(Methods(arChild).Get3D(&arChild), true, false);
     if (!FUN_1401fc140(arChild))
-        node->flags &= ~8ull;
+        node->m_uFlags &= ~8ull;
     if (!FUN_1403f8980(&arChild)) {
         FUN_1401547a0(&arChild, 0x100, true);
         arChild.AddChange(0x2000);

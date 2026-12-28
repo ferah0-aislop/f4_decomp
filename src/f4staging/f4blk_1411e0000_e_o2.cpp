@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "TESForm.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1411ee260
 namespace f4m_1411ee260 {
@@ -284,14 +285,9 @@ void CombatPathingRequest::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
 
 // @f4 0x1411ee4d0
 namespace f4m_1411ee4d0 {
-class BGSLoadGameBuffer;
 class BSPathingRequest;
 class BSPathingStreamRead;
 class CombatPathingRequest;
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void *, unsigned int, unsigned int);
-};
 class BSPathingRequest {
 public:
     virtual void Read(BSPathingStreamRead &);

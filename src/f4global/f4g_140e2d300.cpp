@@ -14,6 +14,8 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "TESFullName.h"
+#include "BGSInventoryItem.h"
+#include "BGSInventoryList.h"
 
 // src: modding community, package object categories
 enum PACKAGE_OBJECT_TYPE
@@ -76,17 +78,6 @@ struct BSAutoLockReadLockPolicy
     static void Unlock(T& lock) { FUN_141b10bf0(&lock); }
 };
 
-// src: PC_PDB_2019 (class key)
-class BGSInventoryItem
-{
-public:
-    class Stack;
-
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* pObject;
-    Stack* pStackData;
-};
 
 // src: PC_PDB_2019 0x140026fa0, the array's const iterator
 template <class T>
@@ -105,15 +96,6 @@ private:
 
 typedef BSTArrayConstIterator<BGSInventoryItem> InventoryIterator;
 
-// src: modding community, inventory storage and read-write lock
-class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
-{
-public:
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;   // 0x58
-    float fCachedWeight;   // 0x70
-    ReferenceHandle hOwner;   // 0x74
-    BSReadWriteLock RWLock;   // 0x78
-};
 
 extern const ReferenceHandle DAT_1438cce04;
 

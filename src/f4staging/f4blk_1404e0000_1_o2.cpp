@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSSpinLock.h"
+#include "TESFile.h"
 
 // @f4 0x1404e10a0
 namespace f4m_1404e10a0 {
@@ -833,11 +834,6 @@ namespace f4m_1404e1d30 {
 // src: RTTI (Script). Loads a script record from the plugin file: reads every
 // chunk, keeps the compiled data, the locals and the references.
 
-struct TESFile
-{
-    uint64_t unk000[87];
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -941,9 +937,9 @@ bool Script::FUN_1404e1d30(TESFile* file)
                 {
                     ContextSave context(0x62);
                     ScrapBuffer buffer;
-                    FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                    FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                     char* text = buffer.data;
-                    FUN_1401317f0(file, text, file->chunkSize);
+                    FUN_1401317f0(file, text, file->m_actualChunkSize);
                     SetFormEditorID(text);
                     FUN_141b0ed40(&buffer);
                     context.Restore();
@@ -954,7 +950,7 @@ bool Script::FUN_1404e1d30(TESFile* file)
                 break;
             case 'ADCS':
                 {
-                    int64_t size = (int32_t)file->chunkSize;
+                    int64_t size = (int32_t)file->m_actualChunkSize;
                     if (DAT_1438cce00 != 2)
                         FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
                     data = (char*)DAT_1438cc980.Allocate(size, 0, false);
@@ -1066,7 +1062,7 @@ bool Script::FUN_1404e1d30(TESFile* file)
             case 'RVCS':
                 if (local) {
                     ScrapBuffer buffer;
-                    FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                    FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                     char* text = buffer.data;
                     FUN_1401317f0(file, text, 0x200);
                     FUN_140044040(local->name, text, 0);

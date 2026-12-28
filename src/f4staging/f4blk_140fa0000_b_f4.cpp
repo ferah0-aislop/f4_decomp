@@ -311,10 +311,6 @@ template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
   public:
     unsigned value;
 };
-template <class T, class Storage> class BSPointerHandle : public Storage {
-  public:
-    BSPointerHandle() {}
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class TESBoundObject;

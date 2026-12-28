@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140be0010
 namespace f4m_140be0010 {
@@ -790,7 +791,6 @@ void FUN_140be0a50(SortedRange* range, void* items, unsigned int low, unsigned i
 namespace f4m_140be0e10 {
 class TESFileArray;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class NiAVObject : public NiRefObject {};
 class BGSBodyPart;
 template<class T> class NiPointer {
     T* m_pObject;

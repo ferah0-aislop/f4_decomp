@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "NiObjectNET.h"
 
 // @f4 0x14127ae00
 namespace f4m_14127ae00 {
@@ -31,13 +32,6 @@ public:
 
 
 
-// src: PDB 1.10.155 (the slots NiObject adds, by their offset)
-// src: PDB 1.10.155 (base)
-class NiObjectNET : public NiObject
-{
-public:
-    uint8_t unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (members)
 class NiTransform

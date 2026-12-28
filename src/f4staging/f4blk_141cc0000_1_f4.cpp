@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x141cc1920
 namespace f4m_141cc1920 {
@@ -106,10 +107,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& aruiCRC, uint64_t auiData, unsigned int auiSize);
 }
 
-class NiAVObject : public NiObject {
-public:
-    virtual ~NiAVObject();
-};
 
 template <class T>
 class NiPointer {

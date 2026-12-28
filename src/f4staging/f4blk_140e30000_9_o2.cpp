@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <new>
+#include "BSPointerHandle.h"
 
 // @f4 0x140e39010
 namespace f4m_140e39010 {
@@ -1295,13 +1296,6 @@ public:
     uint32_t iBits;
 };
 
-template <class T, class Base>
-class BSPointerHandle : public Base
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) : Base(o) {}
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

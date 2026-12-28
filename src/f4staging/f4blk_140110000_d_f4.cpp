@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "TESFile.h"
 
 // @f4 0x14011d180
 namespace f4m_14011d180 {
@@ -105,20 +106,6 @@ struct ScatterTableStorage {
 
 struct ThreadSafeFileEntry;
 
-// src: PC_PDB_2019
-class TESFile {
-public:
-    TES_RETURN_CODE m_lastError;
-    TESFile* pThreadSafeParent;
-    ScatterTableStorage<ThreadSafeFileEntry> ThreadSafeFileMap;
-    void* spPageCache;
-    BSFile* m_pLockedFile;
-    BSFile* m_pFile;
-    TESBitArrayFile* pFormUserDataBitArray;
-    TESBitArrayFile* pFormVersionBitArray;
-    TESBitArrayFile* pFormIDBitArray;
-    char m_Filename[260];
-};
 
 // src: PC_PDB_2019
 struct BSTSmartPointerIntrusiveRefCount {

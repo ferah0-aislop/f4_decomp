@@ -7,16 +7,10 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
+#include "TESFile.h"
 
 // @f4 0x1405d5560
 namespace f4m_1405d5560 {
-// src: PC_PDB_2019 (layout)
-class TESFile
-{
-public:
-    uint8_t pad000[0x2c0];
-    uint32_t m_fileoffset;          // 2c0
-};
 
 class TESQuest;
 
@@ -464,10 +458,6 @@ bool TESQuest::FindInFileFast(TESFile* apFile)
 namespace f4m_1405d5df0 {
 // src: PC_PDB_2019 0x1405d5df0
 
-class TESFile {
-public:
-    TESFile* GetThreadSafeParent();
-};
 
 struct FileEntry {
     TESFile* file;   // +0x00
@@ -510,11 +500,6 @@ uint32_t FileList::GetFileIndex(TESFile* file)
 
 // @f4 0x1405d5e60
 namespace f4m_1405d5e60 {
-// src: PC_PDB_2019 0x140132360
-class TESFile {
-public:
-    TESFile* GetThreadSafeParent();
-};
 
 // src: PC_PDB_2019 0x1405d5e60
 template <class First, class Second>

@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1407e5040
 namespace f4m_1407e5040 {
@@ -1590,11 +1591,6 @@ public:
 
 class Actor;
 
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 class WadingWaterData;
 

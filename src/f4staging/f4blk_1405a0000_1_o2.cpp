@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSTArray.h"
+#include "TESFile.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1405a1010
 namespace f4m_1405a1010 {
@@ -662,7 +664,6 @@ bool BGSVoiceType::FUN_1405a1860(const char* editorID)
 
 // @f4 0x1405a1880
 namespace f4m_1405a1880 {
-class TESFile;
 class BGSSoundDescriptorForm;
 class BGSKeyword;
 
@@ -675,12 +676,6 @@ extern bool FUN_141b10f40(BSTArrayBase* self, void* arFunctor, unsigned int auiA
 extern const void* DAT_142c4a948[];
 extern const void* DAT_142c496c8[];
 
-class TESFile {
-public:
-    int GetTESChunk() { return FUN_1401316e0(this); }
-    bool GetChunkData(void* apData, unsigned int auiMaxSize) { return FUN_1401317f0(this, apData, auiMaxSize); }
-    bool NextChunk() { return FUN_140131730(this); }
-};
 
 struct CREATURE_SOUND {
     CREATURE_SOUND() : pSound(0), pKeyword(0) {}
@@ -936,9 +931,6 @@ public:
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 };
 
-// src: RTTI
-class BGSKeyword : public TESForm {
-};
 
 struct ActorValueInfo;
 ActorValueInfo* FUN_14082f6b0(uint32_t formID);

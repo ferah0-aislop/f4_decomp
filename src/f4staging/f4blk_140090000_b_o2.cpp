@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <cstdint>
 #include "BaseExtraList.h"
+#include "BGSKeyword.h"
 
 // @f4 0x14009b1a0
 namespace f4m_14009b1a0 {
@@ -387,7 +388,6 @@ bool ExtraDataList::QAttractionKeywordIgnored(const BGSKeyword* apKeyword) const
 
 // @f4 0x14009b5d0
 namespace f4m_14009b5d0 {
-struct BGSKeyword {};
 struct ExtraIgnoredAttractKeywords {
     void* IgnoredKeywordsA; // offset 0x18 (BSTArray-like)
 };

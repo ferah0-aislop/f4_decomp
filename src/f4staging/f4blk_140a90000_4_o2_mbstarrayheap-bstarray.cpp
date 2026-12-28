@@ -19,6 +19,7 @@
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
 #include "ExtraDataList.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140a946c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -79,12 +80,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
 class BGSObjectInstance;
 
-// src: PDB 1.10.155 (class, the nested stack data class)
-class BGSInventoryItem
-{
-public:
-    class Stack;
-};
 
 class BSFixedString;
 

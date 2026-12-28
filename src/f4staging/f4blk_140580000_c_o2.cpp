@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "FORM.h"
 
 // @f4 0x14058c480
 namespace f4m_14058c480 {
@@ -194,17 +195,6 @@ namespace f4m_14058c5b0 {
 
 // Private stand-ins until include/ has the types.
 
-// FORM after CommonLibF4 TESFile.h.
-struct FORM
-{
-    uint32_t form;             // 00
-    uint32_t length;           // 04
-    uint32_t flags;            // 08
-    uint32_t formID;           // 0C
-    uint32_t versionControl;   // 10
-    uint16_t formVersion;      // 14
-    uint16_t vcVersion;        // 16
-};
 
 // FORM_GROUP (CommonLibF4 TESFile.h names the type only); its fields are named by their offset.
 struct FORM_GROUP

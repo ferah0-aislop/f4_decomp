@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
+#include "MagicItem.h"
 
 // @f4 0x140fd53b0
 namespace f4m_140fd53b0 {
@@ -92,7 +94,6 @@ class BSFixedString;
 class BSTempEffectParticle;
 class EffectSetting;
 class Hazard;
-class MagicItem;
 class NiAVObject;
 class NiCamera;
 class NiMatrix3;
@@ -140,8 +141,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager
-    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry
     DAT_1438cd030[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -240,13 +239,6 @@ public:
 struct MagicItemMethods {
   void *formMethods[105];
   int (*GetCastingType)(const MagicItem *);
-};
-class MagicItem : public TESForm {
-public:
-  int GetCastingType() const throw() {
-    return (*reinterpret_cast<MagicItemMethods *const *>(this))
-        ->GetCastingType(this);
-  }
 };
 class ActorCause {
 public:

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x14055c0d0
 namespace f4m_14055c0d0 {
@@ -98,14 +99,6 @@ namespace f4m_14055c2d0 {
 // Loads one body part (name, node names, part data, model, gore names) from
 // the plugin file; old files use an older data layout that is converted.
 
-struct TESFile
-{
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
-};
 
 struct ScrapBuffer
 {
@@ -227,7 +220,7 @@ bool BodyPart::FUN_14055c2d0(TESFile* file)
 
     {
         ScrapBuffer buffer;
-        FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+        FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
         char* text = buffer.data;
         FUN_140131a50(file, text);
         FUN_141b41fc0(&partNode, BSFixedString(text));
@@ -241,7 +234,7 @@ bool BodyPart::FUN_14055c2d0(TESFile* file)
 
     {
         ScrapBuffer buffer;
-        FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+        FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
         char* text = buffer.data;
         FUN_140131a50(file, text);
         FUN_141b41fc0(&targetName, BSFixedString(text));
@@ -258,7 +251,7 @@ bool BodyPart::FUN_14055c2d0(TESFile* file)
     if (FUN_1401316e0(file) != 0x444e5042)
         return false;
 
-    if (file->version < 0x4e)
+    if (file->m_currentform.sFormVersion < 0x4e)
     {
         OldPartData old;
         FUN_14055de80(file, &old);
@@ -274,45 +267,45 @@ bool BodyPart::FUN_14055c2d0(TESFile* file)
     if (FUN_1401316e0(file) != 0x314d414e)
         return false;
 
-    if (file->chunkSize)
+    if (file->m_actualChunkSize)
     {
         ScrapBuffer buffer;
-        FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+        FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
         char* text = buffer.data;
         FUN_140131a50(file, text);
         model.SetModel(text);
         FUN_141b0ed40(&buffer);
     }
 
-    if (file->version < 3)
+    if (file->m_currentform.sFormVersion < 3)
     {
         if (!FUN_140131730(file) || FUN_1401316e0(file) != 0x324d414e)
-            return file->version < 2;
-        if (file->chunkSize)
+            return file->m_currentform.sFormVersion < 2;
+        if (file->m_actualChunkSize)
         {
             ScrapBuffer buffer;
-            FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+            FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
             FUN_140131a50(file, buffer.data);
             FUN_141b0ed40(&buffer);
         }
         if (!FUN_140131730(file) || FUN_1401316e0(file) != 0x334d414e)
-            return file->version < 2;
-        if (file->chunkSize)
+            return file->m_currentform.sFormVersion < 2;
+        if (file->m_actualChunkSize)
         {
             ScrapBuffer buffer;
-            FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+            FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
             FUN_140131a50(file, buffer.data);
             FUN_141b0ed40(&buffer);
         }
     }
 
     if (!FUN_140131730(file) || FUN_1401316e0(file) != 0x344d414e)
-        return file->version < 2;
+        return file->m_currentform.sFormVersion < 2;
 
-    if (file->chunkSize)
+    if (file->m_actualChunkSize)
     {
         ScrapBuffer buffer;
-        FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+        FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
         char* text = buffer.data;
         FUN_140131a50(file, text);
         FUN_141b41fc0(&limbName, BSFixedString(text));
@@ -322,10 +315,10 @@ bool BodyPart::FUN_14055c2d0(TESFile* file)
     if (!FUN_140131730(file) || FUN_1401316e0(file) != 0x354d414e)
         return true;
 
-    if (file->chunkSize != 0)
+    if (file->m_actualChunkSize != 0)
         FUN_1401601e0(&model, file);
 
-    if (file->version < 0x2a)
+    if (file->m_currentform.sFormVersion < 0x2a)
         return true;
 
     char text[0x104];

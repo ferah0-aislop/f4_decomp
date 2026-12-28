@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "NiRefObject.h"
+#include "NiObject.h"
 
 // @f4 0x141db2020
 namespace f4m_141db2020 {
@@ -37,9 +38,6 @@ inline MemoryManager& MemoryManager::Instance()
 }
 
 
-// src: RTTI
-class NiObject : public NiRefObject {
-};
 
 // src: RTTI
 class NiObjectNET : public NiObject {

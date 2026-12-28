@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define BGSOBJECTINSTANCE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -10,6 +11,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140e2c100
 namespace f4m_140e2c100 {
@@ -47,14 +49,6 @@ class EquippedItemData : public NiRefObject
 {
 };
 
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance& operator=(const BGSObjectInstance& arInstance);
-
-    void* pObject;
-    void* spInstanceData;
-};
 
 struct BGSEquipIndex
 {

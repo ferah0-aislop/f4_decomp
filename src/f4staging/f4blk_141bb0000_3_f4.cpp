@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141bb3440
 namespace f4m_141bb3440 {
@@ -17,14 +18,6 @@ class NiTransform;
 class NiNode;
 
 
-// src: modding community, scene object fields
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pkExtraData;
-};
 
 // src: RTTI, scene graph parent at +0x28
 class NiAVObject : public NiObjectNET

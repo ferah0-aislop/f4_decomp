@@ -15,6 +15,8 @@
 #include "BSFixedString.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BGSKeyword.h"
+#include "BGSInventoryItem.h"
 
 // src: PC_PDB_2019 0x140b1f9e0 (function name, parameter and the locals gfxMenuBase and itemLoc)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -285,7 +287,6 @@ public:
 
 
 class TESObjectREFR;
-class BGSKeyword;
 
 namespace BSStringPool
 {
@@ -368,10 +369,6 @@ public:
     uint8_t unknown070[0x10];
 };
 
-// src: PDB 1.10.155 (base)
-class BGSKeyword : public TESForm
-{
-};
 
 // src: PDB 1.10.155 (base, members, QForm)
 class BGSDefaultObject : public TESForm
@@ -387,13 +384,6 @@ public:
 // UltraLegendaryObject_DO (src: PDB 1.10.155), a default object the shared map does not name
 extern BGSDefaultObject DAT_1459dc810;
 
-// src: PDB 1.10.155 (member)
-class BGSInventoryItem
-{
-public:
-    TESBoundObject* pObject;
-    uint8_t unknown008[0x8];
-};
 
 // src: PC_PDB_2019 (the shared map's names for the three settings)
 extern SettingT<INISettingCollection> fInspect3DScreenPositionX;

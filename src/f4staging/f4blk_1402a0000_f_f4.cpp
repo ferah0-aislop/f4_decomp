@@ -12,6 +12,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiNode.h"
 
 // @f4 0x1402af400
 namespace f4m_1402af400 {
@@ -644,9 +645,6 @@ public:
 
 
 
-class NiNode : public NiRefObject
-{
-};
 
 class BSSubIndexTriShape;
 

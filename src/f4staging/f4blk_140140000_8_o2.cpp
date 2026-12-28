@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 #include "TESForm.h"
+#include "TESFaction.h"
 
 // @f4 0x140148010
 namespace f4m_140148010 {
@@ -252,7 +253,6 @@ public:
     return formType == NPC || formType == LeveledNPC;
   }
 };
-class TESFaction : public TESForm {};
 class TESGlobal : public TESForm {};
 class TESLevItem : public TESForm {};
 class BGSVoiceType : public TESForm {};

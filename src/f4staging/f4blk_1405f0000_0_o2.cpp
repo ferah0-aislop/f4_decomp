@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BGSLocation.h"
 
 // @f4 0x1405f00c0
 namespace f4m_1405f00c0 {
@@ -562,7 +563,6 @@ public:
     }
 };
 
-class BGSLocation;
 
 // src: PC_PDB_2019 (TESBoundObject, TESActorBase, TESNPC)
 class TESBoundObject : public TESForm
@@ -680,12 +680,6 @@ public:
     virtual void SetObjectReference(TESBoundObject* apObject);   // slot 170 (+0x550)
 };
 
-// src: PC_PDB_2019 (BGSLocation)
-class BGSLocation
-{
-public:
-    static bool IsRefDisabled(unsigned int auiRefID);
-};
 
 // src: PC_PDB_2019 (TESQuest)
 class TESQuest

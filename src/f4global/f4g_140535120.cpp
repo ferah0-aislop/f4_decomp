@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "NiObjectNET.h"
 
 class NiRTTI;
 class NiExtraData;
@@ -27,15 +28,6 @@ template<class TFlagStorage, class TFlagTag> struct NiTFlags
     TFlagStorage Flags;
 };
 
-class NiObjectNET : public NiObject
-{
-public:
-    // src: PDB 1.10.155 (member layout)
-    BSFixedString m_kName;   // 0x10
-    void* m_spControllers;   // 0x18
-    void* pExtra;   // 0x20
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;   // src: PDB 1.10.155 0x141b97a10
-};
 
 class NiAVObject : public NiObjectNET
 {

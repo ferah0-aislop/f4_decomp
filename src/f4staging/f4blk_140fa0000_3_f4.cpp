@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fa3560
 namespace f4m_140fa3560 {
@@ -212,7 +213,6 @@ struct HandleEntry {
     BSHandleRefObject* pObject;
 };
 extern HandleEntry DAT_1438cd030[];
-template<class T, class Handle> class BSPointerHandle : public Handle {};
 class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:

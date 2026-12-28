@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
+#include "NiObject.h"
 
 // @f4 0x141cf50a0
 namespace f4m_141cf50a0 {
@@ -226,14 +227,6 @@ struct ProceduralLightningPart178
     unsigned char unknown000[0x8];
 };
 
-// src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiTimeController; NiObject first)
 class NiTimeController : public NiObject
@@ -558,45 +551,6 @@ void FUN_141cf5480(BSProceduralLightningController* thisPtr, NiStream* arStream)
 namespace f4m_141cf5510 {
 // Compares a lightning controller with another one of the same type.
 
-// src: PC_PDB_2019 (class name)
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    // src: PC_PDB_2019 0x141b94a90
-    virtual bool IsEqual(NiObject* object);
-
-    uint64_t unk08;
-};
 
 // src: PC_PDB_2019 (class name)
 class NiTimeController : public NiObject {
@@ -904,13 +858,7 @@ namespace f4m_141cf5ed0 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiInterpolator)
 class NiInterpolator : public NiObject

@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiAVObject.h"
 
 // @f4 0x141ad2080
 namespace f4m_141ad2080 {
@@ -20,9 +21,6 @@ enum SOUND_MSG
 };
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class BSSoundMessage
 {

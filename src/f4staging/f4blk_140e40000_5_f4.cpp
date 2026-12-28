@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140e457c0
 namespace f4m_140e457c0 {
@@ -43,13 +44,6 @@ public:
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
   unsigned value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() { value = 0; }
-  explicit BSPointerHandle(unsigned v) { value = v; }
-
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 

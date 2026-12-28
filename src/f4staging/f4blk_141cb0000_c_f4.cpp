@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSNonReentrantSpinLock.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x141cbc0b0
 namespace f4m_141cbc0b0 {
@@ -132,9 +134,6 @@ class NiAVObject : public NiObject
 {
 };
 
-class NiNode : public NiAVObject
-{
-};
 
 class BSMultiBoundRoom;
 class BSOcclusionShape;
@@ -295,9 +294,6 @@ struct BSAutoLockDefaultPolicy<BSNonReentrantSpinLock>
     }
 };
 
-class NiAVObject : public NiRefObject
-{
-};
 
 // src: PC_PDB_2019 (BSPortalGraph: the always-render children queued for attaching at 0x78 and for detaching at 0x90)
 class BSPortalGraph

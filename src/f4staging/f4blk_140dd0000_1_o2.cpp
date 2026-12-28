@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
+#include "NiNode.h"
 
 // @f4 0x140dd1010
 namespace f4m_140dd1010 {
@@ -1021,7 +1022,6 @@ namespace BSContainer {
 class BipedAnim {};
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer {};
-class NiNode {};
 
 struct TESObjectWEAP {
     char pad[0x1a];

@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <xmmintrin.h>
+#include "NiNode.h"
 
 // @f4 0x140dcd7d0
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -16,7 +17,6 @@ namespace f4m_140dcd7d0 {
 extern BSFixedString DAT_145ac67a8;  // FXPickEndNode prefix
 
 class NiRTTI;
-class NiNode;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -32,7 +32,6 @@ public:
     NiTransform m_kWorld;
 };
 
-class NiNode : public NiAVObject {};
 
 namespace BSContainer
 {

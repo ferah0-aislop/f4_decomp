@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "NiAVObject.h"
 
 // @f4 0x141dad880
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -24,12 +25,6 @@ struct hkBitField
     }
 };
 
-class NiAVObject
-{
-public:
-    uint8_t pad00[0x10];
-    BSFixedString name;
-};
 
 template <class Key, class Value>
 struct BSTDefaultScatterTable
@@ -137,7 +132,7 @@ void BSTransformSet::ScaleSkinBones(
         if (pBone && arTransformScaleInterested.get(static_cast<int>(i)))
         {
             NiPoint3 scale;
-            if (arBoneScaleMap.GetAt(pBone->name, scale))
+            if (arBoneScaleMap.GetAt(pBone->m_kName, scale))
             {
                 SkinBoneScalesIndices[i] = FUN_141db0640(&SkinBoneScalesAllocator, scale);
             }

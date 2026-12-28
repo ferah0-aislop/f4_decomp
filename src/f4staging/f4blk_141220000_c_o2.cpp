@@ -5,6 +5,8 @@
 #include <new>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x14122c000
 namespace f4m_14122c000 {
@@ -567,24 +569,10 @@ public:
 };
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-};
 
 void FUN_141b0f450(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager DAT_1438cc980;                               // the memory manager singleton

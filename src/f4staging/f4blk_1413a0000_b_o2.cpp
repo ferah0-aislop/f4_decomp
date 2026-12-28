@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BGSLocation.h"
 
 // @f4 0x1413ab790
 namespace f4m_1413ab790 {
@@ -73,20 +74,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class BGSLocation : public TESForm
-{
-public:
-    uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98;
-    uint64_t unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8;
-    uint64_t unke0, unke8, unkf0, unkf8, unk100;
-    volatile int iLoadedCount;   // 0x108, changed by several threads
-    unsigned int unk10c;
-    uint64_t unk110, unk118, unk120, unk128;
-    unsigned int unk130;
-    bool bCleared;   // 0x134
-    bool bEverCleared;   // 0x135
-};
 
 namespace GameScript {
 
@@ -117,11 +104,6 @@ namespace BSScript {
 class IVirtualMachine;
 }
 
-class BGSLocation
-{
-public:
-    void SetLocationCleared(bool abCleared);
-};
 
 namespace GameScript {
 

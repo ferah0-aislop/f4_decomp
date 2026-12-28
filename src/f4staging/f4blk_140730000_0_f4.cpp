@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiNode.h"
 
 // @f4 0x140730ab0
 namespace f4m_140730ab0 {
@@ -179,7 +180,6 @@ class BSTriShape : public BSGeometry {
 public:
   unsigned int uiRequiredCount;
 };
-class NiNode : public NiAVObject {};
 
 class BSTempEffect {
 public:

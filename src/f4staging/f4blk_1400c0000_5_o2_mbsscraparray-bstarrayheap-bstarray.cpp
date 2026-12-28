@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BGSKeyword.h"
 
 // @f4 0x1400c5560
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -147,9 +148,6 @@ public:
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 class BGSLoadGameBuffer
 {

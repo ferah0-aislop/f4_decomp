@@ -4,6 +4,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BGSKeyword.h"
 
 // @f4 0x140b23180
 #pragma push_macro("VSLOT")
@@ -24,11 +25,6 @@ struct BSTTuple
     T2 second;
 };
 
-class BGSKeyword
-{
-public:
-    const char* GetDisplayName() const;
-};
 
 namespace Scaleform
 {

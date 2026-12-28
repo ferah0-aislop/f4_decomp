@@ -15,6 +15,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESFullName.h"
+#include "NiTArray.h"
+#include "TESTexture.h"
 
 // @f4 0x1403cc5c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -103,23 +105,6 @@ enum ENUM_LOD_MULT
 // src: PDB 1.10.155 (member, the constructor with its parameter, the destructor)
 
 
-// src: PDB 1.10.155 (members, the destructor, GetSize, GetAt and its parameter)
-template <class T, class TInterface>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
-
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-protected:
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 template <class T>
 class NiTNewInterface;
@@ -507,15 +492,6 @@ public:
     unsigned char unknown0d8[0x18];
 };
 
-// src: PDB 1.10.155 (base, the size, 0x10)
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-
-private:
-    unsigned char unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases, member spPortalGraph, GetPortalGraph; the size, 0x2d0)
 class TESWorldSpace : public TESForm, public TESFullName, public TESTexture

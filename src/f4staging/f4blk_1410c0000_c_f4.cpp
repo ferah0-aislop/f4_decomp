@@ -9,14 +9,11 @@
 #include <stdlib.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1410cc580
 namespace f4m_1410cc580 {
-struct BGSObjectInstance
-{
-    void* pObject;
-    void* pInstanceData;
-};
 
 
 struct TESObjectREFR
@@ -309,10 +306,6 @@ protected:
     unsigned int iBufferPosition;
 };
 
-// src: PDB 1.10.155 (base)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
 
 // src: PDB 1.10.155 (the SaveGame overload for a buffer and an owner's handle; the size, 0x10)
 class BGSObjectInstance
@@ -367,10 +360,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;

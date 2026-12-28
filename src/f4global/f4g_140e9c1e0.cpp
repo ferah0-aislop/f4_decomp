@@ -13,6 +13,7 @@
 #include <new>
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "TESFaction.h"
 
 // src: PC_PDB_2019 0x140e9c1e0 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -90,7 +91,6 @@ enum SIT_SLEEP_STATE;
 class TBO_InstanceData;
 class TESActorBase;
 class TESContainer;
-class TESFaction;
 class TESForm;
 class TESModel;
 class TESObjectREFR;
@@ -494,11 +494,6 @@ public:
     unsigned char unknown068[0x38];
 };
 
-class TESFaction : public TESForm
-{
-public:
-    unsigned char unknown020[0x10];
-};
 
 class TESNPC : public TESActorBase
 {

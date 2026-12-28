@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <intrin.h>
+#include "NiNode.h"
 
 // @f4 0x14127c250
 namespace f4m_14127c250 {
@@ -26,7 +27,6 @@ struct NiUpdateData {
       : fTime(t), pCamera(0), uiFlags(f), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 };
 
-class NiNode : public NiAVObject {};
 
 struct TESWeather {
   char pad[0xa77];

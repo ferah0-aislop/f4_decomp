@@ -10,6 +10,9 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
+#include "BGSSaveLoadScrapBuffer.h"
 
 // @f4 0x140f0f190
 namespace f4m_140f0f190 {
@@ -683,7 +686,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
     unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -692,7 +694,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -869,12 +870,6 @@ public:
     bool AppendTo(BSTArray<U, A>& arDest) const;
 };
 
-class BGSSaveLoadScrapBuffer {
-public:
-    void* pBuffer;
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 class BGSLoadGameBuffer {
 public:

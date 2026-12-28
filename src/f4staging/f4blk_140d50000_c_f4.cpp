@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d5c020
 namespace f4m_140d5c020 {
@@ -312,11 +313,6 @@ public:
     unsigned int handle;
 };
 
-template <typename T, typename U>
-class BSPointerHandle {
-public:
-    U handle;
-};
 
 class TESObjectREFR {
 public:
@@ -667,13 +663,6 @@ public:
     uint32_t handleRefCount;   // +0x28
 };
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& a_other) : handle(a_other.handle) {}
-    H handle;
-};
 
 typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> > HazardHandle;
 
@@ -690,7 +679,7 @@ inline HazardHandle GetHazardHandle(Hazard* a_hazard)
 {
     if (a_hazard && !(a_hazard->handleRefCount & 0x3ff)) {
         HazardHandle none;
-        none.handle.handle = DAT_1438cce04;
+        none.handle = DAT_1438cce04;
         return none;
     }
     return BSPointerHandleManagerInterface<Hazard, HandleManager>::CreateHandle(a_hazard);
@@ -729,7 +718,7 @@ void TaskQueueInterface::FUN_140d5c990(Hazard* a_hazard)
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x36;
-    task.handle = GetHazardHandle(a_hazard).handle.handle;
+    task.handle = GetHazardHandle(a_hazard).handle;
     if (DAT_1437905d8) {
         const uint32_t owner = DAT_145ac64e8;
         if (owner != GetCurrentThreadId()) {
@@ -759,13 +748,6 @@ public:
     uint32_t handleRefCount;   // +0x28
 };
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& a_other) : handle(a_other.handle) {}
-    H handle;
-};
 
 typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> > HazardHandle;
 
@@ -782,7 +764,7 @@ inline HazardHandle GetHazardHandle(Hazard* a_hazard)
 {
     if (a_hazard && !(a_hazard->handleRefCount & 0x3ff)) {
         HazardHandle none;
-        none.handle.handle = DAT_1438cce04;
+        none.handle = DAT_1438cce04;
         return none;
     }
     return BSPointerHandleManagerInterface<Hazard, HandleManager>::CreateHandle(a_hazard);
@@ -821,7 +803,7 @@ void TaskQueueInterface::FUN_140d5ca80(Hazard* a_hazard)
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x37;
-    task.handle = GetHazardHandle(a_hazard).handle.handle;
+    task.handle = GetHazardHandle(a_hazard).handle;
     if (DAT_1437905d8) {
         const uint32_t owner = DAT_145ac64e8;
         if (owner != GetCurrentThreadId()) {
@@ -851,13 +833,6 @@ public:
     uint32_t handleRefCount;   // +0x28
 };
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& a_other) : handle(a_other.handle) {}
-    H handle;
-};
 
 typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> > HazardHandle;
 
@@ -874,7 +849,7 @@ inline HazardHandle GetHazardHandle(Hazard* a_hazard)
 {
     if (a_hazard && !(a_hazard->handleRefCount & 0x3ff)) {
         HazardHandle none;
-        none.handle.handle = DAT_1438cce04;
+        none.handle = DAT_1438cce04;
         return none;
     }
     return BSPointerHandleManagerInterface<Hazard, HandleManager>::CreateHandle(a_hazard);
@@ -915,7 +890,7 @@ void TaskQueueInterface::FUN_140d5cc60(Hazard* a_hazard, float a_value)
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x39;
-    task.handle = GetHazardHandle(a_hazard).handle.handle;
+    task.handle = GetHazardHandle(a_hazard).handle;
     task.value = a_value;
     if (DAT_1437905d8) {
         const uint32_t owner = DAT_145ac64e8;
@@ -946,13 +921,6 @@ public:
     uint32_t handleRefCount;   // +0x28
 };
 
-template <class T, class H>
-class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& a_other) : handle(a_other.handle) {}
-    H handle;
-};
 
 typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> > HazardHandle;
 
@@ -969,7 +937,7 @@ inline HazardHandle GetHazardHandle(Hazard* a_hazard)
 {
     if (a_hazard && !(a_hazard->handleRefCount & 0x3ff)) {
         HazardHandle none;
-        none.handle.handle = DAT_1438cce04;
+        none.handle = DAT_1438cce04;
         return none;
     }
     return BSPointerHandleManagerInterface<Hazard, HandleManager>::CreateHandle(a_hazard);
@@ -1008,7 +976,7 @@ void TaskQueueInterface::FUN_140d5cd70(Hazard* a_hazard)
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x3a;
-    task.handle = GetHazardHandle(a_hazard).handle.handle;
+    task.handle = GetHazardHandle(a_hazard).handle;
     if (DAT_1437905d8) {
         const uint32_t owner = DAT_145ac64e8;
         if (owner != GetCurrentThreadId()) {

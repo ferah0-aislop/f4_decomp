@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1405e8140
 namespace f4m_1405e8140 {
@@ -1131,11 +1132,6 @@ public:
     uint32_t bits;
 };
 
-template <class T, class Handle>
-class BSPointerHandle {
-public:
-    Handle handle;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -1488,9 +1484,7 @@ public:
 };
 
 // BSPointerHandle<T0, T1>: BSPointerHandle.h has the layout only
-template <class T0, class T1> class BSPointerHandle : public T1
-{
-};
+
 
 // BSTArray<T, Allocator>: BSTArray_inst.h has the layout only; these are the two accessors this unit inlines
 

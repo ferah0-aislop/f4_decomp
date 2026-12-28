@@ -7,6 +7,7 @@
 #include "BSTSingletonImplicit.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSTArray_inst.h"
+#include "TESWorldSpace.h"
 template<class T0, class T1> class BSPointerHandle : public T1 {
 public:
     BSPointerHandle() {}
@@ -25,7 +26,6 @@ class NiNode;
 class NiPoint3;
 class TESObjectREFR;
 class TESObjectCELL;
-class TESWorldSpace;
 class Actor;
 class PlayerCharacter;
 class ShadowSceneNode;
@@ -175,10 +175,6 @@ struct BSExtraDataMap {
     BSTScatterTableBase<RefPtrSetTraits> kRefs;      // +0x68 (pEntries +0x88)
 };
 
-class TESWorldSpace {
-public:
-    void AddToPersistentRefData(TESObjectREFR* apRef);
-};
 
 class PlayerCharacter {
 public:

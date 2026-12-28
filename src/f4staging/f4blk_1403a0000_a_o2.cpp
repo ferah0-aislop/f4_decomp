@@ -1704,14 +1704,6 @@ public:
 };
 
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void FUN_140169570(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
 
 
 

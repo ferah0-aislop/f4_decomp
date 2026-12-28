@@ -1,14 +1,10 @@
 #include "f4_common.h"
+#include "TESFile.h"
 
 class BGSModelMaterialSwap;
-class TESFile;
 class BGSModelMaterialSwap {
 public:
     static void LoadColorRemappingIndexChunk(::BGSModelMaterialSwap * apModel, ::TESFile * apFile);
-};
-class TESFile {
-public:
-    bool GetChunkData(void *, unsigned int);
 };
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;

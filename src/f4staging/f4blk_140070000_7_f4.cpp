@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TESFile.h"
 
 // @f4 0x140077740
 namespace f4m_140077740 {
@@ -175,12 +176,6 @@ extern void FUN_141b0f2e0(MemoryManager *, void *, bool);
 
 enum CHUNK_ID { CHUNK_CTDA = 0x41445443, CHUNK_EFID = 0x44494645 };
 
-class TESFile {
-public:
-  CHUNK_ID GetTESChunk();
-  bool GetChunkData(void *apData, unsigned int auiMaxSize);
-  bool NextChunk();
-};
 
 class TESForm {
 public:

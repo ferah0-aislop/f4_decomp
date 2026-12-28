@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "BSPointerHandle.h"
 
 class Actor;
 class BGSKeyword;
@@ -29,8 +30,6 @@ public:
     unsigned iBits;
 };
 
-template<class T, class Bits>
-class BSPointerHandle : public Bits {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 

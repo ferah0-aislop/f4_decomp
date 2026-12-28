@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <new>
+#include "ActorValueInfo.h"
 
 // @f4 0x140071060
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -435,7 +436,6 @@ ConcreteObjectFormFactory<EffectSetting, 21, 67, 2>::~ConcreteObjectFormFactory(
 
 // @f4 0x140071540
 namespace f4m_140071540 {
-class ActorValueInfo : public TESForm {};
 extern TESForm* FUN_140152c90(uint32_t formID);
 
 // src: RTTI for TESForm and ActorValueInfo; looks up a form and checks the requested type.

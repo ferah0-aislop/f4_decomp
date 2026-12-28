@@ -9,6 +9,7 @@
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
 #include "BaseExtraList.h"
+#include "BGSLoadGameBuffer.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
@@ -49,12 +50,6 @@ class BGSLoadFormData {
     BGSChangeFlags iChangeFlags, iOldChangeFlags;
     unsigned short usFlags;
     unsigned char FormInfo, cVersion;
-};
-class BGSLoadGameBuffer {
-  public:
-    virtual ~BGSLoadGameBuffer();
-    char Buffer[24];
-    unsigned iBufferSize, iBufferPosition;
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
 class ExtraDataList : public BSIntrusiveRefCounted {

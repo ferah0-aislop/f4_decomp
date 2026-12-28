@@ -13,6 +13,7 @@
 #include "NiPoint3A.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "HandleManager.h"
 
 // @f4 0x140dc5320
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -64,9 +65,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 HandleManager
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

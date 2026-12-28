@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140750930
 namespace f4m_140750930 {
@@ -209,7 +210,6 @@ namespace BSCRC32
 
 template <class T, class Allocator> class BSTArray;
 class BSNavmeshInfo;
-class TESWorldSpace;
 typedef BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> NavmeshInfoArray;
 
 // src: PC_PDB_2019 (class BSReadWriteLock)
@@ -294,12 +294,6 @@ struct CellKeyNavmeshMap
     CellKeyNavmeshEntry* pEntries;     // 28
 };
 
-class TESWorldSpace
-{
-public:
-    char unk00[0x14];
-    unsigned int formID;  // 14
-};
 
 // src: PC_PDB_2019 (class NavMeshInfoMap, 264 bytes)
 class NavMeshInfoMap
@@ -318,7 +312,7 @@ const NavmeshInfoArray* NavMeshInfoMap::FindNavMeshInfoForCellKey(TESWorldSpace*
     BSAutoReadLock locker(&MapLock);
     NavmeshInfoArray* pResult = 0;
     if (apWorldSpace) {
-        unsigned __int64 ulKey = ((unsigned __int64)apWorldSpace->formID << 32) | (unsigned int)aiCellKey;
+        unsigned __int64 ulKey = ((unsigned __int64)apWorldSpace->iFormID << 32) | (unsigned int)aiCellKey;
         CKNavMeshInfoMap.GetAt(ulKey, pResult);
     }
     return pResult;

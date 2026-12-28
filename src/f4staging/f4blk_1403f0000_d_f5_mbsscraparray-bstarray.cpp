@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "OBJ_REFR.h"
 #include <stdlib.h>
+#include "BGSInventoryItem.h"
 
 // @f4 0x1403fd150
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -145,11 +146,6 @@ public:
 
 BaseFormComponent* FUN_140154b60(const TESForm* apForm, uint32_t auiType);   // TESForm::GetFormComponent
 
-class BGSInventoryItem
-{
-public:
-    static BGSInventoryItem& GetScratchItem();
-};
 
 struct LEVELED_OBJECT_EXTRA
 {

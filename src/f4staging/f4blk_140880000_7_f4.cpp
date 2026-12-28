@@ -12,6 +12,8 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140887340
 namespace f4m_140887340 {
@@ -500,10 +502,6 @@ public:
   unsigned iBits;
 };
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
@@ -647,10 +645,6 @@ public:
   bool CheckRange();
   char projectileAimState[0x80 - sizeof(void *)];
   NiPoint3 TargetLocation;
-};
-struct BGSObjectInstance {
-  TESBoundObject *pObject;
-  TBO_InstanceData *pInstanceData;
 };
 class CombatBehaviorContextGrenade {
 public:

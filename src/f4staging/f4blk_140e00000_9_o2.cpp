@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140e09040
 namespace f4m_140e09040 {
@@ -458,7 +459,6 @@ class EquippedWeaponData:public EquippedItemData {
 public:TESAmmo* pAmmo;unsigned int uiAmmoCount;AimModel* pAimModel;MuzzleFlash* pMuzzleFlash;NiAVObject* pFireNode;ATTACK_STATE_ENUM eAttackState;
     static bool StopsTraversal(unsigned int state){return state>=8 && state<=17;}
 };
-class BGSObjectInstance {public:TESBoundObject* object;TBO_InstanceData* data;};
 class EquippedItem {
 public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;
 };
@@ -741,7 +741,6 @@ namespace f4m_140e09e90 {
 
 class Actor;
 class TESForm;
-class BGSObjectInstance_140e09e90 { public: TESForm* pObject; void* pInstanceData; };
 
 class CombatUtilities_140e09e90
 {

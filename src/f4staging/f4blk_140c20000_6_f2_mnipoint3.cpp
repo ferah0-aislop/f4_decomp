@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c26200
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -27,10 +28,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140c26200 (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
+
 
 
 

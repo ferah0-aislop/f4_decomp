@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fc0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -13,6 +14,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140fc91f0
 namespace f4m_140fc91f0 {
@@ -181,12 +183,6 @@ public:
     unsigned char cState;  // +05 guess
 };
 
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;                 // +00 guess
-    TBO_InstanceData* pInstanceData;  // +08 guess
-};
 
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance
@@ -572,12 +568,6 @@ struct BSSoundHandle {
   BSSoundHandle() : soundID(~0u), assumeSuccess(0), state(0) {}
 };
 class TBO_InstanceData;
-class BGSObjectInstance {
-  void *object, *instanceData;
-
-public:
-  BGSObjectInstance(TESForm *, TBO_InstanceData *);
-};
 class TESObjectWEAP;
 template <class T> struct BGSObjectInstanceT : BGSObjectInstance {
   BGSObjectInstanceT() : BGSObjectInstance(0, 0) {}

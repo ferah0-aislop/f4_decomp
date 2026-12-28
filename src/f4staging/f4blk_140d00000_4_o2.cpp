@@ -6,6 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include "TESForm.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x140d04110
 namespace f4m_140d04110 {
@@ -15,14 +16,6 @@ public:
 	uint32_t uiFlags;
 };
 
-class BGSSaveFormBuffer {
-public:
-	uint32_t GetOverhead();
-	uint8_t pad[0x14];
-	uint32_t uiUncompressedSize;
-	uint8_t pad2[0x20 - 0x18];
-	uint8_t ucVersion;
-};
 
 class BGSUnloadedFormBuffer {
 public:
@@ -88,8 +81,8 @@ BSContainer::ForEachResult BGSSaveLoadGameUtil::BuildStatsFunctor::operator()(ui
 			pMap->SaveForm(pForm, arChanges.iChangeFlags, pBuffer);
 			uint32_t uiCompressed = pMap->GetCompressedSize(*pBuffer);
 			ENUM_FORM_ID eFormType = (ENUM_FORM_ID)pForm->cFormType;
-			uint8_t ucVersion = pBuffer->ucVersion;
-			uint32_t uiUncompressed = pBuffer->uiUncompressedSize;
+			uint8_t ucVersion = pBuffer->Header.cVersion;
+			uint32_t uiUncompressed = pBuffer->iBufferPosition;
 			uint32_t uiOverhead = pBuffer->GetOverhead();
 			pMap->AddForm(aiFormID, pForm, eFormType, arChanges.iChangeFlags, uiUncompressed, uiCompressed, uiOverhead, 0, ucVersion, false);
 		}

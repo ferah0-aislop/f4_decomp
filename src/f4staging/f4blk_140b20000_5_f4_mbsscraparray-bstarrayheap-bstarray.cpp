@@ -17,6 +17,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140b25290
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -41,7 +42,6 @@ namespace BSContainer
     };
 }
 
-class BGSInventoryItem;
 class TESObjectREFR;
 
 // src: PDB 1.10.155 (union BGSTypedFormValuePair::SharedVal: its members)
@@ -328,15 +328,6 @@ public:
 // src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
 
 
-// src: PC_PDB_2019 0x1401a5f80 (GetScratchItem); src: PDB 1.10.155 (members)
-class BGSInventoryItem
-{
-public:
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* pObject;
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (members)
 class ContainerObject

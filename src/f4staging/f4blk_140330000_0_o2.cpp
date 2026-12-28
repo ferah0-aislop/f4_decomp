@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include "IKeywordFormBase.h"
 #include "TESFullName.h"
+#include "BGSKeywordForm.h"
+#include "TESDescription.h"
 
 // @f4 0x140330020
 namespace f4m_140330020 {
@@ -911,17 +913,7 @@ public:
     uint64_t unk08, unk10;
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    uint64_t unk10, unk18;
-};
 
-class TESDescription : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent
 {

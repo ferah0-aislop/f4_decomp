@@ -7,8 +7,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "NiNode.h"
 
-class NiNode;
 class TBO_InstanceData;
 class TESBoundObject;
 class ExtraDataList;
@@ -26,9 +26,6 @@ struct DBTraits
 };
 }
 
-class NiNode : public NiAVObject
-{
-};
 
 class TBO_InstanceData : public BSIntrusiveRefCounted
 {

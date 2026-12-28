@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <math.h>
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
 
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -62,7 +63,6 @@ public:
   BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
   unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 
 template <class Handle> class BSPointerHandleManager {
 public:

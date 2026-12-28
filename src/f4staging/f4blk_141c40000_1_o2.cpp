@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiObject.h"
 
 // @f4 0x141c41100
 namespace f4m_141c41100 {
@@ -172,13 +173,6 @@ public:
     NiTimeController_FUN_141ba68d0() throw();
     virtual ~NiTimeController_FUN_141ba68d0() throw();
     char data08[0x48 - 0x8];
-};
-class NiObject
-{
-public:
-    virtual ~NiObject() throw();
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    volatile long m_uiRefCount;
 };
 class NiPosData : public NiObject {};
 class NiFloatData : public NiObject {};

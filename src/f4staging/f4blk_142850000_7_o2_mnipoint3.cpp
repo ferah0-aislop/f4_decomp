@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "NiObjectNET.h"
 
 // @f4 0x142857480
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -56,12 +57,6 @@ class NiTimeController;
 class NiExtraData;
 class NiNode;
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtra;
-};
 
 class NiAVObject : public NiObjectNET {
 public:

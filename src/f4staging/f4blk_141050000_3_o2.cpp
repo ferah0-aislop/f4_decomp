@@ -8,6 +8,8 @@
 #include <string.h>
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "ActorValueInfo.h"
+#include "MagicItem.h"
 
 // @f4 0x141053020
 namespace f4m_141053020 {
@@ -1008,18 +1010,6 @@ bool FUN_141053ac0(void* context, Entry141053ac0** item)
 
 // @f4 0x141053b10
 namespace f4m_141053b10 {
-class MagicItem {
-public:
-    const void* const* methods;
-    int GetCastingType() const {
-        typedef int (*Query)(const MagicItem*);
-        return reinterpret_cast<Query>(const_cast<void*>(methods[105]))(this);
-    }
-    int GetDelivery() const {
-        typedef int (*Query)(const MagicItem*);
-        return reinterpret_cast<Query>(const_cast<void*>(methods[107]))(this);
-    }
-};
 class Actor;
 class EffectItem;
 class CombatController;
@@ -1063,7 +1053,6 @@ bool IsFlagSet(ArchetypeID aeID, unsigned int aiFlag);
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &aiCRC, uint64_t auiData, unsigned int aInitialValue);
 }
-class ActorValueInfo : public TESForm {};
 
 class EffectSetting : public TESForm {
 public:

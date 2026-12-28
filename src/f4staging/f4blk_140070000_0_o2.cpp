@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140070010
 namespace f4m_140070010 {
@@ -795,7 +796,6 @@ bool FUN_140070e20(FormIdSlot* slot, uint32_t* outIndex, void* form)
 
 // @f4 0x140070ee0
 namespace f4m_140070ee0 {
-class ActorValueInfo : public TESForm {};
 struct PluginFile;
 
 PluginFile* FUN_140153690(PluginFile* file, int32_t masterIndex);

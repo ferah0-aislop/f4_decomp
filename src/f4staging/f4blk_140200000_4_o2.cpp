@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include <intrin.h>
+#include "BGSKeyword.h"
 
 // @f4 0x140204070
 namespace f4m_140204070 {
@@ -23,8 +24,6 @@ public:
     BSPointerHandle(const Handle& aRhs) : Handle(aRhs) {}
 };
 
-class BGSKeyword : public TESForm {
-};
 
 class TESObjectREFR;
 

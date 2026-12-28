@@ -6,6 +6,7 @@
 #include <new>
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "BGSLocation.h"
 
 // @f4 0x140384080
 namespace f4m_140384080 {
@@ -867,12 +868,6 @@ public:
     static bool IsFormReserved(uint32_t auiFormID);
 };
 
-class BGSLocation_140384b90
-{
-public:
-    static bool IsRefDisabled(uint32_t auiFormID);
-    static bool IsRefDead(uint32_t auiFormID);
-};
 
 class BGSLocationRefType_140384b90;
 

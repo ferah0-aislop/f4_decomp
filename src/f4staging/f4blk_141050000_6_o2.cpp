@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "ActorValueInfo.h"
+#include "MagicItem.h"
 
 // @f4 0x1410560a0
 namespace f4m_1410560a0 {
@@ -484,8 +486,6 @@ void FUN_141056580(CombatMagicCasterRestoreSaveView* caster, CasterRestoreSaveBu
 namespace f4m_141056610 {
 class CasterRestoreLoadBuffer;
 
-class ActorValueInfo : public TESForm {
-};
 
 // src: modding community (NiRefObject: vtable, then the reference count at +8; slot 1 deletes the object)
 class CasterRestoreCaster {
@@ -1102,14 +1102,6 @@ public:
   bool IsFleeing() const throw();
 };
 
-class MagicItem {
-public:
-  struct Methods {
-    void *magicItemMethods[107];
-    int (*GetDelivery)(const MagicItem *) throw();
-  } *methods;
-  int GetDelivery() const throw() { return methods->GetDelivery(this); }
-};
 class CombatInventoryItemMagic {
 public:
   struct Methods {

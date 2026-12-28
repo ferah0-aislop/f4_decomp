@@ -8,6 +8,7 @@
 #include <new>
 #include <stdint.h>
 #include <cstdint>
+#include "NiAVObject.h"
 
 // @f4 0x14041a090
 namespace f4m_14041a090 {
@@ -212,11 +213,6 @@ int Array_14041a2a0::FUN_14041a2a0(void** item)
 
 // @f4 0x14041a300
 namespace f4m_14041a300 {
-class NiAVObject {
-public:
-    uint8_t pad00[8];
-    volatile long refCount;
-};
 
 template <class T>
 class NiPointer {
@@ -225,7 +221,7 @@ public:
     NiPointer(const NiPointer& rhs) : ptr(rhs.ptr) {
         T* p = rhs.ptr;
         if (p) {
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&p->m_uiRefCount));
         }
         ptr = p;
     }

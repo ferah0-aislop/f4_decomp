@@ -9,14 +9,12 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x140c74a20
 namespace f4m_140c74a20 {
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
 class BGSArtObjectCloneTask
 {

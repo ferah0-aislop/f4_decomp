@@ -8,6 +8,8 @@
 #include <float.h>
 #include <string.h>
 #include "LOADED_REF_DATA.h"
+#include "BSPointerHandleManager.h"
+#include "HandleManager.h"
 
 // A Havok body handle uses 0x7FFFFFFF as its invalid ID.
 struct hknpBodyIdBaseDiscriminant;
@@ -133,21 +135,7 @@ void BSTArray_RemoveFast_FUN_1407dacf0(BSTArray<RefInWater*, BSTArrayHeapAllocat
 // TESObjectREFR::SetUnderwater
 void TESObjectREFR_SetUnderwater_FUN_140410c80(TESObjectREFR* apRef, bool abUnderwater);
 
-// The table of objects that handles point at.
-template <class Handle>
-class BSPointerHandleManager
-{
-public:
-    struct Entry
-    {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
-};
 
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >
-{
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];

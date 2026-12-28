@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14051e050
 namespace f4m_14051e050 {
@@ -691,11 +692,6 @@ class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 
-class TESWorldSpace : public TESForm {
-public:
-    TESObjectCELL* FUN_140066950(uint32_t cellKey);         // a loaded cell by packed coordinates
-    TESObjectCELL* FUN_140492560(int32_t x, int32_t y);     // a cell by coordinates
-};
 
 // src: reasoned name (public name of the game's world manager singleton).
 class TES {
@@ -738,9 +734,9 @@ bool Cmd_CenterOnWorld_Execute(const SCRIPT_PARAMETER* parameters, const char* c
     if (FUN_1404e37d0(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &world, &x, &y) &&
         world && world->cFormType == 0x4A) {
         DAT_145aa4288->FUN_1400f9310();
-        TESObjectCELL* cell = world->FUN_140066950((static_cast<int16_t>(x) << 16) | static_cast<uint16_t>(y));
+        TESObjectCELL* cell = world->GetCellFromKey((static_cast<int16_t>(x) << 16) | static_cast<uint16_t>(y));
         if (!cell) {
-            cell = world->FUN_140492560(x, y);
+            cell = world->LoadCell(x, y);
             if (!cell) {
                 cell = DAT_1458cf080->FUN_140112a80(NULL, x, y, world);
             }

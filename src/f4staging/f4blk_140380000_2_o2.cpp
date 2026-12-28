@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSReadWriteLock.h"
 #include <atomic>
+#include "BGSKeyword.h"
 
 // @f4 0x140382070
 namespace f4m_140382070 {
@@ -240,9 +241,6 @@ public:
     uint8_t pad08[0x20 - 0x08];
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 class BGSLocationRefType : public TESForm
 {

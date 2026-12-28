@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
 
 // @f4 0x140695940
 namespace f4m_140695940 {
@@ -143,20 +144,12 @@ void BSTreeManager::RemoveAllTrees() {
 
 // @f4 0x140695b20
 namespace f4m_140695b20 {
-class NiAVObject
-{
-public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98;
-    NiPoint3 worldPosition;   // 0xa0
-};
 
 // src: reasoned name (sorts the array of NiAVObject pointers in BSTreeManager::AddSkinnedTree)
 // Orders the objects by rising height in the world.
 int CompareHeight(const NiAVObject* left, const NiAVObject* right)
 {
-    const float difference = left->worldPosition.z - right->worldPosition.z;
+    const float difference = left->m_kWorld.m_Translate.z - right->m_kWorld.m_Translate.z;
     if (!(difference >= 0.0f))
         return -1;
     return difference > 0.0f;

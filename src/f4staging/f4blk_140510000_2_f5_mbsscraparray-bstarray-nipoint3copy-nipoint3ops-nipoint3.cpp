@@ -14,6 +14,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new.h>
+#include "BSPointerHandle.h"
+#include "HandleManager.h"
 
 // @f4 0x1405123e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -59,11 +61,6 @@ public:
     unsigned int value;
 };
 
-template <class T, class U>
-class BSPointerHandle : public U {
-public:
-    unsigned int QHandle() const { return this->value; }
-};
 
 class BSHandleRefObject {
 public:
@@ -378,7 +375,6 @@ public:
         NiPointer<BSHandleRefObject> spPointer;
     };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 

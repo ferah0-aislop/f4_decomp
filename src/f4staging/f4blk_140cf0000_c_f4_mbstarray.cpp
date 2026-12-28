@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140cfc9f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -463,10 +464,6 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class TESWorldSpace {
-public:
-    static int GetKeyForWorldCoord(const NiPoint3& arLocation);
-};
 
 class BGSCellNumericIDArrayMap : public BSTHashMap<unsigned int, BSTArray<unsigned int, BSTArrayHeapAllocator>*, BSTDefaultScatterTable> {
 public:

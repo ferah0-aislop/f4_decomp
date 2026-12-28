@@ -5,6 +5,7 @@
 #include "NiTransform.h"
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401fe310
 namespace f4m_1401fe310 {
@@ -221,14 +222,6 @@ class bhkNPCollisionObject
 {
   public:
     bool GetTransform(hkTransformf &arTransf) const;
-};
-class NiAVObject
-{
-  public:
-    char objectNet[0x28];
-    NiAVObject *m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
 };
 
 static inline void FromPhysics(NiTransform &dest, const hkTransformf &body)

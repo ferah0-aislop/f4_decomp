@@ -7,6 +7,7 @@
 #include <string.h>
 #include <new>
 #include "TESForm.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140c8f020
 namespace f4m_140c8f020 {
@@ -217,12 +218,6 @@ void ScriptedMusicState_140c8f170::FUN_140c8f170(BGSSaveGameBuffer_140c8f170* ap
 namespace f4m_140c8f200 {
 // src: PC_PDB_2019 0x140c8f200
 
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-};
 
 class TESForm
 {

@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
+#include "HandleManager.h"
 
 // @f4 0x1406d1740
 namespace f4m_1406d1740 {
@@ -107,7 +108,6 @@ public:
   unsigned int iBits;
 };
 template <class T, class Manager> class BSPointerHandleManagerInterface;
-class HandleManager;
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
   NiPointer<T> get() const {
@@ -124,7 +124,6 @@ public:
     NiPointer<BSHandleRefObject> spPointer;
   };
 };
-class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {

@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <cstdint>
 #include <string.h>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140f8f000
 namespace f4m_140f8f000 {
@@ -729,10 +730,6 @@ uint8_t FUN_140f8fac0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140f8faf0
 namespace f4m_140f8faf0 {
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* out, uint32_t size, uint32_t elemSize);
-};
 
 namespace BSResource {
     struct FileID {

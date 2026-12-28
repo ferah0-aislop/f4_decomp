@@ -24,6 +24,8 @@
 #include "BGSSoundTagComponent.h"
 #include "BGSPreviewTransform.h"
 #include "TESFullName.h"
+#include "BGSSaveLoadScrapBuffer.h"
+#include "BGSLoadGameBuffer.h"
 
 namespace BGSInventoryListEvent {
     struct Event;
@@ -178,24 +180,7 @@ struct BGSChangeFlags
     int iFlags;   // 0x0
 };
 
-// src: PC_PDB_2019 BGSSaveLoadScrapBuffer (game/savegame/buffers/bgssaveloadbuffer.h:61, size 0x18)
-class BGSSaveLoadScrapBuffer
-{
-public:
-    char* pBuffer;   // 0x0
-    ScrapHeap* pScrapHeap;   // 0x8
-    unsigned int uiSize;   // 0x10
-};
 
-// src: PC_PDB_2019 BGSLoadGameBuffer (game/savegame/buffers/bgsloadgamebuffer.h:36, size 0x28)
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();   // the vptr at 0 (declared only)
-    BGSSaveLoadScrapBuffer Buffer;   // 0x8
-    unsigned int iBufferSize;   // 0x20
-    unsigned int iBufferPosition;   // 0x24
-};
 
 // src: PC_PDB_2019 BGSLoadFormData (game/savegame/buffers/bgsloadformbuffer.h:33, size 0x28; fields up to usFlags)
 class BGSLoadFormData

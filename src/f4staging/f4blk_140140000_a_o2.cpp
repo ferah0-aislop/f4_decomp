@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "TESFaction.h"
 
 // @f4 0x14014a0d0
 namespace f4m_14014a0d0 {
@@ -397,7 +398,6 @@ void FUN_14014a4e0(void* self)
 
 // @f4 0x14014a500
 namespace f4m_14014a500 {
-class TESFaction { public: void SetPCAnEnemy(bool, bool); };
 
 void FUN_14014a500(TESFaction* self)
 {

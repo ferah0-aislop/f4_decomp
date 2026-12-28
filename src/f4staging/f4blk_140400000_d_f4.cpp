@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "TESObjectCELL.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14040da90
 namespace f4m_14040da90 {
@@ -42,7 +43,6 @@ template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
     BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
     unsigned int iBits;
 };
-template <class T, class Handle> class BSPointerHandle : public Handle {};
 class TESObjectREFR;
 class Actor;
 class HandleManager;

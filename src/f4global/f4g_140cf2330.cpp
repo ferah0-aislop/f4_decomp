@@ -12,9 +12,9 @@
 #include <intrin.h>
 #include <new>
 #include "ExtraDataList.h"
+#include "BGSLocation.h"
+#include "TESWorldSpace.h"
 
-class BGSLocation;
-class TESWorldSpace;
 class TESQuest;
 class BSCullingProcess;
 
@@ -187,10 +187,6 @@ public:
     void ClearCommandList();
 };
 
-class BGSLocation {
-public:
-    void HandleLocationLoad();
-};
 
 class BGSTerrainManager {
 public:
@@ -200,10 +196,6 @@ public:
     void Update(const NiPoint3& arPos, const UPDATE_TYPE& arType, bool abUnk);
 };
 
-class TESWorldSpace {
-public:
-    BGSTerrainManager* GetTerrainManager(bool abUnk);
-};
 
 struct CameraHolder {
     Block40 unk000;

@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1401c9050
 namespace f4m_1401c9050 {
@@ -57,22 +59,7 @@ public:
     unsigned int FadeNodeDepth;
 };
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
 
-private:
-    unsigned int refCount;
-};
-
-class NiObjectNET : public NiObject
-{
-private:
-    const char* name;
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extra;
-};
 
 class NiAVObject : public NiObjectNET
 {

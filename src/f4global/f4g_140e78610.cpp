@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiNode.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -15,10 +16,6 @@ inline void* operator new(unsigned __int64 aSize)
 }
 
 
-// src: PDB 1.10.155 (the base chain, shortened to NiRefObject, which holds the reference count)
-class NiNode : public NiRefObject
-{
-};
 
 namespace BGSBodyPartDefs
 {

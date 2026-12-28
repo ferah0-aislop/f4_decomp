@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSPointerHandle.h"
 
 // @f4 0x14108f140
 namespace f4m_14108f140 {
@@ -399,12 +400,6 @@ public:
     unsigned int uiValue;  // 0x00
 };
 
-template <class T, class Storage>
-class BSPointerHandle : public Storage
-{
-public:
-    BSPointerHandle(const BSPointerHandle& aSrc) : Storage(aSrc) {}
-};
 
 class CombatUnreachableTarget
 {

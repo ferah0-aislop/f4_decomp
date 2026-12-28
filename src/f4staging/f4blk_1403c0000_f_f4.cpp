@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
+#include "NiTArray.h"
 
 // @f4 0x1403cf060
 namespace f4m_1403cf060 {
@@ -55,23 +56,6 @@ struct LOADED_REF_DATA;
 
 
 
-// src: PDB 1.10.155 (members, the destructor, GetSize, GetAt and its parameter)
-template <class T, class TInterface>
-class NiTArray
-{
-public:
-    virtual ~NiTArray();
-
-    unsigned int GetSize() const { return m_usSize; }
-    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
-
-protected:
-    T* m_pBase;
-    unsigned short m_usMaxSize;
-    unsigned short m_usSize;
-    unsigned short m_usESize;
-    unsigned short m_usGrowBy;
-};
 
 template <class T>
 class NiTNewInterface;

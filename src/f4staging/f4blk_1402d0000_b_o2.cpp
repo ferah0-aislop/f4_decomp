@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "TESFile.h"
 
 // @f4 0x1402db150
 namespace f4m_1402db150 {
@@ -143,14 +144,6 @@ namespace f4m_1402db2b0 {
 // mapping record from the plugin file: reads every chunk, adding keywords to
 // a set and reverb-class sounds to a map.
 
-struct TESFile
-{
-    uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
-    uint16_t unk2b2;
-    uint32_t unk2b4;
-    uint32_t chunkSize;          // +0x2b8
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -401,9 +394,9 @@ bool BGSSoundKeywordMapping::FUN_1402db2b0(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                FUN_141b0ecc0(&buffer, file->chunkSize, 8);
+                FUN_141b0ecc0(&buffer, file->m_actualChunkSize, 8);
                 char* text = buffer.data;
-                FUN_1401317f0(file, text, file->chunkSize);
+                FUN_1401317f0(file, text, file->m_actualChunkSize);
                 SetFormEditorID(text);
                 FUN_141b0ed40(&buffer);
                 context.Restore();

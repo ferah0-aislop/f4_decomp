@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSHandleRefObject.h"
+#include "TESFaction.h"
 
 // @f4 0x140d7e080
 namespace f4m_140d7e080 {
@@ -615,10 +616,6 @@ TESFaction* Actor_140d7ed10::FUN_140d7ed10()
 namespace f4m_140d7eda0 {
 // src: PC_PDB_2019 0x140d7eda0
 
-struct TESFaction {
-    char pad_0000[0x58];
-    uint32_t flags58raw;
-};
 
 struct ExtraDataList;
 
@@ -901,7 +898,7 @@ void FUN_140da4600(Actor* apActor, TESFaction* apFaction, uint32_t auFlag);
 void Actor::SetCrimeTrackingFaction(TESFaction* apFaction)
 {
     if (apFaction) {
-        bool uShifted = ((apFaction->flags58raw >> 6) & 1) != 0;
+        bool uShifted = ((apFaction->data >> 6) & 1) != 0;
         if (!uShifted) {
             return;
         }

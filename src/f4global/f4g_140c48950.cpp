@@ -2,14 +2,11 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "ActorValueInfo.h"
 
 bool operator==(const BSFixedStringCS &, const char *);
 bool operator!=(const BSFixedStringCS &, const char *);
 
-class ActorValueInfo {
-public:
-  const char *GetActorValueName() const;
-};
 class ActorValueOwner {
 public:
   virtual ~ActorValueOwner();

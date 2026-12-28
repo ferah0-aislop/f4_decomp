@@ -10,6 +10,9 @@
 #include "BaseFormComponent.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "FORM.h"
+#include "TESFile.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1400501b0
 namespace f4m_1400501b0 {
@@ -722,16 +725,6 @@ public:
 } // namespace BGSMod
 
 
-struct FORM
-{
-    unsigned int uiType;            // 0x00
-    unsigned int uiSize;            // 0x04
-    unsigned int uiFlags;           // 0x08
-    unsigned int uiFormID;          // 0x0c
-    unsigned int uiVersionControl;  // 0x10
-    unsigned short usVersion;       // 0x14
-    unsigned short usUnknown;       // 0x16
-};
 
 struct TESFileMap
 {
@@ -749,31 +742,6 @@ struct TESFileMap
     unsigned int unk2c;
 };
 
-class TESFile
-{
-public:
-    unsigned int m_lastError;           // 0x000
-    TESFile* pThreadSafeParent;         // 0x008
-    TESFileMap ThreadSafeFileMap;       // 0x010
-    void* spPageCache;                  // 0x040
-    void* m_pLockedFile;                // 0x048
-    void* m_pFile;                      // 0x050
-    void* pFormUserDataBitArray;        // 0x058
-    void* pFormVersionBitArray;         // 0x060
-    void* pFormIDBitArray;              // 0x068
-    char m_Filename[260];               // 0x070
-    char m_Path[260];                   // 0x174
-    char* m_pBuffer;                    // 0x278
-    unsigned int m_uiBufferAllocSize;   // 0x280
-    unsigned int m_firstCellOffset;     // 0x284
-    unsigned int m_currCellOffset;      // 0x288
-    unsigned int unk28c;                // 0x28c
-    void* m_pCurrCell;                  // 0x290
-    unsigned int m_currRefOffset;       // 0x298
-    FORM m_currentform;                 // 0x29c
-    unsigned int m_currentchunkID;      // 0x2b4
-    unsigned int m_actualChunkSize;     // 0x2b8
-};
 
 namespace BSStreamer
 {
@@ -887,7 +855,7 @@ void BGSMod::Template::Item::Load(TESFile* apFile)
     stream.uiSize = apFile->m_actualChunkSize;
     FUN_141b47f50(&stream);
     stream.pCursor = (unsigned char*)stream.pBuffer;
-    stream.usVersion = apFile->m_currentform.usVersion;
+    stream.usVersion = apFile->m_currentform.sFormVersion;
     FUN_1401317f0(apFile, stream.pCursor, stream.uiSize);
 
     FUN_140050580(&data, &stream);
@@ -918,7 +886,7 @@ void BGSMod::Template::Item::Load(TESFile* apFile)
 
     BGSMod::Container::LoadMods(stream);
 
-    if (apFile->m_currentform.usVersion < 0x3e)
+    if (apFile->m_currentform.sFormVersion < 0x3e)
         bDefault = false;
 
     FUN_140131730(apFile);
@@ -943,9 +911,6 @@ public:
 };
 
 
-class BGSKeyword : public TESForm
-{
-};
 
 
 

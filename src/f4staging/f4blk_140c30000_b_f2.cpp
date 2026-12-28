@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "ActorValueInfo.h"
 
 // @f4 0x140c3beb0
 namespace f4m_140c3beb0 {
@@ -50,11 +51,6 @@ public:
 extern void FUN_140c05110(PipboyDataGroup *);
 extern void FUN_140c05130(PipboyDataGroup *);
 
-class ActorValueInfo {
-public:
-  char formData[0x170];
-  unsigned eAVType;
-};
 class ActorValue {
 public:
   ActorValueInfo *firstValue;

@@ -5,6 +5,11 @@
 #include <new>
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSPointerHandle.h"
+#include "FORM.h"
+#include "TESFile.h"
+#include "TESWorldSpace.h"
+#include "BGSSaveGameBuffer.h"
 
 class BGSSaveLoadStatsMap;
 class BGSSaveLoadFormInfo;
@@ -52,13 +57,6 @@ public:
     char* pBuffer;
 };
 
-class BGSSaveGameBuffer {
-public:
-    virtual ~BGSSaveGameBuffer();
-    BGSSaveLoadBuffer Buffer;
-    unsigned int iBufferSize;
-    unsigned int iBufferPosition;
-};
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
@@ -72,24 +70,7 @@ public:
     TESForm* pForm;
 };
 
-struct FORM {
-    unsigned int form;
-    unsigned int length;
-    unsigned int flags;
-    unsigned int iFormID;
-    unsigned int iVersionControl;
-    unsigned short sFormVersion;
-    unsigned short sVCVersion;
-};
 
-class TESFile {
-public:
-    TESFile* GetThreadSafeFile(unsigned int auiBufferSize);
-    void TESRewind(bool getform);
-    bool NextForm(bool abSkipIgnored);
-    char header[0x29c];
-    FORM m_currentform;
-};
 
 class TESDataHandler {
 public:
@@ -526,7 +507,6 @@ public:
     unsigned int uiHandle;
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -546,10 +526,6 @@ public:
     BSTSmartPointer<ExtraDataList> spExtraList;
 };
 
-class TESWorldSpace : public TESForm {
-public:
-    TESObjectCELL* GetPersistentCell() const;
-};
 
 class BGSSaveLoadManager {
 public:
@@ -631,7 +607,7 @@ void BGSSaveLoadStatsMap::BuildStatsMap() {
         pMasterFile->TESRewind(true);
         DAT_1458d3078 = 0;
         while (pMasterFile->NextForm(true)) {
-            unsigned int iFormID = pMasterFile->m_currentform.iFormID;
+            unsigned int iFormID = pMasterFile->m_currentform.formID;
             BGSFormChanges changes;
             if (unloadedFormsFunctor.UnloadedForms.table.GetAt(iFormID, changes)) {
                 DAT_1458cf080->ConstructObject(pMasterFile, true, 0, true);
@@ -642,7 +618,7 @@ void BGSSaveLoadStatsMap::BuildStatsMap() {
                 AddUnloadedForm(pForm, changes);
                 unloadedFormsFunctor.UnloadedForms.table.RemoveAt(iFormID);
             } else if (pMasterFile->m_currentform.form == DAT_1436d67d0[74].uiFormCode) {
-                DAT_1458d3078 = FUN_140152c90(pMasterFile->m_currentform.iFormID);
+                DAT_1458d3078 = FUN_140152c90(pMasterFile->m_currentform.formID);
             }
         }
         DAT_146a8c6f9 = false;

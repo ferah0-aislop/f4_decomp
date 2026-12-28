@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140f18090
 namespace f4m_140f18090 {
@@ -14,10 +15,6 @@ public:
     ~BSUntypedPointerHandle() { handle = 0; }
 };
 
-template<class T, class Handle>
-class BSPointerHandle {
-    Handle handle;
-};
 extern void FUN_140f19ec0(void* self, void* apElement);
 
 namespace BSTLocklessQueue {

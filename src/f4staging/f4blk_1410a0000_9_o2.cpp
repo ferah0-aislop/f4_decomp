@@ -8,6 +8,8 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1410a90d0
 namespace f4m_1410a90d0 {
@@ -208,13 +210,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-};
 
 // src: PC_PDB_2019
 class AITimeStamp
@@ -586,14 +581,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-// src: PC_PDB_2019 (BSPointerHandle: a typed handle)
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Untyped(arOther) {}
-};
 
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -779,14 +766,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-// src: PC_PDB_2019 (BSPointerHandle: a typed handle)
-template <class T, class Untyped>
-class BSPointerHandle : public Untyped
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Untyped(arOther) {}
-};
 
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

@@ -10,6 +10,8 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "NiTObjectArray.h"
+#include "NiNode.h"
 
 // @f4 0x14280f330
 namespace f4m_14280f330 {
@@ -72,7 +74,6 @@ struct NiBound {
     NiPoint3 m_kCenter;
     float m_fRadius;
 };
-class NiNode;
 class NiAVObject : public NiObject {
     const char* m_kName;
     NiPointer<class NiTimeController> m_spControllers;
@@ -87,19 +88,6 @@ class NiAVObject : public NiObject {
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 class NiLight : public NiAVObject {};
-template<class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-private:
-    T* m_pBase;
-    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
-class NiNode : public NiAVObject {
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
-    unsigned int DirtyState;
-    float fMeshLODFadeAmount;
-};
 class BSLensFlareRenderData {
 public:
     void LoadTextures();

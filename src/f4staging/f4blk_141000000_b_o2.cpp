@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x14100b060
 namespace f4m_14100b060 {
@@ -590,9 +591,6 @@ void FUN_14100b6e0(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x14100b720
 namespace f4m_14100b720 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
 class BGSSaveGameBuffer;
 

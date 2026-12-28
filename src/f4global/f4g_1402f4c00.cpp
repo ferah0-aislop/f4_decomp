@@ -4,20 +4,11 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 class NiNode;
-class NiObjectNET : public NiRefObject {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
-    BSFixedString m_kName;
-    void* m_spControllers;
-    void* m_ppkExtra;
-};
 
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-};
 
 struct ConnectPointParent;
 

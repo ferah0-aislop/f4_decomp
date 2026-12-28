@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1411ee140
 namespace f4m_1411ee140 {
@@ -121,7 +122,7 @@ void CombatPathingRequest::AddPreferredSearchArea(CombatMathUtilities::GenericSh
 // @f4 0x1411eef20
 namespace f4m_1411eef20 {
 // Shared declarations of the combat pathing unit.  src: PC_PDB_2019 0x1411eef20 (callee signatures)
-class BGSLoadGameBuffer;
+
 
 class BSPathingStreamRead
 {
@@ -139,12 +140,6 @@ private:
     BGSLoadGameBuffer* m_pLoadGameBuffer;
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiCount);
-};
 
 class CombatPathingRequest
 {

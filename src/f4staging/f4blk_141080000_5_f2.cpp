@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410855d0
 namespace f4m_1410855d0 {
@@ -183,9 +184,7 @@ public:
 };
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-};
+
 
 
 class HandleManager;

@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "TESFullName.h"
+#include "TESFile.h"
+#include "MagicItem.h"
 
 // @f4 0x1402ee060
 namespace f4m_1402ee060 {
@@ -705,12 +707,6 @@ namespace f4m_1402eead0 {
 // Cell's temporary loading data, stored in thread-local storage.  // src: PDB 1.10.155
 extern __declspec(thread) int DAT_146a8c9c0;
 
-// src: PDB 1.10.155
-struct TESFile
-{
-    char reserved00[0x2b8];
-    uint32_t m_actualChunkSize; // +0x2b8
-};
 
 
 // src: PDB 1.10.155
@@ -937,7 +933,7 @@ char FUN_1402eead0(BGSHazard* self, TESFile* apFile)
 // @f4 0x1402eed40
 namespace f4m_1402eed40 {
 class TESForm{public:virtual ~TESForm();unsigned f8,fc,flags,f14;bool IsDeleted()const{return (flags>>3)&1;}void* FUN_140153690(int);void FUN_140153d70(bool);};
-class TESObjectLIGH:public TESForm{};class MagicItem:public TESForm{};class BGSImpactDataSet:public TESForm{};
+class TESObjectLIGH:public TESForm{};class BGSImpactDataSet:public TESForm{};
 void FUN_1401549f0(unsigned&,void*);TESForm* FUN_140152c90(unsigned);void* FUN_14082f6b0(unsigned);
 class Object:public TESForm{public:
 void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;MagicItem* d8;TESObjectLIGH* e0;BGSImpactDataSet* e8;void* f0;void FUN_1402eed40();};

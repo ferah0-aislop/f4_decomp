@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSPointerHandle.h"
 
 // @f4 0x140ef5000
 namespace f4m_140ef5000 {
@@ -706,9 +707,6 @@ public:
     }
 };
 
-template <class T, class Base>
-class BSPointerHandle : public Base {
-};
 
 template <class T>
 class BSTOptional {

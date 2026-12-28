@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "TESFile.h"
 enum RecordChunk {
     kDATA = 0x41544144,
     kVMAD = 0x44414d56,
@@ -18,14 +19,6 @@ enum RecordChunk {
     kPTRN = 0x4e525450,
     kSTCP = 0x50435453,
     kOBLT = 0x544c424f
-};
-class TESFile {
-  public:
-    char fileState[0x2b8];
-    unsigned m_actualChunkSize;
-    CHUNK_ID GetTESChunk();
-    bool GetChunkData(void *, unsigned);
-    bool NextChunk();
 };
 class BGSLocalizedString : public BSFixedStringCS {
   public:

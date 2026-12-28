@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "NiAVObject.h"
 
 // @f4 0x14161d570
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -27,16 +28,6 @@ struct BSBoneLODSetting {
     float distanceSquared;
     unsigned short bones;
     bool footIK;
-};
-class NiAVObject {
-public:
-    char objectData[0x6c];
-    float localScale;
-    char worldRotation[0x30];
-    NiPoint3 worldPosition;
-    float worldScale;
-    NiPoint3 boundCenter;
-    float boundRadius;
 };
 struct GraphSkeleton {
     char skeletonData[0x30];
@@ -77,12 +68,12 @@ unsigned short BShkbAnimationGraph::GetBoneLOD(const NiPoint3* apOptionalEyePosi
         count = available < mapped ? available : mapped;
         abFootIKEnabled = true;
         if (apOptionalEyePosition) {
-            float invScale = DAT_14382b4d0 / spSkeletonRoot->localScale;
+            float invScale = DAT_14382b4d0 / spSkeletonRoot->m_kLocal.m_fScale;
             float invScaleSquared = invScale * invScale;
             NiPoint3 delta;
-            delta.x = spSkeletonRoot->worldPosition.x - apOptionalEyePosition->x;
-            delta.y = spSkeletonRoot->worldPosition.y - apOptionalEyePosition->y;
-            delta.z = spSkeletonRoot->worldPosition.z - apOptionalEyePosition->z;
+            delta.x = spSkeletonRoot->m_kWorld.m_Translate.x - apOptionalEyePosition->x;
+            delta.y = spSkeletonRoot->m_kWorld.m_Translate.y - apOptionalEyePosition->y;
+            delta.z = spSkeletonRoot->m_kWorld.m_Translate.z - apOptionalEyePosition->z;
             float distance = invScaleSquared * (delta.y * delta.y + delta.x * delta.x);
             for (unsigned i = 0; i < BoneLODA.size; ++i) {
                 const BSBoneLODSetting& setting = BoneLODA[i];
@@ -93,10 +84,10 @@ unsigned short BShkbAnimationGraph::GetBoneLOD(const NiPoint3* apOptionalEyePosi
         }
     } else if (!count && root && BoneMappingA.size > 0 && BoneMappingA[0].object) {
         NiPoint3 delta = BoneMappingA[0].GetWorldTransform().translate;
-        delta.x -= root->boundCenter.x;
-        delta.y -= root->boundCenter.y;
-        delta.z -= root->boundCenter.z;
-        if (delta.y * delta.y + delta.x * delta.x + delta.z * delta.z > root->boundRadius * root->boundRadius) count = 1;
+        delta.x -= root->m_kWorldBound.m_kCenter.x;
+        delta.y -= root->m_kWorldBound.m_kCenter.y;
+        delta.z -= root->m_kWorldBound.m_kCenter.z;
+        if (delta.y * delta.y + delta.x * delta.x + delta.z * delta.z > root->m_kWorldBound.m_fRadius * root->m_kWorldBound.m_fRadius) count = 1;
     }
     return count;
 }

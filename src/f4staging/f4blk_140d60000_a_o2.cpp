@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiTObjectArray.h"
 
 // @f4 0x140d6a010
 namespace f4m_140d6a010 {
@@ -751,19 +752,6 @@ struct ArrayElementDeleter {
 class NiAVObject;
 
 
-// An array of scene-graph pointers.  src: modding community (Buffout 4 PDB, name); layout src: modding community
-// (CommonLibF4 NiTArray)
-template <class T>
-class NiTObjectArray {
-public:
-    virtual ~NiTObjectArray();
-
-    T* data;
-    uint16_t capacity;
-    uint16_t freeIndex;
-    uint16_t size;
-    uint16_t growBy;
-};
 
 // A scene-graph node with children.  src: RTTI; layout src: reasoned (children at +0x120)
 class NiNode {
@@ -799,8 +787,8 @@ template <>
 BSContainer::ForEachResult NiNode::FUN_140d6acd0<UpdateChildA5847fce>(UpdateChildA5847fce& functor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.freeIndex; ++i) {
-        NiAVObject* child = children.data[i].get();
+    for (uint32_t i = 0; result == BSContainer::kContinue && i < children.m_usSize; ++i) {
+        NiAVObject* child = children.m_pBase[i].get();
         if (child) {
             result = functor(child);
         }

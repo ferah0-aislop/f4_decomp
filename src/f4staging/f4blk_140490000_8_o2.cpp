@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "TESFile.h"
+#include "TESTexture.h"
 
 // @f4 0x1404980d0
 namespace f4m_1404980d0 {
@@ -94,10 +96,6 @@ namespace f4m_1404981f0 {
 // src: PC_PDB_2019 0x1404981f0
 // Looks up OFFSET_DATA for the root TESFile in this world's offset-data map.
 
-class TESFile {
-public:
-	TESFile* GetThreadSafeParent();
-};
 
 // Q5: private types the shared headers lack; NiTMap shape from the inlined lookup.
 template <typename T_Key, typename T_Data>
@@ -805,7 +803,6 @@ public:
 
 struct TESFileContainer { class TESFileArray* pFiles; };
 
-class TESTexture : public BaseFormComponent { BSFixedString strTextureName; };
 
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };

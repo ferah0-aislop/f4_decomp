@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "NiAVObject.h"
 
 // @f4 0x141252c90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -42,18 +43,6 @@ struct NiTransform {
     float m_fScale;          // 0x3c
 };
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-
-    uint64_t uiUnk08;   // 0x8
-    uint64_t uiUnk10;   // 0x10
-    uint64_t uiUnk18;   // 0x18
-    uint64_t uiUnk20;   // 0x20
-    NiNode* m_pkParent;      // 0x28
-    NiTransform m_kLocal;    // 0x30
-    NiTransform m_kWorld;    // 0x70
-};
 
 class ExtraDataList {
 public:
