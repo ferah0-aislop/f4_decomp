@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -10,7 +11,6 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
-#include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSIntrusiveRefCounted.h"
@@ -140,7 +140,6 @@ extern BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
 
 // src: reasoned name (holds a read lock on a BSReadWriteLock for its scope)
-
 
 
 

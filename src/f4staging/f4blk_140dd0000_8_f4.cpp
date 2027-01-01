@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -295,14 +296,6 @@ public:
     typedef BSTArrayIterator<T> iterator;
     iterator begin() { return iterator(!size ? 0 : static_cast<T*>(data)); }
     iterator end() { return iterator(!size ? 0 : static_cast<T*>(data) + size); }
-};
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short uiUnknown10; // meaning unknown
-    unsigned char cType;
 };
 
 typedef BSTSmartPointer<RefrInteraction> InteractionPtr;

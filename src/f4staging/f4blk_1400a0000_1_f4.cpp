@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
@@ -11,7 +12,6 @@
 #include "BaseExtraList.h"
 #include "NiTObjectArray.h"
 #include "NiObject.h"
-#include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
@@ -114,7 +114,6 @@ public:
     char* pCurrHeadPos;
     unsigned int Size;
 };
-
 
 // src: RTTI (class ExtraFXPickNodes, 0x78 bytes from its allocation); array names are guesses
 class ExtraFXPickNodes : public BSExtraData

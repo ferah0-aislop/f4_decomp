@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -11,7 +12,6 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "BaseExtraList.h"
-#include "BSExtraData.h"
 
 // @f4 0x1401f3b70
 namespace f4m_1401f3b70 {
@@ -311,7 +311,6 @@ struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
-
 
 
 namespace PowerUtils { class PowerGrid; }

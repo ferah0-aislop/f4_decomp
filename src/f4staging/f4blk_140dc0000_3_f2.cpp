@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140dc0000_3_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValue.h"
 #include <stdint.h>
 #include <math.h>
 #include "ActorValueOwner.h"
@@ -374,15 +375,6 @@ struct BSTEnumSet
     {
         return (bits >> flag) & 1;
     }
-};
-
-// src: PDB 1.10.155
-struct ActorValue
-{
-    unsigned char pad_0000[0x210];
-    ActorValueInfo* pROTATION_SPEED_CONDITION;
-    unsigned char pad_0218[0x20];
-    ActorValueInfo* pSPEED_MULT;
 };
 
 // src: PDB 1.10.155

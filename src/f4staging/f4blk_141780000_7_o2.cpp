@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141780000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hknpSolverInfo.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
@@ -55,7 +56,6 @@ struct hknpCollisionCache
 	hkFlags<hknpBodyQuality::FlagsEnum, unsigned short> m_qualityFlagsOrTriggerFlags;
 };
 
-struct hknpSolverInfo;
 struct hknpBody;
 struct hknpMaterial;
 struct hknpShape;
@@ -70,14 +70,6 @@ struct hknpGskCollisionCache : hknpCollisionCache
 	unsigned int m_separatingNormal;
 
 	void setQuality(hknpSolverInfo const& solverInfo, hknpBody const& bodyA, hknpBodyQuality const* qualityA, hknpMaterial const& materialA, hknpShape const& shapeA, hknpBody const& bodyB, hknpBodyQuality const* qualityB, hknpMaterial const& materialB, hknpShape const& shapeB);
-};
-
-// src: PDB 1.10.155
-struct hknpSolverInfo
-{
-	unsigned char m_padding[96];
-	hkSimdFloat32 m_distanceToLinearTim;
-	unsigned char m_padding2[208];
 };
 
 // src: PDB 1.10.155

@@ -1,30 +1,11 @@
 // src/f4staging/f4blk_1416c0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hknpSolverInfo.h"
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1416c5870
 namespace f4m_1416c5870 {
-struct hknpSolverInfo
-{
-    hkReal m_tau;                                   // 0x00
-    hkReal m_frictionTau;                           // 0x04
-    hkUint8 pad08[0x08];
-    hkSimdFloat32 m_damping;                        // 0x10
-    hkSimdFloat32 m_deltaTime;                      // 0x20
-    hkSimdFloat32 m_invDeltaTime;                   // 0x30
-    hkSimdFloat32 m_subStepDeltaTime;               // 0x40
-    hkSimdFloat32 m_subStepInvDeltaTime;            // 0x50
-    hkSimdFloat32 m_distanceToLinearTim;            // 0x60
-    hkSimdFloat32 m_linearTimToDistance;            // 0x70
-    hkSimdFloat32 m_collisionTolerance;             // 0x80
-    hkSimdFloat32 m_unitScale;                      // 0x90
-    hkSimdFloat32 m_collisionAccuracy;              // 0xa0
-    hkUint8 padB0[0x60];
-    hkSimdFloat32 m_rhsFactor;                      // 0x110
-    hkUint8 pad120[0x20];
-};
-
 struct hknpManifold
 {
     hkUint8 pad00[0x10];
@@ -112,26 +93,6 @@ namespace StreamContactSolver
 
 // @f4 0x1416c5a40
 namespace f4m_1416c5a40 {
-struct hknpSolverInfo
-{
-    hkReal m_tau;                                   // 0x00
-    hkReal m_frictionTau;                           // 0x04
-    hkUint8 pad08[0x08];
-    hkSimdFloat32 m_damping;                        // 0x10
-    hkSimdFloat32 m_deltaTime;                      // 0x20
-    hkSimdFloat32 m_invDeltaTime;                   // 0x30
-    hkSimdFloat32 m_subStepDeltaTime;               // 0x40
-    hkSimdFloat32 m_subStepInvDeltaTime;            // 0x50
-    hkSimdFloat32 m_distanceToLinearTim;            // 0x60
-    hkSimdFloat32 m_linearTimToDistance;            // 0x70
-    hkSimdFloat32 m_collisionTolerance;             // 0x80
-    hkSimdFloat32 m_unitScale;                      // 0x90
-    hkSimdFloat32 m_collisionAccuracy;              // 0xa0
-    hkUint8 padB0[0x60];
-    hkSimdFloat32 m_rhsFactor;                      // 0x110
-    hkUint8 pad120[0x20];
-};
-
 struct hknpManifold
 {
     hkUint8 pad00[0x10];

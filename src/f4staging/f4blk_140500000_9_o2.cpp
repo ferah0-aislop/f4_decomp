@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -517,9 +518,6 @@ public:
 };
 class TESNPC : public TESActorBase {};
 
-class BSExtraData {
-  char linksAndFlags[24];
-};
 class ExtraFactionChanges : public BSExtraData {
 public:
   void ExpelFromAllFactions(TESActorBase *apActorBase) throw();

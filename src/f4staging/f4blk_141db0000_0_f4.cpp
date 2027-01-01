@@ -24,7 +24,6 @@ class Entry;
 class BSTriShape;
 class BSDynamicTriShape;
 
-// src: PDB 1.10.155 (class NiExtraData, the size, 0x18; its base and name member are a gap here)
 // src: PDB 1.10.155 (class NiStringExtraData, base, the member m_kString at 0x18)
 class NiStringExtraData : public NiExtraData {
 public:

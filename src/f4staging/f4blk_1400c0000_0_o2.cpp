@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -10,7 +11,6 @@
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
 #include "BSAutoReadLock.h"
-#include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 
 // @f4 0x1400c0110
@@ -161,7 +161,6 @@ public:
     }
 };
 
-
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
     BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator> pAliasArrayA;
@@ -225,7 +224,6 @@ public:
         return static_cast<const T*>(this->data) + this->size;
     }
 };
-
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
@@ -360,14 +358,6 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     const T* begin() const { return size ? static_cast<const T*>(data) : 0; }
     const T* end() const { return !size ? 0 : static_cast<const T*>(data) + size; }
-};
-
-class BSExtraData {
-public:
-    void* vtable;
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
 };
 
 class ExtraAliasInstanceArray : public BSExtraData {
@@ -539,16 +529,6 @@ bool FUN_1400c0880(S_0880* a, S_0880* b)
 
 // @f4 0x1400c08b0
 namespace f4m_1400c08b0 {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
-
 class BGSGodRays;
 
 class ExtraCellGodRays : public BSExtraData
@@ -653,9 +633,6 @@ struct __declspec(align(8)) BSStringT : DynamicMemoryManagementPol {  // src: PD
     unsigned __int16 sMaxLen;
 };
 
-struct BSExtraData {  // src: PDB 1.10.155
-    char pad0[0x18];
-};
 struct BGSMessage {};  // src: PDB 1.10.155
 struct TESQuest {};  // src: PDB 1.10.155
 

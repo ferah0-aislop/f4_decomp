@@ -2,13 +2,13 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include "TESBoundObject.h"
 #include "BaseExtraList.h"
-#include "BSExtraData.h"
 
 // @f4 0x1409cf3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -133,7 +133,6 @@ public:
 class TESObjectREFR;
 class ExtraDataList;
 struct QueueData;
-
 
 
 // src: PDB 1.10.155 (members, GetScratchItem and SetBaseObject; the nested class Stack: its virtual slot, the base, the

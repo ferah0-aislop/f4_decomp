@@ -1252,7 +1252,6 @@ void FUN_141b0f450(MemoryManager* apManager, uint32_t* apState);
 
 
 
-// Data attached to a scene graph object.  src: PC_PDB_2019 NiExtraData
 // The extra data that names the node a part was moved to.
 class Unknown140b1ce50ParentExtra : public NiExtraData {
 public:

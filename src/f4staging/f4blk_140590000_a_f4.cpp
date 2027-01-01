@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -872,13 +873,6 @@ public:
 class TESTopic;
 class BGSSoundOutput;
 class BGSSoundCategory;
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short uiFlags; // inferred
-    unsigned char cType; // inferred
-};
 class ExtraSayToTopicInfo : public BSExtraData {
 public:
     TESTopic* pTopic; // inferred

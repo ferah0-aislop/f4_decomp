@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
@@ -1766,8 +1767,6 @@ struct NiPoint2 {
     float y;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLockData;
 class BSPathingAvoidNodeArray;
 class IMovementParameters;
@@ -1775,20 +1774,6 @@ class IMovementParameters;
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
 template <class T>
 class Unknown1411d4e30HeapArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-class BSPathingLocation {
-public:
-    BSPathingLocation& operator=(const BSPathingLocation& arOther);
-
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const Unknown1411d4e30HeapArray<const BSNavmeshInfo*>* pNavMeshes;
-    BSTSmartPointer<BSPathingCell> spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
 };
 
 // Where a path starts.  src: PC_PDB_2019 BSPathingStart

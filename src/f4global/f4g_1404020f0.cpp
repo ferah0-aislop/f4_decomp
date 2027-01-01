@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -13,7 +14,6 @@
 #include <new>
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
-#include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 
 namespace ActorValueEvents {
@@ -60,7 +60,6 @@ class TESMagicTargetForm {
 public:
     virtual ~TESMagicTargetForm();
 };
-
 
 
 class ExtraDataList {

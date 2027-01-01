@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <cmath>
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -54,10 +55,6 @@ namespace f4m_140244aa0 {
 class ActorValueInfo;
 class BGSKeyword;
 class TBO_InstanceData;
-class BSExtraData {
-public:
-    virtual ~BSExtraData() throw();
-};
 
 
 class IKeywordFormBase {

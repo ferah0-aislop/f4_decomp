@@ -4,6 +4,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -187,20 +188,7 @@ public:
     uint32_t uiFlags;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class TESObjectREFR;
-
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSPathingCell* spCell;
-    uint16_t usTriangle;
-    uint8_t uiFlags;
-    uint8_t uiClientData;
-};
 
 class BSPathingLOSGridMap {
 public:

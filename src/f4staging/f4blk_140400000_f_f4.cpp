@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSSpinLock.h"
 #include "TESWorldSpace.h"
 #include "NiPoint3.h"
@@ -35,11 +36,6 @@ private:
     unsigned short sCellFlags;
     char beforeWorldSpace[0xc8 - 0x42];
     TESWorldSpace* pWorldSpace;
-};
-
-class BSExtraData {
-protected:
-    char extraDataHeader[0x18];
 };
 
 class ExtraStartingPosition : public BSExtraData {

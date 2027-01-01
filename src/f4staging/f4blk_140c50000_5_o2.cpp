@@ -689,37 +689,30 @@ void* FUN_140c55b00(void* apArg1)
 
 // @f4 0x140c55b90
 namespace f4m_140c55b90 {
-// The class vtable.  src: symbol (??_7BSAnimationGraphChannel@@6B@)
-extern "C" char DAT_142d2d850[];
+class BSIntrusiveRefCounted
+{
+public:
+    BSIntrusiveRefCounted() : uiRefCount(0) {}
 
-// Copies a fixed string.  src: symbol (??0BSFixedString@@QEAA@AEBV0@@Z)
-extern "C" void FUN_141b41d70(void* pDestination, const void* pSource);
-
-
-// The animation graph channel.  src: RTTI (BSAnimationGraphChannel)
-struct BSAnimationGraphChannel {
-    void* m_pVTable;            // +0x00
-    uint32_t m_uField08;        // +0x08
-    uint8_t m_pad0c[0x04];
-    BSFixedString m_kField10;   // +0x10
-    uint32_t m_uField18;        // +0x18
+    unsigned int uiRefCount;   // 0x0
 };
 
-// Builds the channel from a name.  src: RTTI (BSAnimationGraphChannel)
-//
-// Storing the first field through a pointer pins that store before the
-// vtable address computation, which is the game's order.
-BSAnimationGraphChannel* FUN_140c55b90(BSAnimationGraphChannel* self,
-                                       const BSFixedString* pName)
+class BSAnimationGraphChannel : public BSIntrusiveRefCounted
 {
-    uint32_t* pField08 = &self->m_uField08;
-    *pField08 = 0;
+public:
+    BSAnimationGraphChannel(const BSFixedString& arChannelName);
+    virtual ~BSAnimationGraphChannel();
+    virtual void PollChannelUpdateImpl(const bool) = 0;
+    virtual void ResetImpl() = 0;
 
-    self->m_pVTable = DAT_142d2d850;
-    FUN_141b41d70(&self->m_kField10, pName);
-    self->m_uField18 = 0;
+    const BSFixedString ChannelName;   // 0x10
+    unsigned int iValue;               // 0x18
+};
 
-    return self;
+// src: PC_PDB_2019 0x140c55b90
+BSAnimationGraphChannel::BSAnimationGraphChannel(const BSFixedString& arChannelName)
+    : ChannelName(arChannelName), iValue(0)
+{
 }
 }   // namespace f4m_140c55b90
 
@@ -894,27 +887,35 @@ MagicItemDataCollector::~MagicItemDataCollector()
 
 // @f4 0x140c55da0
 namespace f4m_140c55da0 {
-// src: reasoned name. A part embedded at +0x40 that is handled first.
-class EmbeddedPart330 {
-public:
-    void FUN_141b41e60();
-};
-
-// src: reasoned name. An object that handles its embedded part and then itself.
-class PartOwner330 {
-public:
-    void FUN_141cc0a30();  // handles the object itself
-    void FUN_140c55da0();
-
-    char unk000[0x40];
-    EmbeddedPart330 part;  // 330
-};
-
-// Handles the part at +0x40, then the object.
-void PartOwner330::FUN_140c55da0()
+// Both destructors are virtual in the game; declared plainly here because this one does not set the virtual table again.
+class BSFixedString
 {
-    part.FUN_141b41e60();
-    FUN_141cc0a30();
+public:
+    ~BSFixedString() throw();
+
+    const char* pData;   // 0x0
+};
+
+namespace BSAttachTechniques {
+struct AttachTechniqueInput
+{
+    ~AttachTechniqueInput() throw();
+
+    char pad00[0x20];
+};
+}
+
+struct RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput
+{
+    ~RefAttachTechniqueInput();
+
+    char pad20[0x20];
+    BSFixedString TechniqueSuffix;   // 0x40
+};
+
+// src: PC_PDB_2019 0x140c55da0
+RefAttachTechniqueInput::~RefAttachTechniqueInput()
+{
 }
 }   // namespace f4m_140c55da0
 

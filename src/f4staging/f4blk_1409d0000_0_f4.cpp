@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -14,7 +15,6 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
-#include "BSExtraData.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "IKeywordFormBase.h"

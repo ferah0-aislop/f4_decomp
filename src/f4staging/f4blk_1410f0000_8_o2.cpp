@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -15,15 +16,6 @@ namespace f4m_1410f8180 {
 class Actor;
 class TESForm;
 class CombatTargetLocation : public NiRefObject {};
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const void* pNavMesh;
-    const void* pNavMeshes;
-    void* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-};
 class BGSWorldLocation {
 public:
     BGSWorldLocation(const BSPathingLocation&);

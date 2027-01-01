@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
@@ -394,21 +395,9 @@ extern unsigned DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager*, unsigned*);
 extern void* FUN_141b0efd0(MemoryManager*, size_t, unsigned, bool);
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class IMovementParameters;
 class BSPathingAvoidNodeArray;
 class BSPathingStart;
-
-struct BSPathingLocation {
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSPathingCell* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-};
 
 struct BSPathingGoal {
     NiPoint3 TargetPoint;

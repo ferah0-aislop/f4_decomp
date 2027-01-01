@@ -261,7 +261,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (Update and its parameter)
 // src: PDB 1.10.155 (the virtual destructor, member cFormType; the size, 0x20); its other slots by their offset
 class TESFormX
 {

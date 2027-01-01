@@ -3,6 +3,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -153,9 +154,6 @@ public:
 struct FACTION_RANK;
 typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
 class ExtraDataList;
-class BSExtraData {
-  char linksAndFlags[24];
-};
 class ExtraFactionChanges : public BSExtraData {
 public:
   bool bRemoveCrimeFaction;

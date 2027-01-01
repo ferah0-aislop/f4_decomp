@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSExtraData.h"
+#include "NiAVObject.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -399,237 +401,435 @@ void NonActorMagicCaster::CastSpellImmediate(MagicItem* apSpell, bool abLoadCast
 
 // @f4 0x140c774c0
 namespace f4m_140c774c0 {
-extern "C" void FUN_140023870(void* self, void** out);
-
-typedef void (*FUN_VTABLE_RELEASE_140c774c0)(void*);
-
-struct RefCounted_140c774c0 {
-    void** vtable;
-    volatile long refCount;
-    uint32_t unk0c;
+template <int V0, int V1>
+class BSUntypedPointerHandle
+{
+public:
+    unsigned int iBits;   // 0x0
 };
 
-extern "C" void* FUN_140c774c0(void* self)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle {};
+
+class Actor : public TESObjectREFR {};
+
+template <class T>
+class NiPointer
 {
-    void* result = nullptr;
-    FUN_140023870(reinterpret_cast<uint8_t*>(self) + 0x50, &result);
-    if (result != nullptr) {
-        RefCounted_140c774c0* obj = reinterpret_cast<RefCounted_140c774c0*>(reinterpret_cast<uint8_t*>(result) + 0x20);
-        long prev = _InterlockedExchangeAdd(&obj->refCount, -1);
-        if ((prev - 1) & 0x3ff) {
-            return result;
+public:
+    NiPointer() : m_pObject(NULL) {}
+    void Release() const
+    {
+        if (m_pObject) {
+            m_pObject->DecRefCount();
         }
-        FUN_VTABLE_RELEASE_140c774c0 release =
-            reinterpret_cast<FUN_VTABLE_RELEASE_140c774c0>(obj->vtable[1]);
-        release(obj);
     }
-    return result;
+
+    T* m_pObject;   // 0x0
+};
+
+class HandleManager;
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T>& aHandle, NiPointer<T>& spSmartPointerOut) throw();
+};
+
+class MagicItem;
+class MagicTarget;
+
+namespace MagicSystem {
+enum CannotCastReason : int;
+}
+
+class MagicCaster
+{
+public:
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;   // slot 13
+
+    char pad08[0x40];
+};
+
+// The MagicCaster base sits at 0x18.
+class ExtraMagicCaster : public BSExtraData, public MagicCaster {};
+
+class NonActorMagicCaster : public ExtraMagicCaster
+{
+public:
+    virtual Actor* GetCasterAsActor() const;
+
+    TESObjectREFR* pCasterObject;        // 0x60
+    BSPointerHandle<Actor> hBlameActor;  // 0x68
+};
+
+// src: PC_PDB_2019 0x140c774c0
+Actor* NonActorMagicCaster::GetCasterAsActor() const
+{
+    NiPointer<Actor> spblameActor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hBlameActor, spblameActor);
+    spblameActor.Release();
+    return spblameActor.m_pObject;
 }
 }   // namespace f4m_140c774c0
 
 // @f4 0x140c77510
 namespace f4m_140c77510 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void s11();
-    virtual void s12();
+class Actor;
+class MagicItem;
+class MagicTarget;
+
+namespace MagicSystem {
+enum CannotCastReason : int;
+}
+
+class MagicCaster
+{
+public:
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;
+    virtual TESObjectREFR* GetCasterObjectReference(Actor**) const;   // slot 14
+
+    char pad08[0x40];
 };
 
+// The MagicCaster base sits at 0x18.
+class ExtraMagicCaster : public BSExtraData, public MagicCaster {};
 
-void FUN_140c77510(__int64 a0)
+class NonActorMagicCaster : public ExtraMagicCaster
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s12();
-    return;
+public:
+    virtual TESObjectREFR* GetCasterObjectReference(Actor**) const;
+};
+
+// src: PC_PDB_2019 0x140c77510
+TESObjectREFR* NonActorMagicCaster::GetCasterObjectReference(Actor**) const
+{
+    return GetCasterStatsObject();
 }
 }   // namespace f4m_140c77510
 
 // @f4 0x140c77520
 namespace f4m_140c77520 {
-class NonActorCasterSaveBuffer;
-
-// src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
-class NonActorCasterHandleRefObject {
-public:
-    virtual ~NonActorCasterHandleRefObject();
-    virtual void DeleteThis();
-
-    volatile long handleRefCount;  // 08
-};
-
-// src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
-struct NonActorCasterReference {
-    uint8_t unk00[0x20];
-    NonActorCasterHandleRefObject handleRef;  // 20
-};
-
-// src: modding community (an NiPointer to a reference, filled by the handle lookup)
-struct NonActorCasterReferencePointer {
-    NonActorCasterReference* object;
-};
-
-// src: modding community (the reference's handle reference released)
-inline void ReleaseNonActorCasterReference(NonActorCasterReference* reference) throw()
+template <int V0, int V1>
+class BSUntypedPointerHandle
 {
-    if (reference) {
-        NonActorCasterHandleRefObject* ref = &reference->handleRef;
-        if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
-            ref->DeleteThis();
-        }
-    }
+public:
+    unsigned int iBits;   // 0x0
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle {};
+
+class Actor : public TESObjectREFR {};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(NULL) {}
+
+    T* m_pObject;   // 0x0
+};
+
+class HandleManager;
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(BSPointerHandle<T>& aHandle, NiPointer<T>& spSmartPointerOut) throw();
+};
+
+class BGSSaveGameBuffer
+{
+public:
+    void SaveFormID(const TESForm* apForm, unsigned int) throw();
+};
+
+class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
+
+class MagicItem;
+class MagicTarget;
+class NiNode;
+
+namespace MagicSystem {
+enum CannotCastReason : int;
+enum CastingSource : int;
 }
 
-bool FUN_140023740(const uint32_t& handle, NonActorCasterReferencePointer& reference) throw();     // looks the handle up (modding community: LookupREFRByHandle)
-void FUN_140d09aa0(NonActorCasterSaveBuffer* buffer, void* form, uint32_t flags) throw();   // saves a form as its ID
+class MagicCaster
+{
+public:
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;
+    virtual TESObjectREFR* GetCasterObjectReference(Actor**) const;
+    virtual NiNode* GetMagicNode();
+    virtual void ClearMagicNode();
+    virtual void SetCurrentSpellImpl(MagicItem*);
+    virtual void SelectSpellImpl();
+    virtual void DeselectSpellImpl();
+    virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge();
+    virtual MagicSystem::CastingSource GetCastingSource() const;
+    virtual bool GetIsDualCasting() const;
+    virtual void SetDualCasting(bool);
+    virtual void SaveGame(BGSSaveFormBuffer*);   // slot 25
 
-// src: RTTI (.?AVNonActorMagicCaster@@, a MagicCaster); fields from this function
-struct NonActorMagicCasterSaveView {
-    uint8_t unk00[0x48];
-    void* unk48;             // 48 (a form)
-    uint32_t casterHandle;   // 50 (the caster reference's handle)
+    char pad08[0x40];
 };
 
-void FUN_140c66500(NonActorMagicCasterSaveView* caster, NonActorCasterSaveBuffer* buffer) throw();   // the base caster's save
+// The MagicCaster base sits at 0x18.
+class ExtraMagicCaster : public BSExtraData, public MagicCaster {};
 
-// src: RTTI (slot 25 of NonActorMagicCaster's vtable); the function's name is not known. Saves the base caster, the
-// form at +0x48, then the reference its handle at +0x50 resolves to.
-void FUN_140c77520(NonActorMagicCasterSaveView* caster, NonActorCasterSaveBuffer* buffer)
+class NonActorMagicCaster : public ExtraMagicCaster
 {
-    FUN_140c66500(caster, buffer);
-    FUN_140d09aa0(buffer, caster->unk48, 0);
-    uint32_t handle = caster->casterHandle;
-    NonActorCasterReferencePointer pointer;
-    pointer.object = 0;
-    FUN_140023740(handle, pointer);
-    NonActorCasterReference* reference = pointer.object;
-    FUN_140d09aa0(buffer, reference, 0);
-    ReleaseNonActorCasterReference(reference);
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+
+    TESObjectREFR* pCasterObject;        // 0x60
+    BSPointerHandle<Actor> hBlameActor;  // 0x68
+};
+
+// src: PC_PDB_2019 0x140c77520
+void NonActorMagicCaster::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    MagicCaster::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveFormID(pCasterObject, 0);
+    BSPointerHandle<Actor> hblameActor = hBlameActor;
+    NiPointer<Actor> spblameActor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hblameActor, spblameActor);
+    Actor* pblameActor = spblameActor.m_pObject;
+    apSaveGameBuffer->SaveFormID(pblameActor, 0);
+    if (pblameActor) {
+        pblameActor->DecRefCount();
+    }
 }
 }   // namespace f4m_140c77520
 
 // @f4 0x140c775b0
 namespace f4m_140c775b0 {
-void FUN_140c66630();
-void FUN_140d06bc0(char*, uint32_t*);
-char* FUN_140152c90(uint32_t);
-char* FUN_142936c62(char*, uint32_t, char*, char*, uint32_t);
-void FUN_14001de60(char*, char*);
-void FUN_140c77730(char*, char*);
-extern char DAT_1436cb140[];
-extern char DAT_1436cb328[];
-extern char* DAT_145a6ab60;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c775b0(char* arg0, char* arg1)
+template <int V0, int V1>
+class BSUntypedPointerHandle
 {
-    uint32_t out1;
-    FUN_140c66630();
-    out1 = 0x0;
-    FUN_140d06bc0(arg1, &out1);
-    uint32_t value3 = out1;
-    char* result4 = FUN_140152c90(value3);
-    char* result5 = FUN_142936c62(result4, 0, DAT_1436cb140, DAT_1436cb328, 0x0);
-    *reinterpret_cast<char**>((arg0 + 0x48)) = result5;
-    FUN_14001de60(arg1, (arg0 + 0x50));
-    char* value7 = *reinterpret_cast<char**>((arg0 + 0x28));
-    if (value7 != 0) {
-        char* value8 = *reinterpret_cast<char**>(value7);
-        uint32_t result9 = (*reinterpret_cast<uint32_t (***)(char*)>(value7))[107](value7);
-        if (result9 == 2) {
-            char* value10 = *reinterpret_cast<char**>(value7);
-            uint32_t result11 = (*reinterpret_cast<uint32_t (***)(char*)>(value7))[105](value7);
-            if (result11 == 2) {
-                char* value12 = *reinterpret_cast<char**>(arg0);
-                char* result13 = (*reinterpret_cast<char* (***)(char*)>(arg0))[12](arg0);
-                if (result13 != 0) {
-                    char* value14 = *reinterpret_cast<char**>(arg0);
-                    char* value15 = DAT_145a6ab60;
-                    char* result16 = (*reinterpret_cast<char* (***)(char*)>(arg0))[12](arg0);
-                    FUN_140c77730(value15, result16);
-                }
-            }
-        }
+public:
+    unsigned int iBits;   // 0x0
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle {};
+
+class Actor;
+class MagicItem;
+class TESForm
+{
+public:
+    static ::TESForm* GetFormByNumericID(unsigned int aiSearchID);
+};
+
+class BGSLoadGameBuffer
+{
+public:
+    bool LoadFormID(unsigned int& aiFormID);
+    template <class T, class Handle>
+    bool LoadFormID(BSPointerHandle<T, Handle>& arhHandle);
+};
+
+class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
+
+class BGSSaveFormBuffer;
+class MagicTarget;
+class NiNode;
+
+namespace MagicSystem {
+enum CannotCastReason : int;
+enum CastingSource : int;
+enum CastingType { CONSTANT_EFFECT, FIRE_AND_FORGET, CONCENTRATION, CASTING_COUNT };
+
+enum Delivery { SELF, TOUCH, AIMED, TARGET_ACTOR, TARGET_LOCATION, DELIVERY_COUNT };
+}
+
+// MagicItem::GetCastingType, slot 105, and MagicItem::GetDelivery, slot 107.
+inline MagicSystem::CastingType GetCastingType(MagicItem* apSpell) { return (*reinterpret_cast<MagicSystem::CastingType (***)(MagicItem*)>(apSpell))[105](apSpell); }
+inline MagicSystem::Delivery GetDelivery(MagicItem* apSpell) { return (*reinterpret_cast<MagicSystem::Delivery (***)(MagicItem*)>(apSpell))[107](apSpell); }
+
+class MagicCaster
+{
+public:
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;
+    virtual TESObjectREFR* GetCasterObjectReference(Actor**) const;
+    virtual NiNode* GetMagicNode();
+    virtual void ClearMagicNode();
+    virtual void SetCurrentSpellImpl(MagicItem*);
+    virtual void SelectSpellImpl();
+    virtual void DeselectSpellImpl();
+    virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge();
+    virtual MagicSystem::CastingSource GetCastingSource() const;
+    virtual bool GetIsDualCasting() const;
+    virtual void SetDualCasting(bool);
+    virtual void SaveGame(BGSSaveFormBuffer*);
+    virtual void LoadGame(BGSLoadFormBuffer*);   // slot 26
+
+    char pad08[0x20];
+    MagicItem* pCurrentSpell;   // 0x28
+    char pad30[0x18];
+};
+
+// The MagicCaster base sits at 0x18.
+class ExtraMagicCaster : public BSExtraData, public MagicCaster {};
+
+class NonActorMagicCaster : public ExtraMagicCaster
+{
+public:
+    class Manager
+    {
+    public:
+        static Manager& QInstance();
+        void Add(TESObjectREFR* apCaster);
+    };
+
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    TESObjectREFR* pCasterObject;        // 0x60
+    BSPointerHandle<Actor> hBlameActor;  // 0x68
+};
+
+extern NonActorMagicCaster::Manager* DAT_145a6ab60;   // the Manager singleton
+
+inline NonActorMagicCaster::Manager& NonActorMagicCaster::Manager::QInstance() { return *DAT_145a6ab60; }
+
+// src: PC_PDB_2019 0x140c775b0
+void NonActorMagicCaster::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    MagicCaster::LoadGame(apLoadGameBuffer);
+    unsigned int iformID = 0;
+    apLoadGameBuffer->LoadFormID(iformID);
+    pCasterObject = dynamic_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(iformID));
+    apLoadGameBuffer->LoadFormID(hBlameActor);
+    MagicItem* pspell = pCurrentSpell;
+    if (pspell && GetDelivery(pspell) == MagicSystem::AIMED && GetCastingType(pspell) == MagicSystem::CONCENTRATION && GetCasterStatsObject()) {
+        Manager::QInstance().Add(GetCasterStatsObject());
     }
 }
 }   // namespace f4m_140c775b0
 
 // @f4 0x140c77680
 namespace f4m_140c77680 {
-// addr: 0x140c77680
+class BSUtilities
+{
+public:
+    static NiAVObject* GetObjectByName(NiAVObject* apScene, const BSFixedString& aName, bool bTestScenegraph, bool abDefer);
+};
+
+extern const BSFixedString DAT_1458d4f88;   // FixedStrings::strProjectileNode
+
+// TESObjectREFR::Get3D, slot 140.
+inline NiAVObject* Get3D(TESObjectREFR* apRefr) { return (*reinterpret_cast<NiAVObject* (***)(TESObjectREFR*)>(apRefr))[140](apRefr); }
+
+class Actor;
+class MagicItem;
+class MagicTarget;
+
+namespace MagicSystem {
+enum CannotCastReason : int;
+}
+
+class MagicCaster
+{
+public:
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;
+    virtual TESObjectREFR* GetCasterObjectReference(Actor**) const;
+    virtual NiNode* GetMagicNode();   // slot 15
+
+    char pad08[0x40];
+};
+
+// The MagicCaster base sits at 0x18.
+class ExtraMagicCaster : public BSExtraData, public MagicCaster {};
+
+class NonActorMagicCaster : public ExtraMagicCaster
+{
+public:
+    virtual NiNode* GetMagicNode();
+
+    TESObjectREFR* pCasterObject;   // 0x60
+};
+
 // src: PC_PDB_2019 0x140c77680
-// src: public symbol name, PC_PDB_2019 0x140c77680
-
-// NiNode
-class NiNode_140c77680;
-
-// BSFixedString
-struct BSFixedString_140c77680
+NiNode* NonActorMagicCaster::GetMagicNode()
 {
-    const char* pData;
-};
-
-// NiAVObject
-class NiAVObject_140c77680
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual NiNode_140c77680* IsNode();
-};
-
-// BSUtilities::GetObjectByName
-NiAVObject_140c77680* FUN_141c93980(NiAVObject_140c77680* apRoot, const BSFixedString_140c77680& arName, bool abTestScenegraph, bool abDefer);
-
-// TESObjectREFR
-class TESObjectREFR_140c77680
-{
-public:
-    // virtual at table offset 0x460
-    NiAVObject_140c77680* Get3D()
-    {
-        typedef NiAVObject_140c77680* (*Get3DFn)(TESObjectREFR_140c77680*);
-        return ((Get3DFn)vtbl[140])(this);
+    if (pCasterObject && Get3D(pCasterObject)) {
+        NiAVObject* pmagicNode = BSUtilities::GetObjectByName(Get3D(pCasterObject), DAT_1458d4f88, true, true);
+        if (pmagicNode) {
+            return pmagicNode->IsNode();
+        }
     }
-
-    void** vtbl;
-};
-
-// name of the magic node
-extern BSFixedString_140c77680 DAT_1458d4f88;
-
-// NonActorMagicCaster
-class NonActorMagicCaster_140c77680
-{
-public:
-    char pad00[0x48];
-    TESObjectREFR_140c77680* pCasterObject;
-
-    // GetMagicNode
-    NiNode_140c77680* FUN_140c77680();
-};
-
-NiNode_140c77680* NonActorMagicCaster_140c77680::FUN_140c77680()
-{
-    if (pCasterObject && pCasterObject->Get3D())
-    {
-        bool bTest = true;
-        NiAVObject_140c77680* pObj = FUN_141c93980(pCasterObject->Get3D(), DAT_1458d4f88, bTest, bTest);
-        if (pObj)
-            return pObj->IsNode();
-    }
-    return 0;
+    return NULL;
 }
 }   // namespace f4m_140c77680
 
@@ -679,36 +879,108 @@ Manager::Manager()
 
 // @f4 0x140c77ad0
 namespace f4m_140c77ad0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void* unk48;
+class Actor;
+class MagicItem;
+class MagicTarget;
+
+namespace MagicSystem {
+enum CannotCastReason : int;
+}
+
+class MagicCaster
+{
+public:
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;   // slot 12
+
+    char pad08[0x40];
 };
 
-void* FUN_140c77ad0(UnkObject* self) {
-    return self->unk48;
+// The MagicCaster base sits at 0x18.
+class ExtraMagicCaster : public BSExtraData, public MagicCaster {};
+
+class NonActorMagicCaster : public ExtraMagicCaster
+{
+public:
+protected:
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+
+    TESObjectREFR* pCasterObject;   // 0x60
+};
+
+// src: PC_PDB_2019 0x140c77ad0
+TESObjectREFR* NonActorMagicCaster::GetCasterStatsObject() const
+{
+    return pCasterObject;
 }
 }   // namespace f4m_140c77ad0
 
 // @f4 0x140c77ae0
 namespace f4m_140c77ae0 {
-void FUN_140c777e0(char*, char*);
-extern char* DAT_145a6ab60;
+class Actor;
+class MagicItem;
+class MagicTarget;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c77ae0(char* arg0)
+namespace MagicSystem {
+enum CannotCastReason : int;
+}
+
+class MagicCaster
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* value2 = DAT_145a6ab60;
-    char* result3 = (*reinterpret_cast<char* (***)(char*)>(arg0))[12](arg0);
-    FUN_140c777e0(value2, result3);
+public:
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;   // slot 12
+
+    char pad08[0x40];
+};
+
+// The MagicCaster base sits at 0x18.
+class ExtraMagicCaster : public BSExtraData, public MagicCaster {};
+
+class NonActorMagicCaster : public ExtraMagicCaster
+{
+public:
+    class Manager
+    {
+    public:
+        static Manager& QInstance();
+        void Remove(TESObjectREFR* apCaster);
+    };
+
+protected:
+    virtual void FinishCastImpl();
+};
+
+extern NonActorMagicCaster::Manager* DAT_145a6ab60;   // the Manager singleton
+
+inline NonActorMagicCaster::Manager& NonActorMagicCaster::Manager::QInstance() { return *DAT_145a6ab60; }
+
+// src: PC_PDB_2019 0x140c77ae0
+void NonActorMagicCaster::FinishCastImpl()
+{
+    Manager::QInstance().Remove(GetCasterStatsObject());
 }
 }   // namespace f4m_140c77ae0
 

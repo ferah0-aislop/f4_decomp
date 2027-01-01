@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -289,16 +290,6 @@ void FUN_1400b24a0()
 
 // @f4 0x1400b24b0
 namespace f4m_1400b24b0 {
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-private:
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
-
 class ExtraActivateText : public BSExtraData
 {
 public:

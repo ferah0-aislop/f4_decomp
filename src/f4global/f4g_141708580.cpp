@@ -1,16 +1,9 @@
 #include "f4_common.h"
+#include "hkbContext.h"
 #include "hkPlanarPrelude.h"
 #include <new>
 
-class hkbNode;
-class hkbCharacter;
-class hkbEventQueue;
-class hkbSharedEventQueue;
-class hkbGeneratorOutputListener;
-class hkbSyncVariableSetup;
 class hkbNodeInternalStateInfo;
-class hkbPhysicsInterface;
-class hkbAttachmentManager;
 class hkbStateMachine;
 class hkbVariableBindingSet;
 class hkbEventPayload;
@@ -70,23 +63,6 @@ public:
     char m_generatorData[0xe8];
     GlobalTransitionData* m_globalTransitionData;   // 0xe8
     hkbSymbolIdMap* m_eventIdMap;                   // 0xf0
-};
-
-class hkbContext
-{
-public:
-    hkbCharacter* m_character;
-    hkbBehaviorGraph* m_rootBehavior;
-    hkbBehaviorGraph* m_behavior;
-    const hkPointerMap<hkbNode const*, int, hkContainerHeapAllocator>* m_nodeToIndexMap;
-    hkbEventQueue* m_eventQueue;
-    hkbSharedEventQueue* m_sharedEventQueue;
-    hkbGeneratorOutputListener* m_generatorOutputListener;
-    hkbSyncVariableSetup* m_syncVariableSetup;
-    hkBool m_eventTriggeredTransition;
-    hkPointerMap<short, hkbNodeInternalStateInfo const*, hkContainerHeapAllocator>* m_nodeIdToInternalState;
-    hkRefPtr<hkbPhysicsInterface> m_physicsInterface;
-    hkbAttachmentManager* m_attachmentManager;
 };
 
 class hkbCharacter

@@ -91,7 +91,6 @@ namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1, LIMB_WEAPON = 19 };
 enum PLAYER_ACTION { PLAYER_ACTION_DESTROY_OBJECT = 9 };
 
 
-// src: PC_PDB_2019 (NiAVObject: the reference count only)
 // The handle manager, as the game's handle look-ups use it.
 
 

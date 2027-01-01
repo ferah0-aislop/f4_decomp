@@ -3,6 +3,7 @@
 // BGSLoadGameSubBuffer, BGSSaveLoadBuffer, BSExtraData, ExtraDismemberedLimbs; decorated names of every callee.
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -82,15 +83,6 @@ public:
     bool GetChange(TESForm* apForm, BGSChangeFlags aFlags);
 };
 
-
-// src: PC_PDB_2019 class BSExtraData (24 bytes, vftable pointer)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();   // src: PC_PDB_2019 slot 0 of ??_7BSExtraData@@6B@ = scalar deleting destructor 0x140042e90
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PC_PDB_2019 class ExtraDismemberedLimbs
 class ExtraDismemberedLimbs : public BSExtraData {

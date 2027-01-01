@@ -2,13 +2,13 @@
 // into their original files: standards Q8).
 #define TESFORM_HELPERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BaseExtraList.h"
 #include "BGSEquipIndex.h"
-#include "BSExtraData.h"
 #include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140e0c3d0
@@ -22,7 +22,6 @@ enum ForEachResult
 };
 }
 
-class BSExtraData;
 class TESBoundObject;
 
 void FUN_141b10930(BSReadWriteLock* apThis);  // BSReadWriteLock::LockForRead
@@ -128,7 +127,6 @@ BSContainer::ForEachResult BGSInventoryItem::FUN_140e0c3d0<FindBestStack>(const 
 
 // @f4 0x140e0c490
 namespace f4m_140e0c490 {
-
 
 class ExtraHealth : public BSExtraData {
 public:

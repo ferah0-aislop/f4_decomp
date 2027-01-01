@@ -245,309 +245,400 @@ void ActorMagicCaster::SpellCast(bool abSuccess, unsigned int auiTargetCount, Ma
 
 // @f4 0x140c537d0
 namespace f4m_140c537d0 {
-class DispatchInterface140c537d0_17 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual void ReservedSlot12() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t FUN_140c66260(uint64_t, uint32_t);
-uint64_t FUN_140c550b0(uint64_t, uint32_t);
+enum DEFAULT_OBJECT { DO_COUNT = 0x18a };
 
-extern unsigned char DAT_143786494[];
+class TESObjectREFR;
+class Actor;
+class MagicItem;
+class MagicTarget;
 
-uint64_t FUN_140c537d0(uint64_t arg1)
+namespace MagicSystem {
+enum CannotCastReason : int;
+enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT, CASTING_SOURCE_COUNT };
+}
+
+namespace SourceActionMap {
+bool DoAction(Actor* apActor, DEFAULT_OBJECT aeAction);
+}
+
+// gSourceActionMap from its first eInterruptAction (0xC in) on: a row of four actions for each casting source.
+extern const DEFAULT_OBJECT DAT_143786494[][4];
+
+class MagicCaster
 {
-    const int32_t value2 = *reinterpret_cast<const int32_t*>(arg1 + 0xf4);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface140c537d0_17*>(arg1)->Invoke();
-    if (!(static_cast<uint32_t>(static_cast<uint64_t>(static_cast<int64_t>(value2)) - 0x3) <= 1)) {
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(DAT_143786494) + ((static_cast<uint64_t>(static_cast<int64_t>(value2)) + static_cast<uint64_t>(static_cast<int64_t>(value2))) * 8));
-        if (!(value4 == 0x18a)) {
-            const uint64_t callResult2 = FUN_140c550b0(callResult1, value4);
-            const uint64_t callResult3 = FUN_140c66260(arg1, 0);
-            *reinterpret_cast<uint32_t*>(arg1 + 0xf8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0xf8) & 0xfffffffcu);
-            return callResult3;
+public:
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;   // slot 13
+
+    void SetCurrentSpell(MagicItem* apSpell);
+
+    char pad08[0x40];
+};
+
+class ActorMagicCaster : public MagicCaster
+{
+public:
+    enum Flags { DUAL_CAST = 0x1, SKIP_CHECK_CAST = 0x2, START_CLONE_TASK = 0x4, CASTING_ART_ATTACHED = 0x8, CHECK_DEFERRED_INTERRUPT = 0x10, DEFER_INTERRUPT = 0x20 };
+
+    void FailCast(MagicSystem::CannotCastReason);
+    void InterruptCastingAnimation();
+
+    char pad48[0xAC];
+    MagicSystem::CastingSource eCastingSource;   // 0xF4
+    unsigned int uiFlags;                        // 0xF8
+};
+
+inline void ActorMagicCaster::InterruptCastingAnimation()
+{
+    const int source = eCastingSource;
+    Actor* pactor = GetCasterAsActor();
+    if (source != MagicSystem::INSTANT && source != MagicSystem::CASTING_SOURCE_COUNT) {
+        DEFAULT_OBJECT eaction = DAT_143786494[source][0];
+        if (eaction != DO_COUNT) {
+            SourceActionMap::DoAction(pactor, eaction);
         }
-        const uint64_t callResult2 = FUN_140c66260(arg1, 0);
-        *reinterpret_cast<uint32_t*>(arg1 + 0xf8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0xf8) & 0xfffffffcu);
-        return callResult2;
     }
-    const uint64_t callResult2 = FUN_140c66260(arg1, 0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xf8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0xf8) & 0xfffffffcu);
-    return callResult2;
+}
+
+// src: PC_PDB_2019 0x140c537d0
+void ActorMagicCaster::FailCast(MagicSystem::CannotCastReason)
+{
+    InterruptCastingAnimation();
+    SetCurrentSpell(NULL);
+    uiFlags &= ~(DUAL_CAST | SKIP_CHECK_CAST);
 }
 }   // namespace f4m_140c537d0
 
 // @f4 0x140c53840
 namespace f4m_140c53840 {
-struct C {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
-    long long unk50;
-    long long unk58;
-    long long unk60;
-    long long unk68;
-    long long unk70;
-    long long unk78;
-    long long unk80;
-    long long unk88;
-    long long unk90;
-    long long unk98;
-    long long unka0;
-    long long unka8;
-    long long unkb0;
-    long long unkb8;
-    long long unkc0;
-    long long unkc8;
-    long long unkd0;
-    long long unkd8;
-    long long unke0;
-    long long unke8;
-    unsigned char padf0;
-    unsigned char padf1;
-    unsigned char padf2;
-    unsigned char padf3;
-    unsigned int unkf4;
+namespace MagicSystem {
+enum CastingSource : int;
+}
+
+class ActorMagicCaster
+{
+public:
+    virtual MagicSystem::CastingSource GetCastingSource() const;
+
+    char pad08[0xEC];
+    MagicSystem::CastingSource eCastingSource;   // 0xF4
 };
 
-unsigned int FUN_140c53840(C* self)
+// src: PC_PDB_2019 0x140c53840
+MagicSystem::CastingSource ActorMagicCaster::GetCastingSource() const
 {
-    return self->unkf4;
+    return eCastingSource;
 }
 }   // namespace f4m_140c53840
 
 // @f4 0x140c53850
 namespace f4m_140c53850 {
-// Whether the caster dual casts: bit 0 of its flags.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (MagicCaster)
-class MagicCaster
+class ActorMagicCaster
 {
 public:
-    virtual ~MagicCaster();
+    enum Flags { DUAL_CAST = 0x1, SKIP_CHECK_CAST = 0x2, START_CLONE_TASK = 0x4, CASTING_ART_ATTACHED = 0x8, CHECK_DEFERRED_INTERRUPT = 0x10, DEFER_INTERRUPT = 0x20 };
 
-    unsigned char unknown008[0x40];
+    virtual bool GetIsDualCasting() const;
+
+    bool IsFlagSet(unsigned int auiFlag) const { return (uiFlags & auiFlag) != 0; }
+
+    char pad08[0xF0];
+    unsigned int uiFlags;   // 0xF8
 };
 
-// src: RTTI (ActorMagicCaster; SimpleAnimationGraphManagerHolder at +0x48, BSTEventSink at +0x60); the flags field is
-// named in our own words
-class ActorMagicCaster : public MagicCaster
+// src: PC_PDB_2019 0x140c53850
+bool ActorMagicCaster::GetIsDualCasting() const
 {
-public:
-    bool FUN_140c53850() const;
-
-    unsigned char unknown048[0xB0];
-    uint32_t flags;   // 0F8
-};
-
-bool ActorMagicCaster::FUN_140c53850() const
-{
-    return (flags & 1) != 0;
+    return IsFlagSet(DUAL_CAST);
 }
 }   // namespace f4m_140c53850
 
 // @f4 0x140c53860
 namespace f4m_140c53860 {
-// FUN_140c53860: sets or clears flag 0x1 of the flags at +0xF8.
-// src: reasoned (name unknown)
-struct Object_140c53860 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint32_t flags;  // F8
+class ActorMagicCaster
+{
+public:
+    enum Flags { DUAL_CAST = 0x1, SKIP_CHECK_CAST = 0x2, START_CLONE_TASK = 0x4, CASTING_ART_ATTACHED = 0x8, CHECK_DEFERRED_INTERRUPT = 0x10, DEFER_INTERRUPT = 0x20 };
 
-    void FUN_140c53860(bool a_set);
+    virtual void SetDualCasting(bool abValue);
+
+    void SetFlag(Flags aeFlag, bool abValue)
+    {
+        if (abValue) {
+            uiFlags |= aeFlag;
+        } else {
+            uiFlags &= ~aeFlag;
+        }
+    }
+
+    char pad08[0xF0];
+    unsigned int uiFlags;   // 0xF8
 };
 
-void Object_140c53860::FUN_140c53860(bool a_set)
+// src: PC_PDB_2019 0x140c53860
+void ActorMagicCaster::SetDualCasting(bool abValue)
 {
-    if (a_set) {
-        flags |= 0x1;
-    } else {
-        flags &= ~0x1u;
-    }
+    SetFlag(DUAL_CAST, abValue);
 }
 }   // namespace f4m_140c53860
 
 // @f4 0x140c53880
 namespace f4m_140c53880 {
-uint32_t FUN_140c53a50(char*, char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t FUN_140c53880(char* arg0, char* arg1)
+class BGSArtObject;
+class ActorMagicCaster
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0xF8));
-    uint32_t value2 = value1 >> 3;
-    if ((value2 & 1) == 0) {
-        uint32_t value3 = value1 | 4;
-        *reinterpret_cast<char**>((arg0 + 0xE0)) = arg1;
-        *reinterpret_cast<uint32_t*>((arg0 + 0xF8)) = value3;
-        return FUN_140c53a50(arg0, arg1, value3);
+public:
+    enum Flags { DUAL_CAST = 0x1, SKIP_CHECK_CAST = 0x2, START_CLONE_TASK = 0x4, CASTING_ART_ATTACHED = 0x8, CHECK_DEFERRED_INTERRUPT = 0x10, DEFER_INTERRUPT = 0x20 };
+
+    void AttachCastingArt(BGSArtObject* apCastingArt);
+    void AttachEnchantmentVisuals();
+
+    bool IsFlagSet(unsigned int auiFlag) const { return (uiFlags & auiFlag) != 0; }
+    void SetFlag(Flags aeFlag, bool abValue)
+    {
+        if (abValue) {
+            uiFlags |= aeFlag;
+        } else {
+            uiFlags &= ~aeFlag;
+        }
     }
-    return value2;
+
+    char pad00[0xE0];
+    BGSArtObject* pWaitingForCastingArt;   // 0xE0
+    char padE8[0x10];
+    unsigned int uiFlags;                  // 0xF8
+};
+
+// Asks for the casting art; the caster attaches it once its copy is loaded.
+// src: PC_PDB_2019 0x140c53880
+void ActorMagicCaster::AttachCastingArt(BGSArtObject* apCastingArt)
+{
+    if (!IsFlagSet(CASTING_ART_ATTACHED)) {
+        pWaitingForCastingArt = apCastingArt;
+        SetFlag(START_CLONE_TASK, true);
+        AttachEnchantmentVisuals();
+    }
 }
 }   // namespace f4m_140c53880
 
 // @f4 0x140c538b0
 namespace f4m_140c538b0 {
-// src: PC_PDB_2019 0x140c538b0 (declaration types; members are read and written at byte offsets)
-
-bool FUN_140171470(uint8_t*);
-bool FUN_141d71220(uint8_t*, bool, bool, bool);
-uint8_t* FUN_1403b49a0(uint8_t*);
-void FUN_140c53a50(uint8_t*);
-void FUN_140c54510(uint8_t*);
-
-void FUN_140c538b0(uint8_t* self)
+class NiAVObject;
+class NiNode;
+class TESObjectREFR;
+class TESRace;
+class bhkWorld
 {
-    uint8_t* v0;
-    uint8_t* r0;
-    if (((uint8_t)((uint8_t)(*(uint32_t*)(self + 0xf8) >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0)) {
-        if ((*(uint64_t*)(self + 0x78) != (uint64_t)0)) {
-            if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0xb8) != (uint64_t)0)) {
-                r0 = FUN_1403b49a0((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0xb8));
-                v0 = r0;
-            } else {
-                v0 = 0;
-            }
-            *(uint64_t*)(self + 0x98) = (uint64_t)v0;
-            FUN_140171470((self + 0x68));
-            FUN_140c54510(self);
-            if ((*(uint64_t*)(self + 0x98) != (uint64_t)0)) {
-                FUN_141d71220((uint8_t*)*(uint64_t*)(self + 0x78), true, true, false);
-            }
-            FUN_140c53a50(self);
-            *(uint32_t*)(self + 0xf8) = (*(uint32_t*)(self + 0xf8) | 8);
+public:
+    static bool EnableCollision(NiAVObject* apObject, bool abEnable, bool abRecurse, bool abForce);
+};
+
+class TESObjectCELL
+{
+public:
+    bhkWorld* GetbhkWorld() const;
+};
+
+class Actor
+{
+public:
+    char pad00[0xB8];
+    TESObjectCELL* pParentCell;   // 0xB8
+};
+
+struct RefAttachTechniqueInput
+{
+    virtual ~RefAttachTechniqueInput();
+    virtual void Clear();
+
+    NiNode* spRoot;                 // 0x8
+    NiAVObject* spAttaching;        // 0x10
+    unsigned int uiAttachPoint;     // 0x18
+    TESObjectREFR* pObject;         // 0x20
+    TESRace* pRace;                 // 0x28
+    bhkWorld* pHavokWorld;          // 0x30
+    unsigned int uiCollisionGroup;  // 0x38
+    const char* TechniqueSuffix;    // 0x40
+};
+
+class BGSAttachTechniques
+{
+public:
+    static bool AttachItem(RefAttachTechniqueInput& arData);
+};
+
+class ActorMagicCaster
+{
+public:
+    enum Flags { DUAL_CAST = 0x1, SKIP_CHECK_CAST = 0x2, START_CLONE_TASK = 0x4, CASTING_ART_ATTACHED = 0x8, CHECK_DEFERRED_INTERRUPT = 0x10, DEFER_INTERRUPT = 0x20 };
+
+    void AttachCastingArt();
+    void AttachEnchantmentVisuals();
+    void AttachLight();
+
+    bool IsFlagSet(unsigned int auiFlag) const { return (uiFlags & auiFlag) != 0; }
+
+    char pad00[0x68];
+    RefAttachTechniqueInput CastingArtData;   // 0x68
+    char padB0[0x8];
+    Actor* pCasterActor;                      // 0xB8
+    char padC0[0x38];
+    unsigned int uiFlags;                     // 0xF8
+};
+
+// src: PC_PDB_2019 0x140c538b0
+void ActorMagicCaster::AttachCastingArt()
+{
+    if (!IsFlagSet(CASTING_ART_ATTACHED) && CastingArtData.spAttaching) {
+        TESObjectCELL* pcell = pCasterActor->pParentCell;
+        CastingArtData.pHavokWorld = pcell ? pcell->GetbhkWorld() : NULL;
+        BGSAttachTechniques::AttachItem(CastingArtData);
+        AttachLight();
+        if (CastingArtData.pHavokWorld) {
+            bhkWorld::EnableCollision(CastingArtData.spAttaching, true, true, false);
         }
+        AttachEnchantmentVisuals();
+        uiFlags |= CASTING_ART_ATTACHED;
     }
 }
 }   // namespace f4m_140c538b0
 
 // @f4 0x140c53940
 namespace f4m_140c53940 {
-struct Object;
-class Type1_b0;
-
-struct Member48_Object
+struct BSAnimationGraphEvent;
+struct RefAttachTechniqueInput
 {
-	char data[0x20];
+    virtual ~RefAttachTechniqueInput();
+    virtual void Clear();
+
+    char pad08[0x40];
 };
 
-class Member68_Object
+class BGSAttachTechniques
 {
 public:
-	virtual void V0();
-	virtual void V1();
-	char data[0x40];
+    static bool DetachItem(RefAttachTechniqueInput& arData);
 };
 
-struct Object
+class IOTask
 {
-	char pad00[0x48];
-	Member48_Object k48;
-	Member68_Object k68;
-	Type1_b0* pb0;
-	char padb8[0x40];
-	unsigned int uf8;
-};
-
-class Type1_b0
-{
-
 public:
-	virtual void V0(unsigned int);
-	char pad08[0x28];
-	volatile long u30;
+    virtual ~IOTask();
+
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&iRefCount) == 0) {
+            delete this;
+        }
+    }
+
+    char pad08[0x28];
+    volatile long iRefCount;   // 0x30
 };
 
-extern unsigned __int64 DAT_145fff088;
-void FUN_140c54620();
-void FUN_140171550(void*);
-void FUN_140821ab0(void*);
-void FUN_14081ddc0(void*);
-void FUN_140c53c20(Object*);
-void FUN_141ca35a0(unsigned __int64, Type1_b0*, unsigned int);
+class BGSArtObjectCloneTask : public IOTask {};
 
-void FUN_140c53940(Object* apThis, unsigned char auiArg1)
+class IOManager
 {
-	if (((unsigned char)(apThis->uf8 >> 3) & 1))
-	{
-	FUN_140c54620();
-	FUN_140171550(&apThis->k68);
-	apThis->uf8 = apThis->uf8 & 0xfffffff7;
-	}
-	if ((unsigned char)((unsigned char)auiArg1))
-	{
-	apThis->k68.V1();
-	FUN_140821ab0(&apThis->k48);
-	FUN_14081ddc0(&apThis->k48);
-	}
-	FUN_140c53c20(apThis);
-	Type1_b0* v0 = (Type1_b0*)apThis->pb0;
-	if (v0)
-	{
-	FUN_141ca35a0(DAT_145fff088, v0, 0);
-	}
-	Type1_b0* v1 = (Type1_b0*)apThis->pb0;
-	if (v1)
-	{
-	apThis->pb0 = 0;
-	if (!_InterlockedDecrement(&v1->u30))
-	{
-	v1->V0(1);
-	}
-	}
+public:
+    bool TryCancelTask(IOTask* apTask, void* apTaskOwner);
+};
+
+extern IOManager* DAT_145fff088;   // pIOManager
+
+template <class T>
+class NiPointer
+{
+public:
+    void Release()
+    {
+        T* ptmp = m_pObject;
+        if (ptmp) {
+            m_pObject = NULL;
+            ptmp->DecRefCount();
+        }
+    }
+
+    T* m_pObject;   // 0x0
+};
+
+class MagicCaster
+{
+public:
+    char pad00[0x48];
+};
+
+class IAnimationGraphManagerHolder
+{
+public:
+    void ClearAnimationGraphManager();
+
+    char pad00[0x8];
+};
+
+class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder
+{
+public:
+    void ClearAnimationLoadingTask();
+
+    char pad08[0x10];
+};
+
+template <class T>
+class BSTEventSink
+{
+public:
+    char pad00[0x8];
+};
+
+class ActorMagicCaster : public MagicCaster, public SimpleAnimationGraphManagerHolder, public BSTEventSink<BSAnimationGraphEvent>
+{
+public:
+    enum Flags { DUAL_CAST = 0x1, SKIP_CHECK_CAST = 0x2, START_CLONE_TASK = 0x4, CASTING_ART_ATTACHED = 0x8, CHECK_DEFERRED_INTERRUPT = 0x10, DEFER_INTERRUPT = 0x20 };
+
+    void DetachCastingArt(bool abClearData);
+    void DetachEnchantmentVisuals();
+    void DetachLight();
+
+    bool IsFlagSet(unsigned int auiFlag) const { return (uiFlags & auiFlag) != 0; }
+
+    RefAttachTechniqueInput CastingArtData;         // 0x68
+    NiPointer<BGSArtObjectCloneTask> spCloneTask;   // 0xB0
+    char padB8[0x40];
+    unsigned int uiFlags;                           // 0xF8
+};
+
+// src: PC_PDB_2019 0x140c53940
+void ActorMagicCaster::DetachCastingArt(bool abClearData)
+{
+    if (IsFlagSet(CASTING_ART_ATTACHED)) {
+        DetachLight();
+        BGSAttachTechniques::DetachItem(CastingArtData);
+        uiFlags &= ~CASTING_ART_ATTACHED;
+    }
+    if (abClearData) {
+        CastingArtData.Clear();
+        ClearAnimationLoadingTask();
+        ClearAnimationGraphManager();
+    }
+    DetachEnchantmentVisuals();
+    if (spCloneTask.m_pObject) {
+        DAT_145fff088->TryCancelTask(spCloneTask.m_pObject, NULL);
+    }
+    spCloneTask.Release();
 }
 }   // namespace f4m_140c53940
 
@@ -1013,230 +1104,198 @@ void ActorMagicCaster::SwitchCastingNode()
 
 // @f4 0x140c53e60
 namespace f4m_140c53e60 {
-// src: RTTI (ActorMagicCaster, virtual slot 18)
-extern void* DAT_145ac64f0;
-extern void* DAT_1459d6fd0;
-extern char* DAT_1458d0898;
-void FUN_140d5c6e0(void* manager, void* owner, int handle, bool a, bool b);
+namespace MagicSystem {
+enum CastingSource : int;
+}
 
-class ActorMagicCaster {
+enum WEAPON_STATE { WEAPON_SHEATHED, WEAPON_WANT_TO_DRAW, WEAPON_DRAWING, WEAPON_DRAWN, WEAPON_WANT_TO_SHEATH, WEAPON_SHEATHING, WEAPON_STATE_COUNT };
+
+class Actor;
+extern Actor* DAT_1459d6fd0;   // TESObjectREFR::pPlayerRefr
+
+class Actor
+{
 public:
-    void FUN_140c53e60();
+    bool QIsPlayer() const { return this == DAT_1459d6fd0; }
+    WEAPON_STATE GetWeaponState() const { return static_cast<WEAPON_STATE>(nWeaponState); }
+    bool GetWeaponMagicDrawn() const { return GetWeaponState() >= WEAPON_DRAWN; }
+
+    char pad00[0x134];
+    unsigned int bReanimating : 1;   // 0x134 (the second word of its ActorState base)
+    unsigned int nWeaponState : 3;
 };
 
-void ActorMagicCaster::FUN_140c53e60()
+class UI
 {
-    char* self = reinterpret_cast<char*>(this);
-    char* owner = *reinterpret_cast<char**>(self + 0xb8);
-    unsigned int flags = *reinterpret_cast<unsigned int*>(owner + 0x134);
-    unsigned int mode = flags >> 1;
-    mode &= 7u;
-    if (static_cast<int>(mode) < 3)
-        return;
-    if (static_cast<void*>(owner) == DAT_1459d6fd0) {
-        char* mgr = DAT_1458d0898;
-        if (*reinterpret_cast<unsigned int*>(mgr + 0x1e0) > 0u)
-            return;
+public:
+    bool QMenuMode() const { return uiMenuMode > 0; }
+
+    char pad00[0x1E0];
+    unsigned int uiMenuMode;   // 0x1E0
+};
+
+extern UI* DAT_1458d0898;   // the UI singleton
+class TaskQueueInterface
+{
+public:
+    void QueueAttachDetachCastingAudioVisuals(Actor* apActor, MagicSystem::CastingSource aeSource, bool abAttach, bool abFresh);
+};
+
+extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
+class ActorMagicCaster
+{
+public:
+    virtual void SelectSpellImpl();
+
+    char pad08[0xB0];
+    Actor* pCasterActor;                         // 0xB8
+    char padC0[0x34];
+    MagicSystem::CastingSource eCastingSource;   // 0xF4
+};
+
+// Shows the spell in the caster's hand, unless the hands are down or the player is in a menu.
+// src: PC_PDB_2019 0x140c53e60
+void ActorMagicCaster::SelectSpellImpl()
+{
+    if (pCasterActor->GetWeaponMagicDrawn() && (!pCasterActor->QIsPlayer() || !DAT_1458d0898->QMenuMode())) {
+        DAT_145ac64f0->QueueAttachDetachCastingAudioVisuals(pCasterActor, eCastingSource, true, true);
     }
-    FUN_140d5c6e0(DAT_145ac64f0, owner, *reinterpret_cast<int*>(self + 0xf4), true, true);
 }
 }   // namespace f4m_140c53e60
 
 // @f4 0x140c53ec0
 namespace f4m_140c53ec0 {
-struct Settings_140c53ec0
+namespace MagicSystem {
+enum CastingSource : int;
+}
+
+class Actor
 {
-    char pad[0x360];
-    uint32_t flags;
-    bool IsSet() const { return (flags >> 1) & 1; }
+public:
+    void HandleCastingAudioVisuals(MagicSystem::CastingSource aeSource, bool abAttach, bool abFresh);
 };
 
-struct Caster_140c53ec0
+class TaskQueueInterface
 {
-    char pad[0xb8];
-    void* target;       // 0xb8
-    char pad2[0xf4 - 0xc0];
-    uint32_t value;     // 0xf4
+public:
+    void QueueAttachDetachCastingAudioVisuals(Actor* apActor, MagicSystem::CastingSource aeSource, bool abAttach, bool abFresh);
 };
 
-extern Settings_140c53ec0* DAT_145a73360;
-extern void* DAT_145ac64f0;
-
-void FUN_140d5c6e0(void* manager, void* target, uint32_t value, int a, bool b);
-void FUN_140e146f0(void* target, uint32_t value, int a, bool b);
-
-void FUN_140c53ec0(Caster_140c53ec0* self)
+extern TaskQueueInterface* DAT_145ac64f0;   // TaskQueueInterface::pInstance
+class BGSSaveLoadGame
 {
-    if (!DAT_145a73360->IsSet())
-        FUN_140d5c6e0(DAT_145ac64f0, self->target, self->value, 0, true);
-    else
-        FUN_140e146f0(self->target, self->value, 0, true);
+public:
+    bool IsGlobalFlagSet(unsigned int auiFlag) const { return (iGlobalFlags & auiFlag) != 0; }
+
+    char pad00[0x360];
+    unsigned int iGlobalFlags;   // 0x360
+};
+
+extern BGSSaveLoadGame* DAT_145a73360;   // pSaveLoadGame
+
+class ActorMagicCaster
+{
+public:
+    virtual void DeselectSpellImpl();
+
+    char pad08[0xB0];
+    Actor* pCasterActor;                         // 0xB8
+    char padC0[0x34];
+    MagicSystem::CastingSource eCastingSource;   // 0xF4
+};
+
+// src: PC_PDB_2019 0x140c53ec0
+void ActorMagicCaster::DeselectSpellImpl()
+{
+    if (!DAT_145a73360->IsGlobalFlagSet(0x2)) {
+        DAT_145ac64f0->QueueAttachDetachCastingAudioVisuals(pCasterActor, eCastingSource, false, true);
+    } else {
+        pCasterActor->HandleCastingAudioVisuals(eCastingSource, false, true);
+    }
 }
 }   // namespace f4m_140c53ec0
 
 // @f4 0x140c53f30
 namespace f4m_140c53f30 {
-struct GlobalIdArray {
-    __forceinline uint32_t* Data() {
-        return (capacityFlags & 0x80000000) ? reinterpret_cast<uint32_t*>(&storage) : storage.heap;
-    }
+class MagicItem;
 
-    void FUN_140c56240(uint32_t id);
-    void FUN_140c56710(uint32_t index, uint32_t count);
+namespace MagicSystem {
+enum CastingSource : int;
+enum Delivery { SELF, TOUCH, AIMED, TARGET_ACTOR, TARGET_LOCATION, DELIVERY_COUNT };
+}
 
-    uint32_t capacityFlags;
-    uint32_t pad04;
-    union {
-        uint32_t* heap;
-        uint32_t local[2];
-    } storage;
-    uint32_t size;
-};
+// MagicItem::GetDelivery, slot 107.
+inline MagicSystem::Delivery GetDelivery(MagicItem* apSpell) { return (*reinterpret_cast<MagicSystem::Delivery (***)(MagicItem*)>(apSpell))[107](apSpell); }
 
-extern GlobalIdArray DAT_143786528;
-extern void* DAT_1459d6fd0;
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator;
 
-class Actor {
+template <class T, class Allocator>
+class BSTArray
+{
 public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void v0b();
-    virtual void v0c();
-    virtual void v0d();
-    virtual void v0e();
-    virtual void v0f();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v1a();
-    virtual void v1b();
-    virtual void v1c();
-    virtual void v1d();
-    virtual void v1e();
-    virtual void v1f();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v2a();
-    virtual void v2b();
-    virtual void v2c();
-    virtual void v2d();
-    virtual void v2e();
-    virtual void v2f();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v3a();
-    virtual void v3b();
-    virtual void v3c();
-    virtual void v3d();
-    virtual void v3e();
-    virtual void v3f();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v4a();
-    virtual void v4b();
-    virtual void v4c();
-    virtual void v4d();
-    virtual void v4e();
-    virtual void v4f();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual void v58();
-    virtual void v59();
-    virtual void v5a();
-    virtual void v5b();
-    virtual void v5c();
-    virtual void v5d();
-    virtual void v5e();
-    virtual void v5f();
-    virtual void v60();
-    virtual void v61();
-    virtual void v62();
-    virtual void v63();
-    virtual void v64();
-    virtual void v65();
-    virtual void v66();
-    virtual void v67();
-    virtual void v68();
-    virtual void v69();
-    virtual void v6a();
-    virtual int32_t GetCombatState();
+    __forceinline const T* QBuffer() const { return uiUsingInternalBuffer ? InternalA : pExternal; }
+    void Remove(unsigned int aiIndex, unsigned int aiHowMany);
+
+    unsigned int uiAllocSize : 31;   // 0x0
+    unsigned int uiUsingInternalBuffer : 1;
+    union {
+        T InternalA[2];   // 0x8
+        T* pExternal;
+    };
+    unsigned int uiSize;   // 0x10
 };
 
-struct CombatTracker {
-    void FUN_140c53f30(Actor* actor);
+namespace {
+class ReticuleController
+{
+public:
+    void Add(MagicSystem::CastingSource aeNewSource);
+    void Remove(MagicSystem::CastingSource aeSource);
 
-    uint8_t unk00[0xb8];
-    void* group;
-    uint8_t unkc0[0xf4 - 0xc0];
-    uint32_t id;
+    BSTArray<MagicSystem::CastingSource, BSTSmallArrayHeapAllocator<4> > DataA;   // 0x0
+};
+}
+
+extern ReticuleController DAT_143786528;   // reticuleController
+
+inline void ReticuleController::Remove(MagicSystem::CastingSource aeSource)
+{
+    const unsigned int uisize = DataA.uiSize;
+    int iindex = -1;
+    for (unsigned int i = 0; i < uisize && iindex == -1; ++i) {
+        if (DataA.QBuffer()[i] == aeSource) {
+            iindex = i;
+        }
+    }
+    if (static_cast<unsigned int>(iindex) < uisize) {
+        DataA.Remove(iindex, 1);
+    }
+}
+
+class Actor;
+extern Actor* DAT_1459d6fd0;   // TESObjectREFR::pPlayerRefr
+
+class ActorMagicCaster
+{
+public:
+    virtual void SetCurrentSpellImpl(MagicItem* apSpell);
+
+    char pad08[0xB0];
+    Actor* pCasterActor;                         // 0xB8
+    char padC0[0x34];
+    MagicSystem::CastingSource eCastingSource;   // 0xF4
 };
 
-// Registers or unregisters the tracker id depending on the actor's state.
-void CombatTracker::FUN_140c53f30(Actor* actor) {
-    if (group && group == DAT_1459d6fd0) {
-        if (actor && actor->GetCombatState() == 4) {
-            DAT_143786528.FUN_140c56240(id);
-            return;
-        }
-        uint32_t count = DAT_143786528.size;
-        uint32_t wanted = id;
-        int32_t index = -1;
-        for (uint32_t i = 0; i < count; ++i) {
-            if (index != -1) {
-                break;
-            }
-            if (DAT_143786528.Data()[i] == wanted) {
-                index = i;
-            }
-        }
-        if (static_cast<uint32_t>(index) < count) {
-            DAT_143786528.FUN_140c56710(index, 1);
+// The player's reticule follows the spells that are cast at a place.
+// src: PC_PDB_2019 0x140c53f30
+void ActorMagicCaster::SetCurrentSpellImpl(MagicItem* apSpell)
+{
+    if (pCasterActor && pCasterActor == DAT_1459d6fd0) {
+        if (apSpell && GetDelivery(apSpell) == MagicSystem::TARGET_LOCATION) {
+            DAT_143786528.Add(eCastingSource);
+        } else {
+            DAT_143786528.Remove(eCastingSource);
         }
     }
 }

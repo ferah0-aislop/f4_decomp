@@ -674,7 +674,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-
 // src: PC_PDB_2019 (EXTRA_DATA_TYPE)
 enum EXTRA_DATA_TYPE
 {
@@ -943,7 +942,6 @@ public:
     uint64_t uiUnknown00;   // meaning unknown
     BSTStaticHashMapBase<K, const C*, N> creators;
 };
-
 
 class ExtraInitActions : public BSExtraData
 {

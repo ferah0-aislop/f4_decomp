@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
@@ -14,7 +15,6 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
-#include "BSExtraData.h"
 #include "ExtraDataList.h"
 
 // @f4 0x1400a2630
@@ -120,7 +120,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR> RoomHandle;
 typedef BSSimpleList<RoomHandle> RoomList;
-
 
 class RoomRefData
 {
@@ -241,7 +240,6 @@ public:
         return MemoryManager::GetSingleton()->Allocate(sz, 0, false);
     }
 };
-
 
 class ExtraRoomRefData : public BSExtraData {
 public:

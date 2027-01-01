@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
@@ -110,8 +111,6 @@ class TESNPC {
 public:
     BSTArray<FACTION_RANK> factions;
 };
-
-class BSExtraData { unsigned char extraDataHeader[0x18]; };
 
 class ExtraFactionChanges : public BSExtraData {
     unsigned char beforeFactionChanges[8];
@@ -385,10 +384,6 @@ class TESNPC {
 public:
     unsigned char beforeFactions[0xb8];
     BSTArray<FACTION_RANK> factions;
-};
-
-class BSExtraData {
-    unsigned char extraDataHeader[0x18];
 };
 
 class ExtraFactionChanges : public BSExtraData {

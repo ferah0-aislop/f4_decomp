@@ -3,6 +3,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <float.h>
@@ -169,14 +170,6 @@ public:
     CombatFlagsT(T aFlags) : Flags(aFlags) { }
 
     T Flags;
-};
-
-class BSPathingLocation
-{
-public:
-    NiPoint3 Point;
-    unsigned int uiFlags;
-    unsigned long long uiTarget;
 };
 
 // The pathing request a combat path builds: the two flags this action sets are in the byte at

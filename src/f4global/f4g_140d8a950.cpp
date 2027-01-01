@@ -6,6 +6,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -1329,15 +1330,6 @@ public:
     virtual void PostAttach3D(NiAVObject* apObject, TESObjectREFR* apRef) const;
 
     uint8_t unknown000[0x10];
-};
-
-// src: PDB 1.10.155 (class)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    uint8_t unknown008[0x10];
 };
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)

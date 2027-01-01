@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
@@ -9,7 +10,6 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
-#include "BSExtraData.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"

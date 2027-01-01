@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "NiObject.h"
@@ -19,12 +20,6 @@ struct MemoryContext {
 };
 
 
-
-class NiExtraData : public NiObject {
-public:
-  virtual ~NiExtraData();
-  const char *m_name;
-};
 
 class BSBound : public NiExtraData {
 public:

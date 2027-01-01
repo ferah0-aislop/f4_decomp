@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "BSTArray.h"
@@ -98,15 +99,6 @@ public:
     uint64_t uiUnknown108;   // flag bits, meaning unknown
 
     bool IsFlag42Set() const { return (uiUnknown108 >> 42) & 1; }   // name is a guess
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;      // +0x08
-    uint32_t uiUnknown10;    // meaning unknown
 };
 
 class ExtraRefractionProperty : public BSExtraData

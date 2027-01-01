@@ -6,7 +6,6 @@
 
 class TrespassPackage;
 
-
 class TESPackage
 {
 public:

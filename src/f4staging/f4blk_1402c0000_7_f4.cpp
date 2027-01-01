@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -99,16 +100,6 @@ public:
 private:
     BSScopedHandleRef(const BSScopedHandleRef&);
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
-};
-
-// src: RTTI (BSExtraData)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;         // 08
-    uint64_t unk10;             // 10
 };
 
 // src: RTTI (ExtraSayToTopicInfo)

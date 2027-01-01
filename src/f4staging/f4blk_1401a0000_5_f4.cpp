@@ -2,13 +2,13 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
-#include "BSExtraData.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
@@ -39,8 +39,6 @@ extern BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
 
 // src: reasoned name (holds a read lock on a BSReadWriteLock for its scope)
-
-
 
 // src: PC_PDB_2019 (ExtraInstanceData; extra data type 0xba)
 // src: modding-community layout (the base object, then the instance data)

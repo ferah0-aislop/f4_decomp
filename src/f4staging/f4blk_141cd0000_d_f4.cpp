@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiExtraData.h"
 
 
 // @f4 0x141cdd7d0
@@ -64,14 +65,6 @@ public:
     BoneEntry* pSentinel;
     BSTScatterTableHeapAllocator<BoneEntry> Allocator;
 
-};
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    void* pName;
-    uint64_t uiPad10;
 };
 
 class BSBoneMap : public NiExtraData

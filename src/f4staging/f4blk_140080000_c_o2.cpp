@@ -2,10 +2,10 @@
 // into their original files: standards Q8).
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "ExtraDataList.h"
-#include "BSExtraData.h"
 #include "NiTransform.h"
 
 // @f4 0x14008c080
@@ -441,15 +441,6 @@ template <class T>
 struct BSSimpleList {
     T m_item;
     BSSimpleList<T>* m_pkNext;
-};
-
-// Shared header of every extra-data record: vtable, padding, then the type byte.
-struct BSExtraData {
-    void* m_pVtbl;
-    void* m_pPad08;
-    uint16_t m_usPad10;
-    uint8_t m_ucType;
-    uint8_t m_ucPad13[5];
 };
 
 // Extra data record 0x39: the list of items this reference has dropped.  // src: PDB 1.10.155

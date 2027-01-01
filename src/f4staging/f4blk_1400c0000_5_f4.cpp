@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
@@ -13,7 +14,6 @@
 #include "BSPointerHandle.h"
 #include "BGSKeyword.h"
 #include "BSAutoReadLock.h"
-#include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 
 // @f4 0x1400c5250
@@ -206,7 +206,6 @@ struct BSTTuple {
 };
 
 
-
 class ExtraKeywords : public BSExtraData {
 public:
     BSTArray<BSTTuple<const BGSKeyword*, bool>, BSTArrayHeapAllocator> Overrides;
@@ -367,15 +366,6 @@ struct Unknown1400c58a0KeywordArray {
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// src: PC_PDB_2019 BSExtraData
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk10;
 };
 
 // src: PC_PDB_2019 ExtraKeywords
@@ -601,16 +591,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 };
 
 class TESRace;
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (base, members, SaveGame; the size, 0x30)
 class ExtraPowerArmor : public BSExtraData

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -12,7 +13,6 @@
 #include "BaseExtraList.h"
 #include "NiTArray.h"
 #include "ExtraDataList.h"
-#include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 
 // @f4 0x1403f5060

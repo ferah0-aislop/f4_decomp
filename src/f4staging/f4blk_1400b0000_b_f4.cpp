@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -111,17 +112,6 @@ public:
 };
 
 bool FUN_1403f4da0(TESObjectREFR* apRef);  // TESObjectREFR::GetPersistFlagValue (not bound in the symbol map)
-
-// src: PC_PDB_2019 (class layout)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: PC_PDB_2019 (class layout)
 class ExtraReflectorRefs : public BSExtraData

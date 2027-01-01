@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bc0000_4_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValue.h"
 #include <intrin.h>
 #include "TBO_InstanceData.h"
 
@@ -49,11 +50,6 @@ public:
 };
 class PlayerCharacter : public Actor {};
 extern PlayerCharacter *DAT_145aa4388;
-class ActorValue {
-public:
-  char values[464];
-  void *pRADS;
-};
 extern float FUN_14006d1d0(const EffectItem *);
 extern int FUN_14006d290(const EffectItem *);
 extern bool FUN_140560d00(int, Actor *, ...);

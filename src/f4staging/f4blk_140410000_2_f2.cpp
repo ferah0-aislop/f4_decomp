@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "ActorValueInfo.h"
+#include "BSExtraData.h"
 
 
 // @f4 0x140412400
@@ -16,8 +17,6 @@ public:
     void UnlockRead();
     void UnlockWrite();
 };
-
-class BSExtraData {};
 
 class BaseExtraList {
 public:

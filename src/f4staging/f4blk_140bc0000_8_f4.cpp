@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
@@ -76,8 +77,6 @@ private:
 };
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
-
-class BSExtraData {};
 
 class ExtraTextDisplayData : public BSExtraData {
 public:

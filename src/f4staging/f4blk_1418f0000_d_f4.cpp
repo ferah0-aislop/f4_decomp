@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1418f0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hknpSolverInfo.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 
@@ -211,16 +212,6 @@ class hknpSpaceSplitter
 public:
     hkUint8 m_data[0x1c];
     int m_numCells;
-};
-
-class hknpSolverInfo
-{
-public:
-    hkUint8 m_data0[0xb4];
-    int m_numSteps;
-    hkUint8 m_data1[0xbc - 0xb8];
-    int m_numMicroSteps;
-    hkUint8 m_data2[0x140 - 0xc0];
 };
 
 class hknpThreadSafetyCheck

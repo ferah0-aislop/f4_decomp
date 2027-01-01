@@ -3,20 +3,12 @@
 #include "f4_common.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSExtraData.h"
 
 
 // @f4 0x140e10bc0
 namespace f4m_140e10bc0 {
 
-
-// src: PC_PDB_2019 (BSExtraData: vtable, next, type)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t uiType;
-};
 
 class BaseExtraList {
 public:

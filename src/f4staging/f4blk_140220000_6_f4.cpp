@@ -1,12 +1,12 @@
 // src/f4staging/f4blk_140220000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
-#include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
 #include "BSAutoReadLock.h"
@@ -903,8 +903,6 @@ public:
         return arOut.m_pObject != 0;
     }
 };
-
-
 
 
 struct LinkedRefChild {

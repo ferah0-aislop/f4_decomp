@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141ee0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbContext.h"
 #include <cstdint>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
@@ -913,10 +914,6 @@ struct TraceOwner
     TraceEntry* current;
     uint8_t pad10[0x8];
     TraceEntry* end;
-};
-
-class hkbContext
-{
 };
 
 class hkbGeneratorOutput

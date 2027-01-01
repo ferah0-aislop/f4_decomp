@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -13,7 +14,6 @@
 #include "HandleManager.h"
 #include "BaseExtraList.h"
 #include "ActorValueOwner.h"
-#include "BSExtraData.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include "IAnimationGraphManagerHolder.h"
@@ -33,7 +33,6 @@ struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
-
 
 struct REFR_LOCK;
 

@@ -5,112 +5,121 @@
 
 // @f4 0x140c52a00
 namespace f4m_140c52a00 {
-struct Actor;
-struct MagicItem;
-struct ActorValueInfo;
+class ActorValueInfo;
+class MagicItem;
+class MagicTarget;
+class TESObjectREFR;
 
-extern "C" {
-extern unsigned char DAT_143786494[];
+enum ACTOR_VALUE_MODIFIER { AVM_PERMANENT, AVM_TEMPORARY, AVM_DAMAGE, AVM_COUNT };
+enum DEFAULT_OBJECT { DO_COUNT = 0x18a };
 
-bool FUN_140c73730(MagicItem* pSpell, int eCastingSource);
-const ActorValueInfo* FUN_140c73650(MagicItem* pSpell, int eCastingSource);
-void FUN_140c550b0(Actor* pCaster, unsigned int eAction);
+class ActorValueOwner
+{
+public:
+    // Slot 6.
+    void ModActorValue(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo& arInfo, float afDelta)
+    {
+        (*reinterpret_cast<void (***)(ActorValueOwner*, ACTOR_VALUE_MODIFIER, const ActorValueInfo&, float)>(this))[6](this, aeModifier, arInfo, afDelta);
+    }
+};
+
+class Actor
+{
+public:
+    char pad00[0x58];
+    ActorValueOwner valueOwner;   // 0x58 (a base of the actor)
+};
+
+namespace MagicSystem {
+enum CannotCastReason : int;
+enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT, CASTING_SOURCE_COUNT };
 }
 
-struct ActorMagicCaster;
+namespace MagicUtilities {
+const ActorValueInfo* GetAssociatedResource(const MagicItem* apSpell, MagicSystem::CastingSource aeSource);
+bool UsesResourceWhileCharging(const MagicItem* apSpell, MagicSystem::CastingSource aeSource);
+}
 
-// Subset of the ActorMagicCaster vtable used here. // src: PDB 1.10.155
-struct ActorMagicCasterVtbl
+namespace SourceActionMap {
+bool DoAction(Actor* apCaster, DEFAULT_OBJECT aeAction);
+}
+
+// gSourceActionMap from its first eInterruptAction (0xC in) on: a row of four actions for each casting source.
+extern const DEFAULT_OBJECT DAT_143786494[][4];
+
+class ActorMagicCaster
 {
-    void* pad0[0x68 / 8];                                             // 0x00
-    Actor* (__fastcall* GetCasterAsActor)(ActorMagicCaster* pCaster); // 0x68
+public:
+    enum State { NO_SPELL, REQUEST, CHARGE, READY, CAST, RELEASE, FIND_TARGETS, ERR_SPELL_DISABLED, ERR_ALREADY_CASTING, ERR_CANNOT_CAST };
+
+    enum Flags { DUAL_CAST = 0x1, SKIP_CHECK_CAST = 0x2, START_CLONE_TASK = 0x4, CASTING_ART_ATTACHED = 0x8, CHECK_DEFERRED_INTERRUPT = 0x10, DEFER_INTERRUPT = 0x20 };
+
+    virtual ~ActorMagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;   // slot 13
+
+    bool IsFlagSet(unsigned int auiFlag) const { return (uiFlags & auiFlag) != 0; }
+    void InterruptCastingAnimation();
+
+    char pad08[0x20];
+    MagicItem* pCurrentSpell;                    // 0x28
+    State eState;                                // 0x30
+    char pad34[0x84];
+    Actor* pCasterActor;                         // 0xB8
+    char padC0[0x10];
+    void (*pfInterruptHandler)(Actor*);          // 0xD0
+    char padD8[0x18];
+    float fCostCharged;                          // 0xF0
+    MagicSystem::CastingSource eCastingSource;   // 0xF4
+    unsigned int uiFlags;                        // 0xF8
 };
 
-// Fields of ActorMagicCaster this function reads. // src: PDB 1.10.155
-struct ActorMagicCaster
+inline void ActorMagicCaster::InterruptCastingAnimation()
 {
-    ActorMagicCasterVtbl* vtable;                             // 0x00
-    char pad08[0x20];                                         // 0x08
-    MagicItem* pCurrentSpell;                                 // 0x28
-    int eState;                                               // 0x30 MagicCaster::State
-    char pad34[0x84];                                         // 0x34
-    Actor* pCasterActor;                                      // 0xb8
-    char padC0[0x10];                                         // 0xc0
-    void (__fastcall* pfInterruptHandler)(Actor* pCaster);    // 0xd0
-    char padD8[0x18];                                         // 0xd8
-    float fCostCharged;                                       // 0xf0
-    int eCastingSource;                                       // 0xf4 MagicSystem::CastingSource
-    unsigned int uiFlags;                                     // 0xf8
-};
+    const int source = eCastingSource;
+    Actor* pactor = GetCasterAsActor();
+    if (source != MagicSystem::INSTANT && source != MagicSystem::CASTING_SOURCE_COUNT) {
+        DEFAULT_OBJECT eaction = DAT_143786494[source][0];
+        if (eaction != DO_COUNT) {
+            SourceActionMap::DoAction(pactor, eaction);
+        }
+    }
+}
 
-struct ActorValueOwner;
-
-// Subset of the ActorValueOwner vtable used here. // src: PDB 1.10.155
-struct ActorValueOwnerVtbl
+// src: PC_PDB_2019 0x140c52a00
+void ActorMagicCaster::InterruptCastImpl(bool abRefund)
 {
-    void* slots00to28[6];                                                                                 // 0x00
-    void (__fastcall* ModActorValue)(ActorValueOwner* pOwner, int eModifier, const ActorValueInfo* pInfo, float fDelta); // 0x30
-};
-
-struct ActorValueOwner
-{
-    ActorValueOwnerVtbl* vtable; // 0x00
-};
-
-struct Actor
-{
-    char pad0[0x58];                 // 0x00
-    ActorValueOwner actorValueOwner; // 0x58
-};
-
-// Action recorded for each casting source. // src: PDB 1.10.155
-struct SourceActionMap
-{
-    unsigned int eInterruptAction; // 0x00
-    char pad04[0x0c];              // 0x04
-};
-
-// ActorMagicCaster::InterruptCastImpl // src: PC_PDB_2019 0x140c52a00
-void FUN_140c52a00(ActorMagicCaster* pCaster, bool abRefund)
-{
-    MagicItem* pCurrentSpell = pCaster->pCurrentSpell;
-
-    if (abRefund && FUN_140c73730(pCurrentSpell, pCaster->eCastingSource) && 0.0f < pCaster->fCostCharged)
-    {
-        if ((unsigned int)(pCaster->eState - 1) <= 3 || pCaster->eState == 6)
-        {
-            const ActorValueInfo* pResource = FUN_140c73650(pCurrentSpell, pCaster->eCastingSource);
-            if (pResource != nullptr)
-            {
-                Actor* pActor = pCaster->vtable->GetCasterAsActor(pCaster);
-                pActor->actorValueOwner.vtable->ModActorValue(&pActor->actorValueOwner, 2, pResource, pCaster->fCostCharged);
+    MagicItem* pcurrentSpell = pCurrentSpell;
+    if (abRefund && MagicUtilities::UsesResourceWhileCharging(pcurrentSpell, eCastingSource) && 0.0f < fCostCharged) {
+        if ((eState >= REQUEST && eState <= CAST) || eState == FIND_TARGETS) {
+            const ActorValueInfo* presource = MagicUtilities::GetAssociatedResource(pcurrentSpell, eCastingSource);
+            if (presource) {
+                Actor* pactor = GetCasterAsActor();
+                pactor->valueOwner.ModActorValue(AVM_DAMAGE, *presource, fCostCharged);
             }
         }
     }
 
-    // The second interrupt pass only flips the state bits: bit 5 is raised and bit 4 lowered.
-    unsigned int uiFlags = pCaster->uiFlags;
-    if (((unsigned char)(uiFlags >> 4) & 1) == 0 || ((unsigned char)(uiFlags >> 5) & 1) != 0)
-    {
-        int eCastingSource = pCaster->eCastingSource;
-        Actor* pActor = pCaster->vtable->GetCasterAsActor(pCaster);
-        if ((unsigned int)(eCastingSource - 3) > 1)
-        {
-            SourceActionMap* pMap = (SourceActionMap*)DAT_143786494;
-            unsigned int eAction = pMap[eCastingSource].eInterruptAction;
-            if (eAction != 0x18a)
-                FUN_140c550b0(pActor, eAction);
-        }
-    }
-    else
-    {
-        pCaster->uiFlags = (uiFlags & ~0x10u) | 0x20u;
+    if (!IsFlagSet(CHECK_DEFERRED_INTERRUPT) || IsFlagSet(DEFER_INTERRUPT)) {
+        InterruptCastingAnimation();
+    } else {
+        uiFlags = (uiFlags & ~CHECK_DEFERRED_INTERRUPT) | DEFER_INTERRUPT;
     }
 
-    void (__fastcall* pfInterruptHandler)(Actor*) = pCaster->pfInterruptHandler;
-    if (pfInterruptHandler != nullptr)
-        pfInterruptHandler(pCaster->pCasterActor);
-
-    pCaster->uiFlags &= 0xfffffffcu;
+    if (pfInterruptHandler) {
+        pfInterruptHandler(pCasterActor);
+    }
+    uiFlags &= ~(DUAL_CAST | SKIP_CHECK_CAST);
 }
 }   // namespace f4m_140c52a00

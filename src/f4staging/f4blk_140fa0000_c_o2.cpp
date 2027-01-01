@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
@@ -649,15 +650,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 public:
     uint8_t pad18[0x30 - 0x18];
-};
-
-// src: PC_PDB_2019
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    uint8_t pad08[0x18 - 0x08];
 };
 
 // src: PC_PDB_2019 (MagicCaster; vtable slots from the code)

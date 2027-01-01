@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -288,13 +289,6 @@ public:
     uint8_t eLimb;          // 0x24
     char pad25[3];
     bool bAttached;         // 0x28
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    char pad08[0x10];
 };
 
 class ExtraDismemberedLimbs : public BSExtraData

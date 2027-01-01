@@ -5,24 +5,38 @@
 
 // @f4 0x140c64a20
 namespace f4m_140c64a20 {
-// The target forwards a query to the request handler, supplying the item's
-// extra record and a pair of tuning scalars.  A zero source or item ends it.
-extern "C" void FUN_140c64a80(void* owner, void* extras, void* item, int flags,
-                              float itemValue, float sourceValue,
-                              bool useItemValue, bool useSourceValue);
-
-void FUN_140c64a20(void* owner, const void* source, const void* item)
+class NiPoint3;
+class TESObjectREFR;
+class Explosion
 {
-    if (!source || !item)
-        return;
+public:
+    char pad00[0x53C];
+    float fOuterRadius;   // 0x53C
+};
 
-    const char* sourceBytes = static_cast<const char*>(source);
-    const char* itemBytes = static_cast<const char*>(item);
-    float sourceValue = *reinterpret_cast<const float*>(sourceBytes + 0x53c);
-    float itemValue = *reinterpret_cast<const float*>(itemBytes + 0x218);
+class Projectile
+{
+public:
+    const NiPoint3& GetLocation() const { return *reinterpret_cast<const NiPoint3*>(Location); }
 
-    FUN_140c64a80(owner, const_cast<char*>(itemBytes + 0xd0),
-                  const_cast<void*>(item), 0, itemValue, sourceValue,
-                  true, true);
+    char pad00[0xD0];
+    float Location[4];   // 0xD0
+    char padE0[0x138];
+    float fPower;        // 0x218
+};
+
+class MagicCaster
+{
+public:
+    void FindTargets(Explosion* apExplosion, Projectile* apProjectile);
+    void FindTargets(const NiPoint3& arLocation, Projectile* apProjectile, TESObjectREFR* apCollidee, float afPowerScale, float afAreaOverride, bool abAreaOverrideInWorldUnits, bool);
+};
+
+// src: PC_PDB_2019 0x140c64a20
+void MagicCaster::FindTargets(Explosion* apExplosion, Projectile* apProjectile)
+{
+    if (apExplosion && apProjectile) {
+        FindTargets(apProjectile->GetLocation(), apProjectile, NULL, apProjectile->fPower, apExplosion->fOuterRadius, true, true);
+    }
 }
 }   // namespace f4m_140c64a20

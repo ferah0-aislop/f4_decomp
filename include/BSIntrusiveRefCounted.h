@@ -2,8 +2,9 @@
 // Header wave, 10 Dec 2026 (requested by contributor #900310 and xwcg): written from the PC_PDB_2019 facts (credit: mathisto).
 // The compiler's own layout of this header (VS2012, /d1reportSingleClassLayout) equals the PDB: uiRefCount at 0, size 4.
 // Flag-only under Q5: a private copy stays accepted (counted as Q5 debt); including this header is preferred.
-// Members: the two the PDB links to a 1.10.163 address. DecRef is out of line (0x140003ed0: lock xadd, returns the new count);
-// the protected destructor is empty in the game (0x14000d6e0 is a single ret), so it is written inline.
+// Members: the three the PDB links to a 1.10.163 address. IncRef and DecRef are out of line (0x14000e100, and 0x140003ed0:
+// lock xadd, returns the new count); the protected destructor is empty in the game (0x14000d6e0 is a single ret), so it
+// is written inline.
 #pragma once
 #include "f4_common.h"
 #if defined(BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS)
@@ -21,6 +22,8 @@ public:
 #else
     unsigned int DecRef();   // 0x140003ed0
 #endif
+
+    unsigned int IncRef();   // 0x14000e100
 
 protected:
     ~BSIntrusiveRefCounted() {}   // 0x14000d6e0 (empty)

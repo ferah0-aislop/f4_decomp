@@ -5,54 +5,59 @@
 
 // @f4 0x140c662d0
 namespace f4m_140c662d0 {
-// The cost of the caster's current item: the stored cost, or, while that still holds 1.0 and an item is set, the
-// item's cost calculated for what the caster's slot 13 returns.
-// Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
+class Actor;
+class MagicTarget;
+class TESObjectREFR;
 
+namespace MagicSystem {
+enum CannotCastReason : int;
+}
 
-// Private stand-ins until include/ has the types; field names are our own words.
-class MagicItem;   // src: RTTI (the callee calls its slot 0x80, CommonLibF4 MagicItem GetData)
+class MagicItem
+{
+public:
+    float GetCost(Actor* apActor) const;
+};
 
-extern float DAT_142c48d60;   // 1.0, the cost before it is calculated
+extern float DAT_142c48d60;   // 1.0f
 
-// src: RTTI (MagicCaster; ActorMagicCaster's slot 1 in its MagicCaster vtable calls this, shared symbol map)
 class MagicCaster
 {
 public:
     virtual ~MagicCaster();
-    virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknownVirtual028();
-    virtual void unknownVirtual030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void* unknown068();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;   // slot 13
 
-    float FUN_140c662d0();
+    float GetCurrentSpellCost();
 
-    uint8_t unknown008[0x20];
-    MagicItem* item;            // 28
-    uint8_t unknown030[0x8];
-    float cost;                 // 38
+    char pad08[0x20];
+    MagicItem* pCurrentSpell;   // 0x28
+    char pad30[0x8];
+    float fCurrentSpellCost;    // 0x38
 };
 
-// The item's cost for the object the caster's slot 13 returns.
-float FUN_140078da0(MagicItem* item, void* caster);
-
-float MagicCaster::FUN_140c662d0()
+// The stored cost, or the spell's cost for this caster while the stored one is still 1.
+// Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
+// src: PC_PDB_2019 0x140c662d0
+float MagicCaster::GetCurrentSpellCost()
 {
-    if (cost == DAT_142c48d60) {
-        MagicItem* current = item;
-        if (current) {
-            return FUN_140078da0(current, unknown068());
+    if (fCurrentSpellCost == DAT_142c48d60) {
+        MagicItem* pspell = pCurrentSpell;
+        if (pspell) {
+            return pspell->GetCost(GetCasterAsActor());
         }
     }
-    return cost;
+    return fCurrentSpellCost;
 }
 }   // namespace f4m_140c662d0

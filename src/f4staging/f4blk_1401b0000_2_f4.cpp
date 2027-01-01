@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401b0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include "NiObject.h"
 #include <intrin.h>
 #include "NiNode.h"
@@ -32,14 +33,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 
-
-class NiExtraData : public NiObject
-{
-public:
-    virtual ~NiExtraData();
-
-    const char* m_kName;
-};
 
 namespace BSConnectPoint
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
@@ -65,15 +66,6 @@ bool ExtraAttachedArrows3D::DataItem_1400c24e0::GetTreeIndex(NiAVObject* ap3DRoo
 
 // @f4 0x1400c2550
 namespace f4m_1400c2550 {
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
-
 
 class ExtraAttachedArrows3D : public BSExtraData {
 public:

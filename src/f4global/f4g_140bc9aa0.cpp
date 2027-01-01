@@ -1,5 +1,6 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSTArray.h"
+#include "BSExtraData.h"
 #include "TESObjectREFR.h"
 #include "BSReadWriteLock.h"
 #include <new>
@@ -97,11 +98,6 @@ public:
     void SetDisplayImage(const BSFixedString &arstrFilePath);
     void SetElementVisibility(Element aeElement, bool abVisible);
     void PopulateList();
-};
-
-class BSExtraData {
-public:
-    unsigned char extraData[0x18];
 };
 
 

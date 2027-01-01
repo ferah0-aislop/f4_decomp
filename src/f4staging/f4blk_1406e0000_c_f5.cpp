@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -21,8 +22,6 @@ class BGSPackageDataList;
 class BGSPackageFlagOverrides;
 class BGSProcedureSitSleepExecState;
 class BGSProcedureUseIdleMarkerExecState;
-class BSNavmeshInfo;
-class BSPathingCell;
 class ActorPackage;
 class IAIWorldLocation;
 class IVisitProcedures;
@@ -186,18 +185,6 @@ public:
 
 private:
     BSTSmartPointer(const BSTSmartPointer& arRhs);
-};
-
-// A place on the navmesh.  src: PC_PDB_2019 BSPathingLocation
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
-    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
 };
 
 // Where a path starts.  src: PC_PDB_2019 BSPathingStart

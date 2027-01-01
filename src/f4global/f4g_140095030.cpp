@@ -2,11 +2,11 @@
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, virtual slots)
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "ExtraDataList.h"
-#include "BSExtraData.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -63,7 +63,6 @@ class CellHfCollision : public NiRefObject
 private:
     uint8_t unknown010[0x18];
 };
-
 
 // src: PDB 1.10.155 (members, the constructor from a height field; the size, 0x28)
 class ExtraHavok : public BSExtraData

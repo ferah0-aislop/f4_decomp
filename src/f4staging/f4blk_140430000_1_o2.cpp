@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define TESFORM_HELPERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -10,7 +11,6 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "ExtraDataList.h"
-#include "BSExtraData.h"
 
 // @f4 0x140431070
 namespace f4m_140431070 {
@@ -566,7 +566,6 @@ private:
 
 class NiNode : public NiAVObject {};
 class BSFadeNode : public NiNode {};
-
 
 class BSAnimationGraphManager;
 struct BSTSmartPointerIntrusiveRefCount;

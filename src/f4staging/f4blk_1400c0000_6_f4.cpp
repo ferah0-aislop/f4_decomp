@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400c0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -10,7 +11,6 @@
 #include "BSPointerHandle.h"
 #include "NiAVObject.h"
 #include "BaseExtraList.h"
-#include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "BSAutoReadLock.h"
 
@@ -165,16 +165,6 @@ protected:
 // src: PDB 1.10.155 (base)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-private:
-    uint8_t unknown008[0x10];
 };
 
 // src: PDB 1.10.155 (base, member, SaveGame; the size, 0x20)
@@ -389,16 +379,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-private:
-    uint8_t unknown008[0x10];
-};
-
 // src: PDB 1.10.155 (base, members, SaveGame; the size, 0x28)
 class ExtraRadioRepeater : public BSExtraData
 {
@@ -464,7 +444,6 @@ enum EXTRA_DATA_TYPE {
 extern const BSFixedString DAT_1458d0708;  // the node name breakable objects need
 
 void* AllocateDefaultAlignedBytes(size_t stSize);
-
 
 
 

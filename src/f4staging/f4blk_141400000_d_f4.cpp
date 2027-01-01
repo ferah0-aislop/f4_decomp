@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -435,7 +436,6 @@ struct BSAutoReadLockPolicy {
     static void Unlock(T& a_lock) { a_lock.UnlockRead(); }
 };
 
-class BSExtraData {};
 
 class BaseExtraList {
 public:

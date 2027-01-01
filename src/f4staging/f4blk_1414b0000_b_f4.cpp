@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1414b0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hknpSolverInfo.h"
 #include <Windows.h>
 #include <intrin.h>
 #include <new>
@@ -506,41 +507,6 @@ class hkIntSpaceUtil
     hkVector4 bitScale;      // 0x20
     hkVector4 bitScaleInv;   // 0x30
     hkAabb aabb;             // 0x40
-};
-class hknpSolverInfo
-{
-  public:
-    // members
-    float tau;                                  // 0x000
-    float frictionTau;                          // 0x004
-    hkSimdFloat32 damping;                      // 0x010
-    hkSimdFloat32 deltaTime;                    // 0x020
-    hkSimdFloat32 invDeltaTime;                 // 0x030
-    hkSimdFloat32 subStepDeltaTime;             // 0x040
-    hkSimdFloat32 subStepInvDeltaTime;          // 0x050
-    hkSimdFloat32 distanceToLinearTim;          // 0x060
-    hkSimdFloat32 linearTimToDistance;          // 0x070
-    hkSimdFloat32 collisionTolerance;           // 0x080
-    hkSimdFloat32 unitScale;                    // 0x090
-    hkSimdFloat32 collisionAccuracy;            // 0x0A0
-    float maxApproachSpeedForHighQualitySolver; // 0x0B0
-    int numSteps;                               // 0x0B4
-    float invNumSteps;                          // 0x0B8
-    int numMicroSteps;                          // 0x0BC
-    float invNumMicroSteps;                     // 0x0C0
-    float nominalGravityLength;                 // 0x0C4
-    float expectedDeltaTime;                    // 0x0C8
-    unsigned int stepSolveCount;                // 0x0CC
-    hkVector4 globalAccelerationPerSubStep;     // 0x0D0
-    hkVector4 globalAccelerationPerStep;        // 0x0E0
-    hkVector4 integrateVelocityFactor;          // 0x0F0
-    hkVector4 invIntegrateVelocityFactor;       // 0x100
-    hkSimdFloat32 rhsFactor;                    // 0x110
-    hkSimdFloat32 frictionRhsFactor;            // 0x120
-    float dampDivTau;                           // 0x130
-    float tauDivDamp;                           // 0x134
-    float dampDivFrictionTau;                   // 0x138
-    float frictionTauDivDamp;                   // 0x13C
 };
 class hknpBodyManager
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141770000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hknpSolverInfo.h"
 #include "hkPlanarPrelude.h"
 #include <type_traits>
 
@@ -50,7 +51,6 @@ struct hknpSimulationThreadContext
     hknpContactSolverType::Enum m_contactSolverType;
     char padRest[992 - 68];
 };
-struct hknpSolverInfo { char pad[320]; };
 struct hknpCdBodyBase { char pad[48]; };
 struct hknpManifold { char pad[256]; };
 
@@ -739,7 +739,6 @@ class hknpMotion;
 struct hknpMaterial;
 struct hknpMotionProperties;
 struct hknpIdxRange;
-struct hknpSolverInfo;
 struct hknpStreamContactJacobian;
 template <class T> class hknpGrid;
 

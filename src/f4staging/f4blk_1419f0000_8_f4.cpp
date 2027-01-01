@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1419f0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbContext.h"
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1419f8440
@@ -8,26 +9,16 @@ namespace f4m_1419f8440 {
 // src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x1419f8440; hkbLuaBase::LuaFileInfo layout from tools\pdb_types.py); no SDK source; string literals read from the game image
 
 class hkaRaycastInterface;
-class hkbAttachmentManager;
-class hkbBehaviorGraph;
-class hkbCharacter;
-class hkbContext;
 class hkbEvent;
 class hkbEventBase;
 class hkbEventPayload;
-class hkbEventQueue;
 class hkbGeneratorOutput;
-class hkbGeneratorOutputListener;
 namespace hkbInternal {
     struct lua_State;
 }
 class hkbLuaBase;
 class hkbNode;
-class hkbNodeInternalStateInfo;
-class hkbPhysicsInterface;
-class hkbSharedEventQueue;
 class hkbSpatialQueryInterface;
-struct hkbSyncVariableSetup;
 class hkbLuaBase
 {
 public:
@@ -60,22 +51,6 @@ private:
     static hkBool hkBool_check(hkbInternal::lua_State * L, int i);   // callee 0x1419fbdf0
 public:
     static int getFileInfoFromFunction(void * vL, char const * functionName, hkbLuaBase::LuaFileInfo & result);   // callee 0x141a02b90
-};
-class hkbContext
-{
-public:
-    hkbCharacter* m_character;   // 0x0
-    hkbBehaviorGraph* m_rootBehavior;   // 0x8
-    hkbBehaviorGraph* m_behavior;   // 0x10
-    const hkPointerMap<hkbNode const *,int,hkContainerHeapAllocator>* m_nodeToIndexMap;   // 0x18
-    hkbEventQueue* m_eventQueue;   // 0x20
-    hkbSharedEventQueue* m_sharedEventQueue;   // 0x28
-    hkbGeneratorOutputListener* m_generatorOutputListener;   // 0x30
-    hkbSyncVariableSetup* m_syncVariableSetup;   // 0x38
-    hkBool m_eventTriggeredTransition;   // 0x40
-    hkPointerMap<short,hkbNodeInternalStateInfo const *,hkContainerHeapAllocator>* m_nodeIdToInternalState;   // 0x48
-    hkRefPtr<hkbPhysicsInterface> m_physicsInterface;   // 0x50
-    hkbAttachmentManager* m_attachmentManager;   // 0x58
 };
 class hkbGeneratorOutput
 {

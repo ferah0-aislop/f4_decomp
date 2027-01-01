@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
@@ -481,11 +482,6 @@ public:
     }
 
     BSReadWriteLock* m_lock;
-};
-
-class BSExtraData {
-public:
-    char pad00[0x18];
 };
 
 class ExtraAnimGraphPreload : public BSExtraData {

@@ -15,7 +15,6 @@ namespace BSContainer
 
 class NiNode;
 
-// src: PC_PDB_2019 (NiAVObject; slot 4 gives the object as a node)
 
 
 struct CloneNodesVisitor;

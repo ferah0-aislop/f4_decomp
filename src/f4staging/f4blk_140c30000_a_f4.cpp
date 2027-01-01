@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "ActorValue.h"
 #include <new>
 #include "Actor.h"
 #include "BSFixedString.h"
@@ -34,13 +35,6 @@ extern char FUN_140d1dac0(const Calendar *self);               // Calendar day o
 extern unsigned int FUN_140d1d9f0(const Calendar *self);       // Calendar::GetYear
 extern float FUN_140d1dae0(const Calendar *self);              // Calendar::GetHour
 
-class ActorValue {
-public:
-    char beforeActionPoints[8];
-    ActorValueInfo *pACTION_POINTS;   // 0x8
-    char beforeHealth[0xd8 - 0x10];
-    ActorValueInfo *pHEALTH;          // 0xd8
-};
 extern ActorValue &FUN_14006b1f0();   // BSTSingletonImplicit<ActorValue>::QInstance
 
 

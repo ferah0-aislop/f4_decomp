@@ -3,6 +3,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BGSLoadGameBuffer.h"
+#include "BSExtraData.h"
 
 class TESObjectREFR;
 class NiAVObject;
@@ -26,10 +27,6 @@ struct ReadGuard {
     if (lock)
       lock->UnlockRead();
   }
-};
-class BSExtraData {
-public:
-  char header[0x18];
 };
 class ExtraReferenceHandles : public BSExtraData {
 public:

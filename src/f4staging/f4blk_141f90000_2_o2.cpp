@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141f90000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hknpSolverInfo.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
@@ -644,10 +645,6 @@ int hknpLodShape::FUN_141f92bd0() const
 namespace f4m_141f92be0 {
 // src: PC_PDB_2019 0x141f92be0
 extern const __m128 DAT_143828570;
-
-struct hknpSolverInfo {
-    char pad[320];
-};
 
 struct hknpBody {
     char pad[0x76];

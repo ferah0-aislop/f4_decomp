@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141f40000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbContext.h"
 #include <intrin.h>
 
 // @f4 0x141f42c70
@@ -11,8 +12,6 @@ extern "C" {
 extern const float DAT_142c48d60;
 extern const float DAT_142e9f1b8;
 }
-
-class hkbContext {};
 
 class __declspec(align(16)) hkSimdFloat32 {
 public:

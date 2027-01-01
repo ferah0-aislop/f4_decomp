@@ -5,69 +5,74 @@
 
 // @f4 0x140c686b0
 namespace f4m_140c686b0 {
-// MagicCaster::FindTargetsInAreaFunctor  // src: PDB 1.10.155
-struct MagicCaster;
-struct MagicTarget;
-struct EffectItem;
-struct MagicItem;
-struct TESBoundObject;
-struct Projectile;
-struct NiPoint3;
-struct Actor;
-
-struct MagicCaster
+class Actor;
+class MagicItem;
+class MagicTarget;
+class NiPoint3;
+class Projectile;
+class TESBoundObject;
+class TESObjectREFR;
+class EffectItem
 {
-    virtual void pad_0() {}  virtual void pad_1() {}  virtual void pad_2() {}  virtual void pad_3() {}
-    virtual void pad_4() {}  virtual void pad_5() {}  virtual void pad_6() {}  virtual void pad_7() {}
-    virtual void pad_8() {}  virtual void pad_9() {}  virtual void pad_10() {} virtual void pad_11() {}
-    virtual void pad_12() {}
-    virtual Actor* GetCasterAsActor() { return nullptr; }
+public:
+    int GetArea() const;
 };
 
-extern int FUN_14006d230(EffectItem* pEffectItem);
-extern float DAT_14372d328;
+namespace MagicSystem {
+enum CannotCastReason : int;
+}
 
-struct FUN_140c686b0  // src: PDB 1.10.155
+extern float DAT_14372d328;   // the setting fMagicUnitsPerFoot
+
+class MagicCaster
 {
-    MagicCaster* rCaster;
-    MagicTarget* pTarget;
-    EffectItem* pEffectItem;
-    EffectItem* pDominantEffect;
-    MagicItem* pSpell;
-    TESBoundObject* pSource;
-    Actor* pActorCaster;
-    float fEffectivenessMult;
-    const NiPoint3* rLocation;
-    float fAreaSq;
-    Projectile* pProjectile;
-    unsigned int uiTargetCount;
-    bool bLoadCast;
-    bool bAdjustOnlyHostileEffectiveness;
-    bool bTargetLocationEffectAppliedToCaster;
-    bool bSkipAreaCheck;
-    bool bProjectileCollision;
+public:
+    struct FindTargetsInAreaFunctor
+    {
+        FindTargetsInAreaFunctor(MagicCaster& arCaster, MagicTarget* apTarget, bool abLoadCast, EffectItem* apEffectItem, EffectItem* apDominantEffect, MagicItem* apSpell,
+                                 TESBoundObject* apSource, float afEffectivenessMult, bool abAdjustOnlyHostileEffectiveness, bool abTargetLocationEffectAppliedToCaster,
+                                 const NiPoint3& arExplosionLocation, bool abSkipAreaCheck, Projectile* apProjectile);
 
-    FUN_140c686b0(MagicCaster* arCaster, MagicTarget* apTarget, bool abLoadCast,
-                  EffectItem* apEffectItem, EffectItem* apDominantEffect, MagicItem* apSpell,
-                  TESBoundObject* apSource, float afEffectivenessMult,
-                  bool abAdjustOnlyHostileEffectiveness, bool abTargetLocationEffectAppliedToCaster,
-                  const NiPoint3* arExplosionLocation, bool abSkipAreaCheck, Projectile* apProjectile);
+        MagicCaster& rCaster;                        // 0x0
+        MagicTarget* pTarget;                        // 0x8
+        EffectItem* pEffectItem;                     // 0x10
+        EffectItem* pDominantEffect;                 // 0x18
+        MagicItem* pSpell;                           // 0x20
+        TESBoundObject* pSource;                     // 0x28
+        Actor* pActorCaster;                         // 0x30
+        float fEffectivenessMult;                    // 0x38
+        const NiPoint3& rLocation;                   // 0x40
+        float fAreaSq;                               // 0x48
+        Projectile* pProjectile;                     // 0x50
+        unsigned int uiTargetCount;                  // 0x58
+        bool bLoadCast;                              // 0x5C
+        bool bAdjustOnlyHostileEffectiveness;        // 0x5D
+        bool bTargetLocationEffectAppliedToCaster;   // 0x5E
+        bool bSkipAreaCheck;                         // 0x5F
+        bool bProjectileCollision;                   // 0x60
+    };
+
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;   // slot 13
 };
 
-FUN_140c686b0::FUN_140c686b0(
-    MagicCaster* arCaster,
-    MagicTarget* apTarget,
-    bool abLoadCast,
-    EffectItem* apEffectItem,
-    EffectItem* apDominantEffect,
-    MagicItem* apSpell,
-    TESBoundObject* apSource,
-    float afEffectivenessMult,
-    bool abAdjustOnlyHostileEffectiveness,
-    bool abTargetLocationEffectAppliedToCaster,
-    const NiPoint3* arExplosionLocation,
-    bool abSkipAreaCheck,
-    Projectile* apProjectile)
+// src: PC_PDB_2019 0x140c686b0
+MagicCaster::FindTargetsInAreaFunctor::FindTargetsInAreaFunctor(MagicCaster& arCaster, MagicTarget* apTarget, bool abLoadCast, EffectItem* apEffectItem, EffectItem* apDominantEffect,
+                                                                MagicItem* apSpell, TESBoundObject* apSource, float afEffectivenessMult, bool abAdjustOnlyHostileEffectiveness,
+                                                                bool abTargetLocationEffectAppliedToCaster, const NiPoint3& arExplosionLocation, bool abSkipAreaCheck,
+                                                                Projectile* apProjectile)
     : rCaster(arCaster),
       pTarget(apTarget),
       pEffectItem(apEffectItem),
@@ -84,109 +89,177 @@ FUN_140c686b0::FUN_140c686b0(
       bSkipAreaCheck(abSkipAreaCheck),
       bProjectileCollision(false)
 {
-    float f = DAT_14372d328;
-    int Area = FUN_14006d230(apEffectItem);
-    float scaled = (float)Area * f;
-    fAreaSq = scaled * scaled;
-    pActorCaster = rCaster->GetCasterAsActor();
+    const float unitsPerFoot = DAT_14372d328;
+    const float area = apEffectItem->GetArea() * unitsPerFoot;
+    fAreaSq = area * area;
+    pActorCaster = rCaster.GetCasterAsActor();
 }
 }   // namespace f4m_140c686b0
 
 // @f4 0x140c68a80
 namespace f4m_140c68a80 {
-// addr: 0x140c68a80
-// src: reasoned name from PC_PDB_2019 0x140c68a80
+class ActiveEffect;
+class Actor;
+class EffectItem;
+class MagicItem;
+class MagicTarget;
+class NiPoint3;
+class Projectile;
+class TESObjectREFR;
 
-struct MagicCaster_140c68a80;
+namespace MagicSystem {
+enum CannotCastReason : int;
+}
 
-struct MagicCasterVtbl_140c68a80 {
-    void* slots[13];
-    void* (*GetCasterActor)(MagicCaster_140c68a80* self);
-};
-
-struct MagicCaster_140c68a80 {
-    MagicCasterVtbl_140c68a80* vtable;
-};
-
-struct PostCreationCallback_140c68a80 {
-    void* vtable;
-    MagicCaster_140c68a80* rCaster;
-    void* pEffectItem;
-    void* pDominantEffect;
-    void* pActorCaster;
-    void* pProjectile;
-    float fEffectivenessMult;
-    const void* rLocation;
-    bool bLoadCast;
-    bool bAdjustOnlyHostileEffectiveness;
-    bool bTargetLocationEffectAppliedToCaster;
-    bool bFlag43;
-    bool bFlag44;
-};
-
-extern void* DAT_142d300e8[];
-
-PostCreationCallback_140c68a80* FUN_140c68a80(PostCreationCallback_140c68a80* self,
-    MagicCaster_140c68a80* arCaster, bool abLoadCast, void* apEffectItem,
-    void* apDominantEffect, float afEffectivenessMult,
-    bool abAdjustOnlyHostileEffectiveness, bool abTargetLocationEffectAppliedToCaster,
-    const void* arExplosionLocation, void* apProjectile)
+class MagicCaster
 {
-    self->vtable = DAT_142d300e8;
-    self->rCaster = arCaster;
-    self->pEffectItem = apEffectItem;
-    self->pDominantEffect = apDominantEffect;
-    self->pProjectile = apProjectile;
-    self->fEffectivenessMult = afEffectivenessMult;
-    self->rLocation = arExplosionLocation;
-    self->bLoadCast = abLoadCast;
-    self->bAdjustOnlyHostileEffectiveness = abAdjustOnlyHostileEffectiveness;
-    self->bTargetLocationEffectAppliedToCaster = abTargetLocationEffectAppliedToCaster;
-    self->bFlag43 = false;
-    self->bFlag44 = false;
-    self->pActorCaster = arCaster->vtable->GetCasterActor(arCaster);
-    return self;
+public:
+    struct PostCreationCallback
+    {
+        PostCreationCallback(MagicCaster& arCaster, bool abLoadCast, EffectItem* apEffectItem, EffectItem* apDominantEffect, float afEffectivenessMult,
+                             bool abAdjustOnlyHostileEffectiveness, bool abTargetLocationEffectAppliedToCaster, const NiPoint3& arExplosionLocation, Projectile* apProjectile);
+        virtual ~PostCreationCallback();
+        virtual void ModifyActiveEffect(ActiveEffect* apActiveEffect);
+
+        MagicCaster& rCaster;                        // 0x8
+        EffectItem* pEffectItem;                     // 0x10
+        EffectItem* pDominantEffect;                 // 0x18
+        Actor* pActorCaster;                         // 0x20
+        Projectile* pProjectile;                     // 0x28
+        float fEffectivenessMult;                    // 0x30
+        const NiPoint3& rLocation;                   // 0x38
+        bool bLoadCast;                              // 0x40
+        bool bAdjustOnlyHostileEffectiveness;        // 0x41
+        bool bTargetLocationEffectAppliedToCaster;   // 0x42
+        bool bProjectileCollision;                   // 0x43
+        bool bDualCasting;                           // 0x44
+    };
+
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;   // slot 13
+};
+
+// src: PC_PDB_2019 0x140c68a80
+MagicCaster::PostCreationCallback::PostCreationCallback(MagicCaster& arCaster, bool abLoadCast, EffectItem* apEffectItem, EffectItem* apDominantEffect, float afEffectivenessMult,
+                                                        bool abAdjustOnlyHostileEffectiveness, bool abTargetLocationEffectAppliedToCaster, const NiPoint3& arExplosionLocation,
+                                                        Projectile* apProjectile)
+    : rCaster(arCaster),
+      pEffectItem(apEffectItem),
+      pDominantEffect(apDominantEffect),
+      pProjectile(apProjectile),
+      fEffectivenessMult(afEffectivenessMult),
+      rLocation(arExplosionLocation),
+      bLoadCast(abLoadCast),
+      bAdjustOnlyHostileEffectiveness(abAdjustOnlyHostileEffectiveness),
+      bTargetLocationEffectAppliedToCaster(abTargetLocationEffectAppliedToCaster),
+      bProjectileCollision(false),
+      bDualCasting(false)
+{
+    pActorCaster = rCaster.GetCasterAsActor();
 }
 }   // namespace f4m_140c68a80
 
 // @f4 0x140c68c20
 namespace f4m_140c68c20 {
-uint8_t FUN_140c68ca0();
-void FUN_140402270(char*, void*);
+namespace BSContainer {
+enum ForEachResult { Stop, Continue, SkipChildren };
+}
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t FUN_140c68c20(char* arg0, char* arg1)
+class MagicItem;
+class TESBoundObject;
+class TESObjectREFR;
+
+namespace MagicUtilities {
+struct QuickReleaseParameters
 {
-    struct Local20 {
-        char* f0;
-        char* f8;
-        uint64_t f10;
-        char* f18;
-        uint32_t f20;
-        uint8_t f24;
-    };
-    Local20 out1;
-    uint8_t result1 = FUN_140c68ca0();
-    if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
-        char* value3 = *reinterpret_cast<char**>(value2);
-        char* result4 = (*reinterpret_cast<char* (***)(char*, uint32_t)>(value2))[14](value2, 0);
-        if (result4 != 0) {
-            char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
-            out1.f0 = arg1;
-            out1.f8 = value5;
-            out1.f10 = 0;
-            out1.f20 = 0;
-            char* value6 = *reinterpret_cast<char**>((arg0 + 0x10));
-            out1.f18 = value6;
-            uint8_t value7 = *reinterpret_cast<uint8_t*>((arg0 + 0x1A));
-            uint8_t value8 = value7 & 1;
-            out1.f24 = value8;
-            FUN_140402270(result4, &out1);
+    MagicItem* pSpell;                                                    // 0x0
+    TESObjectREFR* pTarget;                                               // 0x8
+    TESBoundObject* pSource;                                              // 0x10
+    void (*pSuccessCallback)(MagicItem&, TESObjectREFR*, unsigned int);   // 0x18
+    unsigned int SuccessCallbackPayload;                                  // 0x20
+    bool LoadCast;                                                        // 0x24
+};
+}
+
+class TESObjectREFR
+{
+public:
+    void QuickRelease(const MagicUtilities::QuickReleaseParameters& arParams);
+};
+
+class Actor;
+class MagicTarget;
+
+namespace MagicSystem {
+enum CannotCastReason : int;
+}
+
+class MagicCaster
+{
+public:
+    virtual ~MagicCaster();
+    virtual void Update(float afDelta);
+    virtual void CastSpellImmediate(MagicItem*, bool, TESObjectREFR*, float, bool, float, Actor*);
+    virtual MagicTarget* FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual bool StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl(bool);
+    virtual void SpellCast(bool, unsigned int, MagicItem*);
+    virtual bool CheckCast(MagicItem*, bool, float*, MagicSystem::CannotCastReason*, bool);
+    virtual TESObjectREFR* GetCasterStatsObject() const;
+    virtual Actor* GetCasterAsActor() const;
+    virtual TESObjectREFR* GetCasterObjectReference(Actor**) const;   // slot 14
+};
+
+class CastPermanentMagicFunctor
+{
+public:
+    BSContainer::ForEachResult operator()(MagicItem* apItemToCast);
+    bool ShouldCast(MagicItem* apItemToCast) const;
+
+    MagicCaster& rCaster;                                                 // 0x0
+    TESObjectREFR* pDesiredTarget;                                        // 0x8
+    void (*pSuccessCallback)(MagicItem&, TESObjectREFR*, unsigned int);   // 0x10
+    unsigned char ucSingleInclusion;                                      // 0x18
+    unsigned char ucSingleExclusion;                                      // 0x19
+    bool bLoadCast : 1;                                                   // 0x1A
+    bool bPerformed : 1;
+    bool bSuccess : 1;
+};
+
+// src: PC_PDB_2019 0x140c68c20
+BSContainer::ForEachResult CastPermanentMagicFunctor::operator()(MagicItem* apItemToCast)
+{
+    MagicUtilities::QuickReleaseParameters params;
+    if (ShouldCast(apItemToCast)) {
+        TESObjectREFR* pcasterRef = rCaster.GetCasterObjectReference(NULL);
+        if (pcasterRef) {
+            params.pSpell = apItemToCast;
+            params.pTarget = pDesiredTarget;
+            params.pSource = NULL;
+            params.SuccessCallbackPayload = 0;
+            params.pSuccessCallback = pSuccessCallback;
+            params.LoadCast = bLoadCast;
+            pcasterRef->QuickRelease(params);
         }
-        *reinterpret_cast<uint8_t*>((arg0 + 0x1A)) |= 0x2;
+        bPerformed = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 }   // namespace f4m_140c68c20
 

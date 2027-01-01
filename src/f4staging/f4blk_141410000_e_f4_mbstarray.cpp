@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -13,7 +14,6 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
 #include "BaseExtraList.h"
-#include "BSExtraData.h"
 
 // @f4 0x14141e210
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -317,7 +317,6 @@ struct BSAutoLockReadLockPolicy
     static void Lock(T& aLock) { aLock.LockForRead(); }
     static void Unlock(T& aLock) { aLock.UnlockRead(); }
 };
-
 
 
 // src: PDB 1.10.155 (member)

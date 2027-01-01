@@ -147,7 +147,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (class NiAVObject: the parent and the world transform at their offsets, the size, 0x120)
 
 
 // src: PDB 1.10.155 (TESObjectREFR bases, virtual slots, and members; size 0x110)

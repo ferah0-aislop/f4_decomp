@@ -333,46 +333,68 @@ void FUN_140c56410()
 
 // @f4 0x140c56420
 namespace f4m_140c56420 {
-struct Object {
-    uint8_t pad0[0xb8];
-    void* field;
+class NiLight;
+
+class BSLight
+{
+public:
+    NiLight* GetLight() const;
+
+    char pad00[0xB8];
+    NiLight* spLight;   // 0xB8
 };
 
-void* FUN_140c56420(Object* obj)
+// src: PC_PDB_2019 0x140c56420
+NiLight* BSLight::GetLight() const
 {
-    return obj->field;
+    return spLight;
 }
 }   // namespace f4m_140c56420
 
 // @f4 0x140c56430
 namespace f4m_140c56430 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FUN_140c56430(char* arg0, uint32_t arg1)
+class ActorMagicCaster
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0xF8));
-    bool value2 = (value1 & arg1) != 0;
-    return value2;
+public:
+    bool IsFlagSet(unsigned int auiFlag) const;
+
+    char pad00[0xF8];
+    unsigned int uiFlags;   // 0xF8
+};
+
+// src: PC_PDB_2019 0x140c56430
+bool ActorMagicCaster::IsFlagSet(unsigned int auiFlag) const
+{
+    return (uiFlags & auiFlag) != 0;
 }
 }   // namespace f4m_140c56430
 
 // @f4 0x140c56440
 namespace f4m_140c56440 {
-struct Node
+class NiRTTI
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
-    Node* next;
+public:
+    const char* m_pcName;         // 0x0
+    const NiRTTI* m_pkBaseRTTI;   // 0x8
 };
 
-bool FUN_140c56440(Node* object, Node* target)
+class BSTempEffect
 {
-    Node* current = object->unknown010();
-    while (current != NULL)
-    {
-        if (current == target)
+public:
+    virtual ~BSTempEffect();
+    virtual void DeleteThis();
+    virtual const NiRTTI* GetRTTI() const;
+
+    bool IsKindOf(const NiRTTI* pkRTTI) const;
+};
+
+// src: PC_PDB_2019 0x140c56440
+bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI) const
+{
+    for (const NiRTTI* pkTmp = GetRTTI(); pkTmp; pkTmp = pkTmp->m_pkBaseRTTI) {
+        if (pkTmp == pkRTTI) {
             return true;
-        current = current->next;
+        }
     }
     return false;
 }
@@ -380,27 +402,31 @@ bool FUN_140c56440(Node* object, Node* target)
 
 // @f4 0x140c56480
 namespace f4m_140c56480 {
-struct Node
+class NiRTTI
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
-    Node* next;
+public:
+    const char* m_pcName;         // 0x0
+    const NiRTTI* m_pkBaseRTTI;   // 0x8
 };
 
-bool FUN_140c56480(Node* object, Node* target)
+class BSTempEffect
 {
-    if (target != nullptr)
-    {
-        Node* current = target->unknown010();
-        if (current != nullptr)
-        {
-            do
-            {
-                if (current == object)
-                    return true;
-                current = current->next;
-            } while (current != nullptr);
+public:
+    virtual ~BSTempEffect();
+    virtual void DeleteThis();
+    virtual const NiRTTI* GetRTTI() const;
+
+    static bool IsKindOf(const NiRTTI* pkRTTI, const BSTempEffect* pkObject);
+};
+
+// src: PC_PDB_2019 0x140c56480
+bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI, const BSTempEffect* pkObject)
+{
+    if (pkObject) {
+        for (const NiRTTI* pkCurrent = pkObject->GetRTTI(); pkCurrent; pkCurrent = pkCurrent->m_pkBaseRTTI) {
+            if (pkCurrent == pkRTTI) {
+                return true;
+            }
         }
     }
     return false;
@@ -597,32 +623,66 @@ namespace
 
 // @f4 0x140c56920
 namespace f4m_140c56920 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FUN_140c56920(char* arg0, char* arg1)
+class NiNode
 {
-    if (arg1 != 0) {
-        long value1 = _InterlockedIncrement(reinterpret_cast<long*>((arg1 + 0x8)));
-    }
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    if (value2 != arg1) {
-        if (arg1 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((arg1 + 0x8)));
+public:
+    virtual ~NiNode();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount()
+    {
+        const long lcount = _InterlockedDecrement(&m_uiRefCount);
+        if (lcount == 0) {
+            DeleteThis();
         }
-        *reinterpret_cast<char**>((arg0 + 0x8)) = arg1;
-        if (value2 != 0) {
-            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
-            if (value4 == 0) {
-                char* value5 = *reinterpret_cast<char**>(value2);
-                (*reinterpret_cast<void (***)(char*)>(value2))[1](value2);
+    }
+
+    long m_uiRefCount;   // 0x8
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer& operator=(T* apObject)
+    {
+        T* ptmp = m_pObject;
+        if (ptmp != apObject) {
+            if (apObject) {
+                apObject->IncRefCount();
+            }
+            m_pObject = apObject;
+            if (ptmp) {
+                ptmp->DecRefCount();
             }
         }
+        return *this;
     }
-    if (arg1 != 0) {
-        long value10 = _InterlockedDecrement(reinterpret_cast<long*>((arg1 + 0x8)));
-        if (value10 == 0) {
-            char* value11 = *reinterpret_cast<char**>(arg1);
-            (*reinterpret_cast<void (***)(char*)>(arg1))[1](arg1);
-        }
+
+    T* m_pObject;   // 0x0
+};
+
+namespace BSAttachTechniques {
+struct AttachTechniqueInput
+{
+    void SetRoot(NiNode* apRoot);
+
+    char pad00[0x8];
+    NiPointer<NiNode> spRoot;   // 0x8
+};
+}
+
+// The first count and the last are those of a temporary pointer to the new root.
+// src: PC_PDB_2019 0x140c56920
+void BSAttachTechniques::AttachTechniqueInput::SetRoot(NiNode* apRoot)
+{
+    if (apRoot) {
+        apRoot->IncRefCount();
+    }
+    spRoot = apRoot;
+    if (apRoot) {
+        apRoot->DecRefCount();
     }
 }
 }   // namespace f4m_140c56920
@@ -697,13 +757,22 @@ bool MagicSystem_CastingSourceArraySmall4::SetSize(uint32_t newSize)
 
 // @f4 0x140c56a30
 namespace f4m_140c56a30 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FUN_140c56a30(char* arg0)
+namespace MagicSystem {
+enum Delivery { SELF, TOUCH, AIMED, TARGET_ACTOR, TARGET_LOCATION, DELIVERY_COUNT };
+}
+
+class MagicItem
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*)>(arg0))[107](arg0);
-    bool value3 = result2 == 2;
-    return value3;
+public:
+    // Slot 107.
+    MagicSystem::Delivery GetDelivery() const { return (*reinterpret_cast<MagicSystem::Delivery (***)(const MagicItem*)>(const_cast<MagicItem*>(this)))[107](this); }
+    bool UsesProjectile() const;
+};
+
+// src: PC_PDB_2019 0x140c56a30
+bool MagicItem::UsesProjectile() const
+{
+    return GetDelivery() == MagicSystem::AIMED;
 }
 }   // namespace f4m_140c56a30
 

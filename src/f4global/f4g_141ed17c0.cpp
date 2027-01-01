@@ -1,4 +1,5 @@
 #include "hkPlanarPrelude.h"
+#include "hkbContext.h"
 #include "havok_base.h"
 extern hkContainerTempAllocator::Allocator DAT_14382a4c8;
 template <>
@@ -6,12 +7,6 @@ inline void hkArray<char, hkContainerTempAllocator>::clearAndDeallocate() {
   _clearAndDeallocate(DAT_14382a4c8);
 }
 class hkbBehaviorGraph;
-class hkbContext {
-public:
-  void *m_character;
-  hkbBehaviorGraph *m_rootBehavior;
-  hkbBehaviorGraph *m_behavior;
-};
 template <class T, class A> class hkStringMap {
 public:
   hkResult FUN_1417c8ca0(hkUlong key, hkUlong *out) const;

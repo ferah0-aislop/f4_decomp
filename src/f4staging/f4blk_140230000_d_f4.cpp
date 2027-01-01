@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140230000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -11,7 +12,6 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "ActorValueOwner.h"
-#include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
@@ -136,8 +136,6 @@ public:
 
 
 // src: reasoned name (holds a read lock on a BSReadWriteLock for its scope)
-
-
 
 
 // src: reasoned name (one power link of a reference: the form id of the linked reference, then the link index)

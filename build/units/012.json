@@ -95002,7 +95002,7 @@
 "symbols":{
 "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@PEAVNiAVObject@f4m_141cdd7d0@@UBSTScatterTableDefaultKVStorage@3@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@3@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedString@@PEAVNiAVObject@f4m_141cdd7d0@@UBSTScatterTableDefaultKVStorage@3@@f4m_141cdd7d0@@@3@$07@f4m_141cdd7d0@@@f4m_141cdd7d0@@IEAA@XZ":"0x141bc14f0",
 "??1BSFixedString@@QEAA@XZ":"0x141b41e60",
-"??1NiExtraData@f4m_141cdd7d0@@UEAA@XZ":"0x141b96670",
+"??1NiExtraData@@UEAA@XZ":"0x141b96670",
 "??_7BSBoneMap@f4m_141cdd7d0@@6B@":"0x142e32178",
 "?FUN_141bc21d0@f4m_141cdd7d0@@YAXPEAX0@Z":"0x141bc21d0"
 }
@@ -124164,7 +124164,7 @@
 "??1?$BSTEventSource@VbhkNonSupportContactEvent@f4m_141d98360@@@f4m_141d98360@@QEAA@XZ":"0x141da1c80",
 "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@IMUBSTScatterTableDefaultKVStorage@f4m_141d98360@@U?$BSTScatterTableDefaultHashPolicy@I@2@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IMUBSTScatterTableDefaultKVStorage@f4m_141d98360@@@f4m_141d98360@@@2@$07@f4m_141d98360@@@f4m_141d98360@@IEAA@XZ":"0x1405cc030",
 "??1?$BSTScatterTableBase@U?$BSTScatterTableTraits@PEAVbhkNPCollisionObject@f4m_141d98360@@PEAUDamageImpactData@2@UBSTScatterTableDefaultKVStorage@2@U?$BSTScatterTableDefaultHashPolicy@PEAVbhkNPCollisionObject@f4m_141d98360@@@2@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEAVbhkNPCollisionObject@f4m_141d98360@@PEAUDamageImpactData@2@UBSTScatterTableDefaultKVStorage@2@@f4m_141d98360@@@2@$07@f4m_141d98360@@@f4m_141d98360@@IEAA@XZ":"0x141da1d50",
-"??1NiExtraData@f4m_141d98360@@UEAA@XZ":"0x141b96670",
+"??1NiExtraData@@UEAA@XZ":"0x141b96670",
 "??1bhkNPCollisionObject@f4m_141d98360@@UEAA@XZ":"0x141d7f060",
 "??1hknpCharacterContext@f4m_141d98360@@UEAA@XZ":"0x1416a6060",
 "??_7bhkCharacterController@f4m_141d98360@@6B@":"0x142e42878",

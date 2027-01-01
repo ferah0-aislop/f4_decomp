@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -99,10 +100,6 @@ class BGSKeyword;
 class Actor;
 class PlayerCharacter;
 class TBO_InstanceData;
-class BSExtraData {
-public:
-  char header[0x18];
-};
 class ExtraOwnership : public BSExtraData {
 public:
   TESForm *owner;

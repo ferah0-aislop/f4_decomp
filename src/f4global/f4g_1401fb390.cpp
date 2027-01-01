@@ -1,4 +1,5 @@
 #include "BSTArray.h"
+#include "BSExtraData.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -12,7 +13,6 @@ public:
   NiPoint3 m_Translate;
   float m_fScale;
 };
-class BSExtraData {};
 class BSReadWriteLock {
 public:
   void LockForRead() throw();

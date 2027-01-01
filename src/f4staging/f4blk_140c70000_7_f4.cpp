@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define TESFORM_HELPERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
@@ -14,7 +15,6 @@
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
 #include "BaseExtraList.h"
-#include "BSExtraData.h"
 #include "BSIntrusiveRefCounted.h"
 #include "IKeywordFormBase.h"
 
@@ -547,7 +547,6 @@ struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
-
 
 
 

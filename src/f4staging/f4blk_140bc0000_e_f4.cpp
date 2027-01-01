@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSExtraData.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
@@ -92,11 +93,6 @@ public:
     bool IsTrue(TESObjectREFR* actionRef, TESObjectREFR* targetRef) const;
 
     void* pHead;
-};
-
-class BSExtraData {
-public:
-    char pad00[0x18];
 };
 
 class ExtraTextDisplayData : public BSExtraData {

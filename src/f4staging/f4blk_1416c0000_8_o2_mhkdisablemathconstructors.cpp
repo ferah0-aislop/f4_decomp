@@ -2,47 +2,13 @@
 // into their original files: standards Q8).
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "hknpSolverInfo.h"
 #include "hkPlanarPrelude.h"
 
 // @f4 0x1416c8020
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace f4m_1416c8020 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-
-struct hknpSolverInfo
-{
-    hkReal m_tau;                                   // 0x00
-    hkReal m_frictionTau;                           // 0x04
-    hkUint8 pad08[0x08];
-    hkSimdFloat32 m_damping;                        // 0x10
-    hkSimdFloat32 m_deltaTime;                      // 0x20
-    hkSimdFloat32 m_invDeltaTime;                   // 0x30
-    hkSimdFloat32 m_subStepDeltaTime;               // 0x40
-    hkSimdFloat32 m_subStepInvDeltaTime;            // 0x50
-    hkSimdFloat32 m_distanceToLinearTim;            // 0x60
-    hkSimdFloat32 m_linearTimToDistance;            // 0x70
-    hkSimdFloat32 m_collisionTolerance;             // 0x80
-    hkSimdFloat32 m_unitScale;                      // 0x90
-    hkSimdFloat32 m_collisionAccuracy;              // 0xa0
-    hkReal m_maxApproachSpeedForHighQualitySolver;  // 0xb0
-    int m_numSteps;                                 // 0xb4
-    hkReal m_invNumSteps;                           // 0xb8
-    int m_numMicroSteps;                            // 0xbc
-    hkReal m_invNumMicroSteps;                      // 0xc0
-    hkReal m_nominalGravityLength;                  // 0xc4
-    hkReal m_expectedDeltaTime;                     // 0xc8
-    hkUint32 m_stepSolveCount;                      // 0xcc
-    hkVector4f m_globalAccelerationPerSubStep;      // 0xd0
-    hkVector4f m_globalAccelerationPerStep;         // 0xe0
-    hkVector4f m_integrateVelocityFactor;           // 0xf0
-    hkVector4f m_invIntegrateVelocityFactor;        // 0x100
-    hkSimdFloat32 m_rhsFactor;                      // 0x110
-    hkSimdFloat32 m_frictionRhsFactor;              // 0x120
-    hkReal m_dampDivTau;                            // 0x130
-    hkReal m_tauDivDamp;                            // 0x134
-    hkReal m_dampDivFrictionTau;                    // 0x138
-    hkReal m_frictionTauDivDamp;                    // 0x13c
-};
 
 namespace StreamContactSolver
 {

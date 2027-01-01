@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -157,16 +158,6 @@ public:
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
     RequestArray() { FUN_141b10fd0(&allocator); FUN_141b10d00(&base); }
-};
-class BSNavmeshInfo;
-class BSPathingCell;
-struct BSPathingLocation {
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const RequestArray<const BSNavmeshInfo*>* pNavMeshes;
-    RequestPointer<BSPathingCell> spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
 };
 struct BSPathingStart { BSPathingLocation Location; float Tangent; };
 struct BSPathingGoal {
