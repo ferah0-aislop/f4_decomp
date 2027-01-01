@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400e0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1400e6250
 namespace f4m_1400e6250 {
@@ -60,13 +62,6 @@ public:
     T* pObject;
 };
 
-
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& arOther) { this->uiHandle = arOther.uiHandle; }
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

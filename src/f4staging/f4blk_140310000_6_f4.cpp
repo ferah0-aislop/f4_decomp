@@ -555,7 +555,7 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
   BSPointerHandle() { iBits = DAT_1438cce04.iBits; }
-  BSPointerHandle(const BSPointerHandle &arRhs) { uiHandle = arRhs.uiHandle; }
+  BSPointerHandle(const BSPointerHandle &arRhs) { this->iBits = arRhs.iBits; }
 };
 
 class Actor;
@@ -747,7 +747,7 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
   BSPointerHandle() { iBits = DAT_1438cce04.iBits; }
-  BSPointerHandle(const BSPointerHandle &arRhs) { uiHandle = arRhs.uiHandle; }
+  BSPointerHandle(const BSPointerHandle &arRhs) { this->iBits = arRhs.iBits; }
 };
 
 class Actor;

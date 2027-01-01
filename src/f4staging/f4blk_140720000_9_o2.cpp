@@ -936,8 +936,8 @@ public:
     BSPointerHandle() { m_handle.iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
 
-    bool operator==(const BSPointerHandle& other) const { return m_handle.m_handle == other.m_handle.m_handle; }
-    bool operator!=(const BSPointerHandle& other) const { return m_handle.m_handle != other.m_handle.m_handle; }
+    bool operator==(const BSPointerHandle& other) const { return m_handle.iBits == other.m_handle.iBits; }
+    bool operator!=(const BSPointerHandle& other) const { return m_handle.iBits != other.m_handle.iBits; }
 
     Handle m_handle;
 };
@@ -1082,7 +1082,7 @@ public:
     BSPointerHandle() { m_handle.iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
 
-    bool operator==(const BSPointerHandle& other) const { return m_handle.m_handle == other.m_handle.m_handle; }
+    bool operator==(const BSPointerHandle& other) const { return m_handle.iBits == other.m_handle.iBits; }
     bool operator!=(const BSPointerHandle& other) const { return m_handle.iBits != other.m_handle.iBits; }
 
     Handle m_handle;
@@ -1263,7 +1263,7 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    BSPointerHandle() { m_handle.m_handle = DAT_1438cce04; }
+    BSPointerHandle() { m_handle.iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
     explicit BSPointerHandle(T* apPointer);
 

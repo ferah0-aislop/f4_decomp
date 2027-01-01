@@ -25,7 +25,7 @@ public:
         return *this;
     }
 
-    bool operator==(const BSPointerHandle& ahHandle) const { return kHandle.uiHandle == ahHandle.kHandle.uiHandle; }
+    bool operator==(const BSPointerHandle& ahHandle) const { return kHandle.iBits == ahHandle.kHandle.iBits; }
 
     Handle kHandle;
 };
@@ -110,7 +110,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    unsigned int uiHandle = ahHandle.kHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
@@ -120,7 +120,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
             (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
         {
-            ahHandle.kHandle.uiHandle = 0;
+            ahHandle.kHandle.iBits = 0;
             arspPointer = 0;
         }
     }

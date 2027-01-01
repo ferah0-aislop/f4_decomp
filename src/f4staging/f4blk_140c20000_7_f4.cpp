@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c20000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -13,6 +14,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c27380
 namespace f4m_140c27380 {
@@ -488,19 +490,6 @@ namespace f4m_140c278f0 {
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
 
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& ahHandle) : kHandle(ahHandle.kHandle) {}
-
-    bool operator==(const BSPointerHandle& ahHandle) const { return kHandle.uiHandle == ahHandle.kHandle.uiHandle; }
-
-    Handle kHandle;
-};
-
-
 template <class T>
 class NiPointer
 {
@@ -558,7 +547,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    unsigned int uiHandle = ahHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
@@ -580,7 +569,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.iBits;
+    unsigned int uiHandle = ahHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
@@ -590,7 +579,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
             (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
         {
-            ahHandle.kHandle.iBits = 0;
+            ahHandle.iBits = 0;
             arspPointer = 0;
         }
     }

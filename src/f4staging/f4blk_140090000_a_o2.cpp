@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140090000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14009a080
 namespace f4m_14009a080 {
@@ -238,14 +240,6 @@ static __forceinline void* MemoryManagerAllocate(size_t size) throw()
     return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
 }
 
-
-template <class T, class H> class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() throw() { this->uiHandle = 0; }
-    BSPointerHandle(const BSPointerHandle& o) throw() { this->iBits = o.iBits; }
-    BSPointerHandle& operator=(const BSPointerHandle& o) throw() { this->iBits = o.iBits; return *this; }
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

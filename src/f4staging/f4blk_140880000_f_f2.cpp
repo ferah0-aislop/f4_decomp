@@ -43,7 +43,7 @@ template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
   explicit BSPointerHandle(unsigned bits = 0) throw() { this->iBits = bits; }
   BSPointerHandle(const BSPointerHandle &h) throw() { this->iBits = h.iBits; }
-  const unsigned *Raw() const { return &this->value; }
+  const unsigned *Raw() const { return &this->iBits; }
 };
 
 struct HandleEntry {
@@ -289,7 +289,7 @@ template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
   explicit BSPointerHandle(unsigned bits = 0) throw() { this->iBits = bits; }
   BSPointerHandle(const BSPointerHandle &h) throw() { this->iBits = h.iBits; }
-  const unsigned *Raw() const { return &this->value; }
+  const unsigned *Raw() const { return &this->iBits; }
 };
 
 struct HandleEntry {

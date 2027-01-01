@@ -13,8 +13,8 @@ class Actor;
 class TESObjectREFR;
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
-  explicit BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
+  explicit BSPointerHandle(unsigned bits = 0) { this->iBits = bits; }
+  BSPointerHandle(const BSPointerHandle &h) { this->iBits = h.iBits; }
   BSPointerHandle &operator=(const BSPointerHandle &h) {
     iBits = h.iBits;
     return *this;

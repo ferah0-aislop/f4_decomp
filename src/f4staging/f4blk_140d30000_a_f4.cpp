@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d30000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d3a5a0
 namespace f4m_140d3a5a0 {
@@ -36,13 +38,6 @@ public:
     }
 };
 
-
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    explicit BSPointerHandle(unsigned bits = 0) { this->value = bits; }
-    BSPointerHandle(const BSPointerHandle &h) { this->iBits = h.iBits; }
-};
 
 struct HandleEntry {
     unsigned state;

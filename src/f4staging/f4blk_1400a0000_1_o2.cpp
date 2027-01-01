@@ -116,7 +116,7 @@ inline BSPointerHandle<T, Handle>::BSPointerHandle(T* apPointer)
         BSPointerHandle<T, Handle> handle = BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(apPointer);
         m_handle = handle.m_handle;
     } else {
-        m_handle.m_handle = DAT_1438cce04;
+        m_handle.iBits = DAT_1438cce04;
     }
 }
 

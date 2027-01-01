@@ -36,7 +36,7 @@ class BSPointerHandle {
 public:
     BSPointerHandle() {}
     BSPointerHandle(const BSPointerHandle& aRhs) : raw(aRhs.raw) {}
-    bool operator==(const BSPointerHandle& aRhs) const { return raw.iHandle == aRhs.raw.iHandle; }
+    bool operator==(const BSPointerHandle& aRhs) const { return raw.iBits == aRhs.raw.iBits; }
     bool operator!=(const BSPointerHandle& aRhs) const { return raw.iBits != aRhs.raw.iBits; }
 
     Handle raw;

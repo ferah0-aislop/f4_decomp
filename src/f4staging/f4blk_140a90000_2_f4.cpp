@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140a90000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -8,6 +9,7 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140a92350
 namespace f4m_140a92350 {
@@ -424,12 +426,6 @@ class PlayerCharacter;
 class Actor;
 class BGSObjectInstance;
 struct NiPoint3;
-template <class T, class B>
-class BSPointerHandle : public B {
-public:
-  BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &rhs) { this->bits = rhs.bits; }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 
 struct RemoveItemData;

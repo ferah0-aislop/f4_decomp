@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -9,6 +10,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140bcd3f0
 namespace f4m_140bcd3f0 {
@@ -90,11 +92,6 @@ void HackingGame::SetHighlight(int auiIndexMain, char const* apSelectionMain, in
 namespace f4m_140bcd500 {
 class TESObjectWEAP;
 
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle() { this->uiHandle = 0; }
-  BSPointerHandle(const BSPointerHandle &o) { this->uiHandle = o.uiHandle; }
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

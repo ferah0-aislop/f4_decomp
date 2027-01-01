@@ -198,7 +198,7 @@ extern unsigned DAT_1438cce04;
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
   BSPointerHandle(unsigned v = DAT_1438cce04) { this->iBits = v; }
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
+  BSPointerHandle(const BSPointerHandle &h) { this->iBits = h.iBits; }
   bool valid() const { return this->iBits != DAT_1438cce04; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> Handle;

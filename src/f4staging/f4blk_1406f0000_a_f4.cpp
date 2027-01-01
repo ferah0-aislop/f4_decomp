@@ -30,7 +30,7 @@ public:
         return *this;
     }
 
-    bool operator==(const BSPointerHandle& ahHandle) const { return kHandle.uiHandle == ahHandle.kHandle.uiHandle; }
+    bool operator==(const BSPointerHandle& ahHandle) const { return kHandle.iBits == ahHandle.kHandle.iBits; }
 
     Handle kHandle;
 };
@@ -93,7 +93,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    unsigned int uiHandle = ahHandle.kHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;

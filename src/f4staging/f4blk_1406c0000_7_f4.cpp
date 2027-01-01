@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1406c0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -8,26 +9,13 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406c7250
 namespace f4m_1406c7250 {
 class BGSKeyword;
 class HandleManager;
 class TBO_InstanceData;
-
-
-// src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    // A handle is copied member by member; with this constructor it is passed and returned through memory.
-    BSPointerHandle(const BSPointerHandle& arHandle) { m_handle.m_handle = arHandle.m_handle.m_handle; }
-
-    bool operator==(const BSPointerHandle& arHandle) const { return m_handle.iBits == arHandle.m_handle.iBits; }
-
-    Handle m_handle;
-};
 
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)

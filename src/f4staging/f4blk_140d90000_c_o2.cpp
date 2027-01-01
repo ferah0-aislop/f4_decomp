@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140d90000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
 
@@ -690,11 +692,6 @@ public:
 
 class Actor;
 extern unsigned DAT_1438cce04;
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  BSPointerHandle(unsigned v = DAT_1438cce04) { this->value = v; }
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
-};
 
 class TaskQueueInterface {
 public:

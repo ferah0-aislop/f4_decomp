@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140dc0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "NiPoint3.h"
@@ -15,6 +16,7 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
 
 // @f4 0x140dc40a0
@@ -769,10 +771,6 @@ void Actor::PollDefaultArchetypeChange(bool abForceChangeC)
 // @f4 0x140dc4c10
 namespace f4m_140dc4c10 {
 class Actor;
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(const BSPointerHandle &other) { value = other.value; }
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;

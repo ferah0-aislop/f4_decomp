@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
@@ -1119,14 +1120,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-
-template <class T, class H> class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() throw() { this->uiHandle = 0; }
-    BSPointerHandle(const BSPointerHandle& o) throw() { this->uiHandle = o.uiHandle; }
-    bool operator==(const BSPointerHandle& o) const throw() { return this->iBits == o.iBits; }
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

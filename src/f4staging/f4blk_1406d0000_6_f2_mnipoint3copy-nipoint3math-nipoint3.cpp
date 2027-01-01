@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -16,6 +17,7 @@
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406d67b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -188,11 +190,6 @@ public:
 };
 // The user copy constructor on BSPointerHandle is what the listing shows: GetHandle returns through a hidden pointer and
 
-template <class T, class H> class BSPointerHandle : public H {
-public:
-    BSPointerHandle() throw() { this->value = 0; }
-    BSPointerHandle(const BSPointerHandle& h) throw() { this->iBits = h.iBits; }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 struct HandleEntry {
     unsigned iHandleEntryBits;

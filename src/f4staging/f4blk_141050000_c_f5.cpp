@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141050000_c_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -9,22 +10,11 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14105c670
 namespace f4m_14105c670 {
 class HandleManager;
-
-
-// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() { m_handle.m_handle = 0; }
-    BSPointerHandle(const BSPointerHandle& arHandle) : m_handle(arHandle.m_handle) {}
-
-    Handle m_handle;
-};
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
@@ -75,7 +65,7 @@ class CombatHandlePtrProxy
 public:
     CombatHandlePtrProxy(CombatHandlePtr<T> aPtr)
     {
-        if (aPtr.hObject.m_handle.iBits) {
+        if (aPtr.hObject.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aPtr.hObject, spObject);
             pObject = spObject;
         } else {
@@ -260,7 +250,7 @@ struct lambda_046db60ea36cc45748cbc251cb19c566
                 && FUN_14105a0a0(&arFunctor, spattacker.GetPointer(), apActor))
                 hresult = apActor->GetActorHandle();
         }
-        return hresult.m_handle.iBits == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return hresult.iBits == 0 ? BSContainer::kContinue : BSContainer::kStop;
     }
 };
 

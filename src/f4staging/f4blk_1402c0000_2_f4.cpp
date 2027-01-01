@@ -371,7 +371,7 @@ extern unsigned DAT_1438cce04;
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
   BSPointerHandle() { this->iBits = DAT_1438cce04; }
-  BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
+  BSPointerHandle(const BSPointerHandle &other) { this->iBits = other.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;

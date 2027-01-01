@@ -5,7 +5,9 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSPointerHandle.h"
 #include "BSExtraData.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -165,7 +167,6 @@ namespace PerkValueEvents
     struct PerkValueChangedEvent;
 }
 template <class T0> class BGSObjectInstanceT;
-template <class T0, class TSecond> class BSPointerHandle;
 template <class T0, class TSecond> class BSPointerHandleManagerInterface;
 template <class T0> class BSPointerHandleSmartPointer;
 template <class T0> class BSScrapArray;
@@ -550,16 +551,6 @@ public:
 // src: PDB 1.10.155 (the class template: its member, IsBitwiseNull, QIndex and QAge); the bodies as the game's own copies
 // of the 21 / 5 instance (0x14000aec0, 0x14000aff0, 0x14000afb0) have them
 
-
-// src: PDB 1.10.155 (the class template and its base)
-template <class T, class TUntyped>
-class BSPointerHandle : public TUntyped
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& ahThat) : TUntyped(ahThat) {}
-    BSPointerHandle(const TUntyped& ahThat) : TUntyped(ahThat) {}
-};
 
 // src: PDB 1.10.155 (bases, the destructor, the constructors, the copy assignment, virtual slots 74 to 197 (overload groups in descending slot order), the overrides declared, parameter names, static members, the size, 0x110, gaps named by their offset)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
@@ -1066,10 +1057,10 @@ public:
 
     static bool GetSmartPointer(const H& aHandle, NiPointer<T>& spSmartPointerOut)
     {
-        if (!aHandle.IsBitwiseNull())
+        if (aHandle.iBits != 0)
         {
-            const unsigned int uiEntryIndex = aHandle.QIndex();
-            const unsigned int uiEntryAge = aHandle.QAge();
+            const unsigned int uiEntryIndex = aHandle.iBits & BSUntypedPointerHandle<21, 5>::INDEX_MASK;
+            const unsigned int uiEntryAge = aHandle.iBits & BSUntypedPointerHandle<21, 5>::AGE_MASK;
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = DAT_1438cd030[uiEntryIndex];
             spSmartPointerOut = static_cast<T*>(static_cast<BSHandleRefObject*>(rentry.spPointer));
             if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)

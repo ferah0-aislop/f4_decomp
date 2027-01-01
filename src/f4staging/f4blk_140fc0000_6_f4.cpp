@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140fc0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
 
 // @f4 0x140fc6ef0
@@ -57,11 +59,6 @@ template <class T> class BGSObjectInstanceT : public BGSObjectInstance {
 public:
   BGSObjectInstanceT() : BGSObjectInstance(0, 0) {}
   BGSObjectInstanceT(const BGSObjectInstanceT &r) : BGSObjectInstance(r) {}
-};
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle() { this->iBits = 0; }
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
 };
 class TESObjectREFR;
 struct ReferenceMethods {

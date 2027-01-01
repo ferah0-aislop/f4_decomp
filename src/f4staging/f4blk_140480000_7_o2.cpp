@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140480000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -328,13 +329,6 @@ namespace f4m_140487410 {
 class NiAVObject;
 class NiTransform;
 
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) { this->m_uiHandle = arOther.m_uiHandle; }
-};
 
 // Only Get3D is used; the earlier slots are placeholders that keep the vtable offsets.
 // MSVC places the later-declared overload first, so Get3D(bool) lands at 0x458 and Get3D() at 0x460.

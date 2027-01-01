@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403e0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1403e2220
 namespace f4m_1403e2220 {
@@ -143,22 +145,6 @@ struct MemoryContextScope
 
 
 class TESObjectREFR;
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther)
-    {
-        this->m_handle = arOther.m_handle;
-    }
-
-    bool operator==(const BSPointerHandle& arOther) const
-    {
-        return this->iBits == arOther.iBits;
-    }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase

@@ -62,7 +62,7 @@ template <class T, class H>
 class BSPointerHandle : public H
 {
 public:
-    BSPointerHandle() throw() { this->bits = 0; }
+    BSPointerHandle() throw() { this->iBits = 0; }
     void Get(struct SmartPtr_14000ac90& sp) const throw();
 };
 

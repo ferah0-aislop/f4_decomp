@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140580000_e_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -7,17 +8,13 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14058e050
 namespace f4m_14058e050 {
 class Actor;
 class TESObjectREFR;
 class TESObjectCELL;
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  BSPointerHandle() { value = 0; }
-  BSPointerHandle(const BSPointerHandle &other) { value = other.value; }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;

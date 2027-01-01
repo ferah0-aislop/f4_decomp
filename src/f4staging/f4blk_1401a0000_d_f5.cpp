@@ -28,7 +28,7 @@ class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
     BSPointerHandle(const BSPointerHandle& arOther) { iBits = arOther.iBits; }
-    BSPointerHandle& operator=(const BSPointerHandle& arOther) { uiHandle = arOther.uiHandle; return *this; }
+    BSPointerHandle& operator=(const BSPointerHandle& arOther) { this->iBits = arOther.iBits; return *this; }
 };
 
 struct BSTSmartPointerIntrusiveRefCount {

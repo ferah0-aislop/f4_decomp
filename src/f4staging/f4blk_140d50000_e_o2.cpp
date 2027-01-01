@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d50000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include <string.h>
 #include <emmintrin.h>
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d5e1f0
 namespace f4m_140d5e1f0 {
@@ -438,13 +440,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 class TESObjectREFR;
 
-
-template <class T, class Base>
-class BSPointerHandle : public Base
-{
-public:
-    BSPointerHandle(const BSPointerHandle& other) { this->m_Index = other.m_Index; }
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle_140d5ee70;
 

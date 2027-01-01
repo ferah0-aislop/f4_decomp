@@ -379,7 +379,7 @@ template <class T, class H> class BSPointerHandle : public H
 {
 public:
     BSPointerHandle() throw() { this->iBits = 0; }
-    BSPointerHandle(const BSPointerHandle& o) throw() { this->uiHandle = o.uiHandle; }
+    BSPointerHandle(const BSPointerHandle& o) throw() { this->iBits = o.iBits; }
     BSPointerHandle& operator=(const BSPointerHandle& o) throw() { this->iBits = o.iBits; return *this; }
 };
 

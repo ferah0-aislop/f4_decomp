@@ -28,7 +28,7 @@ template <class T, class Handle> class BSPointerHandle {
 public:
   Handle hHandle;
   BSPointerHandle();
-  BSPointerHandle(const BSPointerHandle &h) { hHandle.uiHandle = h.hHandle.uiHandle; }
+  BSPointerHandle(const BSPointerHandle &h) { hHandle.iBits = h.hHandle.iBits; }
   bool operator==(const BSPointerHandle &h) const {
     return hHandle.iBits == h.hHandle.iBits;
   }

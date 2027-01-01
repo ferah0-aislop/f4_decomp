@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include <intrin.h>
@@ -653,13 +654,6 @@ extern NiAVObject* FUN_140e78520(AIProcess* self);
 class AIProcess {
 public:
     NiAVObject* GetTorsoNode() { return FUN_140e78520(this); }
-};
-
-template<class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->value = other.value; }
 };
 
 class TESObjectREFR;

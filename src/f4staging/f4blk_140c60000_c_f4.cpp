@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140c60000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSPointerHandle.h"
 #include "Actor.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -93,11 +95,6 @@ public:
 class ActiveEffect;
 class TESObjectREFR;
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& h) { this->value = h.value; }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
 class TESObjectREFR {
